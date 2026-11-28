@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:smartbudget/design_system/theme/ds_theme.dart';
 import 'package:smartbudget/features/auth/application/pending_reset.dart';
 import 'package:smartbudget/features/auth/presentation/forgot_password_page.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
@@ -11,6 +12,7 @@ import 'package:smartbudget/l10n/gen/app_localizations.dart';
 Widget _app(Widget child) => ProviderScope(
       child: MaterialApp(
         locale: const Locale('en'),
+        theme: DsTheme.light(),
         localizationsDelegates: const <LocalizationsDelegate<Object>>[
           AppLocalizations.delegate,
           GlobalMaterialLocalizations.delegate,
