@@ -1027,6 +1027,7 @@
   "authConfirmPassword": "نئے پاس ورڈ کی تصدیق",
   "authResetPassword": "پاس ورڈ ری سیٹ کریں",
   "authResendCode": "کوڈ دوبارہ بھیجیں",
+  "authHaveCode": "میرے پاس پہلے سے کوڈ ہے",
   "authResendIn": "{seconds} سیکنڈ میں دوبارہ بھیجیں",
   "authChangeEmail": "دوسری ای میل استعمال کریں",
   "authPasswordUpdated": "آپ کا پاس ورڈ اپ ڈیٹ ہو گیا۔ آپ سائن ان ہیں۔",

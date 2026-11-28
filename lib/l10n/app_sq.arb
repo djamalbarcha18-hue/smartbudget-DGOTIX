@@ -1027,6 +1027,7 @@
   "authConfirmPassword": "Konfirmo fjalëkalimin e ri",
   "authResetPassword": "Rivendos fjalëkalimin",
   "authResendCode": "Ridërgo kodin",
+  "authHaveCode": "Kam tashmë një kod",
   "authResendIn": "Ridërgo pas {seconds}s",
   "authChangeEmail": "Përdor një email tjetër",
   "authPasswordUpdated": "Fjalëkalimi u përditësua. Je i identifikuar.",

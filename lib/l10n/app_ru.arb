@@ -1027,6 +1027,7 @@
   "authConfirmPassword": "Подтвердите новый пароль",
   "authResetPassword": "Сбросить пароль",
   "authResendCode": "Отправить код ещё раз",
+  "authHaveCode": "У меня уже есть код",
   "authResendIn": "Повторная отправка через {seconds} с",
   "authChangeEmail": "Использовать другой e-mail",
   "authPasswordUpdated": "Пароль обновлён. Вы вошли в аккаунт.",

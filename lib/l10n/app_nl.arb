@@ -1027,6 +1027,7 @@
   "authConfirmPassword": "Nieuw wachtwoord bevestigen",
   "authResetPassword": "Wachtwoord opnieuw instellen",
   "authResendCode": "Code opnieuw versturen",
+  "authHaveCode": "Ik heb al een code",
   "authResendIn": "Opnieuw versturen over {seconds}s",
   "authChangeEmail": "Ander e-mailadres gebruiken",
   "authPasswordUpdated": "Je wachtwoord is bijgewerkt. Je bent ingelogd.",

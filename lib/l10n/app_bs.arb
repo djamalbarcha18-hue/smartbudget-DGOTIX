@@ -1027,6 +1027,7 @@
   "authConfirmPassword": "Potvrdi novu lozinku",
   "authResetPassword": "Resetuj lozinku",
   "authResendCode": "Ponovo pošalji kod",
+  "authHaveCode": "Već imam kod",
   "authResendIn": "Ponovo pošalji za {seconds}s",
   "authChangeEmail": "Koristi drugi e-mail",
   "authPasswordUpdated": "Lozinka je ažurirana. Prijavljen si.",

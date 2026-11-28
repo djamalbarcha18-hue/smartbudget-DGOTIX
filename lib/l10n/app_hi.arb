@@ -1027,6 +1027,7 @@
   "authConfirmPassword": "नए पासवर्ड की पुष्टि करें",
   "authResetPassword": "पासवर्ड रीसेट करें",
   "authResendCode": "कोड फिर भेजें",
+  "authHaveCode": "मेरे पास पहले से कोड है",
   "authResendIn": "{seconds} सेकंड में फिर भेजें",
   "authChangeEmail": "दूसरा ईमेल इस्तेमाल करें",
   "authPasswordUpdated": "आपका पासवर्ड अपडेट हो गया। आप साइन इन हैं।",
