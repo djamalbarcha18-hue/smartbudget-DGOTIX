@@ -1000,6 +1000,7 @@
   "authConfirmPassword": "تأیید رمز عبور جدید",
   "authResetPassword": "بازنشانی رمز عبور",
   "authResendCode": "ارسال دوباره کد",
+  "authHaveCode": "کد را از قبل دارم",
   "authResendIn": "ارسال دوباره پس از {seconds} ثانیه",
   "authChangeEmail": "استفاده از ایمیل دیگر",
   "authPasswordUpdated": "رمز عبور شما به‌روز شد. وارد شده‌اید.",

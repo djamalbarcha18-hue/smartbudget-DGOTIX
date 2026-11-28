@@ -1000,6 +1000,7 @@
   "authConfirmPassword": "Conferma la nuova password",
   "authResetPassword": "Reimposta password",
   "authResendCode": "Invia di nuovo il codice",
+  "authHaveCode": "Ho già un codice",
   "authResendIn": "Invia di nuovo tra {seconds}s",
   "authChangeEmail": "Usa un'altra email",
   "authPasswordUpdated": "La password è stata aggiornata. Hai effettuato l'accesso.",

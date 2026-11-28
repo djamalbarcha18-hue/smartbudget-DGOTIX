@@ -12,6 +12,7 @@ import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/features/auth/application/auth_controller.dart';
+import 'package:smartbudget/features/auth/application/pending_reset.dart';
 import 'package:smartbudget/features/auth/data/device_data_adoption.dart';
 import 'package:smartbudget/features/auth/domain/auth_failure.dart';
 import 'package:smartbudget/features/auth/presentation/auth_helpers.dart';
@@ -44,6 +45,13 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   void initState() {
     super.initState();
     _password.addListener(_calmDown);
+    _resumeReset();
+  }
+
+  /// A reset code was emailed minutes ago and Android closed the app while
+  /// the user fetched it: take them back to the code screen.
+  Future<void> _resumeReset() async {
+    if (await PendingReset.load() != null && mounted) context.go('/forgot');
   }
 
   /// Editing the password again calms the owl (cursor moves don't). Only

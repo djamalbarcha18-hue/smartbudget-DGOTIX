@@ -1000,6 +1000,7 @@
   "authConfirmPassword": "Bevestig nuwe wagwoord",
   "authResetPassword": "Stel wagwoord terug",
   "authResendCode": "Stuur kode weer",
+  "authHaveCode": "Ek het reeds 'n kode",
   "authResendIn": "Stuur weer oor {seconds}s",
   "authChangeEmail": "Gebruik 'n ander e-pos",
   "authPasswordUpdated": "Jou wagwoord is bygewerk. Jy is aangemeld.",

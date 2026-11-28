@@ -1000,6 +1000,7 @@
   "authConfirmPassword": "새 비밀번호 확인",
   "authResetPassword": "비밀번호 재설정",
   "authResendCode": "코드 다시 보내기",
+  "authHaveCode": "이미 코드가 있어요",
   "authResendIn": "{seconds}초 후 다시 보내기",
   "authChangeEmail": "다른 이메일 사용",
   "authPasswordUpdated": "비밀번호를 바꿨어요. 로그인되었어요.",

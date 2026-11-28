@@ -1000,6 +1000,7 @@
   "authConfirmPassword": "Tabbatar da sabuwar kalmar sirri",
   "authResetPassword": "Sake saita kalmar sirri",
   "authResendCode": "Sake aika lamba",
+  "authHaveCode": "Ina da lamba tuni",
   "authResendIn": "Sake aikawa bayan daƙiƙa {seconds}",
   "authChangeEmail": "Yi amfani da wani imel",
   "authPasswordUpdated": "An sabunta kalmar sirrinka. Ka shiga.",

@@ -1000,6 +1000,7 @@
   "authConfirmPassword": "Konfirmasi kata sandi baru",
   "authResetPassword": "Atur ulang kata sandi",
   "authResendCode": "Kirim ulang kode",
+  "authHaveCode": "Saya sudah punya kode",
   "authResendIn": "Kirim ulang dalam {seconds} dtk",
   "authChangeEmail": "Gunakan email lain",
   "authPasswordUpdated": "Kata sandi Anda sudah diperbarui. Anda sudah masuk.",

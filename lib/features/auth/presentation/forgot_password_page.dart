@@ -9,6 +9,7 @@ import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/components/ds_text_field.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/features/auth/application/auth_controller.dart';
+import 'package:smartbudget/features/auth/application/pending_reset.dart';
 import 'package:smartbudget/features/auth/presentation/auth_helpers.dart';
 import 'package:smartbudget/features/auth/presentation/widgets/auth_scaffold.dart';
 import 'package:smartbudget/features/auth/presentation/widgets/password_requirements.dart';
@@ -40,6 +41,23 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
   bool _loading = false;
   int _cooldown = 0;
   Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _restore();
+  }
+
+  /// Back from the mail app after Android closed SmartBudget: reopen the
+  /// code step for the address the code went to.
+  Future<void> _restore() async {
+    final String? email = await PendingReset.load();
+    if (email == null || !mounted || _codeSent) return;
+    setState(() {
+      _email.text = email;
+      _codeSent = true;
+    });
+  }
 
   @override
   void dispose() {
@@ -77,6 +95,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
       await ref
           .read(authControllerProvider.notifier)
           .sendPasswordReset(email: _email.text, captchaToken: captcha);
+      await PendingReset.save(_email.text);
       if (!mounted) return;
       setState(() => _codeSent = true);
       _startCooldown();
@@ -102,6 +121,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
             code: _code.text,
             newPassword: _password.text,
           );
+      await PendingReset.clear();
       messenger.showSnackBar(SnackBar(content: Text(l.authPasswordUpdated)));
     } catch (error) {
       messenger.showSnackBar(
@@ -111,7 +131,17 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
     }
   }
 
+  /// The code is already in the mailbox (sent earlier): go straight to the
+  /// code step without emailing a new one.
+  Future<void> _haveCode() async {
+    if (!_emailForm.currentState!.validate()) return;
+    await PendingReset.save(_email.text);
+    if (!mounted) return;
+    setState(() => _codeSent = true);
+  }
+
   void _changeEmail() {
+    PendingReset.clear();
     _timer?.cancel();
     setState(() {
       _codeSent = false;
@@ -136,7 +166,12 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
         const SizedBox(height: DsSpacing.md),
         Center(
           child: TextButton.icon(
-            onPressed: () => context.go('/login'),
+            // Leaving on purpose: forget the pending code, or the sign-in
+            // screen would send the user straight back here.
+            onPressed: () {
+              PendingReset.clear();
+              context.go('/login');
+            },
             icon: const Icon(Icons.arrow_back_rounded, size: 16),
             label: Text(l.authBackToLogin),
           ),
@@ -166,6 +201,12 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
             label: l.authSendReset,
             expand: true,
             onPressed: _loading ? null : _sendCode,
+          ),
+          const SizedBox(height: DsSpacing.sm),
+          TextButton(
+            key: const Key('auth-have-code'),
+            onPressed: _loading ? null : _haveCode,
+            child: Text(l.authHaveCode),
           ),
         ],
       ),

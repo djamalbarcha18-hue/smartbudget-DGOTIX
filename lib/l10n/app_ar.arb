@@ -1161,6 +1161,7 @@
   "authConfirmPassword": "تأكيد كلمة المرور الجديدة",
   "authResetPassword": "إعادة تعيين كلمة المرور",
   "authResendCode": "إعادة إرسال الرمز",
+  "authHaveCode": "لديّ رمز بالفعل",
   "authResendIn": "إعادة الإرسال بعد {seconds} ث",
   "@authResendIn": {"placeholders": {"seconds": {"type": "int"}}},
   "authChangeEmail": "استخدام بريد آخر",

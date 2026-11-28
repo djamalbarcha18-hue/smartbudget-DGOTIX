@@ -1000,6 +1000,7 @@
   "authConfirmPassword": "确认新密码",
   "authResetPassword": "重置密码",
   "authResendCode": "重新发送验证码",
+  "authHaveCode": "我已有验证码",
   "authResendIn": "{seconds} 秒后重新发送",
   "authChangeEmail": "使用其他邮箱",
   "authPasswordUpdated": "你的密码已更新，已为你登录。",
