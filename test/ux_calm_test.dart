@@ -99,15 +99,34 @@ void main() {
     await tester.pumpAndSettle();
     expect(c.read(selectedYearProvider), year + 1);
     expect(c.read(selectedMonthProvider), 3);
-    expect(find.text('March ${year + 1}'), findsOneWidget);
+    // The chip shows the month, and the year under it.
+    expect(find.text('March'), findsOneWidget);
+    expect(find.text('${year + 1}'), findsOneWidget);
     // The app's background timers (clock sync) go with the container.
     await tester.pumpWidget(const SizedBox());
     _dispose(c);
     await tester.pump(const Duration(minutes: 1));
   });
 
+  testWidgets('the smallest phone: currency in full, light/dark in the menu',
+      (WidgetTester tester) async {
+    final ProviderContainer c = await pump(
+        tester, const AppTopBar(onOpenMenu: null),
+        size: const Size(960, 2400)); // 320 wide
+    expect(tester.takeException(), isNull);
+    // Light/dark left the phone's bar for the side menu.
+    expect(find.byType(ThemeToggleButton), findsNothing);
+    // The currency code is shown whole, inside the screen, before search.
+    final String code = c.read(baseCurrencyProvider);
+    final Rect cur = tester.getRect(find.text(code));
+    expect(cur.left, greaterThanOrEqualTo(0));
+    expect(cur.right, lessThanOrEqualTo(320));
+    await tester.pumpWidget(const SizedBox());
+    _dispose(c);
+    await tester.pump(const Duration(minutes: 1));
+  });
+
   for (final (String name, Size size) in <(String, Size)>[
-    ('the smallest phone', const Size(960, 2400)), // 320 wide
     ('a desktop', const Size(4200, 2400)), // 1400 wide
   ]) {
     testWidgets('light/dark sits by search and notifications on $name',

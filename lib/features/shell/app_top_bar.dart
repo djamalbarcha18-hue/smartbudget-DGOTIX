@@ -241,9 +241,8 @@ class AppTopBar extends StatelessWidget {
     );
   }
 
-  /// Phone layout: menu, search, light/dark and the always-needed actions stay
-  /// pinned; the period and currency selectors scroll sideways instead of
-  /// overflowing the bar.
+  /// Phone layout: menu, a compact period chip, the currency, search and the
+  /// always-needed actions. Light/dark is in the side menu.
   Widget _mobile(BuildContext context, DsColors c) {
     return Row(
       children: <Widget>[
@@ -252,17 +251,23 @@ class AppTopBar extends StatelessWidget {
         // holds the logo is hidden there) without a second control beside the
         // menu, so the period and currency chips keep their room.
         _LogoMenuButton(onPressed: onOpenMenu),
+        // The period and currency chips side by side, never slid away or
+        // cut: on a very narrow phone they shrink together instead.
         const Expanded(
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: <Widget>[
-                // Month and year in one chip, so everything fits a phone
-                // without sliding.
-                _PeriodChip(),
-                SizedBox(width: DsSpacing.xs),
-                _CurrencyChip(),
-              ],
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  // Month over year in one small chip.
+                  _PeriodChip(),
+                  SizedBox(width: DsSpacing.xs),
+                  _CurrencyChip(),
+                ],
+              ),
             ),
           ),
         ),
@@ -279,7 +284,7 @@ class AppTopBar extends StatelessWidget {
                 tooltip: AppLocalizations.of(context).searchHint,
                 icon: Icon(Icons.search_rounded, color: c.brand),
               ),
-              const ThemeToggleButton(),
+              // Light/dark lives in the side menu on a phone, to free the bar.
               const _LockNowButton(),
             ],
           ),
@@ -459,9 +464,44 @@ class _PeriodChip extends ConsumerWidget {
             borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
         builder: (BuildContext ctx) => const _PeriodPicker(),
       ),
-      child: _ChipBox(
-        icon: Icons.event_note_outlined,
-        label: '${MonthNames.full(lang: lang)[m - 1]} $year',
+      // Small: the month, and the year under it in a smaller type; no icon
+      // and no arrow, so the currency beside it keeps its room.
+      child: _PeriodBox(
+        month: MonthNames.full(lang: lang)[m - 1],
+        year: year,
+      ),
+    );
+  }
+}
+
+/// The phone's period chip: the month above the year, both short lines.
+class _PeriodBox extends StatelessWidget {
+  const _PeriodBox({required this.month, required this.year});
+  final String month;
+  final int year;
+
+  @override
+  Widget build(BuildContext context) {
+    final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+      decoration: BoxDecoration(
+        color: c.surfaceMuted,
+        borderRadius: DsRadius.brMd,
+        border: Border.all(color: c.border),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Text(month,
+              maxLines: 1,
+              style: t.labelLarge?.copyWith(height: 1.15)),
+          Text('$year',
+              maxLines: 1,
+              textDirection: TextDirection.ltr,
+              style: t.labelSmall?.copyWith(color: c.textMuted, height: 1.1)),
+        ],
       ),
     );
   }
