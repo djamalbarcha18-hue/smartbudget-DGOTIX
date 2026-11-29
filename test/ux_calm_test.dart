@@ -99,9 +99,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(c.read(selectedYearProvider), year + 1);
     expect(c.read(selectedMonthProvider), 3);
-    // The chip shows the month, and the year under it.
-    expect(find.text('March'), findsOneWidget);
-    expect(find.text('${year + 1}'), findsOneWidget);
+    expect(find.text('March ${year + 1}'), findsOneWidget);
     // The app's background timers (clock sync) go with the container.
     await tester.pumpWidget(const SizedBox());
     _dispose(c);
