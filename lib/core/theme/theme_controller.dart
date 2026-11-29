@@ -6,7 +6,8 @@ import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 
 /// Controls the active [ThemeMode] and persists it per viewer.
 ///
-/// Dark mode is the default (primary premium experience). The choice is stored
+/// Until the user picks one, the app follows the phone's own light/dark
+/// setting ([ThemeMode.system]). The choice is stored
 /// in shared_preferences — a per-viewer convenience, never financial data — and
 /// every read/write is guarded so a storage failure can never break the app.
 /// The colours of the light theme: Classic (free) or a Pro theme.
@@ -78,7 +79,8 @@ class ThemeModeController extends Notifier<ThemeMode> {
   @override
   ThemeMode build() {
     _load();
-    return ThemeMode.dark;
+    // Nothing chosen yet: dark or light as the phone is.
+    return ThemeMode.system;
   }
 
   Future<void> _load() async {
@@ -91,8 +93,18 @@ class ThemeModeController extends Notifier<ThemeMode> {
     }
   }
 
-  Future<void> toggle() =>
-      set(state == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark);
+  /// The other mode from the one shown. While following the phone, "shown"
+  /// is the phone's own setting.
+  Future<void> toggle() {
+    final bool dark = switch (state) {
+      ThemeMode.dark => true,
+      ThemeMode.light => false,
+      ThemeMode.system =>
+        WidgetsBinding.instance.platformDispatcher.platformBrightness ==
+            Brightness.dark,
+    };
+    return set(dark ? ThemeMode.light : ThemeMode.dark);
+  }
 
   Future<void> set(ThemeMode mode) async {
     state = mode;

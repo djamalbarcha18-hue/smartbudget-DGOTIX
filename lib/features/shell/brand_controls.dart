@@ -18,8 +18,14 @@ class ThemeToggleButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // The mode shown; while following the phone, the phone's own setting.
     final ThemeMode mode = ref.watch(themeModeProvider);
-    final bool isDark = mode == ThemeMode.dark;
+    final bool isDark = switch (mode) {
+      ThemeMode.dark => true,
+      ThemeMode.light => false,
+      ThemeMode.system =>
+        MediaQuery.platformBrightnessOf(context) == Brightness.dark,
+    };
     final DsColors c = context.dsColors;
     final AppLocalizations l = AppLocalizations.of(context);
 
