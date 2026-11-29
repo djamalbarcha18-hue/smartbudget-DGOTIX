@@ -97,8 +97,11 @@ class DashboardPage extends ConsumerWidget {
     final bool nothingYet = !waiting &&
         (ref.watch(transactionsProvider).valueOrNull?.isEmpty ?? false);
 
-    // "Welcome back" only once there is something to come back to.
-    final String hello = nothingYet ? l.welcomeFirst : l.welcomeGreeting;
+    // "Welcome to SmartBudget" until something is recorded; then a greeting
+    // for the time of day, which changes through the day instead of the same
+    // "welcome back" every time.
+    final String hello =
+        nothingYet ? l.welcomeFirst : greetingFor(l, AppClock.now());
 
     // KPI cards: income and expenses side by side first, then what's left
     // (net) and the savings rate under them (two pairs on a phone).
@@ -158,7 +161,7 @@ class DashboardPage extends ConsumerWidget {
           // the one button that matters, so the header keeps to the greeting.
           _Header(
               hello: hello,
-              name: name,
+              name: firstNameOf(name),
               scope: scope,
               quiet: nothingYet && ref.watch(welcomeVisibleProvider)),
           const SizedBox(height: DsSpacing.xl),
@@ -386,6 +389,21 @@ KpiTone _toneOf(KpiSentiment s) => switch (s) {
       KpiSentiment.neutral => KpiTone.neutral,
     };
 
+/// The greeting for [now]: morning (5:00-11:59), afternoon (12:00-17:59),
+/// evening (18:00-4:59).
+String greetingFor(AppLocalizations l, DateTime now) => switch (now.hour) {
+      >= 5 && < 12 => l.greetingMorning,
+      >= 12 && < 18 => l.greetingAfternoon,
+      _ => l.greetingEvening,
+    };
+
+/// The first name only ("Djamal" for "Djamal eddine"), so the line stays short.
+String? firstNameOf(String? name) {
+  final String n = (name ?? '').trim();
+  if (n.isEmpty) return null;
+  return n.split(RegExp(r'\s+')).first;
+}
+
 class _Header extends ConsumerWidget {
   const _Header(
       {required this.hello,
@@ -477,7 +495,11 @@ class _Header extends ConsumerWidget {
               if (name == null)
                 TextSpan(text: hello)
               else ...<InlineSpan>[
-                TextSpan(text: '$hello، '),
+                // The comma as the language writes it ("،" in Arabic).
+                TextSpan(
+                    text: Directionality.of(context) == TextDirection.rtl
+                        ? '$hello، '
+                        : '$hello, '),
                 TextSpan(
                   text: '\u2068$name\u2069',
                   style: TextStyle(color: c.brand, fontWeight: FontWeight.w800),
