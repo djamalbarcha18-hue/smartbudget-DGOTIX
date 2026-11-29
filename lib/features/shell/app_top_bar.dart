@@ -185,8 +185,8 @@ class _LogoMenuButtonState extends State<_LogoMenuButton>
           // The whole height of the bar is the touch area, and the mark is
           // centred in it; no box of its own, so nothing sticks out of the
           // bar's rounded corner.
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          constraints: const BoxConstraints(minWidth: 52, minHeight: 56),
+          padding: const EdgeInsets.symmetric(horizontal: _phoneInset),
+          constraints: const BoxConstraints(minWidth: 44, minHeight: 56),
           icon: ExcludeSemantics(child: face),
         ),
       ),
@@ -241,55 +241,60 @@ class AppTopBar extends StatelessWidget {
     );
   }
 
-  /// Phone layout: menu, search, light/dark and the always-needed actions stay
-  /// pinned; the period and currency selectors scroll sideways instead of
-  /// overflowing the bar.
+  /// Phone layout: menu, period, currency, search, (lock), notifications and
+  /// profile, spread with equal gaps across the bar. Every item carries the
+  /// same small inset around what is drawn ([_phoneInset]), so the gaps you
+  /// see between them are equal too. Light/dark lives in the side menu.
   Widget _mobile(BuildContext context, DsColors c) {
-    return Row(
-      children: <Widget>[
-        // The logo's "DG" mark IS the menu button, in the logo's own colours:
-        // the brand stays in view on every page of a phone (the side menu that
-        // holds the logo is hidden there) without a second control beside the
-        // menu, so the period and currency chips keep their room.
-        _LogoMenuButton(onPressed: onOpenMenu),
-        const Expanded(
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: <Widget>[
-                // Month and year in one chip, so everything fits a phone
-                // without sliding.
-                _PeriodChip(),
-                SizedBox(width: DsSpacing.xs),
-                _CurrencyChip(),
-              ],
+    return Consumer(
+      builder: (BuildContext context, WidgetRef ref, Widget? _) {
+        final bool lock = ref.watch(
+            appLockProvider.select((AppLockState s) => s.config.enabled));
+        const EdgeInsets inset =
+            EdgeInsets.symmetric(horizontal: _phoneInset);
+        return IconButtonTheme(
+          // Icon buttons hold their glyph with the same inset as the chips.
+          data: IconButtonThemeData(
+            style: IconButton.styleFrom(
+              padding: const EdgeInsets.all(_phoneInset),
+              minimumSize: const Size(24 + 2 * _phoneInset, 40),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
           ),
-        ),
-        // As compact as the bell beside them, so the chips keep their room.
-        IconButtonTheme(
-          data: IconButtonThemeData(
-            style: IconButton.styleFrom(visualDensity: VisualDensity.compact),
-          ),
           child: Row(
-            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
+              // The logo's "DG" mark IS the menu button: the brand stays in
+              // view on every page of a phone.
+              _LogoMenuButton(onPressed: onOpenMenu),
+              // Same size as ever; only on a very narrow phone does it
+              // shrink, so the currency beside it is never cut.
+              const Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Padding(padding: inset, child: _PeriodChip()),
+                ),
+              ),
+              const Padding(padding: inset, child: _CurrencyChip()),
               IconButton(
                 onPressed: () => AppSearchDialog.show(context),
                 tooltip: AppLocalizations.of(context).searchHint,
                 icon: Icon(Icons.search_rounded, color: c.brand),
               ),
-              const ThemeToggleButton(),
-              const _LockNowButton(),
+              // Only when a PIN is set; otherwise no empty slot in the row.
+              if (lock) const _LockNowButton(),
+              const _NotificationsBell(),
+              const Padding(padding: inset, child: _ProfileChip()),
             ],
           ),
-        ),
-        const _NotificationsBell(),
-        const _ProfileChip(),
-      ],
+        );
+      },
     );
   }
 }
+
+/// The room around each item of the phone's top bar, inside its own box.
+const double _phoneInset = 6;
 
 /// The search shortcut as written on [platform]: "⌘ K" on a Mac,
 /// "Ctrl K" on Windows and Linux, none on phones and tablets.
@@ -787,7 +792,7 @@ class _NotificationsBellState extends ConsumerState<_NotificationsBell>
           behavior: HitTestBehavior.opaque,
           onTap: _toggle,
           child: Padding(
-            padding: const EdgeInsets.all(8),
+            padding: const EdgeInsets.all(_phoneInset),
             child: Stack(
               clipBehavior: Clip.none,
               children: <Widget>[

@@ -16,6 +16,7 @@ import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/features/billing/presentation/plan_brand_lockup.dart';
 import 'package:smartbudget/features/share/presentation/share_app_sheet.dart';
+import 'package:smartbudget/features/shell/brand_controls.dart';
 import 'package:smartbudget/features/shell/nav_destinations.dart';
 import 'package:smartbudget/features/shell/nav_seen.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
@@ -46,13 +47,19 @@ class NavSidebar extends StatelessWidget {
     final Widget body = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        // A smaller lockup leaves the room to the menu.
-        const Padding(
-          padding: EdgeInsets.symmetric(
+        // A smaller lockup leaves the room to the menu. In the phone's
+        // drawer the light/dark switch sits beside it (it left the top bar).
+        Padding(
+          padding: const EdgeInsets.symmetric(
             horizontal: DsSpacing.lg,
             vertical: DsSpacing.lg,
           ),
-          child: PlanBrandLockup(logoHeight: 40),
+          child: Row(
+            children: <Widget>[
+              const Expanded(child: PlanBrandLockup(logoHeight: 40)),
+              if (!floating) const ThemeToggleButton(),
+            ],
+          ),
         ),
         Divider(height: 1, color: c.border),
         Expanded(
