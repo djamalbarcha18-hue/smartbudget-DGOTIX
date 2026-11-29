@@ -423,7 +423,7 @@ class _ThemeStylePicker extends ConsumerWidget {
           if (mode != ThemeMode.dark) {
             ref.read(themeModeProvider.notifier).set(ThemeMode.dark);
           }
-        } else if (pro && mode == ThemeMode.dark) {
+        } else if (pro && mode != ThemeMode.light) {
           ref.read(themeModeProvider.notifier).set(ThemeMode.light);
         }
       });
