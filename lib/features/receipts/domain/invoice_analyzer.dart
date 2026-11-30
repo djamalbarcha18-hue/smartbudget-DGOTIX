@@ -21,7 +21,7 @@ abstract final class InvoiceAnalyzer {
     Set<String> knownCategories = const <String>{},
   }) {
     final ({String? code, double confidence, bool conflict}) cur =
-        _currency(_str(raw['cur']), _str(raw['sym']));
+        _currency(_str(raw['cur']), _str(raw['sym']), _str(raw['cc']));
     final int decimals = cur.code == null ? 2 : _decimalsOf(cur.code!);
 
     final List<Map<String, dynamic>> rawItems = _dropTranslationLines(<
@@ -321,7 +321,13 @@ abstract final class InvoiceAnalyzer {
 
     final double? paid = summary.paid?.value.abs();
     final double? due = summary.due?.value.abs();
-    if (total != null && paid != null && due != null && paid <= total) {
+    // "Amount due" that just repeats the total (printed before payment, as
+    // on US receipts) is not a balance left to pay.
+    if (total != null &&
+        paid != null &&
+        due != null &&
+        paid <= total &&
+        !_close(due, total, tol)) {
       if (!_close(total - paid, due, tol)) issues.add(InvoiceIssue.dueMismatch);
     }
 
@@ -418,8 +424,18 @@ abstract final class InvoiceAnalyzer {
     'EGP': 'EGP', 'ج.م': 'EGP', 'E£': 'EGP', 'LE': 'EGP',
   };
 
+  /// Currencies whose sign is a bare "$", by the country printing it.
+  static const Map<String, String> _dollarByCountry = <String, String>{
+    'US': 'USD', 'CA': 'CAD', 'AU': 'AUD', 'NZ': 'NZD', 'SG': 'SGD',
+    'HK': 'HKD', 'MX': 'MXN', 'TW': 'TWD', 'BS': 'BSD', 'BB': 'BBD',
+    'JM': 'JMD', 'TT': 'TTD', 'BZ': 'BZD', 'BN': 'BND', 'FJ': 'FJD',
+    'GY': 'GYD', 'LR': 'LRD', 'NA': 'NAD', 'SB': 'SBD', 'SR': 'SRD',
+    'EC': 'USD', 'SV': 'USD', 'PA': 'USD', 'PR': 'USD',
+    'AR': 'ARS', 'CL': 'CLP', 'CO': 'COP', 'UY': 'UYU',
+  };
+
   static ({String? code, double confidence, bool conflict}) _currency(
-      String? modelCode, String? sign) {
+      String? modelCode, String? sign, [String? country]) {
     final Set<String> known = <String>{
       for (final Currency c in Currencies.all) c.code,
     };
@@ -440,13 +456,25 @@ abstract final class InvoiceAnalyzer {
           : (code: fromSign, confidence: 0.6, conflict: true);
     }
     if (code != null) {
-      // "$" alone fits several dollars: trust the model's reading less.
+      // "$" alone fits several dollars: trusted when the store's country
+      // (address, state, phone) says which one, less otherwise.
+      final String? byCountry =
+          dollarOnly ? _dollarByCountry[country?.toUpperCase()] : null;
+      if (byCountry != null && byCountry == code) {
+        return (code: code, confidence: 0.95, conflict: false);
+      }
       return (code: code, confidence: dollarOnly ? 0.75 : 0.85, conflict: false);
     }
     if (fromSign != null) {
       return (code: fromSign, confidence: 0.85, conflict: false);
     }
-    if (dollarOnly) return (code: 'USD', confidence: 0.6, conflict: false);
+    if (dollarOnly) {
+      final String? byCountry = _dollarByCountry[country?.toUpperCase()];
+      if (byCountry != null) {
+        return (code: byCountry, confidence: 0.9, conflict: false);
+      }
+      return (code: 'USD', confidence: 0.6, conflict: false);
+    }
     return (code: null, confidence: 0, conflict: false);
   }
 

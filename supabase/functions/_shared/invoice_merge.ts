@@ -9,7 +9,7 @@
 export type Item = { n: string; q: string; u: string; t: string; c: number };
 export type Reading = Record<string, unknown> & { it?: Item[] };
 
-const HEADER = ["inv", "dt", "cur", "sym", "sup", "cus", "cat"];
+const HEADER = ["inv", "dt", "cur", "sym", "cc", "sup", "cus", "cat"];
 const TOTALS = ["sub", "dis", "tax", "tot", "paid", "due"];
 
 function text(v: unknown): string {
