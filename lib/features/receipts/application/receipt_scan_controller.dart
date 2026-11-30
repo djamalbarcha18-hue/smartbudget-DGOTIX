@@ -184,20 +184,28 @@ class ReceiptScanner {
       );
     } on ReceiptScanException catch (e) {
       // Read on the device when the cloud can't: no connection, the plan's
-      // cloud scans used up, or the service down.
+      // cloud scans used up, the service down or failing.
       if (const <ReceiptScanError>{
         ReceiptScanError.network,
         ReceiptScanError.quotaExceeded,
         ReceiptScanError.rateLimited,
         ReceiptScanError.backendUnavailable,
+        ReceiptScanError.providerError,
       }.contains(e.code)) {
         final ReceiptOcrEngine offline =
             _ref.read(offlineReceiptEngineProvider);
         if (offline.isAvailable) {
-          return (
-            await offline.recognize(image),
-            e.code == ReceiptScanError.quotaExceeded
-          );
+          try {
+            return (
+              await offline.recognize(image),
+              e.code == ReceiptScanError.quotaExceeded
+            );
+          } on ReceiptScanException {
+            // The device couldn't read it either: the user is told the
+            // real reason (scans used up, daily limit, no connection…),
+            // not "unreadable", which would send them retaking photos.
+            throw e;
+          }
         }
       }
       rethrow;

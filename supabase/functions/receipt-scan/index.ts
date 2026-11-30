@@ -51,6 +51,12 @@ import {
 // `gemini-flash-latest` is a stable alias that always tracks the newest Flash,
 // so it never 404s the way a pinned retired id (e.g. gemini-2.0-flash) does.
 const MODEL = Deno.env.get("GEMINI_MODEL") ?? "gemini-flash-latest";
+// When the main model is busy (503), retired (404), rate limited (429) or
+// answers nothing usable, the scan is read by this one instead, as the AI
+// assistant already does (supabase/functions/_shared/ai/gateway.ts).
+const FALLBACK_MODEL = Deno.env.get("GEMINI_FALLBACK_MODEL") ??
+  "gemini-flash-lite-latest";
+const MODELS = [...new Set([MODEL, FALLBACK_MODEL].filter((m) => m))];
 
 // Size limits, well above a receipt photo from the app (at most 1280 px
 // across, JPEG): one image, or three strips of a long receipt. Only image
@@ -504,9 +510,9 @@ async function readOneOnce(
   deadline: AbortSignal,
   partNote: string,
 ): Promise<{ data: Reading } | { error: string; status: number }> {
-  const call = (noThinking: boolean) =>
+  const call = (model: string, noThinking: boolean) =>
     fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
+      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
       {
         method: "POST",
         // The key goes in a header, never the URL (URLs end up in logs).
@@ -523,8 +529,9 @@ async function readOneOnce(
             responseSchema: SCHEMA_V2,
             temperature: 0,
             // About 150 lines of items per part (up to 3 parts a scan); the
-            // cap bounds the cost of an unusually long receipt.
-            maxOutputTokens: 4096,
+            // cap bounds the cost of an unusually long receipt. A model that
+            // must think gets room for that too, or its answer is cut off.
+            maxOutputTokens: noThinking ? 4096 : 8192,
             // Reading a receipt needs no reasoning: skipping the model's
             // "thinking" step is the biggest saving in waiting time.
             ...(noThinking ? { thinkingConfig: { thinkingBudget: 0 } } : {}),
@@ -534,29 +541,69 @@ async function readOneOnce(
       },
     );
 
-  let res = await call(true);
-  // A model that can't turn thinking off rejects the setting: ask again
-  // without it rather than failing the scan.
-  if (res.status === 400) {
-    const detail = await res.text();
-    if (/thinking/i.test(detail)) res = await call(false);
-    else return { error: "ocr_unavailable", status: 503 };
-  }
-  if (res.status === 401 || res.status === 403 || res.status === 400) {
-    return { error: "ocr_unavailable", status: 503 };
-  }
-  if (res.status === 429) return { error: "rate_limited", status: 429 };
-  if (!res.ok) return { error: "provider_error", status: 502 };
+  // The last problem met, returned when no model could read the image.
+  let failure: { error: string; status: number } = {
+    error: "provider_error",
+    status: 502,
+  };
+  for (const model of MODELS) {
+    let res = await call(model, true);
+    // A model that can't turn thinking off rejects the setting: ask again
+    // without it rather than failing the scan.
+    if (res.status === 400) {
+      const detail = await res.text();
+      if (/thinking/i.test(detail)) {
+        res = await call(model, false);
+      } else {
+        logProblem(model, 400, "bad_request");
+        // Our request or key: another model won't do better.
+        return { error: "ocr_unavailable", status: 503 };
+      }
+    }
+    if (res.status === 401 || res.status === 403 || res.status === 400) {
+      logProblem(model, res.status, "refused");
+      return { error: "ocr_unavailable", status: 503 };
+    }
+    if (!res.ok) {
+      // Busy (503), retired (404), rate limited (429), failing (5xx): the
+      // next model may well answer.
+      logProblem(model, res.status, "http");
+      await res.body?.cancel();
+      failure = res.status === 429
+        ? { error: "rate_limited", status: 429 }
+        : { error: "provider_error", status: 502 };
+      continue;
+    }
 
-  const out = await res.json();
-  const text: string | undefined =
-    out?.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (!text) return { error: "empty_response", status: 502 };
-  try {
-    return { data: JSON.parse(text) as Reading };
-  } catch {
-    return { error: "bad_json", status: 502 };
+    const out = await res.json();
+    const candidate = out?.candidates?.[0];
+    // The answer, without any "thought" parts a thinking model may add.
+    const text = (Array.isArray(candidate?.content?.parts)
+      ? (candidate.content.parts as Record<string, unknown>[])
+        .filter((p) => p?.thought !== true && typeof p?.text === "string")
+        .map((p) => p.text as string)
+        .join("")
+      : "").trim();
+    if (!text) {
+      logProblem(model, 200, `empty:${candidate?.finishReason ?? "none"}`);
+      failure = { error: "empty_response", status: 502 };
+      continue;
+    }
+    try {
+      return { data: JSON.parse(text) as Reading };
+    } catch {
+      // Usually an answer cut off at the length limit.
+      logProblem(model, 200, `bad_json:${candidate?.finishReason ?? "none"}`);
+      failure = { error: "bad_json", status: 502 };
+    }
   }
+  return failure;
+}
+
+/** One line in the function's logs per problem with the model (no image, no
+ * text, no account): what went wrong is then visible in the dashboard. */
+function logProblem(model: string, status: number, what: string): void {
+  console.warn(`receipt-scan model=${model} status=${status} ${what}`);
 }
 
 /** Hides anything shaped like a payment card number (Luhn-valid). */

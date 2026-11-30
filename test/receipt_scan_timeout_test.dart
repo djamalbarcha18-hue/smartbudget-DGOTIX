@@ -165,6 +165,36 @@ void main() {
       expect(r.cloudQuotaReached, isFalse);
     });
 
+    test('a failing cloud reader: the receipt is read on the device',
+        () async {
+      final ProviderContainer c = scanner(_Engine(() async =>
+          throw const ReceiptScanException(ReceiptScanError.providerError)));
+      addTearDown(c.dispose);
+      final ScannedReceipt r = await c
+          .read(receiptScannerProvider)
+          .scan(source: ImageSource.gallery);
+      expect(r.fromCloud, isFalse);
+      expect(r.invoice?.total, 9.5);
+    });
+
+    test('device reading fails too: the real reason is kept, not unreadable',
+        () async {
+      final ProviderContainer c = ProviderContainer(overrides: <Override>[
+        receiptScanEnabledProvider.overrideWithValue(true),
+        onlineReceiptEngineProvider.overrideWithValue(_Engine(() async =>
+            throw const ReceiptScanException(ReceiptScanError.rateLimited))),
+        offlineReceiptEngineProvider.overrideWithValue(_Engine(() async =>
+            throw const ReceiptScanException(ReceiptScanError.unreadable))),
+        receiptScannerProvider.overrideWith(
+            (Ref ref) => ReceiptScanner(ref, picker: _PickOne())),
+      ]);
+      addTearDown(c.dispose);
+      expect(
+          await errorOf(
+              c.read(receiptScannerProvider).scan(source: ImageSource.gallery)),
+          ReceiptScanError.rateLimited);
+    });
+
     test('without a device reader (web) the upgrade message is shown',
         () async {
       final ProviderContainer c = scanner(

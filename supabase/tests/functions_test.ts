@@ -163,6 +163,21 @@ const stuckBody = await stuck.json();
 const stuckUsed = db.tables.ocr_usage_monthly.find((x: any) => x.user_id === "u11")?.scans ?? 0;
 check("OCR: a stuck model answers 'timeout' and gives the scan back", stuck.status === 504 && stuckBody.error === "timeout" && stuckUsed === 0, stuck.status + " " + JSON.stringify(stuckBody) + " used=" + stuckUsed);
 
+// A busy (503) or retired (404) scanning model: the backup model reads the
+// receipt instead of the scan failing; nothing usable from both: an error.
+const scanAs = (u: string) => handlers["receipt-scan"](new Request("http://x/", { method: "POST", headers: { Authorization: "Bearer user-" + u }, body: JSON.stringify({ imageBase64: "AAAA", mimeType: "image/jpeg", v: 2 }) }));
+model.fail = { "gemini-flash-latest": 503 };
+model.asked = [];
+const busyScan = await scanAs("u12");
+const busyJson = await busyScan.json();
+check("OCR: a busy model falls back to the backup model", busyScan.status === 200 && busyJson.ok === true && busyJson.data?.tot === "9.50" && model.asked.join(",") === "gemini-flash-latest,gemini-flash-lite-latest", busyScan.status + " " + JSON.stringify(busyJson) + " asked=" + model.asked.join(","));
+model.fail = { "gemini-flash-latest": 404, "gemini-flash-lite-latest": 503 };
+const bothDown = await scanAs("u13");
+const bothJson = await bothDown.json();
+const bothUsed = db.tables.ocr_usage_monthly.find((x: any) => x.user_id === "u13")?.scans ?? 0;
+check("OCR: both models down: an error, and the scan is given back", bothDown.status === 502 && bothJson.error === "provider_error" && bothUsed === 0, bothDown.status + " " + JSON.stringify(bothJson) + " used=" + bothUsed);
+model.fail = {};
+
 const ask = (u: string) => handlers["ai-gateway"](new Request("http://x/", { method: "POST", headers: { Authorization: "Bearer user-" + u }, body: JSON.stringify({ prompt: "hi" }) }));
 model.calls = 0;
 const ai = await Promise.all(Array.from({ length: 12 }, () => ask("u8").then((x) => x.status)));
