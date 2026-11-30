@@ -21,6 +21,7 @@ import 'package:smartbudget/features/sync/application/sync_controller.dart';
 import 'package:smartbudget/features/transactions/data/fake_transaction_repository.dart';
 import 'package:smartbudget/features/transactions/domain/transaction.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notification_host.dart';
 
 /// Device storage that can be made to refuse writes: by throwing (a full
 /// browser storage) or by answering false (a write the phone didn't make).
@@ -159,6 +160,7 @@ void main() {
 
   group('on screen', () {
     Widget app(Widget child) => MaterialApp(
+          builder: (_, Widget? c) => AppNotificationHost(child: c!),
           locale: const Locale('ar'),
           localizationsDelegates: const <LocalizationsDelegate<Object>>[
             AppLocalizations.delegate,

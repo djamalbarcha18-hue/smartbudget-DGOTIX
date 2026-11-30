@@ -15,6 +15,7 @@ import 'package:smartbudget/features/quick_entry/data/speech_engine.dart';
 import 'package:smartbudget/features/quick_entry/domain/voice_locale.dart';
 import 'package:smartbudget/features/quick_entry/presentation/voice_input_button.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notification_host.dart';
 
 /// A microphone the test drives by hand.
 class _FakeEngine implements SpeechEngine {
@@ -80,6 +81,7 @@ Widget _host(_FakeEngine engine, List<String> heard,
         speechEngineProvider.overrideWithValue(engine),
       ],
       child: MaterialApp(
+        builder: (_, Widget? c) => AppNotificationHost(child: c!),
         locale: locale,
         localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
           ...AppLocalizations.localizationsDelegates,

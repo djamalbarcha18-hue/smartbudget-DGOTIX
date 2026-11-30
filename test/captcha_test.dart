@@ -17,6 +17,7 @@ import 'package:smartbudget/features/auth/presentation/forgot_password_page.dart
 import 'package:smartbudget/features/auth/presentation/login_page.dart';
 import 'package:smartbudget/features/auth/presentation/signup_page.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notification_host.dart';
 
 /// Records what reaches the auth backend.
 class RecordingAuth implements AuthRepository {
@@ -93,6 +94,7 @@ Future<RecordingAuth> pump(WidgetTester tester, Widget page, CaptchaSolver solve
       captchaSolverProvider.overrideWithValue(solver),
     ],
     child: MaterialApp(
+      builder: (_, Widget? c) => AppNotificationHost(child: c!),
       theme: ThemeData(
         brightness: Brightness.dark,
         extensions: const <ThemeExtension<dynamic>>[DsColors.dark, DsGlass.dark],

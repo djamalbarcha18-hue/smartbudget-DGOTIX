@@ -40,9 +40,14 @@ class NotifyPalette {
           dark ? const Color(0xFF8DBAF5) : const Color(0xFF3A7BD5),
       };
 
+  /// The theme's colours (the classic set when a screen has none).
+  static DsColors _colors(BuildContext context, bool dark) =>
+      Theme.of(context).extension<DsColors>() ??
+      (dark ? DsColors.dark : DsColors.light);
+
   static NotifyPalette of(BuildContext context, NotifyType type) {
-    final DsColors c = context.dsColors;
     final bool dark = Theme.of(context).brightness == Brightness.dark;
+    final DsColors c = _colors(context, dark);
     final Color accent = _accent(type, dark);
     final Color base = dark ? c.surface : c.bgElevated;
     return NotifyPalette(
@@ -80,7 +85,8 @@ class AppNotificationCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final NotifyPalette p = NotifyPalette.of(context, notification.type);
-    final DsColors c = context.dsColors;
+    final DsColors c = NotifyPalette._colors(
+        context, Theme.of(context).brightness == Brightness.dark);
     final TextTheme t = Theme.of(context).textTheme;
     final MaterialLocalizations ml = MaterialLocalizations.of(context);
     final NotifyAction? action = notification.action;

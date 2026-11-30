@@ -106,11 +106,11 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           hasDeviceOnlyData(await SharedPreferences.getInstance(), _email.text);
       if (!mounted) return;
       _upsetFor(wrongLogin ? OwlMood.angry : OwlMood.confused);
-      final GoRouter router = GoRouter.of(context);
+      final GoRouter? router = GoRouter.maybeOf(context);
       AppNotify.error(
         deviceOnly ? l.authDeviceAccountHint : authFailureMessage(error, l),
         duration: Duration(seconds: wrongLogin ? 10 : 4),
-        action: wrongLogin
+        action: wrongLogin && router != null
             ? NotifyAction(
                 label: l.authCreateAccountAction,
                 onPressed: () => router.go('/signup'),

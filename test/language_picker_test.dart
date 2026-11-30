@@ -12,6 +12,7 @@ import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_glass.dart';
 import 'package:smartbudget/features/settings/presentation/language_picker.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notification_host.dart';
 
 void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
@@ -54,7 +55,7 @@ void main() {
             DsGlass.light,
           ]),
           builder: (BuildContext context, Widget? child) =>
-              LanguageSwitchCurtain(child: child!),
+              LanguageSwitchCurtain(child: AppNotificationHost(child: child!)),
           home: const Scaffold(
             body: Padding(
               padding: EdgeInsets.all(16),

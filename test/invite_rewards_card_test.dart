@@ -10,6 +10,7 @@ import 'package:smartbudget/features/referrals/data/referral_service.dart';
 import 'package:smartbudget/features/referrals/domain/referral_reward.dart';
 import 'package:smartbudget/features/referrals/presentation/invite_rewards_card.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notification_host.dart';
 
 class _Service implements ReferralService {
   final List<ReferralReward> chosen = <ReferralReward>[];
@@ -54,6 +55,7 @@ Future<_Service> _pump(WidgetTester tester,
       welcomeGiftProvider.overrideWith((_) async => gift),
     ],
     child: MaterialApp(
+      builder: (_, Widget? c) => AppNotificationHost(child: c!),
       theme: DsTheme.dark(),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
