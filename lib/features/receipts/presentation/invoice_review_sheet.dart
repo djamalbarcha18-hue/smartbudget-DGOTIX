@@ -31,6 +31,7 @@ class InvoiceReviewSheet extends StatefulWidget {
     this.walletCurrency,
     this.offline = false,
     this.cloudQuotaReached = false,
+    this.cloudProOnly = false,
     this.onUpgrade,
   });
 
@@ -39,6 +40,10 @@ class InvoiceReviewSheet extends StatefulWidget {
   /// Read on the device because this month's cloud scans are used up; the
   /// notice then offers [onUpgrade].
   final bool cloudQuotaReached;
+
+  /// The user is on FREE, where cloud scans are a Pro feature (read on the
+  /// phone because of the plan, not a used-up allowance).
+  final bool cloudProOnly;
   final VoidCallback? onUpgrade;
 
   /// Read on the device (no network): worth checking the figures.
@@ -59,6 +64,7 @@ class InvoiceReviewSheet extends StatefulWidget {
     String? walletCurrency,
     bool offline = false,
     bool cloudQuotaReached = false,
+    bool cloudProOnly = false,
     VoidCallback? onUpgrade,
   }) {
     // Figures on the screen behind stay hidden while the entry is open.
@@ -75,6 +81,7 @@ class InvoiceReviewSheet extends StatefulWidget {
           walletCurrency: walletCurrency,
           offline: offline,
           cloudQuotaReached: cloudQuotaReached,
+          cloudProOnly: cloudProOnly,
           onUpgrade: onUpgrade,
         ),
       ),
@@ -155,9 +162,13 @@ class _InvoiceReviewSheetState extends State<InvoiceReviewSheet> {
                       _timingLine(c, l, t),
                       if (widget.cloudQuotaReached)
                         _Notice(
-                          text: AppEnv.storeFreeMode
-                              ? l.invoiceCloudQuotaUsedStore
-                              : l.invoiceCloudQuotaUsed,
+                          text: widget.cloudProOnly
+                              ? (AppEnv.storeFreeMode
+                                  ? l.invoiceCloudProOnlyStore
+                                  : l.invoiceCloudProOnly)
+                              : (AppEnv.storeFreeMode
+                                  ? l.invoiceCloudQuotaUsedStore
+                                  : l.invoiceCloudQuotaUsed),
                           icon: Icons.workspace_premium_outlined,
                           color: c.brand,
                           action: widget.onUpgrade == null || AppEnv.storeFreeMode

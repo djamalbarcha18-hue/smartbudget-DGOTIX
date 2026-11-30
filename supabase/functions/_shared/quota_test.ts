@@ -32,6 +32,8 @@ Deno.test("paying beats everything; age and confirmation decide the rest", () =>
 Deno.test("a new account gets at most the new-account allowance", () => {
   expect(allowanceFor(AI_QUOTA.pro, "ai", "new"), { limit: 10, window: "monthly" }, "pro ai");
   expect(allowanceFor(OCR_QUOTA.pro, "ocr", "new"), { limit: 5, window: "monthly" }, "pro ocr");
+  // Cloud scans are PRO (and the trial's); FREE reads on the phone.
+  expect(OCR_QUOTA.free, { limit: 0, window: "monthly" }, "free ocr");
   expect(allowanceFor(AI_QUOTA.free, "ai", "new"), AI_QUOTA.free, "free stays lower");
   expect(allowanceFor(AI_QUOTA.pro, "ai", "established"), AI_QUOTA.pro, "established");
   expect(allowanceFor(AI_QUOTA.pro, "ai", "paid"), AI_QUOTA.pro, "paid");

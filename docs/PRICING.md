@@ -102,13 +102,14 @@ and is metered **server-side**:
 
 | | FREE | PRO |
 |---|---|---|
-| Cloud OCR scans | **2 / month** | **50 / month** |
+| Cloud OCR scans | **— (Pro; 5 in the 14-day trial)** | **50 / month** |
 | On-device OCR | ∞ | ∞ |
 
 Same policy as AI: exceeding cloud OCR → **Upgrade** CTA. On a phone the
 receipt is still read on the device, and the review offers the upgrade; on the
-web (no on-device reader) the scan answers with the Upgrade message. FREE's 2
-scans refill each calendar month (UTC).
+web (no on-device reader) the scan answers with the Upgrade message. Since 2026-11-30 FREE has
+no cloud scans (owner's decision: try them in the 14-day PRO trial); the
+secret FREE_OCR_SCANS turns a monthly free allowance back on.
 
 The `receipt-scan` function serves every scan with DGOTIX's **server** Gemini
 key and meters it against the plan quota (counting only successful
@@ -193,7 +194,7 @@ The catalog is the source of truth; this is the intended shape:
 | Silver, platinum, palladium (holdings and prices) | — (no reward opens it) | ✅ |
 | Metal price alerts, value history, recording a sale | — | ✅ |
 | Projects and investment portfolio | — | ✅ |
-| Cloud receipt OCR | 2 / mo | 50 / mo |
+| Cloud receipt OCR | — (trial: 5) | 50 / mo |
 | DGOTIX AI assistant | 2 lifetime | 80 / mo |
 | Priority support | — | ✅ |
 
