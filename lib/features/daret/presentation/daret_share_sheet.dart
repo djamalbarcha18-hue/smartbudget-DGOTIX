@@ -18,6 +18,7 @@ import 'package:smartbudget/features/referrals/application/referrals_controller.
 import 'package:smartbudget/features/share/data/native_share.dart';
 import 'package:smartbudget/features/share/domain/share_qr.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 /// Sending a daret to its members: a link each of them opens to get their own
 /// copy, and the schedule as a picture for those who only want to look.
@@ -46,10 +47,9 @@ class _DaretShareSheetState extends ConsumerState<DaretShareSheet> {
   String get _link => DaretLink.link(ShareQr.appUrl(), widget.daret,
       inviteCode: ref.read(referralCodeProvider).valueOrNull);
 
-  void _say(String message) {
+  void _say(String message, {NotifyType type = NotifyType.success}) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(message)));
+    AppNotify.show(message, type: type);
   }
 
   Future<void> _copyLink(AppLocalizations l) async {
@@ -82,7 +82,7 @@ class _DaretShareSheetState extends ConsumerState<DaretShareSheet> {
         bytes = null;
       }
       if (bytes == null) {
-        _say(l.shareImageFailed);
+        _say(l.shareImageFailed, type: NotifyType.error);
         return;
       }
       final String caption =

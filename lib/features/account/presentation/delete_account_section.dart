@@ -8,6 +8,7 @@ import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/features/account/application/account_deletion.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 /// Settings → Account: delete the account and its data (after typing a
 /// confirmation word, so it can't happen by accident).
@@ -44,7 +45,6 @@ class DeleteAccountSection extends ConsumerWidget {
 
   Future<void> _confirm(BuildContext context, WidgetRef ref) async {
     final AppLocalizations l = AppLocalizations.of(context);
-    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     final bool? ok = await showDialog<bool>(
       context: context,
       builder: (_) => const _ConfirmDialog(),
@@ -54,25 +54,27 @@ class DeleteAccountSection extends ConsumerWidget {
         await ref.read(accountDeletionProvider).deleteAccount();
     if (r == AccountDeletionResult.reauthRequired) {
       // Signing out leads to the sign-in screen; the data stays on the device.
-      // The notifier is read now: the snackbar outlives this widget.
+      // The notifier is read now: the notification outlives this widget.
       final AuthController auth = ref.read(authControllerProvider.notifier);
-      messenger.showSnackBar(SnackBar(
-        content: Text(l.deleteAccountReauth),
+      AppNotify.warning(
+        l.deleteAccountReauth,
         duration: const Duration(seconds: 8),
-        action: SnackBarAction(
+        action: NotifyAction(
           label: l.authSignOut,
           onPressed: () => auth.signOut(),
         ),
-      ));
+      );
       return;
     }
-    final String? msg = switch (r) {
-      AccountDeletionResult.deleted => null,
-      AccountDeletionResult.activeSubscription => l.deleteAccountActiveSub,
-      AccountDeletionResult.reauthRequired => null,
-      AccountDeletionResult.failed => l.deleteAccountFailed,
-    };
-    if (msg != null) messenger.showSnackBar(SnackBar(content: Text(msg)));
+    switch (r) {
+      case AccountDeletionResult.activeSubscription:
+        AppNotify.warning(l.deleteAccountActiveSub);
+      case AccountDeletionResult.failed:
+        AppNotify.error(l.deleteAccountFailed);
+      case AccountDeletionResult.deleted:
+      case AccountDeletionResult.reauthRequired:
+        break;
+    }
   }
 }
 

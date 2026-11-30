@@ -27,6 +27,7 @@ import 'package:smartbudget/core/l10n/app_lang_context.dart';
 import 'package:smartbudget/design_system/components/ds_skeleton.dart';
 import 'package:smartbudget/features/sync/presentation/page_skeleton.dart';
 import 'package:smartbudget/features/subscriptions/presentation/subscriptions_tab.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 /// "Subscriptions & recurring": subscriptions to be reminded of before they
 /// are charged, and the recurring transactions (salary, rent…). One menu item
@@ -454,7 +455,6 @@ class _ConfirmAmountDialogState extends ConsumerState<_ConfirmAmountDialog> {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _saving = true);
     final AppLocalizations l = AppLocalizations.of(context);
-    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     final RecurringRule rule = widget.pending.rule;
     final double amount =
         AmountInput.parse(_amount.text) ?? 0;
@@ -465,7 +465,7 @@ class _ConfirmAmountDialogState extends ConsumerState<_ConfirmAmountDialog> {
         );
     if (!mounted) return;
     Navigator.of(context).pop();
-    messenger.showSnackBar(SnackBar(content: Text(l.recurringConfirmed)));
+    AppNotify.success(l.recurringConfirmed);
   }
 
   @override

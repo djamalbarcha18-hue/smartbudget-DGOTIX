@@ -28,6 +28,7 @@ import 'package:smartbudget/features/wallets/application/wallets_controller.dart
 import 'package:smartbudget/features/wallets/domain/wallet.dart';
 import 'package:smartbudget/features/wallets/presentation/wallet_text.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 /// Adds many transactions at once from an Excel or CSV file: a bank
 /// statement, or a list exported from another app (or from SmartBudget).
@@ -131,7 +132,6 @@ class _StatementImportPageState extends ConsumerState<StatementImportPage> {
 
   Future<void> _add(List<(StatementRow, String)> rows) async {
     final AppLocalizations l = AppLocalizations.of(context);
-    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     final GoRouter router = GoRouter.of(context);
     setState(() => _busy = true);
     final String base = ref.read(baseCurrencyProvider);
@@ -160,14 +160,14 @@ class _StatementImportPageState extends ConsumerState<StatementImportPage> {
     final int added = await repo.importMany(txns);
     if (!mounted) return;
     setState(() => _busy = false);
-    messenger.showSnackBar(SnackBar(
-      content: Text(l.quickAdded(added)),
-      action: SnackBarAction(
+    AppNotify.success(
+      l.quickAdded(added),
+      action: NotifyAction(
         label: l.quickUndo,
         onPressed: () =>
             repo.deleteMany(txns.map((Transaction t) => t.id).toList()),
       ),
-    ));
+    );
     router.go('/transactions');
   }
 

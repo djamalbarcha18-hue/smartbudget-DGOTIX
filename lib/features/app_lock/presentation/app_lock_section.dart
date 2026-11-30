@@ -13,13 +13,12 @@ import 'package:smartbudget/features/app_lock/presentation/recovery_code_view.da
 import 'package:smartbudget/features/auth/application/auth_controller.dart';
 import 'package:smartbudget/features/backup/application/backup_status_controller.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 /// Settings → App lock.
 class AppLockSection extends ConsumerWidget {
   const AppLockSection({super.key});
 
-  void _say(BuildContext context, String msg) =>
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -46,7 +45,7 @@ class AppLockSection extends ConsumerWidget {
               if (pin == null) return;
               final String code = await ctrl.enable(pin);
               if (context.mounted) await RecoveryCodeSheet.show(context, code);
-              if (context.mounted) _say(context, l.pinSaved);
+              if (context.mounted) AppNotify.success(l.pinSaved);
             },
           ),
         ],
@@ -145,8 +144,9 @@ class AppLockSection extends ConsumerWidget {
                               'SmartBudget';
                       final bool ok = await ctrl.enableDeviceUnlock(name);
                       if (context.mounted) {
-                        _say(context,
-                            ok ? l.lockDeviceOn : l.lockDeviceSetupFailed);
+                        ok
+                            ? AppNotify.success(l.lockDeviceOn)
+                            : AppNotify.error(l.lockDeviceSetupFailed);
                       }
                     },
             ),
@@ -188,7 +188,7 @@ class AppLockSection extends ConsumerWidget {
                     await PinSetupSheet.show(context, PinSheetMode.change);
                 if (pin == null) return;
                 await ctrl.setPin(pin);
-                if (context.mounted) _say(context, l.pinSaved);
+                if (context.mounted) AppNotify.success(l.pinSaved);
               },
             ),
             DsButton(
@@ -200,7 +200,7 @@ class AppLockSection extends ConsumerWidget {
                     await PinSetupSheet.show(context, PinSheetMode.verify);
                 if (ok == null) return;
                 await ctrl.disable();
-                if (context.mounted) _say(context, l.lockDisabledMsg);
+                if (context.mounted) AppNotify.info(l.lockDisabledMsg);
               },
             ),
           ],

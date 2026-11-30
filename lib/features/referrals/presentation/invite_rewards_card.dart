@@ -27,6 +27,7 @@ import 'package:smartbudget/features/referrals/domain/reward_journey.dart';
 import 'package:smartbudget/features/share/presentation/share_app_sheet.dart';
 import 'package:smartbudget/features/share/domain/share_qr.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 class InviteRewardsCard extends ConsumerWidget {
   const InviteRewardsCard({super.key});
@@ -119,7 +120,6 @@ class _RewardJourneySectionState extends ConsumerState<RewardJourneySection> {
     if (_busy) return;
     setState(() => _busy = true);
     final AppLocalizations l = AppLocalizations.of(context);
-    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     final NavigatorState nav = Navigator.of(context);
     final bool ok = await chooseReward(ref, r);
     if (!mounted) return;
@@ -127,8 +127,8 @@ class _RewardJourneySectionState extends ConsumerState<RewardJourneySection> {
     if (ok) {
       await showRewardCelebration(nav.context, rewardName(l, r));
     } else {
-      // Snackbars sit behind a sheet: say it where the person is looking.
-      messenger.showSnackBar(SnackBar(content: Text(l.journeyPickFailed)));
+      // In-app notifications show above sheets and dialogs too.
+      AppNotify.error(l.journeyPickFailed);
     }
   }
 
@@ -597,8 +597,7 @@ class _LinkRow extends StatelessWidget {
           onPressed: () async {
             await Clipboard.setData(ClipboardData(text: link));
             if (!context.mounted) return;
-            ScaffoldMessenger.of(context)
-                .showSnackBar(SnackBar(content: Text(l.inviteCopied)));
+            AppNotify.success(l.inviteCopied);
           },
         ),
       ],

@@ -17,6 +17,7 @@ import 'package:smartbudget/features/sadaqah/domain/sadaqah_commitment.dart';
 import 'package:smartbudget/features/sadaqah/presentation/sadaqah_promo_card.dart';
 import 'package:smartbudget/features/sadaqah/presentation/sadaqah_text.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 /// Sadaqah Planner (Giving Planner when the Islamic features are hidden):
 /// regular gifts, weekly or monthly, with an optional private reminder.
@@ -51,15 +52,13 @@ class _SadaqahPageState extends ConsumerState<SadaqahPage> {
     final String? txn = await ctrl.markDone(c);
     if (!mounted) return;
     final AppLocalizations l = AppLocalizations.of(context);
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(
-        content: Text(s.doneFor(c.frequency)),
-        action: SnackBarAction(
-          label: l.sadaqahUndo,
-          onPressed: () => ctrl.undoDone(c, txn),
-        ),
-      ));
+    AppNotify.success(
+      s.doneFor(c.frequency),
+      action: NotifyAction(
+        label: l.sadaqahUndo,
+        onPressed: () => ctrl.undoDone(c, txn),
+      ),
+    );
   }
 
   Future<void> _delete(SadaqahCommitment c, SadaqahText s) async {

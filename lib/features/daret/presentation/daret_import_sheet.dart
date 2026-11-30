@@ -13,6 +13,7 @@ import 'package:smartbudget/features/daret/domain/daret.dart';
 import 'package:smartbudget/features/daret/domain/daret_link.dart';
 import 'package:smartbudget/features/daret/presentation/daret_schedule.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 /// A daret someone shared, offered to the member who opened the link: they
 /// say which name is theirs and get their own copy to track.
@@ -46,7 +47,6 @@ class _DaretImportSheetState extends ConsumerState<DaretImportSheet> {
     final int? me = _me;
     if (me == null || _saving) return;
     final AppLocalizations l = AppLocalizations.of(context);
-    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     final NavigatorState navigator = Navigator.of(context);
     // The same limit on how many darets as adding one by hand. Refused: the
     // offer stays for later (an upgrade, or a daret that ends). The size of
@@ -65,8 +65,7 @@ class _DaretImportSheetState extends ConsumerState<DaretImportSheet> {
     await ref.read(daretActionsProvider).save(mine);
     await DaretPending.clear();
     navigator.maybePop();
-    messenger.showSnackBar(SnackBar(
-        content: Text(l.daretImportDone(daretYmd(DaretMath.myTurn(mine))))));
+    AppNotify.success(l.daretImportDone(daretYmd(DaretMath.myTurn(mine))));
   }
 
   @override

@@ -16,6 +16,7 @@ import 'package:smartbudget/features/auth/presentation/widgets/password_requirem
 import 'package:smartbudget/features/auth/presentation/captcha/captcha.dart';
 import 'package:smartbudget/features/auth/presentation/widgets/google_sign_in_button.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 class SignupPage extends ConsumerStatefulWidget {
   const SignupPage({super.key});
@@ -53,17 +54,16 @@ class _SignupPageState extends ConsumerState<SignupPage> {
                 captchaToken: captcha,
               );
       if (!signedIn && mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        // A longer message (the address to check): stays longer.
+        AppNotify.info(
+          l.authConfirmEmailSent(_email.text.trim()),
           duration: const Duration(seconds: 10),
-          content: Text(l.authConfirmEmailSent(_email.text.trim())),
-        ));
+        );
         context.go('/login');
       }
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(authFailureMessage(error, l))),
-      );
+      AppNotify.error(authFailureMessage(error, l));
     } finally {
       if (mounted) setState(() => _loading = false);
     }

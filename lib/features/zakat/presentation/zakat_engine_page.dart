@@ -36,6 +36,7 @@ import 'package:smartbudget/features/zakat/domain/zakat_assembler.dart';
 import 'package:smartbudget/features/zakat/presentation/zakat_page.dart';
 import 'package:smartbudget/features/zakat/presentation/zakat_pattern.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 /// The zakat screen: the country engine where the user's market has a
 /// profile (Algeria today), the earlier calculator everywhere else.
@@ -147,11 +148,10 @@ class _ZakatEnginePageState extends ConsumerState<ZakatEnginePage> {
 
   Future<void> _confirm() async {
     final AppLocalizations l = AppLocalizations.of(context);
-    final ScaffoldMessengerState? m = ScaffoldMessenger.maybeOf(context);
     final ZakatRecord? r =
         await ref.read(zakatHistoryProvider.notifier).confirm();
     if (r != null) {
-      m?.showSnackBar(SnackBar(content: Text(l.zkConfirmed)));
+      AppNotify.success(l.zkConfirmed);
     }
   }
 

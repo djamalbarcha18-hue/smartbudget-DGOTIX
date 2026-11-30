@@ -32,6 +32,7 @@ import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
 import 'package:smartbudget/features/billing/domain/feature_gate.dart';
 import 'package:smartbudget/features/billing/domain/plan.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 /// "Ask DGOTIX AI" — a lightweight chat that sends the user's question (plus a
 /// compact real-data context) to the DGOTIX AI gateway, which answers within the
@@ -498,8 +499,6 @@ class _Bubble extends ConsumerWidget {
 
   Future<void> _report(BuildContext context, WidgetRef ref) async {
     final AppLocalizations l = AppLocalizations.of(context);
-    final ScaffoldMessengerState? messenger =
-        ScaffoldMessenger.maybeOf(context);
     final (AiReportReason, String)? r =
         await showDialog<(AiReportReason, String)>(
       context: context,
@@ -510,8 +509,9 @@ class _Bubble extends ConsumerWidget {
         .read(aiReportServiceProvider)
         .send(reason: r.$1, answer: msg.text, note: r.$2);
     ref.read(chatMessagesProvider.notifier).remove(msg);
-    messenger?.showSnackBar(
-        SnackBar(content: Text(sent ? l.aiReportThanks : l.aiReportFailed)));
+    sent
+        ? AppNotify.success(l.aiReportThanks)
+        : AppNotify.error(l.aiReportFailed);
   }
 
   @override
@@ -562,13 +562,11 @@ class _Bubble extends ConsumerWidget {
                           icon: Icon(Icons.copy_rounded,
                               size: 16, color: c.textFaint),
                           onPressed: () async {
-                            final ScaffoldMessengerState? m =
-                                ScaffoldMessenger.maybeOf(context);
                             final String done =
                                 AppLocalizations.of(context).askAiCopied;
                             await Clipboard.setData(
                                 ClipboardData(text: msg.text));
-                            m?.showSnackBar(SnackBar(content: Text(done)));
+                            AppNotify.success(done);
                           },
                         ),
                       ],

@@ -9,6 +9,7 @@ import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/features/quick_entry/data/speech_engine.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 /// The microphone beside the quick entry field: speak an entry instead of
 /// typing it ("قهوة 200").
@@ -172,14 +173,16 @@ class _VoiceInputButtonState extends ConsumerState<VoiceInputButton>
       _gone =
           failure == VoiceFailure.unavailable || failure == VoiceFailure.denied;
     });
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(switch (failure) {
-        VoiceFailure.unavailable => l.voiceFailedUnavailable,
-        VoiceFailure.denied => l.voiceFailedDenied,
-        VoiceFailure.noSpeech => l.voiceFailedNoSpeech,
-        VoiceFailure.failed => l.voiceFailedError,
-      }),
-    ));
+    switch (failure) {
+      case VoiceFailure.unavailable:
+        AppNotify.warning(l.voiceFailedUnavailable);
+      case VoiceFailure.denied:
+        AppNotify.warning(l.voiceFailedDenied);
+      case VoiceFailure.noSpeech:
+        AppNotify.info(l.voiceFailedNoSpeech);
+      case VoiceFailure.failed:
+        AppNotify.error(l.voiceFailedError);
+    }
   }
 
   @override

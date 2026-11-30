@@ -31,6 +31,7 @@ import 'package:smartbudget/features/trips/presentation/trip_share_page.dart';
 import 'package:smartbudget/features/trips/presentation/trip_text.dart';
 import 'package:smartbudget/features/trips/presentation/trip_widgets.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 /// The home screen's trip card: the trip closest in time, in one of three
 /// states set by its dates (planning, under way, summary ready). With no such
@@ -217,10 +218,8 @@ class TripHomeCard extends ConsumerWidget {
             c.read(goalsProvider).valueOrNull?.length ?? 0)) {
       return;
     }
-    final ScaffoldMessengerState? messenger =
-        ScaffoldMessenger.maybeOf(context);
     await ref.read(tripActionsProvider).startSaving(trip);
-    messenger?.showSnackBar(SnackBar(content: Text(l.tripGoalCreated)));
+    AppNotify.success(l.tripGoalCreated);
   }
 
   // ---- Under way ----------------------------------------------------------

@@ -10,6 +10,7 @@ import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 /// Help & Support — contact channel, legal resources, and an FAQ.
 ///
@@ -119,10 +120,7 @@ class SupportPage extends StatelessWidget {
                               await Clipboard.setData(
                                   ClipboardData(text: email));
                               if (context.mounted) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                      content: Text(l.supportEmailCopied)),
-                                );
+                                AppNotify.success(l.supportEmailCopied);
                               }
                             },
                             icon: Icon(Icons.copy_outlined,
