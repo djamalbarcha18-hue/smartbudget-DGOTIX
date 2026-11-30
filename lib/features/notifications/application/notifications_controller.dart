@@ -145,13 +145,25 @@ class SeenNotificationsController extends Notifier<Set<String>?> {
     } catch (_) {
       // Unavailable storage ⇒ everything counts as new.
     }
-    state = seen;
+    // A choice made before loading finished (mark read) wins.
+    state ??= seen;
+  }
+
+  /// Marks one notification as read (opened from the bell), keeping only ids
+  /// still [active] so the stored list never grows.
+  Future<void> markRead(String id, Iterable<String> active) {
+    final Set<String> keep = active.toSet();
+    return _store(<String>{
+      ...?state?.where(keep.contains),
+      if (keep.contains(id)) id,
+    });
   }
 
   /// Marks exactly [ids] (the notifications currently shown) as seen. Ids no
   /// longer active are dropped, so a problem that returns later is new again.
-  Future<void> markSeen(Iterable<String> ids) async {
-    final Set<String> next = ids.toSet();
+  Future<void> markSeen(Iterable<String> ids) => _store(ids.toSet());
+
+  Future<void> _store(Set<String> next) async {
     state = next;
     try {
       final SharedPreferences p = await SharedPreferences.getInstance();
