@@ -32,6 +32,7 @@ import 'package:smartbudget/features/transactions/domain/transaction.dart';
 import 'package:smartbudget/features/wallets/application/wallets_controller.dart';
 import 'package:smartbudget/features/wallets/domain/wallet.dart';
 import 'package:smartbudget/features/zakat/application/zakat_history_controller.dart';
+import 'package:smartbudget/core/settings/islamic_features.dart';
 
 export 'package:smartbudget/features/assistant/domain/ai_conversation.dart'
     show ChatMessage;
@@ -249,6 +250,7 @@ final aiContextProvider = Provider<String>((ref) {
     recurringDueCount: dueCount,
     recurringDueTotal: m(Money(dueTotal, currency)),
     zakatDue: zakat.obligatory ? m(zakat.due) : null,
+    includeZakat: ref.watch(islamicFeaturesProvider),
     healthScore: health.hasData ? health.score.round() : null,
     healthStatus: health.hasData ? health.status.name : null,
     healthConfidence: health.hasData ? health.confidence.round() : null,
