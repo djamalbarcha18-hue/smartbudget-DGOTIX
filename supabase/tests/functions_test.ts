@@ -176,6 +176,10 @@ const bothDown = await scanAs("u13");
 const bothJson = await bothDown.json();
 const bothUsed = db.tables.ocr_usage_monthly.find((x: any) => x.user_id === "u13")?.scans ?? 0;
 check("OCR: both models down: an error, and the scan is given back", bothDown.status === 502 && bothJson.error === "provider_error" && bothUsed === 0, bothDown.status + " " + JSON.stringify(bothJson) + " used=" + bothUsed);
+model.fail = { "gemini-flash-latest": 401 };
+const refused = await scanAs("u14");
+const refusedJson = await refused.json();
+check("OCR: a refused key says why (reason code), without trying the backup", refused.status === 503 && refusedJson.error === "ocr_unavailable" && refusedJson.reason === "model_401", refused.status + " " + JSON.stringify(refusedJson));
 model.fail = {};
 
 const ask = (u: string) => handlers["ai-gateway"](new Request("http://x/", { method: "POST", headers: { Authorization: "Bearer user-" + u }, body: JSON.stringify({ prompt: "hi" }) }));

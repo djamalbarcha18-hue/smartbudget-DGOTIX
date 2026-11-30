@@ -44,10 +44,15 @@ enum ReceiptScanError {
 }
 
 class ReceiptScanException implements Exception {
-  const ReceiptScanException(this.code, {this.status});
+  const ReceiptScanException(this.code, {this.status, this.detail});
   final ReceiptScanError code;
   final int? status;
 
+  /// The server's short code for an unavailable scanner (e.g. "model_400",
+  /// "limit_pool"), shown next to the message to tell causes apart.
+  final String? detail;
+
   @override
-  String toString() => 'ReceiptScanException($code, status: $status)';
+  String toString() =>
+      'ReceiptScanException($code, status: $status, detail: $detail)';
 }

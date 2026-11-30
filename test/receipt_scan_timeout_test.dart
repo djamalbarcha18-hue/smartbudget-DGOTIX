@@ -103,6 +103,24 @@ void main() {
       expect(await errorOf(engine.recognize(photo)), ReceiptScanError.network);
     });
 
+    test('an unavailable scanner carries its cause code', () async {
+      final GeminiOnlineEngine engine = GeminiOnlineEngine(
+        invoke: (_) async => throw const FunctionException(
+            status: 503,
+            details: <String, dynamic>{
+              'error': 'ocr_unavailable',
+              'reason': 'model_400'
+            }),
+      );
+      try {
+        await engine.recognize(photo);
+        fail('should throw');
+      } on ReceiptScanException catch (e) {
+        expect(e.code, ReceiptScanError.backendUnavailable);
+        expect(e.detail, 'model_400');
+      }
+    });
+
     test("the plan's scans used up asks to upgrade; the day's cap says later",
         () async {
       GeminiOnlineEngine answering(Map<String, dynamic> details) =>

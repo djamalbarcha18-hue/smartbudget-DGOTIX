@@ -168,8 +168,11 @@ class _ReceiptScanButtonState extends ConsumerState<ReceiptScanButton> {
       if (e.code == ReceiptScanError.cancelled) return;
       // A quota wall is upgrade-only (never "use your own key").
       final bool quota = e.code == ReceiptScanError.quotaExceeded;
+      // The scanner unavailable: its short cause code too (e.g. "model_400"),
+      // so it can be reported and fixed.
+      final String? code = e.detail;
       AppNotify.show(
-        _messageFor(e.code, l),
+        code == null ? _messageFor(e.code, l) : '${_messageFor(e.code, l)} ($code)',
         type: quota ? NotifyType.warning : NotifyType.error,
         action: quota
             ? NotifyAction(
