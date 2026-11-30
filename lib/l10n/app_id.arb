@@ -1143,6 +1143,7 @@
   "notifTabUnread": "Belum dibaca",
   "notifGroupUrgent": "Mendesak",
   "notifGroupWarning": "Peringatan",
+  "notifGroupPayments": "Langganan & pembayaran",
   "notifGroupInfo": "Informasi",
   "notifAllCaughtUp": "Tidak ada notifikasi yang belum dibaca.",
   "alertTitleBudgetForecast": "Proyeksi anggaran",

@@ -47,6 +47,14 @@ void main() {
       expect(
           notifGroupOf(_alert(
               AlertKind.recurringUpcoming, AlertSeverity.info, 'rent')),
+          NotifGroup.payments);
+      expect(
+          notifGroupOf(_alert(
+              AlertKind.subscriptionRenewal, AlertSeverity.medium, 'netflix')),
+          NotifGroup.payments);
+      expect(
+          notifGroupOf(
+              _alert(AlertKind.backupDue, AlertSeverity.info, '')),
           NotifGroup.info);
     });
   });

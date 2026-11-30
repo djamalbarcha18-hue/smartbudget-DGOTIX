@@ -1143,6 +1143,7 @@
   "notifTabUnread": "अपठित",
   "notifGroupUrgent": "तत्काल",
   "notifGroupWarning": "चेतावनियाँ",
+  "notifGroupPayments": "सदस्यताएँ और भुगतान",
   "notifGroupInfo": "जानकारी",
   "notifAllCaughtUp": "कोई अपठित सूचना नहीं।",
   "alertTitleBudgetForecast": "बजट पूर्वानुमान",

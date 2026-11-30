@@ -1143,6 +1143,7 @@
   "notifTabUnread": "Hazijasomwa",
   "notifGroupUrgent": "Dharura",
   "notifGroupWarning": "Tahadhari",
+  "notifGroupPayments": "Usajili na malipo",
   "notifGroupInfo": "Taarifa",
   "notifAllCaughtUp": "Hakuna arifa ambazo hazijasomwa.",
   "alertTitleBudgetForecast": "Utabiri wa bajeti",

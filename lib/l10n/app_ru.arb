@@ -1143,6 +1143,7 @@
   "notifTabUnread": "Непрочитанные",
   "notifGroupUrgent": "Срочно",
   "notifGroupWarning": "Предупреждения",
+  "notifGroupPayments": "Подписки и платежи",
   "notifGroupInfo": "Информация",
   "notifAllCaughtUp": "Непрочитанных уведомлений нет.",
   "alertTitleBudgetForecast": "Прогноз бюджета",

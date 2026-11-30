@@ -145,7 +145,8 @@ class SeenNotificationsController extends Notifier<Set<String>?> {
     } catch (_) {
       // Unavailable storage ⇒ everything counts as new.
     }
-    state = seen;
+    // A choice made before loading finished (mark read) wins.
+    state ??= seen;
   }
 
   /// Marks one notification as read (opened from the bell), keeping only ids

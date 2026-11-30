@@ -1342,6 +1342,7 @@
   "notifTabUnread": "Unread",
   "notifGroupUrgent": "Urgent",
   "notifGroupWarning": "Warnings",
+  "notifGroupPayments": "Subscriptions & payments",
   "notifGroupInfo": "Updates",
   "notifAllCaughtUp": "You're all caught up.",
   "alertTitleBudgetForecast": "Budget forecast",

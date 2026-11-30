@@ -1143,6 +1143,7 @@
   "notifTabUnread": "Okunmamış",
   "notifGroupUrgent": "Acil",
   "notifGroupWarning": "Uyarılar",
+  "notifGroupPayments": "Abonelikler ve ödemeler",
   "notifGroupInfo": "Bilgiler",
   "notifAllCaughtUp": "Okunmamış bildirim yok.",
   "alertTitleBudgetForecast": "Bütçe tahmini",

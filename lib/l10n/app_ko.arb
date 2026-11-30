@@ -1143,6 +1143,7 @@
   "notifTabUnread": "읽지 않음",
   "notifGroupUrgent": "긴급",
   "notifGroupWarning": "경고",
+  "notifGroupPayments": "구독 및 결제",
   "notifGroupInfo": "정보",
   "notifAllCaughtUp": "읽지 않은 알림이 없습니다.",
   "alertTitleBudgetForecast": "예산 예측",

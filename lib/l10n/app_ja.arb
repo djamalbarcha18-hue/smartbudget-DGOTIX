@@ -1143,6 +1143,7 @@
   "notifTabUnread": "未読",
   "notifGroupUrgent": "緊急",
   "notifGroupWarning": "注意",
+  "notifGroupPayments": "サブスクと支払い",
   "notifGroupInfo": "お知らせ",
   "notifAllCaughtUp": "未読の通知はありません。",
   "alertTitleBudgetForecast": "予算の予測",

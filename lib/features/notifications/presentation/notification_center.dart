@@ -19,9 +19,10 @@ import 'package:smartbudget/features/notifications/domain/notification_feed.dart
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
 /// How the Notification Center groups alerts, most pressing first.
-enum NotifGroup { urgent, warning, info, smart }
+enum NotifGroup { urgent, warning, payments, info, smart }
 
-/// The group of [a]: Smart Insights (the Pro analyses) apart, then by
+/// The group of [a]: Smart Insights (the Pro analyses) and what is about to
+/// be paid (subscriptions, recurring items, darets) apart, the rest by
 /// severity. Pure, so it is tested on its own.
 NotifGroup notifGroupOf(AppAlert a) {
   switch (a.kind) {
@@ -31,6 +32,14 @@ NotifGroup notifGroupOf(AppAlert a) {
     case AlertKind.weeklyDigest:
     case AlertKind.monthlyDigest:
       return NotifGroup.smart;
+    case AlertKind.subscriptionRenewal:
+    case AlertKind.subscriptionTrialEnd:
+    case AlertKind.subscriptionEnds:
+    case AlertKind.recurringUpcoming:
+    case AlertKind.recurringConfirm:
+    case AlertKind.daretPayment:
+    case AlertKind.daretPayout:
+      return NotifGroup.payments;
     default:
       return switch (a.severity) {
         AlertSeverity.high => NotifGroup.urgent,
@@ -343,6 +352,7 @@ class _NotificationCenterPanelState
                     child: Row(
                       children: <Widget>[
                         Flexible(
+                          flex: 3,
                           child: Text(
                             l.alertsSection,
                             maxLines: 1,
@@ -361,7 +371,9 @@ class _NotificationCenterPanelState
                         ],
                         const Spacer(),
                         if (unread.isNotEmpty)
-                          TextButton(
+                          Flexible(
+                            flex: 4,
+                            child: TextButton(
                             onPressed: widget.onMarkAllRead,
                             style: TextButton.styleFrom(
                               foregroundColor: c.brand,
@@ -371,7 +383,10 @@ class _NotificationCenterPanelState
                               textStyle: t.labelMedium
                                   ?.copyWith(fontWeight: FontWeight.w600),
                             ),
-                            child: Text(l.notifMarkAllRead),
+                            child: Text(l.notifMarkAllRead,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis),
+                          ),
                           ),
                       ],
                     ),
@@ -383,16 +398,22 @@ class _NotificationCenterPanelState
                           DsSpacing.md, DsSpacing.sm, DsSpacing.md, 0),
                       child: Row(
                         children: <Widget>[
-                          _TabChip(
-                            label: '${l.notifTabAll} (${items.length})',
-                            selected: !_unreadOnly,
-                            onTap: () => setState(() => _unreadOnly = false),
+                          Flexible(
+                            child: _TabChip(
+                              label: '${l.notifTabAll} (${items.length})',
+                              selected: !_unreadOnly,
+                              onTap: () =>
+                                  setState(() => _unreadOnly = false),
+                            ),
                           ),
                           const SizedBox(width: DsSpacing.sm),
-                          _TabChip(
-                            label: '${l.notifTabUnread} (${unread.length})',
-                            selected: _unreadOnly,
-                            onTap: () => setState(() => _unreadOnly = true),
+                          Flexible(
+                            child: _TabChip(
+                              label:
+                                  '${l.notifTabUnread} (${unread.length})',
+                              selected: _unreadOnly,
+                              onTap: () => setState(() => _unreadOnly = true),
+                            ),
                           ),
                         ],
                       ),
@@ -438,6 +459,8 @@ class _NotificationCenterPanelState
         l.notifGroupUrgent),
     NotifGroup.warning => (c.warning, Icons.warning_amber_rounded,
         l.notifGroupWarning),
+    NotifGroup.payments => (c.saving, Icons.event_repeat_rounded,
+        l.notifGroupPayments),
     NotifGroup.info => (c.brand, Icons.info_outline_rounded, l.notifGroupInfo),
     NotifGroup.smart => (c.net, Icons.auto_awesome_outlined,
         l.smartAlertsTitle),
@@ -493,9 +516,12 @@ class _NotificationRow extends StatelessWidget {
     final DsColors c = context.dsColors;
     final TextTheme t = Theme.of(context).textTheme;
     final AlertView v = describeAlert(context, item.alert);
-    final Color accent = notifGroupOf(item.alert) == NotifGroup.smart
-        ? c.net
-        : v.color;
+    final Color accent = switch (notifGroupOf(item.alert)) {
+      NotifGroup.smart => c.net,
+      NotifGroup.payments when item.alert.severity == AlertSeverity.info =>
+        c.saving,
+      _ => v.color,
+    };
     final BorderRadius radius = BorderRadius.circular(14);
     return Material(
       color: unread
@@ -610,6 +636,8 @@ class _TabChip extends StatelessWidget {
           ),
           child: Text(
             label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: Theme.of(context).textTheme.labelMedium?.copyWith(
                 color: selected ? c.brand : c.textMuted,
                 fontWeight: selected ? FontWeight.w700 : FontWeight.w500),

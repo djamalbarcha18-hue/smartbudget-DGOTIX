@@ -1143,6 +1143,7 @@
   "notifTabUnread": "Të palexuara",
   "notifGroupUrgent": "Urgjente",
   "notifGroupWarning": "Paralajmërime",
+  "notifGroupPayments": "Abonimet dhe pagesat",
   "notifGroupInfo": "Informacione",
   "notifAllCaughtUp": "Nuk ka njoftime të palexuara.",
   "alertTitleBudgetForecast": "Parashikimi i buxhetit",

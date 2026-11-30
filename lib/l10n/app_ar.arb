@@ -1333,6 +1333,7 @@
   "notifTabUnread": "غير المقروءة",
   "notifGroupUrgent": "عاجل",
   "notifGroupWarning": "تحذيرات",
+  "notifGroupPayments": "الاشتراكات والمدفوعات",
   "notifGroupInfo": "معلومات",
   "notifAllCaughtUp": "لا توجد تنبيهات غير مقروءة.",
   "alertTitleBudgetForecast": "توقّع الميزانية",

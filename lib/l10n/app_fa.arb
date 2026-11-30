@@ -1143,6 +1143,7 @@
   "notifTabUnread": "خوانده‌نشده",
   "notifGroupUrgent": "فوری",
   "notifGroupWarning": "هشدارها",
+  "notifGroupPayments": "اشتراک‌ها و پرداخت‌ها",
   "notifGroupInfo": "اطلاعات",
   "notifAllCaughtUp": "اعلان خوانده‌نشده‌ای نیست.",
   "alertTitleBudgetForecast": "پیش‌بینی بودجه",

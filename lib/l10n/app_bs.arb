@@ -1143,6 +1143,7 @@
   "notifTabUnread": "Nepročitano",
   "notifGroupUrgent": "Hitno",
   "notifGroupWarning": "Upozorenja",
+  "notifGroupPayments": "Pretplate i plaćanja",
   "notifGroupInfo": "Informacije",
   "notifAllCaughtUp": "Nema nepročitanih obavještenja.",
   "alertTitleBudgetForecast": "Prognoza budžeta",

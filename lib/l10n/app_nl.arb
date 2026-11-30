@@ -1143,6 +1143,7 @@
   "notifTabUnread": "Ongelezen",
   "notifGroupUrgent": "Dringend",
   "notifGroupWarning": "Waarschuwingen",
+  "notifGroupPayments": "Abonnementen & betalingen",
   "notifGroupInfo": "Informatie",
   "notifAllCaughtUp": "Geen ongelezen meldingen.",
   "alertTitleBudgetForecast": "Budgetprognose",

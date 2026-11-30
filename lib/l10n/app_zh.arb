@@ -1143,6 +1143,7 @@
   "notifTabUnread": "未读",
   "notifGroupUrgent": "紧急",
   "notifGroupWarning": "提醒",
+  "notifGroupPayments": "订阅与付款",
   "notifGroupInfo": "信息",
   "notifAllCaughtUp": "没有未读通知。",
   "alertTitleBudgetForecast": "预算预测",
