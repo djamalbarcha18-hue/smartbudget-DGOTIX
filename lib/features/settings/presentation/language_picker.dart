@@ -10,6 +10,7 @@ import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 /// The language picker: a bottom sheet on phones, a dialog on wider screens.
 /// Each language shows its own name and, under it, its name in the current
@@ -61,8 +62,6 @@ abstract final class LanguageSwitch {
     final AppLang from =
         AppLang.fromCode(ref.read(localeProvider).languageCode);
     if (from == lang) return;
-    final ScaffoldMessengerState? messenger =
-        ScaffoldMessenger.maybeOf(context);
     final bool still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
     if (!still) {
@@ -75,26 +74,17 @@ abstract final class LanguageSwitch {
       _curtain.value = false;
     }
 
-    if (!offerUndo || messenger == null) return;
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(
-        behavior: SnackBarBehavior.floating,
-        duration: const Duration(seconds: 5),
-        content: Row(
-          children: <Widget>[
-            const Icon(Icons.check_circle_rounded,
-                size: 18, color: Colors.white),
-            const SizedBox(width: DsSpacing.sm),
-            Flexible(child: Text(lang.nativeName)),
-          ],
-        ),
-        action: SnackBarAction(
-          label: '↩ ${from.nativeName}',
-          onPressed: () =>
-              ref.read(localeProvider.notifier).set(Locale(from.code)),
-        ),
-      ));
+    if (!offerUndo) return;
+    // Shown after the switch, so it already reads in the new language and
+    // direction (RTL / LTR); the button goes back to the previous one.
+    AppNotify.success(
+      lang.nativeName,
+      action: NotifyAction(
+        label: '↩ ${from.nativeName}',
+        onPressed: () =>
+            ref.read(localeProvider.notifier).set(Locale(from.code)),
+      ),
+    );
   }
 }
 

@@ -28,6 +28,7 @@ import 'package:smartbudget/features/billing/presentation/checkout_flow.dart';
 import 'package:smartbudget/features/billing/presentation/plan_labels.dart';
 import 'package:smartbudget/features/sync/domain/sync_scope.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 /// Plans & upgrade screen — a transparent side-by-side of FREE / PRO.
 ///
@@ -280,20 +281,21 @@ class _TrialCardState extends ConsumerState<_TrialCard> {
 
   Future<void> _start() async {
     final AppLocalizations l = AppLocalizations.of(context);
-    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     setState(() => _busy = true);
     final TrialStart r = await ref.read(trialServiceProvider).start();
     if (!mounted) return;
     setState(() => _busy = false);
     ref.invalidate(remoteEntitlementProvider);
-    messenger.showSnackBar(SnackBar(
-      content: Text(switch (r.error) {
-        null => l.trialActive(_ltr(_fmtDate(r.endsAt) ?? '')),
-        TrialError.used || TrialError.paid => l.trialUsed,
-        TrialError.emailNotConfirmed => l.trialConfirmEmail,
-        TrialError.network => l.trialFailed,
-      }),
-    ));
+    switch (r.error) {
+      case null:
+        AppNotify.success(l.trialActive(_ltr(_fmtDate(r.endsAt) ?? '')));
+      case TrialError.used || TrialError.paid:
+        AppNotify.info(l.trialUsed);
+      case TrialError.emailNotConfirmed:
+        AppNotify.warning(l.trialConfirmEmail);
+      case TrialError.network:
+        AppNotify.error(l.trialFailed);
+    }
   }
 
   @override
@@ -366,7 +368,6 @@ class _ManageButtonState extends ConsumerState<_ManageButton> {
 
   Future<void> _open() async {
     final AppLocalizations l = AppLocalizations.of(context);
-    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     setState(() => _busy = true);
     final String? url = await ref.read(subscriptionServiceProvider).manageUrl();
     if (!mounted) return;
@@ -376,9 +377,7 @@ class _ManageButtonState extends ConsumerState<_ManageButton> {
       await launchUrl(link,
           mode: LaunchMode.externalApplication, webOnlyWindowName: '_blank');
     } else {
-      messenger.showSnackBar(
-        SnackBar(content: Text(l.subManageUnavailable)),
-      );
+      AppNotify.warning(l.subManageUnavailable);
     }
   }
 
@@ -739,14 +738,16 @@ class _UpgradeCtaState extends ConsumerState<_UpgradeCta> {
   Future<void> _onTap() async {
     final BillingPeriod? period = await _pickPeriod();
     if (period == null || !mounted) return;
-    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+    final AppLocalizations l = AppLocalizations.of(context);
     setState(() => _busy = true);
     final String? message =
         await runProCheckout(context, ref, plan: widget.plan, period: period);
     if (!mounted) return;
     setState(() => _busy = false);
     if (message != null) {
-      messenger.showSnackBar(SnackBar(content: Text(message)));
+      message == l.checkoutError
+          ? AppNotify.error(message)
+          : AppNotify.info(message);
     }
   }
 

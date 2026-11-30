@@ -18,6 +18,7 @@ import 'package:smartbudget/core/settings/number_style_controller.dart';
 import 'package:smartbudget/core/theme/theme_controller.dart';
 import 'package:smartbudget/core/theme/theme_reveal.dart';
 import 'package:smartbudget/core/time/clock_sync_controller.dart';
+import 'package:smartbudget/design_system/notifications/app_notification_host.dart';
 import 'package:smartbudget/design_system/theme/ds_readable.dart';
 import 'package:smartbudget/design_system/theme/ds_theme.dart';
 import 'package:smartbudget/features/app_lock/presentation/app_lock_gate.dart';
@@ -131,7 +132,10 @@ class SmartBudgetApp extends ConsumerWidget {
             child: ThemeRevealHost(
           child: LanguageSwitchCurtain(
             child: AppLockGate(
-                child: MoneyPrivacyHost(
+                // In-app notifications (AppNotify), inside the lock so
+                // nothing shows over the lock screen.
+                child: AppNotificationHost(
+                    child: MoneyPrivacyHost(
                     child: OfflineBanner(
                         child: SaveProblemBanner(
                             child: ReferralCelebration(
@@ -140,7 +144,7 @@ class SmartBudgetApp extends ConsumerWidget {
                                     router: router,
                                     child: UpdateBanner(
                                         child: child ??
-                                            const SizedBox.shrink()))))))),
+                                            const SizedBox.shrink())))))))),
           ),
         )),
       ),

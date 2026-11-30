@@ -16,6 +16,7 @@ import 'package:smartbudget/features/daret/presentation/daret_import_sheet.dart'
 import 'package:smartbudget/features/daret/presentation/daret_share_sheet.dart';
 import 'package:smartbudget/features/referrals/application/referrals_controller.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notification_host.dart';
 
 final Daret _daret = Daret(
   id: 'daret-1',
@@ -38,6 +39,7 @@ Widget _app(Widget home, {List<Override> overrides = const <Override>[]}) =>
         ...overrides,
       ],
       child: MaterialApp(
+        builder: (_, Widget? c) => AppNotificationHost(child: c!),
         theme: ThemeData(extensions: const <ThemeExtension<dynamic>>[
           DsColors.light,
           DsGlass.light,

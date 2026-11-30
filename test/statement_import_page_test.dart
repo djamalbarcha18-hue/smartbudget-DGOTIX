@@ -15,6 +15,7 @@ import 'package:smartbudget/features/statement_import/presentation/statement_imp
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
 import 'package:smartbudget/features/transactions/domain/transaction.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notification_host.dart';
 
 void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
@@ -55,6 +56,7 @@ not a date,???,5.00,,
     await tester.pumpWidget(UncontrolledProviderScope(
       container: c,
       child: MaterialApp.router(
+        builder: (_, Widget? c) => AppNotificationHost(child: c!),
         routerConfig: router,
         locale: const Locale('en'),
         localizationsDelegates: const <LocalizationsDelegate<dynamic>>[

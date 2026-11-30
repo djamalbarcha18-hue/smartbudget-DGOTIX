@@ -10,6 +10,7 @@ import 'package:smartbudget/features/backup/application/backup_export.dart';
 import 'package:smartbudget/features/backup/application/backup_status_controller.dart';
 import 'package:smartbudget/features/backup/domain/backup_reminder.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 /// Dashboard nudge to download a backup when the data hasn't been backed up
 /// for a while. One tap exports; "Later" hides it for a week.
@@ -25,13 +26,12 @@ class _BackupReminderCardState extends ConsumerState<BackupReminderCard> {
 
   Future<void> _backUp() async {
     final AppLocalizations l = AppLocalizations.of(context);
-    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     setState(() => _busy = true);
     try {
       await exportFullBackup(ref);
-      messenger.showSnackBar(SnackBar(content: Text(l.backupDone)));
+      AppNotify.success(l.backupDone);
     } catch (_) {
-      messenger.showSnackBar(SnackBar(content: Text(l.backupFailed)));
+      AppNotify.error(l.backupFailed);
     } finally {
       if (mounted) setState(() => _busy = false);
     }

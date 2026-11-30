@@ -15,6 +15,7 @@ import 'package:smartbudget/features/seasons/application/seasons_controller.dart
 import 'package:smartbudget/features/settings/domain/base_currency_impact.dart';
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 /// The one way the base (template) currency changes: confirm first, showing
 /// which records would drop out of totals, then switch.
@@ -58,9 +59,7 @@ Future<bool> changeBaseCurrency(
 
   await ref.read(baseCurrencyProvider.notifier).set(code);
   if (context.mounted) {
-    ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
-      content: Text(AppLocalizations.of(context).baseChangeDone(code)),
-    ));
+    AppNotify.success(AppLocalizations.of(context).baseChangeDone(code));
   }
   return true;
 }

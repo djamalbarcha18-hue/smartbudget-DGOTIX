@@ -15,6 +15,7 @@ import 'package:smartbudget/features/salary_split/domain/salary_split.dart';
 import 'package:smartbudget/features/transactions/domain/categories.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 /// Preview of a suggested salary split for the month selected on the budget
 /// screen. The user can change the income; nothing is saved until "Apply".
@@ -56,14 +57,13 @@ class _SalarySplitSheetState extends ConsumerState<SalarySplitSheet> {
 
   Future<void> _apply(SalarySplit split) async {
     final AppLocalizations l = AppLocalizations.of(context);
-    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     final NavigatorState nav = Navigator.of(context);
     setState(() => _saving = true);
     try {
       final int n = await applySalarySplit(ref,
           split: split, year: _inputs.year, month: _inputs.month);
       nav.pop();
-      messenger.showSnackBar(SnackBar(content: Text(l.splitApplied(n))));
+      AppNotify.success(l.splitApplied(n));
     } finally {
       if (mounted) setState(() => _saving = false);
     }

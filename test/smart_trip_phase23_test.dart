@@ -38,6 +38,7 @@ import 'package:smartbudget/features/trips/presentation/trip_share_page.dart';
 import 'package:smartbudget/features/trips/presentation/trip_summary_page.dart';
 import 'package:smartbudget/features/trips/presentation/trip_text.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notification_host.dart';
 
 /// How the app writes [dollars] (with its direction marks).
 String usd(int dollars) => MoneyFormatter.format(Money(dollars * 100, 'USD'));
@@ -303,6 +304,7 @@ void main() {
     await tester.pumpWidget(UncontrolledProviderScope(
       container: c,
       child: MaterialApp(
+        builder: (_, Widget? c) => AppNotificationHost(child: c!),
         locale: locale,
         localizationsDelegates: const <LocalizationsDelegate<Object>>[
           AppLocalizations.delegate,

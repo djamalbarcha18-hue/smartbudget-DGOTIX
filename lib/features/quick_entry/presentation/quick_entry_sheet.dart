@@ -26,6 +26,7 @@ import 'package:smartbudget/features/wallets/presentation/wallet_text.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
 import 'package:smartbudget/features/privacy/application/privacy_controller.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 /// "Quick entry": type "قهوة 200" (or several, separated by «،») and save.
 class QuickEntrySheet extends ConsumerStatefulWidget {
@@ -143,7 +144,6 @@ class _QuickEntrySheetState extends ConsumerState<QuickEntrySheet> {
     try {
       if (_entries.isEmpty || _entries.any(_noWallet)) return;
       final TransactionActions actions = ref.read(transactionActionsProvider);
-      final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
       final List<String> ids = <String>[];
       final String fallbackWallet = ref.read(effectiveDefaultWalletProvider);
       for (final QuickEntry e in _entries) {
@@ -167,9 +167,9 @@ class _QuickEntrySheetState extends ConsumerState<QuickEntrySheet> {
       }
       if (!mounted) return;
       Navigator.of(context).pop();
-      messenger.showSnackBar(SnackBar(
-        content: Text(l.quickAdded(ids.length)),
-        action: SnackBarAction(
+      AppNotify.success(
+        l.quickAdded(ids.length),
+        action: NotifyAction(
           label: l.quickUndo,
           onPressed: () {
             for (final String id in ids) {
@@ -177,7 +177,7 @@ class _QuickEntrySheetState extends ConsumerState<QuickEntrySheet> {
             }
           },
         ),
-      ));
+      );
     } finally {
       _saving = false;
     }

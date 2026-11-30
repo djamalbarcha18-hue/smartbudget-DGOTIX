@@ -24,6 +24,7 @@ import 'package:smartbudget/features/billing/application/feature_gate_provider.d
 import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
 import 'package:smartbudget/features/billing/presentation/upgrade_prompt.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 /// Exports the current report as a branded DGOTIX PDF (print / save-as-PDF).
 class ExportPdfButton extends ConsumerStatefulWidget {
@@ -91,7 +92,6 @@ class _ExportPdfButtonState extends ConsumerState<ExportPdfButton> {
   }
 
   Future<void> _export() async {
-    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     final String failed = AppLocalizations.of(context).reportPdfFailed;
     final String noInsight = AppLocalizations.of(context).reportInsightFailed;
     final AppLang ui = appLangOf(context);
@@ -133,7 +133,7 @@ class _ExportPdfButtonState extends ConsumerState<ExportPdfButton> {
         // report still goes out, and the reader is told why it has no
         // commentary instead of wondering whether the feature broke.
         if (insight == null) {
-          messenger.showSnackBar(SnackBar(content: Text(noInsight)));
+          AppNotify.info(noInsight);
         }
       }
 
@@ -164,7 +164,7 @@ class _ExportPdfButtonState extends ConsumerState<ExportPdfButton> {
         onLayout: (PdfPageFormat format) async => bytes,
       );
     } catch (_) {
-      messenger.showSnackBar(SnackBar(content: Text(failed)));
+      AppNotify.error(failed);
     } finally {
       if (mounted) setState(() => _busy = false);
     }

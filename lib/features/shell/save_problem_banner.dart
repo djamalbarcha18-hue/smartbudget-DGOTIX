@@ -7,6 +7,7 @@ import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/features/backup/application/backup_export.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 /// Over the app while some changes couldn't be stored on the device (see
 /// [SaveHealth]): what happened, «back up now» (the backup still holds the
@@ -63,11 +64,9 @@ class _SaveProblemCardState extends ConsumerState<_SaveProblemCard> {
   }
 
   Future<void> _retry() async {
-    final ScaffoldMessengerState? messenger =
-        ScaffoldMessenger.maybeOf(context);
     final String done = AppLocalizations.of(context).saveRetryDone;
     if (await SaveHealth.retryAll()) {
-      messenger?.showSnackBar(SnackBar(content: Text(done)));
+      AppNotify.success(done);
     }
   }
 

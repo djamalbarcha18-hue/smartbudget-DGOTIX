@@ -13,6 +13,7 @@ import 'package:smartbudget/features/subscriptions/data/subscription_notificatio
 import 'package:smartbudget/features/subscriptions/domain/subscription_alerts.dart';
 import 'package:smartbudget/features/subscriptions/presentation/subscription_editor_sheet.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 /// Keeps the phone's subscription reminders in step with the subscriptions:
 /// planned again when they change (an edit here, a sync from another
@@ -116,8 +117,7 @@ class _SubscriptionReminderSchedulerState
     if (action == SubscriptionNotifications.keepAction && charge != null) {
       await ref.read(subscriptionActionsProvider).keepUntil(item.sub, charge);
       if (!mounted) return;
-      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-          SnackBar(content: Text(AppLocalizations.of(context).subKeptNote)));
+      AppNotify.info(AppLocalizations.of(context).subKeptNote);
       return;
     }
     context.go('/recurring');

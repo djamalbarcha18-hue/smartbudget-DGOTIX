@@ -7,6 +7,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:smartbudget/core/localization/fallback_localizations.dart';
 import 'package:smartbudget/core/money/money.dart';
+import 'package:smartbudget/design_system/notifications/app_notification_card.dart';
+import 'package:smartbudget/design_system/notifications/app_notification_host.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_glass.dart';
 import 'package:smartbudget/features/quick_entry/domain/bank_message.dart';
@@ -99,6 +102,7 @@ void main() {
 
     Future<ProviderContainer> pump(WidgetTester tester) async {
       SharedPreferences.setMockInitialValues(<String, Object>{});
+      AppNotify.reset();
       tester.view.physicalSize = const Size(1170, 2532);
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
@@ -117,6 +121,8 @@ void main() {
             DsColors.light,
             DsGlass.light,
           ]),
+          builder: (BuildContext context, Widget? child) =>
+              AppNotificationHost(child: child!),
           home: const SharedTextListener(child: Scaffold(body: SizedBox())),
         ),
       ));
@@ -158,7 +164,7 @@ void main() {
     testWidgets('nothing shared: nothing happens', (WidgetTester tester) async {
       pending = null;
       await pump(tester);
-      expect(find.byType(SnackBar), findsNothing);
+      expect(find.byType(AppNotificationCard), findsNothing);
     });
   });
 }

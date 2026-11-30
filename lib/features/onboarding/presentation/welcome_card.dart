@@ -177,8 +177,7 @@ class WelcomeCard extends ConsumerWidget {
                   alignment: AlignmentDirectional.centerStart,
                   child: TextButton.icon(
                     key: const ValueKey<String>('onb-restore'),
-                    onPressed: () => importBackupFile(
-                        ref, ScaffoldMessenger.of(context), l),
+                    onPressed: () => importBackupFile(ref, l),
                     icon: const Icon(Icons.restore_rounded, size: 16),
                     label: Text(l.importJson),
                   ),

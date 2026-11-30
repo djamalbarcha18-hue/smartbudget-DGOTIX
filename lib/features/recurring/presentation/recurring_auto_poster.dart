@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:smartbudget/features/recurring/application/recurring_controller.dart';
 import 'package:smartbudget/features/recurring/domain/recurring_rule.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 /// Posts due recurring transactions while the signed-in app is open: once on
 /// start, whenever the rules change, and hourly so a tab left open overnight
@@ -50,10 +51,7 @@ class _RecurringAutoPosterState extends ConsumerState<RecurringAutoPoster> {
     try {
       final int added = await ref.read(recurringActionsProvider).postDue();
       if (added > 0 && mounted) {
-        ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
-          content:
-              Text(AppLocalizations.of(context).recurringPosted(added)),
-        ));
+        AppNotify.success(AppLocalizations.of(context).recurringPosted(added));
       }
     } catch (_) {
       // Never block the app on recurring posting; the next trigger retries.

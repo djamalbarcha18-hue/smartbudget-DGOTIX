@@ -63,6 +63,7 @@ import 'package:smartbudget/features/billing/application/feature_gate_provider.d
 import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
 import 'package:smartbudget/features/billing/presentation/upgrade_prompt.dart';
 import 'package:smartbudget/features/privacy/presentation/privacy_section.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 /// Settings — appearance (theme), language, base currency, and About.
 ///
@@ -801,16 +802,14 @@ class _DeveloperSectionState extends ConsumerState<_DeveloperSection> {
 
   Future<void> _loadSample() async {
     final AppLocalizations l = AppLocalizations.of(context);
-    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     setState(() => _busy = true);
     try {
       final SampleImportResult res =
           await ref.read(sampleDataLoaderProvider).load(year: 2026);
-      messenger.showSnackBar(SnackBar(
-        content: Text(res.isEmpty
-            ? l.importEmpty
-            : l.importDone(res.transactionsAdded, res.budgetsAdded)),
-      ));
+      res.isEmpty
+          ? AppNotify.info(l.importEmpty)
+          : AppNotify.success(
+              l.importDone(res.transactionsAdded, res.budgetsAdded));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -818,16 +817,14 @@ class _DeveloperSectionState extends ConsumerState<_DeveloperSection> {
 
   Future<void> _clearSample() async {
     final AppLocalizations l = AppLocalizations.of(context);
-    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     setState(() => _busy = true);
     try {
       final SampleImportResult res =
           await ref.read(sampleDataLoaderProvider).clear(year: 2026);
-      messenger.showSnackBar(SnackBar(
-        content: Text(res.isEmpty
-            ? l.sampleDataNone
-            : l.sampleDataCleared(res.transactionsAdded, res.budgetsAdded)),
-      ));
+      res.isEmpty
+          ? AppNotify.info(l.sampleDataNone)
+          : AppNotify.success(
+              l.sampleDataCleared(res.transactionsAdded, res.budgetsAdded));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -933,10 +930,9 @@ class _BackupSectionState extends ConsumerState<_BackupSection> {
 
   Future<void> _import() async {
     final AppLocalizations l = AppLocalizations.of(context);
-    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     setState(() => _busy = true);
     try {
-      await importBackupFile(ref, messenger, l);
+      await importBackupFile(ref, l);
     } finally {
       if (mounted) setState(() => _busy = false);
     }

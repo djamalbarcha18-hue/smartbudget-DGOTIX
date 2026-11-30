@@ -19,6 +19,7 @@ import 'package:smartbudget/features/transactions/domain/transaction.dart';
 import 'package:smartbudget/features/transactions/presentation/transaction_editor_sheet.dart';
 import 'package:smartbudget/features/wallets/application/wallets_controller.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 /// "Scan receipt" action: capture → reading (with its stages on the button) →
 /// the checked invoice → prefilled Add-expense sheet.
@@ -89,7 +90,6 @@ class _ReceiptScanButtonState extends ConsumerState<ReceiptScanButton> {
 
   Future<void> _run(ImageSource source) async {
     final AppLocalizations l = AppLocalizations.of(context);
-    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     final NavigatorState navigator = Navigator.of(context);
     final GoRouter router = GoRouter.of(context);
     // A cloud scan sends the photo to DGOTIX AI: asked once beforehand.
@@ -158,9 +158,7 @@ class _ReceiptScanButtonState extends ConsumerState<ReceiptScanButton> {
       );
 
       if (!mounted) return;
-      messenger.showSnackBar(
-        SnackBar(content: Text(l.receiptScanFilled)),
-      );
+      AppNotify.success(l.receiptScanFilled);
       await TransactionEditorSheet.show(
         navigator.context,
         type: TransactionType.expense,
@@ -169,19 +167,18 @@ class _ReceiptScanButtonState extends ConsumerState<ReceiptScanButton> {
     } on ReceiptScanException catch (e) {
       if (e.code == ReceiptScanError.cancelled) return;
       // A quota wall is upgrade-only (never "use your own key").
-      final SnackBarAction? action = e.code == ReceiptScanError.quotaExceeded
-          ? SnackBarAction(
-              label: upgradeLabel(l, ai: true), onPressed: () => router.go('/plans'))
-          : null;
-      messenger.showSnackBar(
-        SnackBar(content: Text(_messageFor(e.code, l)), action: action),
+      final bool quota = e.code == ReceiptScanError.quotaExceeded;
+      AppNotify.show(
+        _messageFor(e.code, l),
+        type: quota ? NotifyType.warning : NotifyType.error,
+        action: quota
+            ? NotifyAction(
+                label: upgradeLabel(l, ai: true),
+                onPressed: () => router.go('/plans'))
+            : null,
       );
     } catch (_) {
-      messenger.showSnackBar(SnackBar(
-          content: Text(_messageFor(
-        ReceiptScanError.unknown,
-        l,
-      ))));
+      AppNotify.error(_messageFor(ReceiptScanError.unknown, l));
     } finally {
       if (mounted) {
         setState(() {

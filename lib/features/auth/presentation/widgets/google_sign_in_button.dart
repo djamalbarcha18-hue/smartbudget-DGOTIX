@@ -14,6 +14,7 @@ import 'package:smartbudget/features/auth/domain/google_nonce.dart';
 import 'package:smartbudget/features/auth/presentation/auth_helpers.dart';
 import 'package:smartbudget/features/auth/presentation/widgets/google_button_view.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 /// «or» and «Continue with Google», under the e-mail form of the sign-in and
 /// sign-up pages. Nothing at all while Google sign-in is off.
@@ -49,8 +50,7 @@ class _GoogleSignInSectionState extends ConsumerState<GoogleSignInSection> {
       // The router follows once the session arrives.
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(authFailureMessage(error, l))));
+      AppNotify.error(authFailureMessage(error, l));
     } finally {
       if (mounted) setState(() => _opening = false);
     }
@@ -59,9 +59,8 @@ class _GoogleSignInSectionState extends ConsumerState<GoogleSignInSection> {
   void _buttonFailed() {
     if (!mounted) return;
     final AppLocalizations l = AppLocalizations.of(context);
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(authFailureMessage(
-            const AuthFailure(AuthFailureKind.network), l))));
+    AppNotify.error(
+        authFailureMessage(const AuthFailure(AuthFailureKind.network), l));
   }
 
   Widget _googleButton(BuildContext context) => LayoutBuilder(
@@ -107,8 +106,7 @@ class _GoogleSignInSectionState extends ConsumerState<GoogleSignInSection> {
       // The router follows once the session arrives.
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(authFailureMessage(error, l))));
+      AppNotify.error(authFailureMessage(error, l));
     } finally {
       if (mounted) setState(() => _opening = false);
     }

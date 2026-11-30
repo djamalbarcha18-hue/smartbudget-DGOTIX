@@ -11,6 +11,7 @@ import 'package:smartbudget/features/transactions/presentation/transaction_edito
 import 'package:smartbudget/features/wallets/application/wallets_controller.dart';
 import 'package:smartbudget/features/wallets/domain/wallet.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 /// Turns a bank message shared with the app into a transaction to check and
 /// save. Sits in the app shell, so it waits for sign-in and the lock.
@@ -94,11 +95,10 @@ class _SharedTextListenerState extends ConsumerState<SharedTextListener> {
 Future<void> openSharedMessage(
     BuildContext context, WidgetRef ref, String text) async {
   final AppLocalizations l = AppLocalizations.of(context);
-  final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
   final DateTime today = AppClock.now();
   final BankMessage? m = BankMessageParser.parse(text, today: today);
   if (m == null) {
-    messenger.showSnackBar(SnackBar(content: Text(l.shareSmsNoAmount)));
+    AppNotify.warning(l.shareSmsNoAmount);
     return;
   }
   final d = draftFromMessage(
@@ -107,10 +107,11 @@ Future<void> openSharedMessage(
     baseCurrency: ref.read(baseCurrencyProvider),
     today: today,
   );
-  messenger.showSnackBar(SnackBar(
-    content: Text(d.missingCurrency == null
-        ? l.shareSmsFilled
-        : '${l.shareSmsFilled} ${l.quickNoWalletFor(d.missingCurrency!)}'),
-  ));
+  if (d.missingCurrency == null) {
+    AppNotify.success(l.shareSmsFilled);
+  } else {
+    AppNotify.warning(
+        '${l.shareSmsFilled} ${l.quickNoWalletFor(d.missingCurrency!)}');
+  }
   await TransactionEditorSheet.show(context, type: d.type, prefill: d.draft);
 }

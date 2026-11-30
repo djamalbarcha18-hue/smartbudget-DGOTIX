@@ -27,6 +27,7 @@ import 'package:smartbudget/features/trips/domain/trip_report.dart';
 import 'package:smartbudget/features/trips/presentation/trip_share_card.dart';
 import 'package:smartbudget/features/trips/presentation/trip_summary_page.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 /// Sends the card image to the share sheet (replaced in tests).
 typedef TripImageSharer = Future<TripShareOutcome> Function(Uint8List png,
@@ -72,9 +73,6 @@ class _TripSharePageState extends ConsumerState<TripSharePage> {
     super.dispose();
   }
 
-  void _say(String text) => ScaffoldMessenger.maybeOf(context)
-      ?.showSnackBar(SnackBar(content: Text(text)));
-
   /// The clear template needs the paid plan and a picture: asks for a photo
   /// when there is none.
   Future<void> _chooseTemplate(
@@ -85,7 +83,7 @@ class _TripSharePageState extends ConsumerState<TripSharePage> {
     }
     if (!PlanLimits.allow(context, Feature.tripPhotoCard)) return;
     if (_photo == null && destination?.image == null) {
-      _say(l.tripClearNeedsPhoto);
+      AppNotify.info(l.tripClearNeedsPhoto);
       await _pickPhoto(l, TripPhotoSource.gallery);
       if (_photo == null) return;
     }
@@ -98,9 +96,9 @@ class _TripSharePageState extends ConsumerState<TripSharePage> {
           await ref.read(tripPhotoPickerProvider).pick(source);
       if (bytes != null && mounted) setState(() => _photo = bytes);
     } on TripPhotoDenied {
-      _say(l.tripPhotoDenied);
+      AppNotify.warning(l.tripPhotoDenied);
     } catch (_) {
-      _say(l.tripPhotoFailed);
+      AppNotify.error(l.tripPhotoFailed);
     }
   }
 
@@ -126,7 +124,7 @@ class _TripSharePageState extends ConsumerState<TripSharePage> {
     try {
       final Uint8List? png = await capture();
       if (png == null) {
-        _say(l.tripShareFailed);
+        AppNotify.error(l.tripShareFailed);
         return;
       }
       final TripShareOutcome outcome = await ref.read(tripImageSharerProvider)(
@@ -143,7 +141,7 @@ class _TripSharePageState extends ConsumerState<TripSharePage> {
         case TripShareOutcome.cancelled:
           break;
         case TripShareOutcome.failed:
-          _say(l.tripShareFailed);
+          AppNotify.error(l.tripShareFailed);
       }
     } finally {
       if (mounted) setState(() => _busy = false);

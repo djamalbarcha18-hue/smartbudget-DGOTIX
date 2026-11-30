@@ -14,6 +14,7 @@ import 'package:smartbudget/features/auth/presentation/widgets/auth_scaffold.dar
 import 'package:smartbudget/features/auth/presentation/widgets/password_requirements.dart';
 import 'package:smartbudget/features/auth/presentation/captcha/captcha.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 /// Account recovery in two steps:
 ///   1. enter the email → a one-time code is emailed;
@@ -64,9 +65,6 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
     });
   }
 
-  void _toast(String message) => ScaffoldMessenger.of(context)
-      .showSnackBar(SnackBar(content: Text(message)));
-
   /// Step 1 (and "resend"): email a recovery code.
   Future<void> _sendCode() async {
     final AppLocalizations l = AppLocalizations.of(context);
@@ -80,9 +78,9 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
       if (!mounted) return;
       setState(() => _codeSent = true);
       _startCooldown();
-      _toast(l.authResetSent);
+      AppNotify.success(l.authResetSent);
     } catch (error) {
-      if (mounted) _toast(authFailureMessage(error, l));
+      if (mounted) AppNotify.error(authFailureMessage(error, l));
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -92,9 +90,8 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
   Future<void> _resetPassword() async {
     final AppLocalizations l = AppLocalizations.of(context);
     if (!_resetForm.currentState!.validate()) return;
-    // Capture before the await: success signs the user in and the router
-    // navigates away from this screen.
-    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+    // Notifications need no context: success signs the user in and the
+    // router navigates away from this screen.
     setState(() => _loading = true);
     try {
       await ref.read(authControllerProvider.notifier).resetPasswordWithCode(
@@ -102,10 +99,9 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
             code: _code.text,
             newPassword: _password.text,
           );
-      messenger.showSnackBar(SnackBar(content: Text(l.authPasswordUpdated)));
+      AppNotify.success(l.authPasswordUpdated);
     } catch (error) {
-      messenger.showSnackBar(
-          SnackBar(content: Text(authFailureMessage(error, l))));
+      AppNotify.error(authFailureMessage(error, l));
     } finally {
       if (mounted) setState(() => _loading = false);
     }

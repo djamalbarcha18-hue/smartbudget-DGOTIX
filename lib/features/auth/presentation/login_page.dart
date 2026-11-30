@@ -19,6 +19,7 @@ import 'package:smartbudget/features/auth/presentation/widgets/auth_scaffold.dar
 import 'package:smartbudget/features/auth/presentation/captcha/captcha.dart';
 import 'package:smartbudget/features/auth/presentation/widgets/google_sign_in_button.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
@@ -105,18 +106,17 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           hasDeviceOnlyData(await SharedPreferences.getInstance(), _email.text);
       if (!mounted) return;
       _upsetFor(wrongLogin ? OwlMood.angry : OwlMood.confused);
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      final GoRouter? router = GoRouter.maybeOf(context);
+      AppNotify.error(
+        deviceOnly ? l.authDeviceAccountHint : authFailureMessage(error, l),
         duration: Duration(seconds: wrongLogin ? 10 : 4),
-        content: Text(deviceOnly
-            ? l.authDeviceAccountHint
-            : authFailureMessage(error, l)),
-        action: wrongLogin
-            ? SnackBarAction(
+        action: wrongLogin && router != null
+            ? NotifyAction(
                 label: l.authCreateAccountAction,
-                onPressed: () => context.go('/signup'),
+                onPressed: () => router.go('/signup'),
               )
             : null,
-      ));
+      );
     } finally {
       if (mounted) setState(() => _loading = false);
     }
