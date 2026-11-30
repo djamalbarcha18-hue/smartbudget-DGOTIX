@@ -28,9 +28,14 @@ export const AI_QUOTA: Record<Plan, Allowance> = {
 
 /** FREE's monthly cloud scans: 0 unless the secret FREE_OCR_SCANS says. */
 function freeOcrScans(): number {
-  const raw = (Deno.env.get("FREE_OCR_SCANS") ?? "").trim();
-  const n = Number(raw);
-  return raw && Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
+  try {
+    const raw = (Deno.env.get("FREE_OCR_SCANS") ?? "").trim();
+    const n = Number(raw);
+    return raw && Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
+  } catch {
+    // No env access (unit tests): the default.
+    return 0;
+  }
 }
 
 /** Cloud receipt OCR scans per period (docs/PRICING.md §3). */
