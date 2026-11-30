@@ -81,12 +81,21 @@ void main() {
           .allMatches(decl)
           .map((RegExpMatch m) => m.group(1)!)
           .join();
-      // Expert depth and an expert's confidence: no disclaimers or referrals.
+      // Expert depth, no boilerplate disclaimers, honest about what it is.
       expect(server, contains('doctoral-level knowledge in financial management'));
-      expect(server, contains('Do not add disclaimers'));
+      expect(server, contains('Do not add boilerplate disclaimers'));
       expect(server, contains('advice to consult an expert'));
-      expect(server, isNot(contains('licensed advisor')));
+      expect(server, contains('never claim to be a licensed financial advisor'));
       expect(server, isNot(contains('suggest confirming')));
+      // One global assistant: neutral, religious only when asked.
+      expect(server, contains('Be neutral between financial systems'));
+      expect(server, contains("Never assume the user's religion"));
+      expect(server, contains('no religious or moral verdict unless they ask'));
+      expect(server, contains('religious ruling (fatwa)'));
+      expect(server, contains('scholars differ'));
+      expect(server, isNot(contains('Prefer halal')));
+      expect(server, contains('Never invent figures, laws or rules'));
+      expect(server, contains('only when missing information is essential'));
       // Still honest about figures and returns.
       expect(server, contains('never promise guaranteed returns'));
       // Only these topics; anything else is declined.
@@ -108,6 +117,21 @@ void main() {
           currency: 'USD', today: '2026-09-24', hasData: false));
       expect(s, contains('No transactions recorded yet.'));
       expect(s, isNot(contains('Budget')));
+    });
+
+    test('no zakat line when the Islamic features are off', () {
+      final String s = AiSnapshot.build(const AiSnapshotInput(
+        currency: 'USD',
+        today: '2026-09-24',
+        hasData: true,
+        monthLabel: '2026-09',
+        monthIncome: r'$ 4,430.00',
+        monthExpense: r'$ 2,047.00',
+        monthNet: r'$ 2,383.00',
+        includeZakat: false,
+      ));
+      expect(s, isNot(contains('Zakat')));
+      expect(s, contains(r'This month (2026-09): income $ 4,430.00'));
     });
 
     test('includes the month, categories, budget and health lines', () {

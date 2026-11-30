@@ -150,6 +150,7 @@ class AiSnapshotInput {
     this.recurringDueCount = 0,
     this.recurringDueTotal,
     this.zakatDue,
+    this.includeZakat = true,
     this.healthScore,
     this.healthStatus,
     this.healthConfidence,
@@ -189,6 +190,10 @@ class AiSnapshotInput {
   final int recurringDueCount;
   final String? recurringDueTotal;
   final String? zakatDue; // null = not due / unknown
+
+  /// False when the user turned the Islamic features off: no zakat line, so
+  /// the assistant assumes nothing about the user's religion.
+  final bool includeZakat;
   final int? healthScore;
   final String? healthStatus;
   final int? healthConfidence;
@@ -254,9 +259,11 @@ abstract final class AiSnapshot {
       b.writeln('Recurring payments due in the next 7 days: '
           '${i.recurringDueCount}, expenses total ${i.recurringDueTotal}.');
     }
-    b.writeln(i.zakatDue != null
-        ? 'Zakat: due, ${i.zakatDue}.'
-        : 'Zakat: not due (or nisab not reached).');
+    if (i.includeZakat) {
+      b.writeln(i.zakatDue != null
+          ? 'Zakat: due, ${i.zakatDue}.'
+          : 'Zakat: not due (or nisab not reached).');
+    }
     if (i.healthScore != null) {
       b.writeln('Financial health: ${i.healthScore}/100 (${i.healthStatus}), '
           'data confidence ${i.healthConfidence}%.');
