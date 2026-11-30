@@ -9,7 +9,6 @@ import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_glass.dart';
 import 'package:smartbudget/features/analytics/domain/alerts.dart';
 import 'package:smartbudget/features/billing/application/feature_gate_provider.dart';
-import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
 import 'package:smartbudget/features/billing/domain/feature_gate.dart';
 import 'package:smartbudget/features/notifications/application/notifications_controller.dart';
 import 'package:smartbudget/features/notifications/domain/notification_feed.dart';
