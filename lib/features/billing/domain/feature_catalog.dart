@@ -176,7 +176,8 @@ abstract final class FeatureCatalog {
       feature: Feature.cloudOcr,
       minTier: Plan.free,
       quotas: <Plan, Quota>{
-        Plan.free: Quota(2, QuotaWindow.monthly),
+        // PRO only (and the 14-day trial's 5): FREE reads on the phone.
+        Plan.free: Quota(0, QuotaWindow.monthly),
         Plan.pro: Quota(50, QuotaWindow.monthly),
       },
     ),

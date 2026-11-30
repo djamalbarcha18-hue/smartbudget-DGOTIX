@@ -45,7 +45,7 @@ void main() {
     });
 
     test('Cloud OCR: 2 / 50 a month', () {
-      expect(FeatureCatalog.quotaFor(Feature.cloudOcr, Plan.free)!.limit, 2);
+      expect(FeatureCatalog.quotaFor(Feature.cloudOcr, Plan.free)!.limit, 0);
       expect(FeatureCatalog.quotaFor(Feature.cloudOcr, Plan.pro)!.limit, 50);
     });
 

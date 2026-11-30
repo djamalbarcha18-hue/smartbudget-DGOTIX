@@ -10,6 +10,9 @@ import { check, db, finish, load, model, outbound, paypal, paypalHeaders, paypal
 // A short model deadline, so the "stuck model" scenario below runs quickly.
 Deno.env.set("OCR_TIMEOUT_MS", "300");
 Deno.env.set("AI_TIMEOUT_MS", "300");
+// FREE has no cloud scans by default (quota_test.ts checks that); these
+// scenarios exercise the scan path with the switchable monthly allowance.
+Deno.env.set("FREE_OCR_SCANS", "2");
 const handlers = await load("whop-webhook", "paypal-webhook", "create-checkout", "receipt-scan", "ai-gateway", "billing-config", "delete-account", "market-proxy", "parallel-proxy");
 db.tables.billing_prices = PRICES;
 const U1 = "11111111-1111-4111-8111-111111111111";

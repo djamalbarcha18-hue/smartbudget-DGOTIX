@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:smartbudget/features/ai/application/ai_consent.dart';
+import 'package:smartbudget/features/billing/application/entitlement_controller.dart';
+import 'package:smartbudget/features/billing/domain/plan.dart';
 import 'package:smartbudget/features/billing/presentation/plan_labels.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -123,6 +125,7 @@ class _ReceiptScanButtonState extends ConsumerState<ReceiptScanButton> {
           duplicate: duplicate,
           offline: !r.fromCloud,
           cloudQuotaReached: r.cloudQuotaReached,
+          cloudProOnly: ref.read(effectivePlanProvider) == Plan.free,
           onUpgrade: () => router.go('/plans'),
           walletCurrency: ref.read(
               walletCurrencyProvider(ref.read(effectiveDefaultWalletProvider))),
@@ -207,7 +210,11 @@ class _ReceiptScanButtonState extends ConsumerState<ReceiptScanButton> {
       case ReceiptScanError.rateLimited:
         return l.receiptErrRateLimited;
       case ReceiptScanError.quotaExceeded:
-        return l.receiptErrQuota;
+        // FREE has no cloud scans at all: it's a Pro feature, not a used-up
+        // monthly allowance.
+        return ref.read(effectivePlanProvider) == Plan.free
+            ? l.receiptErrProOnly
+            : l.receiptErrQuota;
       case ReceiptScanError.offlineUnsupported:
         return l.receiptErrOffline;
       case ReceiptScanError.providerError:

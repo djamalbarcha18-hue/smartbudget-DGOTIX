@@ -26,9 +26,19 @@ export const AI_QUOTA: Record<Plan, Allowance> = {
   pro: { limit: 80, window: "monthly" },
 };
 
+/** FREE's monthly cloud scans: 0 unless the secret FREE_OCR_SCANS says. */
+function freeOcrScans(): number {
+  const raw = (Deno.env.get("FREE_OCR_SCANS") ?? "").trim();
+  const n = Number(raw);
+  return raw && Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
+}
+
 /** Cloud receipt OCR scans per period (docs/PRICING.md §3). */
 export const OCR_QUOTA: Record<Plan, Allowance> = {
-  free: { limit: 2, window: "monthly" },
+  // Cloud scans are a PRO feature, tried during the 14-day trial (owner's
+  // decision 2026-11-30); FREE reads receipts on the phone. The secret
+  // FREE_OCR_SCANS turns a monthly free allowance back on without a deploy.
+  free: { limit: freeOcrScans(), window: "monthly" },
   pro: { limit: 50, window: "monthly" },
 };
 

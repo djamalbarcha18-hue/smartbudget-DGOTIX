@@ -141,9 +141,9 @@ void main() {
     });
   });
 
-  test('FREE: 2 cloud scans a month', () {
+  test('FREE: no cloud scans (PRO and the trial only)', () {
     final Quota q = FeatureCatalog.quotaFor(Feature.cloudOcr, Plan.free)!;
-    expect(q.limit, 2);
+    expect(q.limit, 0);
     expect(q.window, QuotaWindow.monthly);
   });
 
