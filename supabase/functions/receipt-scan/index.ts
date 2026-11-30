@@ -57,6 +57,9 @@ const MODEL = Deno.env.get("GEMINI_MODEL") ?? "gemini-flash-latest";
 const FALLBACK_MODEL = Deno.env.get("GEMINI_FALLBACK_MODEL") ??
   "gemini-flash-lite-latest";
 const MODELS = [...new Set([MODEL, FALLBACK_MODEL].filter((m) => m))];
+// The request form (step of the ladder below) each model last accepted: the
+// next scans start there instead of being refused again (saves seconds).
+const acceptedForm = new Map<string, number>();
 
 // Size limits, well above a receipt photo from the app (at most 1280 px
 // across, JPEG): one image, or three strips of a long receipt. Only image
@@ -140,6 +143,8 @@ const SCHEMA_V2 = {
     dt: S,
     cur: S,
     sym: S,
+    // The store's country, only to tell which "$" (or riyal, dinar…) it is.
+    cc: S,
     sup: S,
     cus: S,
     cat: { type: "STRING", enum: CATEGORIES_V2 },
@@ -187,12 +192,16 @@ const PROMPT_V2 = [
   "- sub = subtotal (Subtotal, Sous-total, Total HT, المجموع الفرعي). dis =",
   "  total discount (Discount, Remise, الخصم). tax = tax amount (VAT, TVA,",
   "  الضريبة). tot = grand total to pay (Total, Total TTC, Net à payer, Grand",
-  "  total, الإجمالي). paid = amount paid or tendered. due = amount due or",
-  "  balance left to pay.",
+  "  total, الإجمالي). paid = amount paid or tendered. due = balance still",
+  "  left to pay AFTER payment; when 'Amount due' only repeats the total",
+  "  before payment, due = ''.",
   "- inv = invoice or receipt number. dt = date as YYYY-MM-DD (dd/mm/yyyy on",
   "  French and Arabic receipts); '' if absent.",
   "- sym = the currency sign or word exactly as printed (DA, د.ج, €, $, DH,",
-  "  SAR...). cur = its ISO 4217 code only when certain, else ''.",
+  "  SAR...). cc = the store's country as ISO 3166 alpha-2 (US, CA, DZ, FR,",
+  "  SA...) told from its address, state, phone code or tax wording; '' if",
+  "  unclear. cur = the ISO 4217 code of the sign IN THAT COUNTRY ($ in the",
+  "  US is USD, in Canada CAD); '' only when it can't be told.",
   "- sup = store or supplier name. cus = customer name if printed.",
   "- cat = the best fit from the allowed list.",
   "- r = false only when the image is not an invoice or cannot be read.",
@@ -478,6 +487,7 @@ async function scanV2(
     dt: normalizeDate(toStr(d.dt)),
     cur: toStr(d.cur).toUpperCase().slice(0, 3),
     sym: toStr(d.sym).slice(0, 8),
+    cc: toStr(d.cc).toUpperCase().replace(/[^A-Z]/g, "").slice(0, 2),
     sup: maskCards(toStr(d.sup)),
     cus: maskCards(toStr(d.cus)),
     cat: CATEGORIES_V2.includes(toStr(d.cat)) ? toStr(d.cat) : "أخرى",
@@ -580,9 +590,14 @@ async function readOneOnce(
     ];
     let res!: Response;
     let refusal = "";
-    for (const [noThinking, schema] of ladder) {
+    const from = acceptedForm.get(model) ?? 0;
+    for (let step = from; step < ladder.length; step++) {
+      const [noThinking, schema] = ladder[step];
       res = await call(model, noThinking, schema);
-      if (res.status !== 400) break;
+      if (res.status !== 400) {
+        if (res.ok) acceptedForm.set(model, step);
+        break;
+      }
       refusal = cleanError(await res.text());
       logProblem(
         model,
