@@ -562,34 +562,52 @@ async function readOneOnce(
     );
 
   // The last problem met, returned when no model could read the image.
+  // Set when a model refused every form of the request (400).
+  let unavailable: ReadFailure | null = null;
   let failure: ReadFailure = {
     error: "provider_error",
     status: 502,
   };
   for (const model of MODELS) {
-    let res = await call(model, true);
-    // A model that can't turn thinking off rejects the setting: ask again
-    // without it rather than failing the scan.
-    if (res.status === 400) {
-      const detail = await res.text();
-      if (/thinking/i.test(detail)) {
-        res = await call(model, false);
-      } else {
-        // Most likely the answer format (schema): ask once without it.
-        logProblem(model, 400, "bad_request:" + detail.slice(0, 120));
-        res = await call(model, true, false);
-      }
+    // A model may refuse a setting (400): turning thinking off, or the
+    // strict answer schema. Each refusal is retried with less asked of the
+    // model; the prompt describes the same JSON, so it can answer anyway.
+    const ladder: Array<[boolean, boolean]> = [
+      [true, true],
+      [false, true],
+      [true, false],
+      [false, false],
+    ];
+    let res!: Response;
+    let refusal = "";
+    for (const [noThinking, schema] of ladder) {
+      res = await call(model, noThinking, schema);
+      if (res.status !== 400) break;
+      refusal = cleanError(await res.text());
+      logProblem(
+        model,
+        400,
+        `refused thinkingOff=${noThinking} schema=${schema}: ${refusal}`,
+      );
     }
-    if (res.status === 401 || res.status === 403 || res.status === 400) {
-      const why = res.status === 400 ? (await res.text()).slice(0, 120) : "";
-      if (res.status !== 400) await res.body?.cancel();
-      logProblem(model, res.status, "refused " + why);
-      // Our request or key: another model won't do better.
+    if (res.status === 401 || res.status === 403) {
+      await res.body?.cancel();
+      logProblem(model, res.status, "key refused");
+      // The key: another model won't do better.
       return {
         error: "ocr_unavailable",
         status: 503,
         reason: `model_${res.status}`,
       };
+    }
+    if (res.status === 400) {
+      // Every form refused by this model: the backup model may accept it.
+      unavailable = {
+        error: "ocr_unavailable",
+        status: 503,
+        reason: `model_400 ${refusal}`.trim(),
+      };
+      continue;
     }
     if (!res.ok) {
       // Busy (503), retired (404), rate limited (429), failing (5xx): the
@@ -624,7 +642,19 @@ async function readOneOnce(
       failure = { error: "bad_json", status: 502 };
     }
   }
-  return failure;
+  return unavailable ?? failure;
+}
+
+/** The model's error text, short and safe to show (no key-like strings). */
+function cleanError(body: string): string {
+  let msg = body;
+  try {
+    msg = String(JSON.parse(body)?.error?.message ?? body);
+  } catch {
+    // Not JSON: the raw text.
+  }
+  return msg.replace(/AIza[0-9A-Za-z_-]{10,}/g, "[key]").replace(/\s+/g, " ")
+    .slice(0, 90);
 }
 
 /** One line in the function's logs per problem with the model (no image, no
