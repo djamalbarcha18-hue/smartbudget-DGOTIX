@@ -98,15 +98,18 @@ class GeminiOnlineEngine implements ReceiptOcrEngine {
 
   ReceiptScanException _mapFunctionException(FunctionException e) {
     String? err;
+    String? detail;
     final Object? details = e.details;
     if (details is Map) {
       err = details['error']?.toString();
+      detail = err == 'ocr_unavailable' ? details['reason']?.toString() : null;
       // The day's cap, not the plan's: "try again later", no upgrade.
       if (err == 'quota_exceeded' && details['scope'] == 'daily') {
         err = 'rate_limited';
       }
     }
-    return ReceiptScanException(_codeFromError(err), status: e.status);
+    return ReceiptScanException(_codeFromError(err),
+        status: e.status, detail: detail);
   }
 
   ReceiptScanError _codeFromError(String? err) {

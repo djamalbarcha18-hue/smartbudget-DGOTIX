@@ -239,7 +239,11 @@ Deno.serve(async (req: Request) => {
     // DGOTIX's server key only. Without it the cloud scanner is simply not
     // available yet (the app falls back to on-device OCR where it can).
     const apiKey = (Deno.env.get("GEMINI_API_KEY") ?? "").trim();
-    if (!apiKey) return jsonResponse({ error: "ocr_unavailable" }, 503, cors);
+    // "reason": a short code (no secrets) shown with the app's message, so
+    // the cause can be told apart without reading the server's logs.
+    if (!apiKey) {
+      return jsonResponse({ error: "ocr_unavailable", reason: "no_key" }, 503, cors);
+    }
 
     // Every cloud scan is metered per plan (docs/PRICING.md §3).
     const month = monthKey();
@@ -278,7 +282,12 @@ Deno.serve(async (req: Request) => {
       reservation === "error"
     ) {
       // The app reads the receipt on the device instead.
-      return jsonResponse({ error: "ocr_unavailable" }, 503, cors);
+      console.warn(`receipt-scan reservation=${reservation}`);
+      return jsonResponse(
+        { error: "ocr_unavailable", reason: `limit_${reservation}` },
+        503,
+        cors,
+      );
     }
     usage.reserved = reservation === "ok";
     giveBack = () => releaseUsage(db, userId, "ocr", month, trust);
@@ -438,7 +447,13 @@ async function scanV2(
   );
   const failed = results.find((r) => "error" in r);
   if (failed && "error" in failed) {
-    return jsonResponse({ error: failed.error }, failed.status, cors);
+    return jsonResponse(
+      failed.reason
+        ? { error: failed.error, reason: failed.reason }
+        : { error: failed.error },
+      failed.status,
+      cors,
+    );
   }
   const parts = results.map((r) => (r as { data: Reading }).data);
   const d: Reading = n > 1 ? mergeReadings(parts) : parts[0];
@@ -488,13 +503,16 @@ async function scanV2(
 }
 
 /** One Gemini reading of one image: the parsed JSON, or an error to return. */
+/** Why a part couldn't be read; [reason] only for "ocr_unavailable". */
+type ReadFailure = { error: string; status: number; reason?: string };
+
 async function readOne(
   apiKey: string,
   imageBase64: string,
   mimeType: string,
   deadline: AbortSignal,
   partNote: string,
-): Promise<{ data: Reading } | { error: string; status: number }> {
+): Promise<{ data: Reading } | ReadFailure> {
   try {
     return await readOneOnce(apiKey, imageBase64, mimeType, deadline, partNote);
   } catch (e) {
@@ -509,8 +527,8 @@ async function readOneOnce(
   mimeType: string,
   deadline: AbortSignal,
   partNote: string,
-): Promise<{ data: Reading } | { error: string; status: number }> {
-  const call = (model: string, noThinking: boolean) =>
+): Promise<{ data: Reading } | ReadFailure> {
+  const call = (model: string, noThinking: boolean, schema = true) =>
     fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
       {
@@ -526,7 +544,9 @@ async function readOneOnce(
           }],
           generationConfig: {
             responseMimeType: "application/json",
-            responseSchema: SCHEMA_V2,
+            // The prompt describes the same JSON, so a model that rejects
+            // the schema can still answer without it.
+            ...(schema ? { responseSchema: SCHEMA_V2 } : {}),
             temperature: 0,
             // About 150 lines of items per part (up to 3 parts a scan); the
             // cap bounds the cost of an unusually long receipt. A model that
@@ -542,7 +562,7 @@ async function readOneOnce(
     );
 
   // The last problem met, returned when no model could read the image.
-  let failure: { error: string; status: number } = {
+  let failure: ReadFailure = {
     error: "provider_error",
     status: 502,
   };
@@ -555,14 +575,21 @@ async function readOneOnce(
       if (/thinking/i.test(detail)) {
         res = await call(model, false);
       } else {
-        logProblem(model, 400, "bad_request");
-        // Our request or key: another model won't do better.
-        return { error: "ocr_unavailable", status: 503 };
+        // Most likely the answer format (schema): ask once without it.
+        logProblem(model, 400, "bad_request:" + detail.slice(0, 120));
+        res = await call(model, true, false);
       }
     }
     if (res.status === 401 || res.status === 403 || res.status === 400) {
-      logProblem(model, res.status, "refused");
-      return { error: "ocr_unavailable", status: 503 };
+      const why = res.status === 400 ? (await res.text()).slice(0, 120) : "";
+      if (res.status !== 400) await res.body?.cancel();
+      logProblem(model, res.status, "refused " + why);
+      // Our request or key: another model won't do better.
+      return {
+        error: "ocr_unavailable",
+        status: 503,
+        reason: `model_${res.status}`,
+      };
     }
     if (!res.ok) {
       // Busy (503), retired (404), rate limited (429), failing (5xx): the
