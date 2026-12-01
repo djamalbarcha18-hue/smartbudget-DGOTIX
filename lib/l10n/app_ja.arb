@@ -293,8 +293,6 @@
   "authSignInLink": "ログイン",
   "authSignOut": "ログアウト",
   "accountMenuTitle": "SmartBudget アカウント",
-  "accountMenuSettings": "アカウント設定",
-  "accountMenuSecurity": "セキュリティとログイン",
   "authResetSent": "このメールアドレスのアカウントがあれば、コードをお送りしました。",
   "valRequired": "必須項目です",
   "valEmail": "有効なメールアドレスを入力してください",

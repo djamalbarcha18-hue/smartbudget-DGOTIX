@@ -349,8 +349,6 @@
   "authSignInLink": "سجّل الدخول",
   "authSignOut": "تسجيل الخروج",
   "accountMenuTitle": "حساب SmartBudget",
-  "accountMenuSettings": "إعدادات الحساب",
-  "accountMenuSecurity": "الأمان وتسجيل الدخول",
   "authResetSent": "إن كان لهذا البريد حساب، فرمز التحقّق في طريقه إليك.",
   "valRequired": "هذا الحقل مطلوب",
   "valEmail": "أدخل بريداً إلكترونياً صالحاً",

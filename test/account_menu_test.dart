@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:smartbudget/features/settings/presentation/settings_page.dart';
 import 'package:smartbudget/features/shell/account_menu.dart';
 
 void main() {
@@ -32,12 +31,5 @@ void main() {
       expect(maskEmail('no-at-sign'), '•••');
       expect(maskEmail('@domain.com'), '•••');
     });
-  });
-
-  test('the security link opens the existing settings section', () {
-    expect(accountSettingsRoute, '/settings');
-    expect(Uri.parse(accountSecurityRoute).path, '/settings');
-    expect(Uri.parse(accountSecurityRoute).queryParameters['section'],
-        SettingsPage.securitySection);
   });
 }

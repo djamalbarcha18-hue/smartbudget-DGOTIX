@@ -293,8 +293,6 @@
   "authSignInLink": "Войти",
   "authSignOut": "Выйти",
   "accountMenuTitle": "Аккаунт SmartBudget",
-  "accountMenuSettings": "Настройки аккаунта",
-  "accountMenuSecurity": "Безопасность и вход",
   "authResetSent": "Если для этого e-mail есть аккаунт, код подтверждения уже в пути.",
   "valRequired": "Обязательное поле",
   "valEmail": "Введите корректный адрес e-mail",

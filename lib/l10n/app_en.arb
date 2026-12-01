@@ -350,8 +350,6 @@
   "authSignOut": "Sign out",
   "accountMenuTitle": "SmartBudget account",
   "@accountMenuTitle": { "description": "Fixed heading of the account menu under the avatar. Never shows the user's name." },
-  "accountMenuSettings": "Account settings",
-  "accountMenuSecurity": "Security & sign-in",
   "authResetSent": "If that email has an account, a verification code is on its way.",
   "valRequired": "This field is required",
   "valEmail": "Enter a valid email address",

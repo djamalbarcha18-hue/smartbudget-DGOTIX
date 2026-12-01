@@ -293,8 +293,6 @@
   "authSignInLink": "وارد شوید",
   "authSignOut": "خروج",
   "accountMenuTitle": "حساب SmartBudget",
-  "accountMenuSettings": "تنظیمات حساب",
-  "accountMenuSecurity": "امنیت و ورود",
   "authResetSent": "اگر این ایمیل حسابی داشته باشد، کد تأیید در راه است.",
   "valRequired": "این فیلد الزامی است",
   "valEmail": "یک ایمیل معتبر وارد کنید",

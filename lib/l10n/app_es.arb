@@ -293,8 +293,6 @@
   "authSignInLink": "Iniciar sesión",
   "authSignOut": "Cerrar sesión",
   "accountMenuTitle": "Cuenta de SmartBudget",
-  "accountMenuSettings": "Ajustes de la cuenta",
-  "accountMenuSecurity": "Seguridad e inicio de sesión",
   "authResetSent": "Si ese correo tiene una cuenta, el código de verificación ya va en camino.",
   "valRequired": "Este campo es obligatorio",
   "valEmail": "Introduce un correo válido",

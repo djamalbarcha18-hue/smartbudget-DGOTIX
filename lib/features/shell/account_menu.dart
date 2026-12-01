@@ -2,7 +2,6 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_glass.dart';
@@ -27,15 +26,11 @@ String maskEmail(String email) {
   return '${local.take(keep)}•••@$domain';
 }
 
-/// Where the account menu's links go: pages that already exist.
-const String accountSettingsRoute = '/settings';
-const String accountSecurityRoute = '/settings?section=security';
-
-enum _AccountAction { settings, security, signOut }
+enum _AccountAction { signOut }
 
 /// The avatar in the top bar and the small account menu under it: the
-/// account (fixed title + masked e-mail), account settings, security and
-/// sign-in, and sign out. Everything shown comes from the current session:
+/// account (fixed title + masked e-mail) and sign out. Settings live in the
+/// side menu, so they are not repeated here. Everything shown comes from the current session:
 /// opening it asks the backend for nothing.
 class AccountMenuButton extends ConsumerWidget {
   const AccountMenuButton({super.key});
@@ -64,14 +59,9 @@ class AccountMenuButton extends ConsumerWidget {
       shape: const RoundedRectangleBorder(borderRadius: DsRadius.brLg),
       clipBehavior: Clip.antiAlias,
       onSelected: (_AccountAction a) {
-        switch (a) {
-          case _AccountAction.settings:
-            context.go(accountSettingsRoute);
-          case _AccountAction.security:
-            context.go(accountSecurityRoute);
-          case _AccountAction.signOut:
-            // The same sign-out as before.
-            ref.read(authControllerProvider.notifier).signOut();
+        // The same sign-out as before.
+        if (a == _AccountAction.signOut) {
+          ref.read(authControllerProvider.notifier).signOut();
         }
       },
       itemBuilder: (BuildContext context) => <PopupMenuEntry<_AccountAction>>[
@@ -89,7 +79,7 @@ class _AccountPanel extends PopupMenuEntry<_AccountAction> {
   final AuthUser? user;
 
   @override
-  double get height => 230;
+  double get height => 140;
 
   @override
   bool represents(_AccountAction? value) => false;
@@ -176,25 +166,6 @@ class _AccountPanelState extends State<_AccountPanel> {
                 ),
                 _Line(color: g.borderColor),
                 const SizedBox(height: DsSpacing.xs),
-                _Row(
-                  icon: Icons.settings_outlined,
-                  label: l.accountMenuSettings,
-                  color: c.textPrimary,
-                  iconColor: c.brand,
-                  chevron: c.textFaint,
-                  onTap: () => _pick(_AccountAction.settings),
-                ),
-                _Row(
-                  icon: Icons.verified_user_outlined,
-                  label: l.accountMenuSecurity,
-                  color: c.textPrimary,
-                  iconColor: c.brand,
-                  chevron: c.textFaint,
-                  onTap: () => _pick(_AccountAction.security),
-                ),
-                const SizedBox(height: DsSpacing.xs),
-                _Line(color: g.borderColor),
-                const SizedBox(height: DsSpacing.xs),
                 // A calm red: softened toward the text colour.
                 _Row(
                   icon: Icons.logout_rounded,
@@ -231,7 +202,6 @@ class _Row extends StatelessWidget {
     required this.color,
     required this.iconColor,
     required this.onTap,
-    this.chevron,
     this.hover,
   });
 
@@ -241,8 +211,6 @@ class _Row extends StatelessWidget {
   final Color iconColor;
   final VoidCallback onTap;
 
-  /// The "opens a page" arrow's colour; none for an action.
-  final Color? chevron;
   final Color? hover;
 
   @override
@@ -274,9 +242,6 @@ class _Row extends StatelessWidget {
                         ?.copyWith(color: color, fontWeight: FontWeight.w500),
                   ),
                 ),
-                if (chevron != null)
-                  // Mirrors itself in right-to-left languages.
-                  Icon(Icons.chevron_right_rounded, size: 18, color: chevron),
               ],
             ),
           ),

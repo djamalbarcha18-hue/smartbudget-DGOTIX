@@ -293,8 +293,6 @@
   "authSignInLink": "Hyr",
   "authSignOut": "Dil",
   "accountMenuTitle": "Llogaria SmartBudget",
-  "accountMenuSettings": "Cilësimet e llogarisë",
-  "accountMenuSecurity": "Siguria dhe hyrja",
   "authResetSent": "Nëse ky email ka llogari, një kod verifikimi është rrugës.",
   "valRequired": "Kjo fushë është e detyrueshme",
   "valEmail": "Shkruaj një adresë email të vlefshme",

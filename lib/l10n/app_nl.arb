@@ -293,8 +293,6 @@
   "authSignInLink": "Inloggen",
   "authSignOut": "Uitloggen",
   "accountMenuTitle": "SmartBudget-account",
-  "accountMenuSettings": "Accountinstellingen",
-  "accountMenuSecurity": "Beveiliging en inloggen",
   "authResetSent": "Als er een account bij dit e-mailadres hoort, is er een verificatiecode onderweg.",
   "valRequired": "Dit veld is verplicht",
   "valEmail": "Vul een geldig e-mailadres in",
