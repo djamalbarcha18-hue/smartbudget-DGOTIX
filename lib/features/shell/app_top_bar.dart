@@ -21,13 +21,11 @@ import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/features/app_lock/application/app_lock_controller.dart';
-import 'package:smartbudget/features/auth/application/auth_controller.dart';
-import 'package:smartbudget/features/auth/domain/auth_user.dart';
 import 'package:smartbudget/features/notifications/presentation/notification_center.dart';
 import 'package:smartbudget/features/search/app_search.dart';
+import 'package:smartbudget/features/shell/account_menu.dart';
 import 'package:smartbudget/features/shell/brand_controls.dart';
 import 'package:smartbudget/features/shell/menu_hint.dart';
-import 'package:smartbudget/features/shell/user_avatar.dart';
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
@@ -226,7 +224,7 @@ class AppTopBar extends StatelessWidget {
           const ThemeToggleButton(),
           const NotificationsBell(inset: _phoneInset),
           const SizedBox(width: DsSpacing.xs),
-          const _ProfileChip(),
+          const AccountMenuButton(),
         ],
       ),
       ),
@@ -276,7 +274,7 @@ class AppTopBar extends StatelessWidget {
               // Only when a PIN is set; otherwise no empty slot in the row.
               if (lock) const _LockNowButton(),
               const NotificationsBell(inset: _phoneInset),
-              const Padding(padding: inset, child: _ProfileChip()),
+              const Padding(padding: inset, child: AccountMenuButton()),
             ],
           ),
         );
@@ -640,47 +638,6 @@ class _LockNowButton extends ConsumerWidget {
       tooltip: AppLocalizations.of(context).lockNow,
       icon: Icon(Icons.lock_outline_rounded, color: context.dsColors.brand),
       onPressed: () => ref.read(appLockProvider.notifier).lock(),
-    );
-  }
-}
-
-class _ProfileChip extends ConsumerWidget {
-  const _ProfileChip();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final DsColors c = context.dsColors;
-    final AppLocalizations l = AppLocalizations.of(context);
-    final AuthUser? user = ref.watch(authControllerProvider).user;
-    final String? name = user?.name;
-
-    return PopupMenuButton<String>(
-      tooltip: name ?? '',
-      offset: const Offset(0, 48),
-      color: c.bgElevated,
-      onSelected: (String value) {
-        if (value == 'signout') {
-          ref.read(authControllerProvider.notifier).signOut();
-        }
-      },
-      itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
-        if (name != null)
-          PopupMenuItem<String>(
-            enabled: false,
-            child: Text(name, style: Theme.of(context).textTheme.titleSmall),
-          ),
-        PopupMenuItem<String>(
-          value: 'signout',
-          child: Row(
-            children: <Widget>[
-              Icon(Icons.logout_rounded, size: 18, color: c.textMuted),
-              const SizedBox(width: DsSpacing.sm),
-              Text(l.authSignOut),
-            ],
-          ),
-        ),
-      ],
-      child: UserAvatar(name: name, imageUrl: user?.avatarUrl),
     );
   }
 }

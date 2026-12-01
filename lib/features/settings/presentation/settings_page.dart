@@ -71,7 +71,14 @@ import 'package:smartbudget/design_system/notifications/app_notify.dart';
 /// NO financial logic. Changing the base currency is a display/settings choice
 /// (single base currency per user — cross-currency conversion is a later phase).
 class SettingsPage extends ConsumerWidget {
-  const SettingsPage({super.key});
+  const SettingsPage({super.key, this.section});
+
+  /// A section to scroll to on opening (`/settings?section=security`, from
+  /// the account menu); null opens the page at its top.
+  final String? section;
+
+  /// The app lock: the account menu's "Security & sign-in".
+  static const String securitySection = 'security';
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -216,10 +223,13 @@ class SettingsPage extends ConsumerWidget {
               ],
 
               // App lock (PIN / device).
-              _SettingsSection(
-                icon: Icons.lock_outline_rounded,
-                title: l.settingsLock,
-                child: const AppLockSection(),
+              _RevealOnOpen(
+                active: section == securitySection,
+                child: _SettingsSection(
+                  icon: Icons.lock_outline_rounded,
+                  title: l.settingsLock,
+                  child: const AppLockSection(),
+                ),
               ),
               const SizedBox(height: DsSpacing.lg),
 
@@ -638,6 +648,48 @@ class _ThemeOptionState extends State<_ThemeOption> {
       ),
     );
   }
+}
+
+/// Scrolls [child] into view once it is laid out, when [active] (the page
+/// was opened for it). Nothing happens otherwise.
+class _RevealOnOpen extends StatefulWidget {
+  const _RevealOnOpen({required this.active, required this.child});
+  final bool active;
+  final Widget child;
+
+  @override
+  State<_RevealOnOpen> createState() => _RevealOnOpenState();
+}
+
+class _RevealOnOpenState extends State<_RevealOnOpen> {
+  @override
+  void initState() {
+    super.initState();
+    if (widget.active) _reveal();
+  }
+
+  @override
+  void didUpdateWidget(_RevealOnOpen old) {
+    super.didUpdateWidget(old);
+    if (widget.active && !old.active) _reveal();
+  }
+
+  void _reveal() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      Scrollable.ensureVisible(
+        context,
+        alignment: 0.05,
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 350),
+        curve: Curves.easeOutCubic,
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 class _SettingsSection extends StatelessWidget {

@@ -264,9 +264,11 @@ GoRouter buildRouter(Ref ref) {
           GoRoute(
             path: '/settings',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(
+                NoTransitionPage<void>(
                     child: OnboardingVisitMarker(
-                        step: OnboardingStepId.settings, child: SettingsPage())),
+                        step: OnboardingStepId.settings,
+                        child: SettingsPage(
+                            section: state.uri.queryParameters['section']))),
           ),
           GoRoute(
             path: '/support',
