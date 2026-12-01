@@ -292,6 +292,7 @@
   "authCreateOne": "Krijo një",
   "authSignInLink": "Hyr",
   "authSignOut": "Dil",
+  "accountMenuTitle": "Llogaria SmartBudget",
   "authResetSent": "Nëse ky email ka llogari, një kod verifikimi është rrugës.",
   "valRequired": "Kjo fushë është e detyrueshme",
   "valEmail": "Shkruaj një adresë email të vlefshme",

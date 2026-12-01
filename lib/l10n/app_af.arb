@@ -292,6 +292,7 @@
   "authCreateOne": "Skep een",
   "authSignInLink": "Meld aan",
   "authSignOut": "Meld af",
+  "accountMenuTitle": "SmartBudget-rekening",
   "authResetSent": "As daardie e-pos 'n rekening het, is 'n verifikasiekode op pad.",
   "valRequired": "Hierdie veld is verpligtend",
   "valEmail": "Voer 'n geldige e-posadres in",

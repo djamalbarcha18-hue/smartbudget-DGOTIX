@@ -292,6 +292,7 @@
   "authCreateOne": "Oluştur",
   "authSignInLink": "Giriş yap",
   "authSignOut": "Çıkış yap",
+  "accountMenuTitle": "SmartBudget hesabı",
   "authResetSent": "Bu e-postaya ait bir hesap varsa doğrulama kodu yolda.",
   "valRequired": "Bu alan zorunlu",
   "valEmail": "Geçerli bir e-posta adresi gir",

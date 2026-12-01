@@ -292,6 +292,7 @@
   "authCreateOne": "Crear una",
   "authSignInLink": "Iniciar sesión",
   "authSignOut": "Cerrar sesión",
+  "accountMenuTitle": "Cuenta de SmartBudget",
   "authResetSent": "Si ese correo tiene una cuenta, el código de verificación ya va en camino.",
   "valRequired": "Este campo es obligatorio",
   "valEmail": "Introduce un correo válido",

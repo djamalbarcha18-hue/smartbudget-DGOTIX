@@ -292,6 +292,7 @@
   "authCreateOne": "作成する",
   "authSignInLink": "ログイン",
   "authSignOut": "ログアウト",
+  "accountMenuTitle": "SmartBudget アカウント",
   "authResetSent": "このメールアドレスのアカウントがあれば、コードをお送りしました。",
   "valRequired": "必須項目です",
   "valEmail": "有効なメールアドレスを入力してください",

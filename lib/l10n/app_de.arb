@@ -292,6 +292,7 @@
   "authCreateOne": "Jetzt erstellen",
   "authSignInLink": "Anmelden",
   "authSignOut": "Abmelden",
+  "accountMenuTitle": "SmartBudget-Konto",
   "authResetSent": "Wenn zu dieser E-Mail-Adresse ein Konto existiert, ist ein Bestätigungscode unterwegs.",
   "valRequired": "Dieses Feld ist erforderlich",
   "valEmail": "Gib eine gültige E-Mail-Adresse ein",

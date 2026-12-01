@@ -292,6 +292,7 @@
   "authCreateOne": "Fungua moja",
   "authSignInLink": "Ingia",
   "authSignOut": "Toka",
+  "accountMenuTitle": "Akaunti ya SmartBudget",
   "authResetSent": "Ikiwa barua pepe hiyo ina akaunti, msimbo wa uthibitisho uko njiani.",
   "valRequired": "Sehemu hii inahitajika",
   "valEmail": "Andika anwani sahihi ya barua pepe",

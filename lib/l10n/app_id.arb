@@ -292,6 +292,7 @@
   "authCreateOne": "Buat akun",
   "authSignInLink": "Masuk",
   "authSignOut": "Keluar",
+  "accountMenuTitle": "Akun SmartBudget",
   "authResetSent": "Jika email itu terdaftar, kode verifikasi sedang dikirim.",
   "valRequired": "Kolom ini wajib diisi",
   "valEmail": "Masukkan alamat email yang valid",

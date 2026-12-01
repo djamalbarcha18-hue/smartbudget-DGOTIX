@@ -292,6 +292,7 @@
   "authCreateOne": "Napravi ga",
   "authSignInLink": "Prijavi se",
   "authSignOut": "Odjavi se",
+  "accountMenuTitle": "SmartBudget račun",
   "authResetSent": "Ako za taj e-mail postoji račun, verifikacioni kod je na putu.",
   "valRequired": "Ovo polje je obavezno",
   "valEmail": "Upiši ispravnu e-mail adresu",

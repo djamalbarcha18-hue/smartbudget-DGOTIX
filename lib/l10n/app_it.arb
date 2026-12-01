@@ -292,6 +292,7 @@
   "authCreateOne": "Creane uno",
   "authSignInLink": "Accedi",
   "authSignOut": "Esci",
+  "accountMenuTitle": "Account SmartBudget",
   "authResetSent": "Se a questa email corrisponde un account, un codice di verifica è in arrivo.",
   "valRequired": "Questo campo è obbligatorio",
   "valEmail": "Inserisci un indirizzo email valido",

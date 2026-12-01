@@ -292,6 +292,7 @@
   "authCreateOne": "去创建",
   "authSignInLink": "登录",
   "authSignOut": "退出登录",
+  "accountMenuTitle": "SmartBudget 账户",
   "authResetSent": "如果该邮箱有账户，验证码已在路上。",
   "valRequired": "此项为必填",
   "valEmail": "请输入有效的邮箱地址",

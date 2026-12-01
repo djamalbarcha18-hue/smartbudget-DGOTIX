@@ -292,6 +292,7 @@
   "authCreateOne": "बनाएँ",
   "authSignInLink": "साइन इन करें",
   "authSignOut": "साइन आउट",
+  "accountMenuTitle": "SmartBudget खाता",
   "authResetSent": "अगर इस ईमेल का खाता है, तो सत्यापन कोड भेज दिया गया है।",
   "valRequired": "यह फ़ील्ड ज़रूरी है",
   "valEmail": "सही ईमेल पता लिखें",
