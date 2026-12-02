@@ -49,7 +49,7 @@ jobs:
       # reviewer that can read logs but not download artifacts.
       - name: Print pictures
         run: |
-          for f in test_screens/goldens/*.png; do
+          for f in test_screens/goldens/*.png test_screens/goldens/*.pdf; do
             echo "SHOT-BEGIN $(basename "$f")"
             base64 -w 76 "$f"
             echo "SHOT-END"
