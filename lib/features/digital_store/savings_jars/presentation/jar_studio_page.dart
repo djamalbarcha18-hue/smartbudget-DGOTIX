@@ -10,6 +10,7 @@ import 'package:smartbudget/core/money/currency.dart';
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
+import 'package:smartbudget/design_system/brand/brand_assets.dart';
 import 'package:smartbudget/design_system/components/currency_flag.dart';
 import 'package:smartbudget/design_system/components/ds_back_button.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
@@ -391,6 +392,22 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
                 top,
+                const SizedBox(height: DsSpacing.md),
+                // The owl welcomes the user: the store's face.
+                GlassCard(
+                  padding: const EdgeInsets.all(DsSpacing.lg),
+                  child: Row(
+                    children: <Widget>[
+                      Image.asset(BrandAssets.owlSaver, height: 92),
+                      const SizedBox(width: DsSpacing.lg),
+                      Expanded(
+                        child: Text(l.jarProductDesc,
+                            style: t.bodyMedium
+                                ?.copyWith(fontWeight: FontWeight.w600)),
+                      ),
+                    ],
+                  ),
+                ),
                 const SizedBox(height: DsSpacing.lg),
                 Align(alignment: AlignmentDirectional.centerStart, child: modes),
                 const SizedBox(height: DsSpacing.lg),

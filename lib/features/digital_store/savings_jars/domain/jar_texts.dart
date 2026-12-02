@@ -78,12 +78,14 @@ abstract final class JarMoney {
     return '${MoneyFormatter.style.apply(f.format(ratio * 100))}%';
   }
 
-  /// A round target in words of [lang] ("10 million", "10 مليون"), for an
-  /// automatic title; any other target in full ("12,345,678"). Digits are
-  /// always Latin.
+  /// A round target of a million or more in words of [lang] ("10 million",
+  /// "10 ملايين"), for an automatic title; any other target in full
+  /// ("12,345,678", "1,000"). Digits are always Latin.
   static String short(Money m, String lang) {
     final int units = m.minorUnits ~/ m.currency.minorPerUnit;
-    if (units >= 1000 && roundish(units)) {
+    // Words for millions and up ("10 million"); smaller targets read best
+    // as the figure ("1,000").
+    if (units >= 1000000 && roundish(units)) {
       try {
         return LatinDigits.normalize(
             NumberFormat.compactLong(locale: lang).format(units));

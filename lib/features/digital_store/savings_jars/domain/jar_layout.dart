@@ -90,15 +90,15 @@ class DecorSpot {
   /// Full colour (the others are softened).
   final bool strong;
 
+  /// In the page's side and bottom margins only (the margin is 22 pt), so
+  /// a decoration never covers a word, a logo or a jar.
   static const List<DecorSpot> page = <DecorSpot>[
-    // Around the title.
-    DecorSpot(0.955, 0.035, 16, strong: true),
-    DecorSpot(0.905, 0.205, 10),
-    DecorSpot(0.33, 0.03, 9),
-    DecorSpot(0.27, 0.19, 12, strong: true),
-    // Beside the footer.
-    DecorSpot(0.035, 0.952, 12),
-    DecorSpot(0.965, 0.955, 12),
+    DecorSpot(0.019, 0.30, 10),
+    DecorSpot(0.981, 0.42, 12, strong: true),
+    DecorSpot(0.019, 0.62, 12, strong: true),
+    DecorSpot(0.981, 0.80, 10),
+    DecorSpot(0.06, 0.987, 9),
+    DecorSpot(0.94, 0.987, 9, strong: true),
   ];
 }
 

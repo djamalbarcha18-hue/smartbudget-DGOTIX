@@ -102,6 +102,15 @@ void main() {
           isNot(jars));
     });
 
+    test('varied jars are round for small targets too', () {
+      // 5,000 EUR in 100 jars: steps of 5, never 13 or 38.
+      final List<int> jars = _split(5000, 100, 'EUR', mode: JarSplit.varied);
+      expect(_sum(jars), 5000 * 100);
+      expect(jars.where((int j) => j % 500 != 0), isEmpty);
+      expect(JarAllocator.variedStepFor(100000 * 100, 100), 10000 * 100);
+      expect(JarAllocator.variedStepFor(40 * 100, 100), 5 * 100);
+    });
+
     test('every count, currency and target adds up (sweep)', () {
       for (final String code in <String>['DZD', 'USD', 'KWD', 'JPY']) {
         if (!Currencies.isKnown(code)) continue;
@@ -332,6 +341,8 @@ void main() {
       expect(JarMoney.short(c.target, 'ar'), isNot(contains('١')));
       expect(JarMoney.short(_card(units: 12345678).target, 'en'),
           '12,345,678');
+      expect(JarMoney.short(_card(units: 1000, count: 25).target, 'en'),
+          '1,000');
       expect(JarMoney.roundish(2500000), isTrue);
       expect(JarMoney.roundish(2510000), isFalse);
     });

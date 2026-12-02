@@ -67,6 +67,19 @@ abstract final class JarAllocator {
     return step * minorPerUnit;
   }
 
+  /// The step of varied jars: the largest 1 or 5 × a power of ten within an
+  /// eighth of the average jar, never under one whole unit. Jars then read
+  /// 15, 25, 40… (not 13, 38, 88), or 10,000s for 100,000 DZD jars.
+  static int variedStepFor(int averageMinor, int minorPerUnit) {
+    final int limit = averageMinor ~/ minorPerUnit ~/ 8;
+    int best = 1;
+    for (int p = 1; p <= limit; p *= 10) {
+      if (p <= limit) best = p;
+      if (5 * p <= limit) best = 5 * p;
+    }
+    return best * minorPerUnit;
+  }
+
   /// The amounts of [count] jars that add up to [targetMinor] exactly.
   ///
   /// [seed] orders the varied jars (the same seed gives the same card, so a
@@ -80,10 +93,12 @@ abstract final class JarAllocator {
   }) {
     final JarSplitError? error = check(targetMinor, count, minorPerUnit);
     if (error != null) throw JarSplitException(error);
-    final int step = stepFor(targetMinor ~/ count, minorPerUnit);
+    final int average = targetMinor ~/ count;
     final List<int> jars = switch (mode) {
-      JarSplit.equal => _equal(targetMinor, count, step),
-      JarSplit.varied => _varied(targetMinor, count, step, seed),
+      JarSplit.equal =>
+        _equal(targetMinor, count, stepFor(average, minorPerUnit)),
+      JarSplit.varied => _varied(targetMinor, count,
+          variedStepFor(average, minorPerUnit), seed),
     };
     assert(_sum(jars) == targetMinor);
     return jars;

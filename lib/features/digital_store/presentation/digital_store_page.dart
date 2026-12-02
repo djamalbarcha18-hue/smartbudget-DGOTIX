@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:smartbudget/design_system/brand/brand_assets.dart';
 import 'package:smartbudget/design_system/brand/dgotix_owl.dart';
 import 'package:smartbudget/design_system/components/ds_badge.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
-import 'package:smartbudget/design_system/icons/sb_icons.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
@@ -41,17 +41,8 @@ class DigitalStorePage extends StatelessWidget {
                 padding: const EdgeInsets.all(DsSpacing.xl),
                 child: Row(
                   children: <Widget>[
-                    Container(
-                      width: 72,
-                      height: 72,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: c.brand.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Icon(SbIcons.moneyBoxFilled,
-                          size: 38, color: c.brand),
-                    ),
+                    // The DGOTIX owl: the face of every store product.
+                    Image.asset(BrandAssets.owlSaver, height: 110),
                     const SizedBox(width: DsSpacing.lg),
                     Expanded(
                       child: Column(
