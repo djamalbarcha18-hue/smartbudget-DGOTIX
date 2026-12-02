@@ -236,6 +236,12 @@ GoRouter buildRouter(Ref ref) {
                       child: _DeferredStore(_StoreRoute.home)),
             ),
             GoRoute(
+              path: '/store/prints',
+              pageBuilder: (BuildContext context, GoRouterState state) =>
+                  const NoTransitionPage<void>(
+                      child: _DeferredStore(_StoreRoute.prints)),
+            ),
+            GoRoute(
               path: '/store/savings-jars',
               pageBuilder: (BuildContext context, GoRouterState state) =>
                   const NoTransitionPage<void>(
@@ -399,7 +405,7 @@ class _DeferredCalculatorState extends State<_DeferredCalculator> {
       );
 }
 
-enum _StoreRoute { home, jarCards, jarStudio }
+enum _StoreRoute { home, jarCards, jarStudio, prints }
 
 /// The Digital Store's code is fetched the first time it is opened.
 class _DeferredStore extends StatefulWidget {
@@ -426,6 +432,7 @@ class _DeferredStoreState extends State<_DeferredStore> {
               _StoreRoute.home => store.StorePage.home,
               _StoreRoute.jarCards => store.StorePage.jarCards,
               _StoreRoute.jarStudio => store.StorePage.jarStudio,
+              _StoreRoute.prints => store.StorePage.prints,
             },
             id: widget.id,
           );

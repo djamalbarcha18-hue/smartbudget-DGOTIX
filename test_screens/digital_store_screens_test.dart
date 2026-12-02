@@ -21,6 +21,10 @@ import 'package:smartbudget/core/money/currency.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/design_system/brand/brand_assets.dart';
 import 'package:smartbudget/design_system/theme/ds_theme.dart';
+import 'package:smartbudget/features/digital_store/presentation/digital_store_page.dart';
+import 'package:smartbudget/features/digital_store/prints/data/print_pdf.dart';
+import 'package:smartbudget/features/digital_store/prints/domain/print_design.dart';
+import 'package:smartbudget/features/digital_store/prints/presentation/prints_studio_page.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/data/jar_card_pdf.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_allocator.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_card.dart';
@@ -200,6 +204,49 @@ Future<Uint8List> _pdf(JarCard c) async {
   );
 }
 
+Future<Uint8List> _printPdf(PrintDesign d, AppLang lang) async {
+  final ReportFontSet faces = ReportFonts.forLanguage(lang);
+  pw.Font open(String p) =>
+      pw.Font.ttf(ByteData.view(File(p).readAsBytesSync().buffer));
+  return PrintPdf.build(
+    d,
+    printTextsOf(lang),
+    base: open(faces.base),
+    bold: open(faces.bold),
+    fallback: <pw.Font>[for (final String p in faces.fallback) open(p)],
+    art: PrintArt(
+      logoSvg: File(BrandAssets.dgotixColored).readAsStringSync(),
+      logoMonoSvg: File(BrandAssets.dgotixMono).readAsStringSync(),
+      owlPng: File(BrandAssets.owlSaver).readAsBytesSync(),
+      qrSvg: ShareQr.svg('https://smartbudget.dgotix.com/'),
+    ),
+    sheetNote: printSheetNote(d, lang),
+  );
+}
+
+/// Sample owl prints: (file name, design, language).
+final List<(String, PrintDesign, AppLang)> _prints =
+    <(String, PrintDesign, AppLang)>[
+  ('stickers_ar', const PrintDesign(islamic: true), AppLang.ar),
+  ('stickers_fr_pink', const PrintDesign(themeId: 'pink', stickerMm: 30),
+      AppLang.fr),
+  ('labels_ar', const PrintDesign(format: PrintFormat.labels, name: 'أمين'),
+      AppLang.ar),
+  ('labels_en_green',
+      const PrintDesign(format: PrintFormat.labels, themeId: 'greenGrowth'),
+      AppLang.en),
+  ('bookmarks_ar',
+      const PrintDesign(format: PrintFormat.bookmarks, themeId: 'dgotix'),
+      AppLang.ar),
+  ('mug_ar', const PrintDesign(format: PrintFormat.mug, name: 'أمين'),
+      AppLang.ar),
+  ('mug_en_dark',
+      const PrintDesign(format: PrintFormat.mug, themeId: 'premiumDark', phrase: 1),
+      AppLang.en),
+  ('phone_ar', const PrintDesign(format: PrintFormat.phone, name: 'سارة', themeId: 'pink', phrase: 4),
+      AppLang.ar),
+];
+
 /// Lets the owl picture and the SVG logos finish loading, then settles.
 Future<void> _settleImages(WidgetTester tester) async {
   await tester.runAsync(() async {
@@ -331,4 +378,39 @@ void main() {
       }
     });
   }
+
+  for (final (String name, PrintDesign d, AppLang lang) in _prints) {
+    test('print $name', () async {
+      final Uint8List bytes = await _printPdf(d, lang);
+      final File f = File('test_screens/goldens/store_print_$name.pdf');
+      await f.parent.create(recursive: true);
+      await f.writeAsBytes(bytes);
+    });
+  }
+
+  testWidgets('store home ar', (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1170, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(_app(const Locale('ar'),
+        const Scaffold(body: SafeArea(child: DigitalStorePage()))));
+    await _settleImages(tester);
+    await expectLater(find.byType(MaterialApp),
+        matchesGoldenFile('goldens/store_home_ar.png'));
+  });
+
+  testWidgets('prints studio ar', (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1170, 4200);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(_app(const Locale('ar'),
+        const Scaffold(body: SafeArea(child: PrintsStudioPage()))));
+    // The live preview rasterises through the platform; only the controls
+    // are captured here (the sheets themselves are the sample PDFs).
+    for (int i = 0; i < 5; i++) {
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    await expectLater(find.byType(MaterialApp),
+        matchesGoldenFile('goldens/store_prints_studio_ar.png'));
+  });
 }
