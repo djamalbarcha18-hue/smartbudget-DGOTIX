@@ -30,6 +30,7 @@ enum AppSection {
   exchangeRates,
   markets,
   calculator,
+  digitalStore,
   aiAssistant,
   plans,
   guide,
@@ -89,6 +90,7 @@ class NavDestination {
           IslamicFeatures.enabled.value ? l.navSadaqah : l.navGiving,
         AppSection.exchangeRates => l.navExchangeRates,
         AppSection.calculator => l.navCalculator,
+        AppSection.digitalStore => l.navDigitalStore,
         AppSection.markets => l.navMarkets,
         AppSection.aiAssistant => l.navAiAssistant,
         AppSection.plans => l.plansTitle,
@@ -104,13 +106,21 @@ abstract final class AppNav {
   /// launched in this build.
   static List<NavDestination> get destinations => <NavDestination>[
         for (final NavDestination d in all)
-          if ((isLaunched(d) || AppEnv.smartTrip) &&
+          if ((isLaunched(d) || _inTesting(d)) &&
               (!d.islamic || IslamicFeatures.enabled.value))
             d,
       ];
 
-  /// In every build (SmartTrip is still in testing).
-  static bool isLaunched(NavDestination d) => d.section != AppSection.trips;
+  /// In every build (SmartTrip and the Digital Store are still in testing).
+  static bool isLaunched(NavDestination d) =>
+      d.section != AppSection.trips && d.section != AppSection.digitalStore;
+
+  /// Not launched, but turned on in this build for testing.
+  static bool _inTesting(NavDestination d) => switch (d.section) {
+        AppSection.trips => AppEnv.smartTrip,
+        AppSection.digitalStore => AppEnv.digitalStore,
+        _ => false,
+      };
 
   /// Every destination, launched or not.
   static const List<NavDestination> all = <NavDestination>[
@@ -268,6 +278,13 @@ abstract final class AppNav {
       // Ordered with the last block; shown in the menu under Tools.
       group: NavGroup.markets,
     ),
+    // DGOTIX Digital Store (Tools), not launched (AppEnv.digitalStore).
+    NavDestination(
+      section: AppSection.digitalStore,
+      route: '/store',
+      icon: Icons.storefront_outlined,
+      group: NavGroup.markets,
+    ),
     // Account & help.
     NavDestination(
       section: AppSection.settings,
@@ -327,6 +344,7 @@ abstract final class AppMenu {
       AppSection.debts,
       AppSection.challenges,
       AppSection.calculator,
+      AppSection.digitalStore,
     ],
     NavFold.occasions: <AppSection>[
       AppSection.seasons,

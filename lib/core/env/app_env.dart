@@ -120,6 +120,15 @@ abstract final class AppEnv {
   static const bool smartTrip =
       kDebugMode || bool.fromEnvironment('SMART_TRIP', defaultValue: false);
 
+  /// DGOTIX Digital Store (Savings Jars and the digital products to come),
+  /// not launched: shown in debug builds and in WEB builds made with
+  /// `--dart-define=DIGITAL_STORE=true`. Never in the Google Play build
+  /// ([storeBuild]), whatever the flag: the store is on the official site
+  /// only for now. Launch = add the flag to the web build in
+  /// .github/workflows/deploy-web.yml.
+  static const bool digitalStore = !storeBuild &&
+      (kDebugMode || bool.fromEnvironment('DIGITAL_STORE', defaultValue: false));
+
   /// Partner offers in SmartTrip (eSIM, hotels, airlines…), not launched:
   /// shown in debug builds and with `--dart-define=PARTNER_OFFERS=true`.
   static const bool partnerOffers =

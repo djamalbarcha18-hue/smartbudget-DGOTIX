@@ -1,0 +1,252 @@
+import 'package:flutter/foundation.dart';
+
+import 'package:smartbudget/core/money/currency.dart';
+import 'package:smartbudget/core/money/money.dart';
+import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_allocator.dart';
+
+/// Paper sizes the card prints on.
+enum JarPaper { a4, a3 }
+
+/// A printable savings card: a target split into numbered jars, each ticked
+/// off as it is saved (DGOTIX Digital Store · Savings Jars).
+///
+/// The jars' amounts are stored, not recomputed on every read, so a saved
+/// card never changes by itself; only [JarCard.resplit] (asked for by the
+/// user) lays them out again.
+@immutable
+class JarCard {
+  const JarCard({
+    required this.id,
+    required this.name,
+    required this.currencyCode,
+    required this.targetMinor,
+    required this.split,
+    required this.seed,
+    required this.jars,
+    required this.createdAt,
+    required this.updatedAt,
+    this.done = const <int>{},
+    this.themeId = 'classicBlue',
+    this.owner = '',
+    this.note = '',
+    this.paper = JarPaper.a4,
+    this.landscape = false,
+  });
+
+  /// Ids start with this prefix.
+  static const String idPrefix = 'jar-';
+
+  final String id;
+
+  /// The challenge's own name (e.g. "New car").
+  final String name;
+  final String currencyCode;
+  final int targetMinor;
+  final JarSplit split;
+
+  /// Orders the varied jars (kept so the layout never reshuffles).
+  final int seed;
+
+  /// Each jar's amount, in minor units; they add up to [targetMinor].
+  final List<int> jars;
+
+  /// Indexes (0-based) of the jars already saved.
+  final Set<int> done;
+  final String themeId;
+
+  /// Optional, printed on the card.
+  final String owner;
+  final String note;
+  final JarPaper paper;
+  final bool landscape;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+
+  Currency get currency => Currencies.byCode(currencyCode);
+  int get count => jars.length;
+  Money get target => Money(targetMinor, currencyCode);
+
+  int get savedMinor {
+    int s = 0;
+    for (final int i in done) {
+      if (i >= 0 && i < jars.length) s += jars[i];
+    }
+    return s;
+  }
+
+  Money get saved => Money(savedMinor, currencyCode);
+  Money get remaining => Money(targetMinor - savedMinor, currencyCode);
+  double get progress => targetMinor == 0 ? 0 : savedMinor / targetMinor;
+  bool get complete => jars.isNotEmpty && done.length >= jars.length;
+
+  /// The average jar, rounded down to the minor unit.
+  Money get average =>
+      Money(jars.isEmpty ? 0 : targetMinor ~/ jars.length, currencyCode);
+
+  /// A new card, its jars split from the target.
+  factory JarCard.create({
+    required String id,
+    required String name,
+    required String currencyCode,
+    required int targetMinor,
+    required int count,
+    required JarSplit split,
+    required int seed,
+    required DateTime now,
+    String themeId = 'classicBlue',
+  }) =>
+      JarCard(
+        id: id,
+        name: name,
+        currencyCode: currencyCode,
+        targetMinor: targetMinor,
+        split: split,
+        seed: seed,
+        jars: JarAllocator.split(
+          targetMinor: targetMinor,
+          count: count,
+          minorPerUnit: Currencies.byCode(currencyCode).minorPerUnit,
+          mode: split,
+          seed: seed,
+        ),
+        themeId: themeId,
+        createdAt: now,
+        updatedAt: now,
+      );
+
+  /// The same card with its jars split again for a new target, count,
+  /// currency or split. Ticked jars keep their numbers where they still
+  /// exist (the caller asks the user first when any would be lost).
+  /// Throws [JarSplitException].
+  JarCard resplit({
+    int? targetMinor,
+    int? count,
+    String? currencyCode,
+    JarSplit? split,
+    int? seed,
+    required DateTime now,
+  }) {
+    final String code = currencyCode ?? this.currencyCode;
+    final int n = count ?? jars.length;
+    final JarSplit mode = split ?? this.split;
+    final int s = seed ?? this.seed;
+    final int target = targetMinor ?? this.targetMinor;
+    return JarCard(
+      id: id,
+      name: name,
+      currencyCode: code,
+      targetMinor: target,
+      split: mode,
+      seed: s,
+      jars: JarAllocator.split(
+        targetMinor: target,
+        count: n,
+        minorPerUnit: Currencies.byCode(code).minorPerUnit,
+        mode: mode,
+        seed: s,
+      ),
+      done: done.where((int i) => i < n).toSet(),
+      themeId: themeId,
+      owner: owner,
+      note: note,
+      paper: paper,
+      landscape: landscape,
+      createdAt: createdAt,
+      updatedAt: now,
+    );
+  }
+
+  /// How many ticked jars a resplit to [count] jars would drop.
+  int lostBy(int count) => done.where((int i) => i >= count).length;
+
+  /// The target in another currency, the same number on the card
+  /// (10,000 DZD → 10,000 USD): only the decimals differ.
+  int targetIn(String code) {
+    final int from = currency.minorPerUnit;
+    final int to = Currencies.byCode(code).minorPerUnit;
+    if (from == to) return targetMinor;
+    return (targetMinor * to / from).round();
+  }
+
+  JarCard toggle(int index, DateTime now) {
+    if (index < 0 || index >= jars.length) return this;
+    final Set<int> next = Set<int>.of(done);
+    if (!next.remove(index)) next.add(index);
+    return copyWith(done: next, updatedAt: now);
+  }
+
+  JarCard copyWith({
+    String? name,
+    Set<int>? done,
+    String? themeId,
+    String? owner,
+    String? note,
+    JarPaper? paper,
+    bool? landscape,
+    DateTime? updatedAt,
+  }) =>
+      JarCard(
+        id: id,
+        name: name ?? this.name,
+        currencyCode: currencyCode,
+        targetMinor: targetMinor,
+        split: split,
+        seed: seed,
+        jars: jars,
+        done: done ?? this.done,
+        themeId: themeId ?? this.themeId,
+        owner: owner ?? this.owner,
+        note: note ?? this.note,
+        paper: paper ?? this.paper,
+        landscape: landscape ?? this.landscape,
+        createdAt: createdAt,
+        updatedAt: updatedAt ?? this.updatedAt,
+      );
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'id': id,
+        'name': name,
+        'currency': currencyCode,
+        'target': targetMinor,
+        'split': split.name,
+        'seed': seed,
+        'jars': jars,
+        'done': (done.toList()..sort()),
+        'theme': themeId,
+        'owner': owner,
+        'note': note,
+        'paper': paper.name,
+        'landscape': landscape,
+        'createdAt': createdAt.toIso8601String(),
+        'updatedAt': updatedAt.toIso8601String(),
+      };
+
+  factory JarCard.fromJson(Map<String, dynamic> j) {
+    final DateTime created =
+        DateTime.tryParse('${j['createdAt']}') ?? DateTime(2026);
+    final List<int> jars = <int>[
+      for (final Object? v in (j['jars'] as List<dynamic>? ?? const <Object?>[]))
+        (v as num).toInt(),
+    ];
+    return JarCard(
+      id: j['id'] as String,
+      name: (j['name'] as String?) ?? '',
+      currencyCode: (j['currency'] as String?) ?? 'USD',
+      targetMinor: (j['target'] as num).toInt(),
+      split: JarSplit.values.asNameMap()[j['split']] ?? JarSplit.equal,
+      seed: (j['seed'] as num?)?.toInt() ?? 1,
+      jars: jars,
+      done: <int>{
+        for (final Object? v in (j['done'] as List<dynamic>? ?? const <Object?>[]))
+          if (v is num && v.toInt() >= 0 && v.toInt() < jars.length) v.toInt(),
+      },
+      themeId: (j['theme'] as String?) ?? 'classicBlue',
+      owner: (j['owner'] as String?) ?? '',
+      note: (j['note'] as String?) ?? '',
+      paper: JarPaper.values.asNameMap()[j['paper']] ?? JarPaper.a4,
+      landscape: j['landscape'] == true,
+      createdAt: created,
+      updatedAt: DateTime.tryParse('${j['updatedAt']}') ?? created,
+    );
+  }
+}

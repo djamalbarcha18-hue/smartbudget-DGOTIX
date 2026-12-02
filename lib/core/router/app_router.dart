@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import 'package:smartbudget/features/calculator/presentation/calculator_page.dart'
     deferred as calculator;
+import 'package:smartbudget/features/digital_store/digital_store_pages.dart'
+    deferred as store;
 import 'package:smartbudget/features/auth/application/auth_controller.dart';
 import 'package:smartbudget/features/auth/presentation/forgot_password_page.dart';
 import 'package:smartbudget/features/auth/presentation/login_page.dart';
@@ -224,6 +226,29 @@ GoRouter buildRouter(Ref ref) {
             pageBuilder: (BuildContext context, GoRouterState state) =>
                 const NoTransitionPage<void>(child: _DeferredCalculator()),
           ),
+          // DGOTIX Digital Store: not launched (AppEnv.digitalStore), never in
+          // the Google Play build; its code loads only when it is opened.
+          if (AppEnv.digitalStore) ...<RouteBase>[
+            GoRoute(
+              path: '/store',
+              pageBuilder: (BuildContext context, GoRouterState state) =>
+                  const NoTransitionPage<void>(
+                      child: _DeferredStore(_StoreRoute.home)),
+            ),
+            GoRoute(
+              path: '/store/savings-jars',
+              pageBuilder: (BuildContext context, GoRouterState state) =>
+                  const NoTransitionPage<void>(
+                      child: _DeferredStore(_StoreRoute.jarCards)),
+            ),
+            GoRoute(
+              path: '/store/savings-jars/:id',
+              pageBuilder: (BuildContext context, GoRouterState state) =>
+                  NoTransitionPage<void>(
+                      child: _DeferredStore(_StoreRoute.jarStudio,
+                          id: state.pathParameters['id'] ?? 'new')),
+            ),
+          ],
           GoRoute(
             path: '/zakat',
             pageBuilder: (BuildContext context, GoRouterState state) =>
@@ -313,6 +338,7 @@ const Set<AppSection> _implementedSections = <AppSection>{
   AppSection.exchangeRates,
   AppSection.markets,
   AppSection.calculator,
+  AppSection.digitalStore,
   AppSection.zakat,
   AppSection.sadaqah,
   AppSection.reports,
@@ -370,5 +396,39 @@ class _DeferredCalculatorState extends State<_DeferredCalculator> {
             snap.connectionState == ConnectionState.done && !snap.hasError
                 ? calculator.CalculatorPage()
                 : const SizedBox.shrink(),
+      );
+}
+
+enum _StoreRoute { home, jarCards, jarStudio }
+
+/// The Digital Store's code is fetched the first time it is opened.
+class _DeferredStore extends StatefulWidget {
+  const _DeferredStore(this.route, {this.id = 'new'});
+  final _StoreRoute route;
+  final String id;
+
+  @override
+  State<_DeferredStore> createState() => _DeferredStoreState();
+}
+
+class _DeferredStoreState extends State<_DeferredStore> {
+  late final Future<void> _load = store.loadLibrary();
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<void>(
+        future: _load,
+        builder: (BuildContext context, AsyncSnapshot<void> snap) {
+          if (snap.connectionState != ConnectionState.done || snap.hasError) {
+            return const SizedBox.shrink();
+          }
+          return store.storePage(
+            switch (widget.route) {
+              _StoreRoute.home => store.StorePage.home,
+              _StoreRoute.jarCards => store.StorePage.jarCards,
+              _StoreRoute.jarStudio => store.StorePage.jarStudio,
+            },
+            id: widget.id,
+          );
+        },
       );
 }

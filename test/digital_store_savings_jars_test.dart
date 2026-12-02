@@ -1,0 +1,304 @@
+/// DGOTIX Digital Store · Savings Jars: the split always adds up to the
+/// target, a card survives saving and reopening, and the PDF is made for
+/// every paper, orientation and both reading directions.
+library;
+
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:pdf/pdf.dart';
+import 'package:pdf/widgets.dart' as pw;
+
+import 'package:smartbudget/core/env/app_env.dart';
+import 'package:smartbudget/core/l10n/app_lang.dart';
+import 'package:smartbudget/core/money/currency.dart';
+import 'package:smartbudget/features/digital_store/savings_jars/data/jar_card_pdf.dart';
+import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_allocator.dart';
+import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_card.dart';
+import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_layout.dart';
+import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_texts.dart';
+import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_themes.dart';
+import 'package:smartbudget/features/reports/data/report_fonts.dart';
+import 'package:smartbudget/features/shell/nav_destinations.dart';
+
+int _sum(List<int> xs) => xs.fold<int>(0, (int a, int b) => a + b);
+
+int _per(String code) => Currencies.byCode(code).minorPerUnit;
+
+List<int> _split(int units, int count, String code,
+        {JarSplit mode = JarSplit.equal, int seed = 7}) =>
+    JarAllocator.split(
+      targetMinor: units * _per(code),
+      count: count,
+      minorPerUnit: _per(code),
+      mode: mode,
+      seed: seed,
+    );
+
+JarCard _card({
+  int units = 10000000,
+  int count = 100,
+  String code = 'DZD',
+  JarSplit split = JarSplit.equal,
+}) =>
+    JarCard.create(
+      id: 'jar-test',
+      name: 'تحدي 10 ملايين',
+      currencyCode: code,
+      targetMinor: units * _per(code),
+      count: count,
+      split: split,
+      seed: 42,
+      now: DateTime(2026, 12, 2),
+    );
+
+void main() {
+  group('split', () {
+    test('1. 10,000,000 DZD in 100 jars: 100,000 each, exact', () {
+      final List<int> jars = _split(10000000, 100, 'DZD');
+      expect(jars.length, 100);
+      expect(jars.toSet(), <int>{100000 * 100});
+      expect(_sum(jars), 10000000 * 100);
+    });
+
+    test('2. 1,000 USD in 25 jars: 40 each', () {
+      final List<int> jars = _split(1000, 25, 'USD');
+      expect(jars.toSet(), <int>{40 * 100});
+      expect(_sum(jars), 1000 * 100);
+    });
+
+    test('3. a target that does not divide evenly still adds up exactly', () {
+      for (final (int units, int n) in <(int, int)>[
+        (999, 50),
+        (73, 25),
+        (1000003, 7),
+        (12345, 33),
+      ]) {
+        final List<int> jars = _split(units, n, 'USD');
+        expect(_sum(jars), units * 100, reason: '$units / $n');
+        expect(jars.every((int j) => j > 0), isTrue);
+        // Whole amounts: no cents appear from the split itself.
+        expect(jars.where((int j) => j % 100 != 0), isEmpty,
+            reason: '$units / $n');
+      }
+      // 999 in 50: 49 jars of 20 and one of 19.
+      expect(_split(999, 50, 'USD').toSet(), <int>{2000, 1900});
+    });
+
+    test('4. varied amounts: round, different, and exact', () {
+      final List<int> jars =
+          _split(10000000, 100, 'DZD', mode: JarSplit.varied);
+      expect(_sum(jars), 10000000 * 100);
+      expect(jars.toSet().length, greaterThan(3));
+      // Multiples of 10,000 DZD (the step for 100,000 a jar).
+      expect(jars.where((int j) => j % (10000 * 100) != 0), isEmpty);
+      // The same seed gives the same card; another seed reorders it.
+      expect(_split(10000000, 100, 'DZD', mode: JarSplit.varied), jars);
+      expect(
+          _split(10000000, 100, 'DZD', mode: JarSplit.varied, seed: 99),
+          isNot(jars));
+    });
+
+    test('every count, currency and target adds up (sweep)', () {
+      for (final String code in <String>['DZD', 'USD', 'KWD', 'JPY']) {
+        if (!Currencies.isKnown(code)) continue;
+        for (final int n in <int>[5, 25, 50, 77, 100, 200]) {
+          for (final int units in <int>[n, n * 3 + 1, 98765, 10000000]) {
+            for (final JarSplit mode in JarSplit.values) {
+              final List<int> jars = _split(units, n, code, mode: mode);
+              expect(jars.length, n);
+              expect(_sum(jars), units * _per(code),
+                  reason: '$code $units/$n $mode');
+              expect(jars.every((int j) => j > 0), isTrue);
+            }
+          }
+        }
+      }
+    });
+
+    test('impossible splits say why', () {
+      expect(JarAllocator.check(0, 25, 100), JarSplitError.noTarget);
+      expect(JarAllocator.check(100000, 4, 100), JarSplitError.badCount);
+      expect(JarAllocator.check(100000, 201, 100), JarSplitError.badCount);
+      expect(JarAllocator.check(24 * 100, 25, 100), JarSplitError.tooSmall);
+      expect(() => _split(10, 25, 'USD'), throwsA(isA<JarSplitException>()));
+    });
+  });
+
+  group('card', () {
+    test('5. changing the currency keeps the number and stays exact', () {
+      final JarCard dzd = _card(units: 10000, count: 25);
+      final JarCard usd = dzd.resplit(
+          currencyCode: 'USD',
+          targetMinor: dzd.targetIn('USD'),
+          now: DateTime(2026, 12, 3));
+      expect(usd.currencyCode, 'USD');
+      expect(usd.targetMinor, 10000 * 100);
+      expect(_sum(usd.jars), usd.targetMinor);
+      if (Currencies.isKnown('KWD')) {
+        final JarCard kwd = dzd.resplit(
+            currencyCode: 'KWD',
+            targetMinor: dzd.targetIn('KWD'),
+            now: DateTime(2026, 12, 3));
+        expect(kwd.targetMinor, 10000 * 1000); // three decimals
+        expect(_sum(kwd.jars), kwd.targetMinor);
+      }
+    });
+
+    test('6. changing the count keeps the ticks that still exist', () {
+      JarCard c = _card();
+      for (final int i in <int>[0, 10, 60, 99]) {
+        c = c.toggle(i, DateTime(2026, 12, 2));
+      }
+      expect(c.lostBy(50), 2);
+      final JarCard fifty = c.resplit(count: 50, now: DateTime(2026, 12, 3));
+      expect(fifty.count, 50);
+      expect(fifty.done, <int>{0, 10});
+      expect(_sum(fifty.jars), fifty.targetMinor);
+      expect(fifty.id, c.id);
+    });
+
+    test('ticking: saved and remaining follow, a second tap undoes', () {
+      JarCard c = _card(units: 1000, count: 25, code: 'USD');
+      c = c.toggle(0, DateTime(2026, 12, 2)).toggle(1, DateTime(2026, 12, 2));
+      expect(c.saved.minorUnits, 8000);
+      expect(c.remaining.minorUnits, 92000);
+      expect(c.progress, closeTo(0.08, 1e-9));
+      c = c.toggle(1, DateTime(2026, 12, 2));
+      expect(c.done, <int>{0});
+      for (int i = 0; i < 25; i++) {
+        if (!c.done.contains(i)) c = c.toggle(i, DateTime(2026, 12, 2));
+      }
+      expect(c.complete, isTrue);
+      expect(c.remaining.isZero, isTrue);
+    });
+
+    test('9/10. saved and reopened: the same card, ticks and all', () {
+      final JarCard c = _card(split: JarSplit.varied)
+          .toggle(3, DateTime(2026, 12, 2))
+          .toggle(42, DateTime(2026, 12, 2))
+          .copyWith(
+              themeId: 'premiumDark',
+              owner: 'Djamal',
+              note: 'سيارة',
+              paper: JarPaper.a3,
+              landscape: true);
+      final JarCard back = JarCard.fromJson(
+          jsonDecode(jsonEncode(c.toJson())) as Map<String, dynamic>);
+      expect(back.toJson(), c.toJson());
+      expect(back.jars, c.jars);
+      expect(back.done, <int>{3, 42});
+      expect(back.paper, JarPaper.a3);
+      expect(back.landscape, isTrue);
+    });
+
+    test('a damaged tick index is dropped on reading, not kept', () {
+      final Map<String, dynamic> j = _card(units: 1000, count: 25, code: 'USD')
+          .toJson()
+        ..['done'] = <int>[1, 25, -1];
+      expect(JarCard.fromJson(j).done, <int>{1});
+    });
+  });
+
+  group('layout', () {
+    test('the grid always fits the box', () {
+      for (final int n in <int>[5, 25, 50, 100, 150, 200]) {
+        for (final (double w, double h) in <(double, double)>[
+          (539, 560),
+          (786, 320),
+          (300, 900),
+        ]) {
+          final JarGrid g = JarLayout.grid(n, w, h, gap: 5);
+          expect(g.columns * g.rows, greaterThanOrEqualTo(n));
+          expect(g.columns * g.cellWidth + (g.columns - 1) * 5,
+              lessThanOrEqualTo(w + 0.001));
+          expect(g.rows * g.cellHeight + (g.rows - 1) * 5,
+              lessThanOrEqualTo(h + 0.001));
+        }
+      }
+    });
+
+    test('seven themes, each found by its id', () {
+      expect(JarThemes.all.length, 7);
+      for (final JarTheme t in JarThemes.all) {
+        expect(JarThemes.byId(t.id), same(t));
+      }
+      expect(JarThemes.byId('unknown'), same(JarThemes.classicBlue));
+    });
+  });
+
+  group('7/8. PDF', () {
+    pw.Font open(String path) =>
+        pw.Font.ttf(ByteData.view(File(path).readAsBytesSync().buffer));
+
+    Future<Uint8List> build(JarCard c, AppLang lang) {
+      final ReportFontSet faces =
+          ReportFonts.forLanguage(lang, currencySymbol: c.currency.symbol);
+      return JarCardPdf.build(
+        c,
+        JarCardTexts(
+          heading: lang.rtl ? 'تحدي الادخار' : 'Savings Challenge',
+          jarsLabel: '${c.count}',
+          saved: lang.rtl ? 'تم ادخاره' : 'Saved',
+          remaining: lang.rtl ? 'المتبقي' : 'Remaining',
+          nameLine: lang.rtl ? 'الاسم' : 'Name',
+          notesLine: lang.rtl ? 'ملاحظات' : 'Notes',
+          tagline: lang.rtl ? 'ادّخر بذكاء، حقّق أهدافك' : 'Save smart',
+          rtl: lang.rtl,
+        ),
+        base: open(faces.base),
+        bold: open(faces.bold),
+        fallback: <pw.Font>[for (final String p in faces.fallback) open(p)],
+        logoSvg: File('assets/brand/dgotix-logo.svg').readAsStringSync(),
+        logoMonoSvg:
+            File('assets/brand/dgotix-logo-mono.svg').readAsStringSync(),
+      );
+    }
+
+    for (final AppLang lang in <AppLang>[AppLang.ar, AppLang.en]) {
+      for (final JarPaper paper in JarPaper.values) {
+        for (final bool landscape in <bool>[false, true]) {
+          test('${lang.name} ${paper.name} ${landscape ? 'landscape' : 'portrait'}',
+              () async {
+            final JarCard c = _card(split: JarSplit.varied)
+                .toggle(0, DateTime(2026, 12, 2))
+                .copyWith(paper: paper, landscape: landscape);
+            final Uint8List bytes = await build(c, lang);
+            expect(String.fromCharCodes(bytes.take(5)), '%PDF-');
+            expect(bytes.length, greaterThan(2000));
+          });
+        }
+      }
+    }
+
+    test('every theme and 200 jars lay out', () async {
+      for (final JarTheme t in JarThemes.all) {
+        final JarCard c = _card(count: 200).copyWith(themeId: t.id);
+        final Uint8List bytes = await build(c, AppLang.ar);
+        expect(String.fromCharCodes(bytes.take(5)), '%PDF-');
+      }
+    });
+
+    test('A3 is the bigger page, landscape turns it', () {
+      final JarCard a3 = _card().copyWith(paper: JarPaper.a3);
+      expect(JarCardPdf.formatOf(a3).width, PdfPageFormat.a3.width);
+      final JarCard a4l = _card().copyWith(landscape: true);
+      expect(JarCardPdf.formatOf(a4l).width, PdfPageFormat.a4.height);
+    });
+  });
+
+  group('isolation', () {
+    test('the store is not launched and never in the Google Play build', () {
+      final NavDestination d = AppNav.all
+          .firstWhere((NavDestination x) => x.section == AppSection.digitalStore);
+      expect(d.route, '/store');
+      expect(d.isNew, isFalse);
+      expect(AppNav.isLaunched(d), isFalse);
+      // Tests run as a debug, non-store build: shown for testing.
+      expect(AppEnv.storeBuild, isFalse);
+      expect(AppEnv.digitalStore, isTrue);
+    });
+  });
+}
