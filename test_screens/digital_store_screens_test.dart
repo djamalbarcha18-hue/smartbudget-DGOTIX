@@ -232,6 +232,16 @@ void main() {
       await _settleImages(tester);
       await expectLater(find.byType(MaterialApp),
           matchesGoldenFile('goldens/store_studio_$code.png'));
+
+      // The free mix: three lines of the currency's notes.
+      await tester.tap(find.text(code == 'ar' ? 'تشكيلة حرة' : 'Free mix'));
+      await tester.pumpAndSettle();
+      for (final String v in <String>['500', '2,000']) {
+        await tester.tap(find.widgetWithText(ChoiceChip, v).first);
+        await tester.pumpAndSettle();
+      }
+      await expectLater(find.byType(MaterialApp),
+          matchesGoldenFile('goldens/store_studio_mix_$code.png'));
     });
   }
 }
