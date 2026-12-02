@@ -237,6 +237,7 @@ void main() {
   for (final (String code, bool dark) in <(String, bool)>[
     ('ar', false),
     ('en', true),
+    ('fr', false),
   ]) {
     testWidgets('studio $code', (WidgetTester tester) async {
       tester.view.physicalSize = const Size(1170, 7200);
@@ -260,7 +261,11 @@ void main() {
           matchesGoldenFile('goldens/store_studio_$code.png'));
 
       // The free mix: three lines of the currency's notes.
-      await tester.tap(find.text(code == 'ar' ? 'تشكيلة حرة' : 'Free mix'));
+      await tester.tap(find.text(switch (code) {
+        'ar' => 'تشكيلة حرة',
+        'fr' => 'Mélange libre',
+        _ => 'Free mix',
+      }));
       await tester.pumpAndSettle();
       for (final String v in <String>['500', '2,000']) {
         await tester.tap(find.widgetWithText(ChoiceChip, v).first);
