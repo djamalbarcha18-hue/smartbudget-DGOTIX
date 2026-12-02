@@ -248,6 +248,8 @@ class JarPageMetrics {
   double gridInset(JarGrid g) {
     if (!realSize) return 0;
     final double w = g.columns * g.cellWidth + (g.columns - 1) * jarGap;
-    return (innerW - w) / 2;
+    // Never negative: a grid that fills the width exactly is off by a hair.
+    final double inset = (innerW - w) / 2;
+    return inset > 0 ? inset : 0;
   }
 }
