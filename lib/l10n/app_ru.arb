@@ -2076,5 +2076,19 @@
   "jarPrintNow": "Печать",
   "jarCopiesOnSheet": "{count, plural, one{{count} карточка на листе} few{{count} карточки на листе} many{{count} карточек на листе} other{{count} карточки на листе}}",
   "jarTooBig": "Слишком велико для этой бумаги",
-  "jarPreviewHint": "Именно так напечатает ваш принтер."
+  "jarPreviewHint": "Именно так напечатает ваш принтер.",
+  "jarShape": "Форма клеток",
+  "jarShapeJar": "Банка",
+  "jarShapeOwl": "Сова",
+  "jarShapeCoin": "Монета",
+  "jarShapeHeart": "Сердце",
+  "jarGoal": "Значок цели",
+  "jarGoalNone": "Нет",
+  "jarGoalCar": "Машина",
+  "jarGoalHouse": "Дом",
+  "jarGoalTravel": "Путешествие",
+  "jarGoalWedding": "Свадьба",
+  "jarGoalPhone": "Телефон",
+  "jarGoalStudy": "Учёба",
+  "jarGoalUmrah": "Умра"
 }

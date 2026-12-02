@@ -2076,5 +2076,19 @@
   "jarPrintNow": "Druk",
   "jarCopiesOnSheet": "{count, plural, =1{1 kaart op die blad} other{{count} kaarte op die blad}}",
   "jarTooBig": "Te groot vir hierdie papier",
-  "jarPreviewHint": "Dit is presies wat jou drukker gaan druk."
+  "jarPreviewHint": "Dit is presies wat jou drukker gaan druk.",
+  "jarShape": "Vorm van die blokkies",
+  "jarShapeJar": "Fles",
+  "jarShapeOwl": "Uil",
+  "jarShapeCoin": "Muntstuk",
+  "jarShapeHeart": "Hart",
+  "jarGoal": "Doelikoon",
+  "jarGoalNone": "Geen",
+  "jarGoalCar": "Motor",
+  "jarGoalHouse": "Huis",
+  "jarGoalTravel": "Reis",
+  "jarGoalWedding": "Troue",
+  "jarGoalPhone": "Foon",
+  "jarGoalStudy": "Studie",
+  "jarGoalUmrah": "Umrah"
 }

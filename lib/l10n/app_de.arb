@@ -2076,5 +2076,19 @@
   "jarPrintNow": "Drucken",
   "jarCopiesOnSheet": "{count, plural, =1{1 Karte auf dem Blatt} other{{count} Karten auf dem Blatt}}",
   "jarTooBig": "Zu groß für dieses Papier",
-  "jarPreviewHint": "Genau so druckt dein Drucker es aus."
+  "jarPreviewHint": "Genau so druckt dein Drucker es aus.",
+  "jarShape": "Form der Felder",
+  "jarShapeJar": "Glas",
+  "jarShapeOwl": "Eule",
+  "jarShapeCoin": "Münze",
+  "jarShapeHeart": "Herz",
+  "jarGoal": "Ziel-Symbol",
+  "jarGoalNone": "Keins",
+  "jarGoalCar": "Auto",
+  "jarGoalHouse": "Zuhause",
+  "jarGoalTravel": "Reise",
+  "jarGoalWedding": "Hochzeit",
+  "jarGoalPhone": "Handy",
+  "jarGoalStudy": "Studium",
+  "jarGoalUmrah": "Umra"
 }

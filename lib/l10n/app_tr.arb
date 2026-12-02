@@ -2076,5 +2076,19 @@
   "jarPrintNow": "Yazdır",
   "jarCopiesOnSheet": "{count, plural, other{Sayfada {count} kart}}",
   "jarTooBig": "Bu kâğıt için çok büyük",
-  "jarPreviewHint": "Yazıcın tam olarak bunu basacak."
+  "jarPreviewHint": "Yazıcın tam olarak bunu basacak.",
+  "jarShape": "Kutu şekli",
+  "jarShapeJar": "Kavanoz",
+  "jarShapeOwl": "Baykuş",
+  "jarShapeCoin": "Madeni para",
+  "jarShapeHeart": "Kalp",
+  "jarGoal": "Hedef simgesi",
+  "jarGoalNone": "Yok",
+  "jarGoalCar": "Araba",
+  "jarGoalHouse": "Ev",
+  "jarGoalTravel": "Seyahat",
+  "jarGoalWedding": "Düğün",
+  "jarGoalPhone": "Telefon",
+  "jarGoalStudy": "Eğitim",
+  "jarGoalUmrah": "Umre"
 }

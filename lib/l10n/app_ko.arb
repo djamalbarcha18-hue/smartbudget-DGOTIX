@@ -2076,5 +2076,19 @@
   "jarPrintNow": "인쇄",
   "jarCopiesOnSheet": "{count, plural, other{용지당 카드 {count}장}}",
   "jarTooBig": "이 용지에는 너무 큽니다",
-  "jarPreviewHint": "프린터가 정확히 이대로 인쇄합니다."
+  "jarPreviewHint": "프린터가 정확히 이대로 인쇄합니다.",
+  "jarShape": "칸 모양",
+  "jarShapeJar": "유리병",
+  "jarShapeOwl": "부엉이",
+  "jarShapeCoin": "동전",
+  "jarShapeHeart": "하트",
+  "jarGoal": "목표 아이콘",
+  "jarGoalNone": "없음",
+  "jarGoalCar": "자동차",
+  "jarGoalHouse": "집",
+  "jarGoalTravel": "여행",
+  "jarGoalWedding": "결혼",
+  "jarGoalPhone": "휴대폰",
+  "jarGoalStudy": "학업",
+  "jarGoalUmrah": "움라"
 }

@@ -17,6 +17,7 @@ import 'package:smartbudget/core/money/currency.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/data/jar_card_pdf.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_allocator.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_card.dart';
+import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_cells.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_denominations.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_layout.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_texts.dart';
@@ -333,6 +334,19 @@ void main() {
       });
     }
 
+    for (final JarCellShape shape in JarCellShape.values) {
+      test('jars as ${shape.name}, with a goal icon', () async {
+        for (final AppLang lang in <AppLang>[AppLang.ar, AppLang.en]) {
+          final JarCard c = _card(count: 50)
+              .toggle(1, DateTime(2026, 12, 2))
+              .copyWith(jarMm: 10, shape: shape, goal: JarGoal.values[
+                  1 + shape.index % (JarGoal.values.length - 1)]);
+          final Uint8List bytes = await build(c, lang);
+          expect(String.fromCharCodes(bytes.take(5)), '%PDF-');
+        }
+      });
+    }
+
     test('A3 is the bigger page, landscape turns it', () {
       final JarCard a3 = _card().copyWith(paper: JarPaper.a3);
       expect(JarCardPdf.formatOf(a3).width, PdfPageFormat.a3.width);
@@ -458,6 +472,23 @@ void main() {
       // The chosen paper is the sheet.
       expect(JarCardPdf.formatOf(c25.copyWith(paper: JarPaper.letter)).width,
           PdfPageFormat.letter.width);
+    });
+
+    test('each template has its own jar shape until one is picked', () {
+      expect(_card().cellShape, JarCellShape.owl); // classic blue
+      expect(_card().copyWith(themeId: 'pink').cellShape, JarCellShape.heart);
+      expect(_card().copyWith(themeId: 'kids').cellShape, JarCellShape.coin);
+      expect(_card().copyWith(themeId: 'greenGrowth').cellShape,
+          JarCellShape.jar);
+      final JarCard c = _card()
+          .copyWith(shape: JarCellShape.coin, goal: JarGoal.house);
+      final JarCard back = JarCard.fromJson(
+          jsonDecode(jsonEncode(c.toJson())) as Map<String, dynamic>);
+      expect(back.cellShape, JarCellShape.coin);
+      expect(back.goal, JarGoal.house);
+      for (final JarGoal g in JarGoal.values) {
+        expect(g.art.isEmpty, g == JarGoal.none);
+      }
     });
 
     test('pen or app, and the jar size, are kept', () {

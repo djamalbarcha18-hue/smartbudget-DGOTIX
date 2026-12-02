@@ -2076,5 +2076,19 @@
   "jarPrintNow": "Imprimir",
   "jarCopiesOnSheet": "{count, plural, =1{1 tarjeta en la hoja} other{{count} tarjetas en la hoja}}",
   "jarTooBig": "Demasiado grande para este papel",
-  "jarPreviewHint": "Esto es exactamente lo que imprimirá tu impresora."
+  "jarPreviewHint": "Esto es exactamente lo que imprimirá tu impresora.",
+  "jarShape": "Forma de las casillas",
+  "jarShapeJar": "Bote",
+  "jarShapeOwl": "Búho",
+  "jarShapeCoin": "Moneda",
+  "jarShapeHeart": "Corazón",
+  "jarGoal": "Icono de meta",
+  "jarGoalNone": "Ninguno",
+  "jarGoalCar": "Coche",
+  "jarGoalHouse": "Casa",
+  "jarGoalTravel": "Viaje",
+  "jarGoalWedding": "Boda",
+  "jarGoalPhone": "Teléfono",
+  "jarGoalStudy": "Estudios",
+  "jarGoalUmrah": "Umrah"
 }

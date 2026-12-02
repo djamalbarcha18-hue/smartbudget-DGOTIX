@@ -2076,5 +2076,19 @@
   "jarPrintNow": "印刷",
   "jarCopiesOnSheet": "{count, plural, other{1枚に{count}枚のカード}}",
   "jarTooBig": "この用紙には大きすぎます",
-  "jarPreviewHint": "プリンターはこのとおりに印刷します。"
+  "jarPreviewHint": "プリンターはこのとおりに印刷します。",
+  "jarShape": "マスの形",
+  "jarShapeJar": "びん",
+  "jarShapeOwl": "フクロウ",
+  "jarShapeCoin": "コイン",
+  "jarShapeHeart": "ハート",
+  "jarGoal": "目標アイコン",
+  "jarGoalNone": "なし",
+  "jarGoalCar": "車",
+  "jarGoalHouse": "家",
+  "jarGoalTravel": "旅行",
+  "jarGoalWedding": "結婚",
+  "jarGoalPhone": "スマホ",
+  "jarGoalStudy": "学業",
+  "jarGoalUmrah": "ウムラ"
 }

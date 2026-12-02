@@ -2076,5 +2076,19 @@
   "jarPrintNow": "Chapisha",
   "jarCopiesOnSheet": "{count, plural, =1{Kadi 1 kwenye karatasi} other{Kadi {count} kwenye karatasi}}",
   "jarTooBig": "Kubwa mno kwa karatasi hii",
-  "jarPreviewHint": "Hiki ndicho hasa printa yako itachapisha."
+  "jarPreviewHint": "Hiki ndicho hasa printa yako itachapisha.",
+  "jarShape": "Umbo la kisanduku",
+  "jarShapeJar": "Chupa",
+  "jarShapeOwl": "Bundi",
+  "jarShapeCoin": "Sarafu",
+  "jarShapeHeart": "Moyo",
+  "jarGoal": "Alama ya lengo",
+  "jarGoalNone": "Hakuna",
+  "jarGoalCar": "Gari",
+  "jarGoalHouse": "Nyumba",
+  "jarGoalTravel": "Safari",
+  "jarGoalWedding": "Harusi",
+  "jarGoalPhone": "Simu",
+  "jarGoalStudy": "Masomo",
+  "jarGoalUmrah": "Umra"
 }

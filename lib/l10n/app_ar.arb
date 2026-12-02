@@ -2275,5 +2275,19 @@
   "jarPrintNow": "طباعة",
   "jarCopiesOnSheet": "{count, plural, =1{بطاقة واحدة على الورقة} =2{بطاقتان على الورقة} few{{count} بطاقات على الورقة} other{{count} بطاقة على الورقة}}",
   "jarTooBig": "كبيرة على هذه الورقة",
-  "jarPreviewHint": "هذا بالضبط ما ستطبعه طابعتك."
+  "jarPreviewHint": "هذا بالضبط ما ستطبعه طابعتك.",
+  "jarShape": "شكل الخانة",
+  "jarShapeJar": "جرة",
+  "jarShapeOwl": "بومة",
+  "jarShapeCoin": "قطعة نقدية",
+  "jarShapeHeart": "قلب",
+  "jarGoal": "رمز الهدف",
+  "jarGoalNone": "بدون",
+  "jarGoalCar": "سيارة",
+  "jarGoalHouse": "بيت",
+  "jarGoalTravel": "سفر",
+  "jarGoalWedding": "زواج",
+  "jarGoalPhone": "هاتف",
+  "jarGoalStudy": "دراسة",
+  "jarGoalUmrah": "عمرة"
 }

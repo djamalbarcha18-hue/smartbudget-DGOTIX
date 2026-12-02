@@ -2428,5 +2428,19 @@
   "jarCopiesOnSheet": "{count, plural, =1{1 card on the sheet} other{{count} cards on the sheet}}",
   "@jarCopiesOnSheet": {"placeholders": {"count": {"type": "int"}}},
   "jarTooBig": "Too big for this paper",
-  "jarPreviewHint": "This is exactly what your printer will print."
+  "jarPreviewHint": "This is exactly what your printer will print.",
+  "jarShape": "Jar shape",
+  "jarShapeJar": "Jar",
+  "jarShapeOwl": "Owl",
+  "jarShapeCoin": "Coin",
+  "jarShapeHeart": "Heart",
+  "jarGoal": "Goal icon",
+  "jarGoalNone": "None",
+  "jarGoalCar": "Car",
+  "jarGoalHouse": "Home",
+  "jarGoalTravel": "Travel",
+  "jarGoalWedding": "Wedding",
+  "jarGoalPhone": "Phone",
+  "jarGoalStudy": "Studies",
+  "jarGoalUmrah": "Umrah"
 }

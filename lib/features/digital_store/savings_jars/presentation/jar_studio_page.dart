@@ -11,6 +11,7 @@ import 'package:smartbudget/core/l10n/app_lang_context.dart';
 import 'package:smartbudget/core/money/currency.dart';
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
+import 'package:smartbudget/core/settings/islamic_features.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/design_system/brand/brand_assets.dart';
 import 'package:smartbudget/design_system/components/currency_flag.dart';
@@ -27,10 +28,12 @@ import 'package:smartbudget/features/digital_store/savings_jars/data/jar_card_ex
 import 'package:smartbudget/features/digital_store/savings_jars/data/jar_card_pdf.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_allocator.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_card.dart';
+import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_cells.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_denominations.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_layout.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_texts.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_themes.dart';
+import 'package:smartbudget/features/digital_store/savings_jars/presentation/cell_painter.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/presentation/jar_card_view.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
@@ -1154,6 +1157,61 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
                 ),
             ],
           ),
+          label(l.jarShape),
+          Wrap(
+            spacing: DsSpacing.sm,
+            runSpacing: DsSpacing.sm,
+            children: <Widget>[
+              for (final JarCellShape sh in JarCellShape.values)
+                ChoiceChip(
+                  avatar: SizedBox(
+                    width: 20,
+                    height: 19,
+                    child: CustomPaint(
+                      painter: PiecesPainter(
+                          CellArt.body(sh),
+                          (InkRole r) => Color(CellInk.of(
+                              JarThemes.resolve(card.themeId, card.accent),
+                              r,
+                              sh,
+                              done: false))),
+                    ),
+                  ),
+                  label: Text(_shapeName(l, sh)),
+                  selected: card.cellShape == sh,
+                  onSelected: (_) => _set(
+                      card.copyWith(shape: sh, updatedAt: AppClock.now())),
+                ),
+            ],
+          ),
+          label(l.jarGoal),
+          Wrap(
+            spacing: DsSpacing.sm,
+            runSpacing: DsSpacing.sm,
+            children: <Widget>[
+              for (final JarGoal g in JarGoal.values)
+                if (!g.islamic || IslamicFeatures.enabled.value)
+                  ChoiceChip(
+                    avatar: g == JarGoal.none
+                        ? null
+                        : SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CustomPaint(
+                              painter: PiecesPainter(
+                                  g.art,
+                                  (InkRole r) => goalInk(r,
+                                      main: c.brand,
+                                      gold: const Color(CellInk.coinGold))),
+                            ),
+                          ),
+                    label: Text(_goalName(l, g)),
+                    selected: card.goal == g,
+                    onSelected: (_) => _set(
+                        card.copyWith(goal: g, updatedAt: AppClock.now())),
+                  ),
+            ],
+          ),
           label(l.jarCustomize, step: 4),
           DropdownButtonFormField<String>(
             initialValue: jarCardLang(card, appLangOf(context)).code,
@@ -1345,6 +1403,7 @@ class _Tracker extends StatelessWidget {
                           symbol: card.currency.symbol,
                           done: card.done.contains(i),
                           theme: theme,
+                          shape: card.cellShape,
                           decor: card.decor,
                           onTap: () => onToggle(i),
                           onLongPress: () => onEdit(i),
@@ -1556,3 +1615,21 @@ String _cm(double v) {
   final double r = (v * 10).round() / 10;
   return r == r.roundToDouble() ? '${r.round()}' : r.toStringAsFixed(1);
 }
+
+String _shapeName(AppLocalizations l, JarCellShape s) => switch (s) {
+      JarCellShape.jar => l.jarShapeJar,
+      JarCellShape.owl => l.jarShapeOwl,
+      JarCellShape.coin => l.jarShapeCoin,
+      JarCellShape.heart => l.jarShapeHeart,
+    };
+
+String _goalName(AppLocalizations l, JarGoal g) => switch (g) {
+      JarGoal.none => l.jarGoalNone,
+      JarGoal.car => l.jarGoalCar,
+      JarGoal.house => l.jarGoalHouse,
+      JarGoal.travel => l.jarGoalTravel,
+      JarGoal.wedding => l.jarGoalWedding,
+      JarGoal.phone => l.jarGoalPhone,
+      JarGoal.study => l.jarGoalStudy,
+      JarGoal.umrah => l.jarGoalUmrah,
+    };

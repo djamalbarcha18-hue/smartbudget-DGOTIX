@@ -4,6 +4,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_card.dart';
+import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_cells.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_layout.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_texts.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_themes.dart';
@@ -280,19 +281,39 @@ class _Draw {
             color: _c(t.header),
             borderRadius: pw.BorderRadius.circular(35 * s),
           ),
-          child: pw.FittedBox(
-            fit: pw.BoxFit.scaleDown,
-            child: _say(
-              texts.title,
-              pw.TextStyle(
-                  color: _c(t.onHeader),
-                  fontSize: 30 * s,
-                  fontWeight: pw.FontWeight.bold),
-              numbers: pw.TextStyle(
-                  color: _c(t.highlight),
-                  fontSize: 36 * s,
-                  fontWeight: pw.FontWeight.bold),
-            ),
+          child: pw.Row(
+            mainAxisAlignment: pw.MainAxisAlignment.center,
+            children: <pw.Widget>[
+              // What the user saves for, in a white badge.
+              if (card.goal != JarGoal.none) ...<pw.Widget>[
+                pw.Container(
+                  width: 50 * s,
+                  height: 50 * s,
+                  padding: pw.EdgeInsets.all(9 * s),
+                  decoration: const pw.BoxDecoration(
+                      color: PdfColors.white, shape: pw.BoxShape.circle),
+                  child: _pieces(card.goal.art, 32 * s, 32 * s,
+                      (InkRole role) => _c(_goalInk(role))),
+                ),
+                pw.SizedBox(width: 10 * s),
+              ],
+              pw.Flexible(
+                child: pw.FittedBox(
+                  fit: pw.BoxFit.scaleDown,
+                  child: _say(
+                    texts.title,
+                    pw.TextStyle(
+                        color: _c(t.onHeader),
+                        fontSize: 30 * s,
+                        fontWeight: pw.FontWeight.bold),
+                    numbers: pw.TextStyle(
+                        color: _c(t.highlight),
+                        fontSize: 36 * s,
+                        fontWeight: pw.FontWeight.bold),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
         pw.SizedBox(height: 8 * s),
@@ -380,15 +401,26 @@ class _Draw {
     final double jw = cw < ch / JarLayout.jarAspect ? cw : ch / JarLayout.jarAspect;
     final double jh = jw * JarLayout.jarAspect;
     final bool done = card.done.contains(i);
-    final PdfColor fg = _c(done ? t.onDone : t.ink);
-    final PdfColor shine = done
-        ? _c(JarTheme.mix(t.doneFill, 0xFFFFFFFF, 0.35))
-        : _c(JarTheme.mix(t.jarBorder, t.jarFill, 0.45));
-    pw.Widget at(double x, double y, double width, double height, pw.Widget c) =>
-        pw.Positioned(
-          left: _left(x, width, jw),
-          top: y,
-          child: pw.SizedBox(width: width, height: height, child: c),
+    final JarCellShape shape = card.cellShape;
+    final CellLayout lay = CellLayout.of(shape);
+    final PdfColor fg = _c(CellInk.text(t, shape, done: done));
+    pw.Widget at(CellBox b, pw.Widget c) => pw.Positioned(
+          left: _left(b.x * jw, b.w * jw, jw),
+          top: b.y * jh,
+          child: pw.SizedBox(width: b.w * jw, height: b.h * jh, child: c),
+        );
+    pw.Widget word(String text, double size, PdfColor colour,
+            {bool ltr = false}) =>
+        pw.Center(
+          child: pw.FittedBox(
+            fit: pw.BoxFit.scaleDown,
+            child: pw.Text(text,
+                textDirection: ltr ? pw.TextDirection.ltr : null,
+                style: pw.TextStyle(
+                    color: colour,
+                    fontSize: size,
+                    fontWeight: pw.FontWeight.bold)),
+          ),
         );
 
     return pw.SizedBox(
@@ -396,92 +428,133 @@ class _Draw {
       height: jh,
       child: pw.Stack(
         children: <pw.Widget>[
-          at(
-            0,
-            0.17 * jh,
-            jw,
-            0.83 * jh,
-            pw.Container(
-              decoration: pw.BoxDecoration(
-                color: _c(done ? t.doneFill : t.jarFill),
-                borderRadius: pw.BorderRadius.circular(0.2 * jw),
-                border: pw.Border.all(
-                    color: _c(done ? t.doneFill : t.jarBorder),
-                    width: (0.025 * jw).clamp(0.5, 2.0)),
+          pw.Positioned(
+            left: 0,
+            top: 0,
+            child: _pieces(CellArt.body(shape), jw, jh,
+                (InkRole role) => _c(CellInk.of(t, role, shape, done: done))),
+          ),
+          if (shape == JarCellShape.jar)
+            at(
+              const CellBox(0.09, 0.34, 0.07, 0.4),
+              pw.Container(
+                decoration: pw.BoxDecoration(
+                  color: done
+                      ? _c(JarTheme.mix(t.doneFill, 0xFFFFFFFF, 0.35))
+                      : _c(JarTheme.mix(t.jarBorder, t.jarFill, 0.45)),
+                  // A radius over half the box makes PDF curves overshoot.
+                  borderRadius: pw.BorderRadius.circular(0.035 * jw),
+                ),
               ),
             ),
-          ),
           at(
-            0.09 * jw,
-            0.34 * jh,
-            0.07 * jw,
-            0.4 * jh,
-            pw.Container(
-              // A radius over half the box makes PDF curves overshoot.
-              decoration: pw.BoxDecoration(
-                color: shine,
-                borderRadius: pw.BorderRadius.circular(0.035 * jw),
-              ),
-            ),
-          ),
-          at(
-            0.08 * jw,
-            0,
-            0.84 * jw,
-            0.22 * jh,
-            pw.Container(
-              alignment: pw.Alignment.center,
-              decoration: pw.BoxDecoration(
-                color: _c(t.jarLid),
-                borderRadius: pw.BorderRadius.circular(0.08 * jw),
-              ),
-              child: pw.Text('${i + 1}',
-                  textDirection: pw.TextDirection.ltr,
-                  style: pw.TextStyle(
-                      color: _c(t.onLid),
-                      fontSize: 0.16 * jh,
-                      fontWeight: pw.FontWeight.bold)),
-            ),
-          ),
-          at(
-            0.1 * jw,
-            0.3 * jh,
-            0.8 * jw,
-            0.32 * jh,
-            pw.FittedBox(
-              fit: pw.BoxFit.scaleDown,
-              child: pw.Text(JarMoney.jar(card, i),
-                  textDirection: pw.TextDirection.ltr,
-                  style: pw.TextStyle(
-                      color: fg,
-                      fontSize: 0.21 * jh,
-                      fontWeight: pw.FontWeight.bold)),
-            ),
-          ),
-          at(
-            0.1 * jw,
-            0.6 * jh,
-            0.8 * jw,
-            0.18 * jh,
-            pw.FittedBox(
-              fit: pw.BoxFit.scaleDown,
-              child: pw.Text(card.currency.symbol,
-                  style: pw.TextStyle(
-                      color: done ? fg : _c(t.muted),
-                      fontSize: 0.12 * jh,
-                      fontWeight: pw.FontWeight.bold)),
-            ),
-          ),
+              lay.number,
+              word('${i + 1}', lay.number.h * jh * 0.75,
+                  _c(CellInk.number(t, shape, done: done)),
+                  ltr: true)),
+          at(lay.amount,
+              word(JarMoney.jar(card, i), lay.amount.h * jh * 0.66, fg, ltr: true)),
+          at(lay.symbol,
+              word(card.currency.symbol, lay.symbol.h * jh * 0.7, fg)),
           if (done)
-            at(0.42 * jw, 0.79 * jh, 0.16 * jw, 0.15 * jh,
-                _tick(0.15 * jh, fg))
+            at(lay.mark,
+                pw.Center(child: _tick(lay.mark.h * jh, fg)))
           else if (card.decor && t.decor != JarDecor.none)
-            at(0.45 * jw, 0.81 * jh, 0.1 * jh, 0.1 * jh,
-                _shape(t.decor, 0.1 * jh, _c(t.accent))),
+            at(
+                lay.mark,
+                pw.Center(
+                    child: _shape(
+                        t.decor, lay.mark.h * jh * 0.7, _c(t.accent)))),
         ],
       ),
     );
   }
+
+  int _goalInk(InkRole role) => switch (role) {
+        InkRole.main || InkRole.border => t.header,
+        InkRole.fill || InkRole.white => 0xFFFFFFFF,
+        InkRole.gold => t.highlight,
+        InkRole.dark => 0xFF0F172A,
+      };
+
+  /// [pieces] ([CellArt], [JarGoal.art]) in a [w] × [h] box. PDF's y axis
+  /// points up, the pieces' down.
+  pw.Widget _pieces(List<Piece> pieces, double w, double h,
+          PdfColor Function(InkRole) ink) =>
+      pw.CustomPaint(
+        size: PdfPoint(w, h),
+        painter: (PdfGraphics g, PdfPoint box) {
+          double y(double v) => box.y - v * h;
+          for (final Piece p in pieces) {
+            final PdfColor c = ink(p.role);
+            switch (p) {
+              case RRectPiece():
+                final double sw = p.stroke * w;
+                final double rad = p.r * w;
+                final double rw = p.w * w - sw;
+                final double rh = p.h * h - sw;
+                // Never more than half the box (curves overshoot).
+                final double rr = rad.clamp(0.0, (rw < rh ? rw : rh) / 2);
+                g.drawRRect(p.x * w + sw / 2, y(p.y + p.h) + sw / 2, rw, rh,
+                    rr, rr);
+                if (sw > 0) {
+                  g
+                    ..setStrokeColor(c)
+                    ..setLineWidth(sw)
+                    ..strokePath();
+                } else {
+                  g
+                    ..setFillColor(c)
+                    ..fillPath();
+                }
+              case CirclePiece():
+                final double sw = p.stroke * w;
+                final double rad = p.r * (w < h ? w : h) - sw / 2;
+                g.drawEllipse(p.cx * w, y(p.cy), rad, rad);
+                if (sw > 0) {
+                  g
+                    ..setStrokeColor(c)
+                    ..setLineWidth(sw)
+                    ..strokePath();
+                } else {
+                  g
+                    ..setFillColor(c)
+                    ..fillPath();
+                }
+              case PolyPiece():
+                for (int k = 0; k + 1 < p.points.length; k += 2) {
+                  if (k == 0) {
+                    g.moveTo(p.points[k] * w, y(p.points[k + 1]));
+                  } else {
+                    g.lineTo(p.points[k] * w, y(p.points[k + 1]));
+                  }
+                }
+                g
+                  ..closePath()
+                  ..setFillColor(c)
+                  ..fillPath();
+              case HeartPiece():
+                g.moveTo(JarShapes.heartStart[0] * w, y(JarShapes.heartStart[1]));
+                for (final List<double> q in JarShapes.heartCurves) {
+                  g.curveTo(q[0] * w, y(q[1]), q[2] * w, y(q[3]), q[4] * w,
+                      y(q[5]));
+                }
+                g.closePath();
+                if (p.stroke > 0) {
+                  g
+                    ..setStrokeColor(c)
+                    ..setLineWidth(p.stroke * w)
+                    ..setLineJoin(PdfLineJoin.round)
+                    ..strokePath();
+                } else {
+                  g
+                    ..setFillColor(c)
+                    ..fillPath();
+                }
+            }
+          }
+        },
+      );
 
   /// A heart, a sparkle or a coin, from [JarShapes] (PDF's y axis points up).
   pw.Widget _shape(JarDecor kind, double size, PdfColor colour) =>

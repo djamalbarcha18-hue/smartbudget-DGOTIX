@@ -2076,5 +2076,19 @@
   "jarPrintNow": "چاپ",
   "jarCopiesOnSheet": "{count, plural, other{{count} کارت روی برگه}}",
   "jarTooBig": "برای این کاغذ بزرگ است",
-  "jarPreviewHint": "چاپگر شما دقیقاً همین را چاپ می‌کند."
+  "jarPreviewHint": "چاپگر شما دقیقاً همین را چاپ می‌کند.",
+  "jarShape": "شکل خانه‌ها",
+  "jarShapeJar": "شیشه",
+  "jarShapeOwl": "جغد",
+  "jarShapeCoin": "سکه",
+  "jarShapeHeart": "قلب",
+  "jarGoal": "نماد هدف",
+  "jarGoalNone": "هیچ",
+  "jarGoalCar": "خودرو",
+  "jarGoalHouse": "خانه",
+  "jarGoalTravel": "سفر",
+  "jarGoalWedding": "عروسی",
+  "jarGoalPhone": "تلفن",
+  "jarGoalStudy": "تحصیل",
+  "jarGoalUmrah": "عمره"
 }

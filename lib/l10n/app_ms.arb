@@ -2076,5 +2076,19 @@
   "jarPrintNow": "Cetak",
   "jarCopiesOnSheet": "{count, plural, other{{count} kad pada helaian}}",
   "jarTooBig": "Terlalu besar untuk kertas ini",
-  "jarPreviewHint": "Inilah tepat apa yang akan dicetak oleh pencetak anda."
+  "jarPreviewHint": "Inilah tepat apa yang akan dicetak oleh pencetak anda.",
+  "jarShape": "Bentuk petak",
+  "jarShapeJar": "Balang",
+  "jarShapeOwl": "Burung hantu",
+  "jarShapeCoin": "Syiling",
+  "jarShapeHeart": "Hati",
+  "jarGoal": "Ikon matlamat",
+  "jarGoalNone": "Tiada",
+  "jarGoalCar": "Kereta",
+  "jarGoalHouse": "Rumah",
+  "jarGoalTravel": "Percutian",
+  "jarGoalWedding": "Perkahwinan",
+  "jarGoalPhone": "Telefon",
+  "jarGoalStudy": "Pengajian",
+  "jarGoalUmrah": "Umrah"
 }

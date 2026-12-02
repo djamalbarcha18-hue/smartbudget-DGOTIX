@@ -2076,5 +2076,19 @@
   "jarPrintNow": "Cetak",
   "jarCopiesOnSheet": "{count, plural, other{{count} kartu di lembar}}",
   "jarTooBig": "Terlalu besar untuk kertas ini",
-  "jarPreviewHint": "Inilah persis yang akan dicetak printermu."
+  "jarPreviewHint": "Inilah persis yang akan dicetak printermu.",
+  "jarShape": "Bentuk kotak",
+  "jarShapeJar": "Toples",
+  "jarShapeOwl": "Burung hantu",
+  "jarShapeCoin": "Koin",
+  "jarShapeHeart": "Hati",
+  "jarGoal": "Ikon tujuan",
+  "jarGoalNone": "Tidak ada",
+  "jarGoalCar": "Mobil",
+  "jarGoalHouse": "Rumah",
+  "jarGoalTravel": "Liburan",
+  "jarGoalWedding": "Pernikahan",
+  "jarGoalPhone": "Ponsel",
+  "jarGoalStudy": "Pendidikan",
+  "jarGoalUmrah": "Umrah"
 }

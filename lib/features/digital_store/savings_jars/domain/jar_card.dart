@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:smartbudget/core/money/currency.dart';
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_allocator.dart';
+import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_cells.dart';
 
 /// Paper sizes the card prints on.
 /// The paper a card prints on. A full-page card fills an ISO sheet (A5,
@@ -57,6 +58,8 @@ class JarCard {
     this.order = JarOrder.ascending,
     this.jarMm,
     this.pen = true,
+    this.shape,
+    this.goal = JarGoal.none,
   });
 
   /// Ids start with this prefix.
@@ -110,6 +113,14 @@ class JarCard {
   /// Filled in with a pen on the printed card (it prints blank, nothing is
   /// tracked in the app), or tracked in the app (false).
   final bool pen;
+
+  /// The jars' shape, or null: the template's own ([JarCellShape.defaultFor]).
+  final JarCellShape? shape;
+
+  /// The little picture beside the title.
+  final JarGoal goal;
+
+  JarCellShape get cellShape => shape ?? JarCellShape.defaultFor(themeId);
 
   /// The sizes offered for real-size jars.
   static const List<int> jarSizesMm = <int>[10, 15, 20];
@@ -214,6 +225,8 @@ class JarCard {
       order: order,
       jarMm: jarMm,
       pen: pen,
+      shape: shape,
+      goal: goal,
       createdAt: createdAt,
       updatedAt: now,
     );
@@ -255,6 +268,8 @@ class JarCard {
       order: o,
       jarMm: jarMm,
       pen: pen,
+      shape: shape,
+      goal: goal,
       createdAt: createdAt,
       updatedAt: now,
     );
@@ -287,6 +302,8 @@ class JarCard {
       order: order,
       jarMm: jarMm,
       pen: pen,
+      shape: shape,
+      goal: goal,
       createdAt: createdAt,
       updatedAt: now,
     );
@@ -330,6 +347,8 @@ class JarCard {
     int? jarMm,
     bool fullPage = false,
     bool? pen,
+    JarCellShape? shape,
+    JarGoal? goal,
     DateTime? updatedAt,
   }) =>
       JarCard(
@@ -354,6 +373,8 @@ class JarCard {
         order: order,
         jarMm: fullPage ? null : (jarMm ?? this.jarMm),
         pen: pen ?? this.pen,
+        shape: shape ?? this.shape,
+        goal: goal ?? this.goal,
         createdAt: createdAt,
         updatedAt: updatedAt ?? this.updatedAt,
       );
@@ -383,6 +404,8 @@ class JarCard {
         'order': order.name,
         if (jarMm != null) 'jarMm': jarMm,
         'pen': pen,
+        if (shape != null) 'shape': shape!.name,
+        'goal': goal.name,
         'createdAt': createdAt.toIso8601String(),
         'updatedAt': updatedAt.toIso8601String(),
       };
@@ -423,6 +446,8 @@ class JarCard {
       order: JarOrder.values.asNameMap()[j['order']] ?? JarOrder.ascending,
       jarMm: (j['jarMm'] as num?)?.toInt(),
       pen: j['pen'] != false,
+      shape: JarCellShape.values.asNameMap()[j['shape']],
+      goal: JarGoal.values.asNameMap()[j['goal']] ?? JarGoal.none,
       createdAt: created,
       updatedAt: DateTime.tryParse('${j['updatedAt']}') ?? created,
     );

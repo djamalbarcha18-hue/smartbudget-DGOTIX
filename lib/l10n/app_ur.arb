@@ -2076,5 +2076,19 @@
   "jarPrintNow": "پرنٹ",
   "jarCopiesOnSheet": "{count, plural, =1{شیٹ پر 1 کارڈ} other{شیٹ پر {count} کارڈ}}",
   "jarTooBig": "اس کاغذ کے لیے بہت بڑا",
-  "jarPreviewHint": "آپ کا پرنٹر بالکل یہی پرنٹ کرے گا۔"
+  "jarPreviewHint": "آپ کا پرنٹر بالکل یہی پرنٹ کرے گا۔",
+  "jarShape": "خانے کی شکل",
+  "jarShapeJar": "مرتبان",
+  "jarShapeOwl": "اُلّو",
+  "jarShapeCoin": "سکہ",
+  "jarShapeHeart": "دل",
+  "jarGoal": "ہدف کا نشان",
+  "jarGoalNone": "کوئی نہیں",
+  "jarGoalCar": "گاڑی",
+  "jarGoalHouse": "گھر",
+  "jarGoalTravel": "سفر",
+  "jarGoalWedding": "شادی",
+  "jarGoalPhone": "فون",
+  "jarGoalStudy": "تعلیم",
+  "jarGoalUmrah": "عمرہ"
 }

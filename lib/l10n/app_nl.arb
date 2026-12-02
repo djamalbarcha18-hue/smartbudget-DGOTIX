@@ -2076,5 +2076,19 @@
   "jarPrintNow": "Printen",
   "jarCopiesOnSheet": "{count, plural, =1{1 kaart op het blad} other{{count} kaarten op het blad}}",
   "jarTooBig": "Te groot voor dit papier",
-  "jarPreviewHint": "Precies dit print je printer."
+  "jarPreviewHint": "Precies dit print je printer.",
+  "jarShape": "Vorm van de vakjes",
+  "jarShapeJar": "Pot",
+  "jarShapeOwl": "Uil",
+  "jarShapeCoin": "Munt",
+  "jarShapeHeart": "Hart",
+  "jarGoal": "Doelicoon",
+  "jarGoalNone": "Geen",
+  "jarGoalCar": "Auto",
+  "jarGoalHouse": "Huis",
+  "jarGoalTravel": "Reis",
+  "jarGoalWedding": "Bruiloft",
+  "jarGoalPhone": "Telefoon",
+  "jarGoalStudy": "Studie",
+  "jarGoalUmrah": "Umrah"
 }

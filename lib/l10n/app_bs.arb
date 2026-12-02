@@ -2076,5 +2076,19 @@
   "jarPrintNow": "Štampaj",
   "jarCopiesOnSheet": "{count, plural, one{{count} kartica na listu} few{{count} kartice na listu} other{{count} kartica na listu}}",
   "jarTooBig": "Prevelika za ovaj papir",
-  "jarPreviewHint": "Upravo ovo će odštampati tvoj štampač."
+  "jarPreviewHint": "Upravo ovo će odštampati tvoj štampač.",
+  "jarShape": "Oblik polja",
+  "jarShapeJar": "Tegla",
+  "jarShapeOwl": "Sova",
+  "jarShapeCoin": "Novčić",
+  "jarShapeHeart": "Srce",
+  "jarGoal": "Ikona cilja",
+  "jarGoalNone": "Ništa",
+  "jarGoalCar": "Auto",
+  "jarGoalHouse": "Kuća",
+  "jarGoalTravel": "Putovanje",
+  "jarGoalWedding": "Vjenčanje",
+  "jarGoalPhone": "Telefon",
+  "jarGoalStudy": "Studij",
+  "jarGoalUmrah": "Umra"
 }

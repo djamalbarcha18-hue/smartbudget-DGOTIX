@@ -4,9 +4,11 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:smartbudget/core/config/app_config.dart';
 import 'package:smartbudget/design_system/brand/brand_assets.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_card.dart';
+import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_cells.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_layout.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_texts.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_themes.dart';
+import 'package:smartbudget/features/digital_store/savings_jars/presentation/cell_painter.dart';
 import 'package:smartbudget/features/share/domain/share_qr.dart';
 
 Color _c(int argb) => Color(argb);
@@ -150,6 +152,7 @@ class _Page extends StatelessWidget {
                             symbol: card.currency.symbol,
                             done: card.done.contains(i),
                             theme: t,
+                            shape: card.cellShape,
                             decor: card.decor,
                             onTap: onJarTap == null ? null : () => onJarTap!(i),
                             onLongPress: onJarLongPress == null
@@ -233,23 +236,47 @@ class _Header extends StatelessWidget {
                   offset: const Offset(0, 4)),
             ],
           ),
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text.rich(
-              TextSpan(children: <InlineSpan>[
-                for (final TitleRun r in TitleRun.split(texts.title))
-                  TextSpan(
-                    text: r.text,
-                    style: TextStyle(
-                      color: r.number ? _c(t.highlight) : _c(t.onHeader),
-                      fontSize: (r.number ? 36 : 30) * s,
-                      fontWeight: FontWeight.w900,
-                      height: 1.1,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              // What the user saves for, in a white badge.
+              if (card.goal != JarGoal.none) ...<Widget>[
+                Container(
+                  width: 50 * s,
+                  height: 50 * s,
+                  padding: EdgeInsets.all(9 * s),
+                  decoration: const BoxDecoration(
+                      color: Colors.white, shape: BoxShape.circle),
+                  child: CustomPaint(
+                    painter: PiecesPainter(
+                        card.goal.art,
+                        (InkRole r) => goalInk(r,
+                            main: _c(t.header), gold: _c(t.highlight))),
+                  ),
+                ),
+                SizedBox(width: 10 * s),
+              ],
+              Flexible(
+                child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text.rich(
+                      TextSpan(children: <InlineSpan>[
+                        for (final TitleRun r in TitleRun.split(texts.title))
+                          TextSpan(
+                            text: r.text,
+                            style: TextStyle(
+                              color: r.number ? _c(t.highlight) : _c(t.onHeader),
+                              fontSize: (r.number ? 36 : 30) * s,
+                              fontWeight: FontWeight.w900,
+                              height: 1.1,
+                            ),
+                          ),
+                      ]),
+                      maxLines: 1,
                     ),
                   ),
-              ]),
-              maxLines: 1,
-            ),
+              ),
+            ],
           ),
         ),
         SizedBox(height: 8 * s),
@@ -474,9 +501,10 @@ class _Footer extends StatelessWidget {
   }
 }
 
-/// One glass jar: a lid with its number, a glass body with a shine, the
-/// amount and the currency, and a little heart (or a tick once saved).
-/// Sized from its cell, so the same tile serves 25 jars and 200.
+/// One jar in its shape ([JarCellShape]: glass jar, DGOTIX owl, coin or
+/// heart): the drawing, then its number, amount and currency, and a little
+/// heart (or a tick once saved). Sized from its cell, so the same tile
+/// serves 25 jars and 200.
 class JarTile extends StatelessWidget {
   const JarTile({
     super.key,
@@ -485,6 +513,7 @@ class JarTile extends StatelessWidget {
     required this.symbol,
     required this.done,
     required this.theme,
+    this.shape = JarCellShape.jar,
     this.decor = true,
     this.onTap,
     this.onLongPress,
@@ -495,6 +524,7 @@ class JarTile extends StatelessWidget {
   final String symbol;
   final bool done;
   final JarTheme theme;
+  final JarCellShape shape;
   final bool decor;
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
@@ -502,114 +532,82 @@ class JarTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final JarTheme t = theme;
+    final CellLayout lay = CellLayout.of(shape);
     return LayoutBuilder(builder: (BuildContext context, BoxConstraints box) {
       final double w =
           box.maxWidth.clamp(0.0, box.maxHeight / JarLayout.jarAspect);
       final double h = w * JarLayout.jarAspect;
-      final Color fill = _c(done ? t.doneFill : t.jarFill);
-      final Color fg = _c(done ? t.onDone : t.ink);
-      final Color shine = done
-          ? Colors.white.withValues(alpha: 0.35)
-          : _c(JarTheme.mix(t.jarBorder, t.jarFill, 0.45));
+      final Color fg = _c(CellInk.text(t, shape, done: done));
+      Widget at(CellBox b, Widget child) => Positioned(
+            left: b.x * w,
+            top: b.y * h,
+            width: b.w * w,
+            height: b.h * h,
+            child: child,
+          );
+      Widget word(String text, double size, Color colour,
+              {bool ltr = false}) =>
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(text,
+                textDirection: ltr ? TextDirection.ltr : null,
+                style: TextStyle(
+                    color: colour,
+                    fontSize: size,
+                    height: 1,
+                    fontWeight: FontWeight.w900)),
+          );
       final Widget jar = SizedBox(
         width: w,
         height: h,
         child: Stack(
           children: <Widget>[
-            // Body.
-            Positioned(
-              left: 0,
-              right: 0,
-              top: 0.17 * h,
-              bottom: 0,
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 180),
-                decoration: BoxDecoration(
-                  color: fill,
-                  borderRadius: BorderRadius.circular(0.2 * w),
-                  border: Border.all(
-                      color: _c(done ? t.doneFill : t.jarBorder),
-                      width: (0.025 * w).clamp(0.6, 2.0)),
+            Positioned.fill(
+              child: CustomPaint(
+                painter: PiecesPainter(
+                    CellArt.body(shape),
+                    (InkRole r) =>
+                        _c(CellInk.of(t, r, shape, done: done))),
+              ),
+            ),
+            // The glass's shine.
+            if (shape == JarCellShape.jar)
+              PositionedDirectional(
+                start: 0.09 * w,
+                top: 0.34 * h,
+                width: 0.07 * w,
+                height: 0.4 * h,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: done
+                        ? Colors.white.withValues(alpha: 0.35)
+                        : _c(JarTheme.mix(t.jarBorder, t.jarFill, 0.45)),
+                    borderRadius: BorderRadius.circular(w),
+                  ),
                 ),
               ),
-            ),
-            // Shine on the glass.
-            PositionedDirectional(
-              start: 0.09 * w,
-              top: 0.34 * h,
-              width: 0.07 * w,
-              height: 0.4 * h,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: shine,
-                  borderRadius: BorderRadius.circular(w),
-                ),
-              ),
-            ),
-            // Lid and number.
-            Positioned(
-              left: 0.08 * w,
-              right: 0.08 * w,
-              top: 0,
-              height: 0.22 * h,
-              child: Container(
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: _c(t.jarLid),
-                  borderRadius: BorderRadius.circular(0.08 * w),
-                ),
-                child: Text('$number',
-                    style: TextStyle(
-                        color: _c(t.onLid),
-                        fontSize: 0.16 * h,
-                        height: 1,
-                        fontWeight: FontWeight.w900)),
-              ),
-            ),
-            // Amount.
-            Positioned(
-              left: 0.1 * w,
-              right: 0.1 * w,
-              top: 0.3 * h,
-              height: 0.32 * h,
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(amount,
-                    textDirection: TextDirection.ltr,
-                    style: TextStyle(
-                        color: fg,
-                        fontSize: 0.21 * h,
-                        fontWeight: FontWeight.w900)),
-              ),
-            ),
-            // Currency.
-            Positioned(
-              left: 0.1 * w,
-              right: 0.1 * w,
-              top: 0.6 * h,
-              height: 0.18 * h,
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(symbol,
-                    style: TextStyle(
-                        color: done ? fg : _c(t.muted),
-                        fontSize: 0.12 * h,
-                        fontWeight: FontWeight.w700)),
-              ),
-            ),
-            // A heart, or a tick once saved.
-            Positioned(
-              left: 0,
-              right: 0,
-              top: 0.79 * h,
-              height: 0.15 * h,
-              child: Center(
+            at(
+                lay.number,
+                Center(
+                    child: word('$number', lay.number.h * h * 0.75,
+                        _c(CellInk.number(t, shape, done: done)),
+                        ltr: true))),
+            at(lay.amount,
+                Center(child: word(amount, lay.amount.h * h * 0.66, fg, ltr: true))),
+            at(
+                lay.symbol,
+                Center(
+                    child: word(symbol, lay.symbol.h * h * 0.7,
+                        done ? fg : fg.withValues(alpha: 0.7)))),
+            at(
+              lay.mark,
+              Center(
                 child: done
-                    ? Icon(Icons.check_rounded, size: 0.15 * h, color: fg)
+                    ? Icon(Icons.check_rounded, size: lay.mark.h * h, color: fg)
                     : (decor && t.decor != JarDecor.none)
                         ? DecorShape(
                             kind: t.decor,
-                            size: 0.1 * h,
+                            size: lay.mark.h * h * 0.7,
                             color: _c(t.accent),
                             coin: _c(t.highlight))
                         : const SizedBox.shrink(),
@@ -619,7 +617,7 @@ class JarTile extends StatelessWidget {
         ),
       );
       final Widget centred = Center(child: jar);
-      if (onTap == null) return centred;
+      if (onTap == null && onLongPress == null) return centred;
       return Semantics(
         button: true,
         checked: done,

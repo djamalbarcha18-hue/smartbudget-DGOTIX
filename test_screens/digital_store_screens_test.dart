@@ -24,6 +24,7 @@ import 'package:smartbudget/design_system/theme/ds_theme.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/data/jar_card_pdf.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_allocator.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_card.dart';
+import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_cells.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/presentation/jar_card_view.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/presentation/jar_studio_page.dart';
 import 'package:smartbudget/features/reports/data/report_fonts.dart';
@@ -84,6 +85,8 @@ JarCard _sample({
   bool landscape = false,
   String name = '',
   int? jarMm,
+  JarGoal goal = JarGoal.none,
+  JarCellShape? shape,
 }) {
   JarCard c = JarCard.create(
     id: 'jar-$theme-$lang',
@@ -101,6 +104,8 @@ JarCard _sample({
     c = c.toggle(i, DateTime(2026, 12, 2));
   }
   return c.copyWith(
+      goal: goal,
+      shape: shape,
       lang: lang,
       accent: accent,
       landscape: landscape,
@@ -112,9 +117,13 @@ final List<(String, JarCard)> _cards = <(String, JarCard)>[
   ('1_blue_ar', _sample(theme: 'classicBlue', code: 'DZD', units: 10000000,
       count: 100, lang: 'ar', ticked: <int>[0, 1, 2, 3, 10, 11, 42])),
   ('0_blue_ar_1cm', _sample(theme: 'classicBlue', code: 'DZD', units: 10000000,
-      count: 100, lang: 'ar', jarMm: 10)),
+      count: 100, lang: 'ar', jarMm: 10, goal: JarGoal.car)),
+  ('0_kids_ar_coin', _sample(theme: 'kids', code: 'DZD', units: 20000,
+      count: 50, lang: 'ar', jarMm: 10, goal: JarGoal.study)),
+  ('0_green_fr_jar', _sample(theme: 'greenGrowth', code: 'EUR', units: 3000,
+      count: 50, lang: 'fr', jarMm: 10, goal: JarGoal.house)),
   ('0_pink_ar_1cm_25', _sample(theme: 'pink', code: 'DZD', units: 50000,
-      count: 25, lang: 'ar', jarMm: 10)),
+      count: 25, lang: 'ar', jarMm: 10, goal: JarGoal.wedding)),
   ('0_usd_en_1cm', _sample(theme: 'classicBlue', code: 'USD', units: 1000,
           count: 50, lang: 'en', jarMm: 10)
       .regroup(

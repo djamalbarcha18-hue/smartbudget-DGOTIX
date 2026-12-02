@@ -2076,5 +2076,19 @@
   "jarPrintNow": "打印",
   "jarCopiesOnSheet": "{count, plural, other{每张纸 {count} 张卡片}}",
   "jarTooBig": "对这种纸张来说太大",
-  "jarPreviewHint": "打印机将完全按此打印。"
+  "jarPreviewHint": "打印机将完全按此打印。",
+  "jarShape": "格子形状",
+  "jarShapeJar": "罐子",
+  "jarShapeOwl": "猫头鹰",
+  "jarShapeCoin": "硬币",
+  "jarShapeHeart": "爱心",
+  "jarGoal": "目标图标",
+  "jarGoalNone": "无",
+  "jarGoalCar": "汽车",
+  "jarGoalHouse": "房子",
+  "jarGoalTravel": "旅行",
+  "jarGoalWedding": "婚礼",
+  "jarGoalPhone": "手机",
+  "jarGoalStudy": "学业",
+  "jarGoalUmrah": "副朝"
 }

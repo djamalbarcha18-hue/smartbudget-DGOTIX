@@ -2076,5 +2076,19 @@
   "jarPrintNow": "Buga",
   "jarCopiesOnSheet": "{count, plural, other{Kati {count} a takarda}}",
   "jarTooBig": "Ya yi girma ga wannan takarda",
-  "jarPreviewHint": "Wannan shi ne ainihin abin da firintarka za ta buga."
+  "jarPreviewHint": "Wannan shi ne ainihin abin da firintarka za ta buga.",
+  "jarShape": "Siffar akwati",
+  "jarShapeJar": "Tulu",
+  "jarShapeOwl": "Mujiya",
+  "jarShapeCoin": "Tsaba",
+  "jarShapeHeart": "Zuciya",
+  "jarGoal": "Alamar buri",
+  "jarGoalNone": "Babu",
+  "jarGoalCar": "Mota",
+  "jarGoalHouse": "Gida",
+  "jarGoalTravel": "Tafiya",
+  "jarGoalWedding": "Aure",
+  "jarGoalPhone": "Waya",
+  "jarGoalStudy": "Karatu",
+  "jarGoalUmrah": "Umrah"
 }
