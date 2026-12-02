@@ -185,19 +185,16 @@ class _Draw {
           ),
           child: pw.FittedBox(
             fit: pw.BoxFit.scaleDown,
-            child: pw.RichText(
-              maxLines: 1,
-              text: pw.TextSpan(children: <pw.InlineSpan>[
-                for (final TitleRun r in TitleRun.split(texts.title))
-                  pw.TextSpan(
-                    text: r.text,
-                    style: pw.TextStyle(
-                      color: r.number ? _c(t.highlight) : _c(t.onHeader),
-                      fontSize: (r.number ? 36 : 30) * s,
-                      fontWeight: pw.FontWeight.bold,
-                    ),
-                  ),
-              ]),
+            child: _say(
+              texts.title,
+              pw.TextStyle(
+                  color: _c(t.onHeader),
+                  fontSize: 30 * s,
+                  fontWeight: pw.FontWeight.bold),
+              numbers: pw.TextStyle(
+                  color: _c(t.highlight),
+                  fontSize: 36 * s,
+                  fontWeight: pw.FontWeight.bold),
             ),
           ),
         ),
@@ -213,9 +210,9 @@ class _Draw {
           ),
           child: pw.FittedBox(
             fit: pw.BoxFit.scaleDown,
-            child: pw.Text(texts.toSave,
-                maxLines: 1,
-                style: pw.TextStyle(
+            child: _say(
+                texts.toSave,
+                pw.TextStyle(
                     color: _c(t.onRibbon),
                     fontSize: 18 * s,
                     fontWeight: pw.FontWeight.bold)),
@@ -225,8 +222,9 @@ class _Draw {
         pw.SizedBox(
           height: 16 * s,
           child: pw.Center(
-            child: pw.Text(texts.jarsLabel,
-                style: pw.TextStyle(
+            child: _say(
+                texts.jarsLabel,
+                pw.TextStyle(
                     color: _c(t.accent),
                     fontSize: 10.5 * s,
                     fontWeight: pw.FontWeight.bold)),
@@ -336,6 +334,7 @@ class _Draw {
                 borderRadius: pw.BorderRadius.circular(0.08 * jw),
               ),
               child: pw.Text('${i + 1}',
+                  textDirection: pw.TextDirection.ltr,
                   style: pw.TextStyle(
                       color: _c(t.onLid),
                       fontSize: 0.16 * jh,
@@ -456,12 +455,14 @@ class _Draw {
             border: pw.Border(
                 bottom: pw.BorderSide(color: _c(t.muted), width: 0.5 * k)),
           ),
-          child: pw.RichText(
-            maxLines: 1,
-            text: pw.TextSpan(children: <pw.InlineSpan>[
-              pw.TextSpan(text: '$label: ', style: small),
-              pw.TextSpan(text: value, style: strong),
-            ]),
+          child: pw.Row(
+            children: <pw.Widget>[
+              pw.Text('$label: ', style: small),
+              if (value.isNotEmpty)
+                pw.Flexible(
+                    child: pw.FittedBox(
+                        fit: pw.BoxFit.scaleDown, child: _say(value, strong))),
+            ],
           ),
         );
     return pw.Column(
@@ -483,7 +484,7 @@ class _Draw {
           child: pw.Row(
             children: <pw.Widget>[
               pw.Text('${texts.saved}: ', style: small),
-              pw.Text(JarMoney.inLine(card.saved, rtl: rtl), style: strong),
+              _say(JarMoney.inLine(card.saved, rtl: rtl), strong),
               pw.SizedBox(width: 10 * k),
               // The bar: a filled part and an empty part, sized by flex.
               pw.Expanded(
@@ -516,7 +517,7 @@ class _Draw {
                   style: strong.copyWith(color: _c(t.accent))),
               pw.SizedBox(width: 10 * k),
               pw.Text('${texts.remaining}: ', style: small),
-              pw.Text(JarMoney.inLine(card.remaining, rtl: rtl), style: strong),
+              _say(JarMoney.inLine(card.remaining, rtl: rtl), strong),
             ],
           ),
         ),
@@ -542,9 +543,9 @@ class _Draw {
               ),
               child: pw.FittedBox(
                 fit: pw.BoxFit.scaleDown,
-                child: pw.Text(texts.footer,
-                    maxLines: 1,
-                    style: pw.TextStyle(
+                child: _say(
+                    texts.footer,
+                    pw.TextStyle(
                         color: _c(t.onHeader),
                         fontSize: 12.5 * k,
                         fontWeight: pw.FontWeight.bold)),
@@ -562,9 +563,9 @@ class _Draw {
               mainAxisAlignment: pw.MainAxisAlignment.center,
               crossAxisAlignment: pw.CrossAxisAlignment.start,
               children: <pw.Widget>[
-                pw.Text(texts.promo,
-                    maxLines: 2,
-                    style: pw.TextStyle(
+                ..._lines(
+                    texts.promo,
+                    pw.TextStyle(
                         color: _c(t.ink),
                         fontSize: 8.5 * k,
                         fontWeight: pw.FontWeight.bold)),
@@ -581,14 +582,79 @@ class _Draw {
         ] else
           pw.SizedBox(
             width: 120 * k,
-            child: pw.Text(texts.tagline,
-                maxLines: 2,
-                style: pw.TextStyle(
-                    color: _c(t.accent),
-                    fontSize: 10 * k,
-                    fontWeight: pw.FontWeight.bold)),
+            child: pw.Column(
+              mainAxisAlignment: pw.MainAxisAlignment.center,
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: _lines(
+                  texts.tagline,
+                  pw.TextStyle(
+                      color: _c(t.accent),
+                      fontSize: 10 * k,
+                      fontWeight: pw.FontWeight.bold)),
+            ),
           ),
       ],
     );
+  }
+
+  /// Latin words, figures and currency signs inside a right-to-left line.
+  static final RegExp _ltrRun = RegExp(
+      r"[A-Za-z0-9$€£¥₺][A-Za-z0-9$€£¥₺.,'’\-\u00A0 ]*[A-Za-z0-9$€£¥₺]|[A-Za-z0-9$€£¥₺]");
+
+  /// One line of card text. Right to left, it is laid out as a row of
+  /// pieces, each in its own direction: the PDF library reverses Latin and
+  /// figures that come from a fallback font (Urdu's Naskh has none), so
+  /// "100,000" would print "000,001" in a single right-to-left text.
+  /// [numbers] styles the figures (the title's gold numbers).
+  pw.Widget _say(String text, pw.TextStyle style, {pw.TextStyle? numbers}) {
+    if (!rtl) {
+      if (numbers == null) return pw.Text(text, maxLines: 1, style: style);
+      return pw.RichText(
+        maxLines: 1,
+        text: pw.TextSpan(children: <pw.InlineSpan>[
+          for (final TitleRun r in TitleRun.split(text))
+            pw.TextSpan(text: r.text, style: r.number ? numbers : style),
+        ]),
+      );
+    }
+    final List<pw.Widget> pieces = <pw.Widget>[];
+    void add(String piece, {required bool ltr}) {
+      final String p = piece.trim();
+      if (p.isEmpty) return;
+      if (pieces.isNotEmpty) {
+        pieces.add(pw.SizedBox(width: (style.fontSize ?? 10) * 0.28));
+      }
+      final bool figure = ltr && RegExp(r'^[0-9.,\u00A0 ]+$').hasMatch(p);
+      pieces.add(pw.Text(p,
+          textDirection: ltr ? pw.TextDirection.ltr : pw.TextDirection.rtl,
+          style: figure && numbers != null ? numbers : style));
+    }
+
+    int at = 0;
+    for (final RegExpMatch m in _ltrRun.allMatches(text)) {
+      add(text.substring(at, m.start), ltr: false);
+      add(m[0]!, ltr: true);
+      at = m.end;
+    }
+    add(text.substring(at), ltr: false);
+    return pw.Row(
+      mainAxisSize: pw.MainAxisSize.min,
+      crossAxisAlignment: pw.CrossAxisAlignment.center,
+      children: pieces,
+    );
+  }
+
+  /// A short text on up to two lines, each shrunk to fit if needed.
+  List<pw.Widget> _lines(String text, pw.TextStyle style) {
+    final List<String> words =
+        text.split(' ').where((String w) => w.isNotEmpty).toList();
+    final int half = (words.length + 1) ~/ 2;
+    final List<String> lines = words.length < 3
+        ? <String>[text]
+        : <String>[words.take(half).join(' '), words.skip(half).join(' ')];
+    return <pw.Widget>[
+      for (final String l in lines)
+        pw.FittedBox(fit: pw.BoxFit.scaleDown, child: _say(l, style)),
+    ];
   }
 }

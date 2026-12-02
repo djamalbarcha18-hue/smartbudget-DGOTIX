@@ -67,8 +67,11 @@ abstract final class JarMoney {
 
   /// As a card says it in a sentence: "10,000,000 د.ج" in a right-to-left
   /// language (the number read first), "$ 10,000,000" otherwise.
-  static String inLine(Money m, {required bool rtl}) =>
-      rtl ? '${plain(m)} ${m.currency.symbol}' : withSymbol(m);
+  /// No direction mark: the line already runs the card's way, and a PDF
+  /// font has no glyph for one.
+  static String inLine(Money m, {required bool rtl}) => rtl
+      ? '${plain(m)} ${m.currency.symbol}'
+      : '${m.currency.symbol} ${plain(m)}';
 
   static String jar(JarCard c, int i) => plain(Money(c.jars[i], c.currencyCode));
 

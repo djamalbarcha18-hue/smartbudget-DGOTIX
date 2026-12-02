@@ -357,7 +357,7 @@ void main() {
     test("an amount reads in the line's direction", () {
       final JarCard c = _card();
       expect(JarMoney.inLine(c.target, rtl: true), '10,000,000 د.ج');
-      expect(JarMoney.inLine(c.target, rtl: false), contains('10,000,000'));
+      expect(JarMoney.inLine(c.target, rtl: false), 'د.ج 10,000,000');
     });
 
     test("a template in the user's colour keeps its page", () {
