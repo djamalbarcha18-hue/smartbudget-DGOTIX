@@ -1202,13 +1202,6 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
             onChanged: (bool v) =>
                 _set(card.copyWith(decor: v, updatedAt: AppClock.now())),
           ),
-          SwitchListTile.adaptive(
-            contentPadding: EdgeInsets.zero,
-            value: card.promo,
-            title: Text(l.jarShowPromo),
-            onChanged: (bool v) =>
-                _set(card.copyWith(promo: v, updatedAt: AppClock.now())),
-          ),
           const SizedBox(height: DsSpacing.lg),
           TextField(
             controller: _owner,

@@ -659,7 +659,8 @@ class _Draw {
           ),
         ),
         pw.SizedBox(width: 12 * f * k),
-        if (card.promo && qr != null) ...<pw.Widget>[
+        // On every card (the tagline only if the QR code can't be made).
+        if (qr != null) ...<pw.Widget>[
           pw.SvgImage(svg: qr, width: 46 * k, height: 46 * k),
           pw.SizedBox(width: 6 * f * k),
           pw.SizedBox(

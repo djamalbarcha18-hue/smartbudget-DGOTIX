@@ -82,7 +82,6 @@ JarCard _sample({
   List<int> ticked = const <int>[],
   int? accent,
   bool landscape = false,
-  bool promo = true,
   String name = '',
   int? jarMm,
 }) {
@@ -105,7 +104,6 @@ JarCard _sample({
       lang: lang,
       accent: accent,
       landscape: landscape,
-      promo: promo,
       owner: lang == 'ar' ? 'سارة' : '',
       note: lang == 'ar' ? 'سيارة العائلة' : '');
 }
@@ -149,8 +147,8 @@ final List<(String, JarCard)> _cards = <(String, JarCard)>[
       lang: 'es', ticked: <int>[2, 3])),
   ('6_green_tr', _sample(theme: 'greenGrowth', code: 'TRY', units: 200000,
       count: 50, lang: 'tr')),
-  ('7_white_ur_nopromo', _sample(theme: 'minimalWhite', code: 'SAR',
-      units: 100000, count: 100, lang: 'ur', promo: false)),
+  ('7_white_ur', _sample(theme: 'minimalWhite', code: 'SAR',
+      units: 100000, count: 100, lang: 'ur')),
   ('8_pink_teal_ar', _sample(theme: 'pink', code: 'AED', units: 50000,
       count: 100, lang: 'ar', accent: 0xFF0D9488, ticked: <int>[5, 6])),
   ('9_mix_dzd_ar', _sample(theme: 'dgotix', code: 'DZD', units: 100000,
@@ -182,7 +180,7 @@ Future<Uint8List> _pdf(JarCard c) async {
       logoSvg: File(BrandAssets.dgotixColored).readAsStringSync(),
       logoMonoSvg: File(BrandAssets.dgotixMono).readAsStringSync(),
       owlPng: File(BrandAssets.owlSaver).readAsBytesSync(),
-      qrSvg: c.promo ? ShareQr.svg('https://smartbudget.dgotix.com/') : null,
+      qrSvg: ShareQr.svg('https://smartbudget.dgotix.com/'),
     ),
   );
 }

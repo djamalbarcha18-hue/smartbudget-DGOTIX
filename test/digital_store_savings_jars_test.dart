@@ -194,7 +194,6 @@ void main() {
               themeId: 'premiumDark',
               lang: 'fr',
               accent: 0xFF0D9488,
-              promo: false,
               owner: 'Djamal',
               note: 'سيارة',
               paper: JarPaper.a3,
@@ -208,14 +207,12 @@ void main() {
       expect(back.lang, 'fr');
       expect(back.accent, 0xFF0D9488);
       expect(back.decor, isTrue);
-      expect(back.promo, isFalse);
       // Cards saved before the options existed read with them on.
       final Map<String, dynamic> old = _card().toJson()
         ..remove('decor')
-        ..remove('promo')
         ..remove('lang');
       final JarCard o = JarCard.fromJson(old);
-      expect(<bool>[o.decor, o.promo], <bool>[true, true]);
+      expect(o.decor, isTrue);
       expect(o.lang, isNull);
       expect(back.landscape, isTrue);
     });
@@ -285,7 +282,7 @@ void main() {
           logoMonoSvg:
               File('assets/brand/dgotix-logo-mono.svg').readAsStringSync(),
           owlPng: File('assets/brand/dgotix-owl-saver.png').readAsBytesSync(),
-          qrSvg: c.promo ? ShareQr.svg('https://smartbudget.dgotix.com/') : null,
+          qrSvg: ShareQr.svg('https://smartbudget.dgotix.com/'),
         ),
       );
     }
@@ -321,7 +318,7 @@ void main() {
 
     test('without decorations and footer (the owl stays)', () async {
       final JarCard c =
-          _card().copyWith(decor: false, promo: false, landscape: true);
+          _card().copyWith(decor: false, landscape: true);
       final Uint8List bytes = await build(c, AppLang.ur);
       expect(String.fromCharCodes(bytes.take(5)), '%PDF-');
     });

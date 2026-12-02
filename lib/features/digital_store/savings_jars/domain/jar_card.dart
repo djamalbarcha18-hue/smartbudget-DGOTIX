@@ -52,7 +52,6 @@ class JarCard {
     this.lang,
     this.accent,
     this.decor = true,
-    this.promo = true,
     this.build = JarBuild.fromTarget,
     this.groups = const <JarGroup>[],
     this.order = JarOrder.ascending,
@@ -97,9 +96,6 @@ class JarCard {
 
   /// The template's hearts, sparkles or coins.
   final bool decor;
-
-  /// The footer with SmartBudget, dgotix.com and the QR code.
-  final bool promo;
 
   /// How the jars were built; [groups] and [order] are the user's values
   /// for [JarBuild.perJar] (one group) and [JarBuild.mix].
@@ -214,7 +210,6 @@ class JarCard {
       lang: lang,
       accent: accent,
       decor: decor,
-      promo: promo,
       groups: groups,
       order: order,
       jarMm: jarMm,
@@ -255,7 +250,6 @@ class JarCard {
       lang: lang,
       accent: accent,
       decor: decor,
-      promo: promo,
       build: build,
       groups: List<JarGroup>.unmodifiable(groups),
       order: o,
@@ -288,7 +282,6 @@ class JarCard {
       lang: lang,
       accent: accent,
       decor: decor,
-      promo: promo,
       build: build,
       groups: groups,
       order: order,
@@ -334,7 +327,6 @@ class JarCard {
     int? accent,
     bool clearAccent = false,
     bool? decor,
-    bool? promo,
     int? jarMm,
     bool fullPage = false,
     bool? pen,
@@ -357,7 +349,6 @@ class JarCard {
         lang: lang ?? this.lang,
         accent: clearAccent ? null : (accent ?? this.accent),
         decor: decor ?? this.decor,
-        promo: promo ?? this.promo,
         build: build,
         groups: groups,
         order: order,
@@ -384,7 +375,6 @@ class JarCard {
         if (lang != null) 'lang': lang,
         if (accent != null) 'accent': accent,
         'decor': decor,
-        'promo': promo,
         'build': build.name,
         if (groups.isNotEmpty)
           'groups': <Map<String, dynamic>>[
@@ -425,7 +415,6 @@ class JarCard {
       accent: (j['accent'] as num?)?.toInt(),
       // Absent in cards made before these options: on.
       decor: j['decor'] != false,
-      promo: j['promo'] != false,
       build: JarBuild.values.asNameMap()[j['build']] ?? JarBuild.fromTarget,
       groups: <JarGroup>[
         for (final Object? g in (j['groups'] as List<dynamic>? ?? const <Object?>[]))

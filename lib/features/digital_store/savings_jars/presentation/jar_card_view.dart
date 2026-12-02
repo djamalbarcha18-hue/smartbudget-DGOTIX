@@ -442,44 +442,33 @@ class _Footer extends StatelessWidget {
           ),
         ),
         SizedBox(width: 12 * f),
-        if (card.promo) ...<Widget>[
-          SvgPicture.string(ShareQr.svg(AppConfig.appShareUrl),
-              width: 46, height: 46),
-          SizedBox(width: 6 * f),
-          SizedBox(
-            width: 96 * f * f,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(texts.promo,
-                    maxLines: 2,
-                    style: TextStyle(
-                        color: _c(t.ink),
-                        fontSize: 8.5,
-                        height: 1.2,
-                        fontWeight: FontWeight.w800)),
-                const SizedBox(height: 2),
-                Text('dgotix.com',
-                    textDirection: TextDirection.ltr,
-                    style: TextStyle(
-                        color: _c(t.accent),
-                        fontSize: 8.5,
-                        fontWeight: FontWeight.w700)),
-              ],
-            ),
+        // On every card: the QR code to SmartBudget (marketing).
+        SvgPicture.string(ShareQr.svg(AppConfig.appShareUrl),
+            width: 46, height: 46),
+        SizedBox(width: 6 * f),
+        SizedBox(
+          width: 96 * f * f,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(texts.promo,
+                  maxLines: 2,
+                  style: TextStyle(
+                      color: _c(t.ink),
+                      fontSize: 8.5,
+                      height: 1.2,
+                      fontWeight: FontWeight.w800)),
+              const SizedBox(height: 2),
+              Text('dgotix.com',
+                  textDirection: TextDirection.ltr,
+                  style: TextStyle(
+                      color: _c(t.accent),
+                      fontSize: 8.5,
+                      fontWeight: FontWeight.w700)),
+            ],
           ),
-        ] else
-          SizedBox(
-            width: 120 * f,
-            child: Text(texts.tagline,
-                maxLines: 2,
-                textAlign: TextAlign.end,
-                style: TextStyle(
-                    color: _c(t.accent),
-                    fontSize: 10,
-                    fontWeight: FontWeight.w800)),
-          ),
+        ),
       ],
     );
   }
