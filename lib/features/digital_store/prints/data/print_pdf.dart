@@ -1099,7 +1099,7 @@ class _Paint {
             : piece.trim().split(RegExp(r'\s+'))) {
           if (p.isEmpty) continue;
           if (pieces.isNotEmpty) {
-            pieces.add(pw.SizedBox(width: (style.fontSize ?? 10) * 0.28));
+            pieces.add(pw.SizedBox(width: (style.fontSize ?? 10) * 0.38));
           }
           pieces.add(pw.Text(p,
               textDirection: ltr ? pw.TextDirection.ltr : pw.TextDirection.rtl,
