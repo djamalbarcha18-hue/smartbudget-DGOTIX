@@ -601,7 +601,7 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
         ChoiceChip(
           avatar: const Icon(Icons.edit_rounded, size: 16),
           label: Text(custom
-              ? JarMoney.plain(Money(selectedMinor!, card.currencyCode))
+              ? JarMoney.plain(Money(selectedMinor, card.currencyCode))
               : otherLabel),
           selected: custom,
           onSelected: (_) async {
