@@ -2320,7 +2320,7 @@
   "stkFmtMug": "الكوب",
   "stkFmtPhone": "ظهر الهاتف",
   "stkKinds": "ما تحمله الورقة",
-  "stkKindBrand": "البومة وSmartBudget",
+  "stkKindBrand": "البومة وشعار SmartBudget",
   "stkKindGoals": "الأهداف",
   "stkKindEnvelopes": "الأظرف",
   "stkKindMotivation": "عبارات تحفيزية",
@@ -2370,7 +2370,7 @@
   "stkFilePng": "PNG بخلفية شفافة",
   "stkFileSvg": "SVG قابل للتعديل",
   "stkAllColours": "كل الألوان (7 نسخ)",
-  "stkFilesHint": "PNG وSVG: ملف لكل ملصق داخل ملف ZIP. GoodNotes: افتح ملف PDF في GoodNotes وانسخ الملصقات بأداة التحديد.",
+  "stkFilesHint": "ملفات PNG وملفات SVG: ملف لكل ملصق داخل ملف ZIP. GoodNotes: افتح ملف PDF في GoodNotes وانسخ الملصقات بأداة التحديد.",
   "stkBookTitle": "دفتر ملصقات SmartBudget",
   "stkFilesCount": "{count, plural, =1{ملف واحد} =2{ملفان} few{{count} ملفات} other{{count} ملفًا}}"
 }
