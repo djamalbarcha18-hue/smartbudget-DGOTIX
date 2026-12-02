@@ -2061,5 +2061,15 @@
   "jarOrderAsc": "Ƙarami da farko",
   "jarOrderMixed": "A gauraye",
   "jarEditJar": "Kuɗin asusu na {number}",
-  "jarLongPressHint": "Danna asusu na tsawon lokaci don canza kuɗinsa."
+  "jarLongPressHint": "Danna asusu na tsawon lokaci don canza kuɗinsa.",
+  "jarSize": "Girman kowane asusu",
+  "jarSizeCm": "{cm} cm",
+  "jarFullPage": "Cikakken shafi",
+  "jarCardSize": "Kati: {w} × {h} cm",
+  "jarPrintActual": "Buga a 100% (ainihin girma), yanke a layin ɗigo, sannan ka manna shi a asusunka.",
+  "jarUse": "Yaya za ka bibiya?",
+  "jarUsePen": "Da alƙalami",
+  "jarUseApp": "A manhaja",
+  "jarUsePenHint": "Sauke ka buga katin, manna shi a asusunka, kuma ka sa ✕ da alƙalami a kowane akwati idan ka ajiye.",
+  "jarUseAppHint": "Taɓa kowane asusu a manhaja idan ka ajiye, ka bibiyi ci gabanka a nan."
 }

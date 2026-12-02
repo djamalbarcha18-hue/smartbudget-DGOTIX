@@ -84,6 +84,7 @@ JarCard _sample({
   bool landscape = false,
   bool promo = true,
   String name = '',
+  int? jarMm,
 }) {
   JarCard c = JarCard.create(
     id: 'jar-$theme-$lang',
@@ -95,6 +96,7 @@ JarCard _sample({
     seed: 2026,
     now: DateTime(2026, 12, 2),
     themeId: theme,
+    jarMm: jarMm,
   );
   for (final int i in ticked) {
     c = c.toggle(i, DateTime(2026, 12, 2));
@@ -111,6 +113,10 @@ JarCard _sample({
 final List<(String, JarCard)> _cards = <(String, JarCard)>[
   ('1_blue_ar', _sample(theme: 'classicBlue', code: 'DZD', units: 10000000,
       count: 100, lang: 'ar', ticked: <int>[0, 1, 2, 3, 10, 11, 42])),
+  ('0_blue_ar_1cm', _sample(theme: 'classicBlue', code: 'DZD', units: 10000000,
+      count: 100, lang: 'ar', jarMm: 10)),
+  ('0_pink_ar_1cm_25', _sample(theme: 'pink', code: 'DZD', units: 50000,
+      count: 25, lang: 'ar', jarMm: 10)),
   ('2_pink_ar', _sample(theme: 'pink', code: 'DZD', units: 1000000,
       count: 50, lang: 'ar', split: JarSplit.varied,
       ticked: <int>[0, 4, 9, 17, 23])),

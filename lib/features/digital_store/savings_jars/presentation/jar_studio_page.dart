@@ -169,6 +169,8 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
       split: JarSplit.equal,
       seed: JarCardActions.newSeed(),
       now: AppClock.now(),
+      // Real-size 1 cm jars: cut out and stuck on a piggy bank.
+      jarMm: 10,
     );
   }
 
@@ -256,7 +258,9 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
 
   Future<void> _export({required bool print}) async {
     final AppLocalizations ui = AppLocalizations.of(context);
-    final JarCard card = _card!;
+    // A pen card prints blank, ready for the pen.
+    final JarCard card =
+        _card!.pen ? _card!.copyWith(done: const <int>{}) : _card!;
     final AppLang lang = jarCardLang(card, appLangOf(context));
     final JarCardTexts texts = jarTextsOf(card, lang);
     setState(() => _busy = true);
@@ -347,10 +351,12 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
         JarCardView(
             card: card,
             texts: texts,
-            onJarTap: _toggle,
+            onJarTap: card.pen ? null : _toggle,
             onJarLongPress: _editJar),
         const SizedBox(height: DsSpacing.sm),
-        Text('${l.jarTapHint} ${l.jarLongPressHint}',
+        Text(card.pen
+                ? l.jarLongPressHint
+                : '${l.jarTapHint} ${l.jarLongPressHint}',
             textAlign: TextAlign.center,
             style: t.bodySmall?.copyWith(color: c.textMuted)),
         const SizedBox(height: DsSpacing.lg),
@@ -361,6 +367,9 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
               paper: p, updatedAt: AppClock.now())),
           onLandscape: (bool v) => _set(card.copyWith(
               landscape: v, updatedAt: AppClock.now())),
+          onJarMm: (int? mm) => _set(mm == null
+              ? card.copyWith(fullPage: true, updatedAt: AppClock.now())
+              : card.copyWith(jarMm: mm, updatedAt: AppClock.now())),
           onPrint: () => _export(print: true),
           onShare: () => _export(print: false),
         ),
@@ -369,7 +378,7 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
 
     return LayoutBuilder(builder: (BuildContext context, BoxConstraints box) {
       final bool wide = box.maxWidth >= 960;
-      final Widget body = _mode == _Mode.track
+      final Widget body = _mode == _Mode.track && !card.pen
           ? _Tracker(card: card, onToggle: _toggle, onEdit: _editJar)
           : wide
               ? Row(
@@ -414,7 +423,34 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
                   ),
                 ),
                 const SizedBox(height: DsSpacing.lg),
-                Align(alignment: AlignmentDirectional.centerStart, child: modes),
+                // How the card is followed: with a pen on paper, or here.
+                Text(l.jarUse,
+                    style: t.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+                const SizedBox(height: DsSpacing.sm),
+                SegmentedButton<bool>(
+                  segments: <ButtonSegment<bool>>[
+                    ButtonSegment<bool>(
+                        value: true,
+                        icon: const Icon(Icons.edit_note_rounded),
+                        label: Text(l.jarUsePen)),
+                    ButtonSegment<bool>(
+                        value: false,
+                        icon: const Icon(Icons.phone_iphone_rounded),
+                        label: Text(l.jarUseApp)),
+                  ],
+                  selected: <bool>{card.pen},
+                  onSelectionChanged: (Set<bool> v) => _set(
+                      card.copyWith(pen: v.first, updatedAt: AppClock.now())),
+                ),
+                const SizedBox(height: DsSpacing.xs),
+                Text(card.pen ? l.jarUsePenHint : l.jarUseAppHint,
+                    style: t.bodySmall?.copyWith(color: c.textMuted)),
+                if (!card.pen) ...<Widget>[
+                  const SizedBox(height: DsSpacing.lg),
+                  Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: modes),
+                ],
                 const SizedBox(height: DsSpacing.lg),
                 _Summary(card: card),
                 const SizedBox(height: DsSpacing.lg),
@@ -1256,6 +1292,7 @@ class _ExportPanel extends StatelessWidget {
     required this.busy,
     required this.onPaper,
     required this.onLandscape,
+    required this.onJarMm,
     required this.onPrint,
     required this.onShare,
   });
@@ -1264,6 +1301,7 @@ class _ExportPanel extends StatelessWidget {
   final bool busy;
   final ValueChanged<JarPaper> onPaper;
   final ValueChanged<bool> onLandscape;
+  final ValueChanged<int?> onJarMm;
   final VoidCallback onPrint;
   final VoidCallback onShare;
 
@@ -1276,37 +1314,72 @@ class _ExportPanel extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Text(l.jarPaper,
+          Text(l.jarSize,
               style: t.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
           const SizedBox(height: DsSpacing.sm),
           Wrap(
-            spacing: DsSpacing.md,
+            spacing: DsSpacing.sm,
             runSpacing: DsSpacing.sm,
             children: <Widget>[
-              SegmentedButton<JarPaper>(
-                segments: const <ButtonSegment<JarPaper>>[
-                  ButtonSegment<JarPaper>(value: JarPaper.a4, label: Text('A4')),
-                  ButtonSegment<JarPaper>(value: JarPaper.a3, label: Text('A3')),
-                ],
-                selected: <JarPaper>{card.paper},
-                onSelectionChanged: (Set<JarPaper> s) => onPaper(s.first),
-              ),
-              SegmentedButton<bool>(
-                segments: <ButtonSegment<bool>>[
-                  ButtonSegment<bool>(
-                      value: false,
-                      icon: const Icon(Icons.crop_portrait_rounded),
-                      label: Text(l.jarPortrait)),
-                  ButtonSegment<bool>(
-                      value: true,
-                      icon: const Icon(Icons.crop_landscape_rounded),
-                      label: Text(l.jarLandscape)),
-                ],
-                selected: <bool>{card.landscape},
-                onSelectionChanged: (Set<bool> s) => onLandscape(s.first),
+              for (final int mm in JarCard.jarSizesMm)
+                ChoiceChip(
+                  label: Text(l.jarSizeCm(_cm(mm / 10))),
+                  selected: card.jarMm == mm,
+                  onSelected: (_) => onJarMm(mm),
+                ),
+              ChoiceChip(
+                avatar: const Icon(Icons.description_outlined, size: 16),
+                label: Text(l.jarFullPage),
+                selected: card.jarMm == null,
+                onSelected: (_) => onJarMm(null),
               ),
             ],
           ),
+          const SizedBox(height: DsSpacing.sm),
+          if (card.jarMm != null) ...<Widget>[
+            Builder(builder: (BuildContext context) {
+              final JarPageMetrics m = JarPageMetrics.forCard(
+                  count: card.count, jarMm: card.jarMm, landscape: false);
+              const double ptCm = 72 / 2.54;
+              return Text(
+                '${l.jarCardSize(_cm(m.widthPt / ptCm), _cm(m.heightPt / ptCm))}'
+                '\n${l.jarPrintActual}',
+                style: t.bodySmall?.copyWith(color: context.dsColors.textMuted),
+              );
+            }),
+          ] else ...<Widget>[
+            Text(l.jarPaper,
+                style: t.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+            const SizedBox(height: DsSpacing.sm),
+            Wrap(
+              spacing: DsSpacing.md,
+              runSpacing: DsSpacing.sm,
+              children: <Widget>[
+                SegmentedButton<JarPaper>(
+                  segments: const <ButtonSegment<JarPaper>>[
+                    ButtonSegment<JarPaper>(value: JarPaper.a4, label: Text('A4')),
+                    ButtonSegment<JarPaper>(value: JarPaper.a3, label: Text('A3')),
+                  ],
+                  selected: <JarPaper>{card.paper},
+                  onSelectionChanged: (Set<JarPaper> s) => onPaper(s.first),
+                ),
+                SegmentedButton<bool>(
+                  segments: <ButtonSegment<bool>>[
+                    ButtonSegment<bool>(
+                        value: false,
+                        icon: const Icon(Icons.crop_portrait_rounded),
+                        label: Text(l.jarPortrait)),
+                    ButtonSegment<bool>(
+                        value: true,
+                        icon: const Icon(Icons.crop_landscape_rounded),
+                        label: Text(l.jarLandscape)),
+                  ],
+                  selected: <bool>{card.landscape},
+                  onSelectionChanged: (Set<bool> s) => onLandscape(s.first),
+                ),
+              ],
+            ),
+          ],
           const SizedBox(height: DsSpacing.lg),
           Wrap(
             spacing: DsSpacing.md,
@@ -1385,4 +1458,10 @@ class _Swatch extends StatelessWidget {
     );
     return tooltip == null ? dot : Tooltip(message: tooltip!, child: dot);
   }
+}
+
+/// A length in centimetres with one decimal when needed ("1", "1.5", "12.3").
+String _cm(double v) {
+  final double r = (v * 10).round() / 10;
+  return r == r.roundToDouble() ? '${r.round()}' : r.toStringAsFixed(1);
 }

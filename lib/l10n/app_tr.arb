@@ -2061,5 +2061,15 @@
   "jarOrderAsc": "Küçükten büyüğe",
   "jarOrderMixed": "Karışık",
   "jarEditJar": "{number}. kumbaranın tutarı",
-  "jarLongPressHint": "Tutarı değiştirmek için kumbaraya uzun bas."
+  "jarLongPressHint": "Tutarı değiştirmek için kumbaraya uzun bas.",
+  "jarSize": "Her kumbaranın boyutu",
+  "jarSizeCm": "{cm} cm",
+  "jarFullPage": "Tam sayfa",
+  "jarCardSize": "Kart: {w} × {h} cm",
+  "jarPrintActual": "%100 (gerçek boyut) yazdır, kesikli çizgiden kes ve kumbarana yapıştır.",
+  "jarUse": "Nasıl takip edeceksin?",
+  "jarUsePen": "Kalemle",
+  "jarUseApp": "Uygulamada",
+  "jarUsePenHint": "Kartı indir ve yazdır, kumbarana yapıştır, biriktirdikçe her kutuyu kalemle çarpı işaretle.",
+  "jarUseAppHint": "Biriktirdikçe uygulamada her kumbaraya dokun ve ilerlemeni burada izle."
 }

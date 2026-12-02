@@ -2061,5 +2061,15 @@
   "jarOrderAsc": "Od najmanjeg",
   "jarOrderMixed": "Izmiješano",
   "jarEditJar": "Iznos kasice {number}",
-  "jarLongPressHint": "Dugo pritisni kasicu da promijeniš iznos."
+  "jarLongPressHint": "Dugo pritisni kasicu da promijeniš iznos.",
+  "jarSize": "Veličina svake kasice",
+  "jarSizeCm": "{cm} cm",
+  "jarFullPage": "Cijela stranica",
+  "jarCardSize": "Kartica: {w} × {h} cm",
+  "jarPrintActual": "Štampaj na 100% (stvarna veličina), izreži po isprekidanoj liniji i zalijepi na kasicu.",
+  "jarUse": "Kako ćeš pratiti?",
+  "jarUsePen": "Olovkom",
+  "jarUseApp": "U aplikaciji",
+  "jarUsePenHint": "Preuzmi i odštampaj karticu, zalijepi je na kasicu i prekriži olovkom svako polje kad uštediš.",
+  "jarUseAppHint": "Dodirni svaku kasicu u aplikaciji kad uštediš i prati napredak ovdje."
 }

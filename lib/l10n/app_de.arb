@@ -2061,5 +2061,15 @@
   "jarOrderAsc": "Kleinste zuerst",
   "jarOrderMixed": "Gemischt",
   "jarEditJar": "Betrag in Spardose {number}",
-  "jarLongPressHint": "Lange auf eine Spardose drücken, um den Betrag zu ändern."
+  "jarLongPressHint": "Lange auf eine Spardose drücken, um den Betrag zu ändern.",
+  "jarSize": "Größe jeder Spardose",
+  "jarSizeCm": "{cm} cm",
+  "jarFullPage": "Ganze Seite",
+  "jarCardSize": "Karte: {w} × {h} cm",
+  "jarPrintActual": "Mit 100 % (Originalgröße) drucken, an der gestrichelten Linie ausschneiden und auf die Spardose kleben.",
+  "jarUse": "Wie verfolgst du es?",
+  "jarUsePen": "Mit Stift",
+  "jarUseApp": "In der App",
+  "jarUsePenHint": "Karte herunterladen und drucken, auf die Spardose kleben und jedes Feld mit dem Stift durchkreuzen, wenn du sparst.",
+  "jarUseAppHint": "Tippe in der App auf jede Spardose, wenn du sparst, und verfolge hier deinen Fortschritt."
 }

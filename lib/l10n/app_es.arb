@@ -2061,5 +2061,15 @@
   "jarOrderAsc": "De menor a mayor",
   "jarOrderMixed": "Mezclado",
   "jarEditJar": "Importe de la hucha {number}",
-  "jarLongPressHint": "Mantén pulsada una hucha para cambiar su importe."
+  "jarLongPressHint": "Mantén pulsada una hucha para cambiar su importe.",
+  "jarSize": "Tamaño de cada hucha",
+  "jarSizeCm": "{cm} cm",
+  "jarFullPage": "Página completa",
+  "jarCardSize": "Tarjeta: {w} × {h} cm",
+  "jarPrintActual": "Imprime al 100 % (tamaño real), recorta por la línea de puntos y pégala en tu hucha.",
+  "jarUse": "¿Cómo lo seguirás?",
+  "jarUsePen": "Con bolígrafo",
+  "jarUseApp": "En la app",
+  "jarUsePenHint": "Descarga e imprime la tarjeta, pégala en tu hucha y tacha cada casilla con bolígrafo al ahorrar.",
+  "jarUseAppHint": "Toca cada hucha en la app al ahorrar y sigue tu progreso aquí."
 }

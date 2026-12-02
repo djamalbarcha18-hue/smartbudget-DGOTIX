@@ -2061,5 +2061,15 @@
   "jarOrderAsc": "Do menor ao maior",
   "jarOrderMixed": "Misturado",
   "jarEditJar": "Valor do cofrinho {number}",
-  "jarLongPressHint": "Mantenha pressionado um cofrinho para mudar o valor."
+  "jarLongPressHint": "Mantenha pressionado um cofrinho para mudar o valor.",
+  "jarSize": "Tamanho de cada cofrinho",
+  "jarSizeCm": "{cm} cm",
+  "jarFullPage": "Página inteira",
+  "jarCardSize": "Cartão: {w} × {h} cm",
+  "jarPrintActual": "Imprima em 100% (tamanho real), recorte na linha tracejada e cole no seu cofrinho.",
+  "jarUse": "Como vai acompanhar?",
+  "jarUsePen": "Com caneta",
+  "jarUseApp": "No app",
+  "jarUsePenHint": "Baixe e imprima o cartão, cole no cofrinho e risque cada casa com caneta ao poupar.",
+  "jarUseAppHint": "Toque em cada cofrinho no app ao poupar e acompanhe seu progresso aqui."
 }

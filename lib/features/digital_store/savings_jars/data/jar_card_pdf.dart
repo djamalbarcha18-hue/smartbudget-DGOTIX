@@ -29,10 +29,56 @@ class JarPdfArt {
 /// out with the same bands as the screen preview ([JarPageMetrics]) and
 /// scaled to the paper, so every jar stays inside the page.
 abstract final class JarCardPdf {
+  /// The sheet the card prints on: its paper for a full-page card; for a
+  /// real-size card the smallest of A4 and A3 that holds it, turned if it
+  /// is wider than tall.
   static PdfPageFormat formatOf(JarCard c) {
+    if (c.jarMm != null) return _sheetFor(metricsOf(c));
     final PdfPageFormat base =
         c.paper == JarPaper.a3 ? PdfPageFormat.a3 : PdfPageFormat.a4;
     return c.landscape ? base.landscape : base.portrait;
+  }
+
+  static JarPageMetrics metricsOf(JarCard c) => JarPageMetrics.forCard(
+        count: c.count,
+        jarMm: c.jarMm,
+        landscape: c.landscape,
+        paperScale: c.paper == JarPaper.a3 ? PdfPageFormat.a3.width / 595 : 1,
+      );
+
+  /// Space around a cut-out card on its sheet.
+  static const double _margin = 10 * PdfPageFormat.mm;
+  static const double _between = 6 * PdfPageFormat.mm;
+
+  static PdfPageFormat _sheetFor(JarPageMetrics m) {
+    bool fits(PdfPageFormat f) =>
+        m.widthPt + 2 * _margin <= f.width &&
+        m.heightPt + 2 * _margin <= f.height;
+    for (final PdfPageFormat f in <PdfPageFormat>[
+      PdfPageFormat.a4,
+      PdfPageFormat.a4.landscape,
+      PdfPageFormat.a3,
+      PdfPageFormat.a3.landscape,
+    ]) {
+      if (fits(f)) return f;
+    }
+    return PdfPageFormat.a3;
+  }
+
+  /// How many copies of a real-size card fit on its sheet (up to 4), as
+  /// columns × rows.
+  static (int, int) copiesOn(PdfPageFormat f, JarPageMetrics m) {
+    int across(double room, double size) {
+      int n = 1;
+      while (n < 4 && (n + 1) * size + n * _between <= room) {
+        n++;
+      }
+      return n;
+    }
+
+    final int cols = across(f.width - 2 * _margin, m.widthPt);
+    final int rows = across(f.height - 2 * _margin, m.heightPt);
+    return cols * rows > 4 ? (cols, 4 ~/ cols) : (cols, rows);
   }
 
   static Future<Uint8List> build(
@@ -44,9 +90,9 @@ abstract final class JarCardPdf {
     JarPdfArt art = const JarPdfArt(),
   }) async {
     final PdfPageFormat format = formatOf(card);
-    final JarPageMetrics m = JarPageMetrics.of(landscape: card.landscape);
-    // Everything is laid out at A4 sizes times k (A3 is √2 bigger).
-    final double k = format.width / m.width;
+    final JarPageMetrics m = metricsOf(card);
+    // Everything is laid out in design units times k (points per unit).
+    final double k = m.pt;
     final JarTheme t = JarThemes.resolve(card.themeId, card.accent);
 
     final pw.Document doc = pw.Document(
@@ -61,7 +107,37 @@ abstract final class JarCardPdf {
         pageFormat: format,
         margin: pw.EdgeInsets.zero,
         textDirection: texts.rtl ? pw.TextDirection.rtl : pw.TextDirection.ltr,
-        build: (pw.Context ctx) => d.page(),
+        build: (pw.Context ctx) {
+          if (!m.realSize) return d.page();
+          // Real size: the card as many times as the sheet holds, each in
+          // a dashed cut line, printed at 100 %.
+          final (int cols, int rows) = copiesOn(format, m);
+          final double w = m.widthPt;
+          final double h = m.heightPt;
+          final double left0 = (format.width - cols * w - (cols - 1) * _between) / 2;
+          return pw.Stack(
+            children: <pw.Widget>[
+              for (int r = 0; r < rows; r++)
+                for (int c = 0; c < cols; c++)
+                  pw.Positioned(
+                    left: left0 + c * (w + _between),
+                    top: _margin + r * (h + _between),
+                    child: pw.Container(
+                      width: w,
+                      height: h,
+                      foregroundDecoration: pw.BoxDecoration(
+                        border: pw.Border.all(
+                          color: PdfColors.grey600,
+                          width: 0.6,
+                          style: pw.BorderStyle.dashed,
+                        ),
+                      ),
+                      child: d.page(),
+                    ),
+                  ),
+            ],
+          );
+        },
       ),
     );
     return doc.save();
@@ -88,8 +164,8 @@ class _Draw {
       rtl ? box - x - width : x;
 
   pw.Widget page() {
-    final double pad = JarPageMetrics.pad * k;
-    final double gap = JarPageMetrics.gap * k;
+    final double pad = m.pad * k;
+    final double gap = m.gap * k;
     return pw.Container(
       width: w,
       height: h,
@@ -125,12 +201,12 @@ class _Draw {
                   pw.SizedBox(height: m.headerH * k, child: _header()),
                   pw.SizedBox(height: gap),
                   _grid(),
+                  if (m.trackH > 0) ...<pw.Widget>[
+                    pw.SizedBox(height: gap),
+                    pw.SizedBox(height: m.trackH * k, child: _track()),
+                  ],
                   pw.SizedBox(height: gap),
-                  pw.SizedBox(
-                      height: JarPageMetrics.trackH * k, child: _track()),
-                  pw.SizedBox(height: gap),
-                  pw.SizedBox(
-                      height: JarPageMetrics.footerH * k, child: _footer()),
+                  pw.SizedBox(height: m.footerH * k, child: _footer()),
                 ],
               ),
             ),
@@ -250,10 +326,14 @@ class _Draw {
 
   /// The jars, each placed at its own spot (RTL pages count from the right).
   pw.Widget _grid() {
-    final double gap = JarPageMetrics.jarGap * k;
+    final double gap = m.jarGap * k;
     final double gw = m.innerW * k;
     final double gh = m.gridH * k;
-    final JarGrid g = JarLayout.grid(card.count, gw, gh, gap: gap);
+    final JarGrid d = m.grid(card.count);
+    // In points: the design grid times k.
+    final JarGrid g =
+        JarGrid(d.columns, d.rows, d.cellWidth * k, d.cellHeight * k);
+    final double inset = m.gridInset(d) * k;
     return pw.SizedBox(
       width: gw,
       height: gh,
@@ -261,7 +341,8 @@ class _Draw {
         children: <pw.Widget>[
           for (int i = 0; i < card.count; i++)
             pw.Positioned(
-              left: _left((i % g.columns) * (g.cellWidth + gap), g.cellWidth, gw),
+              left: _left(inset + (i % g.columns) * (g.cellWidth + gap),
+                  g.cellWidth, gw),
               top: (i ~/ g.columns) * (g.cellHeight + gap),
               child: pw.SizedBox(
                 width: g.cellWidth,

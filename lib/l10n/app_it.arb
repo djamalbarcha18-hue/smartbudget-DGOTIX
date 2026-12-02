@@ -2061,5 +2061,15 @@
   "jarOrderAsc": "Dal più piccolo",
   "jarOrderMixed": "Misto",
   "jarEditJar": "Importo del salvadanaio {number}",
-  "jarLongPressHint": "Tieni premuto un salvadanaio per cambiarne l'importo."
+  "jarLongPressHint": "Tieni premuto un salvadanaio per cambiarne l'importo.",
+  "jarSize": "Dimensione di ogni salvadanaio",
+  "jarSizeCm": "{cm} cm",
+  "jarFullPage": "Pagina intera",
+  "jarCardSize": "Scheda: {w} × {h} cm",
+  "jarPrintActual": "Stampa al 100% (dimensioni reali), ritaglia lungo la linea tratteggiata e incollala sul salvadanaio.",
+  "jarUse": "Come lo seguirai?",
+  "jarUsePen": "Con la penna",
+  "jarUseApp": "Nell'app",
+  "jarUsePenHint": "Scarica e stampa la scheda, incollala sul salvadanaio e barra ogni casella con la penna quando risparmi.",
+  "jarUseAppHint": "Tocca ogni salvadanaio nell'app quando risparmi e segui qui i tuoi progressi."
 }

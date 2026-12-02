@@ -2061,5 +2061,15 @@
   "jarOrderAsc": "Terkecil dulu",
   "jarOrderMixed": "Acak",
   "jarEditJar": "Jumlah celengan {number}",
-  "jarLongPressHint": "Tekan lama celengan untuk mengubah jumlahnya."
+  "jarLongPressHint": "Tekan lama celengan untuk mengubah jumlahnya.",
+  "jarSize": "Ukuran tiap celengan",
+  "jarSizeCm": "{cm} cm",
+  "jarFullPage": "Satu halaman",
+  "jarCardSize": "Kartu: {w} × {h} cm",
+  "jarPrintActual": "Cetak 100% (ukuran asli), gunting di garis putus-putus, lalu tempel di celenganmu.",
+  "jarUse": "Bagaimana kamu memantaunya?",
+  "jarUsePen": "Dengan pena",
+  "jarUseApp": "Di aplikasi",
+  "jarUsePenHint": "Unduh dan cetak kartunya, tempel di celenganmu, dan coret tiap kotak dengan pena saat menabung.",
+  "jarUseAppHint": "Ketuk tiap celengan di aplikasi saat menabung dan pantau progresmu di sini."
 }

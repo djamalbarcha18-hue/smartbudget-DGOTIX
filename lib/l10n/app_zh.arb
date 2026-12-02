@@ -2061,5 +2061,15 @@
   "jarOrderAsc": "从小到大",
   "jarOrderMixed": "打乱",
   "jarEditJar": "第 {number} 罐金额",
-  "jarLongPressHint": "长按储蓄罐可修改金额。"
+  "jarLongPressHint": "长按储蓄罐可修改金额。",
+  "jarSize": "每个储蓄罐的大小",
+  "jarSizeCm": "{cm} 厘米",
+  "jarFullPage": "整页",
+  "jarCardSize": "卡片：{w} × {h} 厘米",
+  "jarPrintActual": "按 100%（实际大小）打印，沿虚线剪下，贴在储蓄罐上。",
+  "jarUse": "你打算怎么记录？",
+  "jarUsePen": "用笔",
+  "jarUseApp": "在应用中",
+  "jarUsePenHint": "下载并打印卡片，贴在储蓄罐上，每存一次就用笔在格子上打 ✕。",
+  "jarUseAppHint": "每存一次就在应用中点一下储蓄罐，在这里查看进度。"
 }

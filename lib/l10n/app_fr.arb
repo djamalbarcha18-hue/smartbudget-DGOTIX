@@ -2061,5 +2061,15 @@
   "jarOrderAsc": "Du plus petit au plus grand",
   "jarOrderMixed": "Mélangé",
   "jarEditJar": "Montant de la tirelire {number}",
-  "jarLongPressHint": "Appui long sur une tirelire pour changer son montant."
+  "jarLongPressHint": "Appui long sur une tirelire pour changer son montant.",
+  "jarSize": "Taille de chaque tirelire",
+  "jarSizeCm": "{cm} cm",
+  "jarFullPage": "Page entière",
+  "jarCardSize": "Carte : {w} × {h} cm",
+  "jarPrintActual": "Imprimez à 100 % (taille réelle), puis découpez le long des pointillés et collez-la sur votre tirelire.",
+  "jarUse": "Comment le suivre ?",
+  "jarUsePen": "Au stylo",
+  "jarUseApp": "Dans l'appli",
+  "jarUsePenHint": "Téléchargez et imprimez la carte, collez-la sur votre tirelire et barrez chaque case au stylo quand vous épargnez.",
+  "jarUseAppHint": "Touchez chaque tirelire dans l'appli quand vous épargnez et suivez vos progrès ici."
 }

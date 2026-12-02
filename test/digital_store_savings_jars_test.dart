@@ -326,6 +326,16 @@ void main() {
       expect(String.fromCharCodes(bytes.take(5)), '%PDF-');
     });
 
+    for (final int mm in JarCard.jarSizesMm) {
+      test('real size ${mm}mm, Arabic and English', () async {
+        for (final AppLang lang in <AppLang>[AppLang.ar, AppLang.en]) {
+          final JarCard c = _card(count: 50).copyWith(jarMm: mm);
+          final Uint8List bytes = await build(c, lang);
+          expect(String.fromCharCodes(bytes.take(5)), '%PDF-');
+        }
+      });
+    }
+
     test('A3 is the bigger page, landscape turns it', () {
       final JarCard a3 = _card().copyWith(paper: JarPaper.a3);
       expect(JarCardPdf.formatOf(a3).width, PdfPageFormat.a3.width);
@@ -395,6 +405,53 @@ void main() {
           <int>[50, 100, 200, 500, 1000, 2000]);
       expect(JarDenominations.isKnown('EUR'), isTrue);
       expect(JarDenominations.of('XYZ'), isNotEmpty);
+    });
+  });
+
+  group('real-size jars (1 cm squares)', () {
+    test('every jar is exactly 1 cm square on paper', () {
+      for (final int n in <int>[25, 50, 100, 200]) {
+        final JarPageMetrics m = JarPageMetrics.realSize(n, 10);
+        final JarGrid g = m.grid(n);
+        expect(g.cellWidth * m.pt, closeTo(72 / 2.54, 0.001), reason: '$n');
+        expect(g.cellHeight, g.cellWidth);
+        expect(g.columns * g.rows, greaterThanOrEqualTo(n));
+        // The grid fits the card.
+        expect(g.columns * g.cellWidth + (g.columns - 1) * m.jarGap,
+            lessThanOrEqualTo(m.innerW + 0.001));
+        expect(g.rows * g.cellHeight + (g.rows - 1) * m.jarGap,
+            lessThanOrEqualTo(m.gridH + 0.001));
+      }
+      expect(JarPageMetrics.columnsFor(100), 10);
+      expect(JarPageMetrics.columnsFor(50), 10);
+      expect(JarPageMetrics.columnsFor(25), 5);
+      // 100 jars of 1 cm: a card about 12 cm wide, never under 9 cm.
+      final JarPageMetrics m = JarPageMetrics.realSize(100, 10);
+      expect(m.widthPt / (72 / 2.54), inInclusiveRange(10.5, 13.5));
+      expect(JarPageMetrics.realSize(25, 10).widthPt / (72 / 2.54),
+          closeTo(9, 0.01));
+    });
+
+    test('the card prints on A4 at real size, as many copies as fit', () {
+      final JarCard c = _card().copyWith(jarMm: 10);
+      final PdfPageFormat f = JarCardPdf.formatOf(c);
+      expect(f.width, PdfPageFormat.a4.width);
+      final (int cols, int rows) =
+          JarCardPdf.copiesOn(f, JarCardPdf.metricsOf(c));
+      expect(cols * rows, inInclusiveRange(1, 4));
+      // 2 cm jars x 200 do not fit A4: the next sheet up.
+      final JarCard big = _card(count: 200).copyWith(jarMm: 20);
+      expect(JarCardPdf.formatOf(big).width,
+          greaterThan(PdfPageFormat.a4.width));
+    });
+
+    test('pen or app, and the jar size, are kept', () {
+      final JarCard c = _card().copyWith(jarMm: 15, pen: false);
+      final JarCard back = JarCard.fromJson(
+          jsonDecode(jsonEncode(c.toJson())) as Map<String, dynamic>);
+      expect(back.jarMm, 15);
+      expect(back.pen, isFalse);
+      expect(back.copyWith(fullPage: true).jarMm, isNull);
     });
   });
 

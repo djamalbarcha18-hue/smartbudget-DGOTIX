@@ -33,7 +33,8 @@ class JarCardView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final JarPageMetrics m = JarPageMetrics.of(landscape: card.landscape);
+    final JarPageMetrics m = JarPageMetrics.forCard(
+        count: card.count, jarMm: card.jarMm, landscape: card.landscape);
     final JarTheme t = JarThemes.resolve(card.themeId, card.accent);
     return AspectRatio(
       aspectRatio: m.width / m.height,
@@ -93,10 +94,10 @@ class _Page extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final JarTheme t = theme;
-    const double pad = JarPageMetrics.pad;
-    const double gap = JarPageMetrics.gap;
-    final JarGrid g = JarLayout.grid(card.count, m.innerW, m.gridH,
-        gap: JarPageMetrics.jarGap);
+    final double pad = m.pad;
+    final double gap = m.gap;
+    final JarGrid g = m.grid(card.count);
+    final double inset = m.gridInset(g);
 
     return Container(
       decoration: BoxDecoration(
@@ -123,19 +124,20 @@ class _Page extends StatelessWidget {
                 ),
               ),
           Padding(
-            padding: const EdgeInsets.all(pad),
+            padding: EdgeInsets.all(pad),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
                 SizedBox(
                     height: m.headerH,
                     child: _Header(card: card, theme: t, texts: texts, m: m)),
-                const SizedBox(height: gap),
-                SizedBox(
+                SizedBox(height: gap),
+                Container(
                   height: m.gridH,
+                  padding: EdgeInsetsDirectional.only(start: inset),
                   child: Wrap(
-                    spacing: JarPageMetrics.jarGap,
-                    runSpacing: JarPageMetrics.jarGap,
+                    spacing: m.jarGap,
+                    runSpacing: m.jarGap,
                     children: <Widget>[
                       for (int i = 0; i < card.count; i++)
                         SizedBox(
@@ -157,13 +159,15 @@ class _Page extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(height: gap),
+                if (m.trackH > 0) ...<Widget>[
+                  SizedBox(height: gap),
+                  SizedBox(
+                      height: m.trackH,
+                      child: _Track(card: card, theme: t, texts: texts)),
+                ],
+                SizedBox(height: gap),
                 SizedBox(
-                    height: JarPageMetrics.trackH,
-                    child: _Track(card: card, theme: t, texts: texts)),
-                const SizedBox(height: gap),
-                SizedBox(
-                    height: JarPageMetrics.footerH,
+                    height: m.footerH,
                     child: _Footer(card: card, theme: t, texts: texts)),
               ],
             ),

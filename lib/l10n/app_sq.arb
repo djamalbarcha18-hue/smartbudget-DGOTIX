@@ -2061,5 +2061,15 @@
   "jarOrderAsc": "Nga më e vogla",
   "jarOrderMixed": "E përzier",
   "jarEditJar": "Shuma e kumbarës {number}",
-  "jarLongPressHint": "Mbaj shtypur një kumbara për të ndryshuar shumën."
+  "jarLongPressHint": "Mbaj shtypur një kumbara për të ndryshuar shumën.",
+  "jarSize": "Madhësia e çdo kumbare",
+  "jarSizeCm": "{cm} cm",
+  "jarFullPage": "Faqe e plotë",
+  "jarCardSize": "Karta: {w} × {h} cm",
+  "jarPrintActual": "Printo në 100% (madhësi reale), prit përgjatë vijës me pika dhe ngjite në kumbara.",
+  "jarUse": "Si do ta ndjekësh?",
+  "jarUsePen": "Me stilolaps",
+  "jarUseApp": "Në aplikacion",
+  "jarUsePenHint": "Shkarko dhe printo kartën, ngjite në kumbara dhe vizato ✕ me stilolaps në çdo kuti kur kursen.",
+  "jarUseAppHint": "Prek çdo kumbara në aplikacion kur kursen dhe ndiq përparimin këtu."
 }

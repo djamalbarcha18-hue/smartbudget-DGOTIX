@@ -38,6 +38,8 @@ class JarCard {
     this.build = JarBuild.fromTarget,
     this.groups = const <JarGroup>[],
     this.order = JarOrder.ascending,
+    this.jarMm,
+    this.pen = true,
   });
 
   /// Ids start with this prefix.
@@ -86,6 +88,17 @@ class JarCard {
   final JarBuild build;
   final List<JarGroup> groups;
   final JarOrder order;
+
+  /// Each jar's square on paper in millimetres (10 = 1 cm), the card cut out
+  /// at that size; null: the jars fill an A4 or A3 page ([paper]).
+  final int? jarMm;
+
+  /// Filled in with a pen on the printed card (it prints blank, nothing is
+  /// tracked in the app), or tracked in the app (false).
+  final bool pen;
+
+  /// The sizes offered for real-size jars.
+  static const List<int> jarSizesMm = <int>[10, 15, 20];
   final DateTime createdAt;
   final DateTime updatedAt;
 
@@ -121,6 +134,7 @@ class JarCard {
     required int seed,
     required DateTime now,
     String themeId = 'classicBlue',
+    int? jarMm,
   }) =>
       JarCard(
         id: id,
@@ -137,6 +151,7 @@ class JarCard {
           seed: seed,
         ),
         themeId: themeId,
+        jarMm: jarMm,
         createdAt: now,
         updatedAt: now,
       );
@@ -184,6 +199,8 @@ class JarCard {
       promo: promo,
       groups: groups,
       order: order,
+      jarMm: jarMm,
+      pen: pen,
       createdAt: createdAt,
       updatedAt: now,
     );
@@ -224,6 +241,8 @@ class JarCard {
       build: build,
       groups: List<JarGroup>.unmodifiable(groups),
       order: o,
+      jarMm: jarMm,
+      pen: pen,
       createdAt: createdAt,
       updatedAt: now,
     );
@@ -255,6 +274,8 @@ class JarCard {
       build: build,
       groups: groups,
       order: order,
+      jarMm: jarMm,
+      pen: pen,
       createdAt: createdAt,
       updatedAt: now,
     );
@@ -296,6 +317,9 @@ class JarCard {
     bool clearAccent = false,
     bool? decor,
     bool? promo,
+    int? jarMm,
+    bool fullPage = false,
+    bool? pen,
     DateTime? updatedAt,
   }) =>
       JarCard(
@@ -319,6 +343,8 @@ class JarCard {
         build: build,
         groups: groups,
         order: order,
+        jarMm: fullPage ? null : (jarMm ?? this.jarMm),
+        pen: pen ?? this.pen,
         createdAt: createdAt,
         updatedAt: updatedAt ?? this.updatedAt,
       );
@@ -347,6 +373,8 @@ class JarCard {
             for (final JarGroup g in groups) g.toJson(),
           ],
         'order': order.name,
+        if (jarMm != null) 'jarMm': jarMm,
+        'pen': pen,
         'createdAt': createdAt.toIso8601String(),
         'updatedAt': updatedAt.toIso8601String(),
       };
@@ -386,6 +414,8 @@ class JarCard {
           if (JarGroup.fromJson(g) case final JarGroup x) x,
       ],
       order: JarOrder.values.asNameMap()[j['order']] ?? JarOrder.ascending,
+      jarMm: (j['jarMm'] as num?)?.toInt(),
+      pen: j['pen'] != false,
       createdAt: created,
       updatedAt: DateTime.tryParse('${j['updatedAt']}') ?? created,
     );

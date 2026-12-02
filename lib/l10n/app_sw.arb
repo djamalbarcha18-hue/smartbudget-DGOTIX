@@ -2061,5 +2061,15 @@
   "jarOrderAsc": "Ndogo kwanza",
   "jarOrderMixed": "Mchanganyiko",
   "jarEditJar": "Kiasi cha kibubu {number}",
-  "jarLongPressHint": "Bonyeza kibubu kwa muda kubadilisha kiasi."
+  "jarLongPressHint": "Bonyeza kibubu kwa muda kubadilisha kiasi.",
+  "jarSize": "Ukubwa wa kila kibubu",
+  "jarSizeCm": "{cm} sm",
+  "jarFullPage": "Ukurasa mzima",
+  "jarCardSize": "Kadi: {w} × {h} sm",
+  "jarPrintActual": "Chapisha kwa 100% (ukubwa halisi), kata kwenye mstari wa vitone, kisha ibandike kwenye kibubu chako.",
+  "jarUse": "Utafuatiliaje?",
+  "jarUsePen": "Kwa kalamu",
+  "jarUseApp": "Kwenye programu",
+  "jarUsePenHint": "Pakua na uchapishe kadi, ibandike kwenye kibubu, kisha weka ✕ kwa kalamu kila unapoweka akiba.",
+  "jarUseAppHint": "Gusa kila kibubu kwenye programu unapoweka akiba na ufuatilie maendeleo hapa."
 }

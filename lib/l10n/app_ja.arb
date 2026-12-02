@@ -2061,5 +2061,15 @@
   "jarOrderAsc": "小さい順",
   "jarOrderMixed": "ランダム",
   "jarEditJar": "{number}番の金額",
-  "jarLongPressHint": "びんを長押しすると金額を変更できます。"
+  "jarLongPressHint": "びんを長押しすると金額を変更できます。",
+  "jarSize": "びん1個のサイズ",
+  "jarSizeCm": "{cm} cm",
+  "jarFullPage": "1ページ全体",
+  "jarCardSize": "カード：{w} × {h} cm",
+  "jarPrintActual": "100%（実寸）で印刷し、点線で切り取って貯金箱に貼ってください。",
+  "jarUse": "どう記録しますか？",
+  "jarUsePen": "ペンで",
+  "jarUseApp": "アプリで",
+  "jarUsePenHint": "カードをダウンロードして印刷し、貯金箱に貼って、貯めたらマスにペンで✕を付けます。",
+  "jarUseAppHint": "貯めたらアプリでびんをタップし、ここで進捗を確認します。"
 }

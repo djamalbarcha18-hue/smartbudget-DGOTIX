@@ -2061,5 +2061,15 @@
   "jarOrderAsc": "Kleinste eerste",
   "jarOrderMixed": "Gemeng",
   "jarEditJar": "Bedrag in spaarpot {number}",
-  "jarLongPressHint": "Hou 'n spaarpot ingedruk om die bedrag te verander."
+  "jarLongPressHint": "Hou 'n spaarpot ingedruk om die bedrag te verander.",
+  "jarSize": "Grootte van elke spaarpot",
+  "jarSizeCm": "{cm} cm",
+  "jarFullPage": "Hele bladsy",
+  "jarCardSize": "Kaart: {w} × {h} cm",
+  "jarPrintActual": "Druk op 100% (werklike grootte), sny langs die stippellyn en plak dit op jou spaarpot.",
+  "jarUse": "Hoe gaan jy dit volg?",
+  "jarUsePen": "Met 'n pen",
+  "jarUseApp": "In die toep",
+  "jarUsePenHint": "Laai die kaart af en druk dit, plak dit op jou spaarpot en trek 'n ✕ met 'n pen oor elke blokkie as jy spaar.",
+  "jarUseAppHint": "Tik in die toep op elke spaarpot as jy spaar en volg jou vordering hier."
 }

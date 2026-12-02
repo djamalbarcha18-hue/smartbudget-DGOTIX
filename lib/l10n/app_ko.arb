@@ -2061,5 +2061,15 @@
   "jarOrderAsc": "작은 금액부터",
   "jarOrderMixed": "섞기",
   "jarEditJar": "{number}번 저금통 금액",
-  "jarLongPressHint": "저금통을 길게 눌러 금액을 바꾸세요."
+  "jarLongPressHint": "저금통을 길게 눌러 금액을 바꾸세요.",
+  "jarSize": "저금통 한 칸 크기",
+  "jarSizeCm": "{cm} cm",
+  "jarFullPage": "전체 페이지",
+  "jarCardSize": "카드: {w} × {h} cm",
+  "jarPrintActual": "100%(실제 크기)로 인쇄한 뒤 점선을 따라 잘라 저금통에 붙이세요.",
+  "jarUse": "어떻게 기록할까요?",
+  "jarUsePen": "펜으로",
+  "jarUseApp": "앱에서",
+  "jarUsePenHint": "카드를 내려받아 인쇄해 저금통에 붙이고, 모을 때마다 칸에 펜으로 ✕ 표시하세요.",
+  "jarUseAppHint": "모을 때마다 앱에서 저금통을 탭하고 여기서 진행 상황을 보세요."
 }
