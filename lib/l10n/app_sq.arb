@@ -2164,5 +2164,14 @@
   "stkMile50": "Në gjysmë të rrugës",
   "stkMile75": "Pothuajse arrite",
   "stkMile100": "Qëllimi u arrit!",
-  "stkPages": "{count, plural, =1{1 faqe} other{{count} faqe}}"
+  "stkPages": "{count, plural, =1{1 faqe} other{{count} faqe}}",
+  "stkFiles": "Skedarët",
+  "stkFilePdf": "PDF për printim",
+  "stkFileGoodnotes": "Libër ngjitësesh GoodNotes",
+  "stkFilePng": "PNG transparent",
+  "stkFileSvg": "SVG i redaktueshëm",
+  "stkAllColours": "Të gjitha ngjyrat (7 grupe)",
+  "stkFilesHint": "PNG dhe SVG: një skedar për çdo ngjitëse, në një ZIP. GoodNotes: hapni PDF-në në GoodNotes dhe zgjidhni ngjitëset me lason.",
+  "stkBookTitle": "Libër ngjitësesh SmartBudget",
+  "stkFilesCount": "{count, plural, =1{1 skedar} other{{count} skedarë}}"
 }

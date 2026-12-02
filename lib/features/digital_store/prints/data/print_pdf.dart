@@ -147,6 +147,7 @@ abstract final class PrintPdf {
     List<pw.Font> fallback = const <pw.Font>[],
     PrintArt art = const PrintArt(),
     String sheetNote = '',
+    bool digital = false,
   }) async {
     final JarTheme t = JarThemes.resolve(design.themeId, null);
     final pw.Document doc = pw.Document(
@@ -155,7 +156,7 @@ abstract final class PrintPdf {
       theme:
           pw.ThemeData.withFont(base: base, bold: bold, fontFallback: fallback),
     );
-    final _Paint p = _Paint(design, texts, t, art);
+    final _Paint p = _Paint(design, texts, t, art, digital: digital);
     final pw.TextDirection dir =
         texts.rtl ? pw.TextDirection.rtl : pw.TextDirection.ltr;
     if (design.format == PrintFormat.mug) {
@@ -217,7 +218,11 @@ class Placed {
 PdfColor _c(int argb) => PdfColor.fromInt(argb);
 
 class _Paint {
-  _Paint(this.d, this.tx, this.t, this.art);
+  _Paint(this.d, this.tx, this.t, this.art, {this.digital = false});
+
+  /// A sticker book for GoodNotes and other note apps: no cut lines, the
+  /// stickers on a soft page, ready to be lassoed.
+  final bool digital;
   final PrintDesign d;
   final PrintTexts tx;
   final JarTheme t;
@@ -229,9 +234,10 @@ class _Paint {
 
   pw.Widget sheet(List<Placed> placed, String note) {
     const double pageW = 210 * _mm, pageH = 297 * _mm;
-    return pw.SizedBox(
+    return pw.Container(
       width: pageW,
       height: pageH,
+      color: digital ? _c(t.page) : null,
       child: pw.Stack(children: <pw.Widget>[
         pw.Positioned(
           left: 10 * _mm,
@@ -240,7 +246,12 @@ class _Paint {
           child: pw.Center(
             child: _say(
                 note.isEmpty ? tx.cutHint : note,
-                pw.TextStyle(color: PdfColors.grey700, fontSize: 8.5)),
+                digital
+                    ? pw.TextStyle(
+                        color: _c(t.header),
+                        fontSize: 13,
+                        fontWeight: pw.FontWeight.bold)
+                    : pw.TextStyle(color: PdfColors.grey700, fontSize: 8.5)),
           ),
         ),
         for (final Placed at in placed)
@@ -270,6 +281,7 @@ class _Paint {
       width: w + 2 * c,
       height: h + 2 * c,
       child: pw.Stack(children: <pw.Widget>[
+        if (!digital)
         pw.CustomPaint(
           size: PdfPoint(w + 2 * c, h + 2 * c),
           painter: (PdfGraphics g, PdfPoint box) {

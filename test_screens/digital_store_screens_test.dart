@@ -22,7 +22,10 @@ import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/design_system/brand/brand_assets.dart';
 import 'package:smartbudget/design_system/theme/ds_theme.dart';
 import 'package:smartbudget/features/digital_store/presentation/digital_store_page.dart';
+import 'package:smartbudget/features/digital_store/prints/data/print_files.dart';
 import 'package:smartbudget/features/digital_store/prints/data/print_pdf.dart';
+import 'package:smartbudget/features/digital_store/prints/data/sticker_svg.dart';
+import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_themes.dart';
 import 'package:smartbudget/features/digital_store/prints/domain/print_design.dart';
 import 'package:smartbudget/features/digital_store/prints/presentation/prints_studio_page.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/data/jar_card_pdf.dart';
@@ -400,17 +403,92 @@ void main() {
   });
 
   testWidgets('prints studio ar', (WidgetTester tester) async {
-    tester.view.physicalSize = const Size(1170, 4200);
+    tester.view.physicalSize = const Size(1170, 9000);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(_app(const Locale('ar'),
         const Scaffold(body: SafeArea(child: PrintsStudioPage()))));
-    // The live preview rasterises through the platform; only the controls
-    // are captured here (the sheets themselves are the sample PDFs).
-    for (int i = 0; i < 5; i++) {
+    // The sticker sheet's preview is drawn from the SVGs (the other
+    // formats' PDF preview needs the browser; see the sample PDFs).
+    for (int i = 0; i < 4; i++) {
+      await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 400)));
       await tester.pump(const Duration(milliseconds: 200));
     }
     await expectLater(find.byType(MaterialApp),
         matchesGoldenFile('goldens/store_prints_studio_ar.png'));
+  });
+
+  // Sample sticker files: transparent PNGs drawn from the SVGs, a few SVGs,
+  // and the GoodNotes sticker book.
+  testWidgets('sticker files', (WidgetTester tester) async {
+    final Uint8List owl = File(BrandAssets.owlSaver).readAsBytesSync();
+    final String qr = ShareQr.svg('https://smartbudget.dgotix.com/');
+    const PrintDesign d = PrintDesign(islamic: true);
+    await tester.runAsync(() async {
+      for (final (String theme, AppLang lang) in <(String, AppLang)>[
+        ('classicBlue', AppLang.ar),
+        ('pink', AppLang.fr),
+      ]) {
+        final StickerSvg draw = StickerSvg(
+            texts: printTextsOf(lang),
+            theme: JarThemes.byId(theme),
+            owlPng: owl,
+            qrSvg: qr,
+            fontFamily: PrintFiles.drawFont(lang),
+            physicalSize: false);
+        final StickerSvg file = StickerSvg(
+            texts: printTextsOf(lang),
+            theme: JarThemes.byId(theme),
+            owlPng: owl,
+            qrSvg: qr,
+            fontFamily: PrintFiles.fileFonts(lang));
+        for (final (String name, PrintPiece p) in StickerSvg.pieces(d)) {
+          if (!<String>[
+            'brand-brandOwl',
+            'brand-brandQr',
+            'brand-brandWide',
+            'goal-car',
+            'goal-umrah',
+            'goal-other',
+            'envelope-rent',
+            'envelope-food',
+            'motivation-1',
+            'milestone-50',
+            'milestone-100',
+          ].contains(name)) {
+            continue;
+          }
+          final Uint8List png =
+              await PrintFiles.toPng(draw.of(p), p.w, p.h, dpi: 150);
+          await File('test_screens/goldens/store_sticker_${theme}_$name.png')
+              .writeAsBytes(png);
+          if (theme == 'classicBlue' && name.startsWith('goal-car')) {
+            await File('test_screens/goldens/store_sticker_$name.svg')
+                .writeAsString(file.of(p));
+          }
+        }
+      }
+      final ReportFontSet faces = ReportFonts.forLanguage(AppLang.ar);
+      pw.Font open(String p) =>
+          pw.Font.ttf(ByteData.view(File(p).readAsBytesSync().buffer));
+      final Uint8List book = await PrintPdf.build(
+        d,
+        printTextsOf(AppLang.ar),
+        base: open(faces.base),
+        bold: open(faces.bold),
+        fallback: <pw.Font>[for (final String p in faces.fallback) open(p)],
+        art: PrintArt(
+          logoSvg: File(BrandAssets.dgotixColored).readAsStringSync(),
+          logoMonoSvg: File(BrandAssets.dgotixMono).readAsStringSync(),
+          owlPng: owl,
+          qrSvg: qr,
+        ),
+        sheetNote: 'دفتر ملصقات SmartBudget',
+        digital: true,
+      );
+      await File('test_screens/goldens/store_print_goodnotes_ar.pdf')
+          .writeAsBytes(book);
+    });
   });
 }

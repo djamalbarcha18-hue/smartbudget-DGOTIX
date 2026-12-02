@@ -2164,5 +2164,14 @@
   "stkMile50": "آدھا راستہ",
   "stkMile75": "تقریباً پہنچ گئے",
   "stkMile100": "ہدف حاصل!",
-  "stkPages": "{count, plural, =1{1 صفحہ} other{{count} صفحات}}"
+  "stkPages": "{count, plural, =1{1 صفحہ} other{{count} صفحات}}",
+  "stkFiles": "فائلیں",
+  "stkFilePdf": "پرنٹ کے لیے PDF",
+  "stkFileGoodnotes": "GoodNotes اسٹیکر بک",
+  "stkFilePng": "شفاف PNG",
+  "stkFileSvg": "قابلِ ترمیم SVG",
+  "stkAllColours": "تمام رنگ (7 سیٹ)",
+  "stkFilesHint": "PNG اور SVG: ہر اسٹیکر کی ایک فائل، ZIP میں۔ GoodNotes: PDF کو GoodNotes میں کھولیں اور لاسو سے اسٹیکر منتخب کریں۔",
+  "stkBookTitle": "SmartBudget اسٹیکر بک",
+  "stkFilesCount": "{count, plural, =1{1 فائل} other{{count} فائلیں}}"
 }

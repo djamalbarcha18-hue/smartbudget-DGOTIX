@@ -2164,5 +2164,14 @@
   "stkMile50": "절반 왔어요",
   "stkMile75": "거의 다 왔어요",
   "stkMile100": "목표 달성!",
-  "stkPages": "{count, plural, other{{count}페이지}}"
+  "stkPages": "{count, plural, other{{count}페이지}}",
+  "stkFiles": "파일",
+  "stkFilePdf": "인쇄용 PDF",
+  "stkFileGoodnotes": "GoodNotes 스티커북",
+  "stkFilePng": "투명 PNG",
+  "stkFileSvg": "편집 가능한 SVG",
+  "stkAllColours": "모든 색상(7세트)",
+  "stkFilesHint": "PNG와 SVG: 스티커마다 파일 하나씩 ZIP에 담겨요. GoodNotes: PDF를 GoodNotes에서 열고 올가미로 스티커를 선택하세요.",
+  "stkBookTitle": "SmartBudget 스티커북",
+  "stkFilesCount": "{count, plural, other{파일 {count}개}}"
 }

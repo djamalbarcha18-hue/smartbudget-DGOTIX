@@ -2164,5 +2164,14 @@
   "stkMile50": "Separuh jalan",
   "stkMile75": "Hampir sampai",
   "stkMile100": "Matlamat tercapai!",
-  "stkPages": "{count, plural, other{{count} halaman}}"
+  "stkPages": "{count, plural, other{{count} halaman}}",
+  "stkFiles": "Fail",
+  "stkFilePdf": "PDF untuk dicetak",
+  "stkFileGoodnotes": "Buku pelekat GoodNotes",
+  "stkFilePng": "PNG lutsinar",
+  "stkFileSvg": "SVG boleh disunting",
+  "stkAllColours": "Semua warna (7 set)",
+  "stkFilesHint": "PNG dan SVG: satu fail bagi setiap pelekat, dalam ZIP. GoodNotes: buka PDF dalam GoodNotes dan pilih pelekat dengan laso.",
+  "stkBookTitle": "Buku pelekat SmartBudget",
+  "stkFilesCount": "{count, plural, other{{count} fail}}"
 }

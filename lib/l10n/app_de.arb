@@ -2164,5 +2164,14 @@
   "stkMile50": "Halbzeit",
   "stkMile75": "Fast geschafft",
   "stkMile100": "Ziel erreicht!",
-  "stkPages": "{count, plural, =1{1 Seite} other{{count} Seiten}}"
+  "stkPages": "{count, plural, =1{1 Seite} other{{count} Seiten}}",
+  "stkFiles": "Dateien",
+  "stkFilePdf": "PDF zum Drucken",
+  "stkFileGoodnotes": "GoodNotes-Stickerbuch",
+  "stkFilePng": "Transparentes PNG",
+  "stkFileSvg": "Bearbeitbares SVG",
+  "stkAllColours": "Alle Farben (7 Sets)",
+  "stkFilesHint": "PNG und SVG: eine Datei pro Sticker, in einer ZIP. GoodNotes: PDF in GoodNotes öffnen und die Sticker mit dem Lasso auswählen.",
+  "stkBookTitle": "SmartBudget-Stickerbuch",
+  "stkFilesCount": "{count, plural, =1{1 Datei} other{{count} Dateien}}"
 }

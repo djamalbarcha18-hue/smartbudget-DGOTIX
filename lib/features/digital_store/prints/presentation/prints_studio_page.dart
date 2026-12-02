@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:pdf/pdf.dart';
 import 'package:printing/printing.dart';
 
@@ -14,7 +15,10 @@ import 'package:smartbudget/design_system/components/glass_card.dart';
 import 'package:smartbudget/design_system/notifications/app_notify.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
+import 'package:smartbudget/features/backup/data/file_io.dart';
 import 'package:smartbudget/features/digital_store/prints/data/print_export.dart';
+import 'package:smartbudget/features/digital_store/prints/data/print_files.dart';
+import 'package:smartbudget/features/digital_store/prints/data/sticker_svg.dart';
 import 'package:smartbudget/features/digital_store/prints/data/print_pdf.dart';
 import 'package:smartbudget/features/digital_store/prints/domain/print_design.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_cells.dart';
@@ -122,6 +126,18 @@ class _PrintsStudioPageState extends State<PrintsStudioPage> {
   int _version = 0;
   bool _busy = false;
 
+  /// Every colour in the PNG and SVG packs.
+  bool _allColours = false;
+  Uint8List? _owl;
+
+  @override
+  void initState() {
+    super.initState();
+    PrintExport.owl().then((Uint8List? b) {
+      if (mounted) setState(() => _owl = b);
+    });
+  }
+
   @override
   void dispose() {
     _typing?.cancel();
@@ -164,6 +180,50 @@ class _PrintsStudioPageState extends State<PrintsStudioPage> {
       if (mounted) setState(() => _busy = false);
     }
   }
+
+  /// Makes a file off the screen's frame and hands it to the browser.
+  Future<void> _file(Future<void> Function() make) async {
+    if (_busy) return;
+    final AppLocalizations l = AppLocalizations.of(context);
+    setState(() => _busy = true);
+    try {
+      await make();
+    } catch (_) {
+      AppNotify.error(l.jarPdfFailed);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _goodNotes(AppLang lang) => _file(() async {
+        final PrintDesign d = _current();
+        final AppLocalizations pl = lookupAppLocalizations(Locale(lang.code));
+        final Uint8List bytes = await PrintExport.bytes(
+            d, printTextsOf(lang), lang,
+            sheetNote: pl.stkBookTitle, digital: true);
+        await downloadBytes(
+            filename: PrintExport.fileName(d, digital: true),
+            bytes: bytes,
+            mime: 'application/pdf');
+      });
+
+  Future<void> _zip(AppLang lang, {required bool png}) => _file(() async {
+        final PrintDesign d = _current();
+        final PrintTexts texts = printTextsOf(lang);
+        final Uint8List bytes = png
+            ? await PrintFiles.pngZip(d, texts, lang,
+                allColours: _allColours,
+                owlPng: _owl,
+                qrSvg: PrintExport.qr())
+            : PrintFiles.svgZip(d, texts, lang,
+                allColours: _allColours,
+                owlPng: _owl,
+                qrSvg: PrintExport.qr());
+        await downloadBytes(
+            filename: PrintFiles.zipName(d, png ? 'png' : 'svg', _allColours),
+            bytes: bytes,
+            mime: 'application/zip');
+      });
 
   @override
   Widget build(BuildContext context) {
@@ -312,60 +372,130 @@ class _PrintsStudioPageState extends State<PrintsStudioPage> {
       ),
     ];
 
-    final Widget preview = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    final bool stickers = d.format == PrintFormat.stickers;
+    final Widget printButtons = Row(
       children: <Widget>[
-        Text(
-          '${l.jarPreviewHint} · ${l.stkPages(pages)}',
-          textAlign: TextAlign.center,
-          style: t.bodySmall?.copyWith(color: c.textMuted),
-        ),
-        const SizedBox(height: DsSpacing.sm),
-        SizedBox(
-          height: 560,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(16),
-            child: PdfPreview(
-              key: ValueKey<int>(_version),
-              build: (PdfPageFormat _) => _bytes(lang),
-              initialPageFormat: PrintPdf.formatOf(d),
-              useActions: false,
-              canChangePageFormat: false,
-              canChangeOrientation: false,
-              canDebug: false,
-              pdfFileName: PrintExport.fileName(d),
-            ),
+        Expanded(
+          child: DsButton(
+            label: l.jarPrintNow,
+            icon: Icons.print_rounded,
+            variant: DsButtonVariant.secondary,
+            expand: true,
+            onPressed: _busy
+                ? null
+                : () => _run((Uint8List b) => PrintExport.printNow(b, d)),
           ),
         ),
-        const SizedBox(height: DsSpacing.md),
-        Row(
-          children: <Widget>[
-            Expanded(
-              child: DsButton(
-                label: l.jarPrintNow,
-                icon: Icons.print_rounded,
-                variant: DsButtonVariant.secondary,
-                expand: true,
-                onPressed: _busy
-                    ? null
-                    : () => _run((Uint8List b) => PrintExport.printNow(b, d)),
-              ),
-            ),
-            const SizedBox(width: DsSpacing.md),
-            Expanded(
-              child: DsButton(
-                label: l.jarShare,
-                icon: Icons.download_rounded,
-                expand: true,
-                onPressed: _busy
-                    ? null
-                    : () => _run((Uint8List b) => PrintExport.share(b, d)),
-              ),
-            ),
-          ],
+        const SizedBox(width: DsSpacing.md),
+        Expanded(
+          child: DsButton(
+            label: l.jarShare,
+            icon: Icons.download_rounded,
+            expand: true,
+            onPressed: _busy
+                ? null
+                : () => _run((Uint8List b) => PrintExport.share(b, d)),
+          ),
         ),
       ],
     );
+
+    Widget fileRow(IconData icon, String label, String sub, VoidCallback go) =>
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: CircleAvatar(
+            backgroundColor: c.brand.withValues(alpha: 0.12),
+            child: Icon(icon, color: c.brand),
+          ),
+          title: Text(label, style: const TextStyle(fontWeight: FontWeight.w700)),
+          subtitle: Text(sub),
+          trailing: const Icon(Icons.download_rounded),
+          enabled: !_busy,
+          onTap: go,
+        );
+
+    final int files = PrintFiles.count(d, _allColours);
+    final Widget filesCard = GlassCard(
+      padding: const EdgeInsets.all(DsSpacing.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Text(l.stkFiles,
+              style: t.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
+          const SizedBox(height: DsSpacing.sm),
+          printButtons,
+          const SizedBox(height: DsSpacing.sm),
+          fileRow(Icons.menu_book_rounded, l.stkFileGoodnotes, 'PDF',
+              () => _goodNotes(lang)),
+          fileRow(Icons.image_rounded, l.stkFilePng,
+              'ZIP · ${l.stkFilesCount(files)} · 300 dpi',
+              () => _zip(lang, png: true)),
+          fileRow(Icons.draw_rounded, l.stkFileSvg,
+              'ZIP · ${l.stkFilesCount(files)}', () => _zip(lang, png: false)),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l.stkAllColours),
+            value: _allColours,
+            onChanged: (bool v) => setState(() => _allColours = v),
+          ),
+          Text(l.stkFilesHint,
+              style: t.bodySmall?.copyWith(color: c.textMuted)),
+          if (_busy) ...<Widget>[
+            const SizedBox(height: DsSpacing.sm),
+            const LinearProgressIndicator(),
+          ],
+        ],
+      ),
+    );
+
+    final Widget preview = stickers
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              _StickerPreview(
+                design: d,
+                svg: StickerSvg(
+                  texts: printTextsOf(lang),
+                  theme: JarThemes.byId(d.themeId),
+                  owlPng: _owl,
+                  qrSvg: PrintExport.qr(),
+                  fontFamily: PrintFiles.drawFont(lang),
+                  physicalSize: false,
+                ),
+              ),
+              const SizedBox(height: DsSpacing.lg),
+              filesCard,
+            ],
+          )
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Text(
+                '${l.jarPreviewHint} · ${l.stkPages(pages)}',
+                textAlign: TextAlign.center,
+                style: t.bodySmall?.copyWith(color: c.textMuted),
+              ),
+              const SizedBox(height: DsSpacing.sm),
+              SizedBox(
+                height: 560,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: PdfPreview(
+                    key: ValueKey<int>(_version),
+                    build: (PdfPageFormat _) => _bytes(lang),
+                    initialPageFormat: PrintPdf.formatOf(d),
+                    useActions: false,
+                    canChangePageFormat: false,
+                    canChangeOrientation: false,
+                    canDebug: false,
+                    pdfFileName: PrintExport.fileName(d),
+                  ),
+                ),
+              ),
+              const SizedBox(height: DsSpacing.md),
+              printButtons,
+            ],
+          );
 
     return LayoutBuilder(builder: (BuildContext context, BoxConstraints box) {
       final bool wide = box.maxWidth >= 960;
@@ -418,5 +548,41 @@ class _PrintsStudioPageState extends State<PrintsStudioPage> {
         ),
       );
     });
+  }
+}
+
+/// The stickers drawn from the same SVGs as the files, about the size
+/// they print.
+class _StickerPreview extends StatelessWidget {
+  const _StickerPreview({required this.design, required this.svg});
+  final PrintDesign design;
+  final StickerSvg svg;
+
+  @override
+  Widget build(BuildContext context) {
+    final DsColors c = context.dsColors;
+    const double scale = 2.4; // logical pixels per millimetre
+    return Container(
+      padding: const EdgeInsets.all(DsSpacing.lg),
+      decoration: BoxDecoration(
+        color: c.surfaceMuted,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: c.border),
+      ),
+      child: Wrap(
+        spacing: DsSpacing.md,
+        runSpacing: DsSpacing.md,
+        alignment: WrapAlignment.center,
+        children: <Widget>[
+          for (final (String name, PrintPiece p) in StickerSvg.pieces(design))
+            SizedBox(
+              key: ValueKey<String>('sticker-$name'),
+              width: p.w * scale,
+              height: p.h * scale,
+              child: SvgPicture.string(svg.of(p), fit: BoxFit.contain),
+            ),
+        ],
+      ),
+    );
   }
 }

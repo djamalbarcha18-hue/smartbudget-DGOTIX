@@ -2164,5 +2164,14 @@
   "stkMile50": "आधा रास्ता",
   "stkMile75": "लगभग पहुँच गए",
   "stkMile100": "लक्ष्य पूरा!",
-  "stkPages": "{count, plural, =1{1 पेज} other{{count} पेज}}"
+  "stkPages": "{count, plural, =1{1 पेज} other{{count} पेज}}",
+  "stkFiles": "फ़ाइलें",
+  "stkFilePdf": "प्रिंट के लिए PDF",
+  "stkFileGoodnotes": "GoodNotes स्टिकर बुक",
+  "stkFilePng": "पारदर्शी PNG",
+  "stkFileSvg": "संपादन योग्य SVG",
+  "stkAllColours": "सभी रंग (7 सेट)",
+  "stkFilesHint": "PNG और SVG: हर स्टिकर की एक फ़ाइल, ZIP में। GoodNotes: PDF को GoodNotes में खोलें और लासो से स्टिकर चुनें।",
+  "stkBookTitle": "SmartBudget स्टिकर बुक",
+  "stkFilesCount": "{count, plural, =1{1 फ़ाइल} other{{count} फ़ाइलें}}"
 }

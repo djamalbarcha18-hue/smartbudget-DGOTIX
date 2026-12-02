@@ -40,7 +40,7 @@ class DigitalStorePage extends StatelessWidget {
                 title: l.jarProductTitle,
                 description: l.jarProductDesc,
                 route: '/store/savings-jars',
-                icon: Icons.savings_rounded,
+                icon: Icons.account_balance_wallet_rounded,
               ),
               const SizedBox(height: DsSpacing.xl),
               _Section(l.storeSectionPrints),

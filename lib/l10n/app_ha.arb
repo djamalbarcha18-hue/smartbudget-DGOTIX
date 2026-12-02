@@ -2164,5 +2164,14 @@
   "stkMile50": "Rabin hanya",
   "stkMile75": "Kusan ka isa",
   "stkMile100": "An cimma manufa!",
-  "stkPages": "{count, plural, =1{Shafi 1} other{Shafuka {count}}}"
+  "stkPages": "{count, plural, =1{Shafi 1} other{Shafuka {count}}}",
+  "stkFiles": "Fayiloli",
+  "stkFilePdf": "PDF don bugawa",
+  "stkFileGoodnotes": "Littafin sitika na GoodNotes",
+  "stkFilePng": "PNG mai haske",
+  "stkFileSvg": "SVG mai gyaruwa",
+  "stkAllColours": "Duk launuka (saiti 7)",
+  "stkFilesHint": "PNG da SVG: fayil ɗaya ga kowace sitika, cikin ZIP. GoodNotes: buɗe PDF a GoodNotes ka zaɓi sitikoki da lasso.",
+  "stkBookTitle": "Littafin sitika na SmartBudget",
+  "stkFilesCount": "{count, plural, =1{Fayil 1} other{Fayiloli {count}}}"
 }

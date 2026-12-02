@@ -2164,5 +2164,14 @@
   "stkMile50": "نیمهٔ راه",
   "stkMile75": "تقریباً رسیدی",
   "stkMile100": "به هدف رسیدم!",
-  "stkPages": "{count, plural, =1{۱ صفحه} other{{count} صفحه}}"
+  "stkPages": "{count, plural, =1{۱ صفحه} other{{count} صفحه}}",
+  "stkFiles": "فایل‌ها",
+  "stkFilePdf": "PDF برای چاپ",
+  "stkFileGoodnotes": "دفترچهٔ برچسب GoodNotes",
+  "stkFilePng": "PNG با پس‌زمینهٔ شفاف",
+  "stkFileSvg": "SVG قابل ویرایش",
+  "stkAllColours": "همهٔ رنگ‌ها (۷ نسخه)",
+  "stkFilesHint": "PNG و SVG: برای هر برچسب یک فایل، داخل ZIP. GoodNotes: فایل PDF را در GoodNotes باز کنید و برچسب‌ها را با ابزار کمند انتخاب کنید.",
+  "stkBookTitle": "دفترچهٔ برچسب SmartBudget",
+  "stkFilesCount": "{count, plural, =1{۱ فایل} other{{count} فایل}}"
 }

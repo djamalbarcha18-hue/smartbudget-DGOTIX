@@ -2518,5 +2518,15 @@
   "stkMile75": "Almost there",
   "stkMile100": "Goal reached!",
   "stkPages": "{count, plural, =1{1 page} other{{count} pages}}",
-  "@stkPages": {"placeholders": {"count": {"type": "int"}}}
+  "@stkPages": {"placeholders": {"count": {"type": "int"}}},
+  "stkFiles": "Files",
+  "stkFilePdf": "PDF to print",
+  "stkFileGoodnotes": "GoodNotes sticker book",
+  "stkFilePng": "Transparent PNG",
+  "stkFileSvg": "Editable SVG",
+  "stkAllColours": "All colours (7 sets)",
+  "stkFilesHint": "PNG and SVG: one file per sticker, in a ZIP. GoodNotes: open the PDF in GoodNotes and lasso the stickers.",
+  "stkBookTitle": "SmartBudget sticker book",
+  "stkFilesCount": "{count, plural, =1{1 file} other{{count} files}}",
+  "@stkFilesCount": {"placeholders": {"count": {"type": "int"}}}
 }

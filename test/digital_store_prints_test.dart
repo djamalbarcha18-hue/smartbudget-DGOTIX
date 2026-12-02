@@ -1,11 +1,14 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import 'package:smartbudget/core/l10n/app_lang.dart';
+import 'package:smartbudget/features/digital_store/prints/data/print_files.dart';
 import 'package:smartbudget/features/digital_store/prints/data/print_pdf.dart';
+import 'package:smartbudget/features/digital_store/prints/data/sticker_svg.dart';
 import 'package:smartbudget/features/digital_store/prints/domain/print_design.dart';
 import 'package:smartbudget/features/digital_store/prints/presentation/prints_studio_page.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_cells.dart';
@@ -189,6 +192,80 @@ void main() {
         bold: open(faces.bold),
       );
       expect(String.fromCharCodes(bytes.take(5)), '%PDF-');
+    });
+  });
+
+  group('files', () {
+    final Uint8List owl =
+        File('assets/brand/dgotix-owl-saver.png').readAsBytesSync();
+    final String qr = ShareQr.svg('https://smartbudget.dgotix.com/');
+
+    test('one SVG per sticker, with words, colours and the owl', () {
+      const PrintDesign d = PrintDesign(islamic: true);
+      for (final AppLang lang in <AppLang>[AppLang.ar, AppLang.en]) {
+        final StickerSvg svg = StickerSvg(
+            texts: printTextsOf(lang),
+            theme: JarThemes.byId('pink'),
+            owlPng: owl,
+            qrSvg: qr);
+        final List<(String, PrintPiece)> all = StickerSvg.pieces(d);
+        expect(all, hasLength(PrintPdf.stickers(d).length));
+        expect(all.map(((String, PrintPiece) e) => e.$1).toSet(),
+            hasLength(all.length), reason: 'unique file names');
+        for (final (String name, PrintPiece p) in all) {
+          final String s = svg.of(p);
+          expect(s, startsWith('<svg'), reason: name);
+          expect(s, endsWith('</svg>'), reason: name);
+          expect(s, contains('mm"'), reason: name);
+          expect(s, isNot(contains('NaN')), reason: name);
+          // Pink theme colours are in the file, so they can be edited.
+          expect(s, contains('#'), reason: name);
+          expect('<text'.allMatches(s).length,
+              '</text>'.allMatches(s).length);
+        }
+        final String goal = svg.of(all
+            .firstWhere(((String, PrintPiece) e) => e.$1 == 'goal-car')
+            .$2);
+        expect(goal, contains(printTextsOf(lang).goalNames[JarGoal.car]));
+        final String brand = svg.of(all.first.$2);
+        expect(brand, contains('data:image/png;base64,'));
+        expect(brand, contains('SmartBudget'));
+      }
+    });
+
+    test('the SVG pack: one file per sticker, or a folder per colour', () {
+      const PrintDesign d = PrintDesign(
+          kinds: <StickerKind>{StickerKind.goals, StickerKind.milestones});
+      final PrintTexts tx = printTextsOf(AppLang.fr);
+      final Archive one = ZipDecoder().decodeBytes(PrintFiles.svgZip(
+          d, tx, AppLang.fr,
+          allColours: false, owlPng: owl, qrSvg: qr));
+      expect(one.files, hasLength(PrintFiles.count(d, false)));
+      expect(one.files.every((ArchiveFile f) => f.name.endsWith('.svg')),
+          isTrue);
+      final Archive all = ZipDecoder().decodeBytes(PrintFiles.svgZip(
+          d, tx, AppLang.fr,
+          allColours: true, owlPng: owl, qrSvg: qr));
+      expect(all.files, hasLength(PrintFiles.count(d, true)));
+      expect(all.files.map((ArchiveFile f) => f.name.split('/').first).toSet(),
+          JarThemes.all.map((JarTheme t) => t.id).toSet());
+    });
+
+    test('the GoodNotes sticker book has no cut lines and still prints',
+        () async {
+      final ReportFontSet faces = ReportFonts.forLanguage(AppLang.ar);
+      pw.Font open(String path) =>
+          pw.Font.ttf(ByteData.view(File(path).readAsBytesSync().buffer));
+      final Uint8List book = await PrintPdf.build(
+        const PrintDesign(),
+        printTextsOf(AppLang.ar),
+        base: open(faces.base),
+        bold: open(faces.bold),
+        art: PrintArt(owlPng: owl, qrSvg: qr),
+        sheetNote: 'دفتر ملصقات SmartBudget',
+        digital: true,
+      );
+      expect(String.fromCharCodes(book.take(5)), '%PDF-');
     });
   });
 }

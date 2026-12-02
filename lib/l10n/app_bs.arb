@@ -2164,5 +2164,14 @@
   "stkMile50": "Na pola puta",
   "stkMile75": "Skoro gotovo",
   "stkMile100": "Cilj ostvaren!",
-  "stkPages": "{count, plural, =1{1 stranica} few{{count} stranice} other{{count} stranica}}"
+  "stkPages": "{count, plural, =1{1 stranica} few{{count} stranice} other{{count} stranica}}",
+  "stkFiles": "Datoteke",
+  "stkFilePdf": "PDF za štampu",
+  "stkFileGoodnotes": "GoodNotes knjiga naljepnica",
+  "stkFilePng": "Providni PNG",
+  "stkFileSvg": "SVG za uređivanje",
+  "stkAllColours": "Sve boje (7 kompleta)",
+  "stkFilesHint": "PNG i SVG: jedna datoteka po naljepnici, u ZIP-u. GoodNotes: otvorite PDF u GoodNotesu i označite naljepnice lasom.",
+  "stkBookTitle": "SmartBudget knjiga naljepnica",
+  "stkFilesCount": "{count, plural, =1{1 datoteka} few{{count} datoteke} other{{count} datoteka}}"
 }

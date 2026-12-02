@@ -2164,5 +2164,14 @@
   "stkMile50": "Nusu ya safari",
   "stkMile75": "Karibu kufika",
   "stkMile100": "Lengo limefikiwa!",
-  "stkPages": "{count, plural, =1{Ukurasa 1} other{Kurasa {count}}}"
+  "stkPages": "{count, plural, =1{Ukurasa 1} other{Kurasa {count}}}",
+  "stkFiles": "Faili",
+  "stkFilePdf": "PDF ya kuchapisha",
+  "stkFileGoodnotes": "Kitabu cha stika cha GoodNotes",
+  "stkFilePng": "PNG yenye uwazi",
+  "stkFileSvg": "SVG inayoharirika",
+  "stkAllColours": "Rangi zote (seti 7)",
+  "stkFilesHint": "PNG na SVG: faili moja kwa kila stika, ndani ya ZIP. GoodNotes: fungua PDF katika GoodNotes na uchague stika kwa lasso.",
+  "stkBookTitle": "Kitabu cha stika cha SmartBudget",
+  "stkFilesCount": "{count, plural, =1{Faili 1} other{Faili {count}}}"
 }

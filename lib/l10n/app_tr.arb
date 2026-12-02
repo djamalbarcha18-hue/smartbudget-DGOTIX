@@ -2164,5 +2164,14 @@
   "stkMile50": "Yarı yoldasın",
   "stkMile75": "Neredeyse tamam",
   "stkMile100": "Hedefe ulaşıldı!",
-  "stkPages": "{count, plural, =1{1 sayfa} other{{count} sayfa}}"
+  "stkPages": "{count, plural, =1{1 sayfa} other{{count} sayfa}}",
+  "stkFiles": "Dosyalar",
+  "stkFilePdf": "Yazdırmak için PDF",
+  "stkFileGoodnotes": "GoodNotes çıkartma kitabı",
+  "stkFilePng": "Şeffaf PNG",
+  "stkFileSvg": "Düzenlenebilir SVG",
+  "stkAllColours": "Tüm renkler (7 set)",
+  "stkFilesHint": "PNG ve SVG: her çıkartma için bir dosya, ZIP içinde. GoodNotes: PDF'yi GoodNotes'ta açın ve çıkartmaları kement ile seçin.",
+  "stkBookTitle": "SmartBudget çıkartma kitabı",
+  "stkFilesCount": "{count, plural, =1{1 dosya} other{{count} dosya}}"
 }

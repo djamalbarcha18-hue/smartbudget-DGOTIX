@@ -2164,5 +2164,14 @@
   "stkMile50": "Setengah jalan",
   "stkMile75": "Hampir sampai",
   "stkMile100": "Tujuan tercapai!",
-  "stkPages": "{count, plural, other{{count} halaman}}"
+  "stkPages": "{count, plural, other{{count} halaman}}",
+  "stkFiles": "File",
+  "stkFilePdf": "PDF untuk dicetak",
+  "stkFileGoodnotes": "Buku stiker GoodNotes",
+  "stkFilePng": "PNG transparan",
+  "stkFileSvg": "SVG yang dapat diedit",
+  "stkAllColours": "Semua warna (7 set)",
+  "stkFilesHint": "PNG dan SVG: satu file per stiker, dalam ZIP. GoodNotes: buka PDF di GoodNotes lalu pilih stiker dengan laso.",
+  "stkBookTitle": "Buku stiker SmartBudget",
+  "stkFilesCount": "{count, plural, other{{count} file}}"
 }

@@ -2164,5 +2164,14 @@
   "stkMile50": "Halverwege",
   "stkMile75": "Bijna daar",
   "stkMile100": "Doel bereikt!",
-  "stkPages": "{count, plural, =1{1 pagina} other{{count} pagina's}}"
+  "stkPages": "{count, plural, =1{1 pagina} other{{count} pagina's}}",
+  "stkFiles": "Bestanden",
+  "stkFilePdf": "PDF om te printen",
+  "stkFileGoodnotes": "GoodNotes-stickerboek",
+  "stkFilePng": "Transparante PNG",
+  "stkFileSvg": "Bewerkbare SVG",
+  "stkAllColours": "Alle kleuren (7 sets)",
+  "stkFilesHint": "PNG en SVG: één bestand per sticker, in een ZIP. GoodNotes: open de PDF in GoodNotes en selecteer de stickers met de lasso.",
+  "stkBookTitle": "SmartBudget-stickerboek",
+  "stkFilesCount": "{count, plural, =1{1 bestand} other{{count} bestanden}}"
 }

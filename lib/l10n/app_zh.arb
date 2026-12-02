@@ -2164,5 +2164,14 @@
   "stkMile50": "完成一半",
   "stkMile75": "快到了",
   "stkMile100": "目标达成！",
-  "stkPages": "{count, plural, other{{count} 页}}"
+  "stkPages": "{count, plural, other{{count} 页}}",
+  "stkFiles": "文件",
+  "stkFilePdf": "打印用 PDF",
+  "stkFileGoodnotes": "GoodNotes 贴纸本",
+  "stkFilePng": "透明背景 PNG",
+  "stkFileSvg": "可编辑 SVG",
+  "stkAllColours": "全部颜色（7 套）",
+  "stkFilesHint": "PNG 和 SVG：每张贴纸一个文件，打包为 ZIP。GoodNotes：在 GoodNotes 中打开 PDF，用套索工具选取贴纸。",
+  "stkBookTitle": "SmartBudget 贴纸本",
+  "stkFilesCount": "{count, plural, other{{count} 个文件}}"
 }

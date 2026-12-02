@@ -2164,5 +2164,14 @@
   "stkMile50": "半分達成",
   "stkMile75": "あと少し",
   "stkMile100": "目標達成！",
-  "stkPages": "{count, plural, other{{count}ページ}}"
+  "stkPages": "{count, plural, other{{count}ページ}}",
+  "stkFiles": "ファイル",
+  "stkFilePdf": "印刷用PDF",
+  "stkFileGoodnotes": "GoodNotesステッカーブック",
+  "stkFilePng": "透過PNG",
+  "stkFileSvg": "編集できるSVG",
+  "stkAllColours": "全カラー（7セット）",
+  "stkFilesHint": "PNGとSVG：ステッカーごとに1ファイル、ZIPにまとめています。GoodNotes：PDFをGoodNotesで開き、なげなわツールでステッカーを選んでください。",
+  "stkBookTitle": "SmartBudgetステッカーブック",
+  "stkFilesCount": "{count, plural, other{{count}ファイル}}"
 }

@@ -2164,5 +2164,14 @@
   "stkMile50": "Halfpad",
   "stkMile75": "Amper daar",
   "stkMile100": "Doelwit bereik!",
-  "stkPages": "{count, plural, =1{1 bladsy} other{{count} bladsye}}"
+  "stkPages": "{count, plural, =1{1 bladsy} other{{count} bladsye}}",
+  "stkFiles": "Lêers",
+  "stkFilePdf": "PDF om te druk",
+  "stkFileGoodnotes": "GoodNotes-plakkerboek",
+  "stkFilePng": "Deursigtige PNG",
+  "stkFileSvg": "Wysigbare SVG",
+  "stkAllColours": "Alle kleure (7 stelle)",
+  "stkFilesHint": "PNG en SVG: een lêer per plakker, in 'n ZIP. GoodNotes: maak die PDF in GoodNotes oop en kies die plakkers met die lasso.",
+  "stkBookTitle": "SmartBudget-plakkerboek",
+  "stkFilesCount": "{count, plural, =1{1 lêer} other{{count} lêers}}"
 }

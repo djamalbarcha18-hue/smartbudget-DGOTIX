@@ -2164,5 +2164,14 @@
   "stkMile50": "Половина пути",
   "stkMile75": "Почти у цели",
   "stkMile100": "Цель достигнута!",
-  "stkPages": "{count, plural, =1{1 страница} few{{count} страницы} many{{count} страниц} other{{count} страницы}}"
+  "stkPages": "{count, plural, =1{1 страница} few{{count} страницы} many{{count} страниц} other{{count} страницы}}",
+  "stkFiles": "Файлы",
+  "stkFilePdf": "PDF для печати",
+  "stkFileGoodnotes": "Книга стикеров GoodNotes",
+  "stkFilePng": "Прозрачный PNG",
+  "stkFileSvg": "Редактируемый SVG",
+  "stkAllColours": "Все цвета (7 наборов)",
+  "stkFilesHint": "PNG и SVG: по файлу на стикер в ZIP-архиве. GoodNotes: откройте PDF в GoodNotes и выделите стикеры лассо.",
+  "stkBookTitle": "Книга стикеров SmartBudget",
+  "stkFilesCount": "{count, plural, =1{1 файл} few{{count} файла} many{{count} файлов} other{{count} файла}}"
 }

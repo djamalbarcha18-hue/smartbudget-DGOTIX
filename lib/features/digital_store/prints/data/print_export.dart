@@ -17,7 +17,7 @@ import 'package:smartbudget/features/share/domain/share_qr.dart';
 /// network, nothing uploaded) and hands it to the system.
 abstract final class PrintExport {
   static Future<Uint8List> bytes(PrintDesign design, PrintTexts texts,
-      AppLang lang, {String sheetNote = ''}) async {
+      AppLang lang, {String sheetNote = '', bool digital = false}) async {
     final ReportFontSet faces = ReportFonts.forLanguage(lang);
     Future<pw.Font> face(String path) async =>
         pw.Font.ttf(await rootBundle.load(path));
@@ -50,11 +50,23 @@ abstract final class PrintExport {
         qrSvg: ShareQr.svg(AppConfig.appShareUrl),
       ),
       sheetNote: sheetNote,
+      digital: digital,
     );
   }
 
-  static String fileName(PrintDesign d) =>
-      'SmartBudget-Owl-${d.format.name}.pdf';
+  static String fileName(PrintDesign d, {bool digital = false}) =>
+      'SmartBudget-Owl-${digital ? 'sticker-book-goodnotes' : d.format.name}.pdf';
+
+  /// The owl picture and the QR code, for the SVG and PNG files.
+  static Future<Uint8List?> owl() async {
+    try {
+      return (await rootBundle.load(BrandAssets.owlSaver)).buffer.asUint8List();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static String qr() => ShareQr.svg(AppConfig.appShareUrl);
 
   static Future<void> printNow(Uint8List data, PrintDesign d) =>
       Printing.layoutPdf(

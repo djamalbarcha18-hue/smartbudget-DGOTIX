@@ -2164,5 +2164,14 @@
   "stkMile50": "A mitad de camino",
   "stkMile75": "Casi lo logras",
   "stkMile100": "¡Meta cumplida!",
-  "stkPages": "{count, plural, =1{1 página} other{{count} páginas}}"
+  "stkPages": "{count, plural, =1{1 página} other{{count} páginas}}",
+  "stkFiles": "Archivos",
+  "stkFilePdf": "PDF para imprimir",
+  "stkFileGoodnotes": "Libro de pegatinas GoodNotes",
+  "stkFilePng": "PNG transparente",
+  "stkFileSvg": "SVG editable",
+  "stkAllColours": "Todos los colores (7 juegos)",
+  "stkFilesHint": "PNG y SVG: un archivo por pegatina, en un ZIP. GoodNotes: abre el PDF en GoodNotes y selecciona las pegatinas con el lazo.",
+  "stkBookTitle": "Libro de pegatinas SmartBudget",
+  "stkFilesCount": "{count, plural, =1{1 archivo} other{{count} archivos}}"
 }

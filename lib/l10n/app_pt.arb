@@ -2164,5 +2164,14 @@
   "stkMile50": "A meio caminho",
   "stkMile75": "Quase lá",
   "stkMile100": "Meta alcançada!",
-  "stkPages": "{count, plural, =1{1 página} other{{count} páginas}}"
+  "stkPages": "{count, plural, =1{1 página} other{{count} páginas}}",
+  "stkFiles": "Ficheiros",
+  "stkFilePdf": "PDF para imprimir",
+  "stkFileGoodnotes": "Caderno de adesivos GoodNotes",
+  "stkFilePng": "PNG transparente",
+  "stkFileSvg": "SVG editável",
+  "stkAllColours": "Todas as cores (7 conjuntos)",
+  "stkFilesHint": "PNG e SVG: um ficheiro por adesivo, num ZIP. GoodNotes: abra o PDF no GoodNotes e selecione os adesivos com o laço.",
+  "stkBookTitle": "Caderno de adesivos SmartBudget",
+  "stkFilesCount": "{count, plural, =1{1 ficheiro} other{{count} ficheiros}}"
 }
