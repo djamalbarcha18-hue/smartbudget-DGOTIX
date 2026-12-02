@@ -61,27 +61,27 @@ class CellLayout {
   static CellLayout of(JarCellShape s) => switch (s) {
         JarCellShape.jar => const CellLayout(
             number: CellBox(0.08, 0, 0.84, 0.22),
-            amount: CellBox(0.1, 0.3, 0.8, 0.32),
+            amount: CellBox(0.08, 0.3, 0.84, 0.34),
             symbol: CellBox(0.1, 0.6, 0.8, 0.18),
             mark: CellBox(0.3, 0.79, 0.4, 0.15),
             numberOnColour: true,
           ),
         JarCellShape.owl => const CellLayout(
-            number: CellBox(0.3, 0.07, 0.4, 0.14),
-            amount: CellBox(0.12, 0.5, 0.76, 0.24),
-            symbol: CellBox(0.2, 0.73, 0.6, 0.12),
+            number: CellBox(0.22, 0.06, 0.56, 0.2),
+            amount: CellBox(0.1, 0.5, 0.8, 0.26),
+            symbol: CellBox(0.2, 0.75, 0.6, 0.11),
             mark: CellBox(0.35, 0.84, 0.3, 0.12),
             numberOnColour: true,
           ),
         JarCellShape.coin => const CellLayout(
-            number: CellBox(0.3, 0.13, 0.4, 0.15),
-            amount: CellBox(0.16, 0.3, 0.68, 0.28),
+            number: CellBox(0.25, 0.1, 0.5, 0.2),
+            amount: CellBox(0.14, 0.3, 0.72, 0.28),
             symbol: CellBox(0.25, 0.57, 0.5, 0.14),
             mark: CellBox(0.35, 0.71, 0.3, 0.14),
           ),
         JarCellShape.heart => const CellLayout(
-            number: CellBox(0.36, 0.2, 0.28, 0.13),
-            amount: CellBox(0.16, 0.33, 0.68, 0.24),
+            number: CellBox(0.3, 0.17, 0.4, 0.17),
+            amount: CellBox(0.15, 0.34, 0.7, 0.24),
             symbol: CellBox(0.28, 0.56, 0.44, 0.11),
             mark: CellBox(0.38, 0.67, 0.24, 0.12),
           ),
@@ -163,11 +163,11 @@ abstract final class CellArt {
                 stroke: 0.03),
             RRectPiece(0.04, 0.08, 0.92, 0.4, 0.3, InkRole.main),
             // Eyes, pupils and beak.
-            CirclePiece(0.3, 0.32, 0.12, InkRole.white),
-            CirclePiece(0.7, 0.32, 0.12, InkRole.white),
-            CirclePiece(0.32, 0.33, 0.055, InkRole.dark),
-            CirclePiece(0.68, 0.33, 0.055, InkRole.dark),
-            PolyPiece(<double>[0.43, 0.4, 0.57, 0.4, 0.5, 0.5], InkRole.gold),
+            CirclePiece(0.27, 0.35, 0.09, InkRole.white),
+            CirclePiece(0.73, 0.35, 0.09, InkRole.white),
+            CirclePiece(0.28, 0.36, 0.042, InkRole.dark),
+            CirclePiece(0.72, 0.36, 0.042, InkRole.dark),
+            PolyPiece(<double>[0.44, 0.41, 0.56, 0.41, 0.5, 0.48], InkRole.gold),
           ],
         JarCellShape.coin => const <Piece>[
             CirclePiece(0.5, 0.5, 0.48, InkRole.gold),
@@ -256,9 +256,12 @@ abstract final class CellInk {
   static const int coinEdge = 0xFFC99416;
   static const int coinInk = 0xFF3B2412;
 
+  /// [pen]: the card is crossed out with a pen, so the inside of every
+  /// jar is white (a pen mark shows on it, even on the dark template).
   static int of(JarTheme t, InkRole role, JarCellShape shape,
-          {required bool done}) =>
+          {required bool done, bool pen = false}) =>
       switch (role) {
+        InkRole.fill when pen => 0xFFFFFFFF,
         InkRole.main => shape == JarCellShape.coin
             ? (done ? t.onDone : coinEdge)
             : t.jarLid,
@@ -274,12 +277,17 @@ abstract final class CellInk {
       };
 
   /// The amount and currency.
-  static int text(JarTheme t, JarCellShape shape, {required bool done}) =>
-      done ? t.onDone : (shape == JarCellShape.coin ? coinInk : t.ink);
+  static int text(JarTheme t, JarCellShape shape,
+          {required bool done, bool pen = false}) =>
+      done
+          ? t.onDone
+          : (shape == JarCellShape.coin || (pen && t.dark)
+              ? (shape == JarCellShape.coin ? coinInk : 0xFF0B1B3F)
+              : t.ink);
 
   /// The number: on the lid or the owl's head, else like the amount.
   static int number(JarTheme t, JarCellShape shape, {required bool done}) =>
       CellLayout.of(shape).numberOnColour
           ? t.onLid
-          : (done ? t.onDone : t.accent);
+          : (done ? t.onDone : (t.dark ? 0xFF0B1B3F : t.ink));
 }

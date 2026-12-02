@@ -118,6 +118,8 @@ final List<(String, JarCard)> _cards = <(String, JarCard)>[
       count: 100, lang: 'ar', ticked: <int>[0, 1, 2, 3, 10, 11, 42])),
   ('0_blue_ar_1cm', _sample(theme: 'classicBlue', code: 'DZD', units: 10000000,
       count: 100, lang: 'ar', jarMm: 10, goal: JarGoal.car)),
+  ('0_dark_en_pen', _sample(theme: 'premiumDark', code: 'USD', units: 2000,
+      count: 50, lang: 'en', jarMm: 10, goal: JarGoal.travel)),
   ('0_kids_ar_coin', _sample(theme: 'kids', code: 'DZD', units: 20000,
       count: 50, lang: 'ar', jarMm: 10, goal: JarGoal.study)),
   ('0_green_fr_jar', _sample(theme: 'greenGrowth', code: 'EUR', units: 3000,

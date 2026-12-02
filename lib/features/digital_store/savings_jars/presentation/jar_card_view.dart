@@ -154,6 +154,7 @@ class _Page extends StatelessWidget {
                             theme: t,
                             shape: card.cellShape,
                             decor: card.decor,
+                            pen: card.pen,
                             onTap: onJarTap == null ? null : () => onJarTap!(i),
                             onLongPress: onJarLongPress == null
                                 ? null
@@ -515,6 +516,7 @@ class JarTile extends StatelessWidget {
     required this.theme,
     this.shape = JarCellShape.jar,
     this.decor = true,
+    this.pen = false,
     this.onTap,
     this.onLongPress,
   });
@@ -526,6 +528,9 @@ class JarTile extends StatelessWidget {
   final JarTheme theme;
   final JarCellShape shape;
   final bool decor;
+
+  /// Crossed out with a pen: white inside, no small heart in the way.
+  final bool pen;
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
 
@@ -537,7 +542,7 @@ class JarTile extends StatelessWidget {
       final double w =
           box.maxWidth.clamp(0.0, box.maxHeight / JarLayout.jarAspect);
       final double h = w * JarLayout.jarAspect;
-      final Color fg = _c(CellInk.text(t, shape, done: done));
+      final Color fg = _c(CellInk.text(t, shape, done: done, pen: pen));
       Widget at(CellBox b, Widget child) => Positioned(
             left: b.x * w,
             top: b.y * h,
@@ -567,7 +572,7 @@ class JarTile extends StatelessWidget {
                 painter: PiecesPainter(
                     CellArt.body(shape),
                     (InkRole r) =>
-                        _c(CellInk.of(t, r, shape, done: done))),
+                        _c(CellInk.of(t, r, shape, done: done, pen: pen))),
               ),
             ),
             // The glass's shine.
@@ -581,7 +586,8 @@ class JarTile extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: done
                         ? Colors.white.withValues(alpha: 0.35)
-                        : _c(JarTheme.mix(t.jarBorder, t.jarFill, 0.45)),
+                        : _c(JarTheme.mix(
+                            t.jarBorder, pen ? 0xFFFFFFFF : t.jarFill, 0.45)),
                     borderRadius: BorderRadius.circular(w),
                   ),
                 ),
@@ -589,7 +595,7 @@ class JarTile extends StatelessWidget {
             at(
                 lay.number,
                 Center(
-                    child: word('$number', lay.number.h * h * 0.75,
+                    child: word('$number', lay.number.h * h * 0.85,
                         _c(CellInk.number(t, shape, done: done)),
                         ltr: true))),
             at(lay.amount,
@@ -604,7 +610,7 @@ class JarTile extends StatelessWidget {
               Center(
                 child: done
                     ? Icon(Icons.check_rounded, size: lay.mark.h * h, color: fg)
-                    : (decor && t.decor != JarDecor.none)
+                    : (decor && !pen && t.decor != JarDecor.none)
                         ? DecorShape(
                             kind: t.decor,
                             size: lay.mark.h * h * 0.7,

@@ -403,7 +403,8 @@ class _Draw {
     final bool done = card.done.contains(i);
     final JarCellShape shape = card.cellShape;
     final CellLayout lay = CellLayout.of(shape);
-    final PdfColor fg = _c(CellInk.text(t, shape, done: done));
+    final bool pen = card.pen;
+    final PdfColor fg = _c(CellInk.text(t, shape, done: done, pen: pen));
     pw.Widget at(CellBox b, pw.Widget c) => pw.Positioned(
           left: _left(b.x * jw, b.w * jw, jw),
           top: b.y * jh,
@@ -432,7 +433,8 @@ class _Draw {
             left: 0,
             top: 0,
             child: _pieces(CellArt.body(shape), jw, jh,
-                (InkRole role) => _c(CellInk.of(t, role, shape, done: done))),
+                (InkRole role) =>
+                    _c(CellInk.of(t, role, shape, done: done, pen: pen))),
           ),
           if (shape == JarCellShape.jar)
             at(
@@ -441,7 +443,8 @@ class _Draw {
                 decoration: pw.BoxDecoration(
                   color: done
                       ? _c(JarTheme.mix(t.doneFill, 0xFFFFFFFF, 0.35))
-                      : _c(JarTheme.mix(t.jarBorder, t.jarFill, 0.45)),
+                      : _c(JarTheme.mix(
+                          t.jarBorder, pen ? 0xFFFFFFFF : t.jarFill, 0.45)),
                   // A radius over half the box makes PDF curves overshoot.
                   borderRadius: pw.BorderRadius.circular(0.035 * jw),
                 ),
@@ -449,7 +452,7 @@ class _Draw {
             ),
           at(
               lay.number,
-              word('${i + 1}', lay.number.h * jh * 0.75,
+              word('${i + 1}', lay.number.h * jh * 0.85,
                   _c(CellInk.number(t, shape, done: done)),
                   ltr: true)),
           at(lay.amount,
@@ -459,7 +462,8 @@ class _Draw {
           if (done)
             at(lay.mark,
                 pw.Center(child: _tick(lay.mark.h * jh, fg)))
-          else if (card.decor && t.decor != JarDecor.none)
+          // A pen card: nothing small in the way of the pen's cross.
+          else if (card.decor && !pen && t.decor != JarDecor.none)
             at(
                 lay.mark,
                 pw.Center(
