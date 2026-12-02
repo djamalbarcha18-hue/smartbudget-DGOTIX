@@ -696,6 +696,16 @@ class _Draw {
   /// "100,000" would print "000,001" in a single right-to-left text.
   /// [numbers] styles the figures (the title's gold numbers).
   pw.Widget _say(String text, pw.TextStyle style, {pw.TextStyle? numbers}) {
+    // Room above the line: the fonts' tight ascent would let a FittedBox
+    // clip the accent of a capital (French É, Turkish İ).
+    return pw.Padding(
+      padding: pw.EdgeInsets.only(top: (style.fontSize ?? 10) * 0.22),
+      child: _sayLine(text, style, numbers: numbers),
+    );
+  }
+
+  pw.Widget _sayLine(String text, pw.TextStyle style,
+      {pw.TextStyle? numbers}) {
     if (!rtl) {
       if (numbers == null) return pw.Text(text, maxLines: 1, style: style);
       return pw.RichText(
