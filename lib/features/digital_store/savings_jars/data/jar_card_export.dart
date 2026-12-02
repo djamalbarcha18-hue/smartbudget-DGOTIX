@@ -40,12 +40,10 @@ abstract final class JarCardExport {
     }
 
     Uint8List? owl;
-    if (card.mascot) {
-      try {
-        owl = (await rootBundle.load(BrandAssets.owlSaver)).buffer.asUint8List();
-      } catch (_) {
-        // The card is made without the owl rather than not at all.
-      }
+    try {
+      owl = (await rootBundle.load(BrandAssets.owlSaver)).buffer.asUint8List();
+    } catch (_) {
+      // The card is made without the owl rather than not at all.
     }
 
     return JarCardPdf.build(

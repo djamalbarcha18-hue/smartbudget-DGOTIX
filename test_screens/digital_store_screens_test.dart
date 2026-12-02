@@ -1,0 +1,227 @@
+// ignore_for_file: invalid_use_of_visible_for_testing_member
+// Pictures of the Digital Store's savings cards (screen and PDF), for review
+// before "publish". Not part of the normal test run: the Screenshots
+// workflow runs `flutter test test_screens --update-goldens` and uploads the
+// PNGs and the sample PDFs.
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:pdf/widgets.dart' as pw;
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:smartbudget/core/l10n/app_lang.dart';
+import 'package:smartbudget/core/l10n/latin_digits.dart';
+import 'package:smartbudget/core/money/currency.dart';
+import 'package:smartbudget/core/settings/base_currency_controller.dart';
+import 'package:smartbudget/design_system/brand/brand_assets.dart';
+import 'package:smartbudget/design_system/theme/ds_theme.dart';
+import 'package:smartbudget/features/digital_store/savings_jars/data/jar_card_pdf.dart';
+import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_allocator.dart';
+import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_card.dart';
+import 'package:smartbudget/features/digital_store/savings_jars/presentation/jar_card_view.dart';
+import 'package:smartbudget/features/digital_store/savings_jars/presentation/jar_studio_page.dart';
+import 'package:smartbudget/features/reports/data/report_fonts.dart';
+import 'package:smartbudget/features/share/domain/share_qr.dart';
+import 'package:smartbudget/l10n/gen/app_localizations.dart';
+
+class _Dzd extends BaseCurrencyController {
+  @override
+  String build() => 'DZD';
+}
+
+Future<void> _loadFonts() async {
+  final List<dynamic> manifest = json.decode(
+      await rootBundle.loadString('FontManifest.json')) as List<dynamic>;
+  for (final dynamic f in manifest) {
+    final FontLoader loader = FontLoader(f['family'] as String);
+    for (final dynamic a in f['fonts'] as List<dynamic>) {
+      loader.addFont(rootBundle.load(a['asset'] as String));
+    }
+    await loader.load();
+  }
+}
+
+ThemeData _theme(AppLang lang, {bool dark = false}) {
+  final ThemeData t =
+      dark ? DsTheme.dark(lang: lang) : DsTheme.light(lang: lang);
+  return t.copyWith(
+    textTheme: t.textTheme.apply(
+        fontFamily: lang.naskh ? 'SbNaskh' : 'SbTajawal',
+        fontFamilyFallback: <String>['SbTajawal', 'SbInter']),
+  );
+}
+
+Widget _app(Locale locale, Widget home, {bool dark = false}) => MaterialApp(
+      debugShowCheckedModeBanner: false,
+      locale: locale,
+      localizationsDelegates: const <LocalizationsDelegate<Object>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
+      theme: _theme(AppLang.fromCode(locale.languageCode), dark: dark),
+      home: home,
+    );
+
+/// A sample card, with [ticked] jars saved.
+JarCard _sample({
+  required String theme,
+  required String code,
+  required int units,
+  required int count,
+  required String lang,
+  JarSplit split = JarSplit.equal,
+  List<int> ticked = const <int>[],
+  int? accent,
+  bool landscape = false,
+  bool promo = true,
+  String name = '',
+}) {
+  JarCard c = JarCard.create(
+    id: 'jar-$theme-$lang',
+    name: name,
+    currencyCode: code,
+    targetMinor: units * Currencies.byCode(code).minorPerUnit,
+    count: count,
+    split: split,
+    seed: 2026,
+    now: DateTime(2026, 12, 2),
+    themeId: theme,
+  );
+  for (final int i in ticked) {
+    c = c.toggle(i, DateTime(2026, 12, 2));
+  }
+  return c.copyWith(
+      lang: lang,
+      accent: accent,
+      landscape: landscape,
+      promo: promo,
+      owner: lang == 'ar' ? 'سارة' : '',
+      note: lang == 'ar' ? 'سيارة العائلة' : '');
+}
+
+final List<(String, JarCard)> _cards = <(String, JarCard)>[
+  ('1_blue_ar', _sample(theme: 'classicBlue', code: 'DZD', units: 10000000,
+      count: 100, lang: 'ar', ticked: <int>[0, 1, 2, 3, 10, 11, 42])),
+  ('2_pink_ar', _sample(theme: 'pink', code: 'DZD', units: 1000000,
+      count: 50, lang: 'ar', split: JarSplit.varied,
+      ticked: <int>[0, 4, 9, 17, 23])),
+  ('3_dark_en', _sample(theme: 'premiumDark', code: 'USD', units: 1000,
+      count: 25, lang: 'en', ticked: <int>[0, 1, 2])),
+  ('4_dgotix_fr_landscape', _sample(theme: 'dgotix', code: 'EUR', units: 5000,
+      count: 100, lang: 'fr', split: JarSplit.varied, landscape: true,
+      name: 'Vacances d’été')),
+  ('5_kids_es', _sample(theme: 'kids', code: 'GBP', units: 500, count: 25,
+      lang: 'es', ticked: <int>[2, 3])),
+  ('6_green_tr', _sample(theme: 'greenGrowth', code: 'TRY', units: 200000,
+      count: 50, lang: 'tr')),
+  ('7_white_ur_nopromo', _sample(theme: 'minimalWhite', code: 'SAR',
+      units: 100000, count: 100, lang: 'ur', promo: false)),
+  ('8_pink_teal_ar', _sample(theme: 'pink', code: 'AED', units: 50000,
+      count: 100, lang: 'ar', accent: 0xFF0D9488, ticked: <int>[5, 6])),
+];
+
+Future<Uint8List> _pdf(JarCard c) async {
+  final AppLang lang = AppLang.fromCode(c.lang!);
+  final ReportFontSet faces =
+      ReportFonts.forLanguage(lang, currencySymbol: c.currency.symbol);
+  pw.Font open(String p) =>
+      pw.Font.ttf(ByteData.view(File(p).readAsBytesSync().buffer));
+  return JarCardPdf.build(
+    c,
+    jarTextsOf(c, lang),
+    base: open(faces.base),
+    bold: open(faces.bold),
+    fallback: <pw.Font>[for (final String p in faces.fallback) open(p)],
+    art: JarPdfArt(
+      logoSvg: File(BrandAssets.dgotixColored).readAsStringSync(),
+      logoMonoSvg: File(BrandAssets.dgotixMono).readAsStringSync(),
+      owlPng: File(BrandAssets.owlSaver).readAsBytesSync(),
+      qrSvg: c.promo ? ShareQr.svg('https://smartbudget.dgotix.com/') : null,
+    ),
+  );
+}
+
+/// Lets the owl picture and the SVG logos finish loading, then settles.
+Future<void> _settleImages(WidgetTester tester) async {
+  await tester.runAsync(() async {
+    for (final Element e in find.byType(Image).evaluate()) {
+      final Image img = e.widget as Image;
+      await precacheImage(img.image, e);
+    }
+    await Future<void>.delayed(const Duration(milliseconds: 400));
+  });
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  setUpAll(() async {
+    GoogleFonts.config.allowRuntimeFetching = false;
+    LatinDigits.enforce();
+    await _loadFonts();
+  });
+
+  for (final (String name, JarCard card) in _cards) {
+    testWidgets('card $name', (WidgetTester tester) async {
+      final double w = card.landscape ? 1684 : 1190;
+      final double h = card.landscape ? 1190 : 1684;
+      tester.view.physicalSize = Size(w, h);
+      tester.view.devicePixelRatio = 2;
+      addTearDown(tester.view.reset);
+      final AppLang lang = AppLang.fromCode(card.lang!);
+      await tester.pumpWidget(_app(
+          Locale(lang.code),
+          Scaffold(
+            backgroundColor: Colors.white,
+            body: JarCardView(card: card, texts: jarTextsOf(card, lang)),
+          )));
+      await _settleImages(tester);
+      await expectLater(find.byType(JarCardView),
+          matchesGoldenFile('goldens/store_$name.png'));
+
+      // The same card as a PDF, for printing tests.
+      final Uint8List bytes = (await tester.runAsync(() => _pdf(card)))!;
+      await tester.runAsync(() async {
+        final File f = File('test_screens/goldens/store_$name.pdf');
+        await f.parent.create(recursive: true);
+        await f.writeAsBytes(bytes);
+      });
+    });
+  }
+
+  for (final (String code, bool dark) in <(String, bool)>[
+    ('ar', false),
+    ('en', true),
+  ]) {
+    testWidgets('studio $code', (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(1170, 7200);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      final ProviderContainer c = ProviderContainer(overrides: <Override>[
+        baseCurrencyProvider.overrideWith(_Dzd.new),
+      ]);
+      addTearDown(c.dispose);
+      await tester.pumpWidget(UncontrolledProviderScope(
+        container: c,
+        child: _app(
+            Locale(code),
+            const Scaffold(
+                body: SafeArea(child: JarStudioPage(cardId: 'new'))),
+            dark: dark),
+      ));
+      await _settleImages(tester);
+      await expectLater(find.byType(MaterialApp),
+          matchesGoldenFile('goldens/store_studio_$code.png'));
+    });
+  }
+}

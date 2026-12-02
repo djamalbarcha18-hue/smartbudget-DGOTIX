@@ -706,13 +706,6 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
           const SizedBox(height: DsSpacing.sm),
           SwitchListTile.adaptive(
             contentPadding: EdgeInsets.zero,
-            value: card.mascot,
-            title: Text(l.jarShowMascot),
-            onChanged: (bool v) =>
-                _set(card.copyWith(mascot: v, updatedAt: AppClock.now())),
-          ),
-          SwitchListTile.adaptive(
-            contentPadding: EdgeInsets.zero,
             value: card.decor,
             title: Text(l.jarShowDecor),
             onChanged: (bool v) =>

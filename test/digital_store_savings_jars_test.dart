@@ -184,7 +184,6 @@ void main() {
               themeId: 'premiumDark',
               lang: 'fr',
               accent: 0xFF0D9488,
-              mascot: false,
               promo: false,
               owner: 'Djamal',
               note: 'سيارة',
@@ -198,17 +197,15 @@ void main() {
       expect(back.paper, JarPaper.a3);
       expect(back.lang, 'fr');
       expect(back.accent, 0xFF0D9488);
-      expect(back.mascot, isFalse);
       expect(back.decor, isTrue);
       expect(back.promo, isFalse);
       // Cards saved before the options existed read with them on.
       final Map<String, dynamic> old = _card().toJson()
-        ..remove('mascot')
         ..remove('decor')
         ..remove('promo')
         ..remove('lang');
       final JarCard o = JarCard.fromJson(old);
-      expect(<bool>[o.mascot, o.decor, o.promo], <bool>[true, true, true]);
+      expect(<bool>[o.decor, o.promo], <bool>[true, true]);
       expect(o.lang, isNull);
       expect(back.landscape, isTrue);
     });
@@ -277,9 +274,7 @@ void main() {
           logoSvg: File('assets/brand/dgotix-logo.svg').readAsStringSync(),
           logoMonoSvg:
               File('assets/brand/dgotix-logo-mono.svg').readAsStringSync(),
-          owlPng: c.mascot
-              ? File('assets/brand/dgotix-owl-saver.png').readAsBytesSync()
-              : null,
+          owlPng: File('assets/brand/dgotix-owl-saver.png').readAsBytesSync(),
           qrSvg: c.promo ? ShareQr.svg('https://smartbudget.dgotix.com/') : null,
         ),
       );
@@ -314,9 +309,9 @@ void main() {
       }
     });
 
-    test('without owl, decorations and footer', () async {
-      final JarCard c = _card()
-          .copyWith(mascot: false, decor: false, promo: false, landscape: true);
+    test('without decorations and footer (the owl stays)', () async {
+      final JarCard c =
+          _card().copyWith(decor: false, promo: false, landscape: true);
       final Uint8List bytes = await build(c, AppLang.ur);
       expect(String.fromCharCodes(bytes.take(5)), '%PDF-');
     });

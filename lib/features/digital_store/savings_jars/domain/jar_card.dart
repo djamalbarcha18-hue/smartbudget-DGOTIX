@@ -33,7 +33,6 @@ class JarCard {
     this.landscape = false,
     this.lang,
     this.accent,
-    this.mascot = true,
     this.decor = true,
     this.promo = true,
   });
@@ -72,9 +71,6 @@ class JarCard {
 
   /// The user's own colour for the template (ARGB), or null: the template's.
   final int? accent;
-
-  /// The DGOTIX owl on the card.
-  final bool mascot;
 
   /// The template's hearts, sparkles or coins.
   final bool decor;
@@ -175,7 +171,6 @@ class JarCard {
       landscape: landscape,
       lang: lang,
       accent: accent,
-      mascot: mascot,
       decor: decor,
       promo: promo,
       createdAt: createdAt,
@@ -213,7 +208,6 @@ class JarCard {
     String? lang,
     int? accent,
     bool clearAccent = false,
-    bool? mascot,
     bool? decor,
     bool? promo,
     DateTime? updatedAt,
@@ -234,7 +228,6 @@ class JarCard {
         landscape: landscape ?? this.landscape,
         lang: lang ?? this.lang,
         accent: clearAccent ? null : (accent ?? this.accent),
-        mascot: mascot ?? this.mascot,
         decor: decor ?? this.decor,
         promo: promo ?? this.promo,
         createdAt: createdAt,
@@ -257,7 +250,6 @@ class JarCard {
         'landscape': landscape,
         if (lang != null) 'lang': lang,
         if (accent != null) 'accent': accent,
-        'mascot': mascot,
         'decor': decor,
         'promo': promo,
         'createdAt': createdAt.toIso8601String(),
@@ -291,7 +283,6 @@ class JarCard {
       lang: j['lang'] as String?,
       accent: (j['accent'] as num?)?.toInt(),
       // Absent in cards made before these options: on.
-      mascot: j['mascot'] != false,
       decor: j['decor'] != false,
       promo: j['promo'] != false,
       createdAt: created,

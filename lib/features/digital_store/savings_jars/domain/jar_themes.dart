@@ -196,21 +196,23 @@ abstract final class JarThemes {
     decor: JarDecor.coins,
   );
 
+  /// Soft and feminine: blush pages, pastel-pink title and lids, deep
+  /// rose numbers and little hearts.
   static const JarTheme pink = JarTheme(
     id: 'pink',
-    page: 0xFFFFF5F8,
-    pageAlt: 0xFFFFE1EC,
-    header: 0xFFEC5C97,
-    onHeader: 0xFFFFFFFF,
-    highlight: 0xFFFFF1A8,
-    ribbon: 0xFFFFFFFF,
-    onRibbon: 0xFF3D1024,
+    page: 0xFFFFF7FA,
+    pageAlt: 0xFFFDE4EE,
+    header: 0xFFF8B4CF,
+    onHeader: 0xFF2A0B1B,
+    highlight: 0xFFC2185B,
+    ribbon: 0xFFFDE2EC,
+    onRibbon: 0xFF2A0B1B,
     accent: 0xFFE84D8A,
     jarFill: 0xFFFFFFFF,
-    jarBorder: 0xFFF8B4CD,
-    jarLid: 0xFFF59BBF,
+    jarBorder: 0xFFF5B8CF,
+    jarLid: 0xFFF8A5C6,
     onLid: 0xFF3D1024,
-    ink: 0xFF3D1024,
+    ink: 0xFF2A0B1B,
     muted: 0xFF9A6178,
     doneFill: 0xFFE84D8A,
     onDone: 0xFFFFFFFF,

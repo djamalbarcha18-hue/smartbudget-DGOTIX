@@ -50,7 +50,7 @@ class JarCardView extends StatelessWidget {
               child: Directionality(
                 textDirection:
                     texts.rtl ? TextDirection.rtl : TextDirection.ltr,
-                child: DefaultTextStyle(
+                child: DefaultTextStyle.merge(
                   style: TextStyle(color: _c(t.ink)),
                   child: _Page(
                       card: card,
@@ -270,7 +270,7 @@ class _Header extends StatelessWidget {
         ),
       ],
     );
-    if (!card.mascot) return block;
+    // The owl is on every card: the face of DGOTIX.
     return Row(
       children: <Widget>[
         SizedBox(

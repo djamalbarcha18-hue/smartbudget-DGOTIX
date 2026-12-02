@@ -5,7 +5,7 @@ name: Screenshots
 # deploys anything. The PNGs are uploaded as the "screenshots" artifact.
 on:
   push:
-    branches: ["feat/subscriptions-**"]
+    branches: ["feat/subscriptions-**", "feature/digital-store"]
     paths:
       - "lib/**"
       - "test_screens/**"
@@ -40,7 +40,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: screenshots
-          path: test_screens/goldens/*.png
+          path: |
+            test_screens/goldens/*.png
+            test_screens/goldens/*.pdf
           if-no-files-found: error
 
       # The same pictures in the log too (base64 between markers), for a

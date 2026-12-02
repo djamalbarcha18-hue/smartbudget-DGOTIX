@@ -235,7 +235,8 @@ class _Draw {
       ],
     );
     final Uint8List? owl = art.owlPng;
-    if (!card.mascot || owl == null) return block;
+    // The owl is on every card (left out only if its file can't be read).
+    if (owl == null) return block;
     return pw.Row(
       children: <pw.Widget>[
         pw.SizedBox(
