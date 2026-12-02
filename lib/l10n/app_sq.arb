@@ -2101,5 +2101,12 @@
   "jarGoalBusiness": "Biznes",
   "jarGoalEmergency": "Fond emergjence",
   "jarGoalHajj": "Haxh",
-  "jarGoalAdha": "Kurban Bajram"
+  "jarGoalAdha": "Kurban Bajram",
+  "jarStepUse": "Përdorimi",
+  "jarStepMoney": "Shumat",
+  "jarStepLook": "Pamja",
+  "jarStepDetails": "Detajet",
+  "jarStepPrint": "Printimi",
+  "jarNext": "Tjetra",
+  "jarBack": "Mbrapa"
 }

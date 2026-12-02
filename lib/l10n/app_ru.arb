@@ -2101,5 +2101,12 @@
   "jarGoalBusiness": "Бизнес",
   "jarGoalEmergency": "Резервный фонд",
   "jarGoalHajj": "Хадж",
-  "jarGoalAdha": "Курбан-байрам"
+  "jarGoalAdha": "Курбан-байрам",
+  "jarStepUse": "Способ",
+  "jarStepMoney": "Суммы",
+  "jarStepLook": "Вид",
+  "jarStepDetails": "Детали",
+  "jarStepPrint": "Печать",
+  "jarNext": "Далее",
+  "jarBack": "Назад"
 }

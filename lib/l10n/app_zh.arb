@@ -2101,5 +2101,12 @@
   "jarGoalBusiness": "创业",
   "jarGoalEmergency": "应急基金",
   "jarGoalHajj": "朝觐",
-  "jarGoalAdha": "宰牲节"
+  "jarGoalAdha": "宰牲节",
+  "jarStepUse": "用法",
+  "jarStepMoney": "金额",
+  "jarStepLook": "外观",
+  "jarStepDetails": "详情",
+  "jarStepPrint": "打印",
+  "jarNext": "下一步",
+  "jarBack": "上一步"
 }

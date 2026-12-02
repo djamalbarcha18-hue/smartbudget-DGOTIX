@@ -2101,5 +2101,12 @@
   "jarGoalBusiness": "Perniagaan",
   "jarGoalEmergency": "Dana kecemasan",
   "jarGoalHajj": "Haji",
-  "jarGoalAdha": "Korban"
+  "jarGoalAdha": "Korban",
+  "jarStepUse": "Penggunaan",
+  "jarStepMoney": "Jumlah",
+  "jarStepLook": "Rupa",
+  "jarStepDetails": "Butiran",
+  "jarStepPrint": "Cetak",
+  "jarNext": "Seterusnya",
+  "jarBack": "Kembali"
 }

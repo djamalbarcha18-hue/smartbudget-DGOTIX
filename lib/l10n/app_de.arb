@@ -2101,5 +2101,12 @@
   "jarGoalBusiness": "Geschäft",
   "jarGoalEmergency": "Notgroschen",
   "jarGoalHajj": "Hadsch",
-  "jarGoalAdha": "Opferfest"
+  "jarGoalAdha": "Opferfest",
+  "jarStepUse": "Nutzung",
+  "jarStepMoney": "Beträge",
+  "jarStepLook": "Aussehen",
+  "jarStepDetails": "Details",
+  "jarStepPrint": "Druck",
+  "jarNext": "Weiter",
+  "jarBack": "Zurück"
 }

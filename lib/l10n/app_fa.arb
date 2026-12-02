@@ -2101,5 +2101,12 @@
   "jarGoalBusiness": "کسب‌وکار",
   "jarGoalEmergency": "صندوق اضطراری",
   "jarGoalHajj": "حج",
-  "jarGoalAdha": "قربانی"
+  "jarGoalAdha": "قربانی",
+  "jarStepUse": "استفاده",
+  "jarStepMoney": "مبالغ",
+  "jarStepLook": "ظاهر",
+  "jarStepDetails": "جزئیات",
+  "jarStepPrint": "چاپ",
+  "jarNext": "بعدی",
+  "jarBack": "قبلی"
 }

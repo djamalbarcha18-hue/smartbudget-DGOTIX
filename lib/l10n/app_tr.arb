@@ -2101,5 +2101,12 @@
   "jarGoalBusiness": "İş",
   "jarGoalEmergency": "Acil durum fonu",
   "jarGoalHajj": "Hac",
-  "jarGoalAdha": "Kurban"
+  "jarGoalAdha": "Kurban",
+  "jarStepUse": "Kullanım",
+  "jarStepMoney": "Tutarlar",
+  "jarStepLook": "Görünüm",
+  "jarStepDetails": "Ayrıntılar",
+  "jarStepPrint": "Yazdırma",
+  "jarNext": "İleri",
+  "jarBack": "Geri"
 }

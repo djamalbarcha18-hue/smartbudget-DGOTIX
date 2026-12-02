@@ -2101,5 +2101,12 @@
   "jarGoalBusiness": "Negócio",
   "jarGoalEmergency": "Reserva de emergência",
   "jarGoalHajj": "Hajj",
-  "jarGoalAdha": "Eid al-Adha"
+  "jarGoalAdha": "Eid al-Adha",
+  "jarStepUse": "Uso",
+  "jarStepMoney": "Valores",
+  "jarStepLook": "Visual",
+  "jarStepDetails": "Detalhes",
+  "jarStepPrint": "Impressão",
+  "jarNext": "Próximo",
+  "jarBack": "Voltar"
 }

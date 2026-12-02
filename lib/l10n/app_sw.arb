@@ -2101,5 +2101,12 @@
   "jarGoalBusiness": "Biashara",
   "jarGoalEmergency": "Akiba ya dharura",
   "jarGoalHajj": "Hija",
-  "jarGoalAdha": "Eid al-Adha"
+  "jarGoalAdha": "Eid al-Adha",
+  "jarStepUse": "Matumizi",
+  "jarStepMoney": "Kiasi",
+  "jarStepLook": "Mwonekano",
+  "jarStepDetails": "Maelezo",
+  "jarStepPrint": "Chapisha",
+  "jarNext": "Ifuatayo",
+  "jarBack": "Rudi"
 }

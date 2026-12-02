@@ -2101,5 +2101,12 @@
   "jarGoalBusiness": "Kasuwanci",
   "jarGoalEmergency": "Asusun gaggawa",
   "jarGoalHajj": "Hajji",
-  "jarGoalAdha": "Babbar Sallah"
+  "jarGoalAdha": "Babbar Sallah",
+  "jarStepUse": "Amfani",
+  "jarStepMoney": "Kuɗi",
+  "jarStepLook": "Kamanni",
+  "jarStepDetails": "Bayanai",
+  "jarStepPrint": "Bugawa",
+  "jarNext": "Na gaba",
+  "jarBack": "Baya"
 }

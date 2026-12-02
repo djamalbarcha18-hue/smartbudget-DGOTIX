@@ -2300,5 +2300,12 @@
   "jarGoalBusiness": "مشروع",
   "jarGoalEmergency": "صندوق طوارئ",
   "jarGoalHajj": "حج",
-  "jarGoalAdha": "أضحية"
+  "jarGoalAdha": "أضحية",
+  "jarStepUse": "الاستعمال",
+  "jarStepMoney": "المبالغ",
+  "jarStepLook": "الشكل",
+  "jarStepDetails": "التفاصيل",
+  "jarStepPrint": "الطباعة",
+  "jarNext": "التالي",
+  "jarBack": "السابق"
 }

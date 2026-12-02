@@ -2101,5 +2101,12 @@
   "jarGoalBusiness": "व्यवसाय",
   "jarGoalEmergency": "आपात कोष",
   "jarGoalHajj": "हज",
-  "jarGoalAdha": "ईद-उल-अज़हा"
+  "jarGoalAdha": "ईद-उल-अज़हा",
+  "jarStepUse": "उपयोग",
+  "jarStepMoney": "राशि",
+  "jarStepLook": "रूप",
+  "jarStepDetails": "विवरण",
+  "jarStepPrint": "प्रिंट",
+  "jarNext": "आगे",
+  "jarBack": "पीछे"
 }

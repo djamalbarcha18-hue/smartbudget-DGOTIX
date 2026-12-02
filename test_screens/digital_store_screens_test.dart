@@ -292,7 +292,7 @@ void main() {
     ('fr', false),
   ]) {
     testWidgets('studio $code', (WidgetTester tester) async {
-      tester.view.physicalSize = const Size(1170, 7200);
+      tester.view.physicalSize = const Size(1170, 6000);
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
       SharedPreferences.setMockInitialValues(<String, Object>{});
@@ -309,22 +309,26 @@ void main() {
             dark: dark),
       ));
       await _settleImages(tester);
-      await expectLater(find.byType(MaterialApp),
-          matchesGoldenFile('goldens/store_studio_$code.png'));
-
-      // The free mix: three lines of the currency's notes.
-      await tester.tap(find.text(switch (code) {
-        'ar' => 'تشكيلة حرة',
-        'fr' => 'Mélange libre',
-        _ => 'Free mix',
-      }));
-      await tester.pumpAndSettle();
-      for (final String v in <String>['500', '2,000']) {
-        await tester.tap(find.widgetWithText(ChoiceChip, v).first);
-        await tester.pumpAndSettle();
+      final AppLocalizations l = lookupAppLocalizations(Locale(code));
+      // Each step of the wizard, then the free mix.
+      for (int step = 0; step < 5; step++) {
+        await expectLater(find.byType(MaterialApp),
+            matchesGoldenFile('goldens/store_studio_${code}_$step.png'));
+        if (step == 1) {
+          await tester.tap(find.text(l.jarBuildMix));
+          await tester.pumpAndSettle();
+          for (final String v in <String>['500', '2,000']) {
+            await tester.tap(find.widgetWithText(ChoiceChip, v).first);
+            await tester.pumpAndSettle();
+          }
+          await expectLater(find.byType(MaterialApp),
+              matchesGoldenFile('goldens/store_studio_mix_$code.png'));
+        }
+        if (step < 4) {
+          await tester.tap(find.text(l.jarNext));
+          await _settleImages(tester);
+        }
       }
-      await expectLater(find.byType(MaterialApp),
-          matchesGoldenFile('goldens/store_studio_mix_$code.png'));
     });
   }
 }

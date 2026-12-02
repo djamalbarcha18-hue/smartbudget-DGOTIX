@@ -2101,5 +2101,12 @@
   "jarGoalBusiness": "事業",
   "jarGoalEmergency": "緊急資金",
   "jarGoalHajj": "ハッジ",
-  "jarGoalAdha": "犠牲祭"
+  "jarGoalAdha": "犠牲祭",
+  "jarStepUse": "使い方",
+  "jarStepMoney": "金額",
+  "jarStepLook": "デザイン",
+  "jarStepDetails": "詳細",
+  "jarStepPrint": "印刷",
+  "jarNext": "次へ",
+  "jarBack": "戻る"
 }

@@ -2101,5 +2101,12 @@
   "jarGoalBusiness": "사업",
   "jarGoalEmergency": "비상금",
   "jarGoalHajj": "하지",
-  "jarGoalAdha": "이드 알아드하"
+  "jarGoalAdha": "이드 알아드하",
+  "jarStepUse": "사용",
+  "jarStepMoney": "금액",
+  "jarStepLook": "모양",
+  "jarStepDetails": "세부",
+  "jarStepPrint": "인쇄",
+  "jarNext": "다음",
+  "jarBack": "이전"
 }

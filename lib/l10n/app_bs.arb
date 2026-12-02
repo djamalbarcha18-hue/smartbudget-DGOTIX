@@ -2101,5 +2101,12 @@
   "jarGoalBusiness": "Posao",
   "jarGoalEmergency": "Fond za hitne slučajeve",
   "jarGoalHajj": "Hadž",
-  "jarGoalAdha": "Kurban-bajram"
+  "jarGoalAdha": "Kurban-bajram",
+  "jarStepUse": "Upotreba",
+  "jarStepMoney": "Iznosi",
+  "jarStepLook": "Izgled",
+  "jarStepDetails": "Detalji",
+  "jarStepPrint": "Štampa",
+  "jarNext": "Dalje",
+  "jarBack": "Nazad"
 }

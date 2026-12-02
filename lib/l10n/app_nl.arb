@@ -2101,5 +2101,12 @@
   "jarGoalBusiness": "Zaak",
   "jarGoalEmergency": "Noodfonds",
   "jarGoalHajj": "Hadj",
-  "jarGoalAdha": "Offerfeest"
+  "jarGoalAdha": "Offerfeest",
+  "jarStepUse": "Gebruik",
+  "jarStepMoney": "Bedragen",
+  "jarStepLook": "Uiterlijk",
+  "jarStepDetails": "Details",
+  "jarStepPrint": "Printen",
+  "jarNext": "Volgende",
+  "jarBack": "Terug"
 }

@@ -2101,5 +2101,12 @@
   "jarGoalBusiness": "کاروبار",
   "jarGoalEmergency": "ہنگامی فنڈ",
   "jarGoalHajj": "حج",
-  "jarGoalAdha": "قربانی"
+  "jarGoalAdha": "قربانی",
+  "jarStepUse": "استعمال",
+  "jarStepMoney": "رقم",
+  "jarStepLook": "شکل",
+  "jarStepDetails": "تفصیلات",
+  "jarStepPrint": "پرنٹ",
+  "jarNext": "اگلا",
+  "jarBack": "پچھلا"
 }

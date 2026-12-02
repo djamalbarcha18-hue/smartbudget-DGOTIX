@@ -127,6 +127,10 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
   bool _busy = false;
   JarSplitError? _error;
   _Mode _mode = _Mode.design;
+
+  /// The wizard's step (0 use … 4 print); a saved card opens on print.
+  int _step = 0;
+  static const int _lastStep = 4;
   Timer? _saveTimer;
 
   final TextEditingController _name = TextEditingController();
@@ -389,6 +393,7 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
             .firstOrNull;
         if (found != null) {
           _load(found, stored: true);
+          _step = _lastStep;
         } else if (all.hasValue) {
           // Not on this device (deleted, or another account's link).
           WidgetsBinding.instance.addPostFrameCallback(
@@ -457,8 +462,15 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
                 : '${l.jarTapHint} ${l.jarLongPressHint}',
             textAlign: TextAlign.center,
             style: t.bodySmall?.copyWith(color: c.textMuted)),
-        const SizedBox(height: DsSpacing.lg),
-        _ExportPanel(
+      ],
+    );
+
+    return LayoutBuilder(builder: (BuildContext context, BoxConstraints box) {
+      final bool wide = box.maxWidth >= 960;
+      // The wizard: one step of fields (the last one prints), a step bar
+      // above it, Back / Next below, the card beside or under it.
+      final Widget stepFields = _step == _lastStep
+          ? _ExportPanel(
           card: card,
           busy: _busy,
           onPaper: (JarPaper p) => _set(card.copyWith(
@@ -470,19 +482,58 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
               : card.copyWith(jarMm: mm, updatedAt: AppClock.now())),
           onPrint: _previewSheet,
           onShare: () => _export(print: false),
-        ),
-      ],
-    );
-
-    return LayoutBuilder(builder: (BuildContext context, BoxConstraints box) {
-      final bool wide = box.maxWidth >= 960;
+        )
+          : _settings(l, card, _step);
+      final Widget wizard = Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          _StepBar(
+            step: _step,
+            names: <String>[
+              l.jarStepUse,
+              l.jarStepMoney,
+              l.jarStepLook,
+              l.jarStepDetails,
+              l.jarStepPrint,
+            ],
+            onStep: (int i) => setState(() => _step = i),
+          ),
+          const SizedBox(height: DsSpacing.md),
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 180),
+            child: KeyedSubtree(key: ValueKey<int>(_step), child: stepFields),
+          ),
+          const SizedBox(height: DsSpacing.md),
+          Row(
+            children: <Widget>[
+              if (_step > 0)
+                DsButton(
+                  label: l.jarBack,
+                  icon: Icons.arrow_back_rounded,
+                  variant: DsButtonVariant.secondary,
+                  onPressed: () => setState(() => _step--),
+                ),
+              const Spacer(),
+              if (_step < _lastStep)
+                DsButton(
+                  label: l.jarNext,
+                  icon: Icons.arrow_forward_rounded,
+                  // An amount that can't be split stops the way on.
+                  onPressed: _step == 1 && _error != null
+                      ? null
+                      : () => setState(() => _step++),
+                ),
+            ],
+          ),
+        ],
+      );
       final Widget body = _mode == _Mode.track && !card.pen
           ? _Tracker(card: card, onToggle: _toggle, onEdit: _editJar)
           : wide
               ? Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
-                    SizedBox(width: 400, child: _settings(l, card)),
+                    SizedBox(width: 440, child: wizard),
                     const SizedBox(width: DsSpacing.xxl),
                     Expanded(child: preview),
                   ],
@@ -490,7 +541,7 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
               : Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    _settings(l, card),
+                    wizard,
                     const SizedBox(height: DsSpacing.xl),
                     preview,
                   ],
@@ -521,28 +572,6 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
                   ),
                 ),
                 const SizedBox(height: DsSpacing.lg),
-                // How the card is followed: with a pen on paper, or here.
-                Text(l.jarUse,
-                    style: t.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
-                const SizedBox(height: DsSpacing.sm),
-                SegmentedButton<bool>(
-                  segments: <ButtonSegment<bool>>[
-                    ButtonSegment<bool>(
-                        value: true,
-                        icon: const Icon(Icons.edit_note_rounded),
-                        label: Text(l.jarUsePen)),
-                    ButtonSegment<bool>(
-                        value: false,
-                        icon: const Icon(Icons.phone_iphone_rounded),
-                        label: Text(l.jarUseApp)),
-                  ],
-                  selected: <bool>{card.pen},
-                  onSelectionChanged: (Set<bool> v) => _set(
-                      card.copyWith(pen: v.first, updatedAt: AppClock.now())),
-                ),
-                const SizedBox(height: DsSpacing.xs),
-                Text(card.pen ? l.jarUsePenHint : l.jarUseAppHint,
-                    style: t.bodySmall?.copyWith(color: c.textMuted)),
                 if (!card.pen) ...<Widget>[
                   const SizedBox(height: DsSpacing.lg),
                   Align(
@@ -917,7 +946,8 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
     ];
   }
 
-  Widget _settings(AppLocalizations l, JarCard card) {
+  /// The fields of wizard [step] (0 use, 1 money, 2 look, 3 details).
+  Widget _settings(AppLocalizations l, JarCard card, int step) {
     final DsColors c = context.dsColors;
     final TextTheme t = Theme.of(context).textTheme;
     final bool locked = _locked;
@@ -942,6 +972,31 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
+          ...switch (step) {
+            0 => <Widget>[
+          // How the card is followed: with a pen on paper, or here.
+          Text(l.jarUse,
+              style: t.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+          const SizedBox(height: DsSpacing.sm),
+          SegmentedButton<bool>(
+            segments: <ButtonSegment<bool>>[
+              ButtonSegment<bool>(
+                  value: true,
+                  icon: const Icon(Icons.edit_note_rounded),
+                  label: Text(l.jarUsePen)),
+              ButtonSegment<bool>(
+                  value: false,
+                  icon: const Icon(Icons.phone_iphone_rounded),
+                  label: Text(l.jarUseApp)),
+            ],
+            selected: <bool>{card.pen},
+            onSelectionChanged: (Set<bool> v) => _set(
+                card.copyWith(pen: v.first, updatedAt: AppClock.now())),
+          ),
+          const SizedBox(height: DsSpacing.xs),
+          Text(card.pen ? l.jarUsePenHint : l.jarUseAppHint,
+              style: t.bodySmall?.copyWith(color: c.textMuted)),
+          const SizedBox(height: DsSpacing.lg),
           TextField(
             controller: _name,
             maxLength: 40,
@@ -958,6 +1013,8 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
             onChanged: (String v) => _set(
                 card.copyWith(name: v.trim(), updatedAt: AppClock.now())),
           ),
+            ],
+            1 => <Widget>[
           if (locked) ...<Widget>[
             const SizedBox(height: DsSpacing.lg),
             Container(
@@ -987,7 +1044,7 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
-                  label(l.jarCurrency, step: 1),
+                  label(l.jarCurrency),
                   Wrap(
                     spacing: DsSpacing.sm,
                     runSpacing: DsSpacing.sm,
@@ -1028,7 +1085,7 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
                       ),
                     ],
                   ),
-                  label(l.jarBuild, step: 2),
+                  label(l.jarBuild),
                   SegmentedButton<JarBuild>(
                     showSelectedIcon: false,
                     segments: <ButtonSegment<JarBuild>>[
@@ -1147,7 +1204,9 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
               child: Text(errorText,
                   style: t.bodySmall?.copyWith(color: c.expense)),
             ),
-          label(l.jarTheme, step: 3),
+            ],
+            2 => <Widget>[
+          label(l.jarTheme),
           Wrap(
             spacing: DsSpacing.sm,
             runSpacing: DsSpacing.sm,
@@ -1197,6 +1256,40 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
                 ),
             ],
           ),
+          const SizedBox(height: DsSpacing.md),
+          Text(l.jarAccent, style: t.labelLarge),
+          const SizedBox(height: DsSpacing.sm),
+          Wrap(
+            spacing: DsSpacing.sm,
+            runSpacing: DsSpacing.sm,
+            children: <Widget>[
+              _Swatch(
+                colour: Color(JarThemes.byId(card.themeId).header),
+                selected: card.accent == null,
+                tooltip: l.jarAccentAuto,
+                auto: true,
+                onTap: () => _set(card.copyWith(
+                    clearAccent: true, updatedAt: AppClock.now())),
+              ),
+              for (final int a in JarThemes.accents)
+                _Swatch(
+                  colour: Color(a),
+                  selected: card.accent == a,
+                  onTap: () => _set(
+                      card.copyWith(accent: a, updatedAt: AppClock.now())),
+                ),
+            ],
+          ),
+          const SizedBox(height: DsSpacing.sm),
+          SwitchListTile.adaptive(
+            contentPadding: EdgeInsets.zero,
+            value: card.decor,
+            title: Text(l.jarShowDecor),
+            onChanged: (bool v) =>
+                _set(card.copyWith(decor: v, updatedAt: AppClock.now())),
+          ),
+            ],
+            _ => <Widget>[
           label(l.jarGoal),
           Wrap(
             spacing: DsSpacing.sm,
@@ -1241,7 +1334,7 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
                     goalText: v.trim(), updatedAt: AppClock.now())),
               ),
             ),
-          label(l.jarCustomize, step: 4),
+          const SizedBox(height: DsSpacing.lg),
           DropdownButtonFormField<String>(
             initialValue: jarCardLang(card, appLangOf(context)).code,
             decoration: InputDecoration(
@@ -1256,38 +1349,6 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
               if (code == null) return;
               _set(card.copyWith(lang: code, updatedAt: AppClock.now()));
             },
-          ),
-          const SizedBox(height: DsSpacing.md),
-          Text(l.jarAccent, style: t.labelLarge),
-          const SizedBox(height: DsSpacing.sm),
-          Wrap(
-            spacing: DsSpacing.sm,
-            runSpacing: DsSpacing.sm,
-            children: <Widget>[
-              _Swatch(
-                colour: Color(JarThemes.byId(card.themeId).header),
-                selected: card.accent == null,
-                tooltip: l.jarAccentAuto,
-                auto: true,
-                onTap: () => _set(card.copyWith(
-                    clearAccent: true, updatedAt: AppClock.now())),
-              ),
-              for (final int a in JarThemes.accents)
-                _Swatch(
-                  colour: Color(a),
-                  selected: card.accent == a,
-                  onTap: () => _set(
-                      card.copyWith(accent: a, updatedAt: AppClock.now())),
-                ),
-            ],
-          ),
-          const SizedBox(height: DsSpacing.sm),
-          SwitchListTile.adaptive(
-            contentPadding: EdgeInsets.zero,
-            value: card.decor,
-            title: Text(l.jarShowDecor),
-            onChanged: (bool v) =>
-                _set(card.copyWith(decor: v, updatedAt: AppClock.now())),
           ),
           const SizedBox(height: DsSpacing.lg),
           TextField(
@@ -1305,6 +1366,8 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
             onChanged: (String v) =>
                 _set(card.copyWith(note: v.trim(), updatedAt: AppClock.now())),
           ),
+            ],
+          },
         ],
       ),
     );
@@ -1671,3 +1734,65 @@ String jarGoalName(AppLocalizations l, JarGoal g) => switch (g) {
       JarGoal.adha => l.jarGoalAdha,
       JarGoal.other => l.jarGoalOther,
     };
+
+/// The wizard's steps: numbered, the current one highlighted, done ones
+/// ticked; any can be opened.
+class _StepBar extends StatelessWidget {
+  const _StepBar(
+      {required this.step, required this.names, required this.onStep});
+  final int step;
+  final List<String> names;
+  final ValueChanged<int> onStep;
+
+  @override
+  Widget build(BuildContext context) {
+    final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: <Widget>[
+          for (int i = 0; i < names.length; i++) ...<Widget>[
+            if (i > 0)
+              Container(
+                width: 18,
+                height: 2,
+                margin: const EdgeInsets.symmetric(horizontal: 4),
+                color: i <= step ? c.brand : c.border,
+              ),
+            InkWell(
+              borderRadius: DsRadius.brPill,
+              onTap: () => onStep(i),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                    horizontal: DsSpacing.xs, vertical: DsSpacing.xs),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    CircleAvatar(
+                      radius: 12,
+                      backgroundColor: i <= step ? c.brand : c.surfaceMuted,
+                      child: i < step
+                          ? Icon(Icons.check_rounded, size: 15, color: c.onBrand)
+                          : Text('${i + 1}',
+                              style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w800,
+                                  color: i == step ? c.onBrand : c.textMuted)),
+                    ),
+                    if (i == step) ...<Widget>[
+                      const SizedBox(width: 6),
+                      Text(names[i],
+                          style: t.labelLarge?.copyWith(
+                              fontWeight: FontWeight.w800, color: c.brand)),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
