@@ -75,13 +75,13 @@ class StickerSvg {
       case PieceKind.brandOwl:
         _disc(b, w, theme.header);
         _owl(b, w * 0.25, w * 0.14, w * 0.5);
-        _text(b, 'SmartBudget', w / 2, w * 0.78, w * 0.11, theme.onHeader,
-            maxW: w * 0.7, latin: true);
+        _text(b, 'SmartBudget', w / 2, w * 0.78, w * 0.1, theme.onHeader,
+            maxW: w * 0.6, latin: true);
       case PieceKind.brandQr:
         _disc(b, w, 0xFFFFFFFF);
         _qr(b, w * 0.27, w * 0.15, w * 0.46);
-        _text(b, 'SmartBudget', w / 2, w * 0.79, w * 0.1, theme.header,
-            maxW: w * 0.66, latin: true);
+        _text(b, 'SmartBudget', w / 2, w * 0.79, w * 0.1, printStrong(theme),
+            maxW: w * 0.62, latin: true);
       case PieceKind.brandWide:
         _brandWide(b, w, h);
       case PieceKind.goal:
@@ -211,8 +211,13 @@ class StickerSvg {
     final double cx = rtl ? h * 0.12 + tw / 2 : w - h * 0.12 - tw / 2;
     final List<String> lines =
         _split(texts.phrases[i % texts.phrases.length]);
-    final double fs = h * 0.15;
-    double y = lines.length == 1 ? h * 0.48 : h * 0.38;
+    // One size for both lines: the one the longer line needs.
+    double fs = h * 0.15;
+    for (final String l in lines) {
+      final double need = _width(l, fs);
+      if (need > tw) fs = fs * tw / need;
+    }
+    double y = lines.length == 1 ? h * 0.48 : h * 0.5 - fs * 0.62;
     for (final String l in lines) {
       _text(b, l, cx, y, fs, theme.ink, maxW: tw);
       y += fs * 1.25;
@@ -223,7 +228,7 @@ class StickerSvg {
 
   void _milestone(StringBuffer b, int i, double w) {
     final bool done = i == 3;
-    final int ink = done ? theme.onHeader : theme.header;
+    final int ink = done ? theme.onHeader : printStrong(theme);
     _disc(b,
         w,
         done ? theme.header : JarTheme.mix(theme.highlight, 0xFFFFFFFF, 0.8),
@@ -290,7 +295,11 @@ class StickerSvg {
     for (final int r in text.runes) {
       units += r == 0x20
           ? 0.28
-          : (r >= 0x2E80 ? 1.0 : (r >= 0x0600 && r < 0x0700 ? 0.5 : 0.58));
+          : (r >= 0x2E80
+              ? 1.0
+              : (r >= 0x0600 && r < 0x0700
+                  ? 0.5
+                  : (r >= 0x41 && r <= 0x5A ? 0.72 : 0.62)));
     }
     return units * fs;
   }
@@ -310,7 +319,7 @@ class StickerSvg {
       '${stroke == null ? '' : ' stroke="$stroke" stroke-width="${_n(strokeW)}"'}/>';
 
   int _ink(InkRole role) => switch (role) {
-        InkRole.main || InkRole.border => theme.header,
+        InkRole.main || InkRole.border => printStrong(theme),
         InkRole.fill || InkRole.white => 0xFFFFFFFF,
         InkRole.gold => theme.highlight,
         InkRole.dark => 0xFF0F172A,

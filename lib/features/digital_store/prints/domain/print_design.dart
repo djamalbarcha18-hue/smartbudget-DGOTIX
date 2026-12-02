@@ -1,4 +1,17 @@
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_cells.dart';
+import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_themes.dart';
+
+/// The theme's colour for icons and words on a white or pale sticker: the
+/// header colour, or the highlight when the header is too pale to read
+/// (the pink theme).
+int printStrong(JarTheme t) {
+  final int c = t.header;
+  final double lum = (0.299 * ((c >> 16) & 0xFF) +
+          0.587 * ((c >> 8) & 0xFF) +
+          0.114 * (c & 0xFF)) /
+      255;
+  return lum > 0.6 ? t.highlight : c;
+}
 
 /// What the owl prints go on: a sheet of stickers, name labels for
 /// notebooks and books, bookmarks, a mug wrap, a phone back.

@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:pdf/pdf.dart';
 import 'package:printing/printing.dart';
 
@@ -452,6 +451,9 @@ class _PrintsStudioPageState extends State<PrintsStudioPage> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
               _StickerPreview(
+                signature: '${d.kinds.map((StickerKind k) => k.name).join(',')}'
+                    '|${d.stickerMm}|${d.themeId}|${d.islamic}|${lang.code}'
+                    '|${_owl != null}',
                 design: d,
                 svg: StickerSvg(
                   texts: printTextsOf(lang),
@@ -550,37 +552,79 @@ class _PrintsStudioPageState extends State<PrintsStudioPage> {
   }
 }
 
-/// The stickers drawn from the same SVGs as the files, about the size
-/// they print.
-class _StickerPreview extends StatelessWidget {
-  const _StickerPreview({required this.design, required this.svg});
+/// The stickers drawn exactly as the PNG files are (the same SVGs, the same
+/// drawing), about the size they print.
+class _StickerPreview extends StatefulWidget {
+  const _StickerPreview(
+      {required this.design, required this.svg, required this.signature});
   final PrintDesign design;
   final StickerSvg svg;
+
+  /// What the stickers depend on: redrawn only when it changes.
+  final String signature;
+
+  @override
+  State<_StickerPreview> createState() => _StickerPreviewState();
+}
+
+class _StickerPreviewState extends State<_StickerPreview> {
+  /// Logical pixels per millimetre, and the drawing's resolution.
+  static const double _scale = 2.4;
+  static const int _dpi = 160;
+
+  late Future<List<(PrintPiece, Uint8List)>> _images = _draw();
+
+  @override
+  void didUpdateWidget(_StickerPreview old) {
+    super.didUpdateWidget(old);
+    if (old.signature != widget.signature) {
+      _images = _draw();
+    }
+  }
+
+  Future<List<(PrintPiece, Uint8List)>> _draw() async {
+    final List<(PrintPiece, Uint8List)> out = <(PrintPiece, Uint8List)>[];
+    for (final (String _, PrintPiece p) in StickerSvg.pieces(widget.design)) {
+      out.add((
+        p,
+        await PrintFiles.toPng(widget.svg.of(p), p.w, p.h, dpi: _dpi),
+      ));
+    }
+    return out;
+  }
 
   @override
   Widget build(BuildContext context) {
     final DsColors c = context.dsColors;
-    const double scale = 2.4; // logical pixels per millimetre
     return Container(
       padding: const EdgeInsets.all(DsSpacing.lg),
+      constraints: const BoxConstraints(minHeight: 200),
       decoration: BoxDecoration(
         color: c.surfaceMuted,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: c.border),
       ),
-      child: Wrap(
-        spacing: DsSpacing.md,
-        runSpacing: DsSpacing.md,
-        alignment: WrapAlignment.center,
-        children: <Widget>[
-          for (final (String name, PrintPiece p) in StickerSvg.pieces(design))
-            SizedBox(
-              key: ValueKey<String>('sticker-$name'),
-              width: p.w * scale,
-              height: p.h * scale,
-              child: SvgPicture.string(svg.of(p), fit: BoxFit.contain),
-            ),
-        ],
+      child: FutureBuilder<List<(PrintPiece, Uint8List)>>(
+        future: _images,
+        builder: (BuildContext context,
+            AsyncSnapshot<List<(PrintPiece, Uint8List)>> snap) {
+          final List<(PrintPiece, Uint8List)>? all = snap.data;
+          if (all == null) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          return Wrap(
+            spacing: DsSpacing.md,
+            runSpacing: DsSpacing.md,
+            alignment: WrapAlignment.center,
+            children: <Widget>[
+              for (final (PrintPiece p, Uint8List png) in all)
+                Image.memory(png,
+                    width: p.w * _scale,
+                    height: p.h * _scale,
+                    gaplessPlayback: true),
+            ],
+          );
+        },
       ),
     );
   }

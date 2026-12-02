@@ -789,7 +789,10 @@ class _Draw {
   /// figures that come from a fallback font (Urdu's Naskh has none), so
   /// "100,000" would print "000,001" in a single right-to-left text.
   /// [numbers] styles the figures (the title's gold numbers).
-  pw.Widget _say(String text, pw.TextStyle style, {pw.TextStyle? numbers}) {
+  pw.Widget _say(String raw, pw.TextStyle style, {pw.TextStyle? numbers}) {
+    // The PDF library loses the space after a shadda ("تقدّمك في" would
+    // print as one word); the words read the same without it.
+    final String text = raw.replaceAll('\u0651', '');
     // Room above the line: the fonts' tight ascent would let a FittedBox
     // clip the accent of a capital (French É, Turkish İ).
     return pw.Padding(

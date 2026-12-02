@@ -404,7 +404,7 @@ class _Paint {
         else
           _owl(w * 0.4),
         pw.SizedBox(height: w * 0.03),
-        _brandWord(w * 0.1, _c(t.header)),
+        _brandWord(w * 0.1, _c(printStrong(t))),
       ]),
     );
   }
@@ -570,7 +570,7 @@ class _Paint {
   pw.Widget _milestone(int i, double w) {
     final bool done = i == 3;
     final String pct = '${(i + 1) * 25}%';
-    final PdfColor ink = done ? _c(t.onHeader) : _c(t.header);
+    final PdfColor ink = done ? _c(t.onHeader) : _c(printStrong(t));
     return _disc(
       w,
       done ? _c(t.header) : _c(JarTheme.mix(t.highlight, 0xFFFFFFFF, 0.8)),
@@ -968,9 +968,18 @@ class _Paint {
                       style: pw.BorderStyle.dotted),
                 ),
               ),
-              child: value.isEmpty
-                  ? pw.SizedBox(height: (style.fontSize ?? 8) * 1.1)
-                  : _fit(_say(value, style.copyWith(color: _c(t.accent)))),
+              child: pw.SizedBox(
+                height: (style.fontSize ?? 8) * 1.5,
+                child: value.isEmpty
+                    ? null
+                    : pw.FittedBox(
+                        fit: pw.BoxFit.scaleDown,
+                        alignment: rtl
+                            ? pw.Alignment.bottomRight
+                            : pw.Alignment.bottomLeft,
+                        child: _say(
+                            value, style.copyWith(color: _c(t.accent)))),
+              ),
             ),
           ),
         ],
@@ -999,7 +1008,7 @@ class _Paint {
       );
 
   PdfColor _ink(InkRole role) => _c(switch (role) {
-        InkRole.main || InkRole.border => t.header,
+        InkRole.main || InkRole.border => printStrong(t),
         InkRole.fill || InkRole.white => 0xFFFFFFFF,
         InkRole.gold => t.highlight,
         InkRole.dark => 0xFF0F172A,
@@ -1073,7 +1082,10 @@ class _Paint {
 
   /// One line; right to left, a row of pieces each in its own direction
   /// (the PDF library reverses Latin from a fallback font in RTL text).
-  pw.Widget _say(String text, pw.TextStyle style) {
+  pw.Widget _say(String raw, pw.TextStyle style) {
+    // The PDF library loses the space after a shadda ("ادّخر اليوم" would
+    // print as one word); the words read the same without it.
+    final String text = raw.replaceAll('\u0651', '');
     final pw.Widget line;
     if (!rtl) {
       line = pw.Text(text, maxLines: 1, style: style);
