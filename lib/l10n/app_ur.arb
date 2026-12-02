@@ -2050,5 +2050,16 @@
   "jarShowDecor": "سجاوٹ (دل، ستارے…)",
   "jarShowPromo": "SmartBudget فوٹر اور QR کوڈ",
   "jarCustomize": "اپنی مرضی کے مطابق",
-  "jarNameHint": "خودکار عنوان کے لیے خالی چھوڑیں۔"
+  "jarNameHint": "خودکار عنوان کے لیے خالی چھوڑیں۔",
+  "jarBuild": "گلک کیسے بنائیں",
+  "jarBuildTarget": "ہدف سے",
+  "jarBuildPerJar": "ایک جیسی رقم",
+  "jarBuildMix": "اپنی مرضی کا مجموعہ",
+  "jarJarValue": "ہر گلک کی رقم",
+  "jarAddValue": "رقم شامل کریں",
+  "jarOrder": "کارڈ پر ترتیب",
+  "jarOrderAsc": "چھوٹی سے بڑی",
+  "jarOrderMixed": "ملی جلی",
+  "jarEditJar": "گلک {number} کی رقم",
+  "jarLongPressHint": "رقم بدلنے کے لیے گلک کو دیر تک دبائیں۔"
 }

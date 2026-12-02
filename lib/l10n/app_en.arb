@@ -2398,5 +2398,17 @@
   "jarShowDecor": "Decorations (hearts, sparkles…)",
   "jarShowPromo": "SmartBudget footer and QR code",
   "jarCustomize": "Customize",
-  "jarNameHint": "Leave empty for an automatic title."
+  "jarNameHint": "Leave empty for an automatic title.",
+  "jarBuild": "How to build the jars",
+  "jarBuildTarget": "From the target",
+  "jarBuildPerJar": "Same value",
+  "jarBuildMix": "Free mix",
+  "jarJarValue": "Value of each jar",
+  "jarAddValue": "Add a value",
+  "jarOrder": "Order on the card",
+  "jarOrderAsc": "Smallest first",
+  "jarOrderMixed": "Mixed",
+  "jarEditJar": "Amount in jar {number}",
+  "@jarEditJar": {"placeholders": {"number": {"type": "int"}}},
+  "jarLongPressHint": "Long-press a jar to change its amount."
 }

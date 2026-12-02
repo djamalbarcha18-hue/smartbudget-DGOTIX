@@ -2050,5 +2050,16 @@
   "jarShowDecor": "Decoração (corações, brilhos…)",
   "jarShowPromo": "Rodapé SmartBudget e código QR",
   "jarCustomize": "Personalizar",
-  "jarNameHint": "Deixe vazio para um título automático."
+  "jarNameHint": "Deixe vazio para um título automático.",
+  "jarBuild": "Como criar os cofrinhos",
+  "jarBuildTarget": "A partir da meta",
+  "jarBuildPerJar": "Mesmo valor",
+  "jarBuildMix": "Mistura livre",
+  "jarJarValue": "Valor de cada cofrinho",
+  "jarAddValue": "Adicionar um valor",
+  "jarOrder": "Ordem no cartão",
+  "jarOrderAsc": "Do menor ao maior",
+  "jarOrderMixed": "Misturado",
+  "jarEditJar": "Valor do cofrinho {number}",
+  "jarLongPressHint": "Mantenha pressionado um cofrinho para mudar o valor."
 }

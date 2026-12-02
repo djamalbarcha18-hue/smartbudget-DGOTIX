@@ -2050,5 +2050,16 @@
   "jarShowDecor": "Hiasan (hati, kilauan…)",
   "jarShowPromo": "Pengaki SmartBudget dan kod QR",
   "jarCustomize": "Sesuaikan",
-  "jarNameHint": "Biarkan kosong untuk tajuk automatik."
+  "jarNameHint": "Biarkan kosong untuk tajuk automatik.",
+  "jarBuild": "Cara membina tabung",
+  "jarBuildTarget": "Daripada sasaran",
+  "jarBuildPerJar": "Nilai sama",
+  "jarBuildMix": "Campuran bebas",
+  "jarJarValue": "Nilai setiap tabung",
+  "jarAddValue": "Tambah nilai",
+  "jarOrder": "Susunan pada kad",
+  "jarOrderAsc": "Terkecil dahulu",
+  "jarOrderMixed": "Bercampur",
+  "jarEditJar": "Jumlah tabung {number}",
+  "jarLongPressHint": "Tekan lama tabung untuk menukar jumlahnya."
 }

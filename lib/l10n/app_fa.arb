@@ -2050,5 +2050,16 @@
   "jarShowDecor": "تزئینات (قلب، ستاره…)",
   "jarShowPromo": "پانویس SmartBudget و کد QR",
   "jarCustomize": "سفارشی‌سازی",
-  "jarNameHint": "برای عنوان خودکار خالی بگذارید."
+  "jarNameHint": "برای عنوان خودکار خالی بگذارید.",
+  "jarBuild": "نحوه ساخت قلک‌ها",
+  "jarBuildTarget": "از هدف",
+  "jarBuildPerJar": "مبلغ یکسان",
+  "jarBuildMix": "ترکیب آزاد",
+  "jarJarValue": "مبلغ هر قلک",
+  "jarAddValue": "افزودن مبلغ",
+  "jarOrder": "ترتیب روی کارت",
+  "jarOrderAsc": "از کوچک به بزرگ",
+  "jarOrderMixed": "درهم",
+  "jarEditJar": "مبلغ قلک {number}",
+  "jarLongPressHint": "برای تغییر مبلغ، قلک را نگه دارید."
 }

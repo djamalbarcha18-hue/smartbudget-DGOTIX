@@ -2050,5 +2050,16 @@
   "jarShowDecor": "सजावट (दिल, सितारे…)",
   "jarShowPromo": "SmartBudget फ़ुटर और QR कोड",
   "jarCustomize": "कस्टमाइज़ करें",
-  "jarNameHint": "स्वचालित शीर्षक के लिए खाली छोड़ें।"
+  "jarNameHint": "स्वचालित शीर्षक के लिए खाली छोड़ें।",
+  "jarBuild": "गुल्लक कैसे बनाएं",
+  "jarBuildTarget": "लक्ष्य से",
+  "jarBuildPerJar": "एक जैसी राशि",
+  "jarBuildMix": "अपना मिश्रण",
+  "jarJarValue": "हर गुल्लक की राशि",
+  "jarAddValue": "राशि जोड़ें",
+  "jarOrder": "कार्ड पर क्रम",
+  "jarOrderAsc": "छोटे से बड़ा",
+  "jarOrderMixed": "मिला-जुला",
+  "jarEditJar": "गुल्लक {number} की राशि",
+  "jarLongPressHint": "राशि बदलने के लिए गुल्लक को दबाकर रखें।"
 }

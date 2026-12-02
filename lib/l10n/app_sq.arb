@@ -2050,5 +2050,16 @@
   "jarShowDecor": "Zbukurime (zemra, yje…)",
   "jarShowPromo": "Fundfaqja SmartBudget dhe kodi QR",
   "jarCustomize": "Personalizo",
-  "jarNameHint": "Lëre bosh për titull automatik."
+  "jarNameHint": "Lëre bosh për titull automatik.",
+  "jarBuild": "Si të krijohen kumbarat",
+  "jarBuildTarget": "Nga objektivi",
+  "jarBuildPerJar": "E njëjta vlerë",
+  "jarBuildMix": "Përzierje e lirë",
+  "jarJarValue": "Vlera e çdo kumbare",
+  "jarAddValue": "Shto një vlerë",
+  "jarOrder": "Renditja në kartë",
+  "jarOrderAsc": "Nga më e vogla",
+  "jarOrderMixed": "E përzier",
+  "jarEditJar": "Shuma e kumbarës {number}",
+  "jarLongPressHint": "Mbaj shtypur një kumbara për të ndryshuar shumën."
 }

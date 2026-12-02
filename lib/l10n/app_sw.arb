@@ -2050,5 +2050,16 @@
   "jarShowDecor": "Mapambo (mioyo, nyota…)",
   "jarShowPromo": "Sehemu ya chini ya SmartBudget na msimbo wa QR",
   "jarCustomize": "Badilisha",
-  "jarNameHint": "Acha tupu kwa kichwa cha kiotomatiki."
+  "jarNameHint": "Acha tupu kwa kichwa cha kiotomatiki.",
+  "jarBuild": "Jinsi ya kuunda vibubu",
+  "jarBuildTarget": "Kutoka kwa lengo",
+  "jarBuildPerJar": "Thamani sawa",
+  "jarBuildMix": "Mchanganyiko huru",
+  "jarJarValue": "Thamani ya kila kibubu",
+  "jarAddValue": "Ongeza thamani",
+  "jarOrder": "Mpangilio kwenye kadi",
+  "jarOrderAsc": "Ndogo kwanza",
+  "jarOrderMixed": "Mchanganyiko",
+  "jarEditJar": "Kiasi cha kibubu {number}",
+  "jarLongPressHint": "Bonyeza kibubu kwa muda kubadilisha kiasi."
 }

@@ -2050,5 +2050,16 @@
   "jarShowDecor": "Dekoration (Herzen, Funken…)",
   "jarShowPromo": "SmartBudget-Fußzeile und QR-Code",
   "jarCustomize": "Anpassen",
-  "jarNameHint": "Leer lassen für einen automatischen Titel."
+  "jarNameHint": "Leer lassen für einen automatischen Titel.",
+  "jarBuild": "So entstehen die Spardosen",
+  "jarBuildTarget": "Aus dem Ziel",
+  "jarBuildPerJar": "Gleicher Betrag",
+  "jarBuildMix": "Freie Mischung",
+  "jarJarValue": "Betrag je Spardose",
+  "jarAddValue": "Betrag hinzufügen",
+  "jarOrder": "Reihenfolge auf der Karte",
+  "jarOrderAsc": "Kleinste zuerst",
+  "jarOrderMixed": "Gemischt",
+  "jarEditJar": "Betrag in Spardose {number}",
+  "jarLongPressHint": "Lange auf eine Spardose drücken, um den Betrag zu ändern."
 }

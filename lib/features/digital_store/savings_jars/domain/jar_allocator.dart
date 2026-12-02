@@ -167,7 +167,7 @@ abstract final class JarAllocator {
     }
     jars[largest] += target - _sum(jars);
 
-    _shuffle(jars, seed);
+    shuffle(jars, seed);
     return jars;
   }
 
@@ -175,7 +175,7 @@ abstract final class JarAllocator {
 
   /// A small, stable shuffle (the same on every device and every version):
   /// Fisher–Yates driven by a 31-bit LCG.
-  static void _shuffle(List<int> xs, int seed) {
+  static void shuffle(List<int> xs, int seed) {
     int s = (seed & 0x7fffffff) | 1;
     for (int i = xs.length - 1; i > 0; i--) {
       s = (s * 1103515245 + 12345) & 0x7fffffff;
@@ -184,5 +184,91 @@ abstract final class JarAllocator {
       xs[i] = xs[j];
       xs[j] = t;
     }
+  }
+}
+
+/// How a card's jars are built.
+enum JarBuild {
+  /// A target split into a number of jars ([JarSplit]).
+  fromTarget,
+
+  /// The same value in every jar; the target is what they add up to.
+  perJar,
+
+  /// The user's own mix: "20 jars of 1,000 + 10 of 2,000…".
+  mix,
+}
+
+/// The order of a mix's jars on the card.
+enum JarOrder { ascending, mixed }
+
+/// [count] jars of [valueMinor] each.
+class JarGroup {
+  const JarGroup(this.valueMinor, this.count);
+
+  final int valueMinor;
+  final int count;
+
+  int get totalMinor => valueMinor * count;
+
+  JarGroup copyWith({int? valueMinor, int? count}) =>
+      JarGroup(valueMinor ?? this.valueMinor, count ?? this.count);
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'v': valueMinor,
+        'n': count,
+      };
+
+  static JarGroup? fromJson(Object? j) {
+    if (j is! Map) return null;
+    final Object? v = j['v'];
+    final Object? n = j['n'];
+    if (v is! num || n is! num) return null;
+    return JarGroup(v.toInt(), n.toInt());
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is JarGroup &&
+      other.valueMinor == valueMinor &&
+      other.count == count;
+
+  @override
+  int get hashCode => Object.hash(valueMinor, count);
+}
+
+/// Jars from values the user chose ([JarBuild.perJar] and [JarBuild.mix]).
+abstract final class JarGroups {
+  static int countOf(List<JarGroup> groups) =>
+      groups.fold<int>(0, (int a, JarGroup g) => a + g.count);
+
+  static int totalOf(List<JarGroup> groups) =>
+      groups.fold<int>(0, (int a, JarGroup g) => a + g.totalMinor);
+
+  /// Why [groups] can't make a card, or null.
+  static JarSplitError? check(List<JarGroup> groups) {
+    if (groups.isEmpty ||
+        groups.any((JarGroup g) => g.valueMinor <= 0 || g.count < 0)) {
+      return JarSplitError.noTarget;
+    }
+    final int n = countOf(groups);
+    if (n < JarAllocator.minCount || n > JarAllocator.maxCount) {
+      return JarSplitError.badCount;
+    }
+    return null;
+  }
+
+  /// The jars, smallest first or mixed (the same [seed] gives the same
+  /// order). Throws [JarSplitException].
+  static List<int> jars(List<JarGroup> groups,
+      {JarOrder order = JarOrder.ascending, int seed = 1}) {
+    final JarSplitError? error = check(groups);
+    if (error != null) throw JarSplitException(error);
+    final List<int> out = <int>[
+      for (final JarGroup g in groups)
+        for (int i = 0; i < g.count; i++) g.valueMinor,
+    ]..sort();
+    if (order == JarOrder.mixed) JarAllocator.shuffle(out, seed);
+    return out;
   }
 }

@@ -2050,5 +2050,16 @@
   "jarShowDecor": "Süsler (kalpler, yıldızlar…)",
   "jarShowPromo": "SmartBudget alt bilgisi ve QR kodu",
   "jarCustomize": "Özelleştir",
-  "jarNameHint": "Otomatik başlık için boş bırak."
+  "jarNameHint": "Otomatik başlık için boş bırak.",
+  "jarBuild": "Kumbaralar nasıl oluşturulsun",
+  "jarBuildTarget": "Hedeften",
+  "jarBuildPerJar": "Aynı tutar",
+  "jarBuildMix": "Serbest karışım",
+  "jarJarValue": "Her kumbaranın tutarı",
+  "jarAddValue": "Tutar ekle",
+  "jarOrder": "Karttaki sıra",
+  "jarOrderAsc": "Küçükten büyüğe",
+  "jarOrderMixed": "Karışık",
+  "jarEditJar": "{number}. kumbaranın tutarı",
+  "jarLongPressHint": "Tutarı değiştirmek için kumbaraya uzun bas."
 }

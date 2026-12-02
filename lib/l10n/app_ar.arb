@@ -2249,5 +2249,16 @@
   "jarShowDecor": "الزخارف (قلوب، نجوم…)",
   "jarShowPromo": "تذييل SmartBudget ورمز QR",
   "jarCustomize": "التخصيص",
-  "jarNameHint": "اتركه فارغًا لعنوان تلقائي."
+  "jarNameHint": "اتركه فارغًا لعنوان تلقائي.",
+  "jarBuild": "طريقة بناء الحصالات",
+  "jarBuildTarget": "من الهدف",
+  "jarBuildPerJar": "قيمة ثابتة",
+  "jarBuildMix": "تشكيلة حرة",
+  "jarJarValue": "قيمة كل حصالة",
+  "jarAddValue": "أضف قيمة",
+  "jarOrder": "ترتيبها على البطاقة",
+  "jarOrderAsc": "من الأصغر للأكبر",
+  "jarOrderMixed": "مخلوطة",
+  "jarEditJar": "مبلغ الحصالة {number}",
+  "jarLongPressHint": "اضغط مطوّلًا على حصالة لتغيير مبلغها."
 }

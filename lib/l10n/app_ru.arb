@@ -2050,5 +2050,16 @@
   "jarShowDecor": "Украшения (сердечки, звёздочки…)",
   "jarShowPromo": "Подвал SmartBudget и QR-код",
   "jarCustomize": "Настроить",
-  "jarNameHint": "Оставьте пустым для автоматического названия."
+  "jarNameHint": "Оставьте пустым для автоматического названия.",
+  "jarBuild": "Как создать копилки",
+  "jarBuildTarget": "Из цели",
+  "jarBuildPerJar": "Одинаковая сумма",
+  "jarBuildMix": "Свой набор",
+  "jarJarValue": "Сумма каждой копилки",
+  "jarAddValue": "Добавить сумму",
+  "jarOrder": "Порядок на карточке",
+  "jarOrderAsc": "От меньшей к большей",
+  "jarOrderMixed": "Вперемешку",
+  "jarEditJar": "Сумма копилки {number}",
+  "jarLongPressHint": "Нажмите и удерживайте копилку, чтобы изменить сумму."
 }

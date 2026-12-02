@@ -2050,5 +2050,16 @@
   "jarShowDecor": "装饰（爱心、星光…）",
   "jarShowPromo": "SmartBudget 页脚和二维码",
   "jarCustomize": "自定义",
-  "jarNameHint": "留空将自动生成标题。"
+  "jarNameHint": "留空将自动生成标题。",
+  "jarBuild": "如何生成储蓄罐",
+  "jarBuildTarget": "按目标",
+  "jarBuildPerJar": "相同金额",
+  "jarBuildMix": "自由组合",
+  "jarJarValue": "每罐金额",
+  "jarAddValue": "添加金额",
+  "jarOrder": "卡片上的顺序",
+  "jarOrderAsc": "从小到大",
+  "jarOrderMixed": "打乱",
+  "jarEditJar": "第 {number} 罐金额",
+  "jarLongPressHint": "长按储蓄罐可修改金额。"
 }

@@ -2050,5 +2050,16 @@
   "jarShowDecor": "Ado (zukata, taurari…)",
   "jarShowPromo": "Ƙasan SmartBudget da lambar QR",
   "jarCustomize": "Keɓancewa",
-  "jarNameHint": "Bar shi babu komai don take na atomatik."
+  "jarNameHint": "Bar shi babu komai don take na atomatik.",
+  "jarBuild": "Yadda za a gina asusu",
+  "jarBuildTarget": "Daga buri",
+  "jarBuildPerJar": "Daidai kuɗi",
+  "jarBuildMix": "Haɗi na kyauta",
+  "jarJarValue": "Kuɗin kowane asusu",
+  "jarAddValue": "Ƙara kuɗi",
+  "jarOrder": "Tsari a kati",
+  "jarOrderAsc": "Ƙarami da farko",
+  "jarOrderMixed": "A gauraye",
+  "jarEditJar": "Kuɗin asusu na {number}",
+  "jarLongPressHint": "Danna asusu na tsawon lokaci don canza kuɗinsa."
 }

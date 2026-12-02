@@ -2050,5 +2050,16 @@
   "jarShowDecor": "Versierings (hartjies, sterretjies…)",
   "jarShowPromo": "SmartBudget-voetskrif en QR-kode",
   "jarCustomize": "Pas aan",
-  "jarNameHint": "Los leeg vir 'n outomatiese titel."
+  "jarNameHint": "Los leeg vir 'n outomatiese titel.",
+  "jarBuild": "Hoe om die spaarpotte te maak",
+  "jarBuildTarget": "Uit die doel",
+  "jarBuildPerJar": "Dieselfde bedrag",
+  "jarBuildMix": "Vrye mengsel",
+  "jarJarValue": "Bedrag per spaarpot",
+  "jarAddValue": "Voeg 'n bedrag by",
+  "jarOrder": "Volgorde op die kaart",
+  "jarOrderAsc": "Kleinste eerste",
+  "jarOrderMixed": "Gemeng",
+  "jarEditJar": "Bedrag in spaarpot {number}",
+  "jarLongPressHint": "Hou 'n spaarpot ingedruk om die bedrag te verander."
 }

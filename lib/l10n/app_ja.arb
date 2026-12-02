@@ -2050,5 +2050,16 @@
   "jarShowDecor": "飾り（ハート、きらめき…）",
   "jarShowPromo": "SmartBudgetのフッターとQRコード",
   "jarCustomize": "カスタマイズ",
-  "jarNameHint": "空欄で自動タイトルになります。"
+  "jarNameHint": "空欄で自動タイトルになります。",
+  "jarBuild": "貯金びんの作り方",
+  "jarBuildTarget": "目標から",
+  "jarBuildPerJar": "同じ金額",
+  "jarBuildMix": "自由な組み合わせ",
+  "jarJarValue": "1個あたりの金額",
+  "jarAddValue": "金額を追加",
+  "jarOrder": "カード上の並び",
+  "jarOrderAsc": "小さい順",
+  "jarOrderMixed": "ランダム",
+  "jarEditJar": "{number}番の金額",
+  "jarLongPressHint": "びんを長押しすると金額を変更できます。"
 }

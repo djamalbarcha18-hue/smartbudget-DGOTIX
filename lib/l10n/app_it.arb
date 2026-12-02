@@ -2050,5 +2050,16 @@
   "jarShowDecor": "Decorazioni (cuori, stelline…)",
   "jarShowPromo": "Piè di pagina SmartBudget e codice QR",
   "jarCustomize": "Personalizza",
-  "jarNameHint": "Lascia vuoto per un titolo automatico."
+  "jarNameHint": "Lascia vuoto per un titolo automatico.",
+  "jarBuild": "Come creare i salvadanai",
+  "jarBuildTarget": "Dall'obiettivo",
+  "jarBuildPerJar": "Stesso valore",
+  "jarBuildMix": "Mix libero",
+  "jarJarValue": "Valore di ogni salvadanaio",
+  "jarAddValue": "Aggiungi un valore",
+  "jarOrder": "Ordine sulla scheda",
+  "jarOrderAsc": "Dal più piccolo",
+  "jarOrderMixed": "Misto",
+  "jarEditJar": "Importo del salvadanaio {number}",
+  "jarLongPressHint": "Tieni premuto un salvadanaio per cambiarne l'importo."
 }

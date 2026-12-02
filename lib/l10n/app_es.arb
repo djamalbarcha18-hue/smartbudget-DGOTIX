@@ -2050,5 +2050,16 @@
   "jarShowDecor": "Decoración (corazones, destellos…)",
   "jarShowPromo": "Pie de SmartBudget y código QR",
   "jarCustomize": "Personalizar",
-  "jarNameHint": "Déjalo vacío para un título automático."
+  "jarNameHint": "Déjalo vacío para un título automático.",
+  "jarBuild": "Cómo crear las huchas",
+  "jarBuildTarget": "Desde la meta",
+  "jarBuildPerJar": "Mismo valor",
+  "jarBuildMix": "Mezcla libre",
+  "jarJarValue": "Valor de cada hucha",
+  "jarAddValue": "Añadir un valor",
+  "jarOrder": "Orden en la tarjeta",
+  "jarOrderAsc": "De menor a mayor",
+  "jarOrderMixed": "Mezclado",
+  "jarEditJar": "Importe de la hucha {number}",
+  "jarLongPressHint": "Mantén pulsada una hucha para cambiar su importe."
 }

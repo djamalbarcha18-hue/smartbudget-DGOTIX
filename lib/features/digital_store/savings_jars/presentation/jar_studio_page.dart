@@ -24,6 +24,7 @@ import 'package:smartbudget/features/digital_store/savings_jars/application/jar_
 import 'package:smartbudget/features/digital_store/savings_jars/data/jar_card_export.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_allocator.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_card.dart';
+import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_denominations.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_layout.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_texts.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_themes.dart';
@@ -343,9 +344,13 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
     final Widget preview = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        JarCardView(card: card, texts: texts, onJarTap: _toggle),
+        JarCardView(
+            card: card,
+            texts: texts,
+            onJarTap: _toggle,
+            onJarLongPress: _editJar),
         const SizedBox(height: DsSpacing.sm),
-        Text(l.jarTapHint,
+        Text('${l.jarTapHint} ${l.jarLongPressHint}',
             textAlign: TextAlign.center,
             style: t.bodySmall?.copyWith(color: c.textMuted)),
         const SizedBox(height: DsSpacing.lg),
@@ -365,7 +370,7 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
     return LayoutBuilder(builder: (BuildContext context, BoxConstraints box) {
       final bool wide = box.maxWidth >= 960;
       final Widget body = _mode == _Mode.track
-          ? _Tracker(card: card, onToggle: _toggle)
+          ? _Tracker(card: card, onToggle: _toggle, onEdit: _editJar)
           : wide
               ? Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -425,12 +430,10 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
     });
   }
 
-  Widget _settings(AppLocalizations l, JarCard card) {
+  Widget _label(String text, {int? step}) {
     final DsColors c = context.dsColors;
     final TextTheme t = Theme.of(context).textTheme;
-    final bool locked = _locked;
-
-    Widget label(String text, {int? step}) => Padding(
+    return Padding(
           padding: const EdgeInsets.only(top: DsSpacing.lg, bottom: DsSpacing.sm),
           child: Row(
             children: <Widget>[
@@ -451,6 +454,341 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
             ],
           ),
         );
+  }
+
+  /// A value of [code] near [averageMinor] from its usual notes and coins,
+  /// for a first "same value in every jar".
+  int _suggestedValue(String code, int averageMinor) {
+    final int per = Currencies.byCode(code).minorPerUnit;
+    final List<int> d = JarDenominations.of(code);
+    int pick = d.first;
+    for (final int v in d) {
+      if (v * per <= averageMinor) pick = v;
+    }
+    return pick * per;
+  }
+
+  /// Builds the jars from the user's own values; an impossible set shows
+  /// why and keeps the last valid card.
+  void _regroup({
+    JarBuild? build,
+    List<JarGroup>? groups,
+    JarOrder? order,
+    String? currency,
+    int? seed,
+  }) {
+    final JarCard c = _card!;
+    try {
+      final JarCard next = c.regroup(
+        build: build ?? c.build,
+        groups: groups ?? c.groups,
+        order: order,
+        currencyCode: currency,
+        seed: seed,
+        now: AppClock.now(),
+      );
+      _error = null;
+      _set(next);
+    } on JarSplitException catch (e) {
+      setState(() => _error = e.error);
+    }
+  }
+
+  void _changeCurrency(String code) {
+    final JarCard c = _card!;
+    if (c.build == JarBuild.fromTarget) {
+      _resplit(currency: code, target: _typedTarget(code) ?? c.targetIn(code));
+      return;
+    }
+    // The same numbers in the new currency (only decimals can differ).
+    _regroup(currency: code, groups: <JarGroup>[
+      for (final JarGroup g in c.groups)
+        g.copyWith(valueMinor: c.amountIn(g.valueMinor, code)),
+    ]);
+  }
+
+  void _changeBuild(JarBuild build) {
+    final JarCard c = _card!;
+    if (build == c.build) return;
+    switch (build) {
+      case JarBuild.fromTarget:
+        _target.text = '${c.targetMinor ~/ c.currency.minorPerUnit}';
+        _resplit(target: c.targetMinor, count: c.count);
+      case JarBuild.perJar:
+        _regroup(build: build, groups: <JarGroup>[
+          JarGroup(
+              c.groups.length == 1
+                  ? c.groups.first.valueMinor
+                  : _suggestedValue(c.currencyCode, c.average.minorUnits),
+              c.count),
+        ]);
+      case JarBuild.mix:
+        final int v = _suggestedValue(c.currencyCode, c.average.minorUnits);
+        _regroup(
+            build: build,
+            groups: c.groups.isNotEmpty
+                ? c.groups
+                : <JarGroup>[JarGroup(v, c.count)]);
+    }
+  }
+
+  /// Asks for a whole number; null when cancelled or empty.
+  Future<int?> _askNumber(String title, {int? initial, String? suffix}) async {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final TextEditingController field =
+        TextEditingController(text: initial == null ? '' : '$initial');
+    final int? out = await showDialog<int>(
+      context: context,
+      builder: (BuildContext ctx) => AlertDialog(
+        title: Text(title),
+        content: TextField(
+          controller: field,
+          autofocus: true,
+          keyboardType: TextInputType.number,
+          inputFormatters: <TextInputFormatter>[
+            const LatinDigitsFormatter(),
+            FilteringTextInputFormatter.digitsOnly,
+            LengthLimitingTextInputFormatter(12),
+          ],
+          decoration: InputDecoration(suffixText: suffix),
+          onSubmitted: (String v) => Navigator.of(ctx).pop(int.tryParse(v)),
+        ),
+        actions: <Widget>[
+          TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: Text(l.cancel)),
+          FilledButton(
+              onPressed: () => Navigator.of(ctx).pop(int.tryParse(field.text)),
+              child: Text(l.save)),
+        ],
+      ),
+    );
+    field.dispose();
+    return (out == null || out <= 0) ? null : out;
+  }
+
+  /// A long-press on a jar: change its amount (the target follows).
+  Future<void> _editJar(int i) async {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final JarCard c = _card!;
+    final int per = c.currency.minorPerUnit;
+    final int? units = await _askNumber(l.jarEditJar(i + 1),
+        initial: c.jars[i] ~/ per, suffix: c.currencyCode);
+    if (units == null || !mounted) return;
+    HapticFeedback.selectionClick();
+    final JarCard next = _card!.withJar(i, units * per, AppClock.now());
+    setState(() => _card = next);
+    if (_stored) await _actions.save(next);
+  }
+
+  /// One-tap values of the card's currency, plus "other".
+  Widget _valueChips(JarCard card, int? selectedMinor,
+      ValueChanged<int> onPick, {required String otherLabel}) {
+    final int per = card.currency.minorPerUnit;
+    final List<int> d = JarDenominations.of(card.currencyCode);
+    final bool custom =
+        selectedMinor != null && !d.any((int v) => v * per == selectedMinor);
+    return Wrap(
+      spacing: DsSpacing.sm,
+      runSpacing: DsSpacing.sm,
+      children: <Widget>[
+        for (final int v in d)
+          ChoiceChip(
+            label: Text(JarMoney.plain(Money(v * per, card.currencyCode))),
+            selected: selectedMinor == v * per,
+            onSelected: (_) => onPick(v * per),
+          ),
+        ChoiceChip(
+          avatar: const Icon(Icons.edit_rounded, size: 16),
+          label: Text(custom
+              ? JarMoney.plain(Money(selectedMinor!, card.currencyCode))
+              : otherLabel),
+          selected: custom,
+          onSelected: (_) async {
+            final int? units = await _askNumber(otherLabel,
+                initial: selectedMinor == null ? null : selectedMinor ~/ per,
+                suffix: card.currencyCode);
+            if (units != null) onPick(units * per);
+          },
+        ),
+      ],
+    );
+  }
+
+  /// "Same value in every jar": the value, then how many jars.
+  List<Widget> _perJarControls(AppLocalizations l, JarCard card) {
+    final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
+    final JarGroup g = card.groups.isEmpty
+        ? JarGroup(_suggestedValue(card.currencyCode, card.average.minorUnits),
+            card.count)
+        : card.groups.first;
+    void set({int? value, int? count}) => _regroup(groups: <JarGroup>[
+          g.copyWith(valueMinor: value, count: count),
+        ]);
+    return <Widget>[
+      _label(l.jarJarValue),
+      _valueChips(card, g.valueMinor, (int v) => set(value: v),
+          otherLabel: l.jarCustom),
+      _label(l.jarCount),
+      Wrap(
+        spacing: DsSpacing.sm,
+        runSpacing: DsSpacing.sm,
+        children: <Widget>[
+          for (final int n in JarAllocator.presets)
+            ChoiceChip(
+              label: Text('$n'),
+              selected: g.count == n,
+              onSelected: (_) => set(count: n),
+            ),
+          ChoiceChip(
+            avatar: const Icon(Icons.edit_rounded, size: 16),
+            label: Text(JarAllocator.presets.contains(g.count)
+                ? l.jarCustom
+                : '${g.count}'),
+            selected: !JarAllocator.presets.contains(g.count),
+            onSelected: (_) async {
+              final int? n = await _askNumber(l.jarCount, initial: g.count);
+              if (n != null) set(count: n);
+            },
+          ),
+        ],
+      ),
+      Padding(
+        padding: const EdgeInsets.only(top: DsSpacing.md),
+        child: Text(
+          '${l.jarJars(g.count)} × ${JarMoney.withSymbol(Money(g.valueMinor, card.currencyCode))}'
+          ' = ${JarMoney.withSymbol(Money(g.totalMinor, card.currencyCode))}',
+          style: t.titleSmall
+              ?.copyWith(fontWeight: FontWeight.w800, color: c.brand),
+        ),
+      ),
+    ];
+  }
+
+  /// "Free mix": lines of value × number of jars, added together.
+  List<Widget> _mixControls(AppLocalizations l, JarCard card) {
+    final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
+    final List<JarGroup> groups = card.groups;
+    final int per = card.currency.minorPerUnit;
+
+    void replace(int i, JarGroup? g) {
+      final List<JarGroup> next = List<JarGroup>.of(groups);
+      if (g == null || g.count <= 0) {
+        next.removeAt(i);
+      } else {
+        next[i] = g;
+      }
+      _regroup(groups: next);
+    }
+
+    void add(int valueMinor) {
+      final int at =
+          groups.indexWhere((JarGroup g) => g.valueMinor == valueMinor);
+      if (at >= 0) {
+        replace(at, groups[at].copyWith(count: groups[at].count + 5));
+      } else {
+        _regroup(groups: <JarGroup>[...groups, JarGroup(valueMinor, 5)]
+          ..sort((JarGroup a, JarGroup b) =>
+              a.valueMinor.compareTo(b.valueMinor)));
+      }
+    }
+
+    return <Widget>[
+      _label(l.jarBuildMix),
+      for (int i = 0; i < groups.length; i++)
+        Padding(
+          padding: const EdgeInsets.only(bottom: DsSpacing.sm),
+          child: Row(
+            children: <Widget>[
+              ActionChip(
+                label: Text(JarMoney.withSymbol(
+                    Money(groups[i].valueMinor, card.currencyCode))),
+                onPressed: () async {
+                  final int? units = await _askNumber(l.jarJarValue,
+                      initial: groups[i].valueMinor ~/ per,
+                      suffix: card.currencyCode);
+                  if (units != null) {
+                    replace(i, groups[i].copyWith(valueMinor: units * per));
+                  }
+                },
+              ),
+              const SizedBox(width: DsSpacing.xs),
+              const Text('×'),
+              IconButton(
+                visualDensity: VisualDensity.compact,
+                icon: const Icon(Icons.remove_circle_outline_rounded),
+                onPressed: () => replace(
+                    i, groups[i].copyWith(count: groups[i].count - 1)),
+              ),
+              InkWell(
+                onTap: () async {
+                  final int? n =
+                      await _askNumber(l.jarCount, initial: groups[i].count);
+                  if (n != null) replace(i, groups[i].copyWith(count: n));
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: Text('${groups[i].count}',
+                      style: t.titleMedium
+                          ?.copyWith(fontWeight: FontWeight.w800)),
+                ),
+              ),
+              IconButton(
+                visualDensity: VisualDensity.compact,
+                icon: const Icon(Icons.add_circle_outline_rounded),
+                onPressed: () => replace(
+                    i, groups[i].copyWith(count: groups[i].count + 1)),
+              ),
+              const Spacer(),
+              IconButton(
+                tooltip: l.delete,
+                icon: Icon(Icons.close_rounded, color: c.textMuted),
+                onPressed: groups.length > 1 ? () => replace(i, null) : null,
+              ),
+            ],
+          ),
+        ),
+      Text(l.jarAddValue, style: t.labelLarge),
+      const SizedBox(height: DsSpacing.sm),
+      _valueChips(card, null, add, otherLabel: l.jarCustom),
+      const SizedBox(height: DsSpacing.md),
+      Text(
+        '${l.jarJars(JarGroups.countOf(groups))} = '
+        '${JarMoney.withSymbol(Money(JarGroups.totalOf(groups), card.currencyCode))}',
+        style:
+            t.titleSmall?.copyWith(fontWeight: FontWeight.w800, color: c.brand),
+      ),
+      _label(l.jarOrder),
+      SegmentedButton<JarOrder>(
+        segments: <ButtonSegment<JarOrder>>[
+          ButtonSegment<JarOrder>(
+              value: JarOrder.ascending, label: Text(l.jarOrderAsc)),
+          ButtonSegment<JarOrder>(
+              value: JarOrder.mixed, label: Text(l.jarOrderMixed)),
+        ],
+        selected: <JarOrder>{card.order},
+        onSelectionChanged: (Set<JarOrder> v) => _regroup(order: v.first),
+      ),
+      if (card.order == JarOrder.mixed)
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TextButton.icon(
+            onPressed: () => _regroup(seed: JarCardActions.newSeed()),
+            icon: const Icon(Icons.shuffle_rounded, size: 18),
+            label: Text(l.jarShuffle),
+          ),
+        ),
+    ];
+  }
+
+  Widget _settings(AppLocalizations l, JarCard card) {
+    final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
+    final bool locked = _locked;
+
+    Widget label(String text, {int? step}) => _label(text, step: step);
 
     final String errorText = switch (_error) {
       JarSplitError.noTarget => l.jarErrNoTarget,
@@ -525,9 +863,7 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
                           avatar: CurrencyFlag.code(code, width: 18),
                           label: Text(code),
                           selected: card.currencyCode == code,
-                          onSelected: (_) => _resplit(
-                              currency: code,
-                              target: _typedTarget(code) ?? card.targetIn(code)),
+                          onSelected: (_) => _changeCurrency(code),
                         ),
                       if (!_featured.contains(card.currencyCode))
                         ChoiceChip(
@@ -538,9 +874,7 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
                         ),
                       PopupMenuButton<String>(
                         tooltip: l.jarMoreCurrencies,
-                        onSelected: (String code) => _resplit(
-                            currency: code,
-                            target: _typedTarget(code) ?? card.targetIn(code)),
+                        onSelected: _changeCurrency,
                         itemBuilder: (BuildContext context) =>
                             <PopupMenuEntry<String>>[
                           for (final String code in others)
@@ -560,93 +894,115 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
                       ),
                     ],
                   ),
-                  label(l.jarTarget, step: 2),
-                  TextField(
-                    controller: _target,
-                    keyboardType: TextInputType.number,
-                    inputFormatters: <TextInputFormatter>[
-                      const LatinDigitsFormatter(),
-                      FilteringTextInputFormatter.digitsOnly,
-                      LengthLimitingTextInputFormatter(13),
+                  label(l.jarBuild, step: 2),
+                  SegmentedButton<JarBuild>(
+                    showSelectedIcon: false,
+                    segments: <ButtonSegment<JarBuild>>[
+                      ButtonSegment<JarBuild>(
+                          value: JarBuild.fromTarget,
+                          label: Text(l.jarBuildTarget)),
+                      ButtonSegment<JarBuild>(
+                          value: JarBuild.perJar,
+                          label: Text(l.jarBuildPerJar)),
+                      ButtonSegment<JarBuild>(
+                          value: JarBuild.mix, label: Text(l.jarBuildMix)),
                     ],
-                    decoration: InputDecoration(
-                      suffixText: card.currencyCode,
-                      helperText: JarMoney.withSymbol(card.target),
-                    ),
-                    onChanged: (_) {
-                      final int? minor = _typedTarget(card.currencyCode);
-                      if (minor == null || minor <= 0) {
-                        setState(() => _error = JarSplitError.noTarget);
-                      } else {
-                        _resplit(target: minor);
-                      }
-                    },
+                    selected: <JarBuild>{card.build},
+                    onSelectionChanged: (Set<JarBuild> v) =>
+                        _changeBuild(v.first),
                   ),
-                  label(l.jarCount, step: 3),
-                  Wrap(
-                    spacing: DsSpacing.sm,
-                    runSpacing: DsSpacing.sm,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: <Widget>[
-                      for (final int n in JarAllocator.presets)
-                        ChoiceChip(
-                          label: Text('$n'),
-                          selected: card.count == n && _custom.text.isEmpty,
-                          onSelected: (_) {
-                            _custom.clear();
-                            _resplit(count: n);
-                          },
+                  if (card.build == JarBuild.fromTarget) ...<Widget>[
+                    label(l.jarTarget),
+                    TextField(
+                      controller: _target,
+                      keyboardType: TextInputType.number,
+                      inputFormatters: <TextInputFormatter>[
+                        const LatinDigitsFormatter(),
+                        FilteringTextInputFormatter.digitsOnly,
+                        LengthLimitingTextInputFormatter(13),
+                      ],
+                      decoration: InputDecoration(
+                        suffixText: card.currencyCode,
+                        helperText: JarMoney.withSymbol(card.target),
+                      ),
+                      onChanged: (_) {
+                        final int? minor = _typedTarget(card.currencyCode);
+                        if (minor == null || minor <= 0) {
+                          setState(() => _error = JarSplitError.noTarget);
+                        } else {
+                          _resplit(target: minor);
+                        }
+                      },
+                    ),
+                    label(l.jarCount),
+                    Wrap(
+                      spacing: DsSpacing.sm,
+                      runSpacing: DsSpacing.sm,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: <Widget>[
+                        for (final int n in JarAllocator.presets)
+                          ChoiceChip(
+                            label: Text('$n'),
+                            selected: card.count == n && _custom.text.isEmpty,
+                            onSelected: (_) {
+                              _custom.clear();
+                              _resplit(count: n);
+                            },
+                          ),
+                        SizedBox(
+                          width: 110,
+                          child: TextField(
+                            controller: _custom,
+                            keyboardType: TextInputType.number,
+                            inputFormatters: <TextInputFormatter>[
+                              const LatinDigitsFormatter(),
+                              FilteringTextInputFormatter.digitsOnly,
+                              LengthLimitingTextInputFormatter(3),
+                            ],
+                            decoration: InputDecoration(
+                                isDense: true, labelText: l.jarCustom),
+                            onChanged: (String v) {
+                              final int? n = int.tryParse(v);
+                              if (n == null) return;
+                              _resplit(count: n);
+                            },
+                          ),
                         ),
-                      SizedBox(
-                        width: 110,
-                        child: TextField(
-                          controller: _custom,
-                          keyboardType: TextInputType.number,
-                          inputFormatters: <TextInputFormatter>[
-                            const LatinDigitsFormatter(),
-                            FilteringTextInputFormatter.digitsOnly,
-                            LengthLimitingTextInputFormatter(3),
-                          ],
-                          decoration: InputDecoration(
-                              isDense: true, labelText: l.jarCustom),
-                          onChanged: (String v) {
-                            final int? n = int.tryParse(v);
-                            if (n == null) return;
-                            _resplit(count: n);
-                          },
+                      ],
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(top: DsSpacing.xs),
+                      child: Text(
+                          l.jarCountRange(
+                              JarAllocator.minCount, JarAllocator.maxCount),
+                          style: t.labelSmall?.copyWith(color: c.textMuted)),
+                    ),
+                    label(l.jarSplit),
+                    SegmentedButton<JarSplit>(
+                      segments: <ButtonSegment<JarSplit>>[
+                        ButtonSegment<JarSplit>(
+                            value: JarSplit.equal, label: Text(l.jarSplitEqual)),
+                        ButtonSegment<JarSplit>(
+                            value: JarSplit.varied, label: Text(l.jarSplitVaried)),
+                      ],
+                      selected: <JarSplit>{card.split},
+                      onSelectionChanged: (Set<JarSplit> s) =>
+                          _resplit(split: s.first),
+                    ),
+                    if (card.split == JarSplit.varied)
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: TextButton.icon(
+                          onPressed: () =>
+                              _resplit(seed: JarCardActions.newSeed()),
+                          icon: const Icon(Icons.shuffle_rounded, size: 18),
+                          label: Text(l.jarShuffle),
                         ),
                       ),
-                    ],
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(top: DsSpacing.xs),
-                    child: Text(
-                        l.jarCountRange(
-                            JarAllocator.minCount, JarAllocator.maxCount),
-                        style: t.labelSmall?.copyWith(color: c.textMuted)),
-                  ),
-                  label(l.jarSplit, step: 4),
-                  SegmentedButton<JarSplit>(
-                    segments: <ButtonSegment<JarSplit>>[
-                      ButtonSegment<JarSplit>(
-                          value: JarSplit.equal, label: Text(l.jarSplitEqual)),
-                      ButtonSegment<JarSplit>(
-                          value: JarSplit.varied, label: Text(l.jarSplitVaried)),
-                    ],
-                    selected: <JarSplit>{card.split},
-                    onSelectionChanged: (Set<JarSplit> s) =>
-                        _resplit(split: s.first),
-                  ),
-                  if (card.split == JarSplit.varied)
-                    Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: TextButton.icon(
-                        onPressed: () =>
-                            _resplit(seed: JarCardActions.newSeed()),
-                        icon: const Icon(Icons.shuffle_rounded, size: 18),
-                        label: Text(l.jarShuffle),
-                      ),
-                    ),
+                  ] else if (card.build == JarBuild.perJar)
+                    ..._perJarControls(l, card)
+                  else
+                    ..._mixControls(l, card),
                 ],
               ),
             ),
@@ -657,7 +1013,7 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
               child: Text(errorText,
                   style: t.bodySmall?.copyWith(color: c.expense)),
             ),
-          label(l.jarTheme, step: 5),
+          label(l.jarTheme, step: 3),
           Wrap(
             spacing: DsSpacing.sm,
             runSpacing: DsSpacing.sm,
@@ -680,7 +1036,7 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
                 ),
             ],
           ),
-          label(l.jarCustomize, step: 6),
+          label(l.jarCustomize, step: 4),
           DropdownButtonFormField<String>(
             initialValue: jarCardLang(card, appLangOf(context)).code,
             decoration: InputDecoration(
@@ -833,9 +1189,11 @@ class _Summary extends StatelessWidget {
 /// Big jars for ticking off on a phone: the card's own look, tile size
 /// suited to a finger.
 class _Tracker extends StatelessWidget {
-  const _Tracker({required this.card, required this.onToggle});
+  const _Tracker(
+      {required this.card, required this.onToggle, required this.onEdit});
   final JarCard card;
   final ValueChanged<int> onToggle;
+  final ValueChanged<int> onEdit;
 
   @override
   Widget build(BuildContext context) {
@@ -848,7 +1206,8 @@ class _Tracker extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Text(l.jarTapHint, style: t.bodySmall?.copyWith(color: c.textMuted)),
+          Text('${l.jarTapHint} ${l.jarLongPressHint}',
+              style: t.bodySmall?.copyWith(color: c.textMuted)),
           const SizedBox(height: DsSpacing.md),
           Container(
             padding: const EdgeInsets.all(DsSpacing.md),
@@ -877,6 +1236,7 @@ class _Tracker extends StatelessWidget {
                           theme: theme,
                           decor: card.decor,
                           onTap: () => onToggle(i),
+                          onLongPress: () => onEdit(i),
                         ),
                       ),
                   ],

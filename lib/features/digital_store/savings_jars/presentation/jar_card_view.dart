@@ -21,11 +21,15 @@ class JarCardView extends StatelessWidget {
     required this.card,
     required this.texts,
     this.onJarTap,
+    this.onJarLongPress,
   });
 
   final JarCard card;
   final JarCardTexts texts;
   final ValueChanged<int>? onJarTap;
+
+  /// Change a jar's amount.
+  final ValueChanged<int>? onJarLongPress;
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +61,8 @@ class JarCardView extends StatelessWidget {
                       theme: t,
                       texts: texts,
                       m: m,
-                      onJarTap: onJarTap),
+                      onJarTap: onJarTap,
+                      onJarLongPress: onJarLongPress),
                 ),
               ),
             ),
@@ -75,6 +80,7 @@ class _Page extends StatelessWidget {
     required this.texts,
     required this.m,
     required this.onJarTap,
+    required this.onJarLongPress,
   });
 
   final JarCard card;
@@ -82,6 +88,7 @@ class _Page extends StatelessWidget {
   final JarCardTexts texts;
   final JarPageMetrics m;
   final ValueChanged<int>? onJarTap;
+  final ValueChanged<int>? onJarLongPress;
 
   @override
   Widget build(BuildContext context) {
@@ -142,6 +149,9 @@ class _Page extends StatelessWidget {
                             theme: t,
                             decor: card.decor,
                             onTap: onJarTap == null ? null : () => onJarTap!(i),
+                            onLongPress: onJarLongPress == null
+                                ? null
+                                : () => onJarLongPress!(i),
                           ),
                         ),
                     ],
@@ -471,6 +481,7 @@ class JarTile extends StatelessWidget {
     required this.theme,
     this.decor = true,
     this.onTap,
+    this.onLongPress,
   });
 
   final int number;
@@ -480,6 +491,7 @@ class JarTile extends StatelessWidget {
   final JarTheme theme;
   final bool decor;
   final VoidCallback? onTap;
+  final VoidCallback? onLongPress;
 
   @override
   Widget build(BuildContext context) {
@@ -609,6 +621,7 @@ class JarTile extends StatelessWidget {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
+          onLongPress: onLongPress,
           child: MouseRegion(cursor: SystemMouseCursors.click, child: centred),
         ),
       );

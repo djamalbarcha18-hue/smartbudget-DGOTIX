@@ -127,6 +127,17 @@ final List<(String, JarCard)> _cards = <(String, JarCard)>[
       units: 100000, count: 100, lang: 'ur', promo: false)),
   ('8_pink_teal_ar', _sample(theme: 'pink', code: 'AED', units: 50000,
       count: 100, lang: 'ar', accent: 0xFF0D9488, ticked: <int>[5, 6])),
+  ('9_mix_dzd_ar', _sample(theme: 'dgotix', code: 'DZD', units: 100000,
+          count: 50, lang: 'ar', ticked: <int>[0, 1, 2])
+      .regroup(
+          build: JarBuild.mix,
+          groups: const <JarGroup>[
+            JarGroup(500 * 100, 10),
+            JarGroup(1000 * 100, 20),
+            JarGroup(2000 * 100, 10),
+          ],
+          order: JarOrder.mixed,
+          now: DateTime(2026, 12, 2))),
 ];
 
 Future<Uint8List> _pdf(JarCard c) async {

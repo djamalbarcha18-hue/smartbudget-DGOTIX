@@ -17,6 +17,7 @@ import 'package:smartbudget/core/money/currency.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/data/jar_card_pdf.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_allocator.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_card.dart';
+import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_denominations.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_layout.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_texts.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_themes.dart';
@@ -330,6 +331,70 @@ void main() {
       expect(JarCardPdf.formatOf(a3).width, PdfPageFormat.a3.width);
       final JarCard a4l = _card().copyWith(landscape: true);
       expect(JarCardPdf.formatOf(a4l).width, PdfPageFormat.a4.height);
+    });
+  });
+
+  group('the user\'s own values', () {
+    test('same value in every jar: 50 × 2,000 DZD = 100,000', () {
+      final JarCard c = _card().regroup(
+          build: JarBuild.perJar,
+          groups: const <JarGroup>[JarGroup(2000 * 100, 50)],
+          now: DateTime(2026, 12, 3));
+      expect(c.count, 50);
+      expect(c.jars.toSet(), <int>{2000 * 100});
+      expect(c.targetMinor, 100000 * 100);
+      expect(c.build, JarBuild.perJar);
+    });
+
+    test('a mix adds up, smallest first or mixed', () {
+      const List<JarGroup> mix = <JarGroup>[
+        JarGroup(1000 * 100, 20),
+        JarGroup(2000 * 100, 10),
+        JarGroup(500 * 100, 10),
+      ];
+      final JarCard c = _card().regroup(
+          build: JarBuild.mix, groups: mix, now: DateTime(2026, 12, 3));
+      expect(c.count, 40);
+      expect(c.targetMinor, (20000 + 20000 + 5000) * 100);
+      expect(c.jars.first, 500 * 100);
+      expect(c.jars.last, 2000 * 100);
+      final JarCard mixed = c.regroup(
+          build: JarBuild.mix,
+          groups: mix,
+          order: JarOrder.mixed,
+          now: DateTime(2026, 12, 3));
+      expect(_sum(mixed.jars), c.targetMinor);
+      expect(mixed.jars, isNot(c.jars));
+      // Saved and reopened, the mix is kept.
+      final JarCard back = JarCard.fromJson(
+          jsonDecode(jsonEncode(mixed.toJson())) as Map<String, dynamic>);
+      expect(back.groups, mix);
+      expect(back.order, JarOrder.mixed);
+      expect(back.jars, mixed.jars);
+    });
+
+    test('a mix outside 5 to 200 jars, or with no value, says why', () {
+      expect(JarGroups.check(const <JarGroup>[JarGroup(100, 4)]),
+          JarSplitError.badCount);
+      expect(JarGroups.check(const <JarGroup>[JarGroup(0, 10)]),
+          JarSplitError.noTarget);
+      expect(JarGroups.check(const <JarGroup>[]), JarSplitError.noTarget);
+    });
+
+    test('one jar changed by hand: the target follows, ticks stay', () {
+      final JarCard c = _card(units: 1000, count: 25, code: 'USD')
+          .toggle(0, DateTime(2026, 12, 2))
+          .withJar(0, 100 * 100, DateTime(2026, 12, 3));
+      expect(c.jars.first, 100 * 100);
+      expect(c.targetMinor, (1000 - 40 + 100) * 100);
+      expect(c.done, <int>{0});
+    });
+
+    test('notes and coins per currency (DZD as the owner chose)', () {
+      expect(JarDenominations.of('DZD'),
+          <int>[50, 100, 200, 500, 1000, 2000]);
+      expect(JarDenominations.isKnown('EUR'), isTrue);
+      expect(JarDenominations.of('XYZ'), isNotEmpty);
     });
   });
 

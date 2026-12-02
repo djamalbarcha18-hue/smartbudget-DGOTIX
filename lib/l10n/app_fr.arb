@@ -2050,5 +2050,16 @@
   "jarShowDecor": "Décorations (cœurs, étoiles…)",
   "jarShowPromo": "Pied de page SmartBudget et code QR",
   "jarCustomize": "Personnaliser",
-  "jarNameHint": "Laissez vide pour un titre automatique."
+  "jarNameHint": "Laissez vide pour un titre automatique.",
+  "jarBuild": "Comment créer les tirelires",
+  "jarBuildTarget": "À partir de l'objectif",
+  "jarBuildPerJar": "Même valeur",
+  "jarBuildMix": "Mélange libre",
+  "jarJarValue": "Valeur de chaque tirelire",
+  "jarAddValue": "Ajouter une valeur",
+  "jarOrder": "Ordre sur la carte",
+  "jarOrderAsc": "Du plus petit au plus grand",
+  "jarOrderMixed": "Mélangé",
+  "jarEditJar": "Montant de la tirelire {number}",
+  "jarLongPressHint": "Appui long sur une tirelire pour changer son montant."
 }

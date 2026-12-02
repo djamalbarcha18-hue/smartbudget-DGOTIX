@@ -2050,5 +2050,16 @@
   "jarShowDecor": "Ukrasi (srca, zvjezdice…)",
   "jarShowPromo": "SmartBudget podnožje i QR kod",
   "jarCustomize": "Prilagodi",
-  "jarNameHint": "Ostavi prazno za automatski naslov."
+  "jarNameHint": "Ostavi prazno za automatski naslov.",
+  "jarBuild": "Kako napraviti kasice",
+  "jarBuildTarget": "Iz cilja",
+  "jarBuildPerJar": "Isti iznos",
+  "jarBuildMix": "Slobodna kombinacija",
+  "jarJarValue": "Iznos svake kasice",
+  "jarAddValue": "Dodaj iznos",
+  "jarOrder": "Redoslijed na kartici",
+  "jarOrderAsc": "Od najmanjeg",
+  "jarOrderMixed": "Izmiješano",
+  "jarEditJar": "Iznos kasice {number}",
+  "jarLongPressHint": "Dugo pritisni kasicu da promijeniš iznos."
 }

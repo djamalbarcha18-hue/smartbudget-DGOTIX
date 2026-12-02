@@ -35,6 +35,9 @@ class JarCard {
     this.accent,
     this.decor = true,
     this.promo = true,
+    this.build = JarBuild.fromTarget,
+    this.groups = const <JarGroup>[],
+    this.order = JarOrder.ascending,
   });
 
   /// Ids start with this prefix.
@@ -77,6 +80,12 @@ class JarCard {
 
   /// The footer with SmartBudget, dgotix.com and the QR code.
   final bool promo;
+
+  /// How the jars were built; [groups] and [order] are the user's values
+  /// for [JarBuild.perJar] (one group) and [JarBuild.mix].
+  final JarBuild build;
+  final List<JarGroup> groups;
+  final JarOrder order;
   final DateTime createdAt;
   final DateTime updatedAt;
 
@@ -173,9 +182,91 @@ class JarCard {
       accent: accent,
       decor: decor,
       promo: promo,
+      groups: groups,
+      order: order,
       createdAt: createdAt,
       updatedAt: now,
     );
+  }
+
+  /// The same card built from the user's own values: [groups] (one group
+  /// for the same value in every jar), in [order]. The target becomes
+  /// what the jars add up to. Throws [JarSplitException].
+  JarCard regroup({
+    required JarBuild build,
+    required List<JarGroup> groups,
+    JarOrder? order,
+    String? currencyCode,
+    int? seed,
+    required DateTime now,
+  }) {
+    final JarOrder o = order ?? this.order;
+    final int s = seed ?? this.seed;
+    final List<int> list = JarGroups.jars(groups, order: o, seed: s);
+    return JarCard(
+      id: id,
+      name: name,
+      currencyCode: currencyCode ?? this.currencyCode,
+      targetMinor: JarGroups.totalOf(groups),
+      split: split,
+      seed: s,
+      jars: list,
+      done: done.where((int i) => i < list.length).toSet(),
+      themeId: themeId,
+      owner: owner,
+      note: note,
+      paper: paper,
+      landscape: landscape,
+      lang: lang,
+      accent: accent,
+      decor: decor,
+      promo: promo,
+      build: build,
+      groups: List<JarGroup>.unmodifiable(groups),
+      order: o,
+      createdAt: createdAt,
+      updatedAt: now,
+    );
+  }
+
+  /// Jar [index] holding [valueMinor] instead (a long-press edit); the
+  /// target follows. Its tick stays.
+  JarCard withJar(int index, int valueMinor, DateTime now) {
+    if (index < 0 || index >= jars.length || valueMinor <= 0) return this;
+    final List<int> next = List<int>.of(jars)..[index] = valueMinor;
+    return JarCard(
+      id: id,
+      name: name,
+      currencyCode: currencyCode,
+      targetMinor: next.fold<int>(0, (int a, int b) => a + b),
+      split: split,
+      seed: seed,
+      jars: next,
+      done: done,
+      themeId: themeId,
+      owner: owner,
+      note: note,
+      paper: paper,
+      landscape: landscape,
+      lang: lang,
+      accent: accent,
+      decor: decor,
+      promo: promo,
+      build: build,
+      groups: groups,
+      order: order,
+      createdAt: createdAt,
+      updatedAt: now,
+    );
+  }
+
+  /// [minor] of this card's currency as the same number in [code]
+  /// (100 DZD → 100 USD): only the decimals differ.
+  int amountIn(int minor, String code) {
+    final int from = currency.minorPerUnit;
+    final int to = Currencies.byCode(code).minorPerUnit;
+    if (from == to) return minor;
+    return (minor * to / from).round();
   }
 
   /// How many ticked jars a resplit to [count] jars would drop.
@@ -183,12 +274,7 @@ class JarCard {
 
   /// The target in another currency, the same number on the card
   /// (10,000 DZD → 10,000 USD): only the decimals differ.
-  int targetIn(String code) {
-    final int from = currency.minorPerUnit;
-    final int to = Currencies.byCode(code).minorPerUnit;
-    if (from == to) return targetMinor;
-    return (targetMinor * to / from).round();
-  }
+  int targetIn(String code) => amountIn(targetMinor, code);
 
   JarCard toggle(int index, DateTime now) {
     if (index < 0 || index >= jars.length) return this;
@@ -230,6 +316,9 @@ class JarCard {
         accent: clearAccent ? null : (accent ?? this.accent),
         decor: decor ?? this.decor,
         promo: promo ?? this.promo,
+        build: build,
+        groups: groups,
+        order: order,
         createdAt: createdAt,
         updatedAt: updatedAt ?? this.updatedAt,
       );
@@ -252,6 +341,12 @@ class JarCard {
         if (accent != null) 'accent': accent,
         'decor': decor,
         'promo': promo,
+        'build': build.name,
+        if (groups.isNotEmpty)
+          'groups': <Map<String, dynamic>>[
+            for (final JarGroup g in groups) g.toJson(),
+          ],
+        'order': order.name,
         'createdAt': createdAt.toIso8601String(),
         'updatedAt': updatedAt.toIso8601String(),
       };
@@ -285,6 +380,12 @@ class JarCard {
       // Absent in cards made before these options: on.
       decor: j['decor'] != false,
       promo: j['promo'] != false,
+      build: JarBuild.values.asNameMap()[j['build']] ?? JarBuild.fromTarget,
+      groups: <JarGroup>[
+        for (final Object? g in (j['groups'] as List<dynamic>? ?? const <Object?>[]))
+          if (JarGroup.fromJson(g) case final JarGroup x) x,
+      ],
+      order: JarOrder.values.asNameMap()[j['order']] ?? JarOrder.ascending,
       createdAt: created,
       updatedAt: DateTime.tryParse('${j['updatedAt']}') ?? created,
     );

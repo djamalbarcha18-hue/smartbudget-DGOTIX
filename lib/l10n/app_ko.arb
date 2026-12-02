@@ -2050,5 +2050,16 @@
   "jarShowDecor": "장식 (하트, 반짝이…)",
   "jarShowPromo": "SmartBudget 하단 정보와 QR 코드",
   "jarCustomize": "맞춤 설정",
-  "jarNameHint": "비워 두면 제목이 자동으로 만들어집니다."
+  "jarNameHint": "비워 두면 제목이 자동으로 만들어집니다.",
+  "jarBuild": "저금통 만드는 방법",
+  "jarBuildTarget": "목표에서",
+  "jarBuildPerJar": "같은 금액",
+  "jarBuildMix": "자유 조합",
+  "jarJarValue": "저금통별 금액",
+  "jarAddValue": "금액 추가",
+  "jarOrder": "카드의 순서",
+  "jarOrderAsc": "작은 금액부터",
+  "jarOrderMixed": "섞기",
+  "jarEditJar": "{number}번 저금통 금액",
+  "jarLongPressHint": "저금통을 길게 눌러 금액을 바꾸세요."
 }
