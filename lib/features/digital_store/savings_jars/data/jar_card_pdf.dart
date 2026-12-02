@@ -317,9 +317,10 @@ class _Draw {
             0.07 * jw,
             0.4 * jh,
             pw.Container(
+              // A radius over half the box makes PDF curves overshoot.
               decoration: pw.BoxDecoration(
                 color: shine,
-                borderRadius: pw.BorderRadius.circular(jw),
+                borderRadius: pw.BorderRadius.circular(0.035 * jw),
               ),
             ),
           ),
@@ -490,19 +491,15 @@ class _Draw {
                   height: 8 * k,
                   decoration: pw.BoxDecoration(
                     color: _c(JarTheme.mix(t.jarBorder, t.pageAlt, 0.4)),
-                    borderRadius: pw.BorderRadius.circular(99),
+                    borderRadius: pw.BorderRadius.circular(4 * k),
                   ),
                   child: pw.Row(
                     children: <pw.Widget>[
                       if (p > 0)
                         pw.Expanded(
                           flex: (p * 1000).round().clamp(1, 1000),
-                          child: pw.Container(
-                            decoration: pw.BoxDecoration(
-                              color: _c(t.accent),
-                              borderRadius: pw.BorderRadius.circular(99),
-                            ),
-                          ),
+                          // Square ends: its width can be under the radius.
+                          child: pw.Container(color: _c(t.accent)),
                         ),
                       if (p < 1)
                         pw.Expanded(
