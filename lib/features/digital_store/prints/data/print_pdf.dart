@@ -1092,14 +1092,19 @@ class _Paint {
     } else {
       final List<pw.Widget> pieces = <pw.Widget>[];
       void add(String piece, {required bool ltr}) {
-        final String p = piece.trim();
-        if (p.isEmpty) return;
-        if (pieces.isNotEmpty) {
-          pieces.add(pw.SizedBox(width: (style.fontSize ?? 10) * 0.28));
+        // Arabic word by word: the PDF library can drop a space inside a
+        // right-to-left run ("ادخر اليوم" printed as one word).
+        for (final String p in ltr
+            ? <String>[piece.trim()]
+            : piece.trim().split(RegExp(r'\s+'))) {
+          if (p.isEmpty) continue;
+          if (pieces.isNotEmpty) {
+            pieces.add(pw.SizedBox(width: (style.fontSize ?? 10) * 0.28));
+          }
+          pieces.add(pw.Text(p,
+              textDirection: ltr ? pw.TextDirection.ltr : pw.TextDirection.rtl,
+              style: style));
         }
-        pieces.add(pw.Text(p,
-            textDirection: ltr ? pw.TextDirection.ltr : pw.TextDirection.rtl,
-            style: style));
       }
 
       int at = 0;
