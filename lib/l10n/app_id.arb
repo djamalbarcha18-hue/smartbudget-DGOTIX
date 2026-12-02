@@ -2040,5 +2040,17 @@
   "jarSavedNotice": "Tersimpan di perangkat ini.",
   "jarNameLine": "Nama",
   "jarNotesLine": "Catatan",
-  "jarTagline": "Menabung cerdas, capai tujuanmu"
+  "jarTagline": "Menabung cerdas, capai tujuanmu",
+  "jarTitleAuto": "Tantangan {amount}",
+  "jarToSave": "Tabung {amount}",
+  "jarFooterWith": "Tantangan celengan bersama DGOTIX",
+  "jarPromo": "Pantau progresmu di SmartBudget",
+  "jarCardLanguage": "Bahasa kartu",
+  "jarAccent": "Warna utama",
+  "jarAccentAuto": "Warna template",
+  "jarShowMascot": "Tampilkan burung hantu DGOTIX",
+  "jarShowDecor": "Dekorasi (hati, kilau…)",
+  "jarShowPromo": "Footer SmartBudget dan kode QR",
+  "jarCustomize": "Sesuaikan",
+  "jarNameHint": "Kosongkan untuk judul otomatis."
 }

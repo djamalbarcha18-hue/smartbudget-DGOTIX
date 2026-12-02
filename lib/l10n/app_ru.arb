@@ -2040,5 +2040,17 @@
   "jarSavedNotice": "Сохранено на этом устройстве.",
   "jarNameLine": "Имя",
   "jarNotesLine": "Заметки",
-  "jarTagline": "Копите с умом, достигайте целей"
+  "jarTagline": "Копите с умом, достигайте целей",
+  "jarTitleAuto": "Челлендж {amount}",
+  "jarToSave": "Накопить {amount}",
+  "jarFooterWith": "Челлендж копилок с DGOTIX",
+  "jarPromo": "Следите за прогрессом в SmartBudget",
+  "jarCardLanguage": "Язык карточки",
+  "jarAccent": "Основной цвет",
+  "jarAccentAuto": "Цвет шаблона",
+  "jarShowMascot": "Показать сову DGOTIX",
+  "jarShowDecor": "Украшения (сердечки, звёздочки…)",
+  "jarShowPromo": "Подвал SmartBudget и QR-код",
+  "jarCustomize": "Настроить",
+  "jarNameHint": "Оставьте пустым для автоматического названия."
 }

@@ -2040,5 +2040,17 @@
   "jarSavedNotice": "Salvo neste dispositivo.",
   "jarNameLine": "Nome",
   "jarNotesLine": "Notas",
-  "jarTagline": "Poupe com inteligência, alcance suas metas"
+  "jarTagline": "Poupe com inteligência, alcance suas metas",
+  "jarTitleAuto": "Desafio {amount}",
+  "jarToSave": "Poupe {amount}",
+  "jarFooterWith": "Desafio do cofrinho com DGOTIX",
+  "jarPromo": "Acompanhe seu progresso no SmartBudget",
+  "jarCardLanguage": "Idioma do cartão",
+  "jarAccent": "Cor principal",
+  "jarAccentAuto": "Cor do modelo",
+  "jarShowMascot": "Mostrar a coruja DGOTIX",
+  "jarShowDecor": "Decoração (corações, brilhos…)",
+  "jarShowPromo": "Rodapé SmartBudget e código QR",
+  "jarCustomize": "Personalizar",
+  "jarNameHint": "Deixe vazio para um título automático."
 }

@@ -2040,5 +2040,17 @@
   "jarSavedNotice": "Opgeslagen op dit apparaat.",
   "jarNameLine": "Naam",
   "jarNotesLine": "Notities",
-  "jarTagline": "Slim sparen, doelen bereiken"
+  "jarTagline": "Slim sparen, doelen bereiken",
+  "jarTitleAuto": "{amount}-uitdaging",
+  "jarToSave": "Spaar {amount}",
+  "jarFooterWith": "Spaarpot-uitdaging met DGOTIX",
+  "jarPromo": "Volg je voortgang in SmartBudget",
+  "jarCardLanguage": "Taal van de kaart",
+  "jarAccent": "Hoofdkleur",
+  "jarAccentAuto": "Kleur van het sjabloon",
+  "jarShowMascot": "DGOTIX-uil tonen",
+  "jarShowDecor": "Versiering (hartjes, sterretjes…)",
+  "jarShowPromo": "SmartBudget-voettekst en QR-code",
+  "jarCustomize": "Aanpassen",
+  "jarNameHint": "Laat leeg voor een automatische titel."
 }

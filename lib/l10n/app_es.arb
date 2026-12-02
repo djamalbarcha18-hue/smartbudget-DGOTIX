@@ -2040,5 +2040,17 @@
   "jarSavedNotice": "Guardado en este dispositivo.",
   "jarNameLine": "Nombre",
   "jarNotesLine": "Notas",
-  "jarTagline": "Ahorra con cabeza, alcanza tus metas"
+  "jarTagline": "Ahorra con cabeza, alcanza tus metas",
+  "jarTitleAuto": "Reto {amount}",
+  "jarToSave": "Ahorra {amount}",
+  "jarFooterWith": "Reto de la hucha con DGOTIX",
+  "jarPromo": "Sigue tu progreso en SmartBudget",
+  "jarCardLanguage": "Idioma de la tarjeta",
+  "jarAccent": "Color principal",
+  "jarAccentAuto": "Color de la plantilla",
+  "jarShowMascot": "Mostrar el búho de DGOTIX",
+  "jarShowDecor": "Decoración (corazones, destellos…)",
+  "jarShowPromo": "Pie de SmartBudget y código QR",
+  "jarCustomize": "Personalizar",
+  "jarNameHint": "Déjalo vacío para un título automático."
 }

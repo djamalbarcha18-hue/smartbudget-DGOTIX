@@ -2040,5 +2040,17 @@
   "jarSavedNotice": "Sačuvano na ovom uređaju.",
   "jarNameLine": "Ime",
   "jarNotesLine": "Bilješke",
-  "jarTagline": "Štedi pametno, ostvari ciljeve"
+  "jarTagline": "Štedi pametno, ostvari ciljeve",
+  "jarTitleAuto": "Izazov {amount}",
+  "jarToSave": "Uštedi {amount}",
+  "jarFooterWith": "Izazov kasice s DGOTIX-om",
+  "jarPromo": "Prati napredak u SmartBudgetu",
+  "jarCardLanguage": "Jezik kartice",
+  "jarAccent": "Glavna boja",
+  "jarAccentAuto": "Boja šablona",
+  "jarShowMascot": "Prikaži DGOTIX sovu",
+  "jarShowDecor": "Ukrasi (srca, zvjezdice…)",
+  "jarShowPromo": "SmartBudget podnožje i QR kod",
+  "jarCustomize": "Prilagodi",
+  "jarNameHint": "Ostavi prazno za automatski naslov."
 }

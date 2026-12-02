@@ -2040,5 +2040,17 @@
   "jarSavedNotice": "Imehifadhiwa kwenye kifaa hiki.",
   "jarNameLine": "Jina",
   "jarNotesLine": "Madokezo",
-  "jarTagline": "Weka akiba kwa busara, fikia malengo"
+  "jarTagline": "Weka akiba kwa busara, fikia malengo",
+  "jarTitleAuto": "Changamoto ya {amount}",
+  "jarToSave": "Weka akiba {amount}",
+  "jarFooterWith": "Changamoto ya kibubu na DGOTIX",
+  "jarPromo": "Fuatilia maendeleo yako kwenye SmartBudget",
+  "jarCardLanguage": "Lugha ya kadi",
+  "jarAccent": "Rangi kuu",
+  "jarAccentAuto": "Rangi ya kiolezo",
+  "jarShowMascot": "Onyesha bundi wa DGOTIX",
+  "jarShowDecor": "Mapambo (mioyo, nyota…)",
+  "jarShowPromo": "Sehemu ya chini ya SmartBudget na msimbo wa QR",
+  "jarCustomize": "Badilisha",
+  "jarNameHint": "Acha tupu kwa kichwa cha kiotomatiki."
 }

@@ -2040,5 +2040,17 @@
   "jarSavedNotice": "اس آلے پر محفوظ ہو گیا۔",
   "jarNameLine": "نام",
   "jarNotesLine": "نوٹس",
-  "jarTagline": "سمجھداری سے بچائیں، اہداف حاصل کریں"
+  "jarTagline": "سمجھداری سے بچائیں، اہداف حاصل کریں",
+  "jarTitleAuto": "{amount} چیلنج",
+  "jarToSave": "{amount} بچائیں",
+  "jarFooterWith": "DGOTIX کے ساتھ گلک چیلنج",
+  "jarPromo": "SmartBudget میں اپنی پیش رفت دیکھیں",
+  "jarCardLanguage": "کارڈ کی زبان",
+  "jarAccent": "بنیادی رنگ",
+  "jarAccentAuto": "ٹیمپلیٹ کا رنگ",
+  "jarShowMascot": "DGOTIX اُلّو دکھائیں",
+  "jarShowDecor": "سجاوٹ (دل، ستارے…)",
+  "jarShowPromo": "SmartBudget فوٹر اور QR کوڈ",
+  "jarCustomize": "اپنی مرضی کے مطابق",
+  "jarNameHint": "خودکار عنوان کے لیے خالی چھوڑیں۔"
 }

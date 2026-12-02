@@ -2040,5 +2040,17 @@
   "jarSavedNotice": "Enregistré sur cet appareil.",
   "jarNameLine": "Nom",
   "jarNotesLine": "Notes",
-  "jarTagline": "Épargnez malin, atteignez vos objectifs"
+  "jarTagline": "Épargnez malin, atteignez vos objectifs",
+  "jarTitleAuto": "Défi {amount}",
+  "jarToSave": "Épargner {amount}",
+  "jarFooterWith": "Défi tirelire avec DGOTIX",
+  "jarPromo": "Suivez vos progrès dans SmartBudget",
+  "jarCardLanguage": "Langue de la carte",
+  "jarAccent": "Couleur principale",
+  "jarAccentAuto": "Couleur du modèle",
+  "jarShowMascot": "Afficher la chouette DGOTIX",
+  "jarShowDecor": "Décorations (cœurs, étoiles…)",
+  "jarShowPromo": "Pied de page SmartBudget et code QR",
+  "jarCustomize": "Personnaliser",
+  "jarNameHint": "Laissez vide pour un titre automatique."
 }

@@ -18,6 +18,10 @@ abstract final class BrandAssets {
   /// Monochrome/gray logo — for dark backgrounds.
   static const String dgotixMono = '$_base/dgotix-logo-mono.svg';
 
+  /// The DGOTIX owl dropping a coin into a jar (mascot art, transparent PNG):
+  /// the Digital Store's savings cards.
+  static const String owlSaver = '$_base/dgotix-owl-saver.png';
+
   /// Returns the correct logo for the active brightness so it swaps
   /// automatically on theme change (no reload).
   static String dgotixFor(Brightness brightness) =>

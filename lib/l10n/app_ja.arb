@@ -2040,5 +2040,17 @@
   "jarSavedNotice": "この端末に保存しました。",
   "jarNameLine": "名前",
   "jarNotesLine": "メモ",
-  "jarTagline": "賢く貯めて、目標を達成"
+  "jarTagline": "賢く貯めて、目標を達成",
+  "jarTitleAuto": "{amount}チャレンジ",
+  "jarToSave": "{amount}を貯める",
+  "jarFooterWith": "DGOTIXの貯金びんチャレンジ",
+  "jarPromo": "SmartBudgetで進捗を記録",
+  "jarCardLanguage": "カードの言語",
+  "jarAccent": "メインカラー",
+  "jarAccentAuto": "テンプレートの色",
+  "jarShowMascot": "DGOTIXのフクロウを表示",
+  "jarShowDecor": "飾り（ハート、きらめき…）",
+  "jarShowPromo": "SmartBudgetのフッターとQRコード",
+  "jarCustomize": "カスタマイズ",
+  "jarNameHint": "空欄で自動タイトルになります。"
 }

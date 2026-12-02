@@ -2040,5 +2040,17 @@
   "jarSavedNotice": "روی این دستگاه ذخیره شد.",
   "jarNameLine": "نام",
   "jarNotesLine": "یادداشت‌ها",
-  "jarTagline": "هوشمندانه پس‌انداز کنید، به اهدافتان برسید"
+  "jarTagline": "هوشمندانه پس‌انداز کنید، به اهدافتان برسید",
+  "jarTitleAuto": "چالش {amount}",
+  "jarToSave": "پس‌انداز {amount}",
+  "jarFooterWith": "چالش قلک با DGOTIX",
+  "jarPromo": "پیشرفت خود را در SmartBudget دنبال کنید",
+  "jarCardLanguage": "زبان کارت",
+  "jarAccent": "رنگ اصلی",
+  "jarAccentAuto": "رنگ قالب",
+  "jarShowMascot": "نمایش جغد DGOTIX",
+  "jarShowDecor": "تزئینات (قلب، ستاره…)",
+  "jarShowPromo": "پانویس SmartBudget و کد QR",
+  "jarCustomize": "سفارشی‌سازی",
+  "jarNameHint": "برای عنوان خودکار خالی بگذارید."
 }

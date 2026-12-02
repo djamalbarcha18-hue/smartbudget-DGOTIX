@@ -2040,5 +2040,17 @@
   "jarSavedNotice": "Disimpan pada peranti ini.",
   "jarNameLine": "Nama",
   "jarNotesLine": "Nota",
-  "jarTagline": "Simpan dengan bijak, capai matlamat anda"
+  "jarTagline": "Simpan dengan bijak, capai matlamat anda",
+  "jarTitleAuto": "Cabaran {amount}",
+  "jarToSave": "Simpan {amount}",
+  "jarFooterWith": "Cabaran tabung bersama DGOTIX",
+  "jarPromo": "Jejak kemajuan anda dalam SmartBudget",
+  "jarCardLanguage": "Bahasa kad",
+  "jarAccent": "Warna utama",
+  "jarAccentAuto": "Warna templat",
+  "jarShowMascot": "Tunjukkan burung hantu DGOTIX",
+  "jarShowDecor": "Hiasan (hati, kilauan…)",
+  "jarShowPromo": "Pengaki SmartBudget dan kod QR",
+  "jarCustomize": "Sesuaikan",
+  "jarNameHint": "Biarkan kosong untuk tajuk automatik."
 }

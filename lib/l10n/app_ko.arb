@@ -2040,5 +2040,17 @@
   "jarSavedNotice": "이 기기에 저장되었습니다.",
   "jarNameLine": "이름",
   "jarNotesLine": "메모",
-  "jarTagline": "똑똑하게 모으고, 목표를 이루세요"
+  "jarTagline": "똑똑하게 모으고, 목표를 이루세요",
+  "jarTitleAuto": "{amount} 챌린지",
+  "jarToSave": "{amount} 모으기",
+  "jarFooterWith": "DGOTIX와 함께하는 저금통 챌린지",
+  "jarPromo": "SmartBudget에서 진행 상황 확인",
+  "jarCardLanguage": "카드 언어",
+  "jarAccent": "메인 색상",
+  "jarAccentAuto": "템플릿 색상",
+  "jarShowMascot": "DGOTIX 부엉이 표시",
+  "jarShowDecor": "장식 (하트, 반짝이…)",
+  "jarShowPromo": "SmartBudget 하단 정보와 QR 코드",
+  "jarCustomize": "맞춤 설정",
+  "jarNameHint": "비워 두면 제목이 자동으로 만들어집니다."
 }

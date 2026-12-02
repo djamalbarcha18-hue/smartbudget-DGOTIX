@@ -8,10 +8,26 @@ import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_layou
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_texts.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_themes.dart';
 
-/// The savings card as a print-ready PDF: vector shapes and real text (never
-/// a screenshot), one page, A4 or A3, portrait or landscape. Laid out like
-/// the screen preview ([JarLayout]), scaled to the paper, so every jar stays
-/// inside the page.
+/// What a card's PDF draws besides its own data: the logos, the owl and the
+/// QR code, all loaded by the caller (bundled files, no network).
+class JarPdfArt {
+  const JarPdfArt({
+    this.logoSvg,
+    this.logoMonoSvg,
+    this.owlPng,
+    this.qrSvg,
+  });
+
+  final String? logoSvg;
+  final String? logoMonoSvg;
+  final Uint8List? owlPng;
+  final String? qrSvg;
+}
+
+/// The savings card as a print-ready PDF: vector shapes and real text (only
+/// the owl is a picture), one page, A4 or A3, portrait or landscape. Laid
+/// out with the same bands as the screen preview ([JarPageMetrics]) and
+/// scaled to the paper, so every jar stays inside the page.
 abstract final class JarCardPdf {
   static PdfPageFormat formatOf(JarCard c) {
     final PdfPageFormat base =
@@ -25,135 +41,98 @@ abstract final class JarCardPdf {
     required pw.Font base,
     required pw.Font bold,
     List<pw.Font> fallback = const <pw.Font>[],
-    String? logoSvg,
-    String? logoMonoSvg,
+    JarPdfArt art = const JarPdfArt(),
   }) async {
     final PdfPageFormat format = formatOf(card);
-    // Everything is drawn at A4 sizes times k (A3 is √2 bigger).
-    final double k = (card.landscape ? format.height : format.width) / 595.0;
-    final JarTheme t = JarThemes.byId(card.themeId);
+    final JarPageMetrics m = JarPageMetrics.of(landscape: card.landscape);
+    // Everything is laid out at A4 sizes times k (A3 is √2 bigger).
+    final double k = format.width / m.width;
+    final JarTheme t = JarThemes.resolve(card.themeId, card.accent);
 
     final pw.Document doc = pw.Document(
-      title: card.name,
+      title: texts.title,
       author: 'DGOTIX · SmartBudget',
       theme:
           pw.ThemeData.withFont(base: base, bold: bold, fontFallback: fallback),
     );
+    final _Draw d = _Draw(card, texts, t, m, k, art);
     doc.addPage(
       pw.Page(
         pageFormat: format,
         margin: pw.EdgeInsets.zero,
         textDirection: texts.rtl ? pw.TextDirection.rtl : pw.TextDirection.ltr,
-        build: (pw.Context ctx) => _page(card, texts, t, format, k,
-            t.dark ? (logoMonoSvg ?? logoSvg) : logoSvg),
+        build: (pw.Context ctx) => d.page(),
       ),
     );
     return doc.save();
   }
+}
 
-  static PdfColor _c(int argb) => PdfColor.fromInt(argb);
+PdfColor _c(int argb) => PdfColor.fromInt(argb);
 
-  static pw.Widget _page(JarCard card, JarCardTexts texts, JarTheme t,
-      PdfPageFormat format, double k, String? logo) {
-    final double padX = 28 * k;
-    final double padTop = 24 * k;
-    final double padBottom = 20 * k;
-    final double innerW = format.width - 2 * padX;
+class _Draw {
+  _Draw(this.card, this.texts, this.t, this.m, this.k, this.art);
+  final JarCard card;
+  final JarCardTexts texts;
+  final JarTheme t;
+  final JarPageMetrics m;
+  final double k;
+  final JarPdfArt art;
 
-    // Fixed bands, so the grid gets an exact height and can't overflow.
-    final double brandH = 26 * k;
-    final double headerH = 78 * k;
-    final double progressH = 56 * k;
-    final double linesH = 24 * k;
-    final double footerH = 18 * k;
-    final double gapS = 10 * k;
-    final double gapM = 12 * k;
-    final double gridH = format.height -
-        padTop -
-        padBottom -
-        brandH -
-        headerH -
-        progressH -
-        linesH -
-        footerH -
-        gapM * 3 -
-        gapS * 2;
+  bool get rtl => texts.rtl;
+  double get w => m.width * k;
+  double get h => m.height * k;
 
-    final PdfColor ink = _c(t.ink);
-    final PdfColor muted = _c(t.muted);
-    final PdfColor accent = _c(t.accent);
+  /// [x] measured from the start side (right in RTL) to a left offset.
+  double _left(double x, double width, double box) =>
+      rtl ? box - x - width : x;
 
-    pw.Widget brandRow() {
-      pw.Widget mark = pw.Text('DGOTIX',
-          style: pw.TextStyle(
-              color: accent,
-              fontWeight: pw.FontWeight.bold,
-              fontSize: 14 * k,
-              letterSpacing: 1.4));
-      if (logo != null && logo.trim().isNotEmpty) {
-        try {
-          mark = pw.SvgImage(svg: logo, height: 18 * k);
-        } catch (_) {/* the wordmark above */}
-      }
-      return pw.SizedBox(
-        height: brandH,
-        child: pw.Row(
-          children: <pw.Widget>[
-            mark,
-            pw.Spacer(),
-            pw.Text('SmartBudget',
-                textDirection: pw.TextDirection.ltr,
-                style: pw.TextStyle(
-                    color: t.dark ? ink : accent,
-                    fontWeight: pw.FontWeight.bold,
-                    fontSize: 15 * k)),
-          ],
-        ),
-      );
-    }
-
+  pw.Widget page() {
+    final double pad = JarPageMetrics.pad * k;
+    final double gap = JarPageMetrics.gap * k;
     return pw.Container(
-      color: _c(t.page),
-      padding: pw.EdgeInsets.fromLTRB(padX, padTop, padX, padBottom),
-      child: pw.Column(
-        crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+      width: w,
+      height: h,
+      decoration: pw.BoxDecoration(
+        gradient: pw.LinearGradient(
+          begin: pw.Alignment.topCenter,
+          end: pw.Alignment.bottomCenter,
+          colors: <PdfColor>[_c(t.page), _c(t.pageAlt)],
+        ),
+      ),
+      child: pw.Stack(
         children: <pw.Widget>[
-          brandRow(),
-          pw.SizedBox(height: gapM),
-          _header(card, texts, t, k, headerH),
-          pw.SizedBox(height: gapM),
-          _grid(card, t, k, innerW, gridH, texts.rtl),
-          pw.SizedBox(height: gapM),
-          _progress(card, texts, t, k, progressH, innerW),
-          pw.SizedBox(height: gapS),
-          pw.SizedBox(
-            height: linesH,
-            child: pw.Row(
-              children: <pw.Widget>[
-                pw.Expanded(
-                    child: _line(texts.nameLine, card.owner, ink, muted, k)),
-                pw.SizedBox(width: 16 * k),
-                pw.Expanded(
-                    flex: 2,
-                    child: _line(texts.notesLine, card.note, ink, muted, k)),
-              ],
-            ),
-          ),
-          pw.SizedBox(height: gapS),
-          pw.SizedBox(
-            height: footerH,
-            child: pw.Row(
-              children: <pw.Widget>[
-                pw.Text(texts.tagline,
-                    style: pw.TextStyle(
-                        color: accent,
-                        fontSize: 9 * k,
-                        fontWeight: pw.FontWeight.bold)),
-                pw.Spacer(),
-                pw.Text('dgotix.com',
-                    textDirection: pw.TextDirection.ltr,
-                    style: pw.TextStyle(color: muted, fontSize: 9 * k)),
-              ],
+          if (card.decor && t.decor != JarDecor.none)
+            for (final DecorSpot s in DecorSpot.page)
+              pw.Positioned(
+                left: _left(s.x * w - s.size * k / 2, s.size * k, w),
+                top: s.y * h - s.size * k / 2,
+                child: _shape(
+                    t.decor,
+                    s.size * k,
+                    s.strong
+                        ? _c(t.accent)
+                        : _c(JarTheme.mix(t.accent, t.page, 0.45))),
+              ),
+          pw.Positioned(
+            left: pad,
+            top: pad,
+            child: pw.SizedBox(
+              width: m.innerW * k,
+              child: pw.Column(
+                crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+                children: <pw.Widget>[
+                  pw.SizedBox(height: m.headerH * k, child: _header()),
+                  pw.SizedBox(height: gap),
+                  _grid(),
+                  pw.SizedBox(height: gap),
+                  pw.SizedBox(
+                      height: JarPageMetrics.trackH * k, child: _track()),
+                  pw.SizedBox(height: gap),
+                  pw.SizedBox(
+                      height: JarPageMetrics.footerH * k, child: _footer()),
+                ],
+              ),
             ),
           ),
         ],
@@ -161,180 +140,301 @@ abstract final class JarCardPdf {
     );
   }
 
-  static pw.Widget _header(
-      JarCard card, JarCardTexts texts, JarTheme t, double k, double h) {
-    final PdfColor on = _c(t.onHeader);
-    final bool outlined = t.header == t.page;
-    return pw.Container(
-      height: h,
-      padding: pw.EdgeInsets.symmetric(horizontal: 18 * k, vertical: 8 * k),
-      decoration: pw.BoxDecoration(
-        color: _c(t.header),
-        borderRadius: pw.BorderRadius.circular(14 * k),
-        border: outlined
-            ? pw.Border.all(color: _c(t.jarBorder), width: 0.8)
-            : null,
-      ),
-      child: pw.Row(
-        children: <pw.Widget>[
-          pw.Expanded(
-            child: pw.Column(
-              mainAxisAlignment: pw.MainAxisAlignment.center,
-              crossAxisAlignment: pw.CrossAxisAlignment.start,
-              children: <pw.Widget>[
-                pw.Text(texts.heading,
-                    style: pw.TextStyle(color: on, fontSize: 10 * k)),
-                pw.SizedBox(height: 2 * k),
-                pw.Text(card.name,
-                    maxLines: 1,
-                    style: pw.TextStyle(
-                        color: on,
-                        fontSize: 19 * k,
-                        fontWeight: pw.FontWeight.bold)),
-              ],
-            ),
-          ),
-          pw.SizedBox(width: 12 * k),
-          pw.Column(
-            mainAxisAlignment: pw.MainAxisAlignment.center,
-            crossAxisAlignment: pw.CrossAxisAlignment.end,
+  pw.Widget _logo(double height) {
+    final String? svg = t.dark ? (art.logoMonoSvg ?? art.logoSvg) : art.logoSvg;
+    if (svg != null && svg.trim().isNotEmpty) {
+      try {
+        return pw.SvgImage(svg: svg, height: height);
+      } catch (_) {/* the wordmark below */}
+    }
+    return pw.Text('DGOTIX',
+        style: pw.TextStyle(
+            color: _c(t.accent),
+            fontWeight: pw.FontWeight.bold,
+            fontSize: height * 0.8,
+            letterSpacing: 1.2));
+  }
+
+  pw.Widget _header() {
+    final double s = m.headerScale * k;
+    final pw.Widget block = pw.Column(
+      children: <pw.Widget>[
+        pw.SizedBox(
+          height: 20 * s,
+          child: pw.Row(
             children: <pw.Widget>[
-              pw.Text(JarMoney.withSymbol(card.target),
+              _logo(15 * s),
+              pw.Spacer(),
+              pw.Text('SmartBudget',
+                  textDirection: pw.TextDirection.ltr,
                   style: pw.TextStyle(
-                      color: outlined ? _c(t.accent) : on,
-                      fontSize: 19 * k,
-                      fontWeight: pw.FontWeight.bold)),
-              pw.SizedBox(height: 4 * k),
-              pw.Container(
-                padding: pw.EdgeInsets.symmetric(
-                    horizontal: 8 * k, vertical: 2 * k),
-                decoration: pw.BoxDecoration(
-                  color: outlined ? _c(t.page) : _c(t.accent),
-                  border: pw.Border.all(color: on, width: 0.5),
-                  borderRadius: pw.BorderRadius.circular(99),
-                ),
-                child: pw.Text(texts.jarsLabel,
-                    style: pw.TextStyle(
-                        color: outlined ? on : _c(t.onHeader),
-                        fontSize: 9 * k,
-                        fontWeight: pw.FontWeight.bold)),
-              ),
+                      color: t.dark ? _c(t.ink) : _c(t.accent),
+                      fontWeight: pw.FontWeight.bold,
+                      fontSize: 13 * s)),
             ],
           ),
-        ],
-      ),
+        ),
+        pw.SizedBox(height: 8 * s),
+        pw.Container(
+          height: 70 * s,
+          padding: pw.EdgeInsets.symmetric(horizontal: 22 * s),
+          alignment: pw.Alignment.center,
+          decoration: pw.BoxDecoration(
+            color: _c(t.header),
+            borderRadius: pw.BorderRadius.circular(35 * s),
+          ),
+          child: pw.FittedBox(
+            fit: pw.BoxFit.scaleDown,
+            child: pw.RichText(
+              maxLines: 1,
+              text: pw.TextSpan(children: <pw.InlineSpan>[
+                for (final TitleRun r in TitleRun.split(texts.title))
+                  pw.TextSpan(
+                    text: r.text,
+                    style: pw.TextStyle(
+                      color: r.number ? _c(t.highlight) : _c(t.onHeader),
+                      fontSize: (r.number ? 36 : 30) * s,
+                      fontWeight: pw.FontWeight.bold,
+                    ),
+                  ),
+              ]),
+            ),
+          ),
+        ),
+        pw.SizedBox(height: 8 * s),
+        pw.Container(
+          height: 40 * s,
+          padding: pw.EdgeInsets.symmetric(horizontal: 18 * s),
+          alignment: pw.Alignment.center,
+          decoration: pw.BoxDecoration(
+            color: _c(t.ribbon),
+            borderRadius: pw.BorderRadius.circular(20 * s),
+            border: pw.Border.all(color: _c(t.jarBorder), width: 1.5 * k),
+          ),
+          child: pw.FittedBox(
+            fit: pw.BoxFit.scaleDown,
+            child: pw.Text(texts.toSave,
+                maxLines: 1,
+                style: pw.TextStyle(
+                    color: _c(t.onRibbon),
+                    fontSize: 18 * s,
+                    fontWeight: pw.FontWeight.bold)),
+          ),
+        ),
+        pw.SizedBox(height: 6 * s),
+        pw.SizedBox(
+          height: 16 * s,
+          child: pw.Center(
+            child: pw.Text(texts.jarsLabel,
+                style: pw.TextStyle(
+                    color: _c(t.accent),
+                    fontSize: 10.5 * s,
+                    fontWeight: pw.FontWeight.bold)),
+          ),
+        ),
+      ],
+    );
+    final Uint8List? owl = art.owlPng;
+    if (!card.mascot || owl == null) return block;
+    return pw.Row(
+      children: <pw.Widget>[
+        pw.SizedBox(
+          width: m.mascotW * k,
+          height: m.headerH * k,
+          child: pw.Image(pw.MemoryImage(owl), fit: pw.BoxFit.contain),
+        ),
+        pw.SizedBox(width: 10 * k),
+        pw.Expanded(child: block),
+      ],
     );
   }
 
   /// The jars, each placed at its own spot (RTL pages count from the right).
-  static pw.Widget _grid(JarCard card, JarTheme t, double k, double w,
-      double h, bool rtl) {
-    final double gap = 5 * k;
-    final JarGrid g = JarLayout.grid(card.count, w, h, gap: gap);
+  pw.Widget _grid() {
+    final double gap = JarPageMetrics.jarGap * k;
+    final double gw = m.innerW * k;
+    final double gh = m.gridH * k;
+    final JarGrid g = JarLayout.grid(card.count, gw, gh, gap: gap);
     return pw.SizedBox(
-      width: w,
-      height: h,
+      width: gw,
+      height: gh,
       child: pw.Stack(
         children: <pw.Widget>[
           for (int i = 0; i < card.count; i++)
-            () {
-              final int col = i % g.columns;
-              final int row = i ~/ g.columns;
-              final double x = rtl
-                  ? w - (col + 1) * g.cellWidth - col * gap
-                  : col * (g.cellWidth + gap);
-              final double y = row * (g.cellHeight + gap);
-              return pw.Positioned(
-                left: x,
-                top: y,
-                child: pw.SizedBox(
-                  width: g.cellWidth,
-                  height: g.cellHeight,
-                  child: pw.Center(
-                      child: _jar(card, i, t, g.cellWidth, g.cellHeight)),
-                ),
-              );
-            }(),
+            pw.Positioned(
+              left: _left((i % g.columns) * (g.cellWidth + gap), g.cellWidth, gw),
+              top: (i ~/ g.columns) * (g.cellHeight + gap),
+              child: pw.SizedBox(
+                width: g.cellWidth,
+                height: g.cellHeight,
+                child: pw.Center(child: _jar(i, g.cellWidth, g.cellHeight)),
+              ),
+            ),
         ],
       ),
     );
   }
 
-  static pw.Widget _jar(JarCard card, int i, JarTheme t, double cw, double ch) {
-    final double w =
-        cw < ch / JarLayout.jarAspect ? cw : ch / JarLayout.jarAspect;
-    final double h = w * JarLayout.jarAspect;
+  pw.Widget _jar(int i, double cw, double ch) {
+    final double jw = cw < ch / JarLayout.jarAspect ? cw : ch / JarLayout.jarAspect;
+    final double jh = jw * JarLayout.jarAspect;
     final bool done = card.done.contains(i);
     final PdfColor fg = _c(done ? t.onDone : t.ink);
-    final PdfColor fill = _c(done ? t.doneFill : t.jarFill);
+    final PdfColor shine = done
+        ? _c(JarTheme.mix(t.doneFill, 0xFFFFFFFF, 0.35))
+        : _c(JarTheme.mix(t.jarBorder, t.jarFill, 0.45));
+    pw.Widget at(double x, double y, double width, double height, pw.Widget c) =>
+        pw.Positioned(
+          left: _left(x, width, jw),
+          top: y,
+          child: pw.SizedBox(width: width, height: height, child: c),
+        );
+
     return pw.SizedBox(
-      width: w,
-      height: h,
-      child: pw.Column(
+      width: jw,
+      height: jh,
+      child: pw.Stack(
         children: <pw.Widget>[
-          pw.Container(
-            width: w * 0.62,
-            height: h * 0.12,
-            decoration: pw.BoxDecoration(
-              color: _c(t.jarLid),
-              borderRadius: pw.BorderRadius.only(
-                topLeft: pw.Radius.circular(w * 0.06),
-                topRight: pw.Radius.circular(w * 0.06),
+          at(
+            0,
+            0.17 * jh,
+            jw,
+            0.83 * jh,
+            pw.Container(
+              decoration: pw.BoxDecoration(
+                color: _c(done ? t.doneFill : t.jarFill),
+                borderRadius: pw.BorderRadius.circular(0.2 * jw),
+                border: pw.Border.all(
+                    color: _c(done ? t.doneFill : t.jarBorder),
+                    width: (0.025 * jw).clamp(0.5, 2.0)),
               ),
             ),
           ),
-          pw.Container(
-            width: w,
-            height: h * 0.88,
-            decoration: pw.BoxDecoration(
-              color: fill,
-              borderRadius: pw.BorderRadius.circular(w * 0.2),
-              border: pw.Border.all(
-                  color: _c(done ? t.doneFill : t.jarBorder),
-                  width: (w * 0.025).clamp(0.5, 1.6)),
-            ),
-            padding: pw.EdgeInsets.symmetric(horizontal: w * 0.06),
-            child: pw.Column(
-              mainAxisAlignment: pw.MainAxisAlignment.center,
-              children: <pw.Widget>[
-                if (done)
-                  _tick(h * 0.2, fg)
-                else
-                  pw.Text('${i + 1}',
-                      style: pw.TextStyle(
-                          color: _c(t.accent),
-                          fontSize: h * 0.2,
-                          fontWeight: pw.FontWeight.bold)),
-                pw.FittedBox(
-                  fit: pw.BoxFit.scaleDown,
-                  child: pw.Text(JarMoney.jar(card, i),
-                      textDirection: pw.TextDirection.ltr,
-                      style: pw.TextStyle(
-                          color: fg,
-                          fontSize: h * 0.14,
-                          fontWeight: pw.FontWeight.bold)),
-                ),
-                if (done)
-                  pw.Text('${i + 1}',
-                      style: pw.TextStyle(color: fg, fontSize: h * 0.1)),
-              ],
+          at(
+            0.09 * jw,
+            0.34 * jh,
+            0.07 * jw,
+            0.4 * jh,
+            pw.Container(
+              decoration: pw.BoxDecoration(
+                color: shine,
+                borderRadius: pw.BorderRadius.circular(jw),
+              ),
             ),
           ),
+          at(
+            0.08 * jw,
+            0,
+            0.84 * jw,
+            0.22 * jh,
+            pw.Container(
+              alignment: pw.Alignment.center,
+              decoration: pw.BoxDecoration(
+                color: _c(t.jarLid),
+                borderRadius: pw.BorderRadius.circular(0.08 * jw),
+              ),
+              child: pw.Text('${i + 1}',
+                  style: pw.TextStyle(
+                      color: _c(t.onLid),
+                      fontSize: 0.16 * jh,
+                      fontWeight: pw.FontWeight.bold)),
+            ),
+          ),
+          at(
+            0.1 * jw,
+            0.3 * jh,
+            0.8 * jw,
+            0.32 * jh,
+            pw.FittedBox(
+              fit: pw.BoxFit.scaleDown,
+              child: pw.Text(JarMoney.jar(card, i),
+                  textDirection: pw.TextDirection.ltr,
+                  style: pw.TextStyle(
+                      color: fg,
+                      fontSize: 0.21 * jh,
+                      fontWeight: pw.FontWeight.bold)),
+            ),
+          ),
+          at(
+            0.1 * jw,
+            0.6 * jh,
+            0.8 * jw,
+            0.18 * jh,
+            pw.FittedBox(
+              fit: pw.BoxFit.scaleDown,
+              child: pw.Text(card.currency.symbol,
+                  style: pw.TextStyle(
+                      color: done ? fg : _c(t.muted),
+                      fontSize: 0.12 * jh,
+                      fontWeight: pw.FontWeight.bold)),
+            ),
+          ),
+          if (done)
+            at(0.42 * jw, 0.79 * jh, 0.16 * jw, 0.15 * jh,
+                _tick(0.15 * jh, fg))
+          else if (card.decor && t.decor != JarDecor.none)
+            at(0.45 * jw, 0.81 * jh, 0.1 * jh, 0.1 * jh,
+                _shape(t.decor, 0.1 * jh, _c(t.accent))),
         ],
       ),
     );
   }
 
-  /// A drawn tick (no font needed for ✓).
-  static pw.Widget _tick(double size, PdfColor colour) => pw.CustomPaint(
+  /// A heart, a sparkle or a coin, from [JarShapes] (PDF's y axis points up).
+  pw.Widget _shape(JarDecor kind, double size, PdfColor colour) =>
+      pw.CustomPaint(
         size: PdfPoint(size, size),
-        painter: (PdfGraphics canvas, PdfPoint s) {
-          canvas
+        painter: (PdfGraphics g, PdfPoint box) {
+          final double s = box.x;
+          double y(double v) => box.y - v * s;
+          switch (kind) {
+            case JarDecor.hearts:
+              g.moveTo(JarShapes.heartStart[0] * s, y(JarShapes.heartStart[1]));
+              for (final List<double> c in JarShapes.heartCurves) {
+                g.curveTo(c[0] * s, y(c[1]), c[2] * s, y(c[3]), c[4] * s,
+                    y(c[5]));
+              }
+              g
+                ..closePath()
+                ..setFillColor(colour)
+                ..fillPath();
+            case JarDecor.sparkles:
+              for (int i = 0; i < JarShapes.sparkle.length; i++) {
+                final List<double> p = JarShapes.sparkle[i];
+                if (i == 0) {
+                  g.moveTo(p[0] * s, y(p[1]));
+                } else {
+                  g.lineTo(p[0] * s, y(p[1]));
+                }
+              }
+              g
+                ..closePath()
+                ..setFillColor(colour)
+                ..fillPath();
+            case JarDecor.coins:
+              g
+                ..drawEllipse(s / 2, s / 2, s / 2, s / 2)
+                ..setFillColor(_c(t.highlight))
+                ..fillPath()
+                ..drawEllipse(s / 2, s / 2, s * 0.36, s * 0.36)
+                ..setStrokeColor(colour)
+                ..setLineWidth(s * 0.08)
+                ..strokePath();
+            case JarDecor.none:
+              break;
+          }
+        },
+      );
+
+  /// A drawn tick (no font needed for ✓).
+  pw.Widget _tick(double size, PdfColor colour) => pw.CustomPaint(
+        size: PdfPoint(size, size),
+        painter: (PdfGraphics g, PdfPoint s) {
+          g
             ..setStrokeColor(colour)
             ..setLineWidth(s.x * 0.14)
             ..setLineCap(PdfLineCap.round)
             ..setLineJoin(PdfLineJoin.round)
-            // PDF's y axis points up.
             ..moveTo(s.x * 0.15, s.y * 0.5)
             ..lineTo(s.x * 0.42, s.y * 0.22)
             ..lineTo(s.x * 0.88, s.y * 0.8)
@@ -342,77 +442,155 @@ abstract final class JarCardPdf {
         },
       );
 
-  static pw.Widget _progress(JarCard card, JarCardTexts texts, JarTheme t,
-      double k, double h, double w) {
+  pw.Widget _track() {
     final double p = card.progress.clamp(0.0, 1.0);
-    return pw.SizedBox(
-      height: h,
-      child: pw.Column(
-        crossAxisAlignment: pw.CrossAxisAlignment.stretch,
-        children: <pw.Widget>[
-          pw.Row(
+    final pw.TextStyle small = pw.TextStyle(color: _c(t.muted), fontSize: 9 * k);
+    final pw.TextStyle strong = pw.TextStyle(
+        color: _c(t.ink), fontSize: 10 * k, fontWeight: pw.FontWeight.bold);
+    pw.Widget line(String label, String value) => pw.Container(
+          alignment: rtl ? pw.Alignment.bottomRight : pw.Alignment.bottomLeft,
+          padding: pw.EdgeInsets.only(bottom: 3 * k),
+          decoration: pw.BoxDecoration(
+            border: pw.Border(
+                bottom: pw.BorderSide(color: _c(t.muted), width: 0.5 * k)),
+          ),
+          child: pw.RichText(
+            maxLines: 1,
+            text: pw.TextSpan(children: <pw.InlineSpan>[
+              pw.TextSpan(text: '$label: ', style: small),
+              pw.TextSpan(text: value, style: strong),
+            ]),
+          ),
+        );
+    return pw.Column(
+      children: <pw.Widget>[
+        pw.SizedBox(
+          height: 24 * k,
+          child: pw.Row(
+            crossAxisAlignment: pw.CrossAxisAlignment.end,
             children: <pw.Widget>[
-              pw.Text('${texts.saved}: ${JarMoney.withSymbol(card.saved)}',
-                  style: pw.TextStyle(
-                      color: _c(t.ink),
-                      fontSize: 10 * k,
-                      fontWeight: pw.FontWeight.bold)),
-              pw.Spacer(),
-              pw.Text(JarMoney.percent(p),
-                  textDirection: pw.TextDirection.ltr,
-                  style: pw.TextStyle(
-                      color: _c(t.accent),
-                      fontSize: 11 * k,
-                      fontWeight: pw.FontWeight.bold)),
+              pw.Expanded(child: line(texts.nameLine, card.owner)),
+              pw.SizedBox(width: 16 * k),
+              pw.Expanded(flex: 2, child: line(texts.notesLine, card.note)),
             ],
           ),
-          pw.SizedBox(height: 5 * k),
-          pw.Container(
-            height: 9 * k,
-            decoration: pw.BoxDecoration(
-              color: _c(t.jarBorder),
-              borderRadius: pw.BorderRadius.circular(99),
-            ),
-            alignment:
-                texts.rtl ? pw.Alignment.centerRight : pw.Alignment.centerLeft,
-            child: p <= 0
-                ? pw.SizedBox()
-                : pw.Container(
-                    width: w * p,
-                    height: 9 * k,
-                    decoration: pw.BoxDecoration(
-                      color: _c(t.accent),
-                      borderRadius: pw.BorderRadius.circular(99),
-                    ),
+        ),
+        pw.SizedBox(height: 6 * k),
+        pw.SizedBox(
+          height: 22 * k,
+          child: pw.Row(
+            children: <pw.Widget>[
+              pw.Text('${texts.saved}: ', style: small),
+              pw.Text(JarMoney.inLine(card.saved, rtl: rtl), style: strong),
+              pw.SizedBox(width: 10 * k),
+              // The bar: a filled part and an empty part, sized by flex.
+              pw.Expanded(
+                child: pw.Container(
+                  height: 8 * k,
+                  decoration: pw.BoxDecoration(
+                    color: _c(JarTheme.mix(t.jarBorder, t.pageAlt, 0.4)),
+                    borderRadius: pw.BorderRadius.circular(99),
                   ),
+                  child: pw.Row(
+                    children: <pw.Widget>[
+                      if (p > 0)
+                        pw.Expanded(
+                          flex: (p * 1000).round().clamp(1, 1000),
+                          child: pw.Container(
+                            decoration: pw.BoxDecoration(
+                              color: _c(t.accent),
+                              borderRadius: pw.BorderRadius.circular(99),
+                            ),
+                          ),
+                        ),
+                      if (p < 1)
+                        pw.Expanded(
+                          flex: ((1 - p) * 1000).round().clamp(1, 1000),
+                          child: pw.SizedBox(),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+              pw.SizedBox(width: 10 * k),
+              pw.Text(JarMoney.percent(p),
+                  textDirection: pw.TextDirection.ltr,
+                  style: strong.copyWith(color: _c(t.accent))),
+              pw.SizedBox(width: 10 * k),
+              pw.Text('${texts.remaining}: ', style: small),
+              pw.Text(JarMoney.inLine(card.remaining, rtl: rtl), style: strong),
+            ],
           ),
-          pw.SizedBox(height: 4 * k),
-          pw.Text('${texts.remaining}: ${JarMoney.withSymbol(card.remaining)}',
-              style: pw.TextStyle(color: _c(t.muted), fontSize: 9 * k)),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
-  static pw.Widget _line(
-          String label, String value, PdfColor ink, PdfColor muted, double k) =>
-      pw.Container(
-        alignment: pw.Alignment.bottomLeft,
-        padding: pw.EdgeInsets.only(bottom: 2 * k),
-        decoration: pw.BoxDecoration(
-          border: pw.Border(bottom: pw.BorderSide(color: muted, width: 0.5)),
+  pw.Widget _footer() {
+    final String? qr = art.qrSvg;
+    return pw.Row(
+      children: <pw.Widget>[
+        _logo(20 * k),
+        pw.SizedBox(width: 12 * k),
+        pw.Expanded(
+          child: pw.Center(
+            child: pw.Container(
+              height: 34 * k,
+              padding: pw.EdgeInsets.symmetric(horizontal: 18 * k),
+              alignment: pw.Alignment.center,
+              decoration: pw.BoxDecoration(
+                color: _c(t.header),
+                borderRadius: pw.BorderRadius.circular(17 * k),
+              ),
+              child: pw.FittedBox(
+                fit: pw.BoxFit.scaleDown,
+                child: pw.Text(texts.footer,
+                    maxLines: 1,
+                    style: pw.TextStyle(
+                        color: _c(t.onHeader),
+                        fontSize: 12.5 * k,
+                        fontWeight: pw.FontWeight.bold)),
+              ),
+            ),
+          ),
         ),
-        child: pw.RichText(
-          maxLines: 1,
-          text: pw.TextSpan(children: <pw.InlineSpan>[
-            pw.TextSpan(
-                text: '$label: ',
-                style: pw.TextStyle(color: muted, fontSize: 9 * k)),
-            pw.TextSpan(
-                text: value,
+        pw.SizedBox(width: 12 * k),
+        if (card.promo && qr != null) ...<pw.Widget>[
+          pw.SvgImage(svg: qr, width: 46 * k, height: 46 * k),
+          pw.SizedBox(width: 6 * k),
+          pw.SizedBox(
+            width: 96 * k,
+            child: pw.Column(
+              mainAxisAlignment: pw.MainAxisAlignment.center,
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: <pw.Widget>[
+                pw.Text(texts.promo,
+                    maxLines: 2,
+                    style: pw.TextStyle(
+                        color: _c(t.ink),
+                        fontSize: 8.5 * k,
+                        fontWeight: pw.FontWeight.bold)),
+                pw.SizedBox(height: 2 * k),
+                pw.Text('dgotix.com',
+                    textDirection: pw.TextDirection.ltr,
+                    style: pw.TextStyle(
+                        color: _c(t.accent),
+                        fontSize: 8.5 * k,
+                        fontWeight: pw.FontWeight.bold)),
+              ],
+            ),
+          ),
+        ] else
+          pw.SizedBox(
+            width: 120 * k,
+            child: pw.Text(texts.tagline,
+                maxLines: 2,
                 style: pw.TextStyle(
-                    color: ink, fontSize: 10 * k, fontWeight: pw.FontWeight.bold)),
-          ]),
-        ),
-      );
+                    color: _c(t.accent),
+                    fontSize: 10 * k,
+                    fontWeight: pw.FontWeight.bold)),
+          ),
+      ],
+    );
+  }
 }

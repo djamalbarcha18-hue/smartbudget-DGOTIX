@@ -21,6 +21,7 @@ import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_layou
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_texts.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_themes.dart';
 import 'package:smartbudget/features/reports/data/report_fonts.dart';
+import 'package:smartbudget/features/share/domain/share_qr.dart';
 import 'package:smartbudget/features/shell/nav_destinations.dart';
 
 int _sum(List<int> xs) => xs.fold<int>(0, (int a, int b) => a + b);
@@ -181,6 +182,10 @@ void main() {
           .toggle(42, DateTime(2026, 12, 2))
           .copyWith(
               themeId: 'premiumDark',
+              lang: 'fr',
+              accent: 0xFF0D9488,
+              mascot: false,
+              promo: false,
               owner: 'Djamal',
               note: 'سيارة',
               paper: JarPaper.a3,
@@ -191,6 +196,20 @@ void main() {
       expect(back.jars, c.jars);
       expect(back.done, <int>{3, 42});
       expect(back.paper, JarPaper.a3);
+      expect(back.lang, 'fr');
+      expect(back.accent, 0xFF0D9488);
+      expect(back.mascot, isFalse);
+      expect(back.decor, isTrue);
+      expect(back.promo, isFalse);
+      // Cards saved before the options existed read with them on.
+      final Map<String, dynamic> old = _card().toJson()
+        ..remove('mascot')
+        ..remove('decor')
+        ..remove('promo')
+        ..remove('lang');
+      final JarCard o = JarCard.fromJson(old);
+      expect(<bool>[o.mascot, o.decor, o.promo], <bool>[true, true, true]);
+      expect(o.lang, isNull);
       expect(back.landscape, isTrue);
     });
 
@@ -239,21 +258,30 @@ void main() {
       return JarCardPdf.build(
         c,
         JarCardTexts(
-          heading: lang.rtl ? 'تحدي الادخار' : 'Savings Challenge',
+          title: lang.rtl ? 'تحدي 10 مليون' : '10 million challenge',
+          toSave: 'Save ${JarMoney.inLine(c.target, rtl: lang.rtl)}',
           jarsLabel: '${c.count}',
           saved: lang.rtl ? 'تم ادخاره' : 'Saved',
           remaining: lang.rtl ? 'المتبقي' : 'Remaining',
           nameLine: lang.rtl ? 'الاسم' : 'Name',
           notesLine: lang.rtl ? 'ملاحظات' : 'Notes',
+          footer: lang.rtl ? 'تحدي الحصالة مع DGOTIX' : 'Savings jar challenge',
+          promo: lang.rtl ? 'تابع تقدّمك في SmartBudget' : 'Track it',
           tagline: lang.rtl ? 'ادّخر بذكاء، حقّق أهدافك' : 'Save smart',
           rtl: lang.rtl,
         ),
         base: open(faces.base),
         bold: open(faces.bold),
         fallback: <pw.Font>[for (final String p in faces.fallback) open(p)],
-        logoSvg: File('assets/brand/dgotix-logo.svg').readAsStringSync(),
-        logoMonoSvg:
-            File('assets/brand/dgotix-logo-mono.svg').readAsStringSync(),
+        art: JarPdfArt(
+          logoSvg: File('assets/brand/dgotix-logo.svg').readAsStringSync(),
+          logoMonoSvg:
+              File('assets/brand/dgotix-logo-mono.svg').readAsStringSync(),
+          owlPng: c.mascot
+              ? File('assets/brand/dgotix-owl-saver.png').readAsBytesSync()
+              : null,
+          qrSvg: c.promo ? ShareQr.svg('https://smartbudget.dgotix.com/') : null,
+        ),
       );
     }
 
@@ -273,12 +301,24 @@ void main() {
       }
     }
 
-    test('every theme and 200 jars lay out', () async {
+    test('every theme, its own colour, and 200 jars lay out', () async {
       for (final JarTheme t in JarThemes.all) {
         final JarCard c = _card(count: 200).copyWith(themeId: t.id);
         final Uint8List bytes = await build(c, AppLang.ar);
         expect(String.fromCharCodes(bytes.take(5)), '%PDF-');
+        final JarCard own = _card(count: 25)
+            .toggle(3, DateTime(2026, 12, 2))
+            .copyWith(themeId: t.id, accent: JarThemes.accents[2]);
+        expect(String.fromCharCodes((await build(own, AppLang.en)).take(5)),
+            '%PDF-');
       }
+    });
+
+    test('without owl, decorations and footer', () async {
+      final JarCard c = _card()
+          .copyWith(mascot: false, decor: false, promo: false, landscape: true);
+      final Uint8List bytes = await build(c, AppLang.ur);
+      expect(String.fromCharCodes(bytes.take(5)), '%PDF-');
     });
 
     test('A3 is the bigger page, landscape turns it', () {
@@ -286,6 +326,40 @@ void main() {
       expect(JarCardPdf.formatOf(a3).width, PdfPageFormat.a3.width);
       final JarCard a4l = _card().copyWith(landscape: true);
       expect(JarCardPdf.formatOf(a4l).width, PdfPageFormat.a4.height);
+    });
+  });
+
+  group('titles and colours', () {
+    test('a round target is titled in words, others in full', () {
+      final JarCard c = _card();
+      expect(JarMoney.short(c.target, 'en'), '10 million');
+      expect(JarMoney.short(c.target, 'ar'), contains('10'));
+      expect(JarMoney.short(c.target, 'ar'), isNot(contains('١')));
+      expect(JarMoney.short(_card(units: 12345678).target, 'en'),
+          '12,345,678');
+      expect(JarMoney.roundish(2500000), isTrue);
+      expect(JarMoney.roundish(2510000), isFalse);
+    });
+
+    test("the title's numbers are found so they can stand out", () {
+      final List<TitleRun> runs = TitleRun.split('تحدي 10 مليون');
+      expect(runs.map((TitleRun r) => r.text).join(), 'تحدي 10 مليون');
+      expect(runs.where((TitleRun r) => r.number).single.text, '10');
+      expect(TitleRun.split('1,000 USD challenge').first.text, '1,000');
+    });
+
+    test("an amount reads in the line's direction", () {
+      final JarCard c = _card();
+      expect(JarMoney.inLine(c.target, rtl: true), '10,000,000 د.ج');
+      expect(JarMoney.inLine(c.target, rtl: false), contains('10,000,000'));
+    });
+
+    test("a template in the user's colour keeps its page", () {
+      final JarTheme t = JarThemes.resolve('pink', 0xFF0D9488);
+      expect(t.header, 0xFF0D9488);
+      expect(t.doneFill, 0xFF0D9488);
+      expect(t.page, JarThemes.pink.page);
+      expect(JarThemes.resolve('pink', null), same(JarThemes.pink));
     });
   });
 

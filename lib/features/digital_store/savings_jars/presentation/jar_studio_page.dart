@@ -29,18 +29,48 @@ import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_theme
 import 'package:smartbudget/features/digital_store/savings_jars/presentation/jar_card_view.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
-/// The words on the card in [l]'s language.
-JarCardTexts jarTextsOf(AppLocalizations l, JarCard c, {required bool rtl}) =>
-    JarCardTexts(
-      heading: l.jarCardHeading,
-      jarsLabel: l.jarJars(c.count),
-      saved: l.jarSaved,
-      remaining: l.jarRemaining,
-      nameLine: l.jarNameLine,
-      notesLine: l.jarNotesLine,
-      tagline: l.jarTagline,
-      rtl: rtl,
-    );
+/// The languages a card can be printed in: the app's offered languages
+/// whose letters the PDF can set (AppLang.pdfInEnglish).
+List<AppLang> jarCardLanguages() => <AppLang>[
+      for (final AppLang x in AppLang.values)
+        if (!x.hidden && !x.pdfInEnglish) x,
+    ];
+
+/// The card's language: its own choice, else the app's (English when the
+/// app's language can't be printed).
+AppLang jarCardLang(JarCard c, AppLang app) {
+  final String? code = c.lang;
+  if (code != null) {
+    for (final AppLang x in jarCardLanguages()) {
+      if (x.code == code) return x;
+    }
+  }
+  return app.pdfInEnglish ? AppLang.en : app;
+}
+
+/// The title a card shows: its name, or one made from its target.
+String jarTitleOf(AppLocalizations l, JarCard c, AppLang lang) =>
+    c.name.trim().isNotEmpty
+        ? c.name.trim()
+        : l.jarTitleAuto(JarMoney.short(c.target, lang.code));
+
+/// The words on the card, in the card's language [lang].
+JarCardTexts jarTextsOf(JarCard c, AppLang lang) {
+  final AppLocalizations l = lookupAppLocalizations(Locale(lang.code));
+  return JarCardTexts(
+    title: jarTitleOf(l, c, lang),
+    toSave: l.jarToSave(JarMoney.inLine(c.target, rtl: lang.rtl)),
+    jarsLabel: l.jarJars(c.count),
+    saved: l.jarSaved,
+    remaining: l.jarRemaining,
+    nameLine: l.jarNameLine,
+    notesLine: l.jarNotesLine,
+    footer: l.jarFooterWith,
+    promo: l.jarPromo,
+    tagline: l.jarTagline,
+    rtl: lang.rtl,
+  );
+}
 
 String jarThemeName(AppLocalizations l, String id) => switch (id) {
       'premiumDark' => l.jarThemePremiumDark,
@@ -124,13 +154,13 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
     _note.text = card.note;
   }
 
-  JarCard _fresh(String name) {
+  JarCard _fresh() {
     final String base = ref.read(baseCurrencyProvider);
     final String code = Currencies.isKnown(base) ? base : 'USD';
     final int units = code == 'DZD' ? 1000000 : 10000;
     return JarCard.create(
       id: JarCardActions.newId(),
-      name: name,
+      name: '',
       currencyCode: code,
       targetMinor: units * Currencies.byCode(code).minorPerUnit,
       count: 100,
@@ -224,13 +254,9 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
 
   Future<void> _export({required bool print}) async {
     final AppLocalizations ui = AppLocalizations.of(context);
-    final AppLang shown = appLangOf(context);
-    final AppLang lang = shown.pdfInEnglish ? AppLang.en : shown;
-    final AppLocalizations l = lang == shown
-        ? ui
-        : lookupAppLocalizations(const Locale('en'));
     final JarCard card = _card!;
-    final JarCardTexts texts = jarTextsOf(l, card, rtl: lang.rtl);
+    final AppLang lang = jarCardLang(card, appLangOf(context));
+    final JarCardTexts texts = jarTextsOf(card, lang);
     setState(() => _busy = true);
     try {
       await _store();
@@ -251,7 +277,7 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
     final AppLocalizations l = AppLocalizations.of(context);
     if (_card == null) {
       if (widget.cardId == 'new') {
-        _load(_fresh(l.jarDefaultName), stored: false);
+        _load(_fresh(), stored: false);
       } else {
         final AsyncValue<List<JarCard>> all = ref.watch(jarCardsProvider);
         final JarCard? found = all.valueOrNull
@@ -270,8 +296,8 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
       }
     }
     final JarCard card = _card!;
-    final bool rtl = Directionality.of(context) == TextDirection.rtl;
-    final JarCardTexts texts = jarTextsOf(l, card, rtl: rtl);
+    final AppLang cardLang = jarCardLang(card, appLangOf(context));
+    final JarCardTexts texts = jarTextsOf(card, cardLang);
     final DsColors c = context.dsColors;
     final TextTheme t = Theme.of(context).textTheme;
 
@@ -430,10 +456,18 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
           TextField(
             controller: _name,
             maxLength: 40,
-            decoration: InputDecoration(labelText: l.jarName, counterText: ''),
-            onChanged: (String v) => _set(card.copyWith(
-                name: v.trim().isEmpty ? l.jarDefaultName : v.trim(),
-                updatedAt: AppClock.now())),
+            decoration: InputDecoration(
+              labelText: l.jarName,
+              hintText: jarTitleOf(
+                  lookupAppLocalizations(Locale(
+                      jarCardLang(card, appLangOf(context)).code)),
+                  card.copyWith(name: ''),
+                  jarCardLang(card, appLangOf(context))),
+              helperText: l.jarNameHint,
+              counterText: '',
+            ),
+            onChanged: (String v) => _set(
+                card.copyWith(name: v.trim(), updatedAt: AppClock.now())),
           ),
           if (locked) ...<Widget>[
             const SizedBox(height: DsSpacing.lg),
@@ -629,6 +663,68 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
                 ),
             ],
           ),
+          label(l.jarCustomize, step: 6),
+          DropdownButtonFormField<String>(
+            value: jarCardLang(card, appLangOf(context)).code,
+            decoration: InputDecoration(
+                labelText: l.jarCardLanguage,
+                prefixIcon: const Icon(Icons.translate_rounded)),
+            items: <DropdownMenuItem<String>>[
+              for (final AppLang x in jarCardLanguages())
+                DropdownMenuItem<String>(
+                    value: x.code, child: Text(x.nativeName)),
+            ],
+            onChanged: (String? code) {
+              if (code == null) return;
+              _set(card.copyWith(lang: code, updatedAt: AppClock.now()));
+            },
+          ),
+          const SizedBox(height: DsSpacing.md),
+          Text(l.jarAccent, style: t.labelLarge),
+          const SizedBox(height: DsSpacing.sm),
+          Wrap(
+            spacing: DsSpacing.sm,
+            runSpacing: DsSpacing.sm,
+            children: <Widget>[
+              _Swatch(
+                colour: Color(JarThemes.byId(card.themeId).header),
+                selected: card.accent == null,
+                tooltip: l.jarAccentAuto,
+                auto: true,
+                onTap: () => _set(card.copyWith(
+                    clearAccent: true, updatedAt: AppClock.now())),
+              ),
+              for (final int a in JarThemes.accents)
+                _Swatch(
+                  colour: Color(a),
+                  selected: card.accent == a,
+                  onTap: () => _set(
+                      card.copyWith(accent: a, updatedAt: AppClock.now())),
+                ),
+            ],
+          ),
+          const SizedBox(height: DsSpacing.sm),
+          SwitchListTile.adaptive(
+            contentPadding: EdgeInsets.zero,
+            value: card.mascot,
+            title: Text(l.jarShowMascot),
+            onChanged: (bool v) =>
+                _set(card.copyWith(mascot: v, updatedAt: AppClock.now())),
+          ),
+          SwitchListTile.adaptive(
+            contentPadding: EdgeInsets.zero,
+            value: card.decor,
+            title: Text(l.jarShowDecor),
+            onChanged: (bool v) =>
+                _set(card.copyWith(decor: v, updatedAt: AppClock.now())),
+          ),
+          SwitchListTile.adaptive(
+            contentPadding: EdgeInsets.zero,
+            value: card.promo,
+            title: Text(l.jarShowPromo),
+            onChanged: (bool v) =>
+                _set(card.copyWith(promo: v, updatedAt: AppClock.now())),
+          ),
           const SizedBox(height: DsSpacing.lg),
           TextField(
             controller: _owner,
@@ -736,7 +832,7 @@ class _Tracker extends StatelessWidget {
     final AppLocalizations l = AppLocalizations.of(context);
     final DsColors c = context.dsColors;
     final TextTheme t = Theme.of(context).textTheme;
-    final JarTheme theme = JarThemes.byId(card.themeId);
+    final JarTheme theme = JarThemes.resolve(card.themeId, card.accent);
     return GlassCard(
       padding: const EdgeInsets.all(DsSpacing.lg),
       child: Column(
@@ -766,8 +862,10 @@ class _Tracker extends StatelessWidget {
                         child: JarTile(
                           number: i + 1,
                           amount: JarMoney.jar(card, i),
+                          symbol: card.currency.symbol,
                           done: card.done.contains(i),
                           theme: theme,
+                          decor: card.decor,
                           onTap: () => onToggle(i),
                         ),
                       ),
@@ -868,5 +966,53 @@ class _ExportPanel extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+/// A colour to pick; [auto] is the template's own.
+class _Swatch extends StatelessWidget {
+  const _Swatch({
+    required this.colour,
+    required this.selected,
+    required this.onTap,
+    this.tooltip,
+    this.auto = false,
+  });
+
+  final Color colour;
+  final bool selected;
+  final VoidCallback onTap;
+  final String? tooltip;
+  final bool auto;
+
+  @override
+  Widget build(BuildContext context) {
+    final DsColors c = context.dsColors;
+    final Widget dot = InkWell(
+      onTap: onTap,
+      customBorder: const CircleBorder(),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 150),
+        width: 34,
+        height: 34,
+        padding: const EdgeInsets.all(3),
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: Border.all(
+              color: selected ? c.textPrimary : Colors.transparent, width: 2),
+        ),
+        child: DecoratedBox(
+          decoration: BoxDecoration(shape: BoxShape.circle, color: colour),
+          child: auto
+              ? const Icon(Icons.auto_awesome_rounded,
+                  size: 14, color: Colors.white)
+              : selected
+                  ? const Icon(Icons.check_rounded,
+                      size: 16, color: Colors.white)
+                  : null,
+        ),
+      ),
+    );
+    return tooltip == null ? dot : Tooltip(message: tooltip!, child: dot);
   }
 }

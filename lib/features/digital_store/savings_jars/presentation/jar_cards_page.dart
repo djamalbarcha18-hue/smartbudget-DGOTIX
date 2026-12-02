@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:smartbudget/core/l10n/app_lang_context.dart';
 import 'package:smartbudget/design_system/components/ds_back_button.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
@@ -12,6 +13,7 @@ import 'package:smartbudget/features/digital_store/savings_jars/application/jar_
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_card.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_texts.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_themes.dart';
+import 'package:smartbudget/features/digital_store/savings_jars/presentation/jar_studio_page.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
 /// The user's savings cards: open one to design, print or tick it off.
@@ -94,7 +96,7 @@ class _CardTile extends ConsumerWidget {
     final AppLocalizations l = AppLocalizations.of(context);
     final DsColors c = context.dsColors;
     final TextTheme t = Theme.of(context).textTheme;
-    final JarTheme theme = JarThemes.byId(card.themeId);
+    final JarTheme theme = JarThemes.resolve(card.themeId, card.accent);
     final double p = card.progress.clamp(0.0, 1.0);
 
     Future<void> delete() async {
@@ -140,7 +142,7 @@ class _CardTile extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Text(card.name,
+                Text(jarTitleOf(l, card, appLangOf(context)),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style:

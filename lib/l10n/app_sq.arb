@@ -2040,5 +2040,17 @@
   "jarSavedNotice": "U ruajt në këtë pajisje.",
   "jarNameLine": "Emri",
   "jarNotesLine": "Shënime",
-  "jarTagline": "Kurse me mençuri, arri qëllimet"
+  "jarTagline": "Kurse me mençuri, arri qëllimet",
+  "jarTitleAuto": "Sfida {amount}",
+  "jarToSave": "Kurse {amount}",
+  "jarFooterWith": "Sfida e kumbarës me DGOTIX",
+  "jarPromo": "Ndiq përparimin në SmartBudget",
+  "jarCardLanguage": "Gjuha e kartës",
+  "jarAccent": "Ngjyra kryesore",
+  "jarAccentAuto": "Ngjyra e shabllonit",
+  "jarShowMascot": "Shfaq bufin DGOTIX",
+  "jarShowDecor": "Zbukurime (zemra, yje…)",
+  "jarShowPromo": "Fundfaqja SmartBudget dhe kodi QR",
+  "jarCustomize": "Personalizo",
+  "jarNameHint": "Lëre bosh për titull automatik."
 }

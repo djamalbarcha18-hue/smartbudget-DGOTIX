@@ -2386,5 +2386,19 @@
   "jarSavedNotice": "Saved on this device.",
   "jarNameLine": "Name",
   "jarNotesLine": "Notes",
-  "jarTagline": "Save smart, reach your goals"
+  "jarTagline": "Save smart, reach your goals",
+  "jarTitleAuto": "{amount} challenge",
+  "@jarTitleAuto": {"placeholders": {"amount": {"type": "String"}}},
+  "jarToSave": "Save {amount}",
+  "@jarToSave": {"placeholders": {"amount": {"type": "String"}}},
+  "jarFooterWith": "Savings jar challenge with DGOTIX",
+  "jarPromo": "Track your progress in SmartBudget",
+  "jarCardLanguage": "Card language",
+  "jarAccent": "Main colour",
+  "jarAccentAuto": "Template colour",
+  "jarShowMascot": "Show the DGOTIX owl",
+  "jarShowDecor": "Decorations (hearts, sparkles…)",
+  "jarShowPromo": "SmartBudget footer and QR code",
+  "jarCustomize": "Customize",
+  "jarNameHint": "Leave empty for an automatic title."
 }

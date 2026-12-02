@@ -2040,5 +2040,17 @@
   "jarSavedNotice": "An ajiye a wannan na'ura.",
   "jarNameLine": "Suna",
   "jarNotesLine": "Bayanai",
-  "jarTagline": "Ajiye da hikima, cimma burinka"
+  "jarTagline": "Ajiye da hikima, cimma burinka",
+  "jarTitleAuto": "Ƙalubalen {amount}",
+  "jarToSave": "Ajiye {amount}",
+  "jarFooterWith": "Ƙalubalen asusu tare da DGOTIX",
+  "jarPromo": "Bibiyi ci gabanka a SmartBudget",
+  "jarCardLanguage": "Harshen kati",
+  "jarAccent": "Babban launi",
+  "jarAccentAuto": "Launin samfuri",
+  "jarShowMascot": "Nuna mujiyar DGOTIX",
+  "jarShowDecor": "Ado (zukata, taurari…)",
+  "jarShowPromo": "Ƙasan SmartBudget da lambar QR",
+  "jarCustomize": "Keɓancewa",
+  "jarNameHint": "Bar shi babu komai don take na atomatik."
 }

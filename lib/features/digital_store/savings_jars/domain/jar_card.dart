@@ -31,6 +31,11 @@ class JarCard {
     this.note = '',
     this.paper = JarPaper.a4,
     this.landscape = false,
+    this.lang,
+    this.accent,
+    this.mascot = true,
+    this.decor = true,
+    this.promo = true,
   });
 
   /// Ids start with this prefix.
@@ -38,7 +43,8 @@ class JarCard {
 
   final String id;
 
-  /// The challenge's own name (e.g. "New car").
+  /// The challenge's own name (e.g. "New car"). Empty: the card is titled
+  /// from its target in its own language ("10 million challenge").
   final String name;
   final String currencyCode;
   final int targetMinor;
@@ -59,6 +65,22 @@ class JarCard {
   final String note;
   final JarPaper paper;
   final bool landscape;
+
+  /// The card's language code (one of the app's languages), or null: the
+  /// app's language. A card can be printed in another language than the app.
+  final String? lang;
+
+  /// The user's own colour for the template (ARGB), or null: the template's.
+  final int? accent;
+
+  /// The DGOTIX owl on the card.
+  final bool mascot;
+
+  /// The template's hearts, sparkles or coins.
+  final bool decor;
+
+  /// The footer with SmartBudget, dgotix.com and the QR code.
+  final bool promo;
   final DateTime createdAt;
   final DateTime updatedAt;
 
@@ -151,6 +173,11 @@ class JarCard {
       note: note,
       paper: paper,
       landscape: landscape,
+      lang: lang,
+      accent: accent,
+      mascot: mascot,
+      decor: decor,
+      promo: promo,
       createdAt: createdAt,
       updatedAt: now,
     );
@@ -183,6 +210,12 @@ class JarCard {
     String? note,
     JarPaper? paper,
     bool? landscape,
+    String? lang,
+    int? accent,
+    bool clearAccent = false,
+    bool? mascot,
+    bool? decor,
+    bool? promo,
     DateTime? updatedAt,
   }) =>
       JarCard(
@@ -199,6 +232,11 @@ class JarCard {
         note: note ?? this.note,
         paper: paper ?? this.paper,
         landscape: landscape ?? this.landscape,
+        lang: lang ?? this.lang,
+        accent: clearAccent ? null : (accent ?? this.accent),
+        mascot: mascot ?? this.mascot,
+        decor: decor ?? this.decor,
+        promo: promo ?? this.promo,
         createdAt: createdAt,
         updatedAt: updatedAt ?? this.updatedAt,
       );
@@ -217,6 +255,11 @@ class JarCard {
         'note': note,
         'paper': paper.name,
         'landscape': landscape,
+        if (lang != null) 'lang': lang,
+        if (accent != null) 'accent': accent,
+        'mascot': mascot,
+        'decor': decor,
+        'promo': promo,
         'createdAt': createdAt.toIso8601String(),
         'updatedAt': updatedAt.toIso8601String(),
       };
@@ -245,6 +288,12 @@ class JarCard {
       note: (j['note'] as String?) ?? '',
       paper: JarPaper.values.asNameMap()[j['paper']] ?? JarPaper.a4,
       landscape: j['landscape'] == true,
+      lang: j['lang'] as String?,
+      accent: (j['accent'] as num?)?.toInt(),
+      // Absent in cards made before these options: on.
+      mascot: j['mascot'] != false,
+      decor: j['decor'] != false,
+      promo: j['promo'] != false,
       createdAt: created,
       updatedAt: DateTime.tryParse('${j['updatedAt']}') ?? created,
     );

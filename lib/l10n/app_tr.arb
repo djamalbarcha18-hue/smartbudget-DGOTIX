@@ -2040,5 +2040,17 @@
   "jarSavedNotice": "Bu cihaza kaydedildi.",
   "jarNameLine": "Ad",
   "jarNotesLine": "Notlar",
-  "jarTagline": "Akıllıca biriktir, hedeflerine ulaş"
+  "jarTagline": "Akıllıca biriktir, hedeflerine ulaş",
+  "jarTitleAuto": "{amount} meydan okuması",
+  "jarToSave": "{amount} biriktir",
+  "jarFooterWith": "DGOTIX ile kumbara meydan okuması",
+  "jarPromo": "İlerlemeni SmartBudget'ta takip et",
+  "jarCardLanguage": "Kart dili",
+  "jarAccent": "Ana renk",
+  "jarAccentAuto": "Şablon rengi",
+  "jarShowMascot": "DGOTIX baykuşunu göster",
+  "jarShowDecor": "Süsler (kalpler, yıldızlar…)",
+  "jarShowPromo": "SmartBudget alt bilgisi ve QR kodu",
+  "jarCustomize": "Özelleştir",
+  "jarNameHint": "Otomatik başlık için boş bırak."
 }

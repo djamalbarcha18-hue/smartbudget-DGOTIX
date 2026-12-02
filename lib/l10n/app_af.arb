@@ -2040,5 +2040,17 @@
   "jarSavedNotice": "Gestoor op hierdie toestel.",
   "jarNameLine": "Naam",
   "jarNotesLine": "Notas",
-  "jarTagline": "Spaar slim, bereik jou doelwitte"
+  "jarTagline": "Spaar slim, bereik jou doelwitte",
+  "jarTitleAuto": "{amount}-uitdaging",
+  "jarToSave": "Spaar {amount}",
+  "jarFooterWith": "Spaarpot-uitdaging met DGOTIX",
+  "jarPromo": "Volg jou vordering in SmartBudget",
+  "jarCardLanguage": "Kaarttaal",
+  "jarAccent": "Hoofkleur",
+  "jarAccentAuto": "Sjabloonkleur",
+  "jarShowMascot": "Wys die DGOTIX-uil",
+  "jarShowDecor": "Versierings (hartjies, sterretjies…)",
+  "jarShowPromo": "SmartBudget-voetskrif en QR-kode",
+  "jarCustomize": "Pas aan",
+  "jarNameHint": "Los leeg vir 'n outomatiese titel."
 }

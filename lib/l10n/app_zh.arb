@@ -2040,5 +2040,17 @@
   "jarSavedNotice": "已保存在此设备上。",
   "jarNameLine": "姓名",
   "jarNotesLine": "备注",
-  "jarTagline": "聪明储蓄，实现目标"
+  "jarTagline": "聪明储蓄，实现目标",
+  "jarTitleAuto": "{amount}挑战",
+  "jarToSave": "存下 {amount}",
+  "jarFooterWith": "DGOTIX 储蓄罐挑战",
+  "jarPromo": "在 SmartBudget 中追踪进度",
+  "jarCardLanguage": "卡片语言",
+  "jarAccent": "主色",
+  "jarAccentAuto": "模板颜色",
+  "jarShowMascot": "显示 DGOTIX 猫头鹰",
+  "jarShowDecor": "装饰（爱心、星光…）",
+  "jarShowPromo": "SmartBudget 页脚和二维码",
+  "jarCustomize": "自定义",
+  "jarNameHint": "留空将自动生成标题。"
 }

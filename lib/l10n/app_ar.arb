@@ -2239,5 +2239,17 @@
   "jarSavedNotice": "حُفظت على هذا الجهاز.",
   "jarNameLine": "الاسم",
   "jarNotesLine": "ملاحظات",
-  "jarTagline": "ادّخر بذكاء، حقّق أهدافك"
+  "jarTagline": "ادّخر بذكاء، حقّق أهدافك",
+  "jarTitleAuto": "تحدي {amount}",
+  "jarToSave": "لجمع {amount}",
+  "jarFooterWith": "تحدي الحصالة مع DGOTIX",
+  "jarPromo": "تابع تقدّمك في SmartBudget",
+  "jarCardLanguage": "لغة البطاقة",
+  "jarAccent": "اللون الرئيسي",
+  "jarAccentAuto": "لون القالب",
+  "jarShowMascot": "إظهار بومة DGOTIX",
+  "jarShowDecor": "الزخارف (قلوب، نجوم…)",
+  "jarShowPromo": "تذييل SmartBudget ورمز QR",
+  "jarCustomize": "التخصيص",
+  "jarNameHint": "اتركه فارغًا لعنوان تلقائي."
 }
