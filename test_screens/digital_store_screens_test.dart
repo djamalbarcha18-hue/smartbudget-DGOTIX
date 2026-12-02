@@ -117,6 +117,26 @@ final List<(String, JarCard)> _cards = <(String, JarCard)>[
       count: 100, lang: 'ar', jarMm: 10)),
   ('0_pink_ar_1cm_25', _sample(theme: 'pink', code: 'DZD', units: 50000,
       count: 25, lang: 'ar', jarMm: 10)),
+  ('0_usd_en_1cm', _sample(theme: 'classicBlue', code: 'USD', units: 1000,
+          count: 50, lang: 'en', jarMm: 10)
+      .regroup(
+          build: JarBuild.perJar,
+          groups: const <JarGroup>[JarGroup(20 * 100, 50)],
+          now: DateTime(2026, 12, 2))),
+  ('0_eur_fr_1cm', _sample(theme: 'dgotix', code: 'EUR', units: 2000,
+          count: 50, lang: 'fr', jarMm: 10)
+      .regroup(
+          build: JarBuild.mix,
+          groups: const <JarGroup>[
+            JarGroup(5 * 100, 20),
+            JarGroup(10 * 100, 20),
+            JarGroup(20 * 100, 20),
+            JarGroup(50 * 100, 14),
+          ],
+          order: JarOrder.mixed,
+          now: DateTime(2026, 12, 2))),
+  ('0_eur_ar_1cm_pink', _sample(theme: 'pink', code: 'EUR', units: 1000,
+      count: 50, lang: 'ar', jarMm: 10)),
   ('2_pink_ar', _sample(theme: 'pink', code: 'DZD', units: 1000000,
       count: 50, lang: 'ar', split: JarSplit.varied,
       ticked: <int>[0, 4, 9, 17, 23])),
