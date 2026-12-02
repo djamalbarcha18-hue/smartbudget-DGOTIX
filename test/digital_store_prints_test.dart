@@ -80,7 +80,7 @@ void main() {
       expect(pages(40), lessThanOrEqualTo(pages(50)));
     });
     test('the mug is its own 21.6 x 8.9 cm page', () {
-      final PrintDesign d = const PrintDesign(format: PrintFormat.mug);
+      const PrintDesign d = PrintDesign(format: PrintFormat.mug);
       expect(PrintPdf.formatOf(d).width / 72 * 25.4, closeTo(216, 0.1));
       expect(PrintPdf.formatOf(d).height / 72 * 25.4, closeTo(89, 0.1));
     });

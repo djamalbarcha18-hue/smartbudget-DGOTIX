@@ -251,7 +251,7 @@ class _Paint {
                         color: _c(t.header),
                         fontSize: 13,
                         fontWeight: pw.FontWeight.bold)
-                    : pw.TextStyle(color: PdfColors.grey700, fontSize: 8.5)),
+                    : const pw.TextStyle(color: PdfColors.grey700, fontSize: 8.5)),
           ),
         ),
         for (final Placed at in placed)
@@ -332,7 +332,7 @@ class _Paint {
     final String? qr = art.qrSvg;
     return pw.Container(
       height: 14 * _mm,
-      padding: pw.EdgeInsets.symmetric(horizontal: 4 * _mm),
+      padding: const pw.EdgeInsets.symmetric(horizontal: 4 * _mm),
       decoration: pw.BoxDecoration(
         color: _c(JarTheme.mix(t.header, 0xFFFFFFFF, 0.82)),
         borderRadius: pw.BorderRadius.circular(7 * _mm),
@@ -347,13 +347,13 @@ class _Paint {
             children: <pw.Widget>[
               _brandWord(11, _c(t.highlight)),
               _fit(_say(tx.tagline,
-                  pw.TextStyle(color: PdfColors.grey800, fontSize: 8))),
+                  const pw.TextStyle(color: PdfColors.grey800, fontSize: 8))),
             ],
           ),
         ),
         if (qr != null) ...<pw.Widget>[
           _fit(_say(tx.promo,
-              pw.TextStyle(color: PdfColors.grey800, fontSize: 7.5))),
+              const pw.TextStyle(color: PdfColors.grey800, fontSize: 7.5))),
           pw.SizedBox(width: 2 * _mm),
           pw.SvgImage(svg: qr, width: 11 * _mm, height: 11 * _mm),
         ],
@@ -881,7 +881,7 @@ class _Paint {
         pw.SizedBox(height: 3 * _mm),
         if (qr != null)
           pw.Container(
-            padding: pw.EdgeInsets.all(1.2 * _mm),
+            padding: const pw.EdgeInsets.all(1.2 * _mm),
             decoration: pw.BoxDecoration(
               color: PdfColors.white,
               borderRadius: pw.BorderRadius.circular(2 * _mm),

@@ -84,7 +84,7 @@ abstract final class PrintFiles {
         await vg.loadPicture(SvgStringLoader(svg), null);
     try {
       final ui.PictureRecorder rec = ui.PictureRecorder();
-      final Canvas canvas = Canvas(rec)
+      Canvas(rec)
         ..scale(pw / info.size.width, ph / info.size.height)
         ..drawPicture(info.picture);
       final ui.Image img = await rec.endRecording().toImage(pw, ph);

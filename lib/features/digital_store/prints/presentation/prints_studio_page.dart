@@ -6,7 +6,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:pdf/pdf.dart';
 import 'package:printing/printing.dart';
 
-import 'package:smartbudget/core/l10n/app_lang.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
 import 'package:smartbudget/core/settings/islamic_features.dart';
 import 'package:smartbudget/design_system/components/ds_back_button.dart';
