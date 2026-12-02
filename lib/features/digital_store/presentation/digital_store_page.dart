@@ -35,48 +35,20 @@ class DigitalStorePage extends StatelessWidget {
               Text(l.storeSubtitle,
                   style: t.bodyMedium?.copyWith(color: c.textMuted)),
               const SizedBox(height: DsSpacing.xxl),
-              GlassCard(
-                onTap: () => context.push('/store/savings-jars'),
-                accent: c.brand,
-                padding: const EdgeInsets.all(DsSpacing.xl),
-                child: Row(
-                  children: <Widget>[
-                    // The DGOTIX owl: the face of every store product.
-                    Image.asset(BrandAssets.owlSaver, height: 110),
-                    const SizedBox(width: DsSpacing.lg),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Wrap(
-                            spacing: DsSpacing.sm,
-                            crossAxisAlignment: WrapCrossAlignment.center,
-                            children: <Widget>[
-                              Text(l.jarProductTitle,
-                                  style: t.titleMedium
-                                      ?.copyWith(fontWeight: FontWeight.w800)),
-                              DsBadge(label: l.storeFree, tone: DsBadgeTone.income),
-                            ],
-                          ),
-                          const SizedBox(height: DsSpacing.xs),
-                          Text(l.jarProductDesc,
-                              style:
-                                  t.bodySmall?.copyWith(color: c.textMuted)),
-                          const SizedBox(height: DsSpacing.md),
-                          Align(
-                            alignment: AlignmentDirectional.centerStart,
-                            child: DsButton(
-                              label: l.jarOpen,
-                              icon: Icons.arrow_forward_rounded,
-                              onPressed: () =>
-                                  context.push('/store/savings-jars'),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+              _Section(l.storeSectionSavings),
+              _Product(
+                title: l.jarProductTitle,
+                description: l.jarProductDesc,
+                route: '/store/savings-jars',
+                icon: Icons.account_balance_wallet_rounded,
+              ),
+              const SizedBox(height: DsSpacing.xl),
+              _Section(l.storeSectionPrints),
+              _Product(
+                title: l.stkProductTitle,
+                description: l.stkProductDesc,
+                route: '/store/prints',
+                icon: Icons.auto_awesome_mosaic_rounded,
               ),
               const SizedBox(height: DsSpacing.lg),
               GlassCard(
@@ -95,6 +67,87 @@ class DigitalStorePage extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// A heading above a group of products.
+class _Section extends StatelessWidget {
+  const _Section(this.title);
+  final String title;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: DsSpacing.md),
+        child: Text(title,
+            style: Theme.of(context)
+                .textTheme
+                .titleMedium
+                ?.copyWith(fontWeight: FontWeight.w800)),
+      );
+}
+
+/// One product: the owl, its name with a "Free" badge, what it does, and
+/// a button to open it.
+class _Product extends StatelessWidget {
+  const _Product({
+    required this.title,
+    required this.description,
+    required this.route,
+    required this.icon,
+  });
+
+  final String title;
+  final String description;
+  final String route;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
+    return GlassCard(
+      onTap: () => context.push(route),
+      accent: c.brand,
+      padding: const EdgeInsets.all(DsSpacing.xl),
+      child: Row(
+        children: <Widget>[
+          // The DGOTIX owl: the face of every store product.
+          Image.asset(BrandAssets.owlSaver, height: 96),
+          const SizedBox(width: DsSpacing.lg),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Wrap(
+                  spacing: DsSpacing.sm,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: <Widget>[
+                    Icon(icon, size: 20, color: c.brand),
+                    Text(title,
+                        style: t.titleMedium
+                            ?.copyWith(fontWeight: FontWeight.w800)),
+                    DsBadge(label: l.storeFree, tone: DsBadgeTone.income),
+                  ],
+                ),
+                const SizedBox(height: DsSpacing.xs),
+                Text(description,
+                    style: t.bodySmall?.copyWith(color: c.textMuted)),
+                const SizedBox(height: DsSpacing.md),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: DsButton(
+                    label: l.jarOpen,
+                    icon: Icons.arrow_forward_rounded,
+                    onPressed: () => context.push(route),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

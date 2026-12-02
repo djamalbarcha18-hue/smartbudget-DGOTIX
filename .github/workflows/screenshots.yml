@@ -5,7 +5,7 @@ name: Screenshots
 # deploys anything. The PNGs are uploaded as the "screenshots" artifact.
 on:
   push:
-    branches: ["feat/subscriptions-**", "feature/digital-store"]
+    branches: ["feat/subscriptions-**", "feature/digital-store", "feature/store-stickers"]
     paths:
       - "lib/**"
       - "test_screens/**"
@@ -43,13 +43,14 @@ jobs:
           path: |
             test_screens/goldens/*.png
             test_screens/goldens/*.pdf
+            test_screens/goldens/*.svg
           if-no-files-found: error
 
       # The same pictures in the log too (base64 between markers), for a
       # reviewer that can read logs but not download artifacts.
       - name: Print pictures
         run: |
-          for f in test_screens/goldens/*.png test_screens/goldens/*.pdf; do
+          for f in test_screens/goldens/*.png test_screens/goldens/*.pdf test_screens/goldens/*.svg; do
             echo "SHOT-BEGIN $(basename "$f")"
             base64 -w 76 "$f"
             echo "SHOT-END"
