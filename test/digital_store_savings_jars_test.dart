@@ -347,6 +347,17 @@ void main() {
       });
     }
 
+    test('every goal icon draws in the PDF', () async {
+      for (final JarGoal g in JarGoal.values) {
+        final JarCard c = _card(count: 25)
+            .copyWith(jarMm: 10, goal: g, goalText: 'Moto');
+        final Uint8List bytes = await build(c, AppLang.ar);
+        expect(String.fromCharCodes(bytes.take(5)), '%PDF-', reason: g.name);
+      }
+      expect(JarGoal.values.where((JarGoal g) => g.islamic).toSet(),
+          <JarGoal>{JarGoal.umrah, JarGoal.hajj, JarGoal.adha});
+    });
+
     test('A3 is the bigger page, landscape turns it', () {
       final JarCard a3 = _card().copyWith(paper: JarPaper.a3);
       expect(JarCardPdf.formatOf(a3).width, PdfPageFormat.a3.width);

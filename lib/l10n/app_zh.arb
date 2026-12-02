@@ -2093,5 +2093,13 @@
   "jarGoalUmrah": "副朝",
   "jarGoalOther": "其他",
   "jarGoalHint": "写下你的目标",
-  "jarGoalLine": "目标：{goal}"
+  "jarGoalLine": "目标：{goal}",
+  "jarGoalGold": "黄金",
+  "jarGoalLaptop": "笔记本电脑",
+  "jarGoalMotorbike": "摩托车",
+  "jarGoalBaby": "宝宝",
+  "jarGoalBusiness": "创业",
+  "jarGoalEmergency": "应急基金",
+  "jarGoalHajj": "朝觐",
+  "jarGoalAdha": "宰牲节"
 }

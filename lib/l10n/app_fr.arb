@@ -2093,5 +2093,13 @@
   "jarGoalUmrah": "Omra",
   "jarGoalOther": "Autre",
   "jarGoalHint": "Écrivez votre objectif",
-  "jarGoalLine": "Objectif : {goal}"
+  "jarGoalLine": "Objectif : {goal}",
+  "jarGoalGold": "Or",
+  "jarGoalLaptop": "Ordinateur",
+  "jarGoalMotorbike": "Moto",
+  "jarGoalBaby": "Bébé",
+  "jarGoalBusiness": "Projet",
+  "jarGoalEmergency": "Fonds d'urgence",
+  "jarGoalHajj": "Hajj",
+  "jarGoalAdha": "Aïd al-Adha"
 }

@@ -2093,5 +2093,13 @@
   "jarGoalUmrah": "Umra",
   "jarGoalOther": "Anderes",
   "jarGoalHint": "Schreib dein Ziel",
-  "jarGoalLine": "Ziel: {goal}"
+  "jarGoalLine": "Ziel: {goal}",
+  "jarGoalGold": "Gold",
+  "jarGoalLaptop": "Laptop",
+  "jarGoalMotorbike": "Motorrad",
+  "jarGoalBaby": "Baby",
+  "jarGoalBusiness": "Geschäft",
+  "jarGoalEmergency": "Notgroschen",
+  "jarGoalHajj": "Hadsch",
+  "jarGoalAdha": "Opferfest"
 }

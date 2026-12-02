@@ -2093,5 +2093,13 @@
   "jarGoalUmrah": "Umrah",
   "jarGoalOther": "Lain-lain",
   "jarGoalHint": "Tulis matlamat anda",
-  "jarGoalLine": "Matlamat: {goal}"
+  "jarGoalLine": "Matlamat: {goal}",
+  "jarGoalGold": "Emas",
+  "jarGoalLaptop": "Komputer riba",
+  "jarGoalMotorbike": "Motosikal",
+  "jarGoalBaby": "Bayi",
+  "jarGoalBusiness": "Perniagaan",
+  "jarGoalEmergency": "Dana kecemasan",
+  "jarGoalHajj": "Haji",
+  "jarGoalAdha": "Korban"
 }

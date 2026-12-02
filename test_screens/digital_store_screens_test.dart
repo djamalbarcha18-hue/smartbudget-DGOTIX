@@ -25,6 +25,7 @@ import 'package:smartbudget/features/digital_store/savings_jars/data/jar_card_pd
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_allocator.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_card.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_cells.dart';
+import 'package:smartbudget/features/digital_store/savings_jars/presentation/cell_painter.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/presentation/jar_card_view.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/presentation/jar_studio_page.dart';
 import 'package:smartbudget/features/reports/data/report_fonts.dart';
@@ -245,6 +246,45 @@ void main() {
       });
     });
   }
+
+  testWidgets('goal icons', (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1200, 760);
+    tester.view.devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(_app(
+        const Locale('ar'),
+        Scaffold(
+          backgroundColor: const Color(0xFF1D4ED8),
+          body: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Wrap(
+              spacing: 14,
+              runSpacing: 14,
+              children: <Widget>[
+                for (final JarGoal g in JarGoal.values)
+                  if (g != JarGoal.none)
+                    Container(
+                      width: 64,
+                      height: 64,
+                      padding: const EdgeInsets.all(12),
+                      decoration: const BoxDecoration(
+                          color: Colors.white, shape: BoxShape.circle),
+                      child: CustomPaint(
+                        painter: PiecesPainter(
+                            g.art,
+                            (InkRole r) => goalInk(r,
+                                main: const Color(0xFF1D4ED8),
+                                gold: const Color(0xFFFFC21A))),
+                      ),
+                    ),
+              ],
+            ),
+          ),
+        )));
+    await tester.pumpAndSettle();
+    await expectLater(
+        find.byType(Scaffold), matchesGoldenFile('goldens/store_goals.png'));
+  });
 
   for (final (String code, bool dark) in <(String, bool)>[
     ('ar', false),

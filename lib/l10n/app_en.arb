@@ -2446,5 +2446,13 @@
   "jarGoalOther": "Other",
   "jarGoalHint": "Write your goal",
   "jarGoalLine": "Goal: {goal}",
-  "@jarGoalLine": {"placeholders": {"goal": {"type": "String"}}}
+  "@jarGoalLine": {"placeholders": {"goal": {"type": "String"}}},
+  "jarGoalGold": "Gold",
+  "jarGoalLaptop": "Laptop",
+  "jarGoalMotorbike": "Motorbike",
+  "jarGoalBaby": "New baby",
+  "jarGoalBusiness": "Business",
+  "jarGoalEmergency": "Emergency fund",
+  "jarGoalHajj": "Hajj",
+  "jarGoalAdha": "Eid al-Adha"
 }

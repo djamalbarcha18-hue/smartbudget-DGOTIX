@@ -2093,5 +2093,13 @@
   "jarGoalUmrah": "움라",
   "jarGoalOther": "기타",
   "jarGoalHint": "목표를 적어 주세요",
-  "jarGoalLine": "목표: {goal}"
+  "jarGoalLine": "목표: {goal}",
+  "jarGoalGold": "금",
+  "jarGoalLaptop": "노트북",
+  "jarGoalMotorbike": "오토바이",
+  "jarGoalBaby": "아기",
+  "jarGoalBusiness": "사업",
+  "jarGoalEmergency": "비상금",
+  "jarGoalHajj": "하지",
+  "jarGoalAdha": "이드 알아드하"
 }

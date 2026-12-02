@@ -2093,5 +2093,13 @@
   "jarGoalUmrah": "Umra",
   "jarGoalOther": "Tjetër",
   "jarGoalHint": "Shkruaj qëllimin tënd",
-  "jarGoalLine": "Qëllimi: {goal}"
+  "jarGoalLine": "Qëllimi: {goal}",
+  "jarGoalGold": "Ar",
+  "jarGoalLaptop": "Laptop",
+  "jarGoalMotorbike": "Motoçikletë",
+  "jarGoalBaby": "Bebe",
+  "jarGoalBusiness": "Biznes",
+  "jarGoalEmergency": "Fond emergjence",
+  "jarGoalHajj": "Haxh",
+  "jarGoalAdha": "Kurban Bajram"
 }

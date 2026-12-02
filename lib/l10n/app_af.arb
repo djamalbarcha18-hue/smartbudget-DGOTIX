@@ -2093,5 +2093,13 @@
   "jarGoalUmrah": "Umrah",
   "jarGoalOther": "Ander",
   "jarGoalHint": "Skryf jou doel",
-  "jarGoalLine": "Doel: {goal}"
+  "jarGoalLine": "Doel: {goal}",
+  "jarGoalGold": "Goud",
+  "jarGoalLaptop": "Skootrekenaar",
+  "jarGoalMotorbike": "Motorfiets",
+  "jarGoalBaby": "Baba",
+  "jarGoalBusiness": "Besigheid",
+  "jarGoalEmergency": "Noodfonds",
+  "jarGoalHajj": "Hadj",
+  "jarGoalAdha": "Offerfees"
 }

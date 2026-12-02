@@ -2292,5 +2292,13 @@
   "jarGoalUmrah": "عمرة",
   "jarGoalOther": "آخر",
   "jarGoalHint": "اكتب هدفك",
-  "jarGoalLine": "الهدف: {goal}"
+  "jarGoalLine": "الهدف: {goal}",
+  "jarGoalGold": "ذهب",
+  "jarGoalLaptop": "حاسوب",
+  "jarGoalMotorbike": "دراجة نارية",
+  "jarGoalBaby": "مولود جديد",
+  "jarGoalBusiness": "مشروع",
+  "jarGoalEmergency": "صندوق طوارئ",
+  "jarGoalHajj": "حج",
+  "jarGoalAdha": "أضحية"
 }

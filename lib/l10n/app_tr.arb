@@ -2093,5 +2093,13 @@
   "jarGoalUmrah": "Umre",
   "jarGoalOther": "Diğer",
   "jarGoalHint": "Hedefini yaz",
-  "jarGoalLine": "Hedef: {goal}"
+  "jarGoalLine": "Hedef: {goal}",
+  "jarGoalGold": "Altın",
+  "jarGoalLaptop": "Dizüstü",
+  "jarGoalMotorbike": "Motosiklet",
+  "jarGoalBaby": "Bebek",
+  "jarGoalBusiness": "İş",
+  "jarGoalEmergency": "Acil durum fonu",
+  "jarGoalHajj": "Hac",
+  "jarGoalAdha": "Kurban"
 }

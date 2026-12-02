@@ -2093,5 +2093,13 @@
   "jarGoalUmrah": "Umrah",
   "jarGoalOther": "Wani",
   "jarGoalHint": "Rubuta burinka",
-  "jarGoalLine": "Buri: {goal}"
+  "jarGoalLine": "Buri: {goal}",
+  "jarGoalGold": "Zinariya",
+  "jarGoalLaptop": "Kwamfutar tafi-da-gidanka",
+  "jarGoalMotorbike": "Babur",
+  "jarGoalBaby": "Jariri",
+  "jarGoalBusiness": "Kasuwanci",
+  "jarGoalEmergency": "Asusun gaggawa",
+  "jarGoalHajj": "Hajji",
+  "jarGoalAdha": "Babbar Sallah"
 }

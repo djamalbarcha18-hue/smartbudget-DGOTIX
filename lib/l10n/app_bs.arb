@@ -2093,5 +2093,13 @@
   "jarGoalUmrah": "Umra",
   "jarGoalOther": "Drugo",
   "jarGoalHint": "Napiši svoj cilj",
-  "jarGoalLine": "Cilj: {goal}"
+  "jarGoalLine": "Cilj: {goal}",
+  "jarGoalGold": "Zlato",
+  "jarGoalLaptop": "Laptop",
+  "jarGoalMotorbike": "Motor",
+  "jarGoalBaby": "Beba",
+  "jarGoalBusiness": "Posao",
+  "jarGoalEmergency": "Fond za hitne slučajeve",
+  "jarGoalHajj": "Hadž",
+  "jarGoalAdha": "Kurban-bajram"
 }

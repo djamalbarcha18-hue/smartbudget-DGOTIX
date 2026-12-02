@@ -2093,5 +2093,13 @@
   "jarGoalUmrah": "उमराह",
   "jarGoalOther": "अन्य",
   "jarGoalHint": "अपना लक्ष्य लिखें",
-  "jarGoalLine": "लक्ष्य: {goal}"
+  "jarGoalLine": "लक्ष्य: {goal}",
+  "jarGoalGold": "सोना",
+  "jarGoalLaptop": "लैपटॉप",
+  "jarGoalMotorbike": "मोटरसाइकिल",
+  "jarGoalBaby": "नवजात",
+  "jarGoalBusiness": "व्यवसाय",
+  "jarGoalEmergency": "आपात कोष",
+  "jarGoalHajj": "हज",
+  "jarGoalAdha": "ईद-उल-अज़हा"
 }
