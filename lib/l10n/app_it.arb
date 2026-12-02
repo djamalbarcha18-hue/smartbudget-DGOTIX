@@ -2071,5 +2071,11 @@
   "jarUsePen": "Con la penna",
   "jarUseApp": "Nell'app",
   "jarUsePenHint": "Scarica e stampa la scheda, incollala sul salvadanaio e barra ogni casella con la penna quando risparmi.",
-  "jarUseAppHint": "Tocca ogni salvadanaio nell'app quando risparmi e segui qui i tuoi progressi."
+  "jarUseAppHint": "Tocca ogni salvadanaio nell'app quando risparmi e segui qui i tuoi progressi.",
+  "jarPreviewSheet": "Anteprima del foglio",
+  "jarApprove": "Approva e scarica",
+  "jarPrintNow": "Stampa",
+  "jarCopiesOnSheet": "{count, plural, =1{1 scheda sul foglio} other{{count} schede sul foglio}}",
+  "jarTooBig": "Troppo grande per questa carta",
+  "jarPreviewHint": "Ecco esattamente cosa stamperà la tua stampante."
 }

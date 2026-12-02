@@ -2071,5 +2071,11 @@
   "jarUsePen": "Met een pen",
   "jarUseApp": "In de app",
   "jarUsePenHint": "Download en print de kaart, plak hem op je spaarpot en kruis elk vakje met een pen af als je spaart.",
-  "jarUseAppHint": "Tik in de app op elke spaarpot als je spaart en volg hier je voortgang."
+  "jarUseAppHint": "Tik in de app op elke spaarpot als je spaart en volg hier je voortgang.",
+  "jarPreviewSheet": "Blad bekijken",
+  "jarApprove": "Goedkeuren en downloaden",
+  "jarPrintNow": "Printen",
+  "jarCopiesOnSheet": "{count, plural, =1{1 kaart op het blad} other{{count} kaarten op het blad}}",
+  "jarTooBig": "Te groot voor dit papier",
+  "jarPreviewHint": "Precies dit print je printer."
 }

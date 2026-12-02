@@ -2071,5 +2071,11 @@
   "jarUsePen": "Kwa kalamu",
   "jarUseApp": "Kwenye programu",
   "jarUsePenHint": "Pakua na uchapishe kadi, ibandike kwenye kibubu, kisha weka ✕ kwa kalamu kila unapoweka akiba.",
-  "jarUseAppHint": "Gusa kila kibubu kwenye programu unapoweka akiba na ufuatilie maendeleo hapa."
+  "jarUseAppHint": "Gusa kila kibubu kwenye programu unapoweka akiba na ufuatilie maendeleo hapa.",
+  "jarPreviewSheet": "Hakiki karatasi",
+  "jarApprove": "Idhinisha na upakue",
+  "jarPrintNow": "Chapisha",
+  "jarCopiesOnSheet": "{count, plural, =1{Kadi 1 kwenye karatasi} other{Kadi {count} kwenye karatasi}}",
+  "jarTooBig": "Kubwa mno kwa karatasi hii",
+  "jarPreviewHint": "Hiki ndicho hasa printa yako itachapisha."
 }

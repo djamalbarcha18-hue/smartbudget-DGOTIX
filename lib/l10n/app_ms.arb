@@ -2071,5 +2071,11 @@
   "jarUsePen": "Dengan pen",
   "jarUseApp": "Dalam aplikasi",
   "jarUsePenHint": "Muat turun dan cetak kad, tampal pada tabung dan pangkah setiap petak dengan pen apabila menyimpan.",
-  "jarUseAppHint": "Ketik setiap tabung dalam aplikasi apabila menyimpan dan jejak kemajuan di sini."
+  "jarUseAppHint": "Ketik setiap tabung dalam aplikasi apabila menyimpan dan jejak kemajuan di sini.",
+  "jarPreviewSheet": "Pratonton helaian",
+  "jarApprove": "Luluskan dan muat turun",
+  "jarPrintNow": "Cetak",
+  "jarCopiesOnSheet": "{count, plural, other{{count} kad pada helaian}}",
+  "jarTooBig": "Terlalu besar untuk kertas ini",
+  "jarPreviewHint": "Inilah tepat apa yang akan dicetak oleh pencetak anda."
 }

@@ -2071,5 +2071,11 @@
   "jarUsePen": "Kalemle",
   "jarUseApp": "Uygulamada",
   "jarUsePenHint": "Kartı indir ve yazdır, kumbarana yapıştır, biriktirdikçe her kutuyu kalemle çarpı işaretle.",
-  "jarUseAppHint": "Biriktirdikçe uygulamada her kumbaraya dokun ve ilerlemeni burada izle."
+  "jarUseAppHint": "Biriktirdikçe uygulamada her kumbaraya dokun ve ilerlemeni burada izle.",
+  "jarPreviewSheet": "Sayfayı önizle",
+  "jarApprove": "Onayla ve indir",
+  "jarPrintNow": "Yazdır",
+  "jarCopiesOnSheet": "{count, plural, other{Sayfada {count} kart}}",
+  "jarTooBig": "Bu kâğıt için çok büyük",
+  "jarPreviewHint": "Yazıcın tam olarak bunu basacak."
 }

@@ -5,7 +5,25 @@ import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_allocator.dart';
 
 /// Paper sizes the card prints on.
-enum JarPaper { a4, a3 }
+/// The paper a card prints on. A full-page card fills an ISO sheet (A5,
+/// A4, A3: one design, one proportion); a real-size card can also go on US
+/// Letter.
+enum JarPaper {
+  a5,
+  a4,
+  a3,
+  letter;
+
+  String get label => switch (this) {
+        JarPaper.a5 => 'A5',
+        JarPaper.a4 => 'A4',
+        JarPaper.a3 => 'A3',
+        JarPaper.letter => 'Letter',
+      };
+
+  /// A full-page card needs the ISO proportion.
+  bool get iso => this != JarPaper.letter;
+}
 
 /// A printable savings card: a target split into numbered jars, each ticked
 /// off as it is saved (DGOTIX Digital Store · Savings Jars).

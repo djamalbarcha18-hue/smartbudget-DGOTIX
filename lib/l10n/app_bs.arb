@@ -2071,5 +2071,11 @@
   "jarUsePen": "Olovkom",
   "jarUseApp": "U aplikaciji",
   "jarUsePenHint": "Preuzmi i odštampaj karticu, zalijepi je na kasicu i prekriži olovkom svako polje kad uštediš.",
-  "jarUseAppHint": "Dodirni svaku kasicu u aplikaciji kad uštediš i prati napredak ovdje."
+  "jarUseAppHint": "Dodirni svaku kasicu u aplikaciji kad uštediš i prati napredak ovdje.",
+  "jarPreviewSheet": "Pregled lista",
+  "jarApprove": "Odobri i preuzmi",
+  "jarPrintNow": "Štampaj",
+  "jarCopiesOnSheet": "{count, plural, one{{count} kartica na listu} few{{count} kartice na listu} other{{count} kartica na listu}}",
+  "jarTooBig": "Prevelika za ovaj papir",
+  "jarPreviewHint": "Upravo ovo će odštampati tvoj štampač."
 }

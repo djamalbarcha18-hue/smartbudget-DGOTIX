@@ -33,37 +33,53 @@ abstract final class JarCardPdf {
   /// real-size card the smallest of A4 and A3 that holds it, turned if it
   /// is wider than tall.
   static PdfPageFormat formatOf(JarCard c) {
-    if (c.jarMm != null) return _sheetFor(metricsOf(c));
-    final PdfPageFormat base =
-        c.paper == JarPaper.a3 ? PdfPageFormat.a3 : PdfPageFormat.a4;
+    if (c.jarMm != null) {
+      return sheetFor(metricsOf(c), c.paper) ??
+          sheetFor(metricsOf(c), JarPaper.a3) ??
+          PdfPageFormat.a3;
+    }
+    final PdfPageFormat base = paperFormat(c.paper.iso ? c.paper : JarPaper.a4);
     return c.landscape ? base.landscape : base.portrait;
   }
+
+  static PdfPageFormat paperFormat(JarPaper p) => switch (p) {
+        JarPaper.a5 => PdfPageFormat.a5,
+        JarPaper.a4 => PdfPageFormat.a4,
+        JarPaper.a3 => PdfPageFormat.a3,
+        JarPaper.letter => PdfPageFormat.letter,
+      };
+
+  /// Whether [c]'s real-size card fits [p] (upright or turned).
+  static bool fits(JarCard c, JarPaper p) =>
+      c.jarMm == null ? p.iso : sheetFor(metricsOf(c), p) != null;
+
+  /// Whether [mm] jars for [c] fit at least an A3 sheet.
+  static bool sizeFits(JarCard c, int mm) =>
+      sheetFor(metricsOf(c.copyWith(jarMm: mm)), JarPaper.a3) != null;
 
   static JarPageMetrics metricsOf(JarCard c) => JarPageMetrics.forCard(
         count: c.count,
         jarMm: c.jarMm,
         landscape: c.landscape,
         pen: c.pen,
-        paperScale: c.paper == JarPaper.a3 ? PdfPageFormat.a3.width / 595 : 1,
+        paperScale:
+            paperFormat(c.paper.iso ? c.paper : JarPaper.a4).width / 595,
       );
 
   /// Space around a cut-out card on its sheet.
   static const double _margin = 10 * PdfPageFormat.mm;
   static const double _between = 6 * PdfPageFormat.mm;
 
-  static PdfPageFormat _sheetFor(JarPageMetrics m) {
+  /// [p] upright, or turned if only that way holds the card; null when
+  /// the card is bigger than the paper.
+  static PdfPageFormat? sheetFor(JarPageMetrics m, JarPaper p) {
     bool fits(PdfPageFormat f) =>
-        m.widthPt + 2 * _margin <= f.width &&
-        m.heightPt + 2 * _margin <= f.height;
-    for (final PdfPageFormat f in <PdfPageFormat>[
-      PdfPageFormat.a4,
-      PdfPageFormat.a4.landscape,
-      PdfPageFormat.a3,
-      PdfPageFormat.a3.landscape,
-    ]) {
-      if (fits(f)) return f;
-    }
-    return PdfPageFormat.a3;
+        m.widthPt + 2 * _margin <= f.width + 0.01 &&
+        m.heightPt + 2 * _margin <= f.height + 0.01;
+    final PdfPageFormat f = paperFormat(p);
+    if (fits(f.portrait)) return f.portrait;
+    if (fits(f.landscape)) return f.landscape;
+    return null;
   }
 
   /// How many copies of a real-size card fit on its sheet (up to 4), as

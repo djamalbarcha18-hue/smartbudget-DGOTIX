@@ -2071,5 +2071,11 @@
   "jarUsePen": "Met 'n pen",
   "jarUseApp": "In die toep",
   "jarUsePenHint": "Laai die kaart af en druk dit, plak dit op jou spaarpot en trek 'n ✕ met 'n pen oor elke blokkie as jy spaar.",
-  "jarUseAppHint": "Tik in die toep op elke spaarpot as jy spaar en volg jou vordering hier."
+  "jarUseAppHint": "Tik in die toep op elke spaarpot as jy spaar en volg jou vordering hier.",
+  "jarPreviewSheet": "Voorskou van die blad",
+  "jarApprove": "Keur goed en laai af",
+  "jarPrintNow": "Druk",
+  "jarCopiesOnSheet": "{count, plural, =1{1 kaart op die blad} other{{count} kaarte op die blad}}",
+  "jarTooBig": "Te groot vir hierdie papier",
+  "jarPreviewHint": "Dit is presies wat jou drukker gaan druk."
 }

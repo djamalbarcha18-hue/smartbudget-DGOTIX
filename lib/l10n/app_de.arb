@@ -2071,5 +2071,11 @@
   "jarUsePen": "Mit Stift",
   "jarUseApp": "In der App",
   "jarUsePenHint": "Karte herunterladen und drucken, auf die Spardose kleben und jedes Feld mit dem Stift durchkreuzen, wenn du sparst.",
-  "jarUseAppHint": "Tippe in der App auf jede Spardose, wenn du sparst, und verfolge hier deinen Fortschritt."
+  "jarUseAppHint": "Tippe in der App auf jede Spardose, wenn du sparst, und verfolge hier deinen Fortschritt.",
+  "jarPreviewSheet": "Blatt ansehen",
+  "jarApprove": "Freigeben und herunterladen",
+  "jarPrintNow": "Drucken",
+  "jarCopiesOnSheet": "{count, plural, =1{1 Karte auf dem Blatt} other{{count} Karten auf dem Blatt}}",
+  "jarTooBig": "Zu groß für dieses Papier",
+  "jarPreviewHint": "Genau so druckt dein Drucker es aus."
 }

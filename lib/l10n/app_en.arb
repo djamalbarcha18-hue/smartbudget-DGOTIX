@@ -2422,5 +2422,12 @@
   "jarUsePen": "With a pen",
   "jarUseApp": "In the app",
   "jarUsePenHint": "Download and print the card, stick it on your piggy bank, and cross out each jar with a pen when you save it.",
-  "jarUseAppHint": "Tap each jar in the app when you save it, and watch your progress here."
+  "jarUseAppHint": "Tap each jar in the app when you save it, and watch your progress here.",
+  "jarPreviewSheet": "Preview the sheet",
+  "jarApprove": "Approve and download",
+  "jarPrintNow": "Print",
+  "jarCopiesOnSheet": "{count, plural, =1{1 card on the sheet} other{{count} cards on the sheet}}",
+  "@jarCopiesOnSheet": {"placeholders": {"count": {"type": "int"}}},
+  "jarTooBig": "Too big for this paper",
+  "jarPreviewHint": "This is exactly what your printer will print."
 }

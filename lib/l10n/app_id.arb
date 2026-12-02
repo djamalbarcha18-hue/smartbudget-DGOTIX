@@ -2071,5 +2071,11 @@
   "jarUsePen": "Dengan pena",
   "jarUseApp": "Di aplikasi",
   "jarUsePenHint": "Unduh dan cetak kartunya, tempel di celenganmu, dan coret tiap kotak dengan pena saat menabung.",
-  "jarUseAppHint": "Ketuk tiap celengan di aplikasi saat menabung dan pantau progresmu di sini."
+  "jarUseAppHint": "Ketuk tiap celengan di aplikasi saat menabung dan pantau progresmu di sini.",
+  "jarPreviewSheet": "Pratinjau lembar",
+  "jarApprove": "Setujui dan unduh",
+  "jarPrintNow": "Cetak",
+  "jarCopiesOnSheet": "{count, plural, other{{count} kartu di lembar}}",
+  "jarTooBig": "Terlalu besar untuk kertas ini",
+  "jarPreviewHint": "Inilah persis yang akan dicetak printermu."
 }

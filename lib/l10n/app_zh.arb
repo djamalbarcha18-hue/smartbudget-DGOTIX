@@ -2071,5 +2071,11 @@
   "jarUsePen": "用笔",
   "jarUseApp": "在应用中",
   "jarUsePenHint": "下载并打印卡片，贴在储蓄罐上，每存一次就用笔在格子上打 ✕。",
-  "jarUseAppHint": "每存一次就在应用中点一下储蓄罐，在这里查看进度。"
+  "jarUseAppHint": "每存一次就在应用中点一下储蓄罐，在这里查看进度。",
+  "jarPreviewSheet": "预览纸张",
+  "jarApprove": "确认并下载",
+  "jarPrintNow": "打印",
+  "jarCopiesOnSheet": "{count, plural, other{每张纸 {count} 张卡片}}",
+  "jarTooBig": "对这种纸张来说太大",
+  "jarPreviewHint": "打印机将完全按此打印。"
 }

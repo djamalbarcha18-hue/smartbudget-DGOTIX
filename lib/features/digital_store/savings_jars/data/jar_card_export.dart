@@ -62,7 +62,7 @@ abstract final class JarCardExport {
   }
 
   static String fileName(JarCard c) {
-    final String size = c.paper == JarPaper.a3 ? 'A3' : 'A4';
+    final String size = c.paper.label;
     return 'SmartBudget-Savings-Jars-${c.count}-$size.pdf';
   }
 

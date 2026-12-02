@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pdf/pdf.dart';
+import 'package:printing/printing.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
@@ -22,6 +24,7 @@ import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/application/jar_cards_controller.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/data/jar_card_export.dart';
+import 'package:smartbudget/features/digital_store/savings_jars/data/jar_card_pdf.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_allocator.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_card.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_denominations.dart';
@@ -256,6 +259,85 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
     }
   }
 
+  /// The sheet exactly as it will print (copies, cut lines), to look at
+  /// before approving it: then download it, or print it.
+  Future<void> _previewSheet() async {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final JarCard card =
+        _card!.pen ? _card!.copyWith(done: const <int>{}) : _card!;
+    final AppLang lang = jarCardLang(card, appLangOf(context));
+    final JarCardTexts texts = jarTextsOf(card, lang);
+    await _store();
+    if (!mounted) return;
+    final Future<Uint8List> bytes = JarCardExport.bytes(card, texts, lang);
+    final bool? approve = await showDialog<bool>(
+      context: context,
+      builder: (BuildContext ctx) => Dialog.fullscreen(
+        child: Scaffold(
+          appBar: AppBar(
+            title: Text(l.jarPreviewSheet),
+            leading: IconButton(
+              icon: const Icon(Icons.close_rounded),
+              onPressed: () => Navigator.of(ctx).pop(),
+            ),
+          ),
+          body: Column(
+            children: <Widget>[
+              Padding(
+                padding: const EdgeInsets.all(DsSpacing.md),
+                child: Text(
+                  '${l.jarPreviewHint} ${card.jarMm != null ? l.jarPrintActual : ''}',
+                  textAlign: TextAlign.center,
+                  style: Theme.of(ctx).textTheme.bodySmall,
+                ),
+              ),
+              Expanded(
+                child: PdfPreview(
+                  build: (PdfPageFormat _) => bytes,
+                  initialPageFormat: JarCardPdf.formatOf(card),
+                  useActions: false,
+                  canChangePageFormat: false,
+                  canChangeOrientation: false,
+                  canDebug: false,
+                  pdfFileName: JarCardExport.fileName(card),
+                ),
+              ),
+            ],
+          ),
+          bottomNavigationBar: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(DsSpacing.md),
+              child: Row(
+                children: <Widget>[
+                  Expanded(
+                    child: DsButton(
+                      label: l.jarPrintNow,
+                      icon: Icons.print_rounded,
+                      variant: DsButtonVariant.secondary,
+                      expand: true,
+                      onPressed: () => Navigator.of(ctx).pop(false),
+                    ),
+                  ),
+                  const SizedBox(width: DsSpacing.md),
+                  Expanded(
+                    child: DsButton(
+                      label: l.jarApprove,
+                      icon: Icons.check_circle_rounded,
+                      expand: true,
+                      onPressed: () => Navigator.of(ctx).pop(true),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    if (approve == null || !mounted) return;
+    await _export(print: !approve);
+  }
+
   Future<void> _export({required bool print}) async {
     final AppLocalizations ui = AppLocalizations.of(context);
     // A pen card prints blank, ready for the pen.
@@ -370,7 +452,7 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
           onJarMm: (int? mm) => _set(mm == null
               ? card.copyWith(fullPage: true, updatedAt: AppClock.now())
               : card.copyWith(jarMm: mm, updatedAt: AppClock.now())),
-          onPrint: () => _export(print: true),
+          onPrint: _previewSheet,
           onShare: () => _export(print: false),
         ),
       ],
@@ -1322,10 +1404,16 @@ class _ExportPanel extends StatelessWidget {
             runSpacing: DsSpacing.sm,
             children: <Widget>[
               for (final int mm in JarCard.jarSizesMm)
-                ChoiceChip(
-                  label: Text(l.jarSizeCm(_cm(mm / 10))),
-                  selected: card.jarMm == mm,
-                  onSelected: (_) => onJarMm(mm),
+                Tooltip(
+                  message: JarCardPdf.sizeFits(card, mm) ? '' : l.jarTooBig,
+                  child: ChoiceChip(
+                    label: Text(l.jarSizeCm(_cm(mm / 10))),
+                    selected: card.jarMm == mm,
+                    // Bigger than an A3 sheet with these many jars: off.
+                    onSelected: JarCardPdf.sizeFits(card, mm)
+                        ? (_) => onJarMm(mm)
+                        : null,
+                  ),
                 ),
               ChoiceChip(
                 avatar: const Icon(Icons.description_outlined, size: 16),
@@ -1336,11 +1424,9 @@ class _ExportPanel extends StatelessWidget {
             ],
           ),
           const SizedBox(height: DsSpacing.sm),
-          if (card.jarMm != null) ...<Widget>[
+          if (card.jarMm != null)
             Builder(builder: (BuildContext context) {
-              final JarPageMetrics m = JarPageMetrics.forCard(
-                  count: card.count, jarMm: card.jarMm, landscape: false,
-        pen: card.pen);
+              final JarPageMetrics m = JarCardPdf.metricsOf(card);
               const double ptCm = 72 / 2.54;
               return Text(
                 '${l.jarCardSize(_cm(m.widthPt / ptCm), _cm(m.heightPt / ptCm))}'
@@ -1348,37 +1434,54 @@ class _ExportPanel extends StatelessWidget {
                 style: t.bodySmall?.copyWith(color: context.dsColors.textMuted),
               );
             }),
-          ] else ...<Widget>[
-            Text(l.jarPaper,
-                style: t.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+          const SizedBox(height: DsSpacing.md),
+          Text(l.jarPaper,
+              style: t.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+          const SizedBox(height: DsSpacing.sm),
+          Wrap(
+            spacing: DsSpacing.sm,
+            runSpacing: DsSpacing.sm,
+            children: <Widget>[
+              for (final JarPaper p in JarPaper.values)
+                if (card.jarMm != null || p.iso)
+                  Tooltip(
+                    message: JarCardPdf.fits(card, p) ? '' : l.jarTooBig,
+                    child: ChoiceChip(
+                      label: Text(p.label),
+                      selected: card.paper == p,
+                      // The card doesn't fit this paper: off.
+                      onSelected:
+                          JarCardPdf.fits(card, p) ? (_) => onPaper(p) : null,
+                    ),
+                  ),
+            ],
+          ),
+          if (card.jarMm != null && JarCardPdf.fits(card, card.paper))
+            Padding(
+              padding: const EdgeInsets.only(top: DsSpacing.xs),
+              child: Builder(builder: (BuildContext context) {
+                final (int cols, int rows) = JarCardPdf.copiesOn(
+                    JarCardPdf.formatOf(card), JarCardPdf.metricsOf(card));
+                return Text(l.jarCopiesOnSheet(cols * rows),
+                    style: t.bodySmall
+                        ?.copyWith(color: context.dsColors.textMuted));
+              }),
+            ),
+          if (card.jarMm == null) ...<Widget>[
             const SizedBox(height: DsSpacing.sm),
-            Wrap(
-              spacing: DsSpacing.md,
-              runSpacing: DsSpacing.sm,
-              children: <Widget>[
-                SegmentedButton<JarPaper>(
-                  segments: const <ButtonSegment<JarPaper>>[
-                    ButtonSegment<JarPaper>(value: JarPaper.a4, label: Text('A4')),
-                    ButtonSegment<JarPaper>(value: JarPaper.a3, label: Text('A3')),
-                  ],
-                  selected: <JarPaper>{card.paper},
-                  onSelectionChanged: (Set<JarPaper> s) => onPaper(s.first),
-                ),
-                SegmentedButton<bool>(
-                  segments: <ButtonSegment<bool>>[
-                    ButtonSegment<bool>(
-                        value: false,
-                        icon: const Icon(Icons.crop_portrait_rounded),
-                        label: Text(l.jarPortrait)),
-                    ButtonSegment<bool>(
-                        value: true,
-                        icon: const Icon(Icons.crop_landscape_rounded),
-                        label: Text(l.jarLandscape)),
-                  ],
-                  selected: <bool>{card.landscape},
-                  onSelectionChanged: (Set<bool> s) => onLandscape(s.first),
-                ),
+            SegmentedButton<bool>(
+              segments: <ButtonSegment<bool>>[
+                ButtonSegment<bool>(
+                    value: false,
+                    icon: const Icon(Icons.crop_portrait_rounded),
+                    label: Text(l.jarPortrait)),
+                ButtonSegment<bool>(
+                    value: true,
+                    icon: const Icon(Icons.crop_landscape_rounded),
+                    label: Text(l.jarLandscape)),
               ],
+              selected: <bool>{card.landscape},
+              onSelectionChanged: (Set<bool> s) => onLandscape(s.first),
             ),
           ],
           const SizedBox(height: DsSpacing.lg),
@@ -1387,15 +1490,9 @@ class _ExportPanel extends StatelessWidget {
             runSpacing: DsSpacing.sm,
             children: <Widget>[
               DsButton(
-                label: l.jarPrint,
-                icon: Icons.print_rounded,
+                label: l.jarPreviewSheet,
+                icon: Icons.preview_rounded,
                 onPressed: busy ? null : onPrint,
-              ),
-              DsButton(
-                label: l.jarShare,
-                icon: Icons.download_rounded,
-                variant: DsButtonVariant.secondary,
-                onPressed: busy ? null : onShare,
               ),
               if (busy)
                 const Padding(

@@ -2071,5 +2071,11 @@
   "jarUsePen": "ペンで",
   "jarUseApp": "アプリで",
   "jarUsePenHint": "カードをダウンロードして印刷し、貯金箱に貼って、貯めたらマスにペンで✕を付けます。",
-  "jarUseAppHint": "貯めたらアプリでびんをタップし、ここで進捗を確認します。"
+  "jarUseAppHint": "貯めたらアプリでびんをタップし、ここで進捗を確認します。",
+  "jarPreviewSheet": "用紙をプレビュー",
+  "jarApprove": "確定してダウンロード",
+  "jarPrintNow": "印刷",
+  "jarCopiesOnSheet": "{count, plural, other{1枚に{count}枚のカード}}",
+  "jarTooBig": "この用紙には大きすぎます",
+  "jarPreviewHint": "プリンターはこのとおりに印刷します。"
 }

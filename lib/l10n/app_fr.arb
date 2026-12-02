@@ -2071,5 +2071,11 @@
   "jarUsePen": "Au stylo",
   "jarUseApp": "Dans l'appli",
   "jarUsePenHint": "Téléchargez et imprimez la carte, collez-la sur votre tirelire et barrez chaque case au stylo quand vous épargnez.",
-  "jarUseAppHint": "Touchez chaque tirelire dans l'appli quand vous épargnez et suivez vos progrès ici."
+  "jarUseAppHint": "Touchez chaque tirelire dans l'appli quand vous épargnez et suivez vos progrès ici.",
+  "jarPreviewSheet": "Aperçu de la feuille",
+  "jarApprove": "Valider et télécharger",
+  "jarPrintNow": "Imprimer",
+  "jarCopiesOnSheet": "{count, plural, =1{1 carte sur la feuille} other{{count} cartes sur la feuille}}",
+  "jarTooBig": "Trop grand pour ce papier",
+  "jarPreviewHint": "Voici exactement ce que votre imprimante imprimera."
 }

@@ -445,6 +445,24 @@ void main() {
           greaterThan(PdfPageFormat.a4.width));
     });
 
+    test('papers and sizes that cannot hold the card are refused', () {
+      final JarCard c100 = _card().copyWith(jarMm: 10); // 11.9 × 19 cm
+      expect(JarCardPdf.fits(c100, JarPaper.a4), isTrue);
+      expect(JarCardPdf.fits(c100, JarPaper.letter), isTrue);
+      expect(JarCardPdf.fits(c100, JarPaper.a5), isFalse);
+      final JarCard c25 = _card(count: 25).copyWith(jarMm: 10); // 9 × 11.6
+      expect(JarCardPdf.fits(c25, JarPaper.a5), isTrue);
+      // 200 jars of 2 cm (34 × 53 cm) do not fit even A3.
+      expect(JarCardPdf.sizeFits(_card(count: 200), 20), isFalse);
+      expect(JarCardPdf.sizeFits(_card(count: 200), 10), isTrue);
+      // A full-page card is drawn for ISO paper only.
+      expect(JarCardPdf.fits(_card(), JarPaper.letter), isFalse);
+      expect(JarCardPdf.fits(_card(), JarPaper.a5), isTrue);
+      // The chosen paper is the sheet.
+      expect(JarCardPdf.formatOf(c25.copyWith(paper: JarPaper.letter)).width,
+          PdfPageFormat.letter.width);
+    });
+
     test('pen or app, and the jar size, are kept', () {
       final JarCard c = _card().copyWith(jarMm: 15, pen: false);
       final JarCard back = JarCard.fromJson(

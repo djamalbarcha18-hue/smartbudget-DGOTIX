@@ -2071,5 +2071,11 @@
   "jarUsePen": "Da alƙalami",
   "jarUseApp": "A manhaja",
   "jarUsePenHint": "Sauke ka buga katin, manna shi a asusunka, kuma ka sa ✕ da alƙalami a kowane akwati idan ka ajiye.",
-  "jarUseAppHint": "Taɓa kowane asusu a manhaja idan ka ajiye, ka bibiyi ci gabanka a nan."
+  "jarUseAppHint": "Taɓa kowane asusu a manhaja idan ka ajiye, ka bibiyi ci gabanka a nan.",
+  "jarPreviewSheet": "Duba takarda",
+  "jarApprove": "Amince ka sauke",
+  "jarPrintNow": "Buga",
+  "jarCopiesOnSheet": "{count, plural, other{Kati {count} a takarda}}",
+  "jarTooBig": "Ya yi girma ga wannan takarda",
+  "jarPreviewHint": "Wannan shi ne ainihin abin da firintarka za ta buga."
 }

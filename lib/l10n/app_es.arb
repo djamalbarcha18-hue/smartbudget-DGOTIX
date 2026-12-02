@@ -2071,5 +2071,11 @@
   "jarUsePen": "Con bolígrafo",
   "jarUseApp": "En la app",
   "jarUsePenHint": "Descarga e imprime la tarjeta, pégala en tu hucha y tacha cada casilla con bolígrafo al ahorrar.",
-  "jarUseAppHint": "Toca cada hucha en la app al ahorrar y sigue tu progreso aquí."
+  "jarUseAppHint": "Toca cada hucha en la app al ahorrar y sigue tu progreso aquí.",
+  "jarPreviewSheet": "Vista previa de la hoja",
+  "jarApprove": "Aprobar y descargar",
+  "jarPrintNow": "Imprimir",
+  "jarCopiesOnSheet": "{count, plural, =1{1 tarjeta en la hoja} other{{count} tarjetas en la hoja}}",
+  "jarTooBig": "Demasiado grande para este papel",
+  "jarPreviewHint": "Esto es exactamente lo que imprimirá tu impresora."
 }

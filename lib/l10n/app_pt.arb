@@ -2071,5 +2071,11 @@
   "jarUsePen": "Com caneta",
   "jarUseApp": "No app",
   "jarUsePenHint": "Baixe e imprima o cartão, cole no cofrinho e risque cada casa com caneta ao poupar.",
-  "jarUseAppHint": "Toque em cada cofrinho no app ao poupar e acompanhe seu progresso aqui."
+  "jarUseAppHint": "Toque em cada cofrinho no app ao poupar e acompanhe seu progresso aqui.",
+  "jarPreviewSheet": "Pré-visualizar a folha",
+  "jarApprove": "Aprovar e baixar",
+  "jarPrintNow": "Imprimir",
+  "jarCopiesOnSheet": "{count, plural, =1{1 cartão na folha} other{{count} cartões na folha}}",
+  "jarTooBig": "Grande demais para este papel",
+  "jarPreviewHint": "É exatamente isto que sua impressora vai imprimir."
 }

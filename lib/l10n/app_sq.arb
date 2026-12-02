@@ -2071,5 +2071,11 @@
   "jarUsePen": "Me stilolaps",
   "jarUseApp": "Në aplikacion",
   "jarUsePenHint": "Shkarko dhe printo kartën, ngjite në kumbara dhe vizato ✕ me stilolaps në çdo kuti kur kursen.",
-  "jarUseAppHint": "Prek çdo kumbara në aplikacion kur kursen dhe ndiq përparimin këtu."
+  "jarUseAppHint": "Prek çdo kumbara në aplikacion kur kursen dhe ndiq përparimin këtu.",
+  "jarPreviewSheet": "Shiko fletën",
+  "jarApprove": "Mirato dhe shkarko",
+  "jarPrintNow": "Printo",
+  "jarCopiesOnSheet": "{count, plural, =1{1 kartë në fletë} other{{count} karta në fletë}}",
+  "jarTooBig": "Shumë e madhe për këtë letër",
+  "jarPreviewHint": "Kjo është saktësisht ajo që do të printojë printeri."
 }
