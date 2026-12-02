@@ -60,6 +60,7 @@ class JarCard {
     this.pen = true,
     this.shape,
     this.goal = JarGoal.none,
+    this.goalText = '',
   });
 
   /// Ids start with this prefix.
@@ -119,6 +120,9 @@ class JarCard {
 
   /// The little picture beside the title.
   final JarGoal goal;
+
+  /// The user's own goal, when [goal] is [JarGoal.other].
+  final String goalText;
 
   JarCellShape get cellShape => shape ?? JarCellShape.defaultFor(themeId);
 
@@ -227,6 +231,7 @@ class JarCard {
       pen: pen,
       shape: shape,
       goal: goal,
+      goalText: goalText,
       createdAt: createdAt,
       updatedAt: now,
     );
@@ -270,6 +275,7 @@ class JarCard {
       pen: pen,
       shape: shape,
       goal: goal,
+      goalText: goalText,
       createdAt: createdAt,
       updatedAt: now,
     );
@@ -304,6 +310,7 @@ class JarCard {
       pen: pen,
       shape: shape,
       goal: goal,
+      goalText: goalText,
       createdAt: createdAt,
       updatedAt: now,
     );
@@ -349,6 +356,7 @@ class JarCard {
     bool? pen,
     JarCellShape? shape,
     JarGoal? goal,
+    String? goalText,
     DateTime? updatedAt,
   }) =>
       JarCard(
@@ -375,6 +383,7 @@ class JarCard {
         pen: pen ?? this.pen,
         shape: shape ?? this.shape,
         goal: goal ?? this.goal,
+        goalText: goalText ?? this.goalText,
         createdAt: createdAt,
         updatedAt: updatedAt ?? this.updatedAt,
       );
@@ -406,6 +415,7 @@ class JarCard {
         'pen': pen,
         if (shape != null) 'shape': shape!.name,
         'goal': goal.name,
+        if (goalText.isNotEmpty) 'goalText': goalText,
         'createdAt': createdAt.toIso8601String(),
         'updatedAt': updatedAt.toIso8601String(),
       };
@@ -448,6 +458,7 @@ class JarCard {
       pen: j['pen'] != false,
       shape: JarCellShape.values.asNameMap()[j['shape']],
       goal: JarGoal.values.asNameMap()[j['goal']] ?? JarGoal.none,
+      goalText: (j['goalText'] as String?) ?? '',
       createdAt: created,
       updatedAt: DateTime.tryParse('${j['updatedAt']}') ?? created,
     );

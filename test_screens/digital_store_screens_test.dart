@@ -87,6 +87,7 @@ JarCard _sample({
   int? jarMm,
   JarGoal goal = JarGoal.none,
   JarCellShape? shape,
+  String goalText = '',
 }) {
   JarCard c = JarCard.create(
     id: 'jar-$theme-$lang',
@@ -105,6 +106,7 @@ JarCard _sample({
   }
   return c.copyWith(
       goal: goal,
+      goalText: goalText,
       shape: shape,
       lang: lang,
       accent: accent,
@@ -121,7 +123,8 @@ final List<(String, JarCard)> _cards = <(String, JarCard)>[
   ('0_dark_en_pen', _sample(theme: 'premiumDark', code: 'USD', units: 2000,
       count: 50, lang: 'en', jarMm: 10, goal: JarGoal.travel)),
   ('0_kids_ar_coin', _sample(theme: 'kids', code: 'DZD', units: 20000,
-      count: 50, lang: 'ar', jarMm: 10, goal: JarGoal.study)),
+      count: 50, lang: 'ar', jarMm: 10, goal: JarGoal.other,
+      goalText: 'دراجة نارية')),
   ('0_green_fr_jar', _sample(theme: 'greenGrowth', code: 'EUR', units: 3000,
       count: 50, lang: 'fr', jarMm: 10, goal: JarGoal.house)),
   ('0_pink_ar_1cm_25', _sample(theme: 'pink', code: 'DZD', units: 50000,

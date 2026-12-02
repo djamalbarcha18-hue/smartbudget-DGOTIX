@@ -2090,5 +2090,8 @@
   "jarGoalWedding": "Vjenčanje",
   "jarGoalPhone": "Telefon",
   "jarGoalStudy": "Studij",
-  "jarGoalUmrah": "Umra"
+  "jarGoalUmrah": "Umra",
+  "jarGoalOther": "Drugo",
+  "jarGoalHint": "Napiši svoj cilj",
+  "jarGoalLine": "Cilj: {goal}"
 }

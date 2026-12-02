@@ -2090,5 +2090,8 @@
   "jarGoalWedding": "결혼",
   "jarGoalPhone": "휴대폰",
   "jarGoalStudy": "학업",
-  "jarGoalUmrah": "움라"
+  "jarGoalUmrah": "움라",
+  "jarGoalOther": "기타",
+  "jarGoalHint": "목표를 적어 주세요",
+  "jarGoalLine": "목표: {goal}"
 }

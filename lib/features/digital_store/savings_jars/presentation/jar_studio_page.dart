@@ -62,13 +62,23 @@ String jarTitleOf(AppLocalizations l, JarCard c, AppLang lang) =>
         ? c.name.trim()
         : l.jarTitleAuto(JarMoney.short(c.target, lang.code));
 
+/// "100 jars · Goal: Car", or just "100 jars".
+String _jarsWithGoal(AppLocalizations l, JarCard c) {
+  final String goal = c.goal == JarGoal.other
+      ? c.goalText.trim()
+      : (c.goal == JarGoal.none ? '' : jarGoalName(l, c.goal));
+  return goal.isEmpty
+      ? l.jarJars(c.count)
+      : '${l.jarJars(c.count)} · ${l.jarGoalLine(goal)}';
+}
+
 /// The words on the card, in the card's language [lang].
 JarCardTexts jarTextsOf(JarCard c, AppLang lang) {
   final AppLocalizations l = lookupAppLocalizations(Locale(lang.code));
   return JarCardTexts(
     title: jarTitleOf(l, c, lang),
     toSave: l.jarToSave(JarMoney.inLine(c.target, rtl: lang.rtl)),
-    jarsLabel: l.jarJars(c.count),
+    jarsLabel: _jarsWithGoal(l, c),
     saved: l.jarSaved,
     remaining: l.jarRemaining,
     nameLine: l.jarNameLine,
@@ -124,6 +134,7 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
   final TextEditingController _custom = TextEditingController();
   final TextEditingController _owner = TextEditingController();
   final TextEditingController _note = TextEditingController();
+  final TextEditingController _goalText = TextEditingController();
 
   /// Held from the start: a pending change is written in [dispose], when
   /// `ref` may no longer be used.
@@ -147,6 +158,7 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
     _custom.dispose();
     _owner.dispose();
     _note.dispose();
+    _goalText.dispose();
     super.dispose();
   }
 
@@ -160,6 +172,7 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
         : '${card.count}';
     _owner.text = card.owner;
     _note.text = card.note;
+    _goalText.text = card.goalText;
   }
 
   JarCard _fresh() {
@@ -1205,13 +1218,29 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
                                       gold: const Color(CellInk.coinGold))),
                             ),
                           ),
-                    label: Text(_goalName(l, g)),
+                    label: Text(jarGoalName(l, g)),
                     selected: card.goal == g,
                     onSelected: (_) => _set(
                         card.copyWith(goal: g, updatedAt: AppClock.now())),
                   ),
             ],
           ),
+          // Not in the list: the user writes it.
+          if (card.goal == JarGoal.other)
+            Padding(
+              padding: const EdgeInsets.only(top: DsSpacing.md),
+              child: TextField(
+                controller: _goalText,
+                maxLength: 30,
+                decoration: InputDecoration(
+                  labelText: l.jarGoalHint,
+                  prefixIcon: const Icon(Icons.flag_rounded),
+                  counterText: '',
+                ),
+                onChanged: (String v) => _set(card.copyWith(
+                    goalText: v.trim(), updatedAt: AppClock.now())),
+              ),
+            ),
           label(l.jarCustomize, step: 4),
           DropdownButtonFormField<String>(
             initialValue: jarCardLang(card, appLangOf(context)).code,
@@ -1623,7 +1652,7 @@ String _shapeName(AppLocalizations l, JarCellShape s) => switch (s) {
       JarCellShape.heart => l.jarShapeHeart,
     };
 
-String _goalName(AppLocalizations l, JarGoal g) => switch (g) {
+String jarGoalName(AppLocalizations l, JarGoal g) => switch (g) {
       JarGoal.none => l.jarGoalNone,
       JarGoal.car => l.jarGoalCar,
       JarGoal.house => l.jarGoalHouse,
@@ -1632,4 +1661,5 @@ String _goalName(AppLocalizations l, JarGoal g) => switch (g) {
       JarGoal.phone => l.jarGoalPhone,
       JarGoal.study => l.jarGoalStudy,
       JarGoal.umrah => l.jarGoalUmrah,
+      JarGoal.other => l.jarGoalOther,
     };

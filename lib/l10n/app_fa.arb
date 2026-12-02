@@ -2090,5 +2090,8 @@
   "jarGoalWedding": "عروسی",
   "jarGoalPhone": "تلفن",
   "jarGoalStudy": "تحصیل",
-  "jarGoalUmrah": "عمره"
+  "jarGoalUmrah": "عمره",
+  "jarGoalOther": "دیگر",
+  "jarGoalHint": "هدفتان را بنویسید",
+  "jarGoalLine": "هدف: {goal}"
 }

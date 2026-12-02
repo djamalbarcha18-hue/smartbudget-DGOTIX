@@ -2289,5 +2289,8 @@
   "jarGoalWedding": "زواج",
   "jarGoalPhone": "هاتف",
   "jarGoalStudy": "دراسة",
-  "jarGoalUmrah": "عمرة"
+  "jarGoalUmrah": "عمرة",
+  "jarGoalOther": "آخر",
+  "jarGoalHint": "اكتب هدفك",
+  "jarGoalLine": "الهدف: {goal}"
 }

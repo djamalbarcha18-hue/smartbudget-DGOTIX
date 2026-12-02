@@ -2442,5 +2442,9 @@
   "jarGoalWedding": "Wedding",
   "jarGoalPhone": "Phone",
   "jarGoalStudy": "Studies",
-  "jarGoalUmrah": "Umrah"
+  "jarGoalUmrah": "Umrah",
+  "jarGoalOther": "Other",
+  "jarGoalHint": "Write your goal",
+  "jarGoalLine": "Goal: {goal}",
+  "@jarGoalLine": {"placeholders": {"goal": {"type": "String"}}}
 }

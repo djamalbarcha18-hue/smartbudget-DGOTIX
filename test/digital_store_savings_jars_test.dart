@@ -486,6 +486,12 @@ void main() {
           jsonDecode(jsonEncode(c.toJson())) as Map<String, dynamic>);
       expect(back.cellShape, JarCellShape.coin);
       expect(back.goal, JarGoal.house);
+      final JarCard own = _card()
+          .copyWith(goal: JarGoal.other, goalText: 'دراجة نارية');
+      final JarCard ownBack = JarCard.fromJson(
+          jsonDecode(jsonEncode(own.toJson())) as Map<String, dynamic>);
+      expect(ownBack.goal, JarGoal.other);
+      expect(ownBack.goalText, 'دراجة نارية');
       for (final JarGoal g in JarGoal.values) {
         expect(g.art.isEmpty, g == JarGoal.none);
       }

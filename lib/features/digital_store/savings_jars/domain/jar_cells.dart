@@ -192,7 +192,10 @@ enum JarGoal {
   study,
 
   /// Shown only while the Islamic features are on (Settings).
-  umrah;
+  umrah,
+
+  /// The user's own goal, written in [JarCard.goalText].
+  other;
 
   bool get islamic => this == JarGoal.umrah;
 
@@ -240,6 +243,13 @@ enum JarGoal {
             RRectPiece(0.26, 0.44, 0.48, 0.24, 0.06, InkRole.main),
             RRectPiece(0.82, 0.36, 0.04, 0.34, 0.01, InkRole.gold),
             CirclePiece(0.84, 0.72, 0.05, InkRole.gold),
+          ],
+        // A target: the user's own goal.
+        JarGoal.other => const <Piece>[
+            CirclePiece(0.5, 0.5, 0.46, InkRole.main),
+            CirclePiece(0.5, 0.5, 0.33, InkRole.white),
+            CirclePiece(0.5, 0.5, 0.2, InkRole.main),
+            CirclePiece(0.5, 0.5, 0.08, InkRole.gold),
           ],
         JarGoal.umrah => const <Piece>[
             RRectPiece(0.14, 0.18, 0.72, 0.74, 0.02, InkRole.dark),

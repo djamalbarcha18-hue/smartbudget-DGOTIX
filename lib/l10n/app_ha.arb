@@ -2090,5 +2090,8 @@
   "jarGoalWedding": "Aure",
   "jarGoalPhone": "Waya",
   "jarGoalStudy": "Karatu",
-  "jarGoalUmrah": "Umrah"
+  "jarGoalUmrah": "Umrah",
+  "jarGoalOther": "Wani",
+  "jarGoalHint": "Rubuta burinka",
+  "jarGoalLine": "Buri: {goal}"
 }

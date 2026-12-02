@@ -2090,5 +2090,8 @@
   "jarGoalWedding": "Harusi",
   "jarGoalPhone": "Simu",
   "jarGoalStudy": "Masomo",
-  "jarGoalUmrah": "Umra"
+  "jarGoalUmrah": "Umra",
+  "jarGoalOther": "Nyingine",
+  "jarGoalHint": "Andika lengo lako",
+  "jarGoalLine": "Lengo: {goal}"
 }

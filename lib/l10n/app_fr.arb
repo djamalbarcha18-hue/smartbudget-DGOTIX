@@ -2090,5 +2090,8 @@
   "jarGoalWedding": "Mariage",
   "jarGoalPhone": "Téléphone",
   "jarGoalStudy": "Études",
-  "jarGoalUmrah": "Omra"
+  "jarGoalUmrah": "Omra",
+  "jarGoalOther": "Autre",
+  "jarGoalHint": "Écrivez votre objectif",
+  "jarGoalLine": "Objectif : {goal}"
 }

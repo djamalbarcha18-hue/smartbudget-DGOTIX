@@ -2090,5 +2090,8 @@
   "jarGoalWedding": "結婚",
   "jarGoalPhone": "スマホ",
   "jarGoalStudy": "学業",
-  "jarGoalUmrah": "ウムラ"
+  "jarGoalUmrah": "ウムラ",
+  "jarGoalOther": "その他",
+  "jarGoalHint": "目標を書いてください",
+  "jarGoalLine": "目標：{goal}"
 }

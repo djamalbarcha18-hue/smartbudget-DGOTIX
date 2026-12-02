@@ -2090,5 +2090,8 @@
   "jarGoalWedding": "Düğün",
   "jarGoalPhone": "Telefon",
   "jarGoalStudy": "Eğitim",
-  "jarGoalUmrah": "Umre"
+  "jarGoalUmrah": "Umre",
+  "jarGoalOther": "Diğer",
+  "jarGoalHint": "Hedefini yaz",
+  "jarGoalLine": "Hedef: {goal}"
 }

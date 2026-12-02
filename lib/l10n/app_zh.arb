@@ -2090,5 +2090,8 @@
   "jarGoalWedding": "婚礼",
   "jarGoalPhone": "手机",
   "jarGoalStudy": "学业",
-  "jarGoalUmrah": "副朝"
+  "jarGoalUmrah": "副朝",
+  "jarGoalOther": "其他",
+  "jarGoalHint": "写下你的目标",
+  "jarGoalLine": "目标：{goal}"
 }
