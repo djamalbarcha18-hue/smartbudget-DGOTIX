@@ -665,7 +665,7 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
           ),
           label(l.jarCustomize, step: 6),
           DropdownButtonFormField<String>(
-            value: jarCardLang(card, appLangOf(context)).code,
+            initialValue: jarCardLang(card, appLangOf(context)).code,
             decoration: InputDecoration(
                 labelText: l.jarCardLanguage,
                 prefixIcon: const Icon(Icons.translate_rounded)),
