@@ -156,6 +156,10 @@ class _Draw {
   final JarPdfArt art;
 
   bool get rtl => texts.rtl;
+
+  /// A small real-size card: footer and lines drawn smaller to fit.
+  bool get compact => m.realSize;
+  double get f => compact ? 0.75 : 1;
   double get w => m.width * k;
   double get h => m.height * k;
 
@@ -526,9 +530,10 @@ class _Draw {
 
   pw.Widget _track() {
     final double p = card.progress.clamp(0.0, 1.0);
-    final pw.TextStyle small = pw.TextStyle(color: _c(t.muted), fontSize: 9 * k);
+    final pw.TextStyle small =
+        pw.TextStyle(color: _c(t.muted), fontSize: 9 * f * k);
     final pw.TextStyle strong = pw.TextStyle(
-        color: _c(t.ink), fontSize: 10 * k, fontWeight: pw.FontWeight.bold);
+        color: _c(t.ink), fontSize: 10 * f * k, fontWeight: pw.FontWeight.bold);
     pw.Widget line(String label, String value) => pw.Container(
           alignment: rtl ? pw.Alignment.bottomRight : pw.Alignment.bottomLeft,
           padding: pw.EdgeInsets.only(bottom: 3 * k),
@@ -559,7 +564,9 @@ class _Draw {
             ],
           ),
         ),
-        pw.SizedBox(height: 6 * k),
+        // A pen card has no progress bar: it is filled in on paper.
+        if (!card.pen) pw.SizedBox(height: 6 * k),
+        if (!card.pen)
         pw.SizedBox(
           height: 22 * k,
           child: pw.Row(
@@ -610,13 +617,13 @@ class _Draw {
     final String? qr = art.qrSvg;
     return pw.Row(
       children: <pw.Widget>[
-        _logo(20 * k),
-        pw.SizedBox(width: 12 * k),
+        _logo(20 * f * k),
+        pw.SizedBox(width: 12 * f * k),
         pw.Expanded(
           child: pw.Center(
             child: pw.Container(
               height: 34 * k,
-              padding: pw.EdgeInsets.symmetric(horizontal: 18 * k),
+              padding: pw.EdgeInsets.symmetric(horizontal: 18 * f * k),
               alignment: pw.Alignment.center,
               decoration: pw.BoxDecoration(
                 color: _c(t.header),
@@ -634,12 +641,12 @@ class _Draw {
             ),
           ),
         ),
-        pw.SizedBox(width: 12 * k),
+        pw.SizedBox(width: 12 * f * k),
         if (card.promo && qr != null) ...<pw.Widget>[
           pw.SvgImage(svg: qr, width: 46 * k, height: 46 * k),
-          pw.SizedBox(width: 6 * k),
+          pw.SizedBox(width: 6 * f * k),
           pw.SizedBox(
-            width: 96 * k,
+            width: 96 * f * f * k,
             child: pw.Column(
               mainAxisAlignment: pw.MainAxisAlignment.center,
               crossAxisAlignment: pw.CrossAxisAlignment.start,
@@ -662,7 +669,7 @@ class _Draw {
           ),
         ] else
           pw.SizedBox(
-            width: 120 * k,
+            width: 120 * f * k,
             child: pw.Column(
               mainAxisAlignment: pw.MainAxisAlignment.center,
               crossAxisAlignment: pw.CrossAxisAlignment.start,

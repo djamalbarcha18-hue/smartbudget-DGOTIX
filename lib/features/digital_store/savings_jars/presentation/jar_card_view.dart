@@ -163,12 +163,14 @@ class _Page extends StatelessWidget {
                   SizedBox(height: gap),
                   SizedBox(
                       height: m.trackH,
-                      child: _Track(card: card, theme: t, texts: texts)),
+                      child: _Track(
+                          card: card, theme: t, texts: texts, f: m.realSize ? 0.75 : 1)),
                 ],
                 SizedBox(height: gap),
                 SizedBox(
                     height: m.footerH,
-                    child: _Footer(card: card, theme: t, texts: texts)),
+                    child: _Footer(
+                        card: card, theme: t, texts: texts, f: m.realSize ? 0.75 : 1)),
               ],
             ),
           ),
@@ -300,18 +302,22 @@ class _Header extends StatelessWidget {
 }
 
 class _Track extends StatelessWidget {
-  const _Track({required this.card, required this.theme, required this.texts});
+  const _Track(
+      {required this.card, required this.theme, required this.texts, this.f = 1});
   final JarCard card;
   final JarTheme theme;
   final JarCardTexts texts;
+
+  /// Smaller on a real-size card.
+  final double f;
 
   @override
   Widget build(BuildContext context) {
     final JarTheme t = theme;
     final double p = card.progress.clamp(0.0, 1.0);
-    final TextStyle small = TextStyle(color: _c(t.muted), fontSize: 9);
+    final TextStyle small = TextStyle(color: _c(t.muted), fontSize: 9 * f);
     final TextStyle strong = TextStyle(
-        color: _c(t.ink), fontSize: 10, fontWeight: FontWeight.w800);
+        color: _c(t.ink), fontSize: 10 * f, fontWeight: FontWeight.w800);
     return Column(
       children: <Widget>[
         SizedBox(
@@ -325,7 +331,9 @@ class _Track extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 6),
+        // A pen card has no progress bar: it is filled in on paper.
+        if (!card.pen) const SizedBox(height: 6),
+        if (!card.pen)
         SizedBox(
           height: 22,
           child: Row(
@@ -392,10 +400,14 @@ class _Line extends StatelessWidget {
 }
 
 class _Footer extends StatelessWidget {
-  const _Footer({required this.card, required this.theme, required this.texts});
+  const _Footer(
+      {required this.card, required this.theme, required this.texts, this.f = 1});
   final JarCard card;
   final JarTheme theme;
   final JarCardTexts texts;
+
+  /// Smaller on a real-size card.
+  final double f;
 
   @override
   Widget build(BuildContext context) {
@@ -404,13 +416,13 @@ class _Footer extends StatelessWidget {
       children: <Widget>[
         SvgPicture.asset(
             t.dark ? BrandAssets.dgotixMono : BrandAssets.dgotixColored,
-            height: 20),
-        const SizedBox(width: 12),
+            height: 20 * f),
+        SizedBox(width: 12 * f),
         Expanded(
           child: Center(
             child: Container(
               height: 34,
-              padding: const EdgeInsets.symmetric(horizontal: 18),
+              padding: EdgeInsets.symmetric(horizontal: 18 * f),
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: _c(t.header),
@@ -428,13 +440,13 @@ class _Footer extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(width: 12),
+        SizedBox(width: 12 * f),
         if (card.promo) ...<Widget>[
           SvgPicture.string(ShareQr.svg(AppConfig.appShareUrl),
               width: 46, height: 46),
-          const SizedBox(width: 6),
+          SizedBox(width: 6 * f),
           SizedBox(
-            width: 96,
+            width: 96 * f * f,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -458,7 +470,7 @@ class _Footer extends StatelessWidget {
           ),
         ] else
           SizedBox(
-            width: 120,
+            width: 120 * f,
             child: Text(texts.tagline,
                 maxLines: 2,
                 textAlign: TextAlign.end,
