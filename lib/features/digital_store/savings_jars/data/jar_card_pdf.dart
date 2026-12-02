@@ -43,6 +43,7 @@ abstract final class JarCardPdf {
         count: c.count,
         jarMm: c.jarMm,
         landscape: c.landscape,
+        pen: c.pen,
         paperScale: c.paper == JarPaper.a3 ? PdfPageFormat.a3.width / 595 : 1,
       );
 

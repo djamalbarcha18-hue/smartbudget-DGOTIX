@@ -34,7 +34,8 @@ class JarCardView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final JarPageMetrics m = JarPageMetrics.forCard(
-        count: card.count, jarMm: card.jarMm, landscape: card.landscape);
+        count: card.count, jarMm: card.jarMm, landscape: card.landscape,
+        pen: card.pen);
     final JarTheme t = JarThemes.resolve(card.themeId, card.accent);
     return AspectRatio(
       aspectRatio: m.width / m.height,

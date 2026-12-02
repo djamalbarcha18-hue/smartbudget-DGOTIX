@@ -127,13 +127,27 @@ class JarPageMetrics {
   });
 
   /// A full A4 page (times the paper's scale for A3).
-  factory JarPageMetrics.page({required bool landscape, double scale = 1}) =>
+  factory JarPageMetrics.page(
+          {required bool landscape, double scale = 1, bool pen = false}) =>
       landscape
-          ? JarPageMetrics._(width: 842, height: 595, headerScale: 0.8, pt: scale)
-          : JarPageMetrics._(width: 595, height: 842, headerScale: 1, pt: scale);
+          ? JarPageMetrics._(
+              width: 842,
+              height: 595,
+              headerScale: 0.8,
+              pt: scale,
+              trackH: pen ? penTrackH : 52)
+          : JarPageMetrics._(
+              width: 595,
+              height: 842,
+              headerScale: 1,
+              pt: scale,
+              trackH: pen ? penTrackH : 52);
+
+  /// A pen card has only its name and notes lines (no progress bar).
+  static const double penTrackH = 24;
 
   /// [count] jars, each a [mm] square on paper, 1 mm apart.
-  factory JarPageMetrics.realSize(int count, int mm) {
+  factory JarPageMetrics.realSize(int count, int mm, {bool pen = false}) {
     const double mmPt = 72 / 25.4;
     final int cols = columnsFor(count);
     final int rows = (count + cols - 1) ~/ cols;
@@ -150,10 +164,10 @@ class JarPageMetrics {
     final double pt = gridWPt / innerW > minWPt / designW
         ? gridWPt / innerW
         : minWPt / designW;
-    const double headerScale = 0.62;
+    const double headerScale = 0.5;
     const double gap = 8;
     const double footerH = 50;
-    const double trackH = 52;
+    final double trackH = pen ? penTrackH : 52;
     final double gridH = gridHPt / pt;
     final double height =
         2 * pad + 168 * headerScale + gridH + trackH + footerH + 3 * gap;
@@ -178,10 +192,12 @@ class JarPageMetrics {
     required int? jarMm,
     required bool landscape,
     double paperScale = 1,
+    bool pen = false,
   }) =>
       jarMm == null
-          ? JarPageMetrics.page(landscape: landscape, scale: paperScale)
-          : JarPageMetrics.realSize(count, jarMm);
+          ? JarPageMetrics.page(
+              landscape: landscape, scale: paperScale, pen: pen)
+          : JarPageMetrics.realSize(count, jarMm, pen: pen);
 
   /// Square-ish grids no wider than 15 jars: 25 → 5, 50 → 10, 100 → 10.
   static int columnsFor(int count) {

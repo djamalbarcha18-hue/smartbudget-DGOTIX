@@ -1339,7 +1339,8 @@ class _ExportPanel extends StatelessWidget {
           if (card.jarMm != null) ...<Widget>[
             Builder(builder: (BuildContext context) {
               final JarPageMetrics m = JarPageMetrics.forCard(
-                  count: card.count, jarMm: card.jarMm, landscape: false);
+                  count: card.count, jarMm: card.jarMm, landscape: false,
+        pen: card.pen);
               const double ptCm = 72 / 2.54;
               return Text(
                 '${l.jarCardSize(_cm(m.widthPt / ptCm), _cm(m.heightPt / ptCm))}'
