@@ -123,11 +123,22 @@ void main() {
     expect(prefs.containsKey('sb_zakat_settings_guest'), isTrue);
   });
 
-  testWidgets('other markets (Saudi Arabia included) keep the earlier screen',
+  testWidgets('other markets (Saudi Arabia, Europe) get the engine too',
       (WidgetTester tester) async {
-    await pump(tester, prefs: <String, Object>{}, currency: 'SAR');
-    expect(find.byType(ZakatPage), findsOneWidget);
-    expect(find.byType(ZakatEnginePage), findsNothing);
+    for (final String cur in <String>['SAR', 'EUR']) {
+      await pump(tester, prefs: <String, Object>{}, currency: cur);
+      expect(find.byType(ZakatEnginePage), findsOneWidget);
+      expect(find.byType(ZakatPage), findsNothing);
+      expect(tester.takeException(), isNull);
+    }
+  });
+
+  testWidgets('the global method is shown as Hanafi, with no question first',
+      (WidgetTester tester) async {
+    await pump(tester, prefs: <String, Object>{}, currency: 'EUR');
+    final AppLocalizations l =
+        await AppLocalizations.delegate.load(const Locale('en'));
+    expect(find.text(l.zkSchoolHanafi), findsOneWidget);
   });
 
   testWidgets('reads right to left in Arabic', (WidgetTester tester) async {

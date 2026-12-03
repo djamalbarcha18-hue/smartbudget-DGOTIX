@@ -38,8 +38,10 @@ import 'package:smartbudget/features/zakat/presentation/zakat_pattern.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
-/// The zakat screen: the country engine where the user's market has a
-/// profile (Algeria today), the earlier calculator everywhere else.
+/// The zakat screen: the engine for every market (a country profile where
+/// one exists, Algeria today; the global profile elsewhere). The earlier
+/// calculator only shows if no market resolves, which no longer happens; it
+/// is kept for one release before it is removed.
 class ZakatScreen extends ConsumerWidget {
   const ZakatScreen({super.key});
 
