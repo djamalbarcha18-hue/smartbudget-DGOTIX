@@ -206,7 +206,8 @@ void main() {
               ZakatSettings(hawlStart: DateTime(2024, 1, 1)).toJson(),
           'history': <Object?>[
             record('zk-1', wallet: 9000000).toJson(),
-            record('zk-2').toJson(),
+            // Another result (the same one would be listed once).
+            record('zk-2', wallet: 4000000).toJson(),
           ],
         },
       };
