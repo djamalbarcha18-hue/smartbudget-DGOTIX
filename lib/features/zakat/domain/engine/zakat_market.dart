@@ -21,14 +21,16 @@ abstract final class ZakatMarkets {
     return null;
   }
 
-  /// The profile for [settings]: the country the user chose, else the one
-  /// whose currency is the app's [baseCurrency], else the global profile in
-  /// [baseCurrency]. Never null.
+  /// The profile for [settings]: the country the user chose (the global
+  /// profile when that country has none), else the one whose currency is the
+  /// app's [baseCurrency], else the global profile in [baseCurrency]. Never
+  /// null.
   static ZakatProfile resolve(ZakatSettings settings, String baseCurrency) {
     final String? chosen = settings.country;
     if (chosen != null) {
-      final ZakatProfile? p = byCountry(chosen);
-      if (p != null) return p;
+      // A chosen country without its own profile gets the global one, even
+      // when the base currency belongs to another country's profile.
+      return byCountry(chosen) ?? GlobalZakatProfile.forCurrency(baseCurrency);
     }
     for (final ZakatProfile p in enabled) {
       if (p.currency == baseCurrency) return p;
