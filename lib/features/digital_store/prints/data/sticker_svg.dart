@@ -19,6 +19,7 @@ class StickerSvg {
     this.qrSvg,
     this.fontFamily = 'Tajawal, "Noto Naskh Arabic", Arial, sans-serif',
     this.physicalSize = true,
+    this.poses = const <OwlPose, Uint8List>{},
   });
 
   final PrintTexts texts;
@@ -32,6 +33,9 @@ class StickerSvg {
   /// width/height in mm (a file to keep); plain numbers to draw it.
   final bool physicalSize;
 
+  /// The owl expressions' pictures.
+  final Map<OwlPose, Uint8List> poses;
+
   late final String? _owlData =
       owlPng == null ? null : 'data:image/png;base64,${base64Encode(owlPng!)}';
 
@@ -44,7 +48,8 @@ class StickerSvg {
     for (final PrintPiece p in PrintPdf.stickers(d)) {
       final int n = (seen[p.kind] ?? 0) + 1;
       seen[p.kind] = n;
-      final String what = p.goal?.name ??
+      final String what = p.pose?.name ??
+          p.goal?.name ??
           p.envelope?.name ??
           switch (p.kind) {
             PieceKind.milestone => '${(p.index + 1) * 25}',
@@ -52,6 +57,7 @@ class StickerSvg {
             _ => p.kind.name,
           };
       final String group = switch (p.kind) {
+        PieceKind.owlPose => 'owl',
         PieceKind.brandOwl || PieceKind.brandQr || PieceKind.brandWide =>
           'brand',
         _ => p.kind.name,
@@ -72,6 +78,17 @@ class StickerSvg {
       ..write('viewBox="0 0 ${_n(w)} ${_n(h)}">')
       ..write('<title>SmartBudget · DGOTIX</title>');
     switch (p.kind) {
+      case PieceKind.owlPose:
+        _disc(b, w, JarTheme.mix(theme.header, 0xFFFFFFFF, 0.88));
+        final Uint8List? png = poses[p.pose];
+        if (png == null) {
+          _owl(b, w * 0.14, w * 0.14, w * 0.72);
+        } else {
+          b.write('<image x="${_n(w * 0.12)}" y="${_n(w * 0.12)}" '
+              'width="${_n(w * 0.76)}" height="${_n(w * 0.76)}" '
+              'preserveAspectRatio="xMidYMid meet" '
+              'href="data:image/png;base64,${base64Encode(png)}"/>');
+        }
       case PieceKind.brandOwl:
         _disc(b, w, theme.header);
         _owl(b, w * 0.25, w * 0.14, w * 0.5);

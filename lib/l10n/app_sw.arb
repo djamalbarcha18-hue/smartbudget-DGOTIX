@@ -2496,5 +2496,7 @@
   "catBuiltIn": "Kundi la msingi: aikoni na rangi hazibadiliki",
   "catChangeIcon": "Badilisha aikoni",
   "catDelete": "Futa kundi",
-  "catHubHint": "Gusa kundi lako (✎) kubadilisha aikoni"
+  "catHubHint": "Gusa kundi lako (✎) kubadilisha aikoni",
+  "stkKindOwls": "Hisia za bundi",
+  "stkOwlLogo": "Nembo ya DGOTIX kwenye bundi"
 }

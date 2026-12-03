@@ -86,6 +86,25 @@ void main() {
     });
   });
 
+  group('owl expressions', () {
+    test('every pose is bundled, with and without the logo', () {
+      for (final OwlPose p in OwlPose.values) {
+        expect(File(p.asset(logo: true)).existsSync(), isTrue, reason: p.name);
+        expect(File(p.asset(logo: false)).existsSync(), isTrue, reason: p.name);
+      }
+      expect(File('assets/brand/dgotix-owl-hero.png').existsSync(), isTrue);
+    });
+    test('the DGOTIX sign poses only come with the logo', () {
+      expect(const PrintDesign().poses, hasLength(OwlPose.values.length));
+      expect(const PrintDesign(owlLogo: false).poses, hasLength(16));
+      expect(
+          PrintPdf.stickers(const PrintDesign(
+                  kinds: <StickerKind>{StickerKind.owls}))
+              .every((PrintPiece p) => p.kind == PieceKind.owlPose && p.round),
+          isTrue);
+    });
+  });
+
   group('design', () {
     test('at least one sticker group stays on', () {
       PrintDesign d = const PrintDesign(kinds: <StickerKind>{StickerKind.goals});
@@ -147,7 +166,11 @@ void main() {
           logoSvg: File('assets/brand/dgotix-logo.svg').readAsStringSync(),
           logoMonoSvg:
               File('assets/brand/dgotix-logo-mono.svg').readAsStringSync(),
-          owlPng: File('assets/brand/dgotix-owl-saver.png').readAsBytesSync(),
+          owlPng: File('assets/brand/dgotix-owl-hero.png').readAsBytesSync(),
+          poses: <OwlPose, Uint8List>{
+            for (final OwlPose p in d.poses)
+              p: File(p.asset(logo: d.owlLogo)).readAsBytesSync(),
+          },
           qrSvg: ShareQr.svg('https://smartbudget.dgotix.com/'),
         ),
         sheetNote: printSheetNote(d, lang),
@@ -227,7 +250,10 @@ void main() {
             .firstWhere(((String, PrintPiece) e) => e.$1 == 'goal-car')
             .$2);
         expect(goal, contains(printTextsOf(lang).goalNames[JarGoal.car]));
-        final String brand = svg.of(all.first.$2);
+        expect(all.first.$1, 'owl-hello');
+        final String brand = svg.of(all
+            .firstWhere(((String, PrintPiece) e) => e.$1 == 'brand-brandOwl')
+            .$2);
         expect(brand, contains('data:image/png;base64,'));
         expect(brand, contains('SmartBudget'));
       }

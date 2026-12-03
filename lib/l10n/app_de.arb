@@ -2496,5 +2496,7 @@
   "catBuiltIn": "Grundkategorie: Symbol und Farbe bleiben fest",
   "catChangeIcon": "Symbol ändern",
   "catDelete": "Kategorie löschen",
-  "catHubHint": "Tippe eine deiner Kategorien (✎), um das Symbol zu ändern"
+  "catHubHint": "Tippe eine deiner Kategorien (✎), um das Symbol zu ändern",
+  "stkKindOwls": "Eulen-Ausdrücke",
+  "stkOwlLogo": "DGOTIX-Logo auf der Eule"
 }

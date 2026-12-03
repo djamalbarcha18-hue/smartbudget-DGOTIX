@@ -2496,5 +2496,7 @@
   "catBuiltIn": "Osnovna kategorija: ikona i boja su fiksne",
   "catChangeIcon": "Promijeni ikonu",
   "catDelete": "Izbriši kategoriju",
-  "catHubHint": "Dodirni svoju kategoriju (✎) da promijeniš ikonu"
+  "catHubHint": "Dodirni svoju kategoriju (✎) da promijeniš ikonu",
+  "stkKindOwls": "Izrazi sove",
+  "stkOwlLogo": "DGOTIX logo na sovi"
 }

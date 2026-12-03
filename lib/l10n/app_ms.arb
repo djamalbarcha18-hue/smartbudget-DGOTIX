@@ -2496,5 +2496,7 @@
   "catBuiltIn": "Kategori asas: ikon dan warnanya tetap",
   "catChangeIcon": "Tukar ikon",
   "catDelete": "Padam kategori",
-  "catHubHint": "Ketik kategori anda (✎) untuk menukar ikonnya"
+  "catHubHint": "Ketik kategori anda (✎) untuk menukar ikonnya",
+  "stkKindOwls": "Ekspresi burung hantu",
+  "stkOwlLogo": "Logo DGOTIX pada burung hantu"
 }

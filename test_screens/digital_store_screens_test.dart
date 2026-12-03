@@ -220,8 +220,12 @@ Future<Uint8List> _printPdf(PrintDesign d, AppLang lang) async {
     art: PrintArt(
       logoSvg: File(BrandAssets.dgotixColored).readAsStringSync(),
       logoMonoSvg: File(BrandAssets.dgotixMono).readAsStringSync(),
-      owlPng: File(BrandAssets.owlSaver).readAsBytesSync(),
+      owlPng: File(BrandAssets.owlHero).readAsBytesSync(),
       qrSvg: ShareQr.svg('https://smartbudget.dgotix.com/'),
+      poses: <OwlPose, Uint8List>{
+        for (final OwlPose p in d.poses)
+          p: File(p.asset(logo: d.owlLogo)).readAsBytesSync(),
+      },
     ),
     sheetNote: printSheetNote(d, lang),
   );
@@ -422,9 +426,13 @@ void main() {
   // Sample sticker files: transparent PNGs drawn from the SVGs, a few SVGs,
   // and the GoodNotes sticker book.
   testWidgets('sticker files', (WidgetTester tester) async {
-    final Uint8List owl = File(BrandAssets.owlSaver).readAsBytesSync();
+    final Uint8List owl = File(BrandAssets.owlHero).readAsBytesSync();
     final String qr = ShareQr.svg('https://smartbudget.dgotix.com/');
     const PrintDesign d = PrintDesign(islamic: true);
+    final Map<OwlPose, Uint8List> poses = <OwlPose, Uint8List>{
+      for (final OwlPose p in d.poses)
+        p: File(p.asset(logo: true)).readAsBytesSync(),
+    };
     await tester.runAsync(() async {
       for (final (String theme, AppLang lang) in <(String, AppLang)>[
         ('classicBlue', AppLang.ar),
@@ -435,6 +443,7 @@ void main() {
             theme: JarThemes.byId(theme),
             owlPng: owl,
             qrSvg: qr,
+            poses: poses,
             fontFamily: PrintFiles.drawFont(lang),
             physicalSize: false);
         final StickerSvg file = StickerSvg(
@@ -445,6 +454,10 @@ void main() {
             fontFamily: PrintFiles.fileFonts(lang));
         for (final (String name, PrintPiece p) in StickerSvg.pieces(d)) {
           if (!<String>[
+            'owl-hello',
+            'owl-love',
+            'owl-travel',
+            'owl-megaphone',
             'brand-brandOwl',
             'brand-brandQr',
             'brand-brandWide',
@@ -483,6 +496,7 @@ void main() {
           logoMonoSvg: File(BrandAssets.dgotixMono).readAsStringSync(),
           owlPng: owl,
           qrSvg: qr,
+          poses: poses,
         ),
         sheetNote: 'دفتر ملصقات SmartBudget',
         digital: true,

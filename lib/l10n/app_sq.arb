@@ -2496,5 +2496,7 @@
   "catBuiltIn": "Kategori bazë: ikona dhe ngjyra janë fikse",
   "catChangeIcon": "Ndrysho ikonën",
   "catDelete": "Fshi kategorinë",
-  "catHubHint": "Prek kategorinë tënde (✎) për të ndryshuar ikonën"
+  "catHubHint": "Prek kategorinë tënde (✎) për të ndryshuar ikonën",
+  "stkKindOwls": "Shprehjet e bufit",
+  "stkOwlLogo": "Logoja DGOTIX mbi buf"
 }

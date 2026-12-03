@@ -29,12 +29,7 @@ abstract final class PrintExport {
       }
     }
 
-    Uint8List? owl;
-    try {
-      owl = (await rootBundle.load(BrandAssets.owlSaver)).buffer.asUint8List();
-    } catch (_) {
-      // Printed without the owl rather than not at all.
-    }
+    final Uint8List? owl = await PrintExport.owl();
     return PrintPdf.build(
       design,
       texts,
@@ -48,6 +43,9 @@ abstract final class PrintExport {
         logoMonoSvg: await svg(BrandAssets.dgotixMono),
         owlPng: owl,
         qrSvg: ShareQr.svg(AppConfig.appShareUrl),
+        poses: design.kinds.contains(StickerKind.owls)
+            ? await poses(design)
+            : const <OwlPose, Uint8List>{},
       ),
       sheetNote: sheetNote,
       digital: digital,
@@ -60,10 +58,23 @@ abstract final class PrintExport {
   /// The owl picture and the QR code, for the SVG and PNG files.
   static Future<Uint8List?> owl() async {
     try {
-      return (await rootBundle.load(BrandAssets.owlSaver)).buffer.asUint8List();
+      return (await rootBundle.load(BrandAssets.owlHero)).buffer.asUint8List();
     } catch (_) {
-      return null;
+      return null; // printed without the owl rather than not at all
     }
+  }
+
+  /// The owl expressions [d] prints, as bundled (missing ones are skipped).
+  static Future<Map<OwlPose, Uint8List>> poses(PrintDesign d) async {
+    final Map<OwlPose, Uint8List> out = <OwlPose, Uint8List>{};
+    for (final OwlPose p in d.poses) {
+      try {
+        out[p] = (await rootBundle.load(p.asset(logo: d.owlLogo)))
+            .buffer
+            .asUint8List();
+      } catch (_) {/* skipped */}
+    }
+    return out;
   }
 
   static String qr() => ShareQr.svg(AppConfig.appShareUrl);

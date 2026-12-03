@@ -2496,5 +2496,7 @@
   "catBuiltIn": "基础分类：图标和颜色固定",
   "catChangeIcon": "更换图标",
   "catDelete": "删除分类",
-  "catHubHint": "点你自己的分类（✎）更换图标"
+  "catHubHint": "点你自己的分类（✎）更换图标",
+  "stkKindOwls": "猫头鹰表情",
+  "stkOwlLogo": "猫头鹰上的 DGOTIX 标志"
 }
