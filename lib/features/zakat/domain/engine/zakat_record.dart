@@ -120,6 +120,15 @@ class ZakatRecord {
 
   String get rulesVersion => '${rules['version'] ?? ''}';
 
+  /// Whether [o] can be confirmed: it has an amount and a nisab, and its
+  /// hawl start is set and the hawl has ended (an estimate during the hawl
+  /// is not saved as if it were due).
+  static bool canConfirm(ZakatOutcome o) =>
+      o.status != ZakatStatus.incomplete &&
+      o.nisab != null &&
+      !o.has(ZakatIssueCode.hawlStartMissing) &&
+      !o.has(ZakatIssueCode.beforeHawlEnd);
+
   /// The record of [o] (computed from [c]); null when [o] has no amount
   /// (incomplete): such a result can't be confirmed.
   static ZakatRecord? fromOutcome(
@@ -307,12 +316,31 @@ abstract final class ZakatHistory {
     return out;
   }
 
-  /// The readable records, newest zakat date first.
+  /// Whether [a] and [b] record the same calculation: same day, currency,
+  /// rules, status and amounts (the same result confirmed twice).
+  static bool sameResult(ZakatRecord a, ZakatRecord b) =>
+      a.zakatDate.year == b.zakatDate.year &&
+      a.zakatDate.month == b.zakatDate.month &&
+      a.zakatDate.day == b.zakatDate.day &&
+      a.currency == b.currency &&
+      a.rulesVersion == b.rulesVersion &&
+      a.status == b.status &&
+      a.baseMinor == b.baseMinor &&
+      a.dueMinor == b.dueMinor;
+
+  /// The readable records, newest zakat date first. The same result saved
+  /// more than once is listed once (the first save); the stored entries are
+  /// left as they are.
   static List<ZakatRecord> read(List<Object?> raw) {
-    final List<ZakatRecord> out = <ZakatRecord>[
+    final List<ZakatRecord> all = <ZakatRecord>[
       for (final Object? e in raw)
         if (ZakatRecord.fromJson(e) != null) ZakatRecord.fromJson(e)!,
-    ];
+    ]..sort((ZakatRecord a, ZakatRecord b) => a.savedAt.compareTo(b.savedAt));
+    final List<ZakatRecord> out = <ZakatRecord>[];
+    for (final ZakatRecord r in all) {
+      if (out.any((ZakatRecord k) => sameResult(k, r))) continue;
+      out.add(r);
+    }
     out.sort((ZakatRecord a, ZakatRecord b) {
       final int c = b.zakatDate.compareTo(a.zakatDate);
       return c != 0 ? c : b.savedAt.compareTo(a.savedAt);

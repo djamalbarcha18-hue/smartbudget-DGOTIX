@@ -10,6 +10,7 @@ import 'package:smartbudget/features/zakat/domain/engine/profiles/global_profile
 import 'package:smartbudget/features/zakat/domain/engine/zakat_engine.dart';
 import 'package:smartbudget/features/zakat/domain/engine/zakat_market.dart';
 import 'package:smartbudget/features/zakat/domain/engine/zakat_profile.dart';
+import 'package:smartbudget/features/zakat/domain/engine/zakat_record.dart';
 import 'package:smartbudget/features/zakat/domain/engine/zakat_rules.dart';
 import 'package:smartbudget/features/zakat/domain/engine/zakat_settings.dart';
 import 'package:smartbudget/features/zakat/domain/zakat_assembler.dart';
@@ -192,6 +193,111 @@ void main() {
           ),
           eurPrices());
       expect(o.baseMinor, cents(5000));
+    });
+  });
+
+  group('the user picks the method', () {
+    final ZakatProfile eur = ZakatMarkets.resolve(ZakatSettings.empty, 'EUR');
+
+    test('a school: its approved preset, debts still as the profile says', () {
+      final ZakatRules r = ZakatMarkets.rulesFor(
+          eur, const ZakatSettings(school: ZakatSchool.maliki));
+      expect(r.school, ZakatSchool.maliki);
+      expect(r.approved, isTrue);
+      expect(r.version, 'intl-2026.12-hanafi+maliki');
+      expect(r.nisabContinuity, NisabContinuity.throughout);
+      expect(r.wornJewelry, WornJewelryPolicy.exempt);
+      expect(r.debtDeduction, DebtDeductionPolicy.dueWithin12Months);
+    });
+
+    test('the silver standard, and no official nisab outside Algeria', () {
+      expect(
+          ZakatMarkets.rulesFor(
+                  eur, const ZakatSettings(nisabBasis: NisabBasis.silver))
+              .nisabBasis,
+          NisabBasis.silver);
+      expect(ZakatMarkets.selectableBases(eur),
+          <NisabBasis>[NisabBasis.gold, NisabBasis.silver]);
+      expect(
+          ZakatMarkets.rulesFor(
+                  eur, const ZakatSettings(nisabBasis: NisabBasis.official))
+              .nisabBasis,
+          NisabBasis.gold);
+      expect(ZakatMarkets.selectableBases(algeriaZakatProfile).first,
+          NisabBasis.official);
+    });
+
+    test('a jewellery choice against the school makes the method custom', () {
+      final ZakatRules r = ZakatMarkets.rulesFor(eur,
+          const ZakatSettings(wornJewelry: WornJewelryPolicy.exempt));
+      expect(r.school, ZakatSchool.custom);
+      expect(r.wornJewelry, WornJewelryPolicy.exempt);
+      expect(r.approved, isTrue);
+    });
+
+    test('a school stored before the choice existed is ignored', () {
+      final ZakatSettings old = ZakatSettings.fromJson(
+          <String, dynamic>{'v': 2, 'school': 'maliki'});
+      expect(old.school, isNull);
+      expect(ZakatMarkets.rulesFor(eur, old), same(GlobalZakatProfile.rules));
+      final ZakatSettings now = ZakatSettings.fromJson(
+          <String, dynamic>{'v': 3, 'school': 'maliki'});
+      expect(now.school, ZakatSchool.maliki);
+    });
+
+    test('the choice changes the result at once', () {
+      final ZakatSources sources =
+          ZakatSources(wallets: <Wallet>[general(20000, 'EUR')]);
+      final ZakatOutcome gold = run('EUR', sources, eurPrices());
+      final ZakatOutcome silver = run(
+          'EUR',
+          sources,
+          eurPrices().copyWith(
+              nisabBasis: NisabBasis.silver,
+              silverPerPureGramMinor: cents(1.37)));
+      expect(gold.nisab?.amountMinor, cents(11262.5));
+      expect(silver.nisab?.amountMinor, cents(815.15));
+      expect(silver.dueMinor, gold.dueMinor);
+    });
+  });
+
+  group('saving to the history', () {
+    final ZakatSources sources =
+        ZakatSources(wallets: <Wallet>[general(20000, 'EUR')]);
+
+    test('only once the hawl start is set and the hawl has ended', () {
+      expect(
+          ZakatRecord.canConfirm(run('EUR', sources,
+              const ZakatSettings(goldPerPureGramMinor: 13250, priceCurrency: 'EUR'))),
+          isFalse);
+      expect(
+          ZakatRecord.canConfirm(
+              run('EUR', sources, eurPrices(hawl: DateTime(2026, 7, 8)))),
+          isFalse);
+      expect(ZakatRecord.canConfirm(run('EUR', sources, eurPrices())), isTrue);
+    });
+
+    test('the same result saved twice is listed once', () {
+      final ZakatSettings s = eurPrices();
+      final ZakatProfile p = ZakatMarkets.resolve(s, 'EUR');
+      final ZakatAssembly a = ZakatAssembler.build(
+          profile: p,
+          rules: ZakatMarkets.rulesFor(p, s),
+          settings: s,
+          sources: sources,
+          zakatDate: today);
+      final ZakatOutcome o = ZakatEngine.compute(a.zakatCase);
+      ZakatRecord rec(String id, int minute) => ZakatRecord.fromOutcome(
+          o, a.zakatCase,
+          id: id, savedAt: DateTime(2026, 12, 3, 10, minute))!;
+      List<Object?> h = <Object?>[];
+      for (final String id in <String>['a', 'b', 'c']) {
+        h = ZakatHistory.append(h, rec(id, id.codeUnitAt(0)));
+      }
+      expect(h, hasLength(3)); // stored entries are never removed
+      final List<ZakatRecord> shown = ZakatHistory.read(h);
+      expect(shown, hasLength(1));
+      expect(shown.single.id, 'a');
     });
   });
 

@@ -61,22 +61,29 @@ class ZakatHistoryController extends Notifier<List<ZakatRecord>> {
     }
   }
 
-  /// Saves today's calculation as a record; null (nothing saved) outside an
-  /// enabled market or when the result is incomplete.
-  Future<ZakatRecord?> confirm({String? note}) async {
+  /// Saves today's calculation as a record. Null (nothing saved) when it
+  /// can't be confirmed (see [ZakatRecord.canConfirm]); [duplicate] when the
+  /// same result is already in the history (nothing saved either).
+  Future<({ZakatRecord? record, bool duplicate})> confirm(
+      {String? note}) async {
+    const ({ZakatRecord? record, bool duplicate}) none =
+        (record: null, duplicate: false);
     final ZakatAssembly? a = ref.read(zakatAssemblyProvider);
     final ZakatOutcome? o = ref.read(zakatOutcomeProvider);
-    if (a == null || o == null) return null;
+    if (a == null || o == null || !ZakatRecord.canConfirm(o)) return none;
     final DateTime now = AppClock.now();
     final ZakatRecord? r = ZakatRecord.fromOutcome(o, a.zakatCase,
         id: 'zk-${now.microsecondsSinceEpoch}', savedAt: now, note: note);
-    if (r == null) return null;
+    if (r == null) return none;
+    for (final ZakatRecord k in state) {
+      if (ZakatHistory.sameResult(k, r)) return (record: k, duplicate: true);
+    }
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     final List<Object?> raw = ZakatHistoryStore.readRaw(prefs, _account);
     final List<Object?> next = ZakatHistory.append(raw, r);
     await ZakatHistoryStore.writeRaw(prefs, _account, next);
     state = ZakatHistory.read(next);
-    return r;
+    return (record: r, duplicate: false);
   }
 }
 

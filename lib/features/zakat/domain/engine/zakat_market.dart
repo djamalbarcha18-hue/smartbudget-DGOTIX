@@ -38,24 +38,58 @@ abstract final class ZakatMarkets {
     return GlobalZakatProfile.forCurrency(baseCurrency);
   }
 
-  /// The rules for [profile] under the school in [settings]. The profile's
-  /// own (approved) rules when the school is the profile's; another school's
-  /// preset otherwise, marked not approved until it is reviewed for that
-  /// country, so its results show as provisional.
-  ///
-  /// The global profile has no school choice (yet): its approved rules are
-  /// used as they are, except that someone who picked the silver standard in
-  /// the earlier screen keeps it.
+  /// The schools a user can pick (each preset reviewed and approved).
+  static const List<ZakatSchool> selectableSchools = <ZakatSchool>[
+    ZakatSchool.hanafi,
+    ZakatSchool.maliki,
+  ];
+
+  /// The nisab standards a user can pick in [profile]: the official amount
+  /// only where the country announces one.
+  static List<NisabBasis> selectableBases(ZakatProfile profile) => <NisabBasis>[
+        if (profile.officialNisab.isNotEmpty) NisabBasis.official,
+        NisabBasis.gold,
+        NisabBasis.silver,
+      ];
+
+  /// The rules for [profile] under the user's choices in [settings]:
+  /// - no choice: the profile's own approved rules (for the global profile,
+  ///   the silver standard picked in the earlier screen is kept);
+  /// - a school: that school's preset on top of the profile's rules (the
+  ///   choices no school settles, like debt deduction, stay the profile's);
+  /// - a nisab standard and the worn-jewellery choice on top of that. A
+  ///   jewellery choice other than the school's makes the rules "custom".
+  /// Every step is named in the version kept with a saved calculation.
   static ZakatRules rulesFor(ZakatProfile profile, ZakatSettings settings) {
     final ZakatRules base = profile.defaultRules;
-    if (GlobalZakatProfile.isGlobal(profile)) {
-      return settings.legacyStandard == 'silver'
-          ? base.copyWith(
-              version: '${base.version}+silver', nisabBasis: NisabBasis.silver)
-          : base;
+    ZakatRules r = base;
+
+    final ZakatSchool? school = settings.school;
+    if (school != null && school != ZakatSchool.custom && school != r.school) {
+      r = ZakatSchools.apply(school, r)
+          .copyWith(version: '${r.version}+${school.name}');
     }
-    if (settings.school == base.school) return base;
-    return ZakatSchools.apply(settings.school, base)
-        .copyWith(version: '${base.version}+${settings.school.name}', approved: false);
+
+    NisabBasis? basis = settings.nisabBasis;
+    if (basis == null &&
+        GlobalZakatProfile.isGlobal(profile) &&
+        settings.legacyStandard == 'silver') {
+      basis = NisabBasis.silver;
+    }
+    if (basis != null &&
+        basis != r.nisabBasis &&
+        selectableBases(profile).contains(basis)) {
+      r = r.copyWith(version: '${r.version}+${basis.name}', nisabBasis: basis);
+    }
+
+    final WornJewelryPolicy? jewelry = settings.wornJewelry;
+    if (jewelry != null && jewelry != r.wornJewelry) {
+      r = r.copyWith(
+        version: '${r.version}+jewelry-${jewelry.name}',
+        wornJewelry: jewelry,
+        school: ZakatSchool.custom,
+      );
+    }
+    return r;
   }
 }
