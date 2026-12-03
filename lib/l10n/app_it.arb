@@ -2173,5 +2173,7 @@
   "stkAllColours": "Tutti i colori (7 set)",
   "stkFilesHint": "PNG e SVG: un file per adesivo, in uno ZIP. GoodNotes: apri il PDF in GoodNotes e seleziona gli adesivi con il lazo.",
   "stkBookTitle": "Album adesivi SmartBudget",
-  "stkFilesCount": "{count, plural, =1{1 file} other{{count} file}}"
+  "stkFilesCount": "{count, plural, =1{1 file} other{{count} file}}",
+  "stkKindOwls": "Espressioni del gufo",
+  "stkOwlLogo": "Logo DGOTIX sul gufo"
 }

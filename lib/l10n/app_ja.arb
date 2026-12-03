@@ -2173,5 +2173,7 @@
   "stkAllColours": "全カラー（7セット）",
   "stkFilesHint": "PNGとSVG：ステッカーごとに1ファイル、ZIPにまとめています。GoodNotes：PDFをGoodNotesで開き、なげなわツールでステッカーを選んでください。",
   "stkBookTitle": "SmartBudgetステッカーブック",
-  "stkFilesCount": "{count, plural, other{{count}ファイル}}"
+  "stkFilesCount": "{count, plural, other{{count}ファイル}}",
+  "stkKindOwls": "フクロウの表情",
+  "stkOwlLogo": "フクロウにDGOTIXロゴ"
 }

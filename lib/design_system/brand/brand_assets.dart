@@ -22,6 +22,10 @@ abstract final class BrandAssets {
   /// the Digital Store's savings cards.
   static const String owlSaver = '$_base/dgotix-owl-saver.png';
 
+  /// The owl holding a coin, giving a thumbs-up (no jar): the mascot on
+  /// the store's prints.
+  static const String owlHero = '$_base/dgotix-owl-hero.png';
+
   /// Returns the correct logo for the active brightness so it swaps
   /// automatically on theme change (no reload).
   static String dgotixFor(Brightness brightness) =>

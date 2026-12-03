@@ -2173,5 +2173,7 @@
   "stkAllColours": "모든 색상(7세트)",
   "stkFilesHint": "PNG와 SVG: 스티커마다 파일 하나씩 ZIP에 담겨요. GoodNotes: PDF를 GoodNotes에서 열고 올가미로 스티커를 선택하세요.",
   "stkBookTitle": "SmartBudget 스티커북",
-  "stkFilesCount": "{count, plural, other{파일 {count}개}}"
+  "stkFilesCount": "{count, plural, other{파일 {count}개}}",
+  "stkKindOwls": "부엉이 표정",
+  "stkOwlLogo": "부엉이에 DGOTIX 로고"
 }

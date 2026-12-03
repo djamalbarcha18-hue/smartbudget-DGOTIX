@@ -11,11 +11,20 @@ import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_theme
 
 /// The pictures a print uses, loaded by the caller (bundled, no network).
 class PrintArt {
-  const PrintArt({this.logoSvg, this.logoMonoSvg, this.owlPng, this.qrSvg});
+  const PrintArt({
+    this.logoSvg,
+    this.logoMonoSvg,
+    this.owlPng,
+    this.qrSvg,
+    this.poses = const <OwlPose, Uint8List>{},
+  });
   final String? logoSvg;
   final String? logoMonoSvg;
   final Uint8List? owlPng;
   final String? qrSvg;
+
+  /// The owl expressions, for [StickerKind.owls].
+  final Map<OwlPose, Uint8List> poses;
 }
 
 const double _mm = PdfPageFormat.mm;
@@ -47,6 +56,9 @@ abstract final class PrintPdf {
     final double s = d.stickerMm.toDouble();
     final Set<StickerKind> on = d.kinds;
     return <PrintPiece>[
+      if (on.contains(StickerKind.owls))
+        for (final OwlPose pose in d.poses)
+          PrintPiece(PieceKind.owlPose, s, s, round: true, pose: pose),
       if (on.contains(StickerKind.brand)) ...<PrintPiece>[
         PrintPiece(PieceKind.brandOwl, s, s, round: true),
         PrintPiece(PieceKind.brandQr, s, s, round: true),
@@ -182,6 +194,7 @@ abstract final class PrintPdf {
 
 /// What a piece of a sheet is.
 enum PieceKind {
+  owlPose,
   brandOwl,
   brandQr,
   brandWide,
@@ -197,13 +210,18 @@ enum PieceKind {
 /// One piece to print, [w] × [h] millimetres.
 class PrintPiece {
   const PrintPiece(this.kind, this.w, this.h,
-      {this.round = false, this.goal, this.envelope, this.index = 0});
+      {this.round = false,
+      this.goal,
+      this.envelope,
+      this.pose,
+      this.index = 0});
   final PieceKind kind;
   final double w;
   final double h;
   final bool round;
   final JarGoal? goal;
   final Envelope? envelope;
+  final OwlPose? pose;
   final int index;
 }
 
@@ -315,6 +333,7 @@ class _Paint {
   pw.Widget piece(PrintPiece p) {
     final double w = p.w * _mm, h = p.h * _mm;
     return switch (p.kind) {
+      PieceKind.owlPose => _pose(p.pose!, w),
       PieceKind.brandOwl => _brandOwl(w),
       PieceKind.brandQr => _brandQr(w),
       PieceKind.brandWide => _brandWide(w, h),
@@ -381,6 +400,19 @@ class _Paint {
           child: child,
         ),
       );
+
+  /// An owl expression on a pale disc.
+  pw.Widget _pose(OwlPose pose, double w) {
+    final Uint8List? png = art.poses[pose];
+    return _disc(
+      w,
+      _c(JarTheme.mix(t.header, 0xFFFFFFFF, 0.88)),
+      png == null
+          ? _owl(w * 0.72)
+          : pw.Image(pw.MemoryImage(png),
+              width: w * 0.76, height: w * 0.76, fit: pw.BoxFit.contain),
+    );
+  }
 
   pw.Widget _brandOwl(double w) => _disc(
         w,

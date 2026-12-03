@@ -2173,5 +2173,7 @@
   "stkAllColours": "Rangi zote (seti 7)",
   "stkFilesHint": "PNG na SVG: faili moja kwa kila stika, ndani ya ZIP. GoodNotes: fungua PDF katika GoodNotes na uchague stika kwa lasso.",
   "stkBookTitle": "Kitabu cha stika cha SmartBudget",
-  "stkFilesCount": "{count, plural, =1{Faili 1} other{Faili {count}}}"
+  "stkFilesCount": "{count, plural, =1{Faili 1} other{Faili {count}}}",
+  "stkKindOwls": "Hisia za bundi",
+  "stkOwlLogo": "Nembo ya DGOTIX kwenye bundi"
 }

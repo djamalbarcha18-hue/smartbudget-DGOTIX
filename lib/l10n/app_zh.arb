@@ -2173,5 +2173,7 @@
   "stkAllColours": "全部颜色（7 套）",
   "stkFilesHint": "PNG 和 SVG：每张贴纸一个文件，打包为 ZIP。GoodNotes：在 GoodNotes 中打开 PDF，用套索工具选取贴纸。",
   "stkBookTitle": "SmartBudget 贴纸本",
-  "stkFilesCount": "{count, plural, other{{count} 个文件}}"
+  "stkFilesCount": "{count, plural, other{{count} 个文件}}",
+  "stkKindOwls": "猫头鹰表情",
+  "stkOwlLogo": "猫头鹰上的 DGOTIX 标志"
 }

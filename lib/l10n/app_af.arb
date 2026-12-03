@@ -2173,5 +2173,7 @@
   "stkAllColours": "Alle kleure (7 stelle)",
   "stkFilesHint": "PNG en SVG: een lêer per plakker, in 'n ZIP. GoodNotes: maak die PDF in GoodNotes oop en kies die plakkers met die lasso.",
   "stkBookTitle": "SmartBudget-plakkerboek",
-  "stkFilesCount": "{count, plural, =1{1 lêer} other{{count} lêers}}"
+  "stkFilesCount": "{count, plural, =1{1 lêer} other{{count} lêers}}",
+  "stkKindOwls": "Uil-uitdrukkings",
+  "stkOwlLogo": "DGOTIX-logo op die uil"
 }

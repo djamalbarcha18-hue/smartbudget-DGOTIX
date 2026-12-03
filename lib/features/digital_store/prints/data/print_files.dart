@@ -34,7 +34,10 @@ abstract final class PrintFiles {
 
   /// Every sticker of [d] as an SVG, in folders by colour when [allColours].
   static Uint8List svgZip(PrintDesign d, PrintTexts texts, AppLang lang,
-      {required bool allColours, Uint8List? owlPng, String? qrSvg}) {
+      {required bool allColours,
+      Uint8List? owlPng,
+      String? qrSvg,
+      Map<OwlPose, Uint8List> poses = const <OwlPose, Uint8List>{}}) {
     final Archive zip = Archive();
     for (final JarTheme t in _themes(d, allColours)) {
       final StickerSvg svg = StickerSvg(
@@ -42,6 +45,7 @@ abstract final class PrintFiles {
           theme: t,
           owlPng: owlPng,
           qrSvg: qrSvg,
+          poses: poses,
           fontFamily: fileFonts(lang));
       for (final (String name, PrintPiece p) in StickerSvg.pieces(d)) {
         final List<int> bytes = utf8.encode(svg.of(p));
@@ -55,14 +59,28 @@ abstract final class PrintFiles {
   /// Every sticker of [d] as a transparent PNG at [dpi].
   static Future<Uint8List> pngZip(PrintDesign d, PrintTexts texts,
       AppLang lang,
-      {required bool allColours, Uint8List? owlPng, String? qrSvg}) async {
+      {required bool allColours,
+      Uint8List? owlPng,
+      String? qrSvg,
+      Map<OwlPose, Uint8List> poses = const <OwlPose, Uint8List>{}}) async {
     final Archive zip = Archive();
+    // The owl expressions as they are, cut out (for chat apps and
+    // GoodNotes), once whatever the colours.
+    if (d.kinds.contains(StickerKind.owls)) {
+      for (final OwlPose p in d.poses) {
+        final Uint8List? png = poses[p];
+        if (png != null) {
+          zip.addFile(ArchiveFile('owl-cutouts/owl-${p.name}.png', png.length, png));
+        }
+      }
+    }
     for (final JarTheme t in _themes(d, allColours)) {
       final StickerSvg svg = StickerSvg(
           texts: texts,
           theme: t,
           owlPng: owlPng,
           qrSvg: qrSvg,
+          poses: poses,
           fontFamily: drawFont(lang),
           physicalSize: false);
       for (final (String name, PrintPiece p) in StickerSvg.pieces(d)) {
@@ -105,4 +123,9 @@ abstract final class PrintFiles {
   /// How many files a pack holds.
   static int count(PrintDesign d, bool allColours) =>
       PrintPdf.stickers(d).length * (allColours ? JarThemes.all.length : 1);
+
+  /// The PNG pack also holds the owl cut-outs.
+  static int pngCount(PrintDesign d, bool allColours) =>
+      count(d, allColours) +
+      (d.kinds.contains(StickerKind.owls) ? d.poses.length : 0);
 }

@@ -5,7 +5,7 @@ name: Screenshots
 # deploys anything. The PNGs are uploaded as the "screenshots" artifact.
 on:
   push:
-    branches: ["feat/subscriptions-**", "feature/digital-store", "feature/store-stickers"]
+    branches: ["feat/subscriptions-**", "feature/digital-store", "feature/store-stickers", "feature/owl-poses"]
     paths:
       - "lib/**"
       - "test_screens/**"

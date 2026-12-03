@@ -2173,5 +2173,7 @@
   "stkAllColours": "Të gjitha ngjyrat (7 grupe)",
   "stkFilesHint": "PNG dhe SVG: një skedar për çdo ngjitëse, në një ZIP. GoodNotes: hapni PDF-në në GoodNotes dhe zgjidhni ngjitëset me lason.",
   "stkBookTitle": "Libër ngjitësesh SmartBudget",
-  "stkFilesCount": "{count, plural, =1{1 skedar} other{{count} skedarë}}"
+  "stkFilesCount": "{count, plural, =1{1 skedar} other{{count} skedarë}}",
+  "stkKindOwls": "Shprehjet e bufit",
+  "stkOwlLogo": "Logoja DGOTIX mbi buf"
 }

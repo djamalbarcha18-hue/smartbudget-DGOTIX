@@ -2173,5 +2173,7 @@
   "stkAllColours": "Todos los colores (7 juegos)",
   "stkFilesHint": "PNG y SVG: un archivo por pegatina, en un ZIP. GoodNotes: abre el PDF en GoodNotes y selecciona las pegatinas con el lazo.",
   "stkBookTitle": "Libro de pegatinas SmartBudget",
-  "stkFilesCount": "{count, plural, =1{1 archivo} other{{count} archivos}}"
+  "stkFilesCount": "{count, plural, =1{1 archivo} other{{count} archivos}}",
+  "stkKindOwls": "Expresiones del búho",
+  "stkOwlLogo": "Logo DGOTIX en el búho"
 }

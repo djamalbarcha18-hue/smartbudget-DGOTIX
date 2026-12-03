@@ -2173,5 +2173,7 @@
   "stkAllColours": "Tüm renkler (7 set)",
   "stkFilesHint": "PNG ve SVG: her çıkartma için bir dosya, ZIP içinde. GoodNotes: PDF'yi GoodNotes'ta açın ve çıkartmaları kement ile seçin.",
   "stkBookTitle": "SmartBudget çıkartma kitabı",
-  "stkFilesCount": "{count, plural, =1{1 dosya} other{{count} dosya}}"
+  "stkFilesCount": "{count, plural, =1{1 dosya} other{{count} dosya}}",
+  "stkKindOwls": "Baykuş ifadeleri",
+  "stkOwlLogo": "Baykuşta DGOTIX logosu"
 }

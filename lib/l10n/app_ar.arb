@@ -2372,5 +2372,7 @@
   "stkAllColours": "كل الألوان (7 نسخ)",
   "stkFilesHint": "ملفات PNG وملفات SVG: ملف لكل ملصق داخل ملف ZIP. GoodNotes: افتح ملف PDF في GoodNotes وانسخ الملصقات بأداة التحديد.",
   "stkBookTitle": "دفتر ملصقات SmartBudget",
-  "stkFilesCount": "{count, plural, =1{ملف واحد} =2{ملفان} few{{count} ملفات} other{{count} ملفًا}}"
+  "stkFilesCount": "{count, plural, =1{ملف واحد} =2{ملفان} few{{count} ملفات} other{{count} ملفًا}}",
+  "stkKindOwls": "تعابير البومة",
+  "stkOwlLogo": "شعار DGOTIX على البومة"
 }

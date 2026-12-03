@@ -2173,5 +2173,7 @@
   "stkAllColours": "Все цвета (7 наборов)",
   "stkFilesHint": "PNG и SVG: по файлу на стикер в ZIP-архиве. GoodNotes: откройте PDF в GoodNotes и выделите стикеры лассо.",
   "stkBookTitle": "Книга стикеров SmartBudget",
-  "stkFilesCount": "{count, plural, =1{1 файл} few{{count} файла} many{{count} файлов} other{{count} файла}}"
+  "stkFilesCount": "{count, plural, =1{1 файл} few{{count} файла} many{{count} файлов} other{{count} файла}}",
+  "stkKindOwls": "Эмоции совы",
+  "stkOwlLogo": "Логотип DGOTIX на сове"
 }

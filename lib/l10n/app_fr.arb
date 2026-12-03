@@ -2173,5 +2173,7 @@
   "stkAllColours": "Toutes les couleurs (7 jeux)",
   "stkFilesHint": "PNG et SVG : un fichier par sticker, dans un ZIP. GoodNotes : ouvrez le PDF dans GoodNotes et sélectionnez les stickers au lasso.",
   "stkBookTitle": "Carnet de stickers SmartBudget",
-  "stkFilesCount": "{count, plural, =1{1 fichier} other{{count} fichiers}}"
+  "stkFilesCount": "{count, plural, =1{1 fichier} other{{count} fichiers}}",
+  "stkKindOwls": "Expressions du hibou",
+  "stkOwlLogo": "Logo DGOTIX sur le hibou"
 }

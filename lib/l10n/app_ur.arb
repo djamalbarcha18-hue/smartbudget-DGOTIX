@@ -2173,5 +2173,7 @@
   "stkAllColours": "تمام رنگ (7 سیٹ)",
   "stkFilesHint": "PNG اور SVG: ہر اسٹیکر کی ایک فائل، ZIP میں۔ GoodNotes: PDF کو GoodNotes میں کھولیں اور لاسو سے اسٹیکر منتخب کریں۔",
   "stkBookTitle": "SmartBudget اسٹیکر بک",
-  "stkFilesCount": "{count, plural, =1{1 فائل} other{{count} فائلیں}}"
+  "stkFilesCount": "{count, plural, =1{1 فائل} other{{count} فائلیں}}",
+  "stkKindOwls": "اُلو کے تاثرات",
+  "stkOwlLogo": "اُلو پر DGOTIX لوگو"
 }

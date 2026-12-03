@@ -2173,5 +2173,7 @@
   "stkAllColours": "Todas as cores (7 conjuntos)",
   "stkFilesHint": "PNG e SVG: um ficheiro por adesivo, num ZIP. GoodNotes: abra o PDF no GoodNotes e selecione os adesivos com o laço.",
   "stkBookTitle": "Caderno de adesivos SmartBudget",
-  "stkFilesCount": "{count, plural, =1{1 ficheiro} other{{count} ficheiros}}"
+  "stkFilesCount": "{count, plural, =1{1 ficheiro} other{{count} ficheiros}}",
+  "stkKindOwls": "Expressões da coruja",
+  "stkOwlLogo": "Logótipo DGOTIX na coruja"
 }

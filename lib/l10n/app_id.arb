@@ -2173,5 +2173,7 @@
   "stkAllColours": "Semua warna (7 set)",
   "stkFilesHint": "PNG dan SVG: satu file per stiker, dalam ZIP. GoodNotes: buka PDF di GoodNotes lalu pilih stiker dengan laso.",
   "stkBookTitle": "Buku stiker SmartBudget",
-  "stkFilesCount": "{count, plural, other{{count} file}}"
+  "stkFilesCount": "{count, plural, other{{count} file}}",
+  "stkKindOwls": "Ekspresi burung hantu",
+  "stkOwlLogo": "Logo DGOTIX di burung hantu"
 }

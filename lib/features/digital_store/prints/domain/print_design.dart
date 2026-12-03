@@ -18,7 +18,38 @@ int printStrong(JarTheme t) {
 enum PrintFormat { stickers, labels, bookmarks, mug, phone }
 
 /// The groups a sticker sheet can hold.
-enum StickerKind { brand, goals, envelopes, motivation, milestones }
+enum StickerKind { owls, brand, goals, envelopes, motivation, milestones }
+
+/// The owl's expressions (the DGOTIX mascot sticker set).
+enum OwlPose {
+  hello,
+  thinking,
+  cool,
+  phone,
+  thumbsUp,
+  idea,
+  cheer,
+  travel,
+  happy,
+  reading,
+  sad,
+  sleep,
+  love,
+  laptop,
+  angry,
+  sign,
+  // DGOTIX / SmartBudget signs: drawn only with the logo.
+  promoSign,
+  proHeart,
+  megaphone;
+
+  /// The poses that also exist with a plain belly (no logo on it).
+  bool get hasPlain => index <= OwlPose.sign.index;
+
+  /// The bundled picture; [logo] false picks the plain-belly owl.
+  String asset({required bool logo}) =>
+      'assets/brand/owl-pose-$name${!logo && hasPlain ? '-plain' : ''}.png';
+}
 
 /// The categories of the cash-envelope labels.
 enum Envelope {
@@ -98,6 +129,7 @@ class PrintDesign {
     this.mirror = false,
     this.phone = PhoneSize.medium,
     this.islamic = false,
+    this.owlLogo = true,
   });
 
   final PrintFormat format;
@@ -122,6 +154,16 @@ class PrintDesign {
   /// Islamic features setting).
   final bool islamic;
 
+  /// The owl expressions with the DGOTIX logo on the belly (and the extra
+  /// DGOTIX sign poses); false = the plain owl.
+  final bool owlLogo;
+
+  /// The owl expressions this design prints.
+  List<OwlPose> get poses => <OwlPose>[
+        for (final OwlPose p in OwlPose.values)
+          if (owlLogo || p.hasPlain) p,
+      ];
+
   static const List<int> stickerSizes = <int>[30, 40, 50];
 
   /// Six motivation phrases ([PrintTexts.phrases]).
@@ -143,6 +185,7 @@ class PrintDesign {
     bool? mirror,
     PhoneSize? phone,
     bool? islamic,
+    bool? owlLogo,
   }) =>
       PrintDesign(
         format: format ?? this.format,
@@ -154,6 +197,7 @@ class PrintDesign {
         mirror: mirror ?? this.mirror,
         phone: phone ?? this.phone,
         islamic: islamic ?? this.islamic,
+        owlLogo: owlLogo ?? this.owlLogo,
       );
 
   /// [kind] switched on or off (at least one group stays on).

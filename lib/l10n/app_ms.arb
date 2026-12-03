@@ -2173,5 +2173,7 @@
   "stkAllColours": "Semua warna (7 set)",
   "stkFilesHint": "PNG dan SVG: satu fail bagi setiap pelekat, dalam ZIP. GoodNotes: buka PDF dalam GoodNotes dan pilih pelekat dengan laso.",
   "stkBookTitle": "Buku pelekat SmartBudget",
-  "stkFilesCount": "{count, plural, other{{count} fail}}"
+  "stkFilesCount": "{count, plural, other{{count} fail}}",
+  "stkKindOwls": "Ekspresi burung hantu",
+  "stkOwlLogo": "Logo DGOTIX pada burung hantu"
 }

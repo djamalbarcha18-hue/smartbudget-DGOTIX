@@ -2173,5 +2173,7 @@
   "stkAllColours": "सभी रंग (7 सेट)",
   "stkFilesHint": "PNG और SVG: हर स्टिकर की एक फ़ाइल, ZIP में। GoodNotes: PDF को GoodNotes में खोलें और लासो से स्टिकर चुनें।",
   "stkBookTitle": "SmartBudget स्टिकर बुक",
-  "stkFilesCount": "{count, plural, =1{1 फ़ाइल} other{{count} फ़ाइलें}}"
+  "stkFilesCount": "{count, plural, =1{1 फ़ाइल} other{{count} फ़ाइलें}}",
+  "stkKindOwls": "उल्लू के भाव",
+  "stkOwlLogo": "उल्लू पर DGOTIX लोगो"
 }

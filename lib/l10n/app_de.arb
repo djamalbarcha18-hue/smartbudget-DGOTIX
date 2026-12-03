@@ -2173,5 +2173,7 @@
   "stkAllColours": "Alle Farben (7 Sets)",
   "stkFilesHint": "PNG und SVG: eine Datei pro Sticker, in einer ZIP. GoodNotes: PDF in GoodNotes öffnen und die Sticker mit dem Lasso auswählen.",
   "stkBookTitle": "SmartBudget-Stickerbuch",
-  "stkFilesCount": "{count, plural, =1{1 Datei} other{{count} Dateien}}"
+  "stkFilesCount": "{count, plural, =1{1 Datei} other{{count} Dateien}}",
+  "stkKindOwls": "Eulen-Ausdrücke",
+  "stkOwlLogo": "DGOTIX-Logo auf der Eule"
 }

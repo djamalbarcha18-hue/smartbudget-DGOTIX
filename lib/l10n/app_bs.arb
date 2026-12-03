@@ -2173,5 +2173,7 @@
   "stkAllColours": "Sve boje (7 kompleta)",
   "stkFilesHint": "PNG i SVG: jedna datoteka po naljepnici, u ZIP-u. GoodNotes: otvorite PDF u GoodNotesu i označite naljepnice lasom.",
   "stkBookTitle": "SmartBudget knjiga naljepnica",
-  "stkFilesCount": "{count, plural, =1{1 datoteka} few{{count} datoteke} other{{count} datoteka}}"
+  "stkFilesCount": "{count, plural, =1{1 datoteka} few{{count} datoteke} other{{count} datoteka}}",
+  "stkKindOwls": "Izrazi sove",
+  "stkOwlLogo": "DGOTIX logo na sovi"
 }

@@ -92,6 +92,7 @@ IconData _formatIcon(PrintFormat f) => switch (f) {
     };
 
 String _kindName(AppLocalizations l, StickerKind k) => switch (k) {
+      StickerKind.owls => l.stkKindOwls,
       StickerKind.brand => l.stkKindBrand,
       StickerKind.goals => l.stkKindGoals,
       StickerKind.envelopes => l.stkKindEnvelopes,
@@ -128,13 +129,27 @@ class _PrintsStudioPageState extends State<PrintsStudioPage> {
   bool _allColours = false;
   Uint8List? _owl;
 
+  /// The owl expressions, with and without the logo on the belly.
+  Map<OwlPose, Uint8List> _posesLogo = const <OwlPose, Uint8List>{};
+  Map<OwlPose, Uint8List> _posesPlain = const <OwlPose, Uint8List>{};
+
   @override
   void initState() {
     super.initState();
     PrintExport.owl().then((Uint8List? b) {
       if (mounted) setState(() => _owl = b);
     });
+    PrintExport.poses(const PrintDesign()).then((Map<OwlPose, Uint8List> m) {
+      if (mounted) setState(() => _posesLogo = m);
+    });
+    PrintExport.poses(const PrintDesign(owlLogo: false))
+        .then((Map<OwlPose, Uint8List> m) {
+      if (mounted) setState(() => _posesPlain = m);
+    });
   }
+
+  Map<OwlPose, Uint8List> _posesOf(PrintDesign d) =>
+      d.owlLogo ? _posesLogo : _posesPlain;
 
   @override
   void dispose() {
@@ -212,11 +227,13 @@ class _PrintsStudioPageState extends State<PrintsStudioPage> {
             ? await PrintFiles.pngZip(d, texts, lang,
                 allColours: _allColours,
                 owlPng: _owl,
-                qrSvg: PrintExport.qr())
+                qrSvg: PrintExport.qr(),
+                poses: _posesOf(d))
             : PrintFiles.svgZip(d, texts, lang,
                 allColours: _allColours,
                 owlPng: _owl,
-                qrSvg: PrintExport.qr());
+                qrSvg: PrintExport.qr(),
+                poses: _posesOf(d));
         await downloadBytes(
             filename: PrintFiles.zipName(d, png ? 'png' : 'svg', _allColours),
             bytes: bytes,
@@ -269,6 +286,13 @@ class _PrintsStudioPageState extends State<PrintsStudioPage> {
               ),
           ],
         ),
+        if (d.kinds.contains(StickerKind.owls))
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l.stkOwlLogo),
+            value: d.owlLogo,
+            onChanged: (bool v) => _set(_design.copyWith(owlLogo: v)),
+          ),
         heading(l.stkSize),
         Wrap(
           spacing: DsSpacing.sm,
@@ -426,7 +450,7 @@ class _PrintsStudioPageState extends State<PrintsStudioPage> {
           fileRow(Icons.menu_book_rounded, l.stkFileGoodnotes, 'PDF',
               () => _goodNotes(lang)),
           fileRow(Icons.image_rounded, l.stkFilePng,
-              'ZIP · ${l.stkFilesCount(files)} · 300 dpi',
+              'ZIP · ${l.stkFilesCount(PrintFiles.pngCount(d, _allColours))} · 300 dpi',
               () => _zip(lang, png: true)),
           fileRow(Icons.draw_rounded, l.stkFileSvg,
               'ZIP · ${l.stkFilesCount(files)}', () => _zip(lang, png: false)),
@@ -453,13 +477,14 @@ class _PrintsStudioPageState extends State<PrintsStudioPage> {
               _StickerPreview(
                 signature: '${d.kinds.map((StickerKind k) => k.name).join(',')}'
                     '|${d.stickerMm}|${d.themeId}|${d.islamic}|${lang.code}'
-                    '|${_owl != null}',
+                    '|${_owl != null}|${d.owlLogo}|${_posesOf(d).length}',
                 design: d,
                 svg: StickerSvg(
                   texts: printTextsOf(lang),
                   theme: JarThemes.byId(d.themeId),
                   owlPng: _owl,
                   qrSvg: PrintExport.qr(),
+                  poses: _posesOf(d),
                   fontFamily: PrintFiles.drawFont(lang),
                   physicalSize: false,
                 ),

@@ -2173,5 +2173,7 @@
   "stkAllColours": "همهٔ رنگ‌ها (۷ نسخه)",
   "stkFilesHint": "PNG و SVG: برای هر برچسب یک فایل، داخل ZIP. GoodNotes: فایل PDF را در GoodNotes باز کنید و برچسب‌ها را با ابزار کمند انتخاب کنید.",
   "stkBookTitle": "دفترچهٔ برچسب SmartBudget",
-  "stkFilesCount": "{count, plural, =1{۱ فایل} other{{count} فایل}}"
+  "stkFilesCount": "{count, plural, =1{۱ فایل} other{{count} فایل}}",
+  "stkKindOwls": "حالت‌های جغد",
+  "stkOwlLogo": "لوگوی DGOTIX روی جغد"
 }

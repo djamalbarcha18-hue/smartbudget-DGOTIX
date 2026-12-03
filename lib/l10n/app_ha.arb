@@ -2173,5 +2173,7 @@
   "stkAllColours": "Duk launuka (saiti 7)",
   "stkFilesHint": "PNG da SVG: fayil ɗaya ga kowace sitika, cikin ZIP. GoodNotes: buɗe PDF a GoodNotes ka zaɓi sitikoki da lasso.",
   "stkBookTitle": "Littafin sitika na SmartBudget",
-  "stkFilesCount": "{count, plural, =1{Fayil 1} other{Fayiloli {count}}}"
+  "stkFilesCount": "{count, plural, =1{Fayil 1} other{Fayiloli {count}}}",
+  "stkKindOwls": "Fuskokin mujiya",
+  "stkOwlLogo": "Tambarin DGOTIX a kan mujiya"
 }
