@@ -275,8 +275,7 @@ void main() {
       expect(d.obligatory, isFalse);
     });
 
-    test('keep the older calculator elsewhere (Saudi Arabia included)', () {
-      expect(ZakatMarkets.resolve(ZakatSettings.empty, 'SAR'), isNull);
+    test('fall back to the older calculator only without an outcome', () {
       final ZakatDue d = ZakatDue.from(null, legacy);
       expect(d.fromEngine, isFalse);
       expect(d.obligatory, legacy().obligatory);

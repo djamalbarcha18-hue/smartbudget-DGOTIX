@@ -104,8 +104,8 @@ class ZakatSettingsController extends Notifier<ZakatSettings> {
   }
 }
 
-/// The zakat market (country profile) in use, or null when the user's
-/// market has no profile yet: the older calculator stays in use then.
+/// The zakat market in use: the user's country profile, else the global
+/// profile in the base currency (never null since the global profile).
 final zakatMarketProvider = Provider<ZakatProfile?>((ref) => ZakatMarkets.resolve(
     ref.watch(zakatSettingsProvider), ref.watch(baseCurrencyProvider)));
 
@@ -134,8 +134,7 @@ final zakatAssemblyProvider = Provider<ZakatAssembly?>((ref) {
   );
 });
 
-/// The engine's result for today; null outside an enabled market. Not shown
-/// on any screen yet (the zakat page still uses the older calculator).
+/// The engine's result for today (every market).
 final zakatOutcomeProvider = Provider<ZakatOutcome?>((ref) {
   final ZakatAssembly? a = ref.watch(zakatAssemblyProvider);
   return a == null ? null : ZakatEngine.compute(a.zakatCase);
