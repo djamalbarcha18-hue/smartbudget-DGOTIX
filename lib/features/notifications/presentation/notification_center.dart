@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:smartbudget/design_system/components/ds_badge.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
+import 'package:smartbudget/design_system/components/press_scale.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/features/analytics/application/alerts_controller.dart';
@@ -220,7 +221,8 @@ class _NotificationsBellState extends ConsumerState<NotificationsBell>
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: _toggle,
-          child: Padding(
+          child: PressScale(
+           child: Padding(
             padding: EdgeInsets.all(widget.inset),
             child: Stack(
               clipBehavior: Clip.none,
@@ -238,11 +240,27 @@ class _NotificationsBellState extends ConsumerState<NotificationsBell>
                     scale: count > 0 ? 1 : 0,
                     duration: const Duration(milliseconds: 200),
                     curve: Curves.easeOutBack,
-                    child: CountBadge(count: count, color: c.expense),
+                    // A new count pops in over the old one.
+                    child: AnimatedSwitcher(
+                      duration: MediaQuery.disableAnimationsOf(context)
+                          ? Duration.zero
+                          : const Duration(milliseconds: 260),
+                      switchInCurve: Curves.easeOutBack,
+                      switchOutCurve: Curves.easeIn,
+                      transitionBuilder:
+                          (Widget child, Animation<double> a) =>
+                              ScaleTransition(scale: a, child: child),
+                      child: CountBadge(
+                        key: ValueKey<int>(count > 9 ? 10 : count),
+                        count: count,
+                        color: c.expense,
+                      ),
+                    ),
                   ),
                 ),
               ],
             ),
+           ),
           ),
         ),
       ),
