@@ -93,8 +93,52 @@ class _AccountPanel extends PopupMenuEntry<_AccountAction> {
   State<_AccountPanel> createState() => _AccountPanelState();
 }
 
-class _AccountPanelState extends State<_AccountPanel> {
-  void _pick(_AccountAction a) => Navigator.of(context).pop(a);
+class _AccountPanelState extends State<_AccountPanel>
+    with SingleTickerProviderStateMixin {
+  /// It grows out of the avatar on open and shrinks back into it on close
+  /// (a pick, a tap outside or Back), before the menu goes away.
+  late final AnimationController _grow = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 220),
+    reverseDuration: const Duration(milliseconds: 160),
+  );
+  late final CurvedAnimation _curve = CurvedAnimation(
+      parent: _grow, curve: Curves.easeOutCubic, reverseCurve: Curves.easeIn);
+  bool _closing = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_grow.status == AnimationStatus.dismissed && !_closing) {
+      if (MediaQuery.disableAnimationsOf(context)) {
+        _grow.value = 1;
+      } else {
+        _grow.forward();
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _curve.dispose();
+    _grow.dispose();
+    super.dispose();
+  }
+
+  Future<void> _close([_AccountAction? a]) async {
+    if (_closing) return;
+    _closing = true;
+    if (!MediaQuery.disableAnimationsOf(context)) {
+      try {
+        await _grow.reverse();
+      } catch (_) {
+        // Disposed mid-animation.
+      }
+    }
+    if (mounted) Navigator.of(context).pop(a);
+  }
+
+  void _pick(_AccountAction a) => _close(a);
 
   @override
   Widget build(BuildContext context) {
@@ -103,20 +147,21 @@ class _AccountPanelState extends State<_AccountPanel> {
     final AppLocalizations l = AppLocalizations.of(context);
     final TextTheme t = Theme.of(context).textTheme;
     final AuthUser? user = widget.user;
-    final bool still = MediaQuery.disableAnimationsOf(context);
     // It grows out of the avatar's corner: top-end in every language.
     final Alignment origin =
         AlignmentDirectional.topEnd.resolve(Directionality.of(context));
 
-    return TweenAnimationBuilder<double>(
-      tween: Tween<double>(begin: still ? 1 : 0, end: 1),
-      duration: const Duration(milliseconds: 200),
-      curve: Curves.easeOutCubic,
-      builder: (BuildContext context, double v, Widget? child) => Opacity(
-        opacity: v,
-        child: Transform.scale(
-            scale: 0.92 + 0.08 * v, alignment: origin, child: child),
-      ),
+    return PopScope<Object?>(
+      // A tap outside or Back first shrinks the panel, then closes it.
+      canPop: false,
+      onPopInvokedWithResult: (bool didPop, Object? _) {
+        if (!didPop) _close();
+      },
+      child: FadeTransition(
+      opacity: _curve,
+      child: ScaleTransition(
+      scale: Tween<double>(begin: 0.82, end: 1).animate(_curve),
+      alignment: origin,
       child: DecoratedBox(
       // The soft shadow the menu used to draw (elevation 3).
       decoration: BoxDecoration(
@@ -209,6 +254,8 @@ class _AccountPanelState extends State<_AccountPanel> {
             ),
           ),
         ),
+      ),
+      ),
       ),
       ),
       ),

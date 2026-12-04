@@ -268,10 +268,13 @@ class AppTopBar extends StatelessWidget {
               ),
               const Padding(padding: inset, child: _CurrencyChip()),
               PressScale(
-                child: IconButton(
-                  onPressed: () => AppSearchDialog.show(context),
-                  tooltip: AppLocalizations.of(context).searchHint,
-                  icon: Icon(Icons.search_rounded, color: c.brand),
+                child: Builder(
+                  builder: (BuildContext b) => IconButton(
+                    // The search grows out of this button.
+                    onPressed: () => AppSearchDialog.show(context, from: b),
+                    tooltip: AppLocalizations.of(context).searchHint,
+                    icon: Icon(Icons.search_rounded, color: c.brand),
+                  ),
                 ),
               ),
               // Only when a PIN is set; otherwise no empty slot in the row.
@@ -309,7 +312,7 @@ class _SearchField extends StatelessWidget {
       color: c.surfaceMuted,
       borderRadius: DsRadius.brMd,
       child: InkWell(
-        onTap: () => AppSearchDialog.show(context),
+        onTap: () => AppSearchDialog.show(context, from: context),
         borderRadius: DsRadius.brMd,
         child: Container(
           height: 40,

@@ -35,29 +35,48 @@ class _Hit {
 class AppSearchDialog extends ConsumerStatefulWidget {
   const AppSearchDialog({super.key});
 
-  static Future<void> show(BuildContext context) => showDialog<void>(
-        context: context,
-        barrierColor: Colors.black.withValues(alpha: 0.38),
-        builder: (_) => const _GrowIn(child: AppSearchDialog()),
-      );
+  /// [from] is the context of the button that opened it: the dialog grows
+  /// out of that button and shrinks back into it. Without it (the keyboard
+  /// shortcut), it grows from the top centre.
+  static Future<void> show(BuildContext context, {BuildContext? from}) {
+    Offset? origin;
+    final RenderObject? box = from?.findRenderObject();
+    if (box is RenderBox && box.attached) {
+      origin = box.localToGlobal(box.size.center(Offset.zero));
+    }
+    return showDialog<void>(
+      context: context,
+      barrierColor: Colors.black.withValues(alpha: 0.38),
+      builder: (_) => _GrowIn(origin: origin, child: const AppSearchDialog()),
+    );
+  }
 
   @override
   ConsumerState<AppSearchDialog> createState() => _AppSearchDialogState();
 }
 
-/// Adds a small grow (from just under the top bar) to the dialog's own fade,
-/// on the way in and out. Still when the system asks for less motion.
+/// Adds a grow to the dialog's own fade, on the way in and out: out of the
+/// button at [origin] (a point on the screen), else from the top centre.
+/// Still when the system asks for less motion.
 class _GrowIn extends StatelessWidget {
-  const _GrowIn({required this.child});
+  const _GrowIn({required this.child, this.origin});
   final Widget child;
+  final Offset? origin;
 
   @override
   Widget build(BuildContext context) {
     final Animation<double>? a = ModalRoute.of(context)?.animation;
     if (a == null || MediaQuery.disableAnimationsOf(context)) return child;
+    final Size screen = MediaQuery.sizeOf(context);
+    final Offset? o = origin;
+    final Alignment at = (o == null || screen.isEmpty)
+        ? Alignment.topCenter
+        : Alignment(
+            (o.dx / screen.width * 2 - 1).clamp(-1.0, 1.0).toDouble(),
+            (o.dy / screen.height * 2 - 1).clamp(-1.0, 1.0).toDouble());
     return ScaleTransition(
-      alignment: Alignment.topCenter,
-      scale: a.drive(Tween<double>(begin: 0.95, end: 1)
+      alignment: at,
+      scale: a.drive(Tween<double>(begin: o == null ? 0.95 : 0.7, end: 1)
           .chain(CurveTween(curve: Curves.easeOutCubic))),
       child: child,
     );
