@@ -27,6 +27,7 @@ import 'package:smartbudget/features/zakat/application/zakat_engine_providers.da
 import 'package:smartbudget/features/zakat/application/zakat_history_controller.dart';
 import 'package:smartbudget/features/zakat/domain/engine/zakat_case.dart';
 import 'package:smartbudget/features/zakat/domain/engine/zakat_engine.dart';
+import 'package:smartbudget/features/zakat/domain/engine/zakat_market.dart';
 import 'package:smartbudget/features/zakat/domain/engine/zakat_profile.dart';
 import 'package:smartbudget/features/zakat/domain/engine/zakat_record.dart';
 import 'package:smartbudget/features/zakat/domain/engine/zakat_rules.dart';
@@ -150,11 +151,24 @@ class _ZakatEnginePageState extends ConsumerState<ZakatEnginePage> {
 
   Future<void> _confirm() async {
     final AppLocalizations l = AppLocalizations.of(context);
-    final ZakatRecord? r =
+    final ({ZakatRecord? record, bool duplicate}) r =
         await ref.read(zakatHistoryProvider.notifier).confirm();
-    if (r != null) {
+    if (r.duplicate) {
+      AppNotify.info(l.zkAlreadySaved);
+    } else if (r.record != null) {
       AppNotify.success(l.zkConfirmed);
     }
+  }
+
+  void _openMethod() {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (BuildContext _) => _MethodSheet(onSave: (ZakatSettings next) {
+        _edited = true;
+        return _save(next);
+      }),
+    );
   }
 
   @override
@@ -177,7 +191,7 @@ class _ZakatEnginePageState extends ConsumerState<ZakatEnginePage> {
         children: <Widget>[
           Text(l.navZakat, style: Theme.of(context).textTheme.headlineSmall),
           const SizedBox(height: DsSpacing.xs),
-          _MethodChip(rules: o.rules),
+          _MethodChip(rules: o.rules, onTap: _openMethod),
           const SizedBox(height: DsSpacing.lg),
           if (s.fromLegacy) ...<Widget>[
             _Notice(
@@ -259,31 +273,158 @@ class _Labels {
       };
 }
 
+String _schoolName(AppLocalizations l, Object? school) => switch (school) {
+      ZakatSchool.maliki || 'maliki' => l.zkSchoolMaliki,
+      ZakatSchool.hanafi || 'hanafi' => l.zkSchoolHanafi,
+      _ => l.zkSchoolCustom,
+    };
+
+/// The method in use; tapping it opens the choices.
 class _MethodChip extends StatelessWidget {
-  const _MethodChip({required this.rules});
+  const _MethodChip({required this.rules, required this.onTap});
   final ZakatRules rules;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context);
     final DsColors c = context.dsColors;
-    final String school = switch (rules.school) {
-      ZakatSchool.maliki => l.zkSchoolMaliki,
-      ZakatSchool.hanafi => l.zkSchoolHanafi,
-      ZakatSchool.custom => rules.version,
-    };
-    return Row(
-      children: <Widget>[
-        Icon(Icons.menu_book_outlined, size: 16, color: c.brand),
-        const SizedBox(width: DsSpacing.xs),
-        Flexible(
-          child: Text(school,
-              style: Theme.of(context)
-                  .textTheme
-                  .labelMedium
-                  ?.copyWith(color: c.brand)),
+    final TextStyle? style =
+        Theme.of(context).textTheme.labelMedium?.copyWith(color: c.brand);
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: InkWell(
+        key: const Key('zakat-method'),
+        onTap: onTap,
+        borderRadius: DsRadius.brMd,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 2),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Icon(Icons.menu_book_outlined, size: 16, color: c.brand),
+              const SizedBox(width: DsSpacing.xs),
+              Flexible(
+                  child: Text(_schoolName(l, rules.school), style: style)),
+              const SizedBox(width: DsSpacing.xs),
+              Text(l.zkMethodChange,
+                  style: style?.copyWith(decoration: TextDecoration.underline)),
+              Icon(Icons.expand_more, size: 16, color: c.brand),
+            ],
+          ),
         ),
-      ],
+      ),
+    );
+  }
+}
+
+/// The user's choices: school, nisab standard, worn jewellery. Picking the
+/// market's default stores nothing (it keeps following the default).
+class _MethodSheet extends ConsumerWidget {
+  const _MethodSheet({required this.onSave});
+  final Future<void> Function(ZakatSettings next) onSave;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final TextTheme t = Theme.of(context).textTheme;
+    final ZakatProfile? profile = ref.watch(zakatMarketProvider);
+    final ZakatOutcome? o = ref.watch(zakatOutcomeProvider);
+    final ZakatSettings s = ref.watch(zakatSettingsProvider);
+    if (profile == null || o == null) return const SizedBox.shrink();
+    final ZakatRules rules = o.rules;
+    final ZakatRules defaults = profile.defaultRules;
+
+    void pickSchool(ZakatSchool v) => onSave(v == defaults.school
+        ? s.copyWith(clearSchool: true, clearWornJewelry: true)
+        : s.copyWith(school: v, clearWornJewelry: true));
+
+    void pickBasis(NisabBasis v) => onSave(v == defaults.nisabBasis
+        ? s.copyWith(clearNisabBasis: true)
+        : s.copyWith(nisabBasis: v));
+
+    void pickJewelry(WornJewelryPolicy v) {
+      final ZakatSchool school = s.school ?? defaults.school;
+      final WornJewelryPolicy bySchool =
+          ZakatSchools.apply(school, defaults).wornJewelry;
+      onSave(v == bySchool
+          ? s.copyWith(clearWornJewelry: true)
+          : s.copyWith(wornJewelry: v));
+    }
+
+    String basisName(NisabBasis b) => switch (b) {
+          NisabBasis.official => l.zkBasisOfficial,
+          NisabBasis.gold => l.zkBasisGold,
+          NisabBasis.silver => l.zkBasisSilver,
+        };
+
+    Widget chips<T>(List<T> values, T? selected, String Function(T) name,
+            void Function(T) onPick) =>
+        Wrap(
+          spacing: DsSpacing.sm,
+          runSpacing: DsSpacing.xs,
+          children: <Widget>[
+            for (final T v in values)
+              ChoiceChip(
+                key: Key('zakat-method-$v'),
+                label: Text(name(v)),
+                selected: v == selected,
+                onSelected: (_) => onPick(v),
+              ),
+          ],
+        );
+
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(DsSpacing.pageGutter),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Text(l.zkMethodTitle, style: t.titleMedium),
+            const SizedBox(height: DsSpacing.lg),
+            Text(l.zkMethodSchool, style: t.labelLarge),
+            const SizedBox(height: DsSpacing.xs),
+            chips<ZakatSchool>(
+                ZakatMarkets.selectableSchools,
+                rules.school == ZakatSchool.custom
+                    ? (s.school ?? defaults.school)
+                    : rules.school,
+                (ZakatSchool v) => _schoolName(l, v),
+                pickSchool),
+            const SizedBox(height: DsSpacing.lg),
+            Text(l.zkMethodNisab, style: t.labelLarge),
+            const SizedBox(height: DsSpacing.xs),
+            chips<NisabBasis>(ZakatMarkets.selectableBases(profile),
+                rules.nisabBasis, basisName, pickBasis),
+            const SizedBox(height: DsSpacing.lg),
+            Text(l.zkMethodJewelry, style: t.labelLarge),
+            const SizedBox(height: DsSpacing.xs),
+            chips<WornJewelryPolicy>(
+                WornJewelryPolicy.values,
+                rules.wornJewelry,
+                (WornJewelryPolicy v) => v == WornJewelryPolicy.zakatable
+                    ? l.zkJewelryZakatable
+                    : l.zkJewelryExempt,
+                pickJewelry),
+            const SizedBox(height: DsSpacing.lg),
+            Text(l.zkMethodNote, style: t.bodySmall),
+            const SizedBox(height: DsSpacing.sm),
+            if (s.school != null || s.nisabBasis != null || s.wornJewelry != null)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  key: const Key('zakat-method-reset'),
+                  onPressed: () => onSave(s.copyWith(
+                      clearSchool: true,
+                      clearNisabBasis: true,
+                      clearWornJewelry: true)),
+                  icon: const Icon(Icons.restart_alt, size: 18),
+                  label: Text(l.zkMethodReset),
+                ),
+              ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -427,10 +568,16 @@ class _ResultCard extends StatelessWidget {
           const SizedBox(height: DsSpacing.md),
           FilledButton.icon(
             key: const Key('zakat-confirm'),
-            onPressed: o.status == ZakatStatus.incomplete ? null : onConfirm,
+            onPressed: ZakatRecord.canConfirm(o) ? onConfirm : null,
             icon: const Icon(Icons.verified_outlined, size: 18),
             label: Text(l.zkConfirm),
           ),
+          if (o.status != ZakatStatus.incomplete && !ZakatRecord.canConfirm(o))
+            Padding(
+              padding: const EdgeInsets.only(top: DsSpacing.xs),
+              child: Text(l.zkConfirmAfterHawl,
+                  textAlign: TextAlign.center, style: t.labelSmall),
+            ),
         ],
       ),
     );
@@ -882,7 +1029,10 @@ class _HistoryCard extends ConsumerWidget {
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 title: Text(HijriDate.fromGregorian(r.zakatDate).format(lang: lang)),
-                subtitle: Text(l.zkRulesVersion(r.rulesVersion),
+                subtitle: Text(
+                    r.status == ZakatStatus.provisional.name
+                        ? '${_schoolName(l, r.rules['school'])} · ${l.zkEstimate}'
+                        : _schoolName(l, r.rules['school']),
                     style: t.labelSmall),
                 trailing: Text(
                     MoneyFormatter.format(Money(r.dueMinor, r.currency)),
@@ -918,7 +1068,9 @@ class _HistoryCard extends ConsumerWidget {
               _kv(ctx, l.zakatDue,
                   MoneyFormatter.format(Money(r.dueMinor, r.currency)),
                   strong: true),
-              _kv(ctx, l.zkRulesVersion(r.rulesVersion), ''),
+              _kv(ctx, _schoolName(l, r.rules['school']), ''),
+              Text(l.zkRulesVersion(r.rulesVersion),
+                  style: Theme.of(ctx).textTheme.labelSmall),
             ],
           ),
         ),

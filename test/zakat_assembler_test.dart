@@ -113,8 +113,11 @@ void main() {
       expect(o.nisab?.amountMinor, dzd(2295000));
     });
 
-    test('settings default to the Maliki school with no market chosen', () {
-      expect(ZakatSettings.empty.school, ZakatSchool.maliki);
+    test('settings follow the market default: no school, no market chosen',
+        () {
+      expect(ZakatSettings.empty.school, isNull);
+      expect(ZakatSettings.empty.nisabBasis, isNull);
+      expect(ZakatSettings.empty.wornJewelry, isNull);
       expect(ZakatSettings.empty.country, isNull);
       expect(ZakatSettings.empty.fromLegacy, isFalse);
     });
@@ -124,6 +127,9 @@ void main() {
     test('round-trips every field', () {
       final ZakatSettings s = ZakatSettings(
         country: 'DZ',
+        school: ZakatSchool.hanafi,
+        nisabBasis: NisabBasis.gold,
+        wornJewelry: WornJewelryPolicy.exempt,
         hawlStart: start,
         hawlAdjustDays: -1,
         goldPerPureGramMinor: dzd(36000),
@@ -172,7 +178,7 @@ void main() {
         ],
       });
       expect(s.country, isNull);
-      expect(s.school, ZakatSchool.maliki);
+      expect(s.school, isNull);
       expect(s.hawlStart, isNull);
       expect(s.hawlAdjustDays, 1);
       expect(s.goldPerPureGramMinor, isNull);
@@ -201,7 +207,7 @@ void main() {
       expect(s.silverPerPureGramMinor, dzd(250));
       expect(s.priceCurrency, 'DZD');
       expect(s.legacyStandard, 'silver');
-      expect(s.school, ZakatSchool.maliki);
+      expect(s.school, isNull);
       expect(s.manual.map((ZakatManual m) => m.key),
           <String>['legacy:cash', 'legacy:metals']);
       expect(s.investments, isEmpty); // 0 is "nothing entered"
@@ -657,19 +663,21 @@ void main() {
       expect(maliki.rateBasisPoints, 250);
     });
 
-    test('another school is a preset, not approved, so results stay provisional',
+    test('a school the user picks is its approved preset, named in the version',
         () {
       final ZakatSettings hanafi =
           ZakatSettings(hawlStart: start, school: ZakatSchool.hanafi);
       final ZakatRules r = ZakatMarkets.rulesFor(algeriaZakatProfile, hanafi);
-      expect(r.approved, isFalse);
+      expect(r.approved, isTrue);
       expect(r.school, ZakatSchool.hanafi);
+      expect(r.version, 'dz-2026.11-maliki+hanafi');
       expect(r.nisabBasis, NisabBasis.official);
+      expect(r.wornJewelry, WornJewelryPolicy.zakatable);
       final ZakatOutcome o = run(
           ZakatSources(wallets: <Wallet>[general(3000000)]),
           settings: hanafi);
-      expect(o.status, ZakatStatus.provisional);
-      expect(o.has(ZakatIssueCode.rulesNotApproved), isTrue);
+      expect(o.status, ZakatStatus.final_);
+      expect(o.has(ZakatIssueCode.rulesNotApproved), isFalse);
     });
 
     test('the zakat currency is the dinar whatever the base currency', () {

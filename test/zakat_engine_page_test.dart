@@ -11,6 +11,7 @@ import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_glass.dart';
 import 'package:smartbudget/features/wallets/application/wallets_controller.dart';
 import 'package:smartbudget/features/wallets/domain/wallet.dart';
+import 'package:smartbudget/features/zakat/domain/engine/zakat_rules.dart';
 import 'package:smartbudget/features/zakat/presentation/zakat_engine_page.dart';
 import 'package:smartbudget/features/zakat/presentation/zakat_page.dart';
 import 'package:smartbudget/features/zakat/presentation/zakat_pattern.dart';
@@ -84,9 +85,55 @@ void main() {
     await tester.tap(find.byKey(const Key('zakat-confirm')));
     await tester.pumpAndSettle();
     expect(find.text(l.zkHistoryEmpty), findsNothing);
-    expect(find.text(l.zkRulesVersion('dz-2026.11-maliki')), findsOneWidget);
+    // The history names the school, not the rules' internal version.
+    expect(find.text(l.zkSchoolMaliki), findsNWidgets(2));
+    expect(find.text(l.zkRulesVersion('dz-2026.11-maliki')), findsNothing);
+
+    // Confirming the same result again saves nothing new.
+    await tester.ensureVisible(find.byKey(const Key('zakat-confirm')));
+    await tester.tap(find.byKey(const Key('zakat-confirm')));
+    await tester.pumpAndSettle();
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     expect(jsonDecode(prefs.getString('sb_zakat_history_guest')!), hasLength(1));
+  });
+
+  testWidgets('before the hawl ends the result cannot be confirmed',
+      (WidgetTester tester) async {
+    await pump(tester, prefs: <String, Object>{});
+    final AppLocalizations l =
+        await AppLocalizations.delegate.load(const Locale('en'));
+    final ButtonStyleButton b =
+        tester.widget<ButtonStyleButton>(find.byKey(const Key('zakat-confirm')));
+    expect(b.onPressed, isNull);
+    expect(find.text(l.zkConfirmAfterHawl), findsOneWidget);
+  });
+
+  testWidgets('the method opens from its chip and a pick applies at once',
+      (WidgetTester tester) async {
+    await pump(tester, prefs: <String, Object>{
+      'sb_zakat_settings_guest':
+          jsonEncode(<String, dynamic>{'v': 3, 'hawlStart': day(hawlStart)}),
+    }, currency: 'EUR');
+    final AppLocalizations l =
+        await AppLocalizations.delegate.load(const Locale('en'));
+    expect(find.text(l.zkSchoolHanafi), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('zakat-method')));
+    await tester.pumpAndSettle();
+    expect(find.text(l.zkMethodTitle), findsOneWidget);
+
+    await tester.tap(find.byKey(Key('zakat-method-${ZakatSchool.maliki}')));
+    await tester.pumpAndSettle();
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final Map<String, dynamic> saved = jsonDecode(
+        prefs.getString('sb_zakat_settings_guest')!) as Map<String, dynamic>;
+    expect(saved['school'], 'maliki');
+
+    await tester.tap(find.byKey(const Key('zakat-method-reset')));
+    await tester.pumpAndSettle();
+    final Map<String, dynamic> reset = jsonDecode(
+        prefs.getString('sb_zakat_settings_guest')!) as Map<String, dynamic>;
+    expect(reset.containsKey('school'), isFalse);
   });
 
   testWidgets('without a hawl start nothing is due and the date is asked for',

@@ -17,7 +17,9 @@ import 'package:smartbudget/features/zakat/domain/engine/zakat_rules.dart';
 class ZakatSettings {
   const ZakatSettings({
     this.country,
-    this.school = ZakatSchool.maliki,
+    this.school,
+    this.nisabBasis,
+    this.wornJewelry,
     this.hawlStart,
     this.hawlAdjustDays = 0,
     this.goldPerPureGramMinor,
@@ -35,16 +37,25 @@ class ZakatSettings {
 
   static const ZakatSettings empty = ZakatSettings();
 
-  /// Shape of the stored JSON; bump on a breaking change.
-  static const int version = 2;
+  /// Shape of the stored JSON; bump on a breaking change. Version 3: the
+  /// school is the user's own choice (null = the market's default); before
+  /// it there was no way to pick one, so an older stored school is ignored.
+  static const int version = 3;
 
   /// ISO country code of the zakat market ("DZ"); null follows the base
   /// currency (see ZakatMarket.resolve).
   final String? country;
 
-  /// The school the rules follow. Maliki is the approved default for
-  /// Algeria; the others are kept for a later choice.
-  final ZakatSchool school;
+  /// The school the user picked; null follows the market's default (Maliki
+  /// for Algeria, Hanafi elsewhere).
+  final ZakatSchool? school;
+
+  /// The nisab standard the user picked; null follows the market's default.
+  final NisabBasis? nisabBasis;
+
+  /// Whether worn jewellery is zakatable, if the user picked it; null
+  /// follows the school.
+  final WornJewelryPolicy? wornJewelry;
 
   final DateTime? hawlStart;
 
@@ -86,6 +97,11 @@ class ZakatSettings {
   ZakatSettings copyWith({
     String? country,
     ZakatSchool? school,
+    bool clearSchool = false,
+    NisabBasis? nisabBasis,
+    bool clearNisabBasis = false,
+    WornJewelryPolicy? wornJewelry,
+    bool clearWornJewelry = false,
     DateTime? hawlStart,
     bool clearHawlStart = false,
     int? hawlAdjustDays,
@@ -103,7 +119,10 @@ class ZakatSettings {
   }) =>
       ZakatSettings(
         country: country ?? this.country,
-        school: school ?? this.school,
+        school: clearSchool ? null : (school ?? this.school),
+        nisabBasis: clearNisabBasis ? null : (nisabBasis ?? this.nisabBasis),
+        wornJewelry:
+            clearWornJewelry ? null : (wornJewelry ?? this.wornJewelry),
         hawlStart: clearHawlStart ? null : (hawlStart ?? this.hawlStart),
         hawlAdjustDays: hawlAdjustDays ?? this.hawlAdjustDays,
         goldPerPureGramMinor: clearGoldPrice
@@ -127,7 +146,9 @@ class ZakatSettings {
   Map<String, dynamic> toJson() => <String, dynamic>{
         'v': version,
         if (country != null) 'country': country,
-        'school': school.name,
+        if (school != null) 'school': school!.name,
+        if (nisabBasis != null) 'nisabBasis': nisabBasis!.name,
+        if (wornJewelry != null) 'wornJewelry': wornJewelry!.name,
         if (hawlStart != null) 'hawlStart': _day(hawlStart!),
         if (hawlAdjustDays != 0) 'hawlAdjustDays': hawlAdjustDays,
         if (goldPerPureGramMinor != null) 'goldMinor': goldPerPureGramMinor,
@@ -171,9 +192,13 @@ class ZakatSettings {
   factory ZakatSettings.fromJson(Map<String, dynamic> j) {
     final DateTime? start = DateTime.tryParse('${j['hawlStart'] ?? ''}');
     final int adjust = _int(j['hawlAdjustDays']) ?? 0;
+    final bool chosen = (_int(j['v']) ?? 0) >= 3;
     return ZakatSettings(
       country: _code(j['country']),
-      school: _enum(ZakatSchool.values, j['school']) ?? ZakatSchool.maliki,
+      school: chosen ? _enum(ZakatSchool.values, j['school']) : null,
+      nisabBasis: chosen ? _enum(NisabBasis.values, j['nisabBasis']) : null,
+      wornJewelry:
+          chosen ? _enum(WornJewelryPolicy.values, j['wornJewelry']) : null,
       hawlStart: start == null ? null : DateTime(start.year, start.month, start.day),
       hawlAdjustDays: adjust.clamp(-1, 1),
       goldPerPureGramMinor: _positive(j['goldMinor']),
