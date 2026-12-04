@@ -34,7 +34,10 @@ enum _AccountAction { signOut }
 /// side menu, so they are not repeated here. Everything shown comes from the current session:
 /// opening it asks the backend for nothing.
 class AccountMenuButton extends ConsumerWidget {
-  const AccountMenuButton({super.key});
+  const AccountMenuButton({super.key, this.onOpenChanged});
+
+  /// Told when the menu opens (true) and closes (false).
+  final ValueChanged<bool>? onOpenChanged;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -62,7 +65,10 @@ class AccountMenuButton extends ConsumerWidget {
       elevation: 0,
       shape: const RoundedRectangleBorder(borderRadius: DsRadius.brLg),
       clipBehavior: Clip.none,
+      onOpened: () => onOpenChanged?.call(true),
+      onCanceled: () => onOpenChanged?.call(false),
       onSelected: (_AccountAction a) {
+        onOpenChanged?.call(false);
         // The same sign-out as before.
         if (a == _AccountAction.signOut) {
           ref.read(authControllerProvider.notifier).signOut();
