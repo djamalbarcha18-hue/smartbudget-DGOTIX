@@ -59,10 +59,13 @@ NotifGroup notifGroupOf(AppAlert a) {
 /// - The panel stays inside the screen (both directions), grows with its
 ///   content up to a limit, then scrolls; a tap outside closes it.
 class NotificationsBell extends ConsumerStatefulWidget {
-  const NotificationsBell({super.key, this.inset = 6});
+  const NotificationsBell({super.key, this.inset = 6, this.onOpenChanged});
 
   /// Padding around the bell icon (matches the other top-bar buttons).
   final double inset;
+
+  /// Told when the panel opens (true) and starts closing (false).
+  final ValueChanged<bool>? onOpenChanged;
 
   @override
   ConsumerState<NotificationsBell> createState() => _NotificationsBellState();
@@ -104,11 +107,13 @@ class _NotificationsBellState extends ConsumerState<NotificationsBell>
     _entry = OverlayEntry(builder: (_) => _overlay());
     Overlay.of(context).insert(_entry!);
     _anim.forward(from: 0);
+    widget.onOpenChanged?.call(true);
     setState(() {});
   }
 
   Future<void> _close() async {
     if (_entry == null) return;
+    widget.onOpenChanged?.call(false);
     try {
       await _anim.reverse();
     } catch (_) {
