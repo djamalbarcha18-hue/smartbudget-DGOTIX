@@ -38,11 +38,30 @@ class AppSearchDialog extends ConsumerStatefulWidget {
   static Future<void> show(BuildContext context) => showDialog<void>(
         context: context,
         barrierColor: Colors.black.withValues(alpha: 0.38),
-        builder: (_) => const AppSearchDialog(),
+        builder: (_) => const _GrowIn(child: AppSearchDialog()),
       );
 
   @override
   ConsumerState<AppSearchDialog> createState() => _AppSearchDialogState();
+}
+
+/// Adds a small grow (from just under the top bar) to the dialog's own fade,
+/// on the way in and out. Still when the system asks for less motion.
+class _GrowIn extends StatelessWidget {
+  const _GrowIn({required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final Animation<double>? a = ModalRoute.of(context)?.animation;
+    if (a == null || MediaQuery.disableAnimationsOf(context)) return child;
+    return ScaleTransition(
+      alignment: Alignment.topCenter,
+      scale: a.drive(Tween<double>(begin: 0.95, end: 1)
+          .chain(CurveTween(curve: Curves.easeOutCubic))),
+      child: child,
+    );
+  }
 }
 
 class _AppSearchDialogState extends ConsumerState<AppSearchDialog> {

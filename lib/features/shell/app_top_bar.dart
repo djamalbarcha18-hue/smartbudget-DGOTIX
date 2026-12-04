@@ -16,6 +16,7 @@ import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/design_system/components/currency_flag.dart';
 import 'package:smartbudget/design_system/components/glass_panel.dart';
+import 'package:smartbudget/design_system/components/press_scale.dart';
 import 'package:smartbudget/design_system/tokens/ds_breakpoints.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
@@ -266,10 +267,12 @@ class AppTopBar extends StatelessWidget {
                 ),
               ),
               const Padding(padding: inset, child: _CurrencyChip()),
-              IconButton(
-                onPressed: () => AppSearchDialog.show(context),
-                tooltip: AppLocalizations.of(context).searchHint,
-                icon: Icon(Icons.search_rounded, color: c.brand),
+              PressScale(
+                child: IconButton(
+                  onPressed: () => AppSearchDialog.show(context),
+                  tooltip: AppLocalizations.of(context).searchHint,
+                  icon: Icon(Icons.search_rounded, color: c.brand),
+                ),
               ),
               // Only when a PIN is set; otherwise no empty slot in the row.
               if (lock) const _LockNowButton(),
@@ -351,15 +354,24 @@ class _SearchField extends StatelessWidget {
 }
 
 /// Compact pill used as the trigger for the top-bar selector menus.
+///
+/// Drawn with [Ink] (same look as a plain box) so the tap ripple of the
+/// [InkWell] around it shows on top of the fill instead of hidden under it;
+/// the caller puts a see-through [Material] above that [InkWell].
 class _ChipBox extends StatelessWidget {
-  const _ChipBox({required this.icon, required this.label});
+  const _ChipBox({required this.icon, required this.label, this.order});
   final IconData icon;
   final String label;
+
+  /// When set, a change of the label slides in from the side it moves
+  /// towards (later = forward); see [_SlidingLabel].
+  final int? order;
 
   @override
   Widget build(BuildContext context) {
     final DsColors c = context.dsColors;
-    return Container(
+    final TextStyle? style = Theme.of(context).textTheme.labelLarge;
+    return Ink(
       padding:
           const EdgeInsets.symmetric(horizontal: DsSpacing.sm, vertical: 6),
       decoration: BoxDecoration(
@@ -372,9 +384,65 @@ class _ChipBox extends StatelessWidget {
         children: <Widget>[
           Icon(icon, size: 15, color: c.brand),
           const SizedBox(width: DsSpacing.xs),
-          Text(label, style: Theme.of(context).textTheme.labelLarge),
+          if (order case final int o)
+            _SlidingLabel(text: label, order: o, style: style)
+          else
+            Text(label, style: style),
           Icon(Icons.arrow_drop_down_rounded, size: 18, color: c.textMuted),
         ],
+      ),
+    );
+  }
+}
+
+/// A label that slides to its new value: a later period comes in from the
+/// end of the reading direction (from the right in English, from the left in
+/// Arabic), an earlier one from the start; the old value fades out. Only the
+/// text moves; a language change just swaps the words.
+class _SlidingLabel extends StatefulWidget {
+  const _SlidingLabel({required this.text, required this.order, this.style});
+  final String text;
+  final int order;
+  final TextStyle? style;
+
+  @override
+  State<_SlidingLabel> createState() => _SlidingLabelState();
+}
+
+class _SlidingLabelState extends State<_SlidingLabel> {
+  bool _forward = true;
+
+  @override
+  void didUpdateWidget(_SlidingLabel old) {
+    super.didUpdateWidget(old);
+    if (old.order != widget.order) _forward = widget.order > old.order;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bool still = MediaQuery.disableAnimationsOf(context);
+    final bool rtl = Directionality.of(context) == TextDirection.rtl;
+    final double dx = (_forward ? 0.6 : -0.6) * (rtl ? -1 : 1);
+    final Key current = ValueKey<int>(widget.order);
+    return ClipRect(
+      child: AnimatedSwitcher(
+        duration: still ? Duration.zero : const Duration(milliseconds: 260),
+        switchInCurve: Curves.easeOutCubic,
+        switchOutCurve: Curves.easeInCubic,
+        transitionBuilder: (Widget child, Animation<double> a) {
+          if (child.key != current) {
+            return FadeTransition(opacity: a, child: child);
+          }
+          return FadeTransition(
+            opacity: a,
+            child: SlideTransition(
+              position: Tween<Offset>(begin: Offset(dx, 0), end: Offset.zero)
+                  .animate(a),
+              child: child,
+            ),
+          );
+        },
+        child: Text(widget.text, key: current, maxLines: 1, style: widget.style),
       ),
     );
   }
@@ -392,8 +460,11 @@ class _MonthChip extends ConsumerWidget {
     final int month = ref.watch(selectedMonthProvider);
     final int value = (month >= 1 && month <= 12) ? month : AppClock.now().month;
 
-    return PopupMenuButton<int>(
+    return Material(
+      type: MaterialType.transparency,
+      child: PopupMenuButton<int>(
       tooltip: names[value - 1],
+      borderRadius: DsRadius.brMd,
       offset: const Offset(0, 48),
       color: c.bgElevated,
       onSelected: (int v) =>
@@ -402,7 +473,11 @@ class _MonthChip extends ConsumerWidget {
         for (int m = 1; m <= 12; m++)
           PopupMenuItem<int>(value: m, child: Text(names[m - 1])),
       ],
-      child: _ChipBox(icon: Icons.event_note_outlined, label: names[value - 1]),
+      child: _ChipBox(
+          icon: Icons.event_note_outlined,
+          label: names[value - 1],
+          order: value),
+      ),
     );
   }
 }
@@ -419,8 +494,11 @@ class _YearChip extends ConsumerWidget {
     final List<int> years = ref.watch(selectableYearsProvider);
     final int value = year;
 
-    return PopupMenuButton<int>(
+    return Material(
+      type: MaterialType.transparency,
+      child: PopupMenuButton<int>(
       tooltip: '$value',
+      borderRadius: DsRadius.brMd,
       offset: const Offset(0, 48),
       color: c.bgElevated,
       onSelected: (int v) =>
@@ -429,7 +507,9 @@ class _YearChip extends ConsumerWidget {
         for (final int y in years)
           PopupMenuItem<int>(value: y, child: Text('$y')),
       ],
-      child: _ChipBox(icon: Icons.calendar_today_outlined, label: '$value'),
+      child: _ChipBox(
+          icon: Icons.calendar_today_outlined, label: '$value', order: value),
+      ),
     );
   }
 }
@@ -445,7 +525,10 @@ class _PeriodChip extends ConsumerWidget {
     final int month = ref.watch(selectedMonthProvider);
     final int year = ref.watch(selectedYearProvider);
     final int m = (month >= 1 && month <= 12) ? month : AppClock.now().month;
-    return InkWell(
+    return PressScale(
+      child: Material(
+      type: MaterialType.transparency,
+      child: InkWell(
       borderRadius: DsRadius.brMd,
       onTap: () => showModalBottomSheet<void>(
         context: context,
@@ -457,6 +540,9 @@ class _PeriodChip extends ConsumerWidget {
       child: _ChipBox(
         icon: Icons.event_note_outlined,
         label: '${MonthNames.full(lang: lang)[m - 1]} $year',
+        order: year * 12 + m,
+      ),
+      ),
       ),
     );
   }
@@ -506,8 +592,10 @@ class _PeriodPickerState extends ConsumerState<_PeriodPicker> {
                 ),
                 SizedBox(
                   width: 96,
-                  child: Text('$_year',
-                      textAlign: TextAlign.center, style: t.titleLarge),
+                  child: Center(
+                    child: _SlidingLabel(
+                        text: '$_year', order: _year, style: t.titleLarge),
+                  ),
                 ),
                 IconButton(
                   tooltip: MaterialLocalizations.of(context).nextPageTooltip,
@@ -598,12 +686,18 @@ class _CurrencyChip extends ConsumerWidget {
     final String code = ref.watch(baseCurrencyProvider);
     final Currency cur = Currencies.byCode(code);
 
+    final bool still = MediaQuery.disableAnimationsOf(context);
+
     return Tooltip(
       message: l.baseCurrencyChipTip(cur.code),
-      child: InkWell(
+      child: PressScale(
+        child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
         borderRadius: DsRadius.brMd,
         onTap: () => context.go('/settings'),
-        child: Container(
+        // Ink (not a plain box) so the tap ripple shows over the fill.
+        child: Ink(
           padding: const EdgeInsets.symmetric(
               horizontal: DsSpacing.sm, vertical: 6),
           decoration: BoxDecoration(
@@ -611,15 +705,32 @@ class _CurrencyChip extends ConsumerWidget {
             borderRadius: DsRadius.brMd,
             border: Border.all(color: c.border),
           ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              CurrencyFlag(cur, width: 18),
-              const SizedBox(width: DsSpacing.xs),
-              Text(cur.code, style: Theme.of(context).textTheme.labelLarge),
-            ],
+          // A new currency (set in Settings) fades and grows in gently.
+          child: AnimatedSwitcher(
+            duration:
+                still ? Duration.zero : const Duration(milliseconds: 240),
+            switchInCurve: Curves.easeOutCubic,
+            switchOutCurve: Curves.easeInCubic,
+            transitionBuilder: (Widget child, Animation<double> a) =>
+                FadeTransition(
+              opacity: a,
+              child: ScaleTransition(
+                  scale: Tween<double>(begin: 0.85, end: 1).animate(a),
+                  child: child),
+            ),
+            child: Row(
+              key: ValueKey<String>(cur.code),
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                CurrencyFlag(cur, width: 18),
+                const SizedBox(width: DsSpacing.xs),
+                Text(cur.code, style: Theme.of(context).textTheme.labelLarge),
+              ],
+            ),
           ),
         ),
+      ),
+      ),
       ),
     );
   }

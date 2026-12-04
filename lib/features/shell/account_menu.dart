@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:smartbudget/design_system/components/press_scale.dart';
 
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_glass.dart';
@@ -54,10 +55,13 @@ class AccountMenuButton extends ConsumerWidget {
       // The glass panel paints itself; the menu adds only a soft shadow.
       color: Colors.transparent,
       surfaceTintColor: Colors.transparent,
-      elevation: 3,
-      shadowColor: Colors.black.withValues(alpha: 0.35),
+      // The panel opens itself with a fade and a small grow from the avatar
+      // (see [_AccountPanelState]) and carries its own soft shadow, so the
+      // menu's default unrolling and shadow are off.
+      popUpAnimationStyle: AnimationStyle.noAnimation,
+      elevation: 0,
       shape: const RoundedRectangleBorder(borderRadius: DsRadius.brLg),
-      clipBehavior: Clip.antiAlias,
+      clipBehavior: Clip.none,
       onSelected: (_AccountAction a) {
         // The same sign-out as before.
         if (a == _AccountAction.signOut) {
@@ -67,7 +71,8 @@ class AccountMenuButton extends ConsumerWidget {
       itemBuilder: (BuildContext context) => <PopupMenuEntry<_AccountAction>>[
         _AccountPanel(user: user),
       ],
-      child: UserAvatar(name: user?.name, imageUrl: user?.avatarUrl),
+      child: PressScale(
+          child: UserAvatar(name: user?.name, imageUrl: user?.avatarUrl)),
     );
   }
 }
@@ -98,8 +103,33 @@ class _AccountPanelState extends State<_AccountPanel> {
     final AppLocalizations l = AppLocalizations.of(context);
     final TextTheme t = Theme.of(context).textTheme;
     final AuthUser? user = widget.user;
+    final bool still = MediaQuery.disableAnimationsOf(context);
+    // It grows out of the avatar's corner: top-end in every language.
+    final Alignment origin =
+        AlignmentDirectional.topEnd.resolve(Directionality.of(context));
 
-    return ClipRRect(
+    return TweenAnimationBuilder<double>(
+      tween: Tween<double>(begin: still ? 1 : 0, end: 1),
+      duration: const Duration(milliseconds: 200),
+      curve: Curves.easeOutCubic,
+      builder: (BuildContext context, double v, Widget? child) => Opacity(
+        opacity: v,
+        child: Transform.scale(
+            scale: 0.92 + 0.08 * v, alignment: origin, child: child),
+      ),
+      child: DecoratedBox(
+      // The soft shadow the menu used to draw (elevation 3).
+      decoration: BoxDecoration(
+        borderRadius: DsRadius.brLg,
+        boxShadow: <BoxShadow>[
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.28),
+            blurRadius: 10,
+            offset: const Offset(0, 3),
+          ),
+        ],
+      ),
+      child: ClipRRect(
       borderRadius: DsRadius.brLg,
       child: BackdropFilter(
         filter: g.blur,
@@ -179,6 +209,8 @@ class _AccountPanelState extends State<_AccountPanel> {
             ),
           ),
         ),
+      ),
+      ),
       ),
     );
   }
