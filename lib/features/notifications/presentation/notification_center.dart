@@ -59,13 +59,10 @@ NotifGroup notifGroupOf(AppAlert a) {
 /// - The panel stays inside the screen (both directions), grows with its
 ///   content up to a limit, then scrolls; a tap outside closes it.
 class NotificationsBell extends ConsumerStatefulWidget {
-  const NotificationsBell({super.key, this.inset = 6, this.onOpenChanged});
+  const NotificationsBell({super.key, this.inset = 6});
 
   /// Padding around the bell icon (matches the other top-bar buttons).
   final double inset;
-
-  /// Told when the panel opens (true) and starts closing (false).
-  final ValueChanged<bool>? onOpenChanged;
 
   @override
   ConsumerState<NotificationsBell> createState() => _NotificationsBellState();
@@ -107,13 +104,11 @@ class _NotificationsBellState extends ConsumerState<NotificationsBell>
     _entry = OverlayEntry(builder: (_) => _overlay());
     Overlay.of(context).insert(_entry!);
     _anim.forward(from: 0);
-    widget.onOpenChanged?.call(true);
     setState(() {});
   }
 
   Future<void> _close() async {
     if (_entry == null) return;
-    widget.onOpenChanged?.call(false);
     try {
       await _anim.reverse();
     } catch (_) {
@@ -186,22 +181,22 @@ class _NotificationsBellState extends ConsumerState<NotificationsBell>
           left: left,
           top: top,
           width: width,
+          // It grows out of the bell (and shrinks back into it on close).
           child: FadeTransition(
             opacity: _curve,
-            child: SlideTransition(
-              position: Tween<Offset>(
-                      begin: const Offset(0, -0.02), end: Offset.zero)
-                  .animate(_curve),
-              child: ScaleTransition(
-                scale: Tween<double>(begin: 0.97, end: 1).animate(_curve),
-                alignment: rtl ? Alignment.topLeft : Alignment.topRight,
-                child: NotificationCenterPanel(
-                  maxHeight: maxHeight,
-                  onOpen: _openDetail,
-                  onGo: _goDirect,
-                  onMarkAllRead: _markAllRead,
-                  onPlans: _goPlans,
-                ),
+            child: ScaleTransition(
+              scale: Tween<double>(begin: 0.82, end: 1).animate(_curve),
+              alignment: Alignment(
+                  (((r.center.dx - left) / width) * 2 - 1)
+                      .clamp(-1.0, 1.0)
+                      .toDouble(),
+                  -1),
+              child: NotificationCenterPanel(
+                maxHeight: maxHeight,
+                onOpen: _openDetail,
+                onGo: _goDirect,
+                onMarkAllRead: _markAllRead,
+                onPlans: _goPlans,
               ),
             ),
           ),
