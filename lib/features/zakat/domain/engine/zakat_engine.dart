@@ -571,7 +571,19 @@ abstract final class ZakatEngine {
 
   static ZakatNisab? _nisab(ZakatCase c, DateTime d,
       void Function(ZakatIssueCode, {String? ref, DateTime? at}) issue) {
-    switch (c.rules.nisabBasis) {
+    return _nisabFor(c.rules.nisabBasis, c, d, issue);
+  }
+
+  static ZakatNisab? _nisabFor(NisabBasis basis, ZakatCase c, DateTime d,
+      void Function(ZakatIssueCode, {String? ref, DateTime? at}) issue) {
+    switch (basis) {
+      case NisabBasis.lowerOfTwo:
+        // Both are needed to know which is lower; each missing price is
+        // flagged. The result names the metal that set it.
+        final ZakatNisab? gold = _nisabFor(NisabBasis.gold, c, d, issue);
+        final ZakatNisab? silver = _nisabFor(NisabBasis.silver, c, d, issue);
+        if (gold == null || silver == null) return null;
+        return silver.amountMinor <= gold.amountMinor ? silver : gold;
       case NisabBasis.gold:
         final MetalPriceQuote? p = c.goldPrice;
         if (p == null) {

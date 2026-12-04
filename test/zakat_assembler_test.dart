@@ -14,6 +14,7 @@ import 'package:smartbudget/features/wallets/domain/wallet.dart';
 import 'package:smartbudget/features/zakat/application/zakat_engine_providers.dart';
 import 'package:smartbudget/features/zakat/domain/engine/profiles/algeria_profile.dart';
 import 'package:smartbudget/features/zakat/domain/engine/profiles/global_profile.dart';
+import 'package:smartbudget/features/zakat/domain/engine/profiles/saudi_profile.dart';
 import 'package:smartbudget/features/zakat/domain/engine/zakat_case.dart';
 import 'package:smartbudget/features/zakat/domain/engine/zakat_engine.dart';
 import 'package:smartbudget/features/zakat/domain/engine/zakat_market.dart';
@@ -631,17 +632,17 @@ void main() {
   });
 
   group('the Algerian engine stands alone', () {
-    test('only Algeria has a country profile; other markets use the global one',
+    test('Algeria and Saudi Arabia have country profiles; others the global one',
         () {
-      expect(ZakatMarkets.enabled.map((p) => p.code), <String>['DZ']);
-      expect(ZakatMarkets.byCountry('SA'), isNull);
+      expect(ZakatMarkets.enabled.map((p) => p.code), <String>['DZ', 'SA']);
+      expect(ZakatMarkets.byCountry('SA'), same(saudiZakatProfile));
+      expect(ZakatMarkets.resolve(ZakatSettings.empty, 'SAR'),
+          same(saudiZakatProfile));
+      expect(ZakatMarkets.resolve(const ZakatSettings(country: 'SA'), 'DZD'),
+          same(saudiZakatProfile));
       expect(
           GlobalZakatProfile.isGlobal(
-              ZakatMarkets.resolve(ZakatSettings.empty, 'SAR')),
-          isTrue);
-      expect(
-          GlobalZakatProfile.isGlobal(
-              ZakatMarkets.resolve(const ZakatSettings(country: 'SA'), 'DZD')),
+              ZakatMarkets.resolve(const ZakatSettings(country: 'AE'), 'DZD')),
           isTrue);
       expect(ZakatMarkets.resolve(ZakatSettings.empty, 'DZD'),
           same(algeriaZakatProfile));

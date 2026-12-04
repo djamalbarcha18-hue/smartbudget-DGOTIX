@@ -1776,6 +1776,8 @@
   "zkBasisOfficial": "Официальный нисаб",
   "zkBasisGold": "Золото (85 г)",
   "zkBasisSilver": "Серебро (595 г)",
+  "zkSchoolSaudiFatwa": "Фетва Ибн База и Постоянного комитета",
+  "zkBasisLower": "Меньший из золота и серебра",
   "zkJewelryZakatable": "Облагаются закятом",
   "zkJewelryExempt": "Освобождены",
   "zkMethodNote": "Результат обновляется сразу. Сохранённые расчёты не меняются.",

@@ -276,6 +276,7 @@ class _Labels {
 String _schoolName(AppLocalizations l, Object? school) => switch (school) {
       ZakatSchool.maliki || 'maliki' => l.zkSchoolMaliki,
       ZakatSchool.hanafi || 'hanafi' => l.zkSchoolHanafi,
+      ZakatSchool.saudiFatwa || 'saudiFatwa' => l.zkSchoolSaudiFatwa,
       _ => l.zkSchoolCustom,
     };
 
@@ -335,19 +336,25 @@ class _MethodSheet extends ConsumerWidget {
     final ZakatRules rules = o.rules;
     final ZakatRules defaults = profile.defaultRules;
 
-    void pickSchool(ZakatSchool v) => onSave(v == defaults.school
-        ? s.copyWith(clearSchool: true, clearWornJewelry: true)
-        : s.copyWith(school: v, clearWornJewelry: true));
+    // What the chosen school (or the market's own) settles on its own.
+    final ZakatSchool? chosen = s.school;
+    final ZakatRules bySchool = chosen == null || chosen == defaults.school
+        ? defaults
+        : ZakatSchools.apply(chosen, defaults);
 
-    void pickBasis(NisabBasis v) => onSave(v == defaults.nisabBasis
+    // A new school brings its own nisab and jewellery choices.
+    void pickSchool(ZakatSchool v) => onSave(v == defaults.school
+        ? s.copyWith(
+            clearSchool: true, clearNisabBasis: true, clearWornJewelry: true)
+        : s.copyWith(
+            school: v, clearNisabBasis: true, clearWornJewelry: true));
+
+    void pickBasis(NisabBasis v) => onSave(v == bySchool.nisabBasis
         ? s.copyWith(clearNisabBasis: true)
         : s.copyWith(nisabBasis: v));
 
     void pickJewelry(WornJewelryPolicy v) {
-      final ZakatSchool school = s.school ?? defaults.school;
-      final WornJewelryPolicy bySchool =
-          ZakatSchools.apply(school, defaults).wornJewelry;
-      onSave(v == bySchool
+      onSave(v == bySchool.wornJewelry
           ? s.copyWith(clearWornJewelry: true)
           : s.copyWith(wornJewelry: v));
     }
@@ -356,6 +363,7 @@ class _MethodSheet extends ConsumerWidget {
           NisabBasis.official => l.zkBasisOfficial,
           NisabBasis.gold => l.zkBasisGold,
           NisabBasis.silver => l.zkBasisSilver,
+          NisabBasis.lowerOfTwo => l.zkBasisLower,
         };
 
     Widget chips<T>(List<T> values, T? selected, String Function(T) name,
