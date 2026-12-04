@@ -7,6 +7,7 @@ import 'package:smartbudget/features/transactions/domain/transaction.dart';
 import 'package:smartbudget/features/wallets/domain/wallet.dart';
 import 'package:smartbudget/features/zakat/domain/engine/profiles/algeria_profile.dart';
 import 'package:smartbudget/features/zakat/domain/engine/profiles/global_profile.dart';
+import 'package:smartbudget/features/zakat/domain/engine/profiles/saudi_profile.dart';
 import 'package:smartbudget/features/zakat/domain/engine/zakat_engine.dart';
 import 'package:smartbudget/features/zakat/domain/engine/zakat_market.dart';
 import 'package:smartbudget/features/zakat/domain/engine/zakat_profile.dart';
@@ -72,16 +73,16 @@ void main() {
     });
 
     test('every other currency gets the global profile in that currency', () {
-      for (final String cur in <String>['EUR', 'SAR', 'USD', 'GBP', 'AED']) {
+      for (final String cur in <String>['EUR', 'USD', 'GBP', 'AED', 'KWD']) {
         final ZakatProfile p = ZakatMarkets.resolve(ZakatSettings.empty, cur);
         expect(GlobalZakatProfile.isGlobal(p), isTrue);
         expect(p.currency, cur);
         expect(p.officialNisab, isEmpty);
       }
       // A country without a profile falls back too, never to null.
-      final ZakatProfile sa =
-          ZakatMarkets.resolve(const ZakatSettings(country: 'SA'), 'SAR');
-      expect(GlobalZakatProfile.isGlobal(sa), isTrue);
+      final ZakatProfile ae =
+          ZakatMarkets.resolve(const ZakatSettings(country: 'AE'), 'AED');
+      expect(GlobalZakatProfile.isGlobal(ae), isTrue);
     });
 
     test('the global rules are approved and need no school choice', () {
@@ -216,8 +217,11 @@ void main() {
                   eur, const ZakatSettings(nisabBasis: NisabBasis.silver))
               .nisabBasis,
           NisabBasis.silver);
-      expect(ZakatMarkets.selectableBases(eur),
-          <NisabBasis>[NisabBasis.gold, NisabBasis.silver]);
+      expect(ZakatMarkets.selectableBases(eur), <NisabBasis>[
+        NisabBasis.gold,
+        NisabBasis.silver,
+        NisabBasis.lowerOfTwo
+      ]);
       expect(
           ZakatMarkets.rulesFor(
                   eur, const ZakatSettings(nisabBasis: NisabBasis.official))
@@ -301,11 +305,96 @@ void main() {
     });
   });
 
+  group('Saudi Arabia (Ibn Baz and the Permanent Committee)', () {
+    ZakatSettings sarPrices({double gold = 500, double silver = 5}) =>
+        ZakatSettings(
+          hawlStart: start,
+          goldPerPureGramMinor: cents(gold),
+          silverPerPureGramMinor: cents(silver),
+          priceCurrency: 'SAR',
+        );
+
+    test('the approved defaults', () {
+      final ZakatRules r = saudiZakatProfile.defaultRules;
+      expect(r.approved, isTrue);
+      expect(r.school, ZakatSchool.saudiFatwa);
+      expect(r.nisabBasis, NisabBasis.lowerOfTwo);
+      expect(r.wornJewelry, WornJewelryPolicy.zakatable);
+      expect(r.debtDeduction, DebtDeductionPolicy.none);
+      expect(r.acquiredWealth, AcquiredWealthPolicy.minimumBalance);
+      expect(r.nisabContinuity, NisabContinuity.throughout);
+      expect(r.receivables, ReceivablesPolicy.yearly);
+      expect(ZakatMarkets.rulesFor(saudiZakatProfile, ZakatSettings.empty),
+          same(r));
+    });
+
+    test('the nisab is the lower of gold and silver', () {
+      final ZakatSources s =
+          ZakatSources(wallets: <Wallet>[general(10000, 'SAR')]);
+      // 595 x 5 = 2,975 < 85 x 500 = 42,500: silver sets it.
+      final ZakatOutcome o = run('SAR', s, sarPrices());
+      expect(o.nisab?.basis, NisabBasis.silver);
+      expect(o.nisab?.amountMinor, cents(2975));
+      expect(o.nisabMet, isTrue);
+      expect(o.dueMinor, cents(250));
+      // Were silver dearer, gold would set it.
+      final ZakatOutcome g = run('SAR', s, sarPrices(gold: 20, silver: 100));
+      expect(g.nisab?.basis, NisabBasis.gold);
+      expect(g.nisab?.amountMinor, cents(1700));
+    });
+
+    test('both prices are needed', () {
+      final ZakatOutcome o = run(
+          'SAR',
+          ZakatSources(wallets: <Wallet>[general(10000, 'SAR')]),
+          ZakatSettings(
+              hawlStart: start,
+              goldPerPureGramMinor: cents(500),
+              priceCurrency: 'SAR'));
+      expect(o.status, ZakatStatus.incomplete);
+      expect(o.has(ZakatIssueCode.missingSilverPrice), isTrue);
+    });
+
+    test('debts are not deducted', () {
+      final ZakatOutcome o = run(
+          'SAR',
+          ZakatSources(
+            wallets: <Wallet>[general(10000, 'SAR')],
+            debts: <Debt>[
+              debt('loan', DebtType.borrowed, 6000, 'SAR',
+                  due: DateTime(2026, 12, 1)),
+            ],
+          ),
+          sarPrices());
+      expect(o.baseMinor, cents(10000));
+    });
+
+    test('another school or nisab can still be picked', () {
+      final ZakatRules hanafi = ZakatMarkets.rulesFor(
+          saudiZakatProfile, const ZakatSettings(school: ZakatSchool.hanafi));
+      expect(hanafi.school, ZakatSchool.hanafi);
+      expect(hanafi.approved, isTrue);
+      final ZakatRules gold = ZakatMarkets.rulesFor(
+          saudiZakatProfile, const ZakatSettings(nisabBasis: NisabBasis.gold));
+      expect(gold.nisabBasis, NisabBasis.gold);
+      expect(gold.school, ZakatSchool.custom);
+    });
+
+    test('the same method can be picked elsewhere', () {
+      final ZakatProfile eur = ZakatMarkets.resolve(ZakatSettings.empty, 'EUR');
+      final ZakatRules r = ZakatMarkets.rulesFor(
+          eur, const ZakatSettings(school: ZakatSchool.saudiFatwa));
+      expect(r.school, ZakatSchool.saudiFatwa);
+      expect(r.nisabBasis, NisabBasis.lowerOfTwo);
+      expect(r.debtDeduction, DebtDeductionPolicy.none);
+    });
+  });
+
   group('no price, no answer', () {
     test('without a gold price the result is incomplete, never "due"', () {
       final ZakatOutcome o = run(
-          'SAR',
-          ZakatSources(wallets: <Wallet>[general(500000, 'SAR')]),
+          'USD',
+          ZakatSources(wallets: <Wallet>[general(500000, 'USD')]),
           ZakatSettings(hawlStart: start));
       expect(o.status, ZakatStatus.incomplete);
       expect(o.has(ZakatIssueCode.missingGoldPrice), isTrue);

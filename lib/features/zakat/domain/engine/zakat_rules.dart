@@ -14,6 +14,11 @@ enum ZakatSchool {
   maliki,
   hanafi,
 
+  /// The fatwa of Ibn Baz and the Permanent Committee (Saudi Arabia), on a
+  /// Hanbali base: nisab at the lower of gold and silver, worn jewellery
+  /// zakatable, debts not deducted, each new sum on its own hawl.
+  saudiFatwa,
+
   /// Choices made one by one rather than from a school.
   custom,
 }
@@ -28,6 +33,10 @@ enum NisabBasis {
 
   /// The amount a country's official body announced (see ZakatProfile).
   official,
+
+  /// Whichever of the gold and silver nisab is lower on the zakat date (the
+  /// better for the poor); both prices are needed.
+  lowerOfTwo,
 }
 
 /// Money that came in during the hawl (salary, gift, transfer in).
@@ -236,6 +245,19 @@ abstract final class ZakatSchools {
             acquiredWealth: AcquiredWealthPolicy.joinToHawl,
             nisabContinuity: NisabContinuity.startAndEnd,
             wornJewelry: WornJewelryPolicy.zakatable,
+            receivables: ReceivablesPolicy.yearly,
+          ),
+        // Ibn Baz and the Permanent Committee: the lower of the two nisabs,
+        // worn jewellery zakatable, debts don't reduce zakat, each new sum
+        // on its own hawl and at nisab throughout, receivables on a solvent
+        // debtor yearly.
+        ZakatSchool.saudiFatwa => base.copyWith(
+            school: ZakatSchool.saudiFatwa,
+            nisabBasis: NisabBasis.lowerOfTwo,
+            acquiredWealth: AcquiredWealthPolicy.minimumBalance,
+            nisabContinuity: NisabContinuity.throughout,
+            wornJewelry: WornJewelryPolicy.zakatable,
+            debtDeduction: DebtDeductionPolicy.none,
             receivables: ReceivablesPolicy.yearly,
           ),
         ZakatSchool.custom => base.copyWith(school: ZakatSchool.custom),

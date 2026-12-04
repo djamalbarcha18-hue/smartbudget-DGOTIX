@@ -1776,6 +1776,8 @@
   "zkBasisOfficial": "Offizieller Nisab",
   "zkBasisGold": "Gold (85 g)",
   "zkBasisSilver": "Silber (595 g)",
+  "zkSchoolSaudiFatwa": "Fatwa von Ibn Baz und dem Ständigen Komitee",
+  "zkBasisLower": "Niedrigerer Wert von Gold und Silber",
   "zkJewelryZakatable": "Zakatpflichtig",
   "zkJewelryExempt": "Befreit",
   "zkMethodNote": "Das Ergebnis ändert sich sofort. Gespeicherte Berechnungen bleiben unverändert.",

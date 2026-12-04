@@ -1776,6 +1776,8 @@
   "zkBasisOfficial": "Nisab oficial",
   "zkBasisGold": "Oro (85 g)",
   "zkBasisSilver": "Plata (595 g)",
+  "zkSchoolSaudiFatwa": "Fatua de Ibn Baz y el Comité Permanente",
+  "zkBasisLower": "El menor entre oro y plata",
   "zkJewelryZakatable": "Sujetas a zakat",
   "zkJewelryExempt": "Exentas",
   "zkMethodNote": "El resultado se actualiza al instante. Los cálculos guardados no cambian.",

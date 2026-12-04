@@ -6,13 +6,17 @@ library;
 
 import 'package:smartbudget/features/zakat/domain/engine/profiles/algeria_profile.dart';
 import 'package:smartbudget/features/zakat/domain/engine/profiles/global_profile.dart';
+import 'package:smartbudget/features/zakat/domain/engine/profiles/saudi_profile.dart';
 import 'package:smartbudget/features/zakat/domain/engine/zakat_profile.dart';
 import 'package:smartbudget/features/zakat/domain/engine/zakat_rules.dart';
 import 'package:smartbudget/features/zakat/domain/engine/zakat_settings.dart';
 
 abstract final class ZakatMarkets {
   /// The country profiles in use. Adding one is a separate, approved step.
-  static final List<ZakatProfile> enabled = <ZakatProfile>[algeriaZakatProfile];
+  static final List<ZakatProfile> enabled = <ZakatProfile>[
+    algeriaZakatProfile,
+    saudiZakatProfile,
+  ];
 
   static ZakatProfile? byCountry(String code) {
     for (final ZakatProfile p in enabled) {
@@ -42,6 +46,7 @@ abstract final class ZakatMarkets {
   static const List<ZakatSchool> selectableSchools = <ZakatSchool>[
     ZakatSchool.hanafi,
     ZakatSchool.maliki,
+    ZakatSchool.saudiFatwa,
   ];
 
   /// The nisab standards a user can pick in [profile]: the official amount
@@ -50,6 +55,7 @@ abstract final class ZakatMarkets {
         if (profile.officialNisab.isNotEmpty) NisabBasis.official,
         NisabBasis.gold,
         NisabBasis.silver,
+        NisabBasis.lowerOfTwo,
       ];
 
   /// The rules for [profile] under the user's choices in [settings]:
@@ -79,7 +85,12 @@ abstract final class ZakatMarkets {
     if (basis != null &&
         basis != r.nisabBasis &&
         selectableBases(profile).contains(basis)) {
-      r = r.copyWith(version: '${r.version}+${basis.name}', nisabBasis: basis);
+      r = r.copyWith(
+        version: '${r.version}+${basis.name}',
+        nisabBasis: basis,
+        // The Saudi fatwa settles the nisab itself: another one is custom.
+        school: r.school == ZakatSchool.saudiFatwa ? ZakatSchool.custom : null,
+      );
     }
 
     final WornJewelryPolicy? jewelry = settings.wornJewelry;
