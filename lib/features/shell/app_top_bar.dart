@@ -232,261 +232,56 @@ class AppTopBar extends StatelessWidget {
     );
   }
 
-  /// Phone layout: see [_PhoneBar].
-  Widget _mobile(BuildContext context, DsColors c) =>
-      _PhoneBar(onOpenMenu: onOpenMenu);
-}
-
-/// Phone layout: menu, period, currency, search, (lock), notifications and
-/// profile, spread with equal gaps across the bar. Every item carries the
-/// same small inset around what is drawn ([_phoneInset]), so the gaps you
-/// see between them are equal too. Light/dark lives in the side menu.
-///
-/// A glass lens ([_Lens]) sits over the item whose panel is open (period,
-/// search, notifications, account; a brief touch for the currency) and slides
-/// from one item to the next, stretching a little on the way. It is drawn
-/// over the bar and never takes a tap. The DG mark is left out on purpose.
-class _PhoneBar extends ConsumerStatefulWidget {
-  const _PhoneBar({required this.onOpenMenu});
-  final VoidCallback? onOpenMenu;
-
-  @override
-  ConsumerState<_PhoneBar> createState() => _PhoneBarState();
-}
-
-class _PhoneBarState extends ConsumerState<_PhoneBar>
-    with TickerProviderStateMixin {
-  // The items the lens can sit on.
-  static const int _period = 0, _currency = 1, _search = 2, _bell = 3,
-      _account = 4;
-
-  final GlobalKey _host = GlobalKey();
-  final List<GlobalKey> _slots =
-      List<GlobalKey>.generate(5, (_) => GlobalKey());
-
-  /// From the last spot to the new one.
-  late final AnimationController _move = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 440));
-
-  /// The lens appearing (the glass "fills" and magnifies) and leaving.
-  late final AnimationController _show = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 200),
-      reverseDuration: const Duration(milliseconds: 260));
-
-  Rect? _from;
-  Rect? _to;
-  int? _active;
-
-  @override
-  void dispose() {
-    _move.dispose();
-    _show.dispose();
-    super.dispose();
-  }
-
-  /// The lens over item [i], in the bar's own coordinates.
-  Rect? _spotOf(int i) {
-    final RenderObject? host = _host.currentContext?.findRenderObject();
-    final RenderObject? box = _slots[i].currentContext?.findRenderObject();
-    if (host is! RenderBox || box is! RenderBox) return null;
-    if (!host.attached || !box.attached) return null;
-    final Rect r = MatrixUtils.transformRect(
-        box.getTransformTo(host), Offset.zero & box.size);
-    const double h = 44;
-    return Rect.fromCenter(
-        center: r.center, width: math.max(h, r.width + 8), height: h);
-  }
-
-  /// Where the lens is now: the edge in front leads, the one behind follows,
-  /// so it stretches a little mid-way, like a drop sliding.
-  Rect? get _now {
-    final Rect? from = _from, to = _to;
-    if (from == null || to == null) return to;
-    final double t = _move.value;
-    if (t >= 1) return to;
-    final double lead = Curves.easeOutCubic.transform(t);
-    final double lag = Curves.easeInOutCubic.transform(t);
-    final bool right = to.center.dx >= from.center.dx;
-    final double left =
-        lerpDouble(from.left, to.left, right ? lag : lead);
-    final double rightEdge =
-        lerpDouble(from.right, to.right, right ? lead : lag);
-    final double squash = 1 - 0.08 * 4 * t * (1 - t);
-    final double h = lerpDouble(from.height, to.height, t) * squash;
-    final double cy = lerpDouble(from.center.dy, to.center.dy, lead);
-    return Rect.fromLTRB(left, cy - h / 2, rightEdge, cy + h / 2);
-  }
-
-  static double lerpDouble(double a, double b, double t) => a + (b - a) * t;
-
-  /// Item [i]'s panel opened ([open]) or closed.
-  void _lens(int i, bool open) {
-    if (!mounted) return;
-    final bool still = MediaQuery.disableAnimationsOf(context);
-    if (open) {
-      final Rect? target = _spotOf(i);
-      if (target == null) return;
-      // From wherever it is (or last was); the very first time, in place.
-      _from = _now ?? target;
-      _to = target;
-      _active = i;
-      if (still) {
-        _move.value = 1;
-        _show.value = 1;
-      } else {
-        _move.forward(from: 0);
-        _show.forward();
-      }
-    } else if (_active == i) {
-      _active = null;
-      if (still) {
-        _show.value = 0;
-      } else {
-        _show.reverse();
-      }
-    }
-  }
-
-  Widget _slot(int i, Widget child) => KeyedSubtree(key: _slots[i], child: child);
-
-  @override
-  Widget build(BuildContext context) {
-    final DsColors c = context.dsColors;
-    final bool lock = ref.watch(
-        appLockProvider.select((AppLockState s) => s.config.enabled));
-    const EdgeInsets inset = EdgeInsets.symmetric(horizontal: _phoneInset);
-    final Widget row = IconButtonTheme(
-      // Icon buttons hold their glyph with the same inset as the chips.
-      data: IconButtonThemeData(
-        style: IconButton.styleFrom(
-          padding: const EdgeInsets.all(_phoneInset),
-          minimumSize: const Size(24 + 2 * _phoneInset, 40),
-          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        ),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: <Widget>[
-          // The logo's "DG" mark IS the menu button: the brand stays in
-          // view on every page of a phone.
-          _LogoMenuButton(onPressed: widget.onOpenMenu),
-          // Same size as ever; only on a very narrow phone does it
-          // shrink, so the currency beside it is never cut.
-          Flexible(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: _slot(
-                _period,
-                Padding(
-                  padding: inset,
-                  child: _PeriodChip(
-                      onOpenChanged: (bool o) => _lens(_period, o)),
+  /// Phone layout: menu, period, currency, search, (lock), notifications and
+  /// profile, spread with equal gaps across the bar. Every item carries the
+  /// same small inset around what is drawn ([_phoneInset]), so the gaps you
+  /// see between them are equal too. Light/dark lives in the side menu.
+  Widget _mobile(BuildContext context, DsColors c) {
+    return Consumer(
+      builder: (BuildContext context, WidgetRef ref, Widget? _) {
+        final bool lock = ref.watch(
+            appLockProvider.select((AppLockState s) => s.config.enabled));
+        const EdgeInsets inset =
+            EdgeInsets.symmetric(horizontal: _phoneInset);
+        return IconButtonTheme(
+          // Icon buttons hold their glyph with the same inset as the chips.
+          data: IconButtonThemeData(
+            style: IconButton.styleFrom(
+              padding: const EdgeInsets.all(_phoneInset),
+              minimumSize: const Size(24 + 2 * _phoneInset, 40),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: <Widget>[
+              // The logo's "DG" mark IS the menu button: the brand stays in
+              // view on every page of a phone.
+              _LogoMenuButton(onPressed: onOpenMenu),
+              // Same size as ever; only on a very narrow phone does it
+              // shrink, so the currency beside it is never cut.
+              const Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Padding(padding: inset, child: _PeriodChip()),
                 ),
               ),
-            ),
-          ),
-          _slot(
-            _currency,
-            Padding(
-              padding: inset,
-              child: _CurrencyChip(onTapped: () {
-                _lens(_currency, true);
-                Future<void>.delayed(const Duration(milliseconds: 520),
-                    () => _lens(_currency, false));
-              }),
-            ),
-          ),
-          _slot(
-            _search,
-            PressScale(
-              child: IconButton(
-                onPressed: () async {
-                  _lens(_search, true);
-                  await AppSearchDialog.show(context);
-                  _lens(_search, false);
-                },
-                tooltip: AppLocalizations.of(context).searchHint,
-                icon: Icon(Icons.search_rounded, color: c.brand),
+              const Padding(padding: inset, child: _CurrencyChip()),
+              PressScale(
+                child: IconButton(
+                  onPressed: () => AppSearchDialog.show(context),
+                  tooltip: AppLocalizations.of(context).searchHint,
+                  icon: Icon(Icons.search_rounded, color: c.brand),
+                ),
               ),
-            ),
-          ),
-          // Only when a PIN is set; otherwise no empty slot in the row.
-          if (lock) const _LockNowButton(),
-          _slot(
-            _bell,
-            NotificationsBell(
-              inset: _phoneInset,
-              onOpenChanged: (bool o) => _lens(_bell, o),
-            ),
-          ),
-          _slot(
-            _account,
-            Padding(
-              padding: inset,
-              child: AccountMenuButton(
-                  onOpenChanged: (bool o) => _lens(_account, o)),
-            ),
-          ),
-        ],
-      ),
-    );
-
-    return Stack(
-      key: _host,
-      fit: StackFit.expand,
-      clipBehavior: Clip.none,
-      children: <Widget>[
-        row,
-        AnimatedBuilder(
-          animation: Listenable.merge(<Listenable>[_move, _show]),
-          builder: (BuildContext context, Widget? _) {
-            final double s = _show.value;
-            final Rect? r = _now;
-            // Gone (and nothing drawn or filtered) while no panel is open.
-            if (s == 0 || r == null) return const SizedBox.shrink();
-            return Positioned.fromRect(
-              rect: r,
-              child: IgnorePointer(child: _Lens(size: r.size, show: s)),
-            );
-          },
-        ),
-      ],
-    );
-  }
-}
-
-/// The glass lens: it magnifies what is under it a little, with a thin rim
-/// and a faint sheen from the theme's own colours (no glow). [show] (0–1)
-/// fades it in and out by easing the magnification and the rim together.
-class _Lens extends StatelessWidget {
-  const _Lens({required this.size, required this.show});
-  final Size size;
-  final double show;
-
-  @override
-  Widget build(BuildContext context) {
-    final DsColors c = context.dsColors;
-    return RawMagnifier(
-      size: size,
-      magnificationScale: 1 + 0.14 * show,
-      decoration: const MagnifierDecoration(shape: StadiumBorder()),
-      child: DecoratedBox(
-        decoration: ShapeDecoration(
-          shape: StadiumBorder(
-            side: BorderSide(
-                color: c.textPrimary.withValues(alpha: 0.24 * show)),
-          ),
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: <Color>[
-              c.textPrimary.withValues(alpha: 0.08 * show),
-              c.brand.withValues(alpha: 0.05 * show),
+              // Only when a PIN is set; otherwise no empty slot in the row.
+              if (lock) const _LockNowButton(),
+              const NotificationsBell(inset: _phoneInset),
+              const Padding(padding: inset, child: AccountMenuButton()),
             ],
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }
@@ -722,10 +517,7 @@ class _YearChip extends ConsumerWidget {
 /// Phone: the month and year in one chip ("Oct 2026"); a tap opens one
 /// picker for both, so the bar fits without sliding sideways.
 class _PeriodChip extends ConsumerWidget {
-  const _PeriodChip({this.onOpenChanged});
-
-  /// Told when its picker opens (true) and closes (false).
-  final ValueChanged<bool>? onOpenChanged;
+  const _PeriodChip();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -738,17 +530,13 @@ class _PeriodChip extends ConsumerWidget {
       type: MaterialType.transparency,
       child: InkWell(
       borderRadius: DsRadius.brMd,
-      onTap: () async {
-        onOpenChanged?.call(true);
-        await showModalBottomSheet<void>(
-          context: context,
-          backgroundColor: context.dsColors.bgElevated,
-          shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
-          builder: (BuildContext ctx) => const _PeriodPicker(),
-        );
-        onOpenChanged?.call(false);
-      },
+      onTap: () => showModalBottomSheet<void>(
+        context: context,
+        backgroundColor: context.dsColors.bgElevated,
+        shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+        builder: (BuildContext ctx) => const _PeriodPicker(),
+      ),
       child: _ChipBox(
         icon: Icons.event_note_outlined,
         label: '${MonthNames.full(lang: lang)[m - 1]} $year',
@@ -889,10 +677,7 @@ class _MonthCell extends StatelessWidget {
 /// it hides records kept in the old currency from totals, so the switch lives
 /// in Settings (with a confirmation); tapping here opens Settings.
 class _CurrencyChip extends ConsumerWidget {
-  const _CurrencyChip({this.onTapped});
-
-  /// Told when it is tapped (just before Settings opens).
-  final VoidCallback? onTapped;
+  const _CurrencyChip();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -910,10 +695,7 @@ class _CurrencyChip extends ConsumerWidget {
         type: MaterialType.transparency,
         child: InkWell(
         borderRadius: DsRadius.brMd,
-        onTap: () {
-          onTapped?.call();
-          context.go('/settings');
-        },
+        onTap: () => context.go('/settings'),
         // Ink (not a plain box) so the tap ripple shows over the fill.
         child: Ink(
           padding: const EdgeInsets.symmetric(
