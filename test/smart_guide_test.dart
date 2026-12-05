@@ -229,8 +229,12 @@ void main() {
         (WidgetTester tester) async {
       SharedPreferences.setMockInitialValues(<String, Object>{});
       await _pumpApp(tester, newUser: true);
-      expect(_card, findsNothing); // not at once: the page settles first
-      await tester.pump(SmartGuideLayer.autoStartDelay);
+      // The saved flag and the records arrive, then the page settles first.
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(_card, findsNothing);
+      await tester.pump(
+          SmartGuideLayer.autoStartDelay + const Duration(milliseconds: 100));
       await tester.pumpAndSettle();
       expect(_card, findsOneWidget);
       expect(find.text('Welcome to SmartBudget'), findsOneWidget);
