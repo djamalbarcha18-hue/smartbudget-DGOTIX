@@ -546,7 +546,7 @@ class _GuideCard extends ConsumerWidget {
                     ),
                     child: Text(
                       // Digits read left to right in every language.
-                      '⁦${index + 1}/$total⁩',
+                      '\u2066${index + 1}/$total\u2069',
                       key: const ValueKey<String>('smart-guide-progress'),
                       style: t.labelMedium?.copyWith(
                           color: c.brand, fontWeight: FontWeight.w700),

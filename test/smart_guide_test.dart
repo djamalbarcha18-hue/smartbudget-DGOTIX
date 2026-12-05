@@ -348,7 +348,7 @@ void main() {
 
 final Finder _card = find.byKey(const ValueKey<String>('smart-guide-card'));
 final Finder _next = find.byKey(const ValueKey<String>('smart-guide-next'));
-Finder _progress(String p) => find.text('⁦$p⁩');
+Finder _progress(String p) => find.text('\u2066$p\u2069');
 
 ProviderContainer _container(WidgetTester tester) =>
     ProviderScope.containerOf(tester.element(find.byType(SmartGuideLayer)));
