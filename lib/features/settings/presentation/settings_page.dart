@@ -64,6 +64,7 @@ import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
 import 'package:smartbudget/features/billing/presentation/upgrade_prompt.dart';
 import 'package:smartbudget/features/privacy/presentation/privacy_section.dart';
 import 'package:smartbudget/design_system/notifications/app_notify.dart';
+import 'package:smartbudget/features/smart_guide/application/smart_guide_controller.dart';
 
 /// Settings — appearance (theme), language, base currency, and About.
 ///
@@ -354,6 +355,32 @@ class SettingsPage extends ConsumerWidget {
                 icon: Icons.manage_accounts_outlined,
                 title: l.settingsAccount,
                 child: const DeleteAccountSection(),
+              ),
+              const SizedBox(height: DsSpacing.lg),
+
+              // The guided tour (SmartGuide): run it again at any time.
+              _SettingsSection(
+                icon: Icons.explore_outlined,
+                title: l.sgTourSettingsTitle,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(l.sgTourSettingsHint,
+                        style: Theme.of(context)
+                            .textTheme
+                            .bodySmall
+                            ?.copyWith(color: context.dsColors.textMuted)),
+                    const SizedBox(height: DsSpacing.md),
+                    DsButton(
+                      key: const ValueKey<String>('smart-guide-replay'),
+                      label: l.sgTourReplay,
+                      icon: Icons.play_circle_outline_rounded,
+                      variant: DsButtonVariant.secondary,
+                      onPressed: () =>
+                          ref.read(smartGuideProvider.notifier).start(),
+                    ),
+                  ],
+                ),
               ),
               const SizedBox(height: DsSpacing.lg),
 

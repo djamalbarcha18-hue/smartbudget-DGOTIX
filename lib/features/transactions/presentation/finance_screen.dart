@@ -11,6 +11,8 @@ import 'package:smartbudget/features/transactions/presentation/transaction_edito
 import 'package:smartbudget/features/transactions/presentation/transactions_list.dart';
 import 'package:smartbudget/features/quick_entry/presentation/quick_entry_sheet.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/features/smart_guide/domain/smart_guide.dart';
+import 'package:smartbudget/features/smart_guide/presentation/smart_guide_target.dart';
 
 /// Shared screen for Transactions / Income / Expenses: a title, quick-add
 /// action(s) appropriate to [type], and the searchable list below.
@@ -34,27 +36,33 @@ class FinanceScreen extends StatelessWidget {
           onPressed: () => QuickEntrySheet.show(context),
         ),
       if (type == null || type == TransactionType.income)
-        DsButton(
-          label: l.addIncome,
-          icon: Icons.south_west_rounded,
-          variant: type == null
-              ? DsButtonVariant.secondary
-              : DsButtonVariant.primary,
-          onPressed: () => TransactionEditorSheet.show(
-            context,
-            type: TransactionType.income,
+        SmartGuideTarget(
+          anchor: GuideAnchor.addIncome,
+          child: DsButton(
+            label: l.addIncome,
+            icon: Icons.south_west_rounded,
+            variant: type == null
+                ? DsButtonVariant.secondary
+                : DsButtonVariant.primary,
+            onPressed: () => TransactionEditorSheet.show(
+              context,
+              type: TransactionType.income,
+            ),
           ),
         ),
       if (type == null || type == TransactionType.expense)
-        DsButton(
-          label: l.addExpense,
-          icon: Icons.north_east_rounded,
-          variant: type == null
-              ? DsButtonVariant.secondary
-              : DsButtonVariant.primary,
-          onPressed: () => TransactionEditorSheet.show(
-            context,
-            type: TransactionType.expense,
+        SmartGuideTarget(
+          anchor: GuideAnchor.addExpense,
+          child: DsButton(
+            label: l.addExpense,
+            icon: Icons.north_east_rounded,
+            variant: type == null
+                ? DsButtonVariant.secondary
+                : DsButtonVariant.primary,
+            onPressed: () => TransactionEditorSheet.show(
+              context,
+              type: TransactionType.expense,
+            ),
           ),
         ),
       if (type == null || type == TransactionType.expense)

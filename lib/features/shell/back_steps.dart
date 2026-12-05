@@ -29,6 +29,11 @@ class BackSteps extends StatefulWidget {
   /// Leaves the app; tests pass their own.
   final VoidCallback? onExit;
 
+  /// Something on screen that takes the back button first while it is up
+  /// (the guided tour: back goes to its previous step). Returns true when it
+  /// handled the press.
+  static bool Function()? interceptor;
+
   @override
   State<BackSteps> createState() => _BackStepsState();
 }
@@ -55,6 +60,7 @@ class _BackStepsState extends State<BackSteps> {
   }
 
   void _back() {
+    if (BackSteps.interceptor?.call() ?? false) return;
     // The menu (a drawer) open over the page: close it, nothing more.
     if (ModalRoute.of(context)?.willHandlePopInternally ?? false) {
       Navigator.of(context).pop();

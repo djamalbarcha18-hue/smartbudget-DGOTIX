@@ -30,6 +30,8 @@ import 'package:smartbudget/features/shell/menu_hint.dart';
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
+import 'package:smartbudget/features/smart_guide/domain/smart_guide.dart';
+import 'package:smartbudget/features/smart_guide/presentation/smart_guide_target.dart';
 
 /// Top application bar: menu (mobile) + search + actions (language, theme,
 /// notifications, profile). Purely presentational in P1 — no fabricated data.
@@ -218,7 +220,10 @@ class AppTopBar extends StatelessWidget {
           const SizedBox(width: DsSpacing.xs),
           const _YearChip(),
           const SizedBox(width: DsSpacing.xs),
-          const _CurrencyChip(),
+          const SmartGuideTarget(
+            anchor: GuideAnchor.currencyChip,
+            child: _CurrencyChip(),
+          ),
           const SizedBox(width: DsSpacing.xs),
           if (!isMobile) const LanguageToggleButton(),
           const _LockNowButton(),
@@ -257,7 +262,10 @@ class AppTopBar extends StatelessWidget {
             children: <Widget>[
               // The logo's "DG" mark IS the menu button: the brand stays in
               // view on every page of a phone.
-              _LogoMenuButton(onPressed: onOpenMenu),
+              SmartGuideTarget(
+                anchor: GuideAnchor.navMenu,
+                child: _LogoMenuButton(onPressed: onOpenMenu),
+              ),
               // Same size as ever; only on a very narrow phone does it
               // shrink, so the currency beside it is never cut.
               const Flexible(
@@ -266,7 +274,10 @@ class AppTopBar extends StatelessWidget {
                   child: Padding(padding: inset, child: _PeriodChip()),
                 ),
               ),
-              const Padding(padding: inset, child: _CurrencyChip()),
+              const SmartGuideTarget(
+                anchor: GuideAnchor.currencyChip,
+                child: Padding(padding: inset, child: _CurrencyChip()),
+              ),
               PressScale(
                 child: Builder(
                   builder: (BuildContext b) => IconButton(

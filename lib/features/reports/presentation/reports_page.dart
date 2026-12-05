@@ -25,6 +25,8 @@ import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
 import 'package:smartbudget/features/billing/presentation/upgrade_prompt.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
 import 'package:smartbudget/core/l10n/month_names.dart';
+import 'package:smartbudget/features/smart_guide/domain/smart_guide.dart';
+import 'package:smartbudget/features/smart_guide/presentation/smart_guide_target.dart';
 
 class ReportsPage extends ConsumerWidget {
   const ReportsPage({super.key});
@@ -49,7 +51,10 @@ class ReportsPage extends ConsumerWidget {
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(DsSpacing.pageGutter),
-      child: Column(
+      // The guided tour lights up the top of the page (title and controls).
+      child: SmartGuideTarget(
+        anchor: GuideAnchor.reportsBody,
+        child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           // Named as in the menu, so the page is recognised.
@@ -190,6 +195,7 @@ class ReportsPage extends ConsumerWidget {
           ),
           ],
         ],
+      ),
       ),
     );
   }

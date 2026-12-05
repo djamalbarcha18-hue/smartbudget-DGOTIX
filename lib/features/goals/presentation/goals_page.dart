@@ -26,6 +26,8 @@ import 'package:smartbudget/features/portfolio/application/portfolio_controller.
 import 'package:smartbudget/features/share/presentation/share_app_sheet.dart';
 import 'package:smartbudget/features/sync/presentation/page_skeleton.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/features/smart_guide/domain/smart_guide.dart';
+import 'package:smartbudget/features/smart_guide/presentation/smart_guide_target.dart';
 
 class GoalsPage extends ConsumerWidget {
   const GoalsPage({super.key});
@@ -40,10 +42,13 @@ class GoalsPage extends ConsumerWidget {
     final String? focusGoalId =
         (focus != null && focus.route == '/goals') ? focus.key : null;
 
-    final Widget addBtn = DsButton(
-      label: l.addGoal,
-      icon: Icons.add_rounded,
-      onPressed: () => GoalEditorSheet.show(context),
+    final Widget addBtn = SmartGuideTarget(
+      anchor: GuideAnchor.addGoal,
+      child: DsButton(
+        label: l.addGoal,
+        icon: Icons.add_rounded,
+        onPressed: () => GoalEditorSheet.show(context),
+      ),
     );
 
     return Padding(
