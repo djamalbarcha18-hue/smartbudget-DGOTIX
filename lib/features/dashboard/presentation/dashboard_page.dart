@@ -52,6 +52,8 @@ import 'package:smartbudget/design_system/components/ds_skeleton.dart';
 import 'package:smartbudget/features/sync/application/data_loading.dart';
 import 'package:smartbudget/features/sync/presentation/page_skeleton.dart';
 import 'package:smartbudget/features/subscriptions/presentation/subscription_due.dart';
+import 'package:smartbudget/features/smart_guide/domain/smart_guide.dart';
+import 'package:smartbudget/features/smart_guide/presentation/smart_guide_target.dart';
 
 /// Live dashboard: KPIs and breakdowns computed from the user's transactions
 /// via [FinanceCalculator] (the SmartBudget rules). With no data, tiles show a
@@ -159,11 +161,14 @@ class DashboardPage extends ConsumerWidget {
         children: <Widget>[
           // Nothing recorded and the welcome card is up: the card carries
           // the one button that matters, so the header keeps to the greeting.
-          _Header(
-              hello: hello,
-              name: firstNameOf(name),
-              scope: scope,
-              quiet: nothingYet && ref.watch(welcomeVisibleProvider)),
+          SmartGuideTarget(
+            anchor: GuideAnchor.dashboardHeader,
+            child: _Header(
+                hello: hello,
+                name: firstNameOf(name),
+                scope: scope,
+                quiet: nothingYet && ref.watch(welcomeVisibleProvider)),
+          ),
           const SizedBox(height: DsSpacing.xl),
           const WelcomeCard(),
           const SadaqahHomeCard(),
@@ -180,7 +185,10 @@ class DashboardPage extends ConsumerWidget {
           ] else if (nothingYet) ...<Widget>[
           const MetalsHomeCard(),
           ] else ...<Widget>[
-          KpiGrid(children: kpis),
+          SmartGuideTarget(
+            anchor: GuideAnchor.dashboardKpis,
+            child: KpiGrid(children: kpis),
+          ),
           const SizedBox(height: gap),
           // Gold and silver today, and the metals kept as savings (apart
           // from the money in the wallets); a tap opens all four metals.

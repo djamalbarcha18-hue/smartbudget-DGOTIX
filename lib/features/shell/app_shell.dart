@@ -16,6 +16,9 @@ import 'package:smartbudget/features/shell/nav_seen.dart';
 import 'package:smartbudget/features/shell/nav_sidebar.dart';
 import 'package:smartbudget/features/quick_entry/presentation/shared_text_listener.dart';
 import 'package:smartbudget/features/reminders/presentation/reminder_section.dart';
+import 'package:smartbudget/features/smart_guide/presentation/smart_guide_layer.dart';
+import 'package:smartbudget/features/smart_guide/domain/smart_guide.dart';
+import 'package:smartbudget/features/smart_guide/presentation/smart_guide_target.dart';
 
 /// Responsive application shell: a floating glass sidebar on desktop/tablet,
 /// a drawer on mobile, a floating glass top bar and a compact footer — all
@@ -67,6 +70,9 @@ class AppShell extends StatelessWidget {
               children: <Widget>[
                 const Positioned.fill(child: DsBackdrop()),
                 BackdropGroup(child: scaffold),
+                // The guided tour (SmartGuide), over the menu and the page;
+                // nothing at all while no tour runs.
+                Positioned.fill(child: SmartGuideLayer(route: route)),
               ],
             )),
           ),
@@ -103,13 +109,17 @@ class AppShell extends StatelessWidget {
           children: <Widget>[
             Padding(
               padding: EdgeInsets.all(inset),
-              child: NavSidebar(
-                currentRoute: route,
-                onSelect: go,
-                floating: true,
-                // A collapsed icon-rail for tablet is a future enhancement;
-                // for now the full sidebar is shown on every non-mobile width.
-                width: 256,
+              child: SmartGuideTarget(
+                anchor: GuideAnchor.navMenu,
+                child: NavSidebar(
+                  currentRoute: route,
+                  onSelect: go,
+                  floating: true,
+                  // A collapsed icon-rail for tablet is a future enhancement;
+                  // for now the full sidebar is shown on every non-mobile
+                  // width.
+                  width: 256,
+                ),
               ),
             ),
             Expanded(child: content),

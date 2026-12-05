@@ -31,6 +31,8 @@ import 'package:smartbudget/core/l10n/app_lang_context.dart';
 import 'package:smartbudget/design_system/components/ds_skeleton.dart';
 import 'package:smartbudget/features/sync/application/data_loading.dart';
 import 'package:smartbudget/features/sync/presentation/page_skeleton.dart';
+import 'package:smartbudget/features/smart_guide/domain/smart_guide.dart';
+import 'package:smartbudget/features/smart_guide/presentation/smart_guide_target.dart';
 
 /// Monthly Budget: one screen with year + month selectors — not 12 pages.
 class MonthlyBudgetPage extends ConsumerWidget {
@@ -67,7 +69,10 @@ class MonthlyBudgetPage extends ConsumerWidget {
           const SizedBox(height: DsSpacing.xxl),
           const SalarySplitCard(),
           const SizedBox(height: DsSpacing.lg),
-          const _BudgetSection(),
+          const SmartGuideTarget(
+            anchor: GuideAnchor.budgetSection,
+            child: _BudgetSection(),
+          ),
           const SizedBox(height: DsSpacing.xxl),
           Text(l.monthTransactions,
               style: Theme.of(context).textTheme.titleMedium),
