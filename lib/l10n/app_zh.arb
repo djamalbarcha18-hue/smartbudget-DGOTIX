@@ -892,6 +892,7 @@
   "brandAnalytics": "DGOTIX Analytics",
   "brandAi": "DGOTIX AI",
   "reportExportPdf": "导出 PDF",
+  "reportPdfReady": "PDF 已就绪",
   "reportGeneratedOn": "生成于 {date}",
   "reportPdfFailed": "无法生成 PDF。请检查网络后重试。",
   "sectionMonthlyComparison": "月度对比",

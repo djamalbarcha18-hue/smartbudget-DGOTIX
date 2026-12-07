@@ -892,6 +892,7 @@
   "brandAnalytics": "DGOTIX Analytics",
   "brandAi": "DGOTIX AI",
   "reportExportPdf": "Eksport PDF",
+  "reportPdfReady": "PDF sedia",
   "reportGeneratedOn": "Dijana {date}",
   "reportPdfFailed": "Tidak dapat menjana PDF. Semak sambungan anda dan cuba lagi.",
   "sectionMonthlyComparison": "Perbandingan bulanan",

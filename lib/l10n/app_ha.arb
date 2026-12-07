@@ -892,6 +892,7 @@
   "brandAnalytics": "DGOTIX Analytics",
   "brandAi": "DGOTIX AI",
   "reportExportPdf": "Fitar da PDF",
+  "reportPdfReady": "PDF ya shirya",
   "reportGeneratedOn": "An ƙirƙira {date}",
   "reportPdfFailed": "Ba a iya ƙirƙirar PDF ba. Duba haɗin intanet ɗinka ka sake gwadawa.",
   "sectionMonthlyComparison": "Kwatancen kowane wata",

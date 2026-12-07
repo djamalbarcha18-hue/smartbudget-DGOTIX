@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -25,6 +26,7 @@ import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
 import 'package:smartbudget/features/billing/presentation/upgrade_prompt.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
 import 'package:smartbudget/design_system/notifications/app_notify.dart';
+import 'package:smartbudget/features/reports/presentation/pdf_export_pill.dart';
 
 /// Exports the current report as a branded DGOTIX PDF (print / save-as-PDF).
 class ExportPdfButton extends ConsumerStatefulWidget {
@@ -35,7 +37,8 @@ class ExportPdfButton extends ConsumerStatefulWidget {
 }
 
 class _ExportPdfButtonState extends ConsumerState<ExportPdfButton> {
-  bool _busy = false;
+  /// Decided in [_prepare], before the animation starts.
+  bool _insightThisTime = false;
 
   /// Whether to ask the assistant to write the commentary. Off by default:
   /// it spends one of the account's AI requests, so it is the reader's
@@ -53,21 +56,15 @@ class _ExportPdfButtonState extends ConsumerState<ExportPdfButton> {
         ref.watch(featureGateProvider(Feature.advancedReports)).allowed &&
         ref.watch(featureGateProvider(Feature.dgotixAi)).allowed;
 
-    final Widget button = TextButton.icon(
-      onPressed: _busy
-          ? null
-          : full
-              ? _export
-              : () => PlanLimits.allow(context, Feature.reportPdf),
-      icon: _busy
-          ? const SizedBox(
-              width: 14,
-              height: 14,
-              child: CircularProgressIndicator(strokeWidth: 2))
-          : Icon(
-              full ? Icons.picture_as_pdf_outlined : Icons.lock_outline_rounded,
-              size: 16),
-      label: Text(l.reportExportPdf),
+    final int year = ref.watch(reportFiguresProvider).range.year;
+    final Widget button = PdfExportPill(
+      label: l.reportExportPdf,
+      doneLabel: l.reportPdfReady,
+      fileName: 'DGOTIX-Analytics-$year.pdf',
+      locked: !full,
+      onLockedTap: () => PlanLimits.allow(context, Feature.reportPdf),
+      onBeforeStart: _prepare,
+      onExport: _export,
     );
 
     if (!canWrite) return button;
@@ -78,7 +75,7 @@ class _ExportPdfButtonState extends ConsumerState<ExportPdfButton> {
         SwitchListTile.adaptive(
           value: _withInsight,
           onChanged:
-              _busy ? null : (bool v) => setState(() => _withInsight = v),
+              (bool v) => setState(() => _withInsight = v),
           dense: true,
           contentPadding: EdgeInsets.zero,
           title: Text(l.reportWithInsight,
@@ -91,7 +88,15 @@ class _ExportPdfButtonState extends ConsumerState<ExportPdfButton> {
     );
   }
 
-  Future<void> _export() async {
+  /// Asked before the animation starts, so the consent dialog never sits
+  /// on top of a running progress bar. Declined: the report is made
+  /// without the commentary.
+  Future<bool> _prepare() async {
+    _insightThisTime = _withInsight && await AiConsent.ensure(context, ref);
+    return mounted;
+  }
+
+  Future<void> _export(ValueChanged<double> progress) async {
     final String failed = AppLocalizations.of(context).reportPdfFailed;
     final String noInsight = AppLocalizations.of(context).reportInsightFailed;
     final AppLang ui = appLangOf(context);
@@ -102,13 +107,8 @@ class _ExportPdfButtonState extends ConsumerState<ExportPdfButton> {
         ? AppLocalizations.of(context)
         : lookupAppLocalizations(const Locale('en'));
 
-    // The commentary is written by DGOTIX AI: asked once before anything is
-    // sent. Declined: the report is made without it.
-    final bool withInsight =
-        _withInsight && await AiConsent.ensure(context, ref);
-    if (!mounted) return;
+    final bool withInsight = _insightThisTime;
 
-    setState(() => _busy = true);
     try {
       final ReportFigures f = ref.read(reportFiguresProvider);
       final int year = f.range.year;
@@ -137,6 +137,8 @@ class _ExportPdfButtonState extends ConsumerState<ExportPdfButton> {
         }
       }
 
+      progress(withInsight ? 0.55 : 0.25);
+
       final ReportPdfData data = ReportDocument.build(
         figures: f,
         l: l,
@@ -157,16 +159,23 @@ class _ExportPdfButtonState extends ConsumerState<ExportPdfButton> {
       final List<pw.Font> fallback = <pw.Font>[
         for (final String path in faces.fallback) await face(path),
       ];
+      progress(0.7);
       final Uint8List bytes = await ReportPdfBuilder.build(data,
           base: base, bold: bold, fallback: fallback);
-      await Printing.layoutPdf(
+      progress(1);
+      // The file is ready: the pill finishes its "done" animation while the
+      // system print / save sheet opens (that sheet stays open as long as
+      // the reader wants, so it is not waited on).
+      unawaited(Printing.layoutPdf(
         name: 'DGOTIX-Analytics-$year.pdf',
         onLayout: (PdfPageFormat format) async => bytes,
-      );
+      ).catchError((Object _) {
+        AppNotify.error(failed);
+        return false;
+      }));
     } catch (_) {
       AppNotify.error(failed);
-    } finally {
-      if (mounted) setState(() => _busy = false);
+      rethrow; // the pill shows its error state
     }
   }
 }

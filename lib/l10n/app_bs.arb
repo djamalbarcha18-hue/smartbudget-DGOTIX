@@ -892,6 +892,7 @@
   "brandAnalytics": "DGOTIX Analytics",
   "brandAi": "DGOTIX AI",
   "reportExportPdf": "Izvezi PDF",
+  "reportPdfReady": "PDF spreman",
   "reportGeneratedOn": "Napravljeno {date}",
   "reportPdfFailed": "PDF nije moguće napraviti. Provjeri vezu i pokušaj ponovo.",
   "sectionMonthlyComparison": "Mjesečno poređenje",

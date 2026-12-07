@@ -892,6 +892,7 @@
   "brandAnalytics": "DGOTIX Analytics",
   "brandAi": "DGOTIX AI",
   "reportExportPdf": "PDF olarak aktar",
+  "reportPdfReady": "PDF hazır",
   "reportGeneratedOn": "Oluşturulma: {date}",
   "reportPdfFailed": "PDF oluşturulamadı. Bağlantını kontrol edip tekrar dene.",
   "sectionMonthlyComparison": "Aylık karşılaştırma",

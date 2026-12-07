@@ -892,6 +892,7 @@
   "brandAnalytics": "DGOTIX Analytics",
   "brandAi": "DGOTIX AI",
   "reportExportPdf": "PDF ایکسپورٹ کریں",
+  "reportPdfReady": "PDF تیار ہے",
   "reportGeneratedOn": "تیار کردہ {date}",
   "reportPdfFailed": "PDF تیار نہیں ہو سکی۔ کنکشن چیک کر کے دوبارہ کوشش کریں۔",
   "sectionMonthlyComparison": "ماہانہ موازنہ",
