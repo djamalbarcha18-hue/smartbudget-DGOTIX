@@ -100,8 +100,8 @@ abstract final class ReportDocument {
             ],
       trendHeight: switch (period) {
         ReportPeriod.monthly => 70,
-        ReportPeriod.quarterly => 80,
-        ReportPeriod.halfYearly => 90,
+        ReportPeriod.quarterly => 62,
+        ReportPeriod.halfYearly => 70,
         ReportPeriod.yearly => 100,
       },
       trendLegend: <String>[

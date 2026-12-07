@@ -566,7 +566,7 @@ abstract final class ReportPdfBuilder {
           _headerRow(d.monthsHeaders, flex: flex),
         for (int i = 0; i < d.months.length; i++)
           pw.Container(
-            padding: const pw.EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+            padding: const pw.EdgeInsets.symmetric(vertical: 3, horizontal: 4),
             color: i.isOdd ? _zebra : null,
             child: pw.Row(
               children: <pw.Widget>[
@@ -632,7 +632,7 @@ abstract final class ReportPdfBuilder {
   static pw.Widget _comparisonRow(ReportComparisonRow r, {required bool last}) {
     final PdfColor tone = r.up == null ? _muted : (r.up! ? _up : _down);
     return pw.Container(
-      padding: const pw.EdgeInsets.symmetric(vertical: 5),
+      padding: const pw.EdgeInsets.symmetric(vertical: 4),
       decoration: last
           ? null
           : const pw.BoxDecoration(
@@ -1127,7 +1127,7 @@ abstract final class ReportPdfBuilder {
       else
         for (final ReportRow r in rows)
           pw.Container(
-            padding: const pw.EdgeInsets.symmetric(vertical: 5),
+            padding: const pw.EdgeInsets.symmetric(vertical: 4),
             decoration: const pw.BoxDecoration(
               border: pw.Border(bottom: pw.BorderSide(color: _line)),
             ),
