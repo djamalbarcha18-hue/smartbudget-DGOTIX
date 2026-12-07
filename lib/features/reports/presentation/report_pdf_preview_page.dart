@@ -1,23 +1,21 @@
 import 'dart:async';
 import 'dart:typed_data';
-import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
-import 'package:printing/printing.dart';
 
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/features/backup/data/file_io.dart';
+import 'package:smartbudget/features/reports/data/pdf_pages/pdf_pages.dart';
 import 'package:smartbudget/features/share/data/native_share.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
 /// The exported report, shown inside the app right after the export
 /// animation: read it first, then download or share it from the top bar.
 ///
-/// The pages are drawn on the device (Android / iOS). On the web they are
-/// not: drawing a PDF there needs pdf.js from an outside site, which the
-/// app's security policy blocks — so the web shows a "ready" card with the
-/// same two buttons. The same card shows if drawing fails or stalls.
+/// The pages are drawn on the device (Android / iOS) or by pdf.js bundled
+/// on the site (web). If drawing fails or shows nothing in time, a "ready"
+/// card with the same two buttons shows instead — never an endless spinner.
 class ReportPdfPreviewPage extends StatefulWidget {
   const ReportPdfPreviewPage({
     super.key,
@@ -41,20 +39,19 @@ class ReportPdfPreviewPage extends StatefulWidget {
 }
 
 class _ReportPdfPreviewPageState extends State<ReportPdfPreviewPage> {
-  /// Pages drawn so far, by page index.
-  final Map<int, ui.Image> _pages = <int, ui.Image>{};
-  int _next = 0;
+  /// Pages drawn so far, in order (PNG).
+  final List<Uint8List> _pages = <Uint8List>[];
 
   /// True: show the "ready" card instead of the pages.
-  bool _fallback = kIsWeb;
+  bool _fallback = false;
 
-  StreamSubscription<PdfRaster>? _sub;
+  StreamSubscription<Uint8List>? _sub;
   Timer? _watchdog;
 
   @override
   void initState() {
     super.initState();
-    if (!_fallback) _render();
+    _render();
   }
 
   void _giveUp() {
@@ -64,30 +61,23 @@ class _ReportPdfPreviewPageState extends State<ReportPdfPreviewPage> {
 
   void _render() {
     // Nothing on screen after a while: show the card, never an endless
-    // spinner.
-    _watchdog = Timer(const Duration(seconds: 10), () {
+    // spinner. The web loads pdf.js the first time, so it gets longer.
+    _watchdog = Timer(Duration(seconds: kIsWeb ? 25 : 10), () {
       if (_pages.isEmpty) {
         _sub?.cancel();
         _giveUp();
       }
     });
     try {
-      // A copy: the bytes stay intact for download and share.
-      _sub = Printing.raster(Uint8List.fromList(widget.bytes), dpi: 144)
-          .listen(
-        (PdfRaster r) async {
-          final int i = _next++;
-          final ui.Image img = await r.toImage();
-          if (!mounted) {
-            img.dispose();
-            return;
-          }
+      _sub = pdfPagesPng(widget.bytes).listen(
+        (Uint8List png) {
+          if (!mounted) return;
           _watchdog?.cancel();
-          setState(() => _pages[i] = img);
+          setState(() => _pages.add(png));
         },
         onError: (Object _) => _giveUp(),
         onDone: () {
-          if (_next == 0) _giveUp();
+          if (_pages.isEmpty) _giveUp();
         },
         cancelOnError: true,
       );
@@ -100,9 +90,6 @@ class _ReportPdfPreviewPageState extends State<ReportPdfPreviewPage> {
   void dispose() {
     _watchdog?.cancel();
     _sub?.cancel();
-    for (final ui.Image img in _pages.values) {
-      img.dispose();
-    }
     super.dispose();
   }
 
@@ -159,38 +146,34 @@ class _ReportPdfPreviewPageState extends State<ReportPdfPreviewPage> {
   }
 
   Widget _pageList(DsColors c) {
-    final List<int> order = _pages.keys.toList()..sort();
     return ListView.separated(
       padding: const EdgeInsets.all(16),
-      itemCount: order.length,
+      itemCount: _pages.length,
       separatorBuilder: (_, __) => const SizedBox(height: 16),
-      itemBuilder: (_, int k) {
-        final ui.Image img = _pages[order[k]]!;
-        return Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 720),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(6),
-                boxShadow: <BoxShadow>[
-                  BoxShadow(
-                      color: c.shadow,
-                      blurRadius: 12,
-                      offset: const Offset(0, 4)),
-                ],
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(6),
-                child: AspectRatio(
-                  aspectRatio: img.width / img.height,
-                  child: RawImage(image: img, fit: BoxFit.contain),
-                ),
+      itemBuilder: (_, int i) => Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 720),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(6),
+              boxShadow: <BoxShadow>[
+                BoxShadow(
+                    color: c.shadow, blurRadius: 12, offset: const Offset(0, 4)),
+              ],
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(6),
+              child: Image.memory(
+                _pages[i],
+                fit: BoxFit.fitWidth,
+                gaplessPlayback: true,
+                filterQuality: FilterQuality.medium,
               ),
             ),
           ),
-        );
-      },
+        ),
+      ),
     );
   }
 
@@ -212,8 +195,8 @@ class _ReportPdfPreviewPageState extends State<ReportPdfPreviewPage> {
                   color: c.income.withValues(alpha: 0.12),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(Icons.picture_as_pdf_rounded,
-                    size: 42, color: c.income),
+                alignment: Alignment.center,
+                child: const _PdfSheetIcon(),
               ),
               const SizedBox(height: 16),
               Text(l.reportReadyHint,
@@ -243,6 +226,8 @@ class _ReportPdfPreviewPageState extends State<ReportPdfPreviewPage> {
                 width: double.infinity,
                 child: OutlinedButton.icon(
                   style: OutlinedButton.styleFrom(
+                    foregroundColor: c.textPrimary,
+                    side: BorderSide(color: c.borderStrong),
                     padding: const EdgeInsets.symmetric(vertical: 14),
                   ),
                   icon: const Icon(Icons.share_outlined),
@@ -253,6 +238,67 @@ class _ReportPdfPreviewPageState extends State<ReportPdfPreviewPage> {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// A drawn PDF sheet (no icon font: an icon missing from a cached font
+/// would leave an empty circle).
+class _PdfSheetIcon extends StatelessWidget {
+  const _PdfSheetIcon();
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 36,
+      height: 46,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: <Widget>[
+          Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(5),
+              border: Border.all(color: Colors.black12),
+              boxShadow: const <BoxShadow>[
+                BoxShadow(color: Colors.black12, blurRadius: 4),
+              ],
+            ),
+            padding: const EdgeInsets.fromLTRB(6, 8, 6, 0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: List<Widget>.generate(
+                4,
+                (int i) => Container(
+                  margin: const EdgeInsets.only(bottom: 4),
+                  height: 3,
+                  width: i == 3 ? 12 : 22,
+                  color: Colors.black12,
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            left: -6,
+            bottom: 5,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+              decoration: BoxDecoration(
+                color: const Color(0xFFE5383B),
+                borderRadius: BorderRadius.circular(3),
+              ),
+              child: const Text(
+                'PDF',
+                textDirection: TextDirection.ltr,
+                style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w800),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
