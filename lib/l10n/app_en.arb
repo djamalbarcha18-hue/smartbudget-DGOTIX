@@ -1047,7 +1047,7 @@
   "reportColSavedSoFar": "Saved so far",
   "reportBestMonth": "Best savings month: {month} — {amount} saved",
   "@reportBestMonth": { "placeholders": { "month": { "type": "String" }, "amount": { "type": "String" } } },
-  "reportOtherCategories": "Other categories",
+  "reportOtherCategories": "Remaining categories",
   "reportGeneratedOn": "Generated {date}",
   "@reportGeneratedOn": { "placeholders": { "date": { "type": "String" } } },
   "reportPdfFailed": "Couldn't generate the PDF. Check your connection and try again.",

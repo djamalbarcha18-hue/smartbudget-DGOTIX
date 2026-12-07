@@ -285,7 +285,7 @@ void main() {
             _t(2026, 1, 1000, TransactionType.expense, 'التعليم'),
           ]));
       expect(d.top.length, 4);
-      expect(d.top.last.label, 'Other categories');
+      expect(d.top.last.label, 'Remaining categories');
       expect(d.top.last.value, contains('4,000'));
       expect(d.showExpenseTable, isFalse,
           reason: 'the bars already carry every amount');
@@ -400,6 +400,31 @@ void main() {
       final ReportPdfData d = _doc(AppLang.en,
           figures: _figures(period: ReportPeriod.yearly));
       expect(d.panels, isEmpty);
+    });
+  });
+
+  group('income sources', () {
+    final List<Transaction> manySources = <Transaction>[
+      ..._txns,
+      _t(2026, 1, 9000, TransactionType.income, 'source a'),
+      _t(2026, 1, 8000, TransactionType.income, 'source b'),
+      _t(2026, 1, 7000, TransactionType.income, 'source c'),
+    ];
+
+    test('a short report keeps the largest three and sums the rest', () {
+      final ReportPdfData d =
+          _doc(AppLang.en, figures: _figures(transactions: manySources));
+      expect(d.income.length, 4);
+      expect(d.income.last.label, 'Remaining categories');
+      // 8,000 + 7,000 = 15,000 for the two smallest sources.
+      expect(d.income.last.value, contains('15,000'));
+    });
+
+    test('the year lists every source', () {
+      final ReportPdfData d = _doc(AppLang.en,
+          figures: _figures(
+              period: ReportPeriod.yearly, transactions: manySources));
+      expect(d.income.length, 5);
     });
   });
 

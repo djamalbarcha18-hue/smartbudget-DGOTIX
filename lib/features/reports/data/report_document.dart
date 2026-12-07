@@ -135,7 +135,11 @@ abstract final class ReportDocument {
       goalsTitle: yearly ? l.sectionGoals : null,
       goals: yearly ? _goals(figures.goals, money) : const <ReportGoalRow>[],
       incomeTitle: l.reportIncomeByCategory,
-      income: _rows(figures.income, lang),
+      // A year lists every source; shorter reports the largest few and the
+      // rest summed, so a long list does not push the page over.
+      income: yearly
+          ? _rows(figures.income, lang)
+          : _rowsCapped(figures.income, lang, l, figures.currency),
       expenseTitle: l.reportExpenseByCategory,
       expenses: _rows(figures.expenses, lang),
       // The year's breakdown is every category: in the bars, and in the
@@ -472,6 +476,22 @@ abstract final class ReportDocument {
           (rest / peak).clamp(0.0, 1.0),
           share: share(rest),
         ),
+    ];
+  }
+
+  /// The largest [keep] lines and, when there are more, one line with the
+  /// rest summed — so the total still adds up.
+  static List<ReportRow> _rowsCapped(List<CategoryTotal> totals, AppLang lang,
+      AppLocalizations l, String currency,
+      {int keep = 3}) {
+    if (totals.length <= keep + 1) return _rows(totals, lang);
+    final int rest = totals
+        .skip(keep)
+        .fold<int>(0, (int a, CategoryTotal t) => a + t.amount.minorUnits);
+    return <ReportRow>[
+      ..._rows(totals.take(keep).toList(), lang),
+      ReportRow(l.reportOtherCategories,
+          MoneyFormatter.format(Money(rest, currency))),
     ];
   }
 

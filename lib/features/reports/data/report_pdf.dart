@@ -395,11 +395,13 @@ abstract final class ReportPdfBuilder {
             pw.SizedBox(height: 13),
             _table(data.expenseTitle, data.expenses, data.emptyLabel),
           ],
-          // The written analysis is its own part of the report: a page of
-          // its own after the figures, never mixed in with them.
+          // The written analysis is its own part of the report, after the
+          // figures and never mixed in with them. Kept whole: it starts on
+          // the next page only when it does not fit on this one, so a short
+          // report does not end on a near-empty page.
           if (data.hasInsight) ...<pw.Widget>[
-            pw.NewPage(),
-            _insight(data),
+            pw.SizedBox(height: 18),
+            pw.Inseparable(child: _insight(data)),
           ],
         ],
       ),
