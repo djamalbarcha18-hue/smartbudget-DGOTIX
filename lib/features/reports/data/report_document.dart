@@ -154,7 +154,7 @@ abstract final class ReportDocument {
   /// "other" line. A month stays short; a year shows nearly all of them.
   static int _topCount(ReportPeriod p) => switch (p) {
         ReportPeriod.monthly => 3,
-        ReportPeriod.quarterly => 4,
+        ReportPeriod.quarterly => 3,
         ReportPeriod.halfYearly => 4,
         ReportPeriod.yearly => 10,
       };
