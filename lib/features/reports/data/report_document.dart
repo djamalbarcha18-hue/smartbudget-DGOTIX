@@ -98,7 +98,12 @@ abstract final class ReportDocument {
                   m.net.minorUnits,
                 ),
             ],
-      trendHeight: monthly ? 70 : 100,
+      trendHeight: switch (period) {
+        ReportPeriod.monthly => 70,
+        ReportPeriod.quarterly => 80,
+        ReportPeriod.halfYearly => 90,
+        ReportPeriod.yearly => 100,
+      },
       trendLegend: <String>[
         l.kpiTotalIncome,
         l.kpiTotalExpenses,

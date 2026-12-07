@@ -559,31 +559,28 @@ abstract final class ReportPdfBuilder {
                   fontWeight:
                       bold ? pw.FontWeight.bold : pw.FontWeight.normal)),
         );
-    return _section(
+    return _sectionRows(
       d.monthsTitle!,
-      pw.Column(
-        children: <pw.Widget>[
-          if (d.monthsHeaders.length == flex.length)
-            _headerRow(d.monthsHeaders, flex: flex),
-          for (int i = 0; i < d.months.length; i++)
-            pw.Container(
-              padding:
-                  const pw.EdgeInsets.symmetric(vertical: 4, horizontal: 4),
-              color: i.isOdd ? _zebra : null,
-              child: pw.Row(
-                children: <pw.Widget>[
-                  cell(d.months[i].label, flex[0], bold: true),
-                  cell(d.months[i].income, flex[1], colour: _up),
-                  cell(d.months[i].expense, flex[2], colour: _down),
-                  cell(d.months[i].saved, flex[3],
-                      colour: d.months[i].deficit ? _down : _brand,
-                      bold: true),
-                  if (running) cell(d.months[i].savedSoFar ?? '', flex[4]),
-                ],
-              ),
+      <pw.Widget>[
+        if (d.monthsHeaders.length == flex.length)
+          _headerRow(d.monthsHeaders, flex: flex),
+        for (int i = 0; i < d.months.length; i++)
+          pw.Container(
+            padding: const pw.EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+            color: i.isOdd ? _zebra : null,
+            child: pw.Row(
+              children: <pw.Widget>[
+                cell(d.months[i].label, flex[0], bold: true),
+                cell(d.months[i].income, flex[1], colour: _up),
+                cell(d.months[i].expense, flex[2], colour: _down),
+                cell(d.months[i].saved, flex[3],
+                    colour: d.months[i].deficit ? _down : _brand, bold: true),
+                if (running) cell(d.months[i].savedSoFar ?? '', flex[4]),
+              ],
             ),
-        ],
-      ),
+          ),
+      ],
+      lead: 3,
     );
   }
 
@@ -604,38 +601,32 @@ abstract final class ReportPdfBuilder {
 
   /// The account's goals: name, saved against target, and a meter.
   static pw.Widget _goals(ReportPdfData d) {
-    return _section(
-      d.goalsTitle!,
-      pw.Column(
-        children: <pw.Widget>[
-          for (final ReportGoalRow g in d.goals)
-            pw.Padding(
-              padding: const pw.EdgeInsets.only(bottom: 7),
-              child: pw.Column(
-                crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+    return _sectionRows(d.goalsTitle!, <pw.Widget>[
+      for (final ReportGoalRow g in d.goals)
+        pw.Padding(
+          padding: const pw.EdgeInsets.only(bottom: 7),
+          child: pw.Column(
+            crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+            children: <pw.Widget>[
+              pw.Row(
                 children: <pw.Widget>[
-                  pw.Row(
-                    children: <pw.Widget>[
-                      pw.Expanded(
-                        child: pw.Text(pdfSafe(g.name),
-                            style:
-                                const pw.TextStyle(color: _ink, fontSize: 9)),
-                      ),
-                      pw.Text(pdfSafe(g.value),
-                          style: const pw.TextStyle(
-                              color: _ink,
-                              fontWeight: pw.FontWeight.bold,
-                              fontSize: 9)),
-                    ],
+                  pw.Expanded(
+                    child: pw.Text(pdfSafe(g.name),
+                        style: const pw.TextStyle(color: _ink, fontSize: 9)),
                   ),
-                  pw.SizedBox(height: 3),
-                  _meter(g.ratio, colour: g.ratio >= 1 ? _up : _brand),
+                  pw.Text(pdfSafe(g.value),
+                      style: const pw.TextStyle(
+                          color: _ink,
+                          fontWeight: pw.FontWeight.bold,
+                          fontSize: 9)),
                 ],
               ),
-            ),
-        ],
-      ),
-    );
+              pw.SizedBox(height: 3),
+              _meter(g.ratio, colour: g.ratio >= 1 ? _up : _brand),
+            ],
+          ),
+        ),
+    ]);
   }
 
   static pw.Widget _comparisonRow(ReportComparisonRow r, {required bool last}) {
@@ -679,7 +670,8 @@ abstract final class ReportPdfBuilder {
 
   /// Budget, debts and health side by side.
   static pw.Widget _panels(ReportPdfData d) {
-    return pw.Row(
+    return pw.Inseparable(
+        child: pw.Row(
       crossAxisAlignment: pw.CrossAxisAlignment.start,
       children: <pw.Widget>[
         for (int i = 0; i < d.panels.length; i++) ...<pw.Widget>[
@@ -687,7 +679,7 @@ abstract final class ReportPdfBuilder {
           pw.Expanded(child: _panel(d.panels[i])),
         ],
       ],
-    );
+    ));
   }
 
   static pw.Widget _panel(ReportPanel p) {
@@ -915,45 +907,38 @@ abstract final class ReportPdfBuilder {
 
   /// The largest expense categories as proportional bars.
   static pw.Widget _top(ReportPdfData d) {
-    return _section(
-      d.topTitle!,
-      pw.Column(
-        children: <pw.Widget>[
-          for (final ReportBar b in d.top)
-            pw.Padding(
-              padding: const pw.EdgeInsets.only(bottom: 7),
-              child: pw.Column(
-                crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+    return _sectionRows(d.topTitle!, <pw.Widget>[
+      for (final ReportBar b in d.top)
+        pw.Padding(
+          padding: const pw.EdgeInsets.only(bottom: 7),
+          child: pw.Column(
+            crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+            children: <pw.Widget>[
+              pw.Row(
                 children: <pw.Widget>[
-                  pw.Row(
-                    children: <pw.Widget>[
-                      pw.Expanded(
-                        child: pw.Text(pdfSafe(b.label),
-                            style:
-                                const pw.TextStyle(color: _ink, fontSize: 9.5)),
-                      ),
-                      if (b.share != null) ...<pw.Widget>[
-                        pw.Text(pdfSafe(b.share!),
-                            style: const pw.TextStyle(
-                                color: _muted, fontSize: 8.5)),
-                        pw.SizedBox(width: 10),
-                      ],
-                      pw.Text(pdfSafe(b.value),
-                          style: const pw.TextStyle(
-                              color: _ink,
-                              fontWeight: pw.FontWeight.bold,
-                              fontSize: 9.5)),
-                    ],
+                  pw.Expanded(
+                    child: pw.Text(pdfSafe(b.label),
+                        style: const pw.TextStyle(color: _ink, fontSize: 9.5)),
                   ),
-                  pw.SizedBox(height: 3),
-                  // Spending, so red — the same rule the chart follows.
-                  _meter(b.ratio, over: true),
+                  if (b.share != null) ...<pw.Widget>[
+                    pw.Text(pdfSafe(b.share!),
+                        style: const pw.TextStyle(color: _muted, fontSize: 8.5)),
+                    pw.SizedBox(width: 10),
+                  ],
+                  pw.Text(pdfSafe(b.value),
+                      style: const pw.TextStyle(
+                          color: _ink,
+                          fontWeight: pw.FontWeight.bold,
+                          fontSize: 9.5)),
                 ],
               ),
-            ),
-        ],
-      ),
-    );
+              pw.SizedBox(height: 3),
+              // Spending, so red — the same rule the chart follows.
+              _meter(b.ratio, over: true),
+            ],
+          ),
+        ),
+    ], lead: 2);
   }
 
   /// What the figures warn about, one sentence each.
@@ -991,18 +976,47 @@ abstract final class ReportPdfBuilder {
   }
 
   /// A titled block, so every section on the page carries the same heading.
+  /// Kept whole: a short block (a chart, a comparison) moves to the next
+  /// page rather than leaving its title alone at the foot of this one.
   static pw.Widget _section(String title, pw.Widget child) {
+    return pw.Inseparable(
+      child: pw.Column(
+        crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+        children: <pw.Widget>[
+          _title(title),
+          pw.SizedBox(height: 7),
+          child,
+        ],
+      ),
+    );
+  }
+
+  /// A titled list that may run onto the next page. The title always stays
+  /// with the first [lead] lines, so a heading is never left on its own.
+  static pw.Widget _sectionRows(String title, List<pw.Widget> rows,
+      {int lead = 1}) {
+    final int n = rows.length < lead ? rows.length : lead;
     return pw.Column(
       crossAxisAlignment: pw.CrossAxisAlignment.stretch,
       children: <pw.Widget>[
-        pw.Text(pdfSafe(title),
-            style: const pw.TextStyle(
-                color: _ink, fontWeight: pw.FontWeight.bold, fontSize: 12)),
-        pw.SizedBox(height: 7),
-        child,
+        pw.Inseparable(
+          child: pw.Column(
+            crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+            children: <pw.Widget>[
+              _title(title),
+              pw.SizedBox(height: 7),
+              ...rows.take(n),
+            ],
+          ),
+        ),
+        ...rows.skip(n),
       ],
     );
   }
+
+  static pw.Widget _title(String title) => pw.Text(pdfSafe(title),
+      style: const pw.TextStyle(
+          color: _ink, fontWeight: pw.FontWeight.bold, fontSize: 12));
 
   static pw.Widget _footer(ReportPdfData d, pw.Context ctx) {
     return pw.Padding(
@@ -1106,39 +1120,32 @@ abstract final class ReportPdfBuilder {
   }
 
   static pw.Widget _table(String title, List<ReportRow> rows, String empty) {
-    return pw.Column(
-      crossAxisAlignment: pw.CrossAxisAlignment.stretch,
-      children: <pw.Widget>[
-        pw.Text(pdfSafe(title),
-            style: const pw.TextStyle(
-                color: _ink, fontWeight: pw.FontWeight.bold, fontSize: 13)),
-        pw.SizedBox(height: 6),
-        if (rows.isEmpty)
-          pw.Text(pdfSafe(empty),
-              style: const pw.TextStyle(color: _muted, fontSize: 10))
-        else
-          for (final ReportRow r in rows)
-            pw.Container(
-              padding: const pw.EdgeInsets.symmetric(vertical: 5),
-              decoration: const pw.BoxDecoration(
-                border: pw.Border(bottom: pw.BorderSide(color: _line)),
-              ),
-              child: pw.Row(
-                children: <pw.Widget>[
-                  pw.Expanded(
-                    child: pw.Text(pdfSafe(r.label),
-                        style: const pw.TextStyle(color: _ink, fontSize: 10)),
-                  ),
-                  pw.SizedBox(width: 10),
-                  pw.Text(pdfSafe(r.value),
-                      style: const pw.TextStyle(
-                          color: _ink,
-                          fontWeight: pw.FontWeight.bold,
-                          fontSize: 10)),
-                ],
-              ),
+    return _sectionRows(title, <pw.Widget>[
+      if (rows.isEmpty)
+        pw.Text(pdfSafe(empty),
+            style: const pw.TextStyle(color: _muted, fontSize: 10))
+      else
+        for (final ReportRow r in rows)
+          pw.Container(
+            padding: const pw.EdgeInsets.symmetric(vertical: 5),
+            decoration: const pw.BoxDecoration(
+              border: pw.Border(bottom: pw.BorderSide(color: _line)),
             ),
-      ],
-    );
+            child: pw.Row(
+              children: <pw.Widget>[
+                pw.Expanded(
+                  child: pw.Text(pdfSafe(r.label),
+                      style: const pw.TextStyle(color: _ink, fontSize: 10)),
+                ),
+                pw.SizedBox(width: 10),
+                pw.Text(pdfSafe(r.value),
+                    style: const pw.TextStyle(
+                        color: _ink,
+                        fontWeight: pw.FontWeight.bold,
+                        fontSize: 10)),
+              ],
+            ),
+          ),
+    ], lead: 2);
   }
 }
