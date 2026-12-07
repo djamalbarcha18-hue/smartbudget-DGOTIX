@@ -905,6 +905,7 @@
   "reportBestMonth": "En iyi birikim ayı: {month} — {amount} biriktirildi",
   "reportOtherCategories": "Diğer kategoriler",
   "reportQrNote": "SmartBudget ile oluşturuldu — ücretsiz denemek için tarayın",
+  "reportRenewalsTitle": "{month} ayında yenilenecek abonelikler",
   "reportSummarySaved": "Bu dönemde gelirinizin {rate} kadarını biriktirdiniz.",
   "reportSummaryOverspent": "Bu dönemde kazandığınızdan {amount} fazla harcadınız.",
   "reportSummaryNoIncome": "Bu dönemde gelir kaydı olmadan {amount} harcadınız.",

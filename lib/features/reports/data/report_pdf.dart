@@ -190,6 +190,8 @@ class ReportPdfData {
     this.summaryWarning = false,
     this.qrLink,
     this.qrNote,
+    this.renewalsTitle,
+    this.renewals = const <ReportRow>[],
   });
 
   final String title; // functional report title
@@ -298,6 +300,13 @@ class ReportPdfData {
 
   bool get hasQr =>
       (qrLink?.isNotEmpty ?? false) && (qrNote?.isNotEmpty ?? false);
+
+  /// Subscription charges due next month (monthly report): service, then
+  /// date and amount.
+  final String? renewalsTitle;
+  final List<ReportRow> renewals;
+
+  bool get hasRenewals => renewalsTitle != null && renewals.isNotEmpty;
 
   bool get hasMonths => monthsTitle != null && months.isNotEmpty;
 
@@ -415,6 +424,10 @@ abstract final class ReportPdfBuilder {
           ],
           if (data.hasGoals) ...<pw.Widget>[
             _goals(data),
+            pw.SizedBox(height: 13),
+          ],
+          if (data.hasRenewals) ...<pw.Widget>[
+            _table(data.renewalsTitle!, data.renewals, ''),
             pw.SizedBox(height: 13),
           ],
           _table(data.incomeTitle, data.income, data.emptyLabel),

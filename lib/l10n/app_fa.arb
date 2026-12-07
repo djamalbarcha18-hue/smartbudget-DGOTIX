@@ -905,6 +905,7 @@
   "reportBestMonth": "بهترین ماه پس‌انداز: {month} — {amount} پس‌انداز",
   "reportOtherCategories": "سایر دسته‌ها",
   "reportQrNote": "ساخته‌شده با SmartBudget — برای امتحان رایگان اسکن کنید",
+  "reportRenewalsTitle": "اشتراک‌هایی که در {month} تمدید می‌شوند",
   "reportSummarySaved": "در این دوره {rate} از درآمدتان را نگه داشتید.",
   "reportSummaryOverspent": "در این دوره {amount} بیشتر از درآمدتان خرج کردید.",
   "reportSummaryNoIncome": "در این دوره {amount} خرج کردید و درآمدی ثبت نشد.",

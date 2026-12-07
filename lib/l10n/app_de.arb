@@ -905,6 +905,7 @@
   "reportBestMonth": "Bester Sparmonat: {month} — {amount} gespart",
   "reportOtherCategories": "Andere Kategorien",
   "reportQrNote": "Erstellt mit SmartBudget – scannen und kostenlos testen",
+  "reportRenewalsTitle": "Abos, die sich im {month} verlängern",
   "reportSummarySaved": "Du hast {rate} deines Einkommens behalten.",
   "reportSummaryOverspent": "Du hast {amount} mehr ausgegeben, als du eingenommen hast.",
   "reportSummaryNoIncome": "Du hast {amount} ausgegeben, ohne erfasstes Einkommen.",

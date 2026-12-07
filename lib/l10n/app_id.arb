@@ -905,6 +905,7 @@
   "reportBestMonth": "Bulan menabung terbaik: {month} — {amount} ditabung",
   "reportOtherCategories": "Kategori lain",
   "reportQrNote": "Dibuat dengan SmartBudget — pindai untuk mencoba gratis",
+  "reportRenewalsTitle": "Langganan yang diperpanjang pada {month}",
   "reportSummarySaved": "Anda menyisihkan {rate} dari pemasukan periode ini.",
   "reportSummaryOverspent": "Anda membelanjakan {amount} lebih dari pemasukan periode ini.",
   "reportSummaryNoIncome": "Anda membelanjakan {amount} tanpa pemasukan tercatat periode ini.",

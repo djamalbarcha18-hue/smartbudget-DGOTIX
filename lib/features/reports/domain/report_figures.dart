@@ -83,6 +83,29 @@ class BudgetFigures {
       );
 }
 
+/// A subscription charge due in the month after a monthly report.
+@immutable
+class UpcomingCharge {
+  const UpcomingCharge({
+    required this.name,
+    required this.first,
+    required this.count,
+    required this.total,
+  });
+
+  /// The service, as the user named it.
+  final String name;
+
+  /// The first charge in that month.
+  final DateTime first;
+
+  /// How many charges fall in it: more than one for a weekly plan.
+  final int count;
+
+  /// All of them together, in the subscription's own currency.
+  final Money total;
+}
+
 /// The whole report, as numbers.
 @immutable
 class ReportFigures {
@@ -101,6 +124,7 @@ class ReportFigures {
     this.excludedCurrencies = const <String>{},
     this.risks = const <HealthRisk>[],
     this.goals = const <Goal>[],
+    this.renewals = const <UpcomingCharge>[],
   });
 
   final ReportRange range;
@@ -151,6 +175,11 @@ class ReportFigures {
   /// report shows them.
   final List<Goal> goals;
 
+  /// Subscription charges due in the month after this one, soonest first.
+  /// Worked out by the caller from the subscription schedule — the monthly
+  /// report lists them so a reader can cancel in time. Empty otherwise.
+  final List<UpcomingCharge> renewals;
+
   bool get hasComparison => previous != null;
 
   PeriodChange? get incomeChange => previous == null
@@ -183,6 +212,7 @@ class ReportFigures {
     double? healthScore,
     List<HealthRisk> risks = const <HealthRisk>[],
     List<Goal> goals = const <Goal>[],
+    List<UpcomingCharge> renewals = const <UpcomingCharge>[],
   }) {
     // One record, once. Ids are unique in the ledger, but a report is the
     // last place a merge or an import bug should be allowed to show up as
@@ -227,6 +257,7 @@ class ReportFigures {
       excludedCurrencies: excludedCurrencies,
       risks: risks,
       goals: goals,
+      renewals: renewals,
     );
   }
 
