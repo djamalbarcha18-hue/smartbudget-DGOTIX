@@ -34,60 +34,71 @@ class AuthScaffold extends StatelessWidget {
     return Scaffold(
       backgroundColor: c.bgPage,
       body: SafeArea(
-        child: Stack(
+        // The language/theme toggles sit in their own fixed row above the
+        // scrollable content (not floating over it), so the DGOTIX lockup can
+        // never scroll underneath them and overlap on narrow phone screens.
+        child: Column(
           children: <Widget>[
-            const Positioned(
-              top: DsSpacing.md,
-              right: DsSpacing.md,
-              child: Row(
-                children: <Widget>[LanguageToggleButton(), ThemeToggleButton()],
+            const Padding(
+              padding: EdgeInsets.fromLTRB(
+                  DsSpacing.md, DsSpacing.md, DsSpacing.md, 0),
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    LanguageToggleButton(),
+                    ThemeToggleButton(),
+                  ],
+                ),
               ),
             ),
-            Center(
-              child: SingleChildScrollView(
-                // Clear of the language/theme buttons above on narrow screens.
-                padding: const EdgeInsets.fromLTRB(
-                    DsSpacing.xl, 72, DsSpacing.xl, DsSpacing.xl),
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 420),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      const DgotixBrandLockup(logoHeight: 56),
-                      const SizedBox(height: DsSpacing.xs),
-                      Text(l.authTagline, style: t.labelMedium),
-                      const SizedBox(height: DsSpacing.x3l),
-                      GlassCard(
-                        padding: const EdgeInsets.all(DsSpacing.xxl),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          mainAxisSize: MainAxisSize.min,
-                          children: <Widget>[
-                            Row(
-                              children: <Widget>[
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: <Widget>[
-                                      Text(title, style: t.titleLarge),
-                                      const SizedBox(height: DsSpacing.xs),
-                                      Text(subtitle, style: t.bodySmall),
-                                    ],
+            Expanded(
+              child: Center(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(
+                      DsSpacing.xl, DsSpacing.md, DsSpacing.xl, DsSpacing.xl),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 420),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        const DgotixBrandLockup(logoHeight: 56),
+                        const SizedBox(height: DsSpacing.xs),
+                        Text(l.authTagline, style: t.labelMedium),
+                        const SizedBox(height: DsSpacing.x3l),
+                        GlassCard(
+                          padding: const EdgeInsets.all(DsSpacing.xxl),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              Row(
+                                children: <Widget>[
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: <Widget>[
+                                        Text(title, style: t.titleLarge),
+                                        const SizedBox(height: DsSpacing.xs),
+                                        Text(subtitle, style: t.bodySmall),
+                                      ],
+                                    ),
                                   ),
-                                ),
-                                if (mascot != null) ...<Widget>[
-                                  const SizedBox(width: DsSpacing.md),
-                                  mascot!,
+                                  if (mascot != null) ...<Widget>[
+                                    const SizedBox(width: DsSpacing.md),
+                                    mascot!,
+                                  ],
                                 ],
-                              ],
-                            ),
-                            const SizedBox(height: DsSpacing.xl),
-                            ...children,
-                          ],
+                              ),
+                              const SizedBox(height: DsSpacing.xl),
+                              ...children,
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
