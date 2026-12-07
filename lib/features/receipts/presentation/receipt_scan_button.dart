@@ -96,7 +96,8 @@ class _ReceiptScanButtonState extends ConsumerState<ReceiptScanButton> {
     final GoRouter router = GoRouter.of(context);
     // A cloud scan sends the photo to DGOTIX AI: asked once beforehand.
     if (ref.read(receiptScanEnabledProvider) &&
-        (!await AiConsent.ensure(context, ref) || !mounted)) {
+        (!await AiConsent.ensure(context, ref,
+            use: AiConsentUse.receipt) || !mounted)) {
       return;
     }
 
