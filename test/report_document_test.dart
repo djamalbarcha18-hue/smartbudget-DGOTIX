@@ -447,6 +447,15 @@ void main() {
     });
   });
 
+  test('the last page carries the code to the site, in the page\'s language',
+      () {
+    final ReportPdfData en = _doc(AppLang.en);
+    expect(en.hasQr, isTrue);
+    expect(en.qrLink, startsWith('https://dgotix.com'));
+    expect(en.qrNote, contains('SmartBudget'));
+    expect(_doc(AppLang.ar).qrNote, contains('امسح'));
+  });
+
   group('income sources', () {
     final List<Transaction> manySources = <Transaction>[
       ..._txns,

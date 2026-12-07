@@ -24,6 +24,10 @@ import 'package:smartbudget/features/transactions/domain/categories.dart';
 import 'package:smartbudget/features/transactions/domain/finance_calculator.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
+/// Where the code at the foot of a report leads. The source tag lets the
+/// site count visits that came from a printed or shared report.
+const String kReportQrLink = 'https://dgotix.com/?utm_source=report';
+
 abstract final class ReportDocument {
   /// The whole page, ready to lay out.
   ///
@@ -150,6 +154,8 @@ abstract final class ReportDocument {
           yearly && figures.expenses.length > _topCount(period),
       emptyLabel: l.emptyTransactionsMessage,
       footer: 'DGOTIX Analytics · SmartBudget',
+      qrLink: kReportQrLink,
+      qrNote: l.reportQrNote,
       isRtl: lang.rtl,
       insightTitle: insight == null ? null : l.reportInsightTitle,
       insight: insight,

@@ -904,6 +904,7 @@
   "reportColSavedSoFar": "Ajiyar zuwa yanzu",
   "reportBestMonth": "Watan da aka fi ajiya: {month} — an ajiye {amount}",
   "reportOtherCategories": "Sauran rukunoni",
+  "reportQrNote": "An yi shi da SmartBudget — duba lambar don gwada shi kyauta",
   "reportSummarySaved": "Ka ajiye {rate} na kuɗin shigarka a wannan lokaci.",
   "reportSummaryOverspent": "Ka kashe {amount} fiye da abin da ka samu a wannan lokaci.",
   "reportSummaryNoIncome": "Ka kashe {amount} ba tare da an rubuta kuɗin shiga ba a wannan lokaci.",

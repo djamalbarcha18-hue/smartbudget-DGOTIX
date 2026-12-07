@@ -904,6 +904,7 @@
   "reportColSavedSoFar": "Akiba hadi sasa",
   "reportBestMonth": "Mwezi bora wa akiba: {month} — {amount} zimewekwa akiba",
   "reportOtherCategories": "Kategoria nyingine",
+  "reportQrNote": "Imetengenezwa na SmartBudget — changanua ili ujaribu bure",
   "reportSummarySaved": "Ulibakiza {rate} ya mapato yako katika kipindi hiki.",
   "reportSummaryOverspent": "Ulitumia {amount} zaidi ya ulivyopata katika kipindi hiki.",
   "reportSummaryNoIncome": "Ulitumia {amount} bila mapato yaliyorekodiwa katika kipindi hiki.",

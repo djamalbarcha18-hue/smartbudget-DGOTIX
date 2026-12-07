@@ -904,6 +904,7 @@
   "reportColSavedSoFar": "Ušteđeno do sada",
   "reportBestMonth": "Najbolji mjesec štednje: {month} — ušteđeno {amount}",
   "reportOtherCategories": "Ostale kategorije",
+  "reportQrNote": "Napravljeno uz SmartBudget — skenirajte i isprobajte besplatno",
   "reportSummarySaved": "U ovom periodu ste zadržali {rate} prihoda.",
   "reportSummaryOverspent": "U ovom periodu ste potrošili {amount} više nego što ste zaradili.",
   "reportSummaryNoIncome": "U ovom periodu ste potrošili {amount} bez evidentiranog prihoda.",
