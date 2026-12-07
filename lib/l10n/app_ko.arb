@@ -892,6 +892,7 @@
   "brandAnalytics": "DGOTIX Analytics",
   "brandAi": "DGOTIX AI",
   "reportExportPdf": "PDF 내보내기",
+  "reportPdfReady": "PDF 준비 완료",
   "reportGeneratedOn": "{date} 생성",
   "reportPdfFailed": "PDF를 만들 수 없었어요. 연결을 확인하고 다시 시도하세요.",
   "sectionMonthlyComparison": "월별 비교",

@@ -892,6 +892,7 @@
   "brandAnalytics": "DGOTIX Analytics",
   "brandAi": "DGOTIX AI",
   "reportExportPdf": "Hamisha PDF",
+  "reportPdfReady": "PDF iko tayari",
   "reportGeneratedOn": "Imetengenezwa {date}",
   "reportPdfFailed": "Imeshindwa kutengeneza PDF. Angalia muunganisho wako na ujaribu tena.",
   "sectionMonthlyComparison": "Ulinganisho wa kila mwezi",

@@ -892,6 +892,7 @@
   "brandAnalytics": "DGOTIX Analytics",
   "brandAi": "DGOTIX AI",
   "reportExportPdf": "Esporta PDF",
+  "reportPdfReady": "PDF pronto",
   "reportGeneratedOn": "Generato il {date}",
   "reportPdfFailed": "Impossibile generare il PDF. Controlla la connessione e riprova.",
   "sectionMonthlyComparison": "Confronto mensile",

@@ -892,6 +892,7 @@
   "brandAnalytics": "DGOTIX Analytics",
   "brandAi": "DGOTIX AI",
   "reportExportPdf": "خروجی PDF",
+  "reportPdfReady": "PDF آماده است",
   "reportGeneratedOn": "ساخته‌شده در {date}",
   "reportPdfFailed": "ساخت PDF ممکن نشد. اتصال را بررسی کنید و دوباره تلاش کنید.",
   "sectionMonthlyComparison": "مقایسه ماهانه",

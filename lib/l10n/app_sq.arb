@@ -892,6 +892,7 @@
   "brandAnalytics": "DGOTIX Analytics",
   "brandAi": "DGOTIX AI",
   "reportExportPdf": "Eksporto PDF",
+  "reportPdfReady": "PDF gati",
   "reportGeneratedOn": "Krijuar më {date}",
   "reportPdfFailed": "PDF-ja nuk mund të krijohej. Kontrollo lidhjen dhe provo përsëri.",
   "sectionMonthlyComparison": "Krahasimi mujor",

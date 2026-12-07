@@ -1027,6 +1027,7 @@
   "brandAi": "DGOTIX AI",
 
   "reportExportPdf": "تصدير PDF",
+  "reportPdfReady": "تم التصدير",
   "reportGeneratedOn": "أُنشئ في {date}",
   "@reportGeneratedOn": { "placeholders": { "date": { "type": "String" } } },
   "reportPdfFailed": "تعذّر إنشاء ملف PDF. تحقّق من اتصالك وحاول مجدداً.",
