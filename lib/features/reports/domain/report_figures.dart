@@ -125,6 +125,7 @@ class ReportFigures {
     this.risks = const <HealthRisk>[],
     this.goals = const <Goal>[],
     this.renewals = const <UpcomingCharge>[],
+    this.islamic = true,
   });
 
   final ReportRange range;
@@ -180,6 +181,10 @@ class ReportFigures {
   /// report lists them so a reader can cancel in time. Empty otherwise.
   final List<UpcomingCharge> renewals;
 
+  /// Whether the reader has the Islamic features on: the yearly report then
+  /// names zakat beside charity; off, it speaks only of giving.
+  final bool islamic;
+
   bool get hasComparison => previous != null;
 
   PeriodChange? get incomeChange => previous == null
@@ -213,6 +218,7 @@ class ReportFigures {
     List<HealthRisk> risks = const <HealthRisk>[],
     List<Goal> goals = const <Goal>[],
     List<UpcomingCharge> renewals = const <UpcomingCharge>[],
+    bool islamic = true,
   }) {
     // One record, once. Ids are unique in the ledger, but a report is the
     // last place a merge or an import bug should be allowed to show up as
@@ -258,6 +264,7 @@ class ReportFigures {
       risks: risks,
       goals: goals,
       renewals: renewals,
+      islamic: islamic,
     );
   }
 

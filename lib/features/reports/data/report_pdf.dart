@@ -192,6 +192,8 @@ class ReportPdfData {
     this.qrNote,
     this.renewalsTitle,
     this.renewals = const <ReportRow>[],
+    this.givingTitle,
+    this.giving = const <ReportRow>[],
   });
 
   final String title; // functional report title
@@ -308,6 +310,13 @@ class ReportPdfData {
 
   bool get hasRenewals => renewalsTitle != null && renewals.isNotEmpty;
 
+  /// The year's zakat and charity (or giving): each amount, then its share
+  /// of the income. Yearly report only.
+  final String? givingTitle;
+  final List<ReportRow> giving;
+
+  bool get hasGiving => givingTitle != null && giving.isNotEmpty;
+
   bool get hasMonths => monthsTitle != null && months.isNotEmpty;
 
   bool get hasGoals => goalsTitle != null && goals.isNotEmpty;
@@ -420,6 +429,10 @@ abstract final class ReportPdfBuilder {
           ],
           if (data.hasRisks) ...<pw.Widget>[
             _risks(data),
+            pw.SizedBox(height: 13),
+          ],
+          if (data.hasGiving) ...<pw.Widget>[
+            _table(data.givingTitle!, data.giving, ''),
             pw.SizedBox(height: 13),
           ],
           if (data.hasGoals) ...<pw.Widget>[
