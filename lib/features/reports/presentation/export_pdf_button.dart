@@ -96,9 +96,12 @@ class _ExportPdfButtonState extends ConsumerState<ExportPdfButton> {
   }
 
   Future<Future<void> Function()?> _export(
-      ValueChanged<double> progress) async {
+      ValueChanged<double> progress, ValueChanged<String?> status) async {
     final String failed = AppLocalizations.of(context).reportPdfFailed;
     final String noInsight = AppLocalizations.of(context).reportInsightFailed;
+    // In the app's language, like the pill around it (the report itself
+    // may be set in English for a script the PDF cannot draw).
+    final String writing = AppLocalizations.of(context).reportInsightWriting;
     final AppLang ui = appLangOf(context);
     // Some scripts can't be set in the PDF (AppLang.pdfInEnglish): those
     // reports, and only they, are written in English.
@@ -121,6 +124,9 @@ class _ExportPdfButtonState extends ConsumerState<ExportPdfButton> {
       // without a request being made at all.
       String? insight;
       if (withInsight) {
+        // The one step that can take a while: say what is being waited on,
+        // in the pill itself.
+        status(writing);
         insight = await ref.read(reportInsightServiceProvider).write(
               figures: f,
               periodLabel: periodText,
@@ -132,6 +138,7 @@ class _ExportPdfButtonState extends ConsumerState<ExportPdfButton> {
         // Asked for but not written (quota used, offline, assistant busy): the
         // report still goes out, and the reader is told why it has no
         // commentary instead of wondering whether the feature broke.
+        status(null);
         if (insight == null) {
           AppNotify.info(noInsight);
         }

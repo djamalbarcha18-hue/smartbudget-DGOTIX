@@ -35,8 +35,13 @@ class PdfExportPill extends StatefulWidget {
   /// Builds the file. Returns the step that hands it to the user (the
   /// print / save sheet), which runs only after the green "done" state has
   /// been seen — otherwise the system sheet covers the animation at once.
+  ///
+  /// `reportStatus` replaces the file name in the pill with a line saying
+  /// what is being waited on (the AI writing its reading, say); null puts
+  /// the file name back.
   final Future<Future<void> Function()?> Function(
-      ValueChanged<double> reportProgress) onExport;
+      ValueChanged<double> reportProgress,
+      ValueChanged<String?> reportStatus) onExport;
 
   /// Shows a lock and calls [onLockedTap] instead of exporting.
   final bool locked;
@@ -53,6 +58,10 @@ class PdfExportPill extends StatefulWidget {
 class _PdfExportPillState extends State<PdfExportPill> {
   _Phase _phase = _Phase.idle;
   double _progress = 0;
+
+  /// What the pill says while working instead of the file name; null shows
+  /// the file name.
+  String? _status;
   bool _pressed = false;
   Timer? _creep;
 
@@ -86,11 +95,17 @@ class _PdfExportPillState extends State<PdfExportPill> {
     await _wait(450); // the sheet drops in
     _set(() => _phase = _Phase.progress);
 
+    // The fill creeps on its own between real marks. While a slow step is
+    // announced (the AI writing), it creeps much slower and stops short, so
+    // it keeps moving for the whole wait instead of parking at 90 %.
     _creep = Timer.periodic(const Duration(milliseconds: 120), (_) {
-      if (_progress >= 0.9) return;
-      _set(() => _progress += (0.9 - _progress) * 0.07);
+      final bool slow = _status != null;
+      final double cap = slow ? 0.85 : 0.9;
+      if (_progress >= cap) return;
+      _set(() => _progress += (cap - _progress) * (slow ? 0.012 : 0.07));
     });
 
+    _status = null;
     final Stopwatch shown = Stopwatch()..start();
     Future<void> Function()? deliver;
     try {
@@ -99,10 +114,13 @@ class _PdfExportPillState extends State<PdfExportPill> {
         // The last stretch to 100 % is drawn by the sweep below.
         final double v = p.clamp(0.0, 0.95);
         if (v > _progress) _set(() => _progress = v);
-      });
+      }, (String? status) => _set(() => _status = status));
     } catch (_) {
       _creep?.cancel();
-      _set(() => _phase = _Phase.error);
+      _set(() {
+        _phase = _Phase.error;
+        _status = null;
+      });
       await _wait(1600);
       _set(() {
         _phase = _Phase.idle;
@@ -111,6 +129,7 @@ class _PdfExportPillState extends State<PdfExportPill> {
       return;
     }
 
+    _set(() => _status = null);
     // A fast export still shows its progress long enough to be read.
     final int left = 900 - shown.elapsedMilliseconds;
     if (left > 0) await _wait(left);
@@ -370,10 +389,15 @@ class _PdfExportPillState extends State<PdfExportPill> {
             ),
             const SizedBox(width: 8),
             Flexible(
-              child: Text(widget.fileName,
-                  overflow: TextOverflow.ellipsis,
-                  textDirection: TextDirection.ltr,
-                  style: onPill),
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 220),
+                child: Text(_status ?? widget.fileName,
+                    key: ValueKey<String>(_status ?? widget.fileName),
+                    overflow: TextOverflow.ellipsis,
+                    textDirection:
+                        _status == null ? TextDirection.ltr : null,
+                    style: onPill),
+              ),
             ),
           ],
         );

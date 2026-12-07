@@ -1036,6 +1036,7 @@
 
   "reportExportPdf": "Export PDF",
   "reportPdfReady": "PDF ready",
+  "reportInsightWriting": "DGOTIX AI is writing…",
   "reportPreviewTitle": "Your report",
   "reportDownload": "Download",
   "reportShare": "Share",
