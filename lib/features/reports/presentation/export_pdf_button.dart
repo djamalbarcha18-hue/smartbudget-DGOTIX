@@ -1,12 +1,9 @@
-import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
-import 'package:printing/printing.dart';
 
 import 'package:smartbudget/features/ai/application/ai_consent.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
@@ -26,9 +23,10 @@ import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
 import 'package:smartbudget/features/billing/presentation/upgrade_prompt.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
 import 'package:smartbudget/design_system/notifications/app_notify.dart';
+import 'package:smartbudget/features/backup/data/file_io.dart';
 import 'package:smartbudget/features/reports/presentation/pdf_export_pill.dart';
 
-/// Exports the current report as a branded DGOTIX PDF (print / save-as-PDF).
+/// Exports the current report as a branded DGOTIX PDF, saved as a file.
 class ExportPdfButton extends ConsumerStatefulWidget {
   const ExportPdfButton({super.key});
 
@@ -96,7 +94,8 @@ class _ExportPdfButtonState extends ConsumerState<ExportPdfButton> {
     return mounted;
   }
 
-  Future<void> _export(ValueChanged<double> progress) async {
+  Future<Future<void> Function()?> _export(
+      ValueChanged<double> progress) async {
     final String failed = AppLocalizations.of(context).reportPdfFailed;
     final String noInsight = AppLocalizations.of(context).reportInsightFailed;
     final AppLang ui = appLangOf(context);
@@ -163,16 +162,14 @@ class _ExportPdfButtonState extends ConsumerState<ExportPdfButton> {
       final Uint8List bytes = await ReportPdfBuilder.build(data,
           base: base, bold: bold, fallback: fallback);
       progress(1);
-      // The file is ready: the pill finishes its "done" animation while the
-      // system print / save sheet opens (that sheet stays open as long as
-      // the reader wants, so it is not waited on).
-      unawaited(Printing.layoutPdf(
-        name: 'DGOTIX-Analytics-$year.pdf',
-        onLayout: (PdfPageFormat format) async => bytes,
-      ).catchError((Object _) {
-        AppNotify.error(failed);
-        return false;
-      }));
+      // Handed back to the pill, which saves the file only after its
+      // "PDF ready" state has been seen: a direct download in the browser,
+      // the system "save as" (Downloads, Drive…) on a phone.
+      return () => downloadBytes(
+            filename: 'DGOTIX-Analytics-$year.pdf',
+            bytes: bytes,
+            mime: 'application/pdf',
+          );
     } catch (_) {
       AppNotify.error(failed);
       rethrow; // the pill shows its error state
