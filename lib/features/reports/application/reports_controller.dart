@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
+import 'package:smartbudget/core/settings/islamic_features.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/features/budget/application/budget_controller.dart';
 import 'package:smartbudget/features/budget/domain/budget_target.dart';
@@ -142,5 +143,6 @@ final reportFiguresProvider = Provider<ReportFigures>((ref) {
     risks: health.risks,
     goals: ref.watch(goalsProvider).valueOrNull ?? const <Goal>[],
     renewals: renewals,
+    islamic: ref.watch(islamicFeaturesProvider),
   );
 });

@@ -456,6 +456,48 @@ void main() {
     expect(_doc(AppLang.ar).qrNote, contains('امسح'));
   });
 
+  group('giving, in the yearly report', () {
+    final List<Transaction> gave = <Transaction>[
+      ..._txns,
+      _t(2026, 3, 2125, TransactionType.expense, 'زكاة'),
+      _t(2026, 4, 1000, TransactionType.expense, 'صدقة وتبرّعات'),
+    ];
+    ReportFigures year({bool islamic = true}) => ReportFigures.build(
+          range: const ReportRange(
+              period: ReportPeriod.yearly, year: 2026, sub: 1),
+          currency: _cur,
+          transactions: gave,
+          budgets: const <BudgetTarget>[],
+          islamic: islamic,
+        );
+
+    test('names zakat and charity, and their share of income', () {
+      final ReportPdfData d = _doc(AppLang.en, figures: year());
+      expect(d.givingTitle, 'Zakat & charity');
+      expect(d.giving.map((ReportRow r) => r.label),
+          <String>['Zakat', 'Charity & donations', 'Share of your income']);
+      // 3,125 of 85,000.
+      expect(d.giving.last.value, '3.7%');
+      expect(_doc(AppLang.ar, figures: year()).givingTitle, 'الزكاة والصدقات');
+    });
+
+    test('with the Islamic features off, it speaks only of giving', () {
+      final ReportPdfData d =
+          _doc(AppLang.en, figures: year(islamic: false));
+      expect(d.givingTitle, 'Giving');
+      expect(d.giving.map((ReportRow r) => r.label),
+          isNot(contains('Zakat')));
+    });
+
+    test('nothing given, nothing printed; shorter reports never show it', () {
+      expect(
+          _doc(AppLang.en, figures: _figures(period: ReportPeriod.yearly))
+              .hasGiving,
+          isFalse);
+      expect(_doc(AppLang.en).hasGiving, isFalse);
+    });
+  });
+
   group('income sources', () {
     final List<Transaction> manySources = <Transaction>[
       ..._txns,

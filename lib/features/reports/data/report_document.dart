@@ -135,6 +135,10 @@ abstract final class ReportDocument {
       topTitle: l.reportTopCategories,
       top: _top(figures, lang, money, l,
           count: _topCount(period)),
+      givingTitle: yearly
+          ? (figures.islamic ? l.reportGivingTitleIslamic : l.reportGivingTitle)
+          : null,
+      giving: yearly ? _giving(figures, lang, l, money) : const <ReportRow>[],
       goalsTitle: yearly ? l.sectionGoals : null,
       goals: yearly ? _goals(figures.goals, money) : const <ReportGoalRow>[],
       incomeTitle: l.reportIncomeByCategory,
@@ -224,6 +228,37 @@ abstract final class ReportDocument {
           '${c.count > 1 ? '${c.count}x · ' : '${c.first.day} ${months[c.first.month - 1]} · '}'
               '${money(c.total)}',
         ),
+    ];
+  }
+
+  /// The expense categories that are giving: zakat (only with the Islamic
+  /// features on) and charity & donations — read from the category totals
+  /// the report already holds, not counted again.
+  static const String _zakatCategory = 'زكاة';
+  static const String _charityCategory = 'صدقة وتبرّعات';
+
+  /// The year's giving: each category given to, then the share of the
+  /// income it came to. Empty when nothing was given.
+  static List<ReportRow> _giving(ReportFigures f, AppLang lang,
+      AppLocalizations l, String Function(Money) money) {
+    final List<String> wanted = <String>[
+      if (f.islamic) _zakatCategory,
+      _charityCategory,
+    ];
+    final List<CategoryTotal> given = <CategoryTotal>[
+      for (final String c in wanted)
+        ...f.expenses.where(
+            (CategoryTotal t) => t.category == c && t.amount.minorUnits > 0),
+    ];
+    if (given.isEmpty) return const <ReportRow>[];
+    final int total =
+        given.fold<int>(0, (int a, CategoryTotal t) => a + t.amount.minorUnits);
+    final int income = f.summary.income.minorUnits;
+    return <ReportRow>[
+      ..._rows(given, lang),
+      if (income > 0)
+        ReportRow(l.reportGivingShare,
+            MoneyFormatter.percent(total / income)),
     ];
   }
 
