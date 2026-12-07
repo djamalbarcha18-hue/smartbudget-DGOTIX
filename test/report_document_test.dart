@@ -403,6 +403,50 @@ void main() {
     });
   });
 
+  group('the summary sentence', () {
+    test('says how much was kept, against the period before', () {
+      // January: 85,000 in, 62,900 out — 26% kept; December kept 11%.
+      final ReportPdfData d = _doc(AppLang.en);
+      expect(d.summary, startsWith('You kept 26% of your income'));
+      expect(d.summary, contains('Better than the period before (11%)'));
+      expect(d.summaryWarning, isFalse);
+      expect(_doc(AppLang.ar).summary, contains('ادّخرت'));
+    });
+
+    test('a period that spent more than it earned says by how much', () {
+      final ReportPdfData d = _doc(AppLang.en,
+          figures: _figures(transactions: <Transaction>[
+            _t(2026, 1, 10000, TransactionType.income, 'راتب أساسي'),
+            _t(2026, 1, 13000, TransactionType.expense, 'السكن'),
+          ]));
+      expect(d.summary, contains('3,000'));
+      expect(d.summary, contains('more than you earned'));
+      expect(d.summaryWarning, isTrue);
+    });
+
+    test('spending with no income is said plainly', () {
+      final ReportPdfData d = _doc(AppLang.en,
+          figures: _figures(transactions: <Transaction>[
+            _t(2026, 1, 5000, TransactionType.expense, 'السكن'),
+          ]));
+      expect(d.summary, contains('no income recorded'));
+    });
+
+    test('an empty period has no summary', () {
+      expect(
+          _doc(AppLang.en,
+                  figures: _figures(sub: 7, transactions: const <Transaction>[]))
+              .summary,
+          isNull);
+    });
+
+    test('every language has every sentence', () {
+      for (final AppLang lang in AppLang.values) {
+        expect(_doc(lang).summary?.trim(), isNotEmpty, reason: lang.code);
+      }
+    });
+  });
+
   group('income sources', () {
     final List<Transaction> manySources = <Transaction>[
       ..._txns,
