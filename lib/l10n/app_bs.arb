@@ -896,6 +896,7 @@
   "reportPreviewTitle": "Vaš izvještaj",
   "reportDownload": "Preuzmi",
   "reportShare": "Podijeli",
+  "reportReadyHint": "Vaš izvještaj je spreman. Preuzmite ga ili podijelite.",
   "reportGeneratedOn": "Napravljeno {date}",
   "reportPdfFailed": "PDF nije moguće napraviti. Provjeri vezu i pokušaj ponovo.",
   "sectionMonthlyComparison": "Mjesečno poređenje",

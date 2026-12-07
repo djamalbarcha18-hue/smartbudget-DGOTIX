@@ -896,6 +896,7 @@
   "reportPreviewTitle": "你的报告",
   "reportDownload": "下载",
   "reportShare": "分享",
+  "reportReadyHint": "你的报告已就绪。可下载或分享。",
   "reportGeneratedOn": "生成于 {date}",
   "reportPdfFailed": "无法生成 PDF。请检查网络后重试。",
   "sectionMonthlyComparison": "月度对比",

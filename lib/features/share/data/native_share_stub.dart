@@ -12,5 +12,6 @@ Future<NativeShareResult> shareNatively({
   String? url,
   Uint8List? pngBytes,
   String? filename,
+  String mime = 'image/png',
 }) async =>
     NativeShareResult.unsupported;

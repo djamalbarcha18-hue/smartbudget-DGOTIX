@@ -19,6 +19,7 @@ Future<NativeShareResult> shareNatively({
   String? url,
   Uint8List? pngBytes,
   String? filename,
+  String mime = 'image/png',
 }) async {
   final String body = <String>[
     if (text != null && text.isNotEmpty) text,
@@ -33,7 +34,7 @@ Future<NativeShareResult> shareNatively({
       files: pngBytes == null
           ? null
           : <XFile>[
-              XFile.fromData(pngBytes, mimeType: 'image/png', name: name)
+              XFile.fromData(pngBytes, mimeType: mime, name: name)
             ],
       fileNameOverrides: pngBytes == null ? null : <String>[name],
     ));

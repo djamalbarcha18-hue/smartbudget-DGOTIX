@@ -896,6 +896,7 @@
   "reportPreviewTitle": "Raporti juaj",
   "reportDownload": "Shkarko",
   "reportShare": "Ndaj",
+  "reportReadyHint": "Raporti juaj është gati. Shkarkojeni ose ndajeni.",
   "reportGeneratedOn": "Krijuar më {date}",
   "reportPdfFailed": "PDF-ja nuk mund të krijohej. Kontrollo lidhjen dhe provo përsëri.",
   "sectionMonthlyComparison": "Krahasimi mujor",

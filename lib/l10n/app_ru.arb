@@ -896,6 +896,7 @@
   "reportPreviewTitle": "Ваш отчёт",
   "reportDownload": "Скачать",
   "reportShare": "Поделиться",
+  "reportReadyHint": "Ваш отчёт готов. Скачайте его или поделитесь им.",
   "reportGeneratedOn": "Создано {date}",
   "reportPdfFailed": "Не удалось создать PDF. Проверьте подключение и попробуйте снова.",
   "sectionMonthlyComparison": "Сравнение по месяцам",

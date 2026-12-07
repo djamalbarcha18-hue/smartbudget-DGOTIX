@@ -18,6 +18,7 @@ Future<NativeShareResult> shareNatively({
   String? url,
   Uint8List? pngBytes,
   String? filename,
+  String mime = 'image/png',
 }) async {
   final JSObject nav = _navigator;
   if (!nav.has('share')) return NativeShareResult.unsupported;
@@ -28,7 +29,7 @@ Future<NativeShareResult> shareNatively({
   if (url != null) data['url'] = url.toJS;
 
   if (pngBytes != null) {
-    final JSObject options = JSObject()..['type'] = 'image/png'.toJS;
+    final JSObject options = JSObject()..['type'] = mime.toJS;
     final JSObject file = (globalContext['File']! as JSFunction)
         .callAsConstructor<JSObject>(<JSAny>[pngBytes.toJS].toJS,
             (filename ?? 'smartbudget.png').toJS, options);
