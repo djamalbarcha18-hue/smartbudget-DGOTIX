@@ -131,19 +131,17 @@ abstract final class ReportDocument {
           : const <String>[],
       topTitle: l.reportTopCategories,
       top: _top(figures, lang, money, l,
-          count: switch (period) {
-            ReportPeriod.monthly => 3,
-            ReportPeriod.quarterly => 5,
-            ReportPeriod.halfYearly => 5,
-            ReportPeriod.yearly => 6,
-          }),
+          count: _topCount(period)),
       goalsTitle: yearly ? l.sectionGoals : null,
       goals: yearly ? _goals(figures.goals, money) : const <ReportGoalRow>[],
       incomeTitle: l.reportIncomeByCategory,
       income: _rows(figures.income, lang),
       expenseTitle: l.reportExpenseByCategory,
       expenses: _rows(figures.expenses, lang),
-      showExpenseTable: yearly,
+      // The year's breakdown is every category: in the bars, and in the
+      // full list only when there are more than the bars show.
+      showExpenseTable:
+          yearly && figures.expenses.length > _topCount(period),
       emptyLabel: l.emptyTransactionsMessage,
       footer: 'DGOTIX Analytics · SmartBudget',
       isRtl: lang.rtl,
@@ -151,6 +149,15 @@ abstract final class ReportDocument {
       insight: insight,
     );
   }
+
+  /// How many expense categories get their own bar; the rest share one
+  /// "other" line. A month stays short; a year shows nearly all of them.
+  static int _topCount(ReportPeriod p) => switch (p) {
+        ReportPeriod.monthly => 3,
+        ReportPeriod.quarterly => 4,
+        ReportPeriod.halfYearly => 4,
+        ReportPeriod.yearly => 10,
+      };
 
   /// The period in large type: "December 2026", "Q4 2026", "2026".
   static String headline(

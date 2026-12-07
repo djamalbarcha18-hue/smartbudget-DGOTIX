@@ -291,11 +291,20 @@ void main() {
           reason: 'the bars already carry every amount');
     });
 
-    test('the year prints the whole expense list too', () {
-      expect(
-          _doc(AppLang.en, figures: _figures(period: ReportPeriod.yearly))
-              .showExpenseTable,
-          isTrue);
+    test('the year shows every category, without repeating them', () {
+      final ReportPdfData few =
+          _doc(AppLang.en, figures: _figures(period: ReportPeriod.yearly));
+      expect(few.top.length, 3);
+      expect(few.showExpenseTable, isFalse,
+          reason: 'all three are already in the bars');
+      final ReportPdfData many = _doc(AppLang.en,
+          figures: _figures(period: ReportPeriod.yearly, transactions: <Transaction>[
+            ..._txns,
+            for (int i = 0; i < 9; i++)
+              _t(2026, 2, 100 + i, TransactionType.expense, 'extra $i'),
+          ]));
+      expect(many.top.length, 11, reason: 'ten bars and one "other" line');
+      expect(many.showExpenseTable, isTrue);
     });
   });
 

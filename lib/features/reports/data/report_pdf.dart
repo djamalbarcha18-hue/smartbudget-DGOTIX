@@ -350,17 +350,17 @@ abstract final class ReportPdfBuilder {
             pw.SizedBox(height: 8),
             _excluded(data.excludedNote!),
           ],
-          pw.SizedBox(height: 18),
+          pw.SizedBox(height: 14),
           if (data.hasComparison) ...<pw.Widget>[
             _comparison(data),
-            pw.SizedBox(height: 16),
+            pw.SizedBox(height: 13),
           ],
           // A month is read against the one before it, so its small chart
           // sits right under that comparison; longer periods draw theirs
           // after the month-by-month table it illustrates.
           if (data.hasTrend && !data.hasMonths) ...<pw.Widget>[
             _trend(data),
-            pw.SizedBox(height: 16),
+            pw.SizedBox(height: 13),
           ],
           if (data.hasMonths) ...<pw.Widget>[
             _monthsTable(data),
@@ -372,27 +372,27 @@ abstract final class ReportPdfBuilder {
           ],
           if (data.bestMonth != null) ...<pw.Widget>[
             _highlight(data.bestMonth!),
-            pw.SizedBox(height: 16),
+            pw.SizedBox(height: 13),
+          ],
+          if (data.panels.isNotEmpty) ...<pw.Widget>[
+            _panels(data),
+            pw.SizedBox(height: 13),
           ],
           if (data.hasTop) ...<pw.Widget>[
             _top(data),
             pw.SizedBox(height: 14),
           ],
-          if (data.panels.isNotEmpty) ...<pw.Widget>[
-            _panels(data),
-            pw.SizedBox(height: 16),
-          ],
           if (data.hasRisks) ...<pw.Widget>[
             _risks(data),
-            pw.SizedBox(height: 16),
+            pw.SizedBox(height: 13),
           ],
           if (data.hasGoals) ...<pw.Widget>[
             _goals(data),
-            pw.SizedBox(height: 16),
+            pw.SizedBox(height: 13),
           ],
           _table(data.incomeTitle, data.income, data.emptyLabel),
           if (data.showExpenseTable) ...<pw.Widget>[
-            pw.SizedBox(height: 16),
+            pw.SizedBox(height: 13),
             _table(data.expenseTitle, data.expenses, data.emptyLabel),
           ],
           // The written analysis is its own part of the report: a page of
@@ -910,7 +910,7 @@ abstract final class ReportPdfBuilder {
     return _sectionRows(d.topTitle!, <pw.Widget>[
       for (final ReportBar b in d.top)
         pw.Padding(
-          padding: const pw.EdgeInsets.only(bottom: 7),
+          padding: const pw.EdgeInsets.only(bottom: 6),
           child: pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.stretch,
             children: <pw.Widget>[
