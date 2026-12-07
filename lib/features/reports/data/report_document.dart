@@ -18,15 +18,12 @@ import 'package:smartbudget/features/goals/domain/goal.dart';
 import 'package:smartbudget/features/goals/domain/goal_calculator.dart';
 import 'package:smartbudget/features/reports/data/report_pdf.dart';
 import 'package:smartbudget/features/reports/domain/report_figures.dart';
+import 'package:smartbudget/features/reports/domain/report_links.dart';
 import 'package:smartbudget/features/reports/domain/report_period.dart';
 import 'package:smartbudget/features/reports/domain/report_range.dart';
 import 'package:smartbudget/features/transactions/domain/categories.dart';
 import 'package:smartbudget/features/transactions/domain/finance_calculator.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
-
-/// Where the code at the foot of a report leads. The source tag lets the
-/// site count visits that came from a printed or shared report.
-const String kReportQrLink = 'https://dgotix.com/?utm_source=report';
 
 abstract final class ReportDocument {
   /// The whole page, ready to lay out.
