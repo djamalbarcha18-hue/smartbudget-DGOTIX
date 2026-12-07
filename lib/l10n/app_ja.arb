@@ -893,6 +893,7 @@
   "brandAi": "DGOTIX AI",
   "reportExportPdf": "PDF を書き出す",
   "reportPdfReady": "PDF完成",
+  "reportInsightWriting": "DGOTIX AI が作成中…",
   "reportPreviewTitle": "レポート",
   "reportDownload": "ダウンロード",
   "reportShare": "共有",
