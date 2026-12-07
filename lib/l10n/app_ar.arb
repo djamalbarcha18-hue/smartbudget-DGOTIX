@@ -1038,7 +1038,7 @@
   "reportColMonth": "الشهر",
   "reportColSavedSoFar": "المدّخر حتى الآن",
   "reportBestMonth": "أفضل شهر ادخار: {month} — ادّخرت {amount}",
-  "reportOtherCategories": "فئات أخرى",
+  "reportOtherCategories": "باقي الفئات",
   "reportGeneratedOn": "أُنشئ في {date}",
   "@reportGeneratedOn": { "placeholders": { "date": { "type": "String" } } },
   "reportPdfFailed": "تعذّر إنشاء ملف PDF. تحقّق من اتصالك وحاول مجدداً.",
