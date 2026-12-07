@@ -904,6 +904,7 @@
   "reportColSavedSoFar": "Накоплено",
   "reportBestMonth": "Лучший месяц для сбережений: {month} — отложено {amount}",
   "reportOtherCategories": "Другие категории",
+  "reportQrNote": "Создано в SmartBudget — отсканируйте, чтобы попробовать бесплатно",
   "reportSummarySaved": "Вы сохранили {rate} дохода за этот период.",
   "reportSummaryOverspent": "Вы потратили на {amount} больше, чем заработали за этот период.",
   "reportSummaryNoIncome": "Вы потратили {amount}, доходов за период не записано.",

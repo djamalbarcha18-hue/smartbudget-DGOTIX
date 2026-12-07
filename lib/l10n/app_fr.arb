@@ -904,6 +904,7 @@
   "reportColSavedSoFar": "Épargné à ce jour",
   "reportBestMonth": "Meilleur mois d’épargne : {month} — {amount} épargnés",
   "reportOtherCategories": "Autres catégories",
+  "reportQrNote": "Créé avec SmartBudget — scannez pour l’essayer gratuitement",
   "reportSummarySaved": "Vous avez gardé {rate} de vos revenus sur cette période.",
   "reportSummaryOverspent": "Vous avez dépensé {amount} de plus que vos revenus sur cette période.",
   "reportSummaryNoIncome": "Vous avez dépensé {amount}, sans revenu enregistré sur cette période.",

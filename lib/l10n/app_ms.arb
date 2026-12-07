@@ -904,6 +904,7 @@
   "reportColSavedSoFar": "Simpanan setakat ini",
   "reportBestMonth": "Bulan simpanan terbaik: {month} — {amount} disimpan",
   "reportOtherCategories": "Kategori lain",
+  "reportQrNote": "Dibuat dengan SmartBudget — imbas untuk mencuba percuma",
   "reportSummarySaved": "Anda menyimpan {rate} daripada pendapatan dalam tempoh ini.",
   "reportSummaryOverspent": "Anda berbelanja {amount} lebih daripada pendapatan dalam tempoh ini.",
   "reportSummaryNoIncome": "Anda berbelanja {amount} tanpa pendapatan direkodkan dalam tempoh ini.",

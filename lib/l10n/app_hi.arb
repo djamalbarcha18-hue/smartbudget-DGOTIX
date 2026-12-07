@@ -904,6 +904,7 @@
   "reportColSavedSoFar": "अब तक की बचत",
   "reportBestMonth": "सबसे अच्छा बचत महीना: {month} — {amount} बचत",
   "reportOtherCategories": "अन्य श्रेणियाँ",
+  "reportQrNote": "SmartBudget से बनाया गया — मुफ़्त आज़माने के लिए स्कैन करें",
   "reportSummarySaved": "इस अवधि में आपने अपनी आय का {rate} बचाया।",
   "reportSummaryOverspent": "इस अवधि में आपने आय से {amount} ज़्यादा ख़र्च किया।",
   "reportSummaryNoIncome": "इस अवधि में आपने {amount} ख़र्च किया, कोई आय दर्ज नहीं हुई।",

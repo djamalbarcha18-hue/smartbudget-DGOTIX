@@ -188,6 +188,8 @@ class ReportPdfData {
     this.showExpenseTable = true,
     this.summary,
     this.summaryWarning = false,
+    this.qrLink,
+    this.qrNote,
   });
 
   final String title; // functional report title
@@ -287,6 +289,15 @@ class ReportPdfData {
   /// The period spent more than it took in: the summary is set in the
   /// expense colour rather than the brand's.
   final bool summaryWarning;
+
+  /// A small QR code closing the report, leading to [qrLink], with
+  /// [qrNote] beside it. Reports are printed and passed on; this is
+  /// how the next reader finds the app. Null leaves the footer plain.
+  final String? qrLink;
+  final String? qrNote;
+
+  bool get hasQr =>
+      (qrLink?.isNotEmpty ?? false) && (qrNote?.isNotEmpty ?? false);
 
   bool get hasMonths => monthsTitle != null && months.isNotEmpty;
 
@@ -418,6 +429,11 @@ abstract final class ReportPdfBuilder {
           if (data.hasInsight) ...<pw.Widget>[
             pw.SizedBox(height: 18),
             pw.Inseparable(child: _insight(data)),
+          ],
+          // Last thing on the last page: where the app can be found.
+          if (data.hasQr) ...<pw.Widget>[
+            pw.SizedBox(height: 18),
+            _qr(data),
           ],
         ],
       ),
@@ -1065,6 +1081,51 @@ abstract final class ReportPdfBuilder {
               style: const pw.TextStyle(color: _muted, fontSize: 8)),
           pw.Text('${ctx.pageNumber} / ${ctx.pagesCount}',
               style: const pw.TextStyle(color: _muted, fontSize: 8)),
+        ],
+      ),
+    );
+  }
+
+  /// A small code to the site and one line beside it, closing the report.
+  /// Reports are printed and passed on; this is how the next reader finds
+  /// the app.
+  static pw.Widget _qr(ReportPdfData d) {
+    return pw.Inseparable(
+      child: pw.Column(
+        crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+        children: <pw.Widget>[
+          pw.Container(height: 0.5, color: _line),
+          pw.SizedBox(height: 8),
+          pw.Row(
+            crossAxisAlignment: pw.CrossAxisAlignment.center,
+            children: <pw.Widget>[
+              pw.BarcodeWidget(
+                barcode: pw.Barcode.qrCode(),
+                data: d.qrLink!,
+                width: 40,
+                height: 40,
+                color: _ink,
+                drawText: false,
+              ),
+              pw.SizedBox(width: 10),
+              pw.Expanded(
+                child: pw.Column(
+                  crossAxisAlignment: pw.CrossAxisAlignment.start,
+                  children: <pw.Widget>[
+                    pw.Text(pdfSafe(d.qrNote!),
+                        style: const pw.TextStyle(
+                            color: _ink,
+                            fontWeight: pw.FontWeight.bold,
+                            fontSize: 8.5)),
+                    pw.SizedBox(height: 2),
+                    pw.Text('dgotix.com',
+                        style:
+                            const pw.TextStyle(color: _brand, fontSize: 8.5)),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );

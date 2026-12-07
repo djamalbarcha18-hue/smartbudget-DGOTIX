@@ -18,6 +18,7 @@ import 'package:smartbudget/features/goals/domain/goal.dart';
 import 'package:smartbudget/features/goals/domain/goal_calculator.dart';
 import 'package:smartbudget/features/reports/data/report_pdf.dart';
 import 'package:smartbudget/features/reports/domain/report_figures.dart';
+import 'package:smartbudget/features/reports/domain/report_links.dart';
 import 'package:smartbudget/features/reports/domain/report_period.dart';
 import 'package:smartbudget/features/reports/domain/report_range.dart';
 import 'package:smartbudget/features/transactions/domain/categories.dart';
@@ -150,6 +151,8 @@ abstract final class ReportDocument {
           yearly && figures.expenses.length > _topCount(period),
       emptyLabel: l.emptyTransactionsMessage,
       footer: 'DGOTIX Analytics · SmartBudget',
+      qrLink: kReportQrLink,
+      qrNote: l.reportQrNote,
       isRtl: lang.rtl,
       insightTitle: insight == null ? null : l.reportInsightTitle,
       insight: insight,

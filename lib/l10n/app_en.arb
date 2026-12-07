@@ -1048,6 +1048,7 @@
   "reportBestMonth": "Best savings month: {month} — {amount} saved",
   "@reportBestMonth": { "placeholders": { "month": { "type": "String" }, "amount": { "type": "String" } } },
   "reportOtherCategories": "Remaining categories",
+  "reportQrNote": "Made with SmartBudget — scan to try it free",
   "reportSummarySaved": "You kept {rate} of your income this period.",
   "@reportSummarySaved": { "placeholders": { "rate": { "type": "String" } } },
   "reportSummaryOverspent": "You spent {amount} more than you earned this period.",

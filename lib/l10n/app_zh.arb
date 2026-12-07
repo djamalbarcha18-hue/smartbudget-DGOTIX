@@ -904,6 +904,7 @@
   "reportColSavedSoFar": "累计储蓄",
   "reportBestMonth": "储蓄最多的月份：{month} — 存下 {amount}",
   "reportOtherCategories": "其他类别",
+  "reportQrNote": "由 SmartBudget 生成 — 扫码免费试用",
   "reportSummarySaved": "本期你存下了收入的 {rate}。",
   "reportSummaryOverspent": "本期你的支出比收入多 {amount}。",
   "reportSummaryNoIncome": "本期你支出了 {amount}，没有记录收入。",

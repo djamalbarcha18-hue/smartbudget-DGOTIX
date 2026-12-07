@@ -904,6 +904,7 @@
   "reportColSavedSoFar": "Bisher gespart",
   "reportBestMonth": "Bester Sparmonat: {month} — {amount} gespart",
   "reportOtherCategories": "Andere Kategorien",
+  "reportQrNote": "Erstellt mit SmartBudget – scannen und kostenlos testen",
   "reportSummarySaved": "Du hast {rate} deines Einkommens behalten.",
   "reportSummaryOverspent": "Du hast {amount} mehr ausgegeben, als du eingenommen hast.",
   "reportSummaryNoIncome": "Du hast {amount} ausgegeben, ohne erfasstes Einkommen.",
