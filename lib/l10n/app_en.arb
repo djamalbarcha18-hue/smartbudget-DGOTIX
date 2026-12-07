@@ -1039,6 +1039,7 @@
   "reportPreviewTitle": "Your report",
   "reportDownload": "Download",
   "reportShare": "Share",
+  "reportReadyHint": "Your report is ready. Download it or share it.",
   "reportGeneratedOn": "Generated {date}",
   "@reportGeneratedOn": { "placeholders": { "date": { "type": "String" } } },
   "reportPdfFailed": "Couldn't generate the PDF. Check your connection and try again.",

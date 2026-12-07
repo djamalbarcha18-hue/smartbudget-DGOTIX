@@ -896,6 +896,7 @@
   "reportPreviewTitle": "Jou verslag",
   "reportDownload": "Laai af",
   "reportShare": "Deel",
+  "reportReadyHint": "Jou verslag is gereed. Laai dit af of deel dit.",
   "reportGeneratedOn": "Gegenereer {date}",
   "reportPdfFailed": "Kon nie die PDF genereer nie. Kontroleer jou verbinding en probeer weer.",
   "sectionMonthlyComparison": "Maandelikse vergelyking",

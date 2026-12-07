@@ -896,6 +896,7 @@
   "reportPreviewTitle": "Raporunuz",
   "reportDownload": "İndir",
   "reportShare": "Paylaş",
+  "reportReadyHint": "Raporunuz hazır. İndirin veya paylaşın.",
   "reportGeneratedOn": "Oluşturulma: {date}",
   "reportPdfFailed": "PDF oluşturulamadı. Bağlantını kontrol edip tekrar dene.",
   "sectionMonthlyComparison": "Aylık karşılaştırma",

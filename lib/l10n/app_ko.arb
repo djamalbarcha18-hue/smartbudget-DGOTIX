@@ -896,6 +896,7 @@
   "reportPreviewTitle": "내 리포트",
   "reportDownload": "다운로드",
   "reportShare": "공유",
+  "reportReadyHint": "리포트가 준비되었습니다. 다운로드하거나 공유하세요.",
   "reportGeneratedOn": "{date} 생성",
   "reportPdfFailed": "PDF를 만들 수 없었어요. 연결을 확인하고 다시 시도하세요.",
   "sectionMonthlyComparison": "월별 비교",

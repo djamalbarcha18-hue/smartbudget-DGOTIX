@@ -896,6 +896,7 @@
   "reportPreviewTitle": "Je rapport",
   "reportDownload": "Downloaden",
   "reportShare": "Delen",
+  "reportReadyHint": "Je rapport is klaar. Download of deel het.",
   "reportGeneratedOn": "Gemaakt op {date}",
   "reportPdfFailed": "De pdf kon niet worden gemaakt. Controleer je verbinding en probeer het opnieuw.",
   "sectionMonthlyComparison": "Maandvergelijking",

@@ -896,6 +896,7 @@
   "reportPreviewTitle": "レポート",
   "reportDownload": "ダウンロード",
   "reportShare": "共有",
+  "reportReadyHint": "レポートの準備ができました。ダウンロードまたは共有できます。",
   "reportGeneratedOn": "{date} 作成",
   "reportPdfFailed": "PDF を作成できませんでした。接続を確認してもう一度お試しください。",
   "sectionMonthlyComparison": "月ごとの比較",

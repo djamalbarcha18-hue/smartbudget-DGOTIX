@@ -896,6 +896,7 @@
   "reportPreviewTitle": "گزارش شما",
   "reportDownload": "دانلود",
   "reportShare": "اشتراک‌گذاری",
+  "reportReadyHint": "گزارش شما آماده است. آن را دانلود یا به اشتراک بگذارید.",
   "reportGeneratedOn": "ساخته‌شده در {date}",
   "reportPdfFailed": "ساخت PDF ممکن نشد. اتصال را بررسی کنید و دوباره تلاش کنید.",
   "sectionMonthlyComparison": "مقایسه ماهانه",

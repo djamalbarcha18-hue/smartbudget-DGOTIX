@@ -896,6 +896,7 @@
   "reportPreviewTitle": "آپ کی رپورٹ",
   "reportDownload": "ڈاؤن لوڈ",
   "reportShare": "شیئر کریں",
+  "reportReadyHint": "آپ کی رپورٹ تیار ہے۔ اسے ڈاؤن لوڈ یا شیئر کریں۔",
   "reportGeneratedOn": "تیار کردہ {date}",
   "reportPdfFailed": "PDF تیار نہیں ہو سکی۔ کنکشن چیک کر کے دوبارہ کوشش کریں۔",
   "sectionMonthlyComparison": "ماہانہ موازنہ",

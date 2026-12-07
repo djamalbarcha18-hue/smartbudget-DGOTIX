@@ -896,6 +896,7 @@
   "reportPreviewTitle": "Dein Bericht",
   "reportDownload": "Herunterladen",
   "reportShare": "Teilen",
+  "reportReadyHint": "Dein Bericht ist fertig. Lade ihn herunter oder teile ihn.",
   "reportGeneratedOn": "Erstellt am {date}",
   "reportPdfFailed": "Das PDF konnte nicht erstellt werden. Prüfe deine Verbindung und versuch es erneut.",
   "sectionMonthlyComparison": "Monatsvergleich",

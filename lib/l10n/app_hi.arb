@@ -896,6 +896,7 @@
   "reportPreviewTitle": "आपकी रिपोर्ट",
   "reportDownload": "डाउनलोड",
   "reportShare": "शेयर करें",
+  "reportReadyHint": "आपकी रिपोर्ट तैयार है। इसे डाउनलोड या शेयर करें।",
   "reportGeneratedOn": "{date} को बनाया",
   "reportPdfFailed": "PDF नहीं बन सका। कनेक्शन जाँचें और फिर कोशिश करें।",
   "sectionMonthlyComparison": "मासिक तुलना",

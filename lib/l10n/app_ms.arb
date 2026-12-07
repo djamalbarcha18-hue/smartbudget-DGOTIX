@@ -896,6 +896,7 @@
   "reportPreviewTitle": "Laporan anda",
   "reportDownload": "Muat turun",
   "reportShare": "Kongsi",
+  "reportReadyHint": "Laporan anda sedia. Muat turun atau kongsikannya.",
   "reportGeneratedOn": "Dijana {date}",
   "reportPdfFailed": "Tidak dapat menjana PDF. Semak sambungan anda dan cuba lagi.",
   "sectionMonthlyComparison": "Perbandingan bulanan",

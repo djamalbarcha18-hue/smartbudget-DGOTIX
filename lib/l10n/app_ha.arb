@@ -896,6 +896,7 @@
   "reportPreviewTitle": "Rahotonka",
   "reportDownload": "Sauke",
   "reportShare": "Raba",
+  "reportReadyHint": "Rahotonka ya shirya. Sauke shi ko ka raba shi.",
   "reportGeneratedOn": "An ƙirƙira {date}",
   "reportPdfFailed": "Ba a iya ƙirƙirar PDF ba. Duba haɗin intanet ɗinka ka sake gwadawa.",
   "sectionMonthlyComparison": "Kwatancen kowane wata",

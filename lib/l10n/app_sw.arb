@@ -896,6 +896,7 @@
   "reportPreviewTitle": "Ripoti yako",
   "reportDownload": "Pakua",
   "reportShare": "Shiriki",
+  "reportReadyHint": "Ripoti yako iko tayari. Ipakue au uishiriki.",
   "reportGeneratedOn": "Imetengenezwa {date}",
   "reportPdfFailed": "Imeshindwa kutengeneza PDF. Angalia muunganisho wako na ujaribu tena.",
   "sectionMonthlyComparison": "Ulinganisho wa kila mwezi",

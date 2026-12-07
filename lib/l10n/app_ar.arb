@@ -1031,6 +1031,7 @@
   "reportPreviewTitle": "تقريرك",
   "reportDownload": "تحميل",
   "reportShare": "مشاركة",
+  "reportReadyHint": "تقريرك جاهز. حمّله أو شاركه.",
   "reportGeneratedOn": "أُنشئ في {date}",
   "@reportGeneratedOn": { "placeholders": { "date": { "type": "String" } } },
   "reportPdfFailed": "تعذّر إنشاء ملف PDF. تحقّق من اتصالك وحاول مجدداً.",
