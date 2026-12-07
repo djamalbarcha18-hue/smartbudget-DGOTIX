@@ -1049,6 +1049,8 @@
   "@reportBestMonth": { "placeholders": { "month": { "type": "String" }, "amount": { "type": "String" } } },
   "reportOtherCategories": "Remaining categories",
   "reportQrNote": "Made with SmartBudget — scan to try it free",
+  "reportRenewalsTitle": "Subscriptions renewing in {month}",
+  "@reportRenewalsTitle": { "placeholders": { "month": { "type": "String" } } },
   "reportSummarySaved": "You kept {rate} of your income this period.",
   "@reportSummarySaved": { "placeholders": { "rate": { "type": "String" } } },
   "reportSummaryOverspent": "You spent {amount} more than you earned this period.",

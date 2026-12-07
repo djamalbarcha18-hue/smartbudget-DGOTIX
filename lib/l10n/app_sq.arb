@@ -905,6 +905,7 @@
   "reportBestMonth": "Muaji më i mirë i kursimit: {month} — u kursyen {amount}",
   "reportOtherCategories": "Kategori të tjera",
   "reportQrNote": "Krijuar me SmartBudget — skanoni për ta provuar falas",
+  "reportRenewalsTitle": "Abonimet që rinovohen në {month}",
   "reportSummarySaved": "Në këtë periudhë mbajtët {rate} të të ardhurave.",
   "reportSummaryOverspent": "Në këtë periudhë shpenzuat {amount} më shumë se sa fituat.",
   "reportSummaryNoIncome": "Në këtë periudhë shpenzuat {amount} pa të ardhura të regjistruara.",

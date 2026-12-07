@@ -905,6 +905,7 @@
   "reportBestMonth": "Mejor mes de ahorro: {month} — {amount} ahorrados",
   "reportOtherCategories": "Otras categorías",
   "reportQrNote": "Hecho con SmartBudget — escanea para probarlo gratis",
+  "reportRenewalsTitle": "Suscripciones que se renuevan en {month}",
   "reportSummarySaved": "Guardaste el {rate} de tus ingresos en este periodo.",
   "reportSummaryOverspent": "Gastaste {amount} más de lo que ganaste en este periodo.",
   "reportSummaryNoIncome": "Gastaste {amount} sin ingresos registrados en este periodo.",

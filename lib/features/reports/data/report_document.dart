@@ -152,6 +152,13 @@ abstract final class ReportDocument {
       emptyLabel: l.emptyTransactionsMessage,
       footer: 'DGOTIX Analytics · SmartBudget',
       qrLink: kReportQrLink,
+      renewalsTitle: monthly && figures.renewals.isNotEmpty
+          ? l.reportRenewalsTitle(
+              MonthNames.full(lang: lang)[figures.renewals.first.first.month - 1])
+          : null,
+      renewals: monthly
+          ? _renewals(figures.renewals, lang, money)
+          : const <ReportRow>[],
       qrNote: l.reportQrNote,
       isRtl: lang.rtl,
       insightTitle: insight == null ? null : l.reportInsightTitle,
@@ -202,6 +209,22 @@ abstract final class ReportDocument {
             ? l.reportSummaryBetter(before)
             : l.reportSummaryWorse(before);
     return '$first $second';
+  }
+
+  /// Next month's subscription charges: the service, then the day (or how
+  /// many times, for a weekly plan) and the amount. Six at most, soonest
+  /// first; the rest are in the app.
+  static List<ReportRow> _renewals(List<UpcomingCharge> charges, AppLang lang,
+      String Function(Money) money) {
+    final List<String> months = MonthNames.short(lang: lang);
+    return <ReportRow>[
+      for (final UpcomingCharge c in charges.take(6))
+        ReportRow(
+          c.name,
+          '${c.count > 1 ? '${c.count}x · ' : '${c.first.day} ${months[c.first.month - 1]} · '}'
+              '${money(c.total)}',
+        ),
+    ];
   }
 
   /// The period in large type: "December 2026", "Q4 2026", "2026".

@@ -905,6 +905,7 @@
   "reportBestMonth": "最も貯蓄できた月：{month} — {amount}",
   "reportOtherCategories": "その他のカテゴリ",
   "reportQrNote": "SmartBudget で作成 — スキャンして無料で試す",
+  "reportRenewalsTitle": "{month} に更新されるサブスクリプション",
   "reportSummarySaved": "この期間、収入の {rate} を残しました。",
   "reportSummaryOverspent": "この期間、収入より {amount} 多く使いました。",
   "reportSummaryNoIncome": "この期間、収入の記録がないまま {amount} 使いました。",

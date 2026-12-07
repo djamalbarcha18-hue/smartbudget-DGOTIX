@@ -905,6 +905,7 @@
   "reportBestMonth": "가장 많이 저축한 달: {month} — {amount} 저축",
   "reportOtherCategories": "기타 카테고리",
   "reportQrNote": "SmartBudget으로 작성 — 스캔해서 무료로 사용해 보세요",
+  "reportRenewalsTitle": "{month}에 갱신되는 구독",
   "reportSummarySaved": "이번 기간 수입의 {rate}를 남겼습니다.",
   "reportSummaryOverspent": "이번 기간 수입보다 {amount} 더 썼습니다.",
   "reportSummaryNoIncome": "이번 기간 수입 기록 없이 {amount}를 썼습니다.",

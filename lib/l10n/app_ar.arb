@@ -1040,6 +1040,7 @@
   "reportBestMonth": "أفضل شهر ادخار: {month} — ادّخرت {amount}",
   "reportOtherCategories": "باقي الفئات",
   "reportQrNote": "أُنشئ بـ SmartBudget — امسح الرمز لتجربته مجاناً",
+  "reportRenewalsTitle": "اشتراكات تتجدد في {month}",
   "reportSummarySaved": "ادّخرت {rate} من دخلك في هذه الفترة.",
   "reportSummaryOverspent": "أنفقت {amount} أكثر من دخلك في هذه الفترة.",
   "reportSummaryNoIncome": "أنفقت {amount} ولم يُسجَّل أي دخل في هذه الفترة.",

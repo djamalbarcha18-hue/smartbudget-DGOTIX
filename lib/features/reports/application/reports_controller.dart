@@ -14,6 +14,8 @@ import 'package:smartbudget/features/goals/domain/goal.dart';
 import 'package:smartbudget/features/reports/domain/report_figures.dart';
 import 'package:smartbudget/features/reports/domain/report_period.dart';
 import 'package:smartbudget/features/reports/domain/report_range.dart';
+import 'package:smartbudget/features/reports/domain/report_renewals.dart';
+import 'package:smartbudget/features/subscriptions/application/subscriptions_controller.dart';
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
 import 'package:smartbudget/features/transactions/domain/finance_calculator.dart';
 import 'package:smartbudget/features/transactions/domain/transaction.dart';
@@ -118,8 +120,20 @@ final reportFiguresProvider = Provider<ReportFigures>((ref) {
   final DebtSummary debts = ref.watch(debtSummaryProvider);
   final HealthReport health = ref.watch(healthReportProvider);
 
+  final ReportRange range = ref.watch(reportRangeProvider);
+  // A monthly report lists the subscription charges of the month after it,
+  // so they can be cancelled in time. Other lengths don't.
+  final List<UpcomingCharge> renewals = range.period == ReportPeriod.monthly
+      ? ReportRenewals.inMonth(
+          ref.watch(subscriptionItemsProvider),
+          year: range.sub == 12 ? range.year + 1 : range.year,
+          month: range.sub == 12 ? 1 : range.sub + 1,
+          now: AppClock.now(),
+        )
+      : const <UpcomingCharge>[];
+
   return ReportFigures.build(
-    range: ref.watch(reportRangeProvider),
+    range: range,
     currency: ref.watch(baseCurrencyProvider),
     transactions: all,
     budgets: budgets,
@@ -127,5 +141,6 @@ final reportFiguresProvider = Provider<ReportFigures>((ref) {
     healthScore: health.hasData ? health.score : null,
     risks: health.risks,
     goals: ref.watch(goalsProvider).valueOrNull ?? const <Goal>[],
+    renewals: renewals,
   );
 });
