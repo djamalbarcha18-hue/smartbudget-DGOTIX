@@ -23,10 +23,11 @@ import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
 import 'package:smartbudget/features/billing/presentation/upgrade_prompt.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
 import 'package:smartbudget/design_system/notifications/app_notify.dart';
-import 'package:smartbudget/features/backup/data/file_io.dart';
+import 'package:smartbudget/features/reports/presentation/report_pdf_preview_page.dart';
 import 'package:smartbudget/features/reports/presentation/pdf_export_pill.dart';
 
-/// Exports the current report as a branded DGOTIX PDF, saved as a file.
+/// Exports the current report as a branded DGOTIX PDF and shows it in the
+/// app (download / share from there).
 class ExportPdfButton extends ConsumerStatefulWidget {
   const ExportPdfButton({super.key});
 
@@ -162,14 +163,14 @@ class _ExportPdfButtonState extends ConsumerState<ExportPdfButton> {
       final Uint8List bytes = await ReportPdfBuilder.build(data,
           base: base, bold: bold, fallback: fallback);
       progress(1);
-      // Handed back to the pill, which saves the file only after its
-      // "PDF ready" state has been seen: a direct download in the browser,
-      // the system "save as" (Downloads, Drive…) on a phone.
-      return () => downloadBytes(
-            filename: 'DGOTIX-Analytics-$year.pdf',
-            bytes: bytes,
-            mime: 'application/pdf',
-          );
+      // Handed back to the pill, which runs it only after its "PDF ready"
+      // state has been seen: the report opens inside the app, with
+      // download and share in its top bar.
+      return () async {
+        if (!mounted) return;
+        await ReportPdfPreviewPage.open(context,
+            bytes: bytes, fileName: 'DGOTIX-Analytics-$year.pdf');
+      };
     } catch (_) {
       AppNotify.error(failed);
       rethrow; // the pill shows its error state

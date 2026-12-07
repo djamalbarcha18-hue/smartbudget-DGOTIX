@@ -1028,6 +1028,9 @@
 
   "reportExportPdf": "تصدير PDF",
   "reportPdfReady": "تم التصدير",
+  "reportPreviewTitle": "تقريرك",
+  "reportDownload": "تحميل",
+  "reportShare": "مشاركة",
   "reportGeneratedOn": "أُنشئ في {date}",
   "@reportGeneratedOn": { "placeholders": { "date": { "type": "String" } } },
   "reportPdfFailed": "تعذّر إنشاء ملف PDF. تحقّق من اتصالك وحاول مجدداً.",
