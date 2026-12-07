@@ -9,6 +9,8 @@ import 'package:smartbudget/features/debts/application/debts_controller.dart';
 import 'package:smartbudget/features/debts/domain/debt_calculator.dart';
 import 'package:smartbudget/features/financial_health/application/health_controller.dart';
 import 'package:smartbudget/features/financial_health/domain/health_engine.dart';
+import 'package:smartbudget/features/goals/application/goals_controller.dart';
+import 'package:smartbudget/features/goals/domain/goal.dart';
 import 'package:smartbudget/features/reports/domain/report_figures.dart';
 import 'package:smartbudget/features/reports/domain/report_period.dart';
 import 'package:smartbudget/features/reports/domain/report_range.dart';
@@ -124,5 +126,6 @@ final reportFiguresProvider = Provider<ReportFigures>((ref) {
     debts: debts.openCount > 0 ? debts : null,
     healthScore: health.hasData ? health.score : null,
     risks: health.risks,
+    goals: ref.watch(goalsProvider).valueOrNull ?? const <Goal>[],
   );
 });

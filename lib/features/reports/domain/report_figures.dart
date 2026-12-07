@@ -14,6 +14,7 @@ import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/features/budget/domain/budget_target.dart';
 import 'package:smartbudget/features/debts/domain/debt_calculator.dart';
 import 'package:smartbudget/features/financial_health/domain/health_engine.dart';
+import 'package:smartbudget/features/goals/domain/goal.dart';
 import 'package:smartbudget/features/reports/domain/report_range.dart';
 import 'package:smartbudget/features/transactions/domain/finance_calculator.dart';
 import 'package:smartbudget/features/transactions/domain/transaction.dart';
@@ -99,6 +100,7 @@ class ReportFigures {
     this.excludedCount = 0,
     this.excludedCurrencies = const <String>{},
     this.risks = const <HealthRisk>[],
+    this.goals = const <Goal>[],
   });
 
   final ReportRange range;
@@ -144,6 +146,11 @@ class ReportFigures {
 
   bool get hasRisks => risks.isNotEmpty;
 
+  /// The account's financial goals as they stand today (saved against
+  /// target). Standing figures like [debts], not period ones; the yearly
+  /// report shows them.
+  final List<Goal> goals;
+
   bool get hasComparison => previous != null;
 
   PeriodChange? get incomeChange => previous == null
@@ -175,6 +182,7 @@ class ReportFigures {
     DebtSummary? debts,
     double? healthScore,
     List<HealthRisk> risks = const <HealthRisk>[],
+    List<Goal> goals = const <Goal>[],
   }) {
     // One record, once. Ids are unique in the ledger, but a report is the
     // last place a merge or an import bug should be allowed to show up as
@@ -218,6 +226,7 @@ class ReportFigures {
       excludedCount: excluded,
       excludedCurrencies: excludedCurrencies,
       risks: risks,
+      goals: goals,
     );
   }
 
