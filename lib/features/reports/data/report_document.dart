@@ -14,9 +14,12 @@ import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
 import 'package:smartbudget/features/debts/domain/debt_calculator.dart';
 import 'package:smartbudget/features/financial_health/domain/health_engine.dart';
+import 'package:smartbudget/features/goals/domain/goal.dart';
+import 'package:smartbudget/features/goals/domain/goal_calculator.dart';
 import 'package:smartbudget/features/reports/data/report_pdf.dart';
 import 'package:smartbudget/features/reports/domain/report_figures.dart';
 import 'package:smartbudget/features/reports/domain/report_period.dart';
+import 'package:smartbudget/features/reports/domain/report_range.dart';
 import 'package:smartbudget/features/transactions/domain/categories.dart';
 import 'package:smartbudget/features/transactions/domain/finance_calculator.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
@@ -38,9 +41,25 @@ abstract final class ReportDocument {
     final FinanceSummary s = figures.summary;
     String money(Money m) => MoneyFormatter.format(m);
 
+    // What each length of report holds. A month stays short and simple; the
+    // longer the period, the more there is to compare and to assess:
+    //
+    //   monthly    figures, the month before, a small chart, top 3
+    //   quarterly  + month by month, debts in brief
+    //   half-year  + saved so far, the health score (when there is enough
+    //              data to score)
+    //   yearly     + best month, health risks, goals, the full expense list
+    final ReportPeriod period = figures.range.period;
+    final bool monthly = period == ReportPeriod.monthly;
+    final bool yearly = period == ReportPeriod.yearly;
+    final bool assessed = period == ReportPeriod.halfYearly || yearly;
+
+    final List<MonthPoint> months = _rangeMonths(figures);
+
     return ReportPdfData(
       logoSvg: logoSvg,
       title: l.navReports,
+      headline: headline(figures, l, lang),
       subtitle: periodText(figures, l, lang),
       generatedLabel: l.reportGeneratedOn(today(lang, now)),
       kpis: <ReportRow>[
@@ -57,39 +76,202 @@ abstract final class ReportDocument {
           : null,
       comparisonTitle: l.reportVsPrevious,
       comparison: _comparison(figures, l, money),
+      comparisonHeaders: figures.hasComparison
+          ? <String>[
+              _rangeLabel(figures.range, l, lang),
+              _rangeLabel(figures.range.previous, l, lang),
+              l.reportColChange,
+            ]
+          : const <String>[],
       noComparisonLabel: l.reportNoPrevious,
-      panels: _panels(figures, l, money),
+      panels: _panels(figures, l, money,
+          debts: !monthly, health: assessed),
       trendTitle: l.sectionIncomeExpenseTrend,
-      trend: <ReportTrendPoint>[
-        for (final MonthPoint m in figures.year)
-          ReportTrendPoint(
-            MonthNames.short(lang: lang)[m.monthIndex],
-            m.income.minorUnits,
-            m.expense.minorUnits,
-            m.net.minorUnits,
-          ),
-      ],
+      trend: monthly
+          ? _monthPair(figures, lang)
+          : <ReportTrendPoint>[
+              for (final MonthPoint m in months)
+                ReportTrendPoint(
+                  MonthNames.short(lang: lang)[m.monthIndex],
+                  m.income.minorUnits,
+                  m.expense.minorUnits,
+                  m.net.minorUnits,
+                ),
+            ],
+      trendHeight: switch (period) {
+        ReportPeriod.monthly => 70,
+        ReportPeriod.quarterly => 62,
+        ReportPeriod.halfYearly => 70,
+        ReportPeriod.yearly => 100,
+      },
       trendLegend: <String>[
         l.kpiTotalIncome,
         l.kpiTotalExpenses,
         l.kpiNetProfit,
       ],
+      monthsTitle: monthly ? null : l.reportByMonth,
+      monthsHeaders: monthly
+          ? const <String>[]
+          : <String>[
+              l.reportColMonth,
+              l.kpiTotalIncome,
+              l.kpiTotalExpenses,
+              l.kpiNetProfit,
+              if (assessed) l.reportColSavedSoFar,
+            ],
+      months: monthly
+          ? const <ReportMonthRow>[]
+          : _monthRows(months, lang, money, running: assessed),
+      bestMonth: yearly ? _bestMonth(months, l, lang, money) : null,
+      // Risks belong to the full assessment, and only when the engine had
+      // enough data to score: a warning drawn from too little is a guess.
       risksTitle: l.healthRisks,
-      risks: <String>[
-        for (final HealthRisk r in figures.risks) _risk(r, l),
-      ],
+      risks: yearly && figures.healthScore != null
+          ? <String>[for (final HealthRisk r in figures.risks) _risk(r, l)]
+          : const <String>[],
       topTitle: l.reportTopCategories,
-      top: _top(figures, lang, money),
+      top: _top(figures, lang, money, l,
+          count: _topCount(period)),
+      goalsTitle: yearly ? l.sectionGoals : null,
+      goals: yearly ? _goals(figures.goals, money) : const <ReportGoalRow>[],
       incomeTitle: l.reportIncomeByCategory,
       income: _rows(figures.income, lang),
       expenseTitle: l.reportExpenseByCategory,
       expenses: _rows(figures.expenses, lang),
+      // The year's breakdown is every category: in the bars, and in the
+      // full list only when there are more than the bars show.
+      showExpenseTable:
+          yearly && figures.expenses.length > _topCount(period),
       emptyLabel: l.emptyTransactionsMessage,
       footer: 'DGOTIX Analytics · SmartBudget',
       isRtl: lang.rtl,
       insightTitle: insight == null ? null : l.reportInsightTitle,
       insight: insight,
     );
+  }
+
+  /// How many expense categories get their own bar; the rest share one
+  /// "other" line. A month stays short; a year shows nearly all of them.
+  static int _topCount(ReportPeriod p) => switch (p) {
+        ReportPeriod.monthly => 3,
+        ReportPeriod.quarterly => 3,
+        ReportPeriod.halfYearly => 4,
+        ReportPeriod.yearly => 10,
+      };
+
+  /// The period in large type: "December 2026", "Q4 2026", "2026".
+  static String headline(
+      ReportFigures figures, AppLocalizations l, AppLang lang) {
+    final ReportRange r = figures.range;
+    if (r.period == ReportPeriod.yearly) return '${r.year}';
+    return '${_subLabel(r.period, r.sub, l, lang)} ${r.year}';
+  }
+
+  /// A column heading for a range: the month, the quarter, the half or the
+  /// year, with the year whenever it is not the report's own.
+  static String _rangeLabel(
+      ReportRange r, AppLocalizations l, AppLang lang) {
+    if (r.period == ReportPeriod.yearly) return '${r.year}';
+    return '${_subLabel(r.period, r.sub, l, lang)} ${r.year}';
+  }
+
+  /// The months of the report's range, from the year series the figures
+  /// already hold — no second calculation.
+  static List<MonthPoint> _rangeMonths(ReportFigures f) {
+    final Set<int> wanted = <int>{
+      for (final ({int month, int year}) m in f.range.months) m.month - 1,
+    };
+    return <MonthPoint>[
+      for (final MonthPoint m in f.year)
+        if (wanted.contains(m.monthIndex)) m,
+    ];
+  }
+
+  /// A month beside the one before it, for the monthly report's chart. The
+  /// earlier month comes from the comparison figures, so January is set
+  /// beside December of the year before. Just the month when there is no
+  /// earlier one on record.
+  static List<ReportTrendPoint> _monthPair(ReportFigures f, AppLang lang) {
+    final List<String> names = MonthNames.short(lang: lang);
+    final FinanceSummary now = f.summary;
+    final FinanceSummary? was = f.previous;
+    return <ReportTrendPoint>[
+      if (was != null)
+        ReportTrendPoint(
+          names[(f.range.previous.sub - 1).clamp(0, 11)],
+          was.income.minorUnits,
+          was.expense.minorUnits,
+          was.net.minorUnits,
+        ),
+      ReportTrendPoint(
+        names[(f.range.sub - 1).clamp(0, 11)],
+        now.income.minorUnits,
+        now.expense.minorUnits,
+        now.net.minorUnits,
+      ),
+    ];
+  }
+
+  /// Each month of the range on a line, with the running total of what was
+  /// saved when [running].
+  static List<ReportMonthRow> _monthRows(
+    List<MonthPoint> months,
+    AppLang lang,
+    String Function(Money) money, {
+    required bool running,
+  }) {
+    final List<String> names = MonthNames.full(lang: lang);
+    int soFar = 0;
+    final List<ReportMonthRow> out = <ReportMonthRow>[];
+    for (final MonthPoint m in months) {
+      soFar += m.net.minorUnits;
+      out.add(ReportMonthRow(
+        names[m.monthIndex],
+        money(m.income),
+        money(m.expense),
+        money(m.net),
+        savedSoFar:
+            running ? money(Money(soFar, m.net.currencyCode)) : null,
+        deficit: m.net.minorUnits < 0,
+      ));
+    }
+    return out;
+  }
+
+  /// The month that saved the most, when at least two months hold records
+  /// and the best of them saved something. One month is not a "best".
+  static String? _bestMonth(List<MonthPoint> months, AppLocalizations l,
+      AppLang lang, String Function(Money) money) {
+    final List<MonthPoint> active = months
+        .where((MonthPoint m) =>
+            m.income.minorUnits != 0 || m.expense.minorUnits != 0)
+        .toList();
+    if (active.length < 2) return null;
+    MonthPoint best = active.first;
+    for (final MonthPoint m in active) {
+      if (m.net.minorUnits > best.net.minorUnits) best = m;
+    }
+    if (best.net.minorUnits <= 0) return null;
+    return l.reportBestMonth(
+        MonthNames.full(lang: lang)[best.monthIndex], money(best.net));
+  }
+
+  /// Goals in progress and reached, nearest to done first. A goal with no
+  /// target has nothing to measure and is left out.
+  static List<ReportGoalRow> _goals(
+      List<Goal> goals, String Function(Money) money) {
+    final List<Goal> measured =
+        goals.where((Goal g) => g.target.minorUnits > 0).toList()
+          ..sort((Goal a, Goal b) => GoalCalculator.progress(b)
+              .compareTo(GoalCalculator.progress(a)));
+    return <ReportGoalRow>[
+      for (final Goal g in measured.take(6))
+        ReportGoalRow(
+          g.name,
+          '${money(g.saved)} / ${money(g.target)}',
+          GoalCalculator.progress(g),
+        ),
+    ];
   }
 
   /// "Monthly — January · 2026". Also the label the written analysis is
@@ -203,8 +385,10 @@ abstract final class ReportDocument {
   static List<ReportPanel> _panels(
     ReportFigures f,
     AppLocalizations l,
-    String Function(Money) money,
-  ) {
+    String Function(Money) money, {
+    bool debts = true,
+    bool health = true,
+  }) {
     final List<ReportPanel> out = <ReportPanel>[];
 
     if (f.budget.hasBudget) {
@@ -223,7 +407,9 @@ abstract final class ReportDocument {
       ));
     }
 
-    final DebtSummary? d = f.debts;
+    // Only an account with open debts has a debt panel (the figures hold
+    // none otherwise), and a month leaves it out to stay simple.
+    final DebtSummary? d = debts ? f.debts : null;
     if (d != null) {
       out.add(ReportPanel(
         title: l.sectionDebts,
@@ -235,7 +421,9 @@ abstract final class ReportDocument {
       ));
     }
 
-    final double? score = f.healthScore;
+    // Null when the engine had too little data to score: no score is
+    // printed rather than one worked out from almost nothing.
+    final double? score = health ? f.healthScore : null;
     if (score != null) {
       out.add(ReportPanel(
         title: l.sectionFinancialHealth,
@@ -249,19 +437,41 @@ abstract final class ReportDocument {
     return out;
   }
 
-  /// The five largest expense categories, as bars against the largest.
+  /// The largest expense categories as bars against the largest, each with
+  /// its share of all spending; the rest summed on one "other" line so the
+  /// bars still add up to the total.
   static List<ReportBar> _top(
     ReportFigures f,
     AppLang lang,
     String Function(Money) money,
-  ) {
+    AppLocalizations l, {
+    int count = 5,
+  }) {
     if (f.expenses.isEmpty) return const <ReportBar>[];
     final int peak = f.expenses.first.amount.minorUnits;
     if (peak <= 0) return const <ReportBar>[];
+    final int total = f.expenses
+        .fold<int>(0, (int a, CategoryTotal t) => a + t.amount.minorUnits);
+    String? share(int minor) => total > 0
+        ? MoneyFormatter.percent(minor / total, decimals: 0)
+        : null;
+
+    final List<CategoryTotal> shown = f.expenses.take(count).toList();
+    final int rest = f.expenses
+        .skip(count)
+        .fold<int>(0, (int a, CategoryTotal t) => a + t.amount.minorUnits);
     return <ReportBar>[
-      for (final CategoryTotal t in f.expenses.take(5))
+      for (final CategoryTotal t in shown)
         ReportBar(Catalog.label(t.category, lang: lang), money(t.amount),
-            t.amount.minorUnits / peak),
+            t.amount.minorUnits / peak,
+            share: share(t.amount.minorUnits)),
+      if (rest > 0)
+        ReportBar(
+          l.reportOtherCategories,
+          money(Money(rest, f.currency)),
+          (rest / peak).clamp(0.0, 1.0),
+          share: share(rest),
+        ),
     ];
   }
 

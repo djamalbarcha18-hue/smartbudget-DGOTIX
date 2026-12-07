@@ -82,11 +82,13 @@ class ReportInsightService {
       money: money,
       label: label,
     );
+    // The prompt's version is part of the key: an analysis written to
+    // earlier instructions is not handed back for the new report.
     final String key = ReportInsightCache.keyFor(
       accountKey: accountKey,
       language: language.code,
       periodLabel: periodLabel,
-      brief: brief,
+      brief: '$kInsightPromptVersion\n$brief',
     );
 
     final String? remembered = await _cache.read(key);

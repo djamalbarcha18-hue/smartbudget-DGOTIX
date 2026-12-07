@@ -13,6 +13,7 @@ import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/features/budget/domain/budget_target.dart';
 import 'package:smartbudget/features/debts/domain/debt_calculator.dart';
 import 'package:smartbudget/features/financial_health/domain/health_engine.dart';
+import 'package:smartbudget/features/goals/domain/goal.dart';
 import 'package:smartbudget/features/reports/data/report_document.dart';
 import 'package:smartbudget/features/reports/data/report_pdf.dart';
 import 'package:smartbudget/features/reports/domain/report_figures.dart';
@@ -190,15 +191,72 @@ void main() {
       expect(d.noComparisonLabel, 'No earlier period to compare with');
     });
 
-    test('the year chart is twelve months of real totals', () {
+    test('a month is charted beside the one before it', () {
       final ReportPdfData d = _doc(AppLang.en);
+      expect(d.trend.length, 2);
+      expect(d.hasTrend, isTrue);
+      expect(d.trend.first.label, 'Dec',
+          reason: 'January is set beside December of the year before');
+      expect(d.trend.first.income, 8000000);
+      expect(d.trend.last.income, 8500000);
+      expect(d.trend.last.expense, 6290000);
+      expect(d.trend.last.net, 8500000 - 6290000,
+          reason: 'the blue bar is the month\'s own left-over');
+      expect(d.hasMonths, isFalse, reason: 'a month has no month table');
+    });
+
+    test('the year chart is twelve months of real totals', () {
+      final ReportPdfData d =
+          _doc(AppLang.en, figures: _figures(period: ReportPeriod.yearly));
       expect(d.trend.length, 12);
       expect(d.hasTrend, isTrue);
       expect(d.trend.first.income, 8500000);
       expect(d.trend.first.expense, 6290000);
-      expect(d.trend.first.net, 8500000 - 6290000,
-          reason: 'the blue bar is the month\'s own left-over');
       expect(d.trend.last.income, 0, reason: 'December 2025 is another year');
+      expect(d.trendHeight, greaterThan(_doc(AppLang.en).trendHeight));
+    });
+
+    test('a quarter charts and lists only its own three months', () {
+      final ReportPdfData d = _doc(AppLang.en,
+          figures: _figures(period: ReportPeriod.quarterly));
+      expect(d.trend.length, 3);
+      expect(d.months.length, 3);
+      expect(d.months.first.label, 'January');
+      expect(d.months.first.income, contains('85'));
+      expect(d.months.first.savedSoFar, isNull,
+          reason: 'the running total is for a half and a year');
+      expect(d.monthsHeaders.length, 4);
+      expect(d.months[1].deficit, isFalse);
+    });
+
+    test('a half-year adds what was saved so far', () {
+      final ReportPdfData d = _doc(AppLang.en,
+          figures: _figures(period: ReportPeriod.halfYearly));
+      expect(d.months.length, 6);
+      expect(d.monthsHeaders.length, 5);
+      expect(d.months.first.savedSoFar, contains('22'));
+      expect(d.months.last.savedSoFar, d.months.first.savedSoFar,
+          reason: 'nothing recorded after January');
+    });
+
+    test('the comparison names both periods and the change', () {
+      final ReportPdfData d = _doc(AppLang.en);
+      expect(d.comparisonHeaders,
+          <String>['January 2026', 'December 2025', 'Change']);
+      expect(_doc(AppLang.ar).comparisonHeaders.first, contains('يناير'));
+    });
+
+    test('the period is the headline', () {
+      expect(_doc(AppLang.en).headline, 'January 2026');
+      expect(_doc(AppLang.ar).headline, contains('يناير'));
+      expect(
+          _doc(AppLang.en, figures: _figures(period: ReportPeriod.yearly))
+              .headline,
+          '2026');
+      expect(
+          _doc(AppLang.en, figures: _figures(period: ReportPeriod.quarterly))
+              .headline,
+          contains('Q1'));
     });
 
     test('the chart says which colour is which, in the page\'s language', () {
@@ -215,6 +273,38 @@ void main() {
       expect(d.top[1].ratio, closeTo(20000 / 25000, 1e-9));
       // Sorted, largest first.
       expect(d.top[1].ratio, lessThan(d.top[0].ratio));
+      // Each carries its share of all spending: 25,000 of 62,900.
+      expect(d.top.first.share, '40%');
+    });
+
+    test('a month shows its top three; the rest are one "other" line', () {
+      final ReportPdfData d = _doc(AppLang.en,
+          figures: _figures(transactions: <Transaction>[
+            ..._txns,
+            _t(2026, 1, 3000, TransactionType.expense, 'الصحة'),
+            _t(2026, 1, 1000, TransactionType.expense, 'التعليم'),
+          ]));
+      expect(d.top.length, 4);
+      expect(d.top.last.label, 'Other categories');
+      expect(d.top.last.value, contains('4,000'));
+      expect(d.showExpenseTable, isFalse,
+          reason: 'the bars already carry every amount');
+    });
+
+    test('the year shows every category, without repeating them', () {
+      final ReportPdfData few =
+          _doc(AppLang.en, figures: _figures(period: ReportPeriod.yearly));
+      expect(few.top.length, 3);
+      expect(few.showExpenseTable, isFalse,
+          reason: 'all three are already in the bars');
+      final ReportPdfData many = _doc(AppLang.en,
+          figures: _figures(period: ReportPeriod.yearly, transactions: <Transaction>[
+            ..._txns,
+            for (int i = 0; i < 9; i++)
+              _t(2026, 2, 100 + i, TransactionType.expense, 'extra $i'),
+          ]));
+      expect(many.top.length, 11, reason: 'ten bars and one "other" line');
+      expect(many.showExpenseTable, isTrue);
     });
   });
 
@@ -266,23 +356,108 @@ void main() {
       expect(d.panels.first.meter, greaterThan(1));
     });
 
+    const DebtSummary someDebts = DebtSummary(
+      owedToMe: Money(1000000, _cur),
+      owedByMe: Money(2500000, _cur),
+      net: Money(-1500000, _cur),
+      openCount: 2,
+    );
+
     test('debts and the health score each bring their own panel', () {
       final ReportPdfData d = _doc(
         AppLang.en,
         figures: _figures(
-          debts: const DebtSummary(
-            owedToMe: Money(1000000, _cur),
-            owedByMe: Money(2500000, _cur),
-            net: Money(-1500000, _cur),
-            openCount: 2,
-          ),
-          health: 72.4,
-        ),
+            period: ReportPeriod.yearly, debts: someDebts, health: 72.4),
       );
       expect(d.panels.length, 2);
       expect(d.panels[0].title, 'Debts & Loans');
       expect(d.panels[1].rows.first.value, '72');
       expect(d.panels[1].meter, closeTo(0.724, 1e-9));
+    });
+
+    test('a month stays simple: no debts, no health score', () {
+      final ReportPdfData d = _doc(AppLang.en,
+          figures: _figures(debts: someDebts, health: 72.4));
+      expect(d.panels, isEmpty);
+    });
+
+    test('a quarter has the debts in brief, but no health score', () {
+      final ReportPdfData d = _doc(AppLang.en,
+          figures: _figures(
+              period: ReportPeriod.quarterly, debts: someDebts, health: 72.4));
+      expect(d.panels.map((ReportPanel p) => p.title),
+          <String>['Debts & Loans']);
+    });
+
+    test('a half-year adds the health score', () {
+      final ReportPdfData d = _doc(AppLang.en,
+          figures: _figures(
+              period: ReportPeriod.halfYearly, debts: someDebts, health: 72.4));
+      expect(d.panels.length, 2);
+    });
+
+    test('no score is printed when there was too little data to score', () {
+      final ReportPdfData d = _doc(AppLang.en,
+          figures: _figures(period: ReportPeriod.yearly));
+      expect(d.panels, isEmpty);
+    });
+  });
+
+  group('the year, as a whole', () {
+    test('names its best month for saving', () {
+      final ReportPdfData d = _doc(AppLang.en,
+          figures: _figures(
+              period: ReportPeriod.yearly,
+              transactions: <Transaction>[
+                ..._txns,
+                _t(2026, 3, 50000, TransactionType.income, 'راتب أساسي'),
+                _t(2026, 3, 10000, TransactionType.expense, 'الطعام'),
+              ]));
+      expect(d.bestMonth, contains('March'));
+      expect(d.bestMonth, contains('40,000'));
+    });
+
+    test('one active month is not a "best"', () {
+      expect(
+          _doc(AppLang.en, figures: _figures(period: ReportPeriod.yearly))
+              .bestMonth,
+          isNull);
+    });
+
+    test('shorter periods do not name one', () {
+      expect(_doc(AppLang.en).bestMonth, isNull);
+    });
+
+    test('shows the goals, nearest to done first', () {
+      final ReportFigures f = ReportFigures.build(
+        range: const ReportRange(
+            period: ReportPeriod.yearly, year: 2026, sub: 1),
+        currency: _cur,
+        transactions: _txns,
+        budgets: const <BudgetTarget>[],
+        goals: <Goal>[
+          Goal(
+            id: 'a',
+            name: 'Car',
+            target: _m(100000),
+            saved: _m(25000),
+            createdAt: DateTime(2026),
+          ),
+          Goal(
+            id: 'b',
+            name: 'Hajj',
+            target: _m(50000),
+            saved: _m(40000),
+            createdAt: DateTime(2026),
+          ),
+        ],
+      );
+      final ReportPdfData d = _doc(AppLang.en, figures: f);
+      expect(d.hasGoals, isTrue);
+      expect(d.goals.first.name, 'Hajj');
+      expect(d.goals.first.ratio, closeTo(0.8, 1e-9));
+      expect(_doc(AppLang.en, figures: _figures()).hasGoals, isFalse,
+          reason: 'goals belong to the year');
     });
   });
 
@@ -293,11 +468,28 @@ void main() {
       expect(d.hasRisks, isFalse);
     });
 
-    test('each risk is stated in the report\'s language', () {
-      final ReportFigures f = _figures(risks: const <HealthRisk>[
+    test('risks are left out of shorter reports and unscored years', () {
+      const List<HealthRisk> r = <HealthRisk>[
         HealthRisk(RiskKind.negativeCashFlow),
-        HealthRisk(RiskKind.highDebtToIncome),
-      ]);
+      ];
+      expect(_doc(AppLang.en, figures: _figures(health: 40, risks: r)).hasRisks,
+          isFalse);
+      expect(
+          _doc(AppLang.en,
+                  figures: _figures(period: ReportPeriod.yearly, risks: r))
+              .hasRisks,
+          isFalse,
+          reason: 'too little data to score is too little to warn on');
+    });
+
+    test('each risk is stated in the report\'s language', () {
+      final ReportFigures f = _figures(
+          period: ReportPeriod.yearly,
+          health: 40,
+          risks: const <HealthRisk>[
+            HealthRisk(RiskKind.negativeCashFlow),
+            HealthRisk(RiskKind.highDebtToIncome),
+          ]);
       final ReportPdfData en = _doc(AppLang.en, figures: f);
       expect(en.hasRisks, isTrue);
       expect(en.risks.length, 2);
@@ -311,9 +503,10 @@ void main() {
     test('every kind the engine can raise has a sentence', () {
       for (final RiskKind kind in RiskKind.values) {
         final ReportPdfData d = _doc(AppLang.en,
-            figures: _figures(risks: <HealthRisk>[
-              HealthRisk(kind),
-            ]));
+            figures: _figures(
+                period: ReportPeriod.yearly,
+                health: 40,
+                risks: <HealthRisk>[HealthRisk(kind)]));
         expect(d.risks.single.trim(), isNotEmpty, reason: kind.name);
       }
     });

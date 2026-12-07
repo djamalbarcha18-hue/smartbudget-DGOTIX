@@ -297,17 +297,29 @@ void main() {
       expect(_brief(), isNot(contains('Not included')));
     });
 
-    test('the register asked for is analysis, brief and numeric', () {
+    test('the register asked for is plain, brief and numeric', () {
       final String p = ReportInsight.prompt('Arabic');
-      expect(p, contains('financial analysis'));
-      expect(p, contains('At most 80 words'));
-      expect(p, contains('three steps'));
-      expect(p, contains('two sentences'));
-      // Motivating by arithmetic, and nothing literary.
+      expect(p, contains('ordinary person'));
+      expect(p, contains('plain, everyday words'));
+      expect(p, contains('At most 110 words'));
+      expect(p, contains('three practical steps'));
+      // The five questions the reading answers.
+      expect(p, contains('What happened to your money'));
+      expect(p, contains('deserves attention'));
+      expect(p, contains('rose unusually'));
+      expect(p, contains('Where you could save more'));
+      // Nothing invented, nothing literary.
+      expect(p, contains('never state a figure, a transaction'));
+      expect(p, contains('too few to say anything'));
       expect(p, contains('not by praise'));
-      expect(p, contains('No congratulating'));
       expect(p, contains('No metaphor'));
       expect(p, contains('do not recompute'));
+    });
+
+    test('numbering the model adds anyway is stripped', () {
+      expect(ReportInsight.clean('1. You spent less.\n2) Food: 30%'),
+          'You spent less.\nFood: 30%');
+      expect(ReportInsight.clean('2,000 DZD saved'), '2,000 DZD saved');
     });
 
     test('an empty period says so rather than sending an empty shape', () {

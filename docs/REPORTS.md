@@ -20,19 +20,38 @@ same feature plus an assistant request to spend.
 
 ## What the page holds
 
-Each section appears only when the account has something to put in it; a
-panel of zeroes tells the reader nothing.
+The report is written for someone with no financial training: plain words,
+the important numbers first, nothing on the page without a purpose. What it
+holds depends on its length — a month stays short; the longer the period, the
+more there is to compare and to assess. Each section still appears only when
+the account has something to put in it.
 
-| | |
-|---|---|
-| Header | the DGOTIX logo, drawn from `assets/brand/dgotix-logo.svg` as vector, with the wordmark set in type as the fallback if the asset cannot be read |
-| Four headline figures | income, expenses, left over, savings rate |
-| The written analysis | PRO, and only when asked for |
-| Against the period before | the four figures, this period and last, with the move — in points for the savings rate, because a rate moving 11.3% → 26.0% rose by 14.7 points, not by 130% |
-| Budget · Debts · Health | planned/spent/left with a meter, the debt balances, the health score out of 100 |
-| The year | twelve months as grouped columns — **green income, red expenses, blue left over**, with the three words under the title saying which is which |
-| Largest categories | the five biggest expenses as proportional bars, red, following the same rule |
-| Income and expenses | the full tables |
+| | Month | Quarter | Half-year | Year |
+|---|:-:|:-:|:-:|:-:|
+| Header: DGOTIX logo, the period as the headline, the date made | ✅ | ✅ | ✅ | ✅ |
+| Four figures — income (green), expenses (red), left over and savings rate (blue) | ✅ | ✅ | ✅ | ✅ |
+| Against the period before, with both periods named over the columns | ✅ | ✅ | ✅ | ✅ |
+| Chart: this month beside the last one | ✅ | | | |
+| Month by month: income, expenses, saved | | ✅ | ✅ | ✅ |
+| … and saved so far (running total) | | | ✅ | ✅ |
+| Chart of the period's own months | | ✅ | ✅ | ✅ |
+| Best month for saving (needs two active months) | | | | ✅ |
+| Largest expense categories with their share; the rest on one "other" line | top 3 | top 5 | top 5 | top 6 |
+| Budget: planned, spent, left | ✅ | ✅ | ✅ | ✅ |
+| Debts (only with open debts) | | brief | ✅ | ✅ |
+| Health score (only when the engine has enough data to score) | | | ✅ | ✅ |
+| Health risks (only with a score) | | | | ✅ |
+| Financial goals: saved against target | | | | ✅ |
+| Income by source | ✅ | ✅ | ✅ | ✅ |
+| Full expense list | | | | ✅ |
+| DGOTIX AI reading (PRO, when asked for) — **on a page of its own, after the figures** | ✅ | ✅ | ✅ | ✅ |
+
+The AI reading answers five plain questions — what happened to the money,
+which category deserves attention, whether spending rose unusually, where to
+save, and three practical steps — from the totals already printed, never
+from transactions. Re-exporting the same figures reads it back from the
+device without a new request (`ReportInsightCache`, keyed with the prompt's
+version).
 
 Everything is computed by `ReportFigures` and turned into the page by
 `ReportDocument` — neither touches Flutter or the network, so the whole

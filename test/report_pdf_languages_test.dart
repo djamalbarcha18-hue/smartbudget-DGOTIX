@@ -88,8 +88,36 @@ ReportPdfData _data(AppLang lang, {bool full = true}) => ReportPdfData(
           : const <String>[],
       topTitle: full ? 'Largest' : null,
       top: full
-          ? <ReportBar>[ReportBar(_sample[lang]!, '25,000', 1.0)]
+          ? <ReportBar>[
+              ReportBar(_sample[lang]!, '25,000', 1.0, share: '40%'),
+              const ReportBar('Other', '4,000', 0.16, share: '6%'),
+            ]
           : const <ReportBar>[],
+      headline: full ? '${_sample[lang]} 2026' : null,
+      comparisonHeaders: full
+          ? <String>[_sample[lang]!, '2025', 'Change']
+          : const <String>[],
+      trendHeight: 100,
+      monthsTitle: full ? 'Month by month' : null,
+      monthsHeaders: full
+          ? <String>[_sample[lang]!, 'In', 'Out', 'Saved', 'So far']
+          : const <String>[],
+      months: full
+          ? <ReportMonthRow>[
+              for (int i = 0; i < 6; i++)
+                ReportMonthRow(_sample[lang]!, '8,000', '6,000',
+                    i == 2 ? '-900' : '2,000',
+                    savedSoFar: '${i * 2},000', deficit: i == 2),
+            ]
+          : const <ReportMonthRow>[],
+      bestMonth: full ? '${_sample[lang]}: 2,000' : null,
+      goalsTitle: full ? 'Goals' : null,
+      goals: full
+          ? <ReportGoalRow>[
+              ReportGoalRow(_sample[lang]!, '400 / 500', 0.8),
+              const ReportGoalRow('Done', '500 / 500', 1.0),
+            ]
+          : const <ReportGoalRow>[],
       incomeTitle: 'Income',
       income: <ReportRow>[ReportRow(_sample[lang]!, '70,000')],
       expenseTitle: 'Expenses',

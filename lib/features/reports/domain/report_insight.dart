@@ -25,7 +25,12 @@ const int kInsightCategories = 8;
 /// The commentary is meant to be two sentences and three steps. A word cap
 /// in the prompt is a request, not a guarantee; dropping whole trailing
 /// lines here keeps it short without ever cutting a sentence in half.
-const int kInsightMaxLines = 6;
+const int kInsightMaxLines = 8;
+
+/// Bumped whenever [ReportInsight.prompt] changes, so an analysis written
+/// to the old instructions is not read back from the device for the new
+/// report (see [ReportInsightService]).
+const String kInsightPromptVersion = 'v2-plain';
 
 abstract final class ReportInsight {
   /// The figures to be explained, as compact lines.
@@ -153,30 +158,33 @@ abstract final class ReportInsight {
   /// [languageName] is the report's own language, in English, so the writing
   /// matches the rest of the page rather than the device's locale.
   static String prompt(String languageName) => <String>[
-        'Write the analyst commentary for this financial report, in '
+        'Write a short reading of this personal financial report, in '
             '$languageName.',
-        'Reader: the account holder. Register: financial analysis. Concise, '
-            'quantitative, forward-looking.',
-        'Exactly two parts, in this order, and nothing else:',
-        '1. Reading: two sentences. Each one states a ratio or an amount from '
-            'the figures below - the expense ratio, the savings rate, the '
-            'move against the period before, the share of the budget used, '
-            'or the share of the largest category - and names that category.',
-        '2. Next: exactly three steps, one line each, under twelve words. '
-            'Each line names one category, one target figure, and the amount '
-            'it frees over the period.',
-        'At most 80 words in total. Shorter is better.',
+        'Reader: an ordinary person with no financial training. Use plain, '
+            'everyday words. No financial analysis jargon: say "you spent", '
+            '"you saved", "your biggest expense", not "expenditure '
+            'distribution" or "fixed-cost concentration".',
+        'Answer these, in this order, one short line each, and nothing else:',
+        '1. What happened to your money this period (one sentence with the '
+            'income, the spending or what was left, as printed below).',
+        '2. Which spending category deserves attention, named, with its '
+            'amount or share.',
+        '3. Whether any spending rose unusually against the period before - '
+            'only if the figures below show it; otherwise say it stayed close.',
+        '4. Where you could save more: one category and a realistic amount.',
+        '5. Then exactly three practical steps for next period, one line '
+            'each, under twelve words, each naming a category or an amount.',
+        'At most 110 words in total. Shorter is better.',
         'Use only the figures below. Copy them as printed; do not recompute, '
-            'convert or re-round them, and never state a figure that is not '
-            'there.',
-        'Motivate by arithmetic, not by praise: name the figure the next '
-            'period could reach and what it is worth. No congratulating, no '
+            'convert or re-round them, and never state a figure, a '
+            'transaction or a fact that is not there.',
+        'Motivate by arithmetic, not by praise: no congratulating, no '
             'scolding, no encouragement without a number.',
-        'No metaphor, no imagery, no adjectives of mood, no narrative. No '
-            'headings, no markdown, no bullet characters, no greeting, no '
-            'sign-off, no mention of being an AI.',
-        'If the period is empty, or the figures are too few to carry a '
-            'ratio, say that in one sentence and stop.',
+        'No metaphor, no imagery, no narrative. No headings, no markdown, no '
+            'bullet characters, no numbering, no greeting, no sign-off, no '
+            'mention of being an AI.',
+        'If the period is empty, or the figures are too few to say anything '
+            'useful, say that plainly in one sentence and stop.',
       ].join('\n');
 
   /// Tidies what came back so it can be set as plain paragraphs.
@@ -194,6 +202,7 @@ abstract final class ReportInsight {
       line = line
           .replaceAll(RegExp(r'^\s*#{1,6}\s*'), '')
           .replaceAll(RegExp(r'^\s*[-*•]\s*'), '')
+          .replaceAll(RegExp(r'^\s*\d{1,2}[.)]\s+'), '')
           .replaceAll(RegExp(r'\*\*?'), '')
           .trim();
       if (line.isEmpty) continue;
