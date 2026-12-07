@@ -91,7 +91,8 @@ class _ExportPdfButtonState extends ConsumerState<ExportPdfButton> {
   /// on top of a running progress bar. Declined: the report is made
   /// without the commentary.
   Future<bool> _prepare() async {
-    _insightThisTime = _withInsight && await AiConsent.ensure(context, ref);
+    _insightThisTime = _withInsight && await AiConsent.ensure(context, ref,
+            use: AiConsentUse.report);
     return mounted;
   }
 

@@ -106,7 +106,8 @@ class _AskDgotixCardState extends ConsumerState<AskDgotixCard> {
       return;
     }
     // Asked once: what is sent to DGOTIX AI, and where.
-    if (!await AiConsent.ensure(context, ref) || !mounted) return;
+    if (!await AiConsent.ensure(context, ref,
+            use: AiConsentUse.chat) || !mounted) return;
     _ctrl.clear();
     chat.add(ChatMessage(fromUser: true, text: q));
     // Memory: the recent turns before this question, trimmed and alternating.
