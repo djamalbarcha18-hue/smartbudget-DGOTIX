@@ -68,6 +68,8 @@ abstract final class ReportDocument {
         ReportRow(l.kpiNetProfit, money(s.net)),
         ReportRow(l.kpiSavingsRate, MoneyFormatter.percent(s.savingsRate)),
       ],
+      summary: _summary(figures, l, money),
+      summaryWarning: s.net.minorUnits < 0,
       excludedNote: figures.hasExcluded
           ? l.reportExcludedNote(
               figures.excludedCount,
@@ -162,6 +164,42 @@ abstract final class ReportDocument {
         ReportPeriod.halfYearly => 4,
         ReportPeriod.yearly => 10,
       };
+
+  /// The figures in one or two plain sentences: how much of the income was
+  /// kept (or by how much spending passed it), then how that compares with
+  /// the period before. Built from the same summary the cards print, so the
+  /// sentence and the numbers cannot disagree. Null for an empty period.
+  static String? _summary(
+      ReportFigures f, AppLocalizations l, String Function(Money) money) {
+    final FinanceSummary s = f.summary;
+    final int income = s.income.minorUnits;
+    final int expense = s.expense.minorUnits;
+    if (income == 0 && expense == 0) return null;
+
+    if (income == 0) {
+      return l.reportSummaryNoIncome(money(s.expense));
+    }
+    if (s.net.minorUnits < 0) {
+      return l.reportSummaryOverspent(money(
+          Money(-s.net.minorUnits, s.net.currencyCode)));
+    }
+
+    final String first =
+        l.reportSummarySaved(MoneyFormatter.percent(s.savingsRate, decimals: 0));
+    final FinanceSummary? was = f.previous;
+    // A comparison only means something against a period that had income
+    // to keep a share of.
+    if (was == null || was.income.minorUnits == 0) return first;
+    final double points = (s.savingsRate - was.savingsRate) * 100;
+    final String before =
+        MoneyFormatter.percent(was.savingsRate, decimals: 0);
+    final String second = points.abs() < 1
+        ? l.reportSummarySame
+        : points > 0
+            ? l.reportSummaryBetter(before)
+            : l.reportSummaryWorse(before);
+    return '$first $second';
+  }
 
   /// The period in large type: "December 2026", "Q4 2026", "2026".
   static String headline(

@@ -186,6 +186,8 @@ class ReportPdfData {
     this.goalsTitle,
     this.goals = const <ReportGoalRow>[],
     this.showExpenseTable = true,
+    this.summary,
+    this.summaryWarning = false,
   });
 
   final String title; // functional report title
@@ -276,6 +278,16 @@ class ReportPdfData {
   /// carry every amount on shorter reports; the year shows the whole list.
   final bool showExpenseTable;
 
+  /// One or two plain sentences under the figures saying what they mean
+  /// ("You kept 77% of your income… Better than the period before.").
+  /// Worked out from the figures, not written by the assistant, so every
+  /// reader gets it. Null when the period holds nothing.
+  final String? summary;
+
+  /// The period spent more than it took in: the summary is set in the
+  /// expense colour rather than the brand's.
+  final bool summaryWarning;
+
   bool get hasMonths => monthsTitle != null && months.isNotEmpty;
 
   bool get hasGoals => goalsTitle != null && goals.isNotEmpty;
@@ -346,6 +358,10 @@ abstract final class ReportPdfBuilder {
         footer: (pw.Context ctx) => _footer(data, ctx),
         build: (pw.Context ctx) => <pw.Widget>[
           _kpis(data),
+          if (data.summary != null) ...<pw.Widget>[
+            pw.SizedBox(height: 10),
+            _summary(data.summary!, warning: data.summaryWarning),
+          ],
           if (data.excludedNote != null) ...<pw.Widget>[
             pw.SizedBox(height: 8),
             _excluded(data.excludedNote!),
@@ -583,6 +599,25 @@ abstract final class ReportPdfBuilder {
           ),
       ],
       lead: 3,
+    );
+  }
+
+  /// What the figures mean, in a sentence or two, on a soft band: blue for
+  /// an ordinary period, red for one that spent more than it took in.
+  static pw.Widget _summary(String text, {bool warning = false}) {
+    return pw.Container(
+      width: double.infinity,
+      padding: const pw.EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+      decoration: pw.BoxDecoration(
+        color: warning ? _warnTint : _tint,
+        borderRadius: pw.BorderRadius.circular(6),
+      ),
+      child: pw.Text(pdfSafe(text),
+          style: pw.TextStyle(
+              color: warning ? _down : _ink,
+              fontWeight: pw.FontWeight.bold,
+              fontSize: 10.5,
+              lineSpacing: 2)),
     );
   }
 
