@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -96,7 +95,8 @@ class _ExportPdfButtonState extends ConsumerState<ExportPdfButton> {
     return mounted;
   }
 
-  Future<void> _export(ValueChanged<double> progress) async {
+  Future<Future<void> Function()?> _export(
+      ValueChanged<double> progress) async {
     final String failed = AppLocalizations.of(context).reportPdfFailed;
     final String noInsight = AppLocalizations.of(context).reportInsightFailed;
     final AppLang ui = appLangOf(context);
@@ -163,16 +163,18 @@ class _ExportPdfButtonState extends ConsumerState<ExportPdfButton> {
       final Uint8List bytes = await ReportPdfBuilder.build(data,
           base: base, bold: bold, fallback: fallback);
       progress(1);
-      // The file is ready: the pill finishes its "done" animation while the
-      // system print / save sheet opens (that sheet stays open as long as
-      // the reader wants, so it is not waited on).
-      unawaited(Printing.layoutPdf(
-        name: 'DGOTIX-Analytics-$year.pdf',
-        onLayout: (PdfPageFormat format) async => bytes,
-      ).catchError((Object _) {
-        AppNotify.error(failed);
-        return false;
-      }));
+      // Handed back to the pill, which opens the print / save sheet only
+      // after its "PDF ready" state has been seen.
+      return () async {
+        try {
+          await Printing.layoutPdf(
+            name: 'DGOTIX-Analytics-$year.pdf',
+            onLayout: (PdfPageFormat format) async => bytes,
+          );
+        } catch (_) {
+          AppNotify.error(failed);
+        }
+      };
     } catch (_) {
       AppNotify.error(failed);
       rethrow; // the pill shows its error state

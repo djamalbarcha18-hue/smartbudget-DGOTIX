@@ -32,7 +32,11 @@ class PdfExportPill extends StatefulWidget {
   final String label;
   final String doneLabel;
   final String fileName;
-  final Future<void> Function(ValueChanged<double> reportProgress) onExport;
+  /// Builds the file. Returns the step that hands it to the user (the
+  /// print / save sheet), which runs only after the green "done" state has
+  /// been seen — otherwise the system sheet covers the animation at once.
+  final Future<Future<void> Function()?> Function(
+      ValueChanged<double> reportProgress) onExport;
 
   /// Shows a lock and calls [onLockedTap] instead of exporting.
   final bool locked;
@@ -87,10 +91,13 @@ class _PdfExportPillState extends State<PdfExportPill> {
       _set(() => _progress += (0.9 - _progress) * 0.07);
     });
 
+    final Stopwatch shown = Stopwatch()..start();
+    Future<void> Function()? deliver;
     try {
-      await widget.onExport((double p) {
+      deliver = await widget.onExport((double p) {
         // Never backwards: a real mark below the creep is simply passed.
-        final double v = p.clamp(0.0, 1.0);
+        // The last stretch to 100 % is drawn by the sweep below.
+        final double v = p.clamp(0.0, 0.95);
         if (v > _progress) _set(() => _progress = v);
       });
     } catch (_) {
@@ -104,13 +111,33 @@ class _PdfExportPillState extends State<PdfExportPill> {
       return;
     }
 
+    // A fast export still shows its progress long enough to be read.
+    final int left = 900 - shown.elapsedMilliseconds;
+    if (left > 0) await _wait(left);
     _creep?.cancel();
-    _set(() => _progress = 1);
-    await _wait(450); // the fill reaches the end, 100 %
-    _set(() => _phase = _Phase.finishing);
-    await _wait(650);
-    _set(() => _phase = _Phase.done);
-    await _wait(2000);
+
+    // The fill sweeps to the end and the percentage counts up to 100 %.
+    final double from = _progress;
+    for (int i = 1; i <= 8; i++) {
+      _set(() => _progress = from + (1 - from) * i / 8);
+      await _wait(70);
+    }
+    await _wait(350);
+
+    _set(() => _phase = _Phase.finishing); // green + spinner
+    await _wait(600);
+    _set(() => _phase = _Phase.done); // check + "PDF ready"
+    await _wait(900);
+
+    // Only now the system sheet opens over the app.
+    if (deliver != null) {
+      try {
+        await deliver();
+      } catch (_) {
+        // The caller reports its own failure.
+      }
+    }
+    await _wait(600);
     _set(() {
       _phase = _Phase.idle;
       _progress = 0;
