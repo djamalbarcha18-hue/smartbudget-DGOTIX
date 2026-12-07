@@ -1036,6 +1036,9 @@
 
   "reportExportPdf": "Export PDF",
   "reportPdfReady": "PDF ready",
+  "reportPreviewTitle": "Your report",
+  "reportDownload": "Download",
+  "reportShare": "Share",
   "reportGeneratedOn": "Generated {date}",
   "@reportGeneratedOn": { "placeholders": { "date": { "type": "String" } } },
   "reportPdfFailed": "Couldn't generate the PDF. Check your connection and try again.",
