@@ -1,20 +1,25 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
 import 'package:smartbudget/core/l10n/date_text.dart';
+import 'package:smartbudget/core/money/money.dart';
+import 'package:smartbudget/core/money/money_formatter.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
+import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/design_system/components/ds_skeleton.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
+import 'package:smartbudget/features/exchange_rates/application/rates_controller.dart';
 import 'package:smartbudget/features/markets/application/markets_controllers.dart';
 import 'package:smartbudget/features/markets/domain/business_impact.dart';
 import 'package:smartbudget/features/markets/domain/commodity_models.dart';
 import 'package:smartbudget/features/markets/domain/market_category.dart';
-import 'package:smartbudget/features/markets/domain/market_models.dart';
 import 'package:smartbudget/features/markets/domain/metals_calculator.dart';
+import 'package:smartbudget/features/markets/presentation/sparkline.dart';
 import 'package:smartbudget/features/sync/presentation/page_skeleton.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
@@ -71,15 +76,19 @@ class MarketCategoryTabs extends ConsumerWidget {
 }
 
 /// Small coloured badge for a price's data quality.
+/// A month's average says so, whatever its quality.
 class QualityBadge extends StatelessWidget {
-  const QualityBadge({super.key, required this.quality});
+  const QualityBadge({super.key, required this.quality, this.monthly = false});
   final PriceQuality quality;
+  final bool monthly;
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context);
     final DsColors c = context.dsColors;
-    final (String text, Color color) = switch (quality) {
+    final (String text, Color color) = monthly
+        ? (l.qualityMonthly, c.textMuted)
+        : switch (quality) {
       PriceQuality.realtime => (l.qualityRealtime, c.income),
       PriceQuality.nearRealtime => (l.qualityNearRealtime, c.income),
       PriceQuality.delayed => (l.qualityDelayed, c.warning),
@@ -101,17 +110,63 @@ class QualityBadge extends StatelessWidget {
   }
 }
 
-/// Precious metals: spot per ounce/gram/kg + karats (gold) / fineness (silver),
-/// in USD and the user's base currency.
+/// USD → the user's currency from the app's one rate map (the rates screen's,
+/// the user's own rates included), so a price here matches the metals page
+/// and the dashboard; null without a rate.
+double? _usdToBase(WidgetRef ref, String base) {
+  if (base == 'USD') return 1;
+  final double? r = ref.watch(ratesProvider)[base];
+  return (r == null || r <= 0) ? null : r;
+}
+
+/// Keeps the live metal prices fresh while they are on screen: every minute,
+/// only while the app is in front, straight from the free source (no load on
+/// the app's own servers).
+class LiveMetalsRefresh extends ConsumerStatefulWidget {
+  const LiveMetalsRefresh({super.key, required this.child});
+  final Widget child;
+
+  static const Duration every = Duration(minutes: 1);
+
+  @override
+  ConsumerState<LiveMetalsRefresh> createState() => _LiveMetalsRefreshState();
+}
+
+class _LiveMetalsRefreshState extends ConsumerState<LiveMetalsRefresh> {
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(LiveMetalsRefresh.every, (_) {
+      if (!mounted) return;
+      final AppLifecycleState? s = WidgetsBinding.instance.lifecycleState;
+      if (s != null && s != AppLifecycleState.resumed) return;
+      ref.invalidate(commodityQuotesProvider(MarketCategory.preciousMetals));
+      ref.invalidate(commodityQuotesProvider(MarketCategory.industrialMetals));
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
+
+/// Precious metals: the gram price in the user's currency first (with its
+/// day change and line), then the ounce and kilogram, the karats (gold) or
+/// fineness (silver), and the world price in USD.
 class PreciousMetalsSection extends ConsumerWidget {
   const PreciousMetalsSection({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final String base = ref.watch(baseCurrencyProvider);
-    final double? usdToBase = ref
-        .watch(fxSnapshotProvider)
-        .whenOrNull(data: (FxSnapshot s) => s.cross('USD', base));
+    final double? usdToBase = _usdToBase(ref, base);
     final AsyncValue<List<CommodityQuote>> quotes =
         ref.watch(commodityQuotesProvider(MarketCategory.preciousMetals));
     void retry() =>
@@ -143,13 +198,13 @@ class _MetalCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context);
-    final AppLang lang = appLangOf(context);
     final bool local = usdToBase != null;
     final String cur = local ? base : 'USD';
     double conv(double usd) => local ? usd * usdToBase! : usd;
 
     final double? oz = quote.priceUsd;
-    final List<int>? karats = quote.code == 'XAU' ? MetalsCalculator.goldKarats : null;
+    final bool gold = quote.code == 'XAU';
+    final List<int>? karats = gold ? MetalsCalculator.goldKarats : null;
     final List<int>? fineness =
         quote.code == 'XAG' ? MetalsCalculator.silverFineness : null;
 
@@ -157,60 +212,62 @@ class _MetalCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Row(
-            children: <Widget>[
-              Expanded(
-                child: Text('${lang.isAr ? quote.nameAr : quote.nameEn} · ${quote.code}',
-                    style: Theme.of(context).textTheme.titleMedium),
-              ),
-              QualityBadge(quality: quote.quality),
-            ],
-          ),
+          _CardHeader(quote: quote),
           const SizedBox(height: DsSpacing.md),
           if (oz == null)
             Text(l.marketUnavailable,
                 style: Theme.of(context).textTheme.bodySmall)
           else ...<Widget>[
+            _Headline(
+              price: _money(conv(MetalsCalculator.perGram(oz)), cur),
+              caption: '${l.perGram} · ${gold ? '24K' : '999'}',
+              changePct: quote.change24h,
+              spark: quote.sparkline,
+            ),
+            const SizedBox(height: DsSpacing.md),
             Wrap(
               spacing: DsSpacing.xl,
               runSpacing: DsSpacing.sm,
               children: <Widget>[
-                _Stat(label: l.perOunce, value: '${_fmt(conv(oz))} $cur'),
-                _Stat(
-                    label: l.perGram,
-                    value: '${_fmt(conv(MetalsCalculator.perGram(oz)))} $cur'),
+                _Stat(label: l.perOunce, value: _money(conv(oz), cur)),
                 _Stat(
                     label: l.perKilogram,
-                    value:
-                        '${_fmt(conv(MetalsCalculator.perKilogram(oz)))} $cur'),
+                    value: _money(conv(MetalsCalculator.perKilogram(oz)), cur)),
+                if (cur != 'USD')
+                  _Stat(
+                      label: 'USD · ${l.perOunce}',
+                      value: _money(oz, 'USD'),
+                      faint: true),
               ],
             ),
             if (karats != null) ...<Widget>[
               const SizedBox(height: DsSpacing.md),
               Text(l.karatTable, style: Theme.of(context).textTheme.labelMedium),
               const SizedBox(height: DsSpacing.xs),
-              _KaratChips(
+              _PurityChips(
                 labels: <String>[for (final int k in karats) '${k}K'],
-                pricesPerGram: <double>[
+                prices: <String>[
                   for (final int k in karats)
-                    conv(MetalsCalculator.karatPrice(
-                        MetalsCalculator.perGram(oz), k)),
+                    _money(
+                        conv(MetalsCalculator.karatPrice(
+                            MetalsCalculator.perGram(oz), k)),
+                        cur),
                 ],
-                cur: cur,
               ),
             ],
             if (fineness != null) ...<Widget>[
               const SizedBox(height: DsSpacing.md),
               Text(l.purityTable, style: Theme.of(context).textTheme.labelMedium),
               const SizedBox(height: DsSpacing.xs),
-              _KaratChips(
+              _PurityChips(
                 labels: <String>[for (final int f in fineness) '$f'],
-                pricesPerGram: <double>[
+                prices: <String>[
                   for (final int f in fineness)
-                    conv(MetalsCalculator.finenessPrice(
-                        MetalsCalculator.perGram(oz), f)),
+                    _money(
+                        conv(MetalsCalculator.finenessPrice(
+                            MetalsCalculator.perGram(oz), f)),
+                        cur),
                 ],
-                cur: cur,
               ),
             ],
           ],
@@ -222,16 +279,17 @@ class _MetalCard extends StatelessWidget {
   }
 }
 
-class _KaratChips extends StatelessWidget {
-  const _KaratChips(
-      {required this.labels, required this.pricesPerGram, required this.cur});
+/// Purity and its gram price, always in that order and each kept whole, so
+/// gold's karats and silver's fineness read the same way in any language.
+class _PurityChips extends StatelessWidget {
+  const _PurityChips({required this.labels, required this.prices});
   final List<String> labels;
-  final List<double> pricesPerGram;
-  final String cur;
+  final List<String> prices;
 
   @override
   Widget build(BuildContext context) {
     final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
     return Wrap(
       spacing: DsSpacing.sm,
       runSpacing: DsSpacing.sm,
@@ -245,8 +303,17 @@ class _KaratChips extends StatelessWidget {
               borderRadius: DsRadius.brSm,
               border: Border.all(color: c.border),
             ),
-            child: Text('${labels[i]} · ${_fmt(pricesPerGram[i])} $cur/g',
-                style: Theme.of(context).textTheme.labelSmall),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Text(_ltr(labels[i]),
+                    style: t.labelSmall?.copyWith(color: c.textMuted)),
+                const SizedBox(width: DsSpacing.sm),
+                Text(prices[i],
+                    style: t.labelMedium?.copyWith(
+                        color: c.textPrimary, fontWeight: FontWeight.w600)),
+              ],
+            ),
           ),
       ],
     );
@@ -261,9 +328,7 @@ class CommodityCategorySection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final String base = ref.watch(baseCurrencyProvider);
-    final double? usdToBase = ref
-        .watch(fxSnapshotProvider)
-        .whenOrNull(data: (FxSnapshot s) => s.cross('USD', base));
+    final double? usdToBase = _usdToBase(ref, base);
     final AsyncValue<List<CommodityQuote>> quotes =
         ref.watch(commodityQuotesProvider(category));
     void retry() => ref.invalidate(commodityQuotesProvider(category));
@@ -271,12 +336,15 @@ class CommodityCategorySection extends ConsumerWidget {
     return quotes.when(
       loading: () => _Loading(onRetry: retry),
       error: (Object e, StackTrace _) => PageLoadError(onRetry: retry),
-      // Live prices first, each on its own card; the ones still waiting for
-      // a data source together on one, so they don't crowd the page.
+      // Live prices first, then the months' averages, each on its own card;
+      // the ones still waiting for a data source together on one, so they
+      // don't crowd the page.
       data: (List<CommodityQuote> list) {
         final List<CommodityQuote> live = <CommodityQuote>[
           for (final CommodityQuote q in list)
-            if (q.priceUsd != null) q,
+            if (q.priceUsd != null && !q.monthly) q,
+          for (final CommodityQuote q in list)
+            if (q.priceUsd != null && q.monthly) q,
         ];
         final List<CommodityQuote> waiting = <CommodityQuote>[
           for (final CommodityQuote q in list)
@@ -426,52 +494,44 @@ class _CommodityCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context);
     final AppLang lang = appLangOf(context);
+    final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
     final ImpactNote? impact = BusinessImpact.forCode(quote.code);
     final bool local = usdToBase != null;
+    final String cur = local ? base : 'USD';
+    double conv(double usd) => local ? usd * usdToBase! : usd;
+    final double? price = quote.priceUsd;
+    final String unit = unitText(l, quote.unitLabel);
 
     return GlassCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Row(
-            children: <Widget>[
-              Expanded(
-                child: Text('${lang.isAr ? quote.nameAr : quote.nameEn} · ${quote.code}',
-                    style: Theme.of(context).textTheme.titleSmall),
-              ),
-              QualityBadge(quality: quote.quality),
-            ],
-          ),
+          _CardHeader(quote: quote, small: true),
           const SizedBox(height: DsSpacing.sm),
-          Row(
-            children: <Widget>[
-              Expanded(
-                child: quote.priceUsd == null
-                    ? Text(l.marketUnavailable,
-                        style: Theme.of(context).textTheme.bodyMedium)
-                    : Text(
-                        '${_fmt(quote.priceUsd!)} USD'
-                        '${local ? '  ·  ${_fmt(quote.priceUsd! * usdToBase!)} $base' : ''}',
-                        style: Theme.of(context).textTheme.titleSmall),
-              ),
-              Text(quote.unitLabel,
-                  style: Theme.of(context)
-                      .textTheme
-                      .labelSmall
-                      ?.copyWith(color: context.dsColors.textMuted)),
-            ],
-          ),
-          if (quote.priceUsd != null && quote.period != null)
-            _PeriodLine(quote: quote),
-          // Priced by the troy ounce (platinum, palladium): the gram too.
-          if (quote.priceUsd != null && quote.unitLabel == 'USD/oz')
-            Padding(
-              padding: const EdgeInsets.only(top: DsSpacing.xs),
-              child: Text(
-                '${l.perGram}: ${_fmt(MetalsCalculator.perGram(quote.priceUsd!) * (usdToBase ?? 1))} ${local ? base : 'USD'}',
-                style: Theme.of(context).textTheme.labelMedium,
-              ),
+          if (price == null)
+            Text(l.marketUnavailable, style: t.bodyMedium)
+          else ...<Widget>[
+            _Headline(
+              price: _money(conv(price), cur),
+              caption:
+                  cur == 'USD' ? unit : '$unit · ${_money(price, 'USD')}',
+              // A month's average shows its change on its own line below.
+              changePct: quote.period == null ? quote.change24h : null,
+              spark: quote.sparkline,
+              small: true,
             ),
+            // Priced by the troy ounce (platinum, palladium): the gram too.
+            if (quote.unitLabel == 'USD/oz')
+              Padding(
+                padding: const EdgeInsets.only(top: DsSpacing.xs),
+                child: Text(
+                  '${l.perGram}: ${_money(conv(MetalsCalculator.perGram(price)), cur)}',
+                  style: t.labelMedium,
+                ),
+              ),
+            if (quote.period != null) _PeriodLine(quote: quote),
+          ],
           if (quote.benchmark != null || quote.region != null) ...<Widget>[
             const SizedBox(height: DsSpacing.xs),
             Text(
@@ -479,24 +539,24 @@ class _CommodityCard extends StatelessWidget {
                 if (quote.benchmark != null) '${l.benchmarkLabel}: ${quote.benchmark}',
                 if (quote.region != null) '${l.regionLabel}: ${quote.region}',
               ].join('  ·  '),
-              style: Theme.of(context)
-                  .textTheme
-                  .labelSmall
-                  ?.copyWith(color: context.dsColors.textFaint),
+              style: t.labelSmall?.copyWith(color: c.textFaint),
             ),
+          ],
+          if (price != null && quote.period == null) ...<Widget>[
+            const SizedBox(height: DsSpacing.xs),
+            _SourceLine(source: quote.source, updatedAt: quote.updatedAt),
           ],
           if (impact != null) ...<Widget>[
             const SizedBox(height: DsSpacing.sm),
             Text(l.businessImpact,
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: context.dsColors.textMuted)),
+                style: t.labelSmall?.copyWith(color: c.textMuted)),
             const SizedBox(height: DsSpacing.xxs),
             Wrap(
               spacing: DsSpacing.sm,
               runSpacing: DsSpacing.xs,
               children: <Widget>[
                 for (final String s in (lang.isAr ? impact.sectorsAr : impact.sectorsEn))
-                  Text('• $s', style: Theme.of(context).textTheme.labelSmall),
+                  Text('• $s', style: t.labelSmall),
               ],
             ),
           ],
@@ -507,10 +567,95 @@ class _CommodityCard extends StatelessWidget {
 }
 
 // ---- shared bits ----
+
+/// "Gold · XAU" and the quality badge.
+class _CardHeader extends StatelessWidget {
+  const _CardHeader({required this.quote, this.small = false});
+  final CommodityQuote quote;
+  final bool small;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLang lang = appLangOf(context);
+    final TextTheme t = Theme.of(context).textTheme;
+    return Row(
+      children: <Widget>[
+        Expanded(
+          child: Text(
+              '${lang.isAr ? quote.nameAr : quote.nameEn} · ${quote.code}',
+              style: small ? t.titleSmall : t.titleMedium),
+        ),
+        QualityBadge(quality: quote.quality, monthly: quote.monthly),
+      ],
+    );
+  }
+}
+
+/// The price that matters, large, in the user's currency; under it what it
+/// is for, and the day's change; the week's line beside it.
+class _Headline extends StatelessWidget {
+  const _Headline({
+    required this.price,
+    required this.caption,
+    this.changePct,
+    this.spark,
+    this.small = false,
+  });
+  final String price;
+  final String caption;
+  final double? changePct;
+  final List<double>? spark;
+  final bool small;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
+    final double? pct = changePct;
+    final List<double>? line = spark;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: <Widget>[
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(price,
+                  style: (small ? t.titleLarge : t.headlineSmall)?.copyWith(
+                      color: c.textPrimary, fontWeight: FontWeight.w800)),
+              const SizedBox(height: 2),
+              Wrap(
+                spacing: DsSpacing.sm,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: <Widget>[
+                  Text(caption,
+                      style: t.labelSmall?.copyWith(color: c.textFaint)),
+                  if (pct != null)
+                    Text(
+                        '${_ltr('${pct >= 0 ? '+' : ''}${pct.toStringAsFixed(2)}%')} · ${l.change24h}',
+                        style: t.labelSmall?.copyWith(
+                            color: pct >= 0 ? c.income : c.expense,
+                            fontWeight: FontWeight.w600)),
+                ],
+              ),
+            ],
+          ),
+        ),
+        if (line != null && line.length > 1) ...<Widget>[
+          const SizedBox(width: DsSpacing.md),
+          Sparkline(line, width: 96, height: 36),
+        ],
+      ],
+    );
+  }
+}
+
 class _Stat extends StatelessWidget {
-  const _Stat({required this.label, required this.value});
+  const _Stat({required this.label, required this.value, this.faint = false});
   final String label;
   final String value;
+  final bool faint;
   @override
   Widget build(BuildContext context) {
     final DsColors c = context.dsColors;
@@ -523,12 +668,15 @@ class _Stat extends StatelessWidget {
                 .labelSmall
                 ?.copyWith(color: c.textFaint)),
         const SizedBox(height: 2),
-        Text(value, style: Theme.of(context).textTheme.titleSmall),
+        Text(value,
+            style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                color: faint ? c.textMuted : c.textPrimary)),
       ],
     );
   }
 }
 
+/// Where the price comes from and how long ago it was updated.
 class _SourceLine extends StatelessWidget {
   const _SourceLine({required this.source, required this.updatedAt});
   final String source;
@@ -537,15 +685,36 @@ class _SourceLine extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context);
     final DsColors c = context.dsColors;
-    final DateTime lo = updatedAt.toLocal();
-    String two(int n) => n.toString().padLeft(2, '0');
-    final String u =
-        '${lo.year}-${two(lo.month)}-${two(lo.day)} ${two(lo.hour)}:${two(lo.minute)}';
-    return Text('${l.marketSource}: $source · ${l.marketUpdated}: $u',
+    return Text(
+        '${l.marketSource}: $source · ${l.marketUpdated}: ${updatedText(l, updatedAt, AppClock.now())}',
         style:
             Theme.of(context).textTheme.labelSmall?.copyWith(color: c.textFaint));
   }
 }
+
+/// "just now", "5 min ago", "3 hours ago", then the date and time.
+String updatedText(AppLocalizations l, DateTime updatedAt, DateTime now) {
+  final Duration age = now.difference(updatedAt);
+  if (age.inMinutes < 1) return l.updatedJustNow;
+  if (age.inMinutes < 60) return l.updatedMinutesAgo(age.inMinutes);
+  if (age.inHours < 24) return l.updatedHoursAgo(age.inHours);
+  final DateTime lo = updatedAt.toLocal();
+  String two(int n) => n.toString().padLeft(2, '0');
+  return _ltr(
+      '${lo.year}-${two(lo.month)}-${two(lo.day)} ${two(lo.hour)}:${two(lo.minute)}');
+}
+
+/// The unit a price is for, in the user's language ("per tonne").
+String unitText(AppLocalizations l, String unitLabel) => switch (unitLabel) {
+      'USD/oz' => l.perOunce,
+      'USD/g' => l.perGram,
+      'USD/kg' => l.perKilogram,
+      'USD/t' || 'USD/dmt' => l.perTonne,
+      'USD/lb' => l.perPound,
+      'USD/bbl' => l.perBarrel,
+      'USD/MMBtu' => l.perMMBtu,
+      _ => unitLabel,
+    };
 
 /// While quotes are fetched: three quote cards as skeletons.
 class _Loading extends StatelessWidget {
@@ -558,9 +727,11 @@ class _Loading extends StatelessWidget {
       );
 }
 
+/// A price as the rest of the app writes money ("€ 112.09"), kept whole in
+/// right-to-left text.
+String _money(double v, String currency) =>
+    MoneyFormatter.format(Money.fromDouble(v, currency));
 
-String _fmt(double v) {
-  final int dp = v >= 100 ? 2 : (v >= 1 ? 3 : 4);
-  return NumberFormat.decimalPatternDigits(locale: 'en', decimalDigits: dp)
-      .format(v);
-}
+/// Kept left-to-right inside right-to-left text, so "+0.42%" or "24K" never
+/// flips.
+String _ltr(String s) => '⁦$s⁩';

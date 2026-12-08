@@ -46,7 +46,9 @@ abstract final class CommodityConfig {
     CommoditySpec(code: 'XPT', nameEn: 'Platinum', nameAr: 'البلاتين', category: MarketCategory.industrialMetals, unitLabel: 'USD/oz', providerId: 'gold_api', apiSymbol: 'XPT'),
     CommoditySpec(code: 'XPD', nameEn: 'Palladium', nameAr: 'البلاديوم', category: MarketCategory.industrialMetals, unitLabel: 'USD/oz', providerId: 'gold_api', apiSymbol: 'XPD'),
     // Base metals (LME reference — licensed → backend).
-    CommoditySpec(code: 'XCU', nameEn: 'Copper', nameAr: 'النحاس', category: MarketCategory.industrialMetals, unitLabel: 'USD/t', providerId: 'unavailable', benchmark: 'LME'),
+    // Copper: live COMEX price from gold-api.com (quoted per pound, shown
+    // per tonne like the other base metals).
+    CommoditySpec(code: 'XCU', nameEn: 'Copper', nameAr: 'النحاس', category: MarketCategory.industrialMetals, unitLabel: 'USD/t', providerId: 'gold_api', apiSymbol: 'HG', benchmark: 'COMEX'),
     CommoditySpec(code: 'ALU', nameEn: 'Aluminium', nameAr: 'الألمنيوم', category: MarketCategory.industrialMetals, unitLabel: 'USD/t', providerId: 'unavailable', benchmark: 'LME'),
     CommoditySpec(code: 'ZNC', nameEn: 'Zinc', nameAr: 'الزنك', category: MarketCategory.industrialMetals, unitLabel: 'USD/t', providerId: 'unavailable', benchmark: 'LME'),
     CommoditySpec(code: 'NIK', nameEn: 'Nickel', nameAr: 'النيكل', category: MarketCategory.industrialMetals, unitLabel: 'USD/t', providerId: 'unavailable', benchmark: 'LME'),

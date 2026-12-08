@@ -2245,5 +2245,13 @@
   "sgTourFinish": "Fara yanzu",
   "sgTourSettingsTitle": "Rangadin jagora",
   "sgTourSettingsHint": "Sake yin gajeren rangadin SmartBudget.",
-  "sgTourReplay": "Sake kunna rangadin jagora"
+  "sgTourReplay": "Sake kunna rangadin jagora",
+  "perTonne": "kowace tan",
+  "perPound": "kowace laba",
+  "perBarrel": "kowace ganga",
+  "perMMBtu": "kowace MMBtu",
+  "qualityMonthly": "Matsakaicin wata",
+  "updatedJustNow": "yanzu nan",
+  "updatedMinutesAgo": "minti {n} da suka wuce",
+  "updatedHoursAgo": "awa {n} da suka wuce"
 }

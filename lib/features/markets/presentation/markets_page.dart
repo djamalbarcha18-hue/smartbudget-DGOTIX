@@ -105,8 +105,11 @@ class _CategoryContent extends ConsumerWidget {
       case MarketCategory.crypto:
         return const _CryptoSection();
       case MarketCategory.preciousMetals:
-        return const PreciousMetalsSection();
+        return const LiveMetalsRefresh(child: PreciousMetalsSection());
       case MarketCategory.industrialMetals:
+        return const LiveMetalsRefresh(
+            child: CommodityCategorySection(
+                category: MarketCategory.industrialMetals));
       case MarketCategory.steelIron:
       case MarketCategory.energy:
       case MarketCategory.agriculture:

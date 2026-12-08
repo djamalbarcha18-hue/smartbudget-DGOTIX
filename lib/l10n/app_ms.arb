@@ -2245,5 +2245,13 @@
   "sgTourFinish": "Mula sekarang",
   "sgTourSettingsTitle": "Lawatan berpandu",
   "sgTourSettingsHint": "Ikuti semula lawatan pantas SmartBudget.",
-  "sgTourReplay": "Main semula lawatan berpandu"
+  "sgTourReplay": "Main semula lawatan berpandu",
+  "perTonne": "setiap tan",
+  "perPound": "setiap paun",
+  "perBarrel": "setiap tong",
+  "perMMBtu": "setiap MMBtu",
+  "qualityMonthly": "Purata bulanan",
+  "updatedJustNow": "sebentar tadi",
+  "updatedMinutesAgo": "{n} min lalu",
+  "updatedHoursAgo": "{n} jam lalu"
 }

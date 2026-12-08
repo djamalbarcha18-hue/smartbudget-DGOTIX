@@ -2245,5 +2245,13 @@
   "sgTourFinish": "Começar agora",
   "sgTourSettingsTitle": "Tour guiado",
   "sgTourSettingsHint": "Refaça o tour rápido do SmartBudget.",
-  "sgTourReplay": "Repetir o tour guiado"
+  "sgTourReplay": "Repetir o tour guiado",
+  "perTonne": "por tonelada",
+  "perPound": "por libra",
+  "perBarrel": "por barril",
+  "perMMBtu": "por MMBtu",
+  "qualityMonthly": "Média mensal",
+  "updatedJustNow": "agora mesmo",
+  "updatedMinutesAgo": "há {n} min",
+  "updatedHoursAgo": "há {n} h"
 }

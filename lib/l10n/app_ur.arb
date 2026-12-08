@@ -2245,5 +2245,13 @@
   "sgTourFinish": "ابھی شروع کریں",
   "sgTourSettingsTitle": "رہنما دورہ",
   "sgTourSettingsHint": "SmartBudget کا مختصر دورہ دوبارہ کریں۔",
-  "sgTourReplay": "رہنما دورہ دوبارہ چلائیں"
+  "sgTourReplay": "رہنما دورہ دوبارہ چلائیں",
+  "perTonne": "فی ٹن",
+  "perPound": "فی پاؤنڈ",
+  "perBarrel": "فی بیرل",
+  "perMMBtu": "فی MMBtu",
+  "qualityMonthly": "ماہانہ اوسط",
+  "updatedJustNow": "ابھی",
+  "updatedMinutesAgo": "{n} منٹ پہلے",
+  "updatedHoursAgo": "{n} گھنٹے پہلے"
 }

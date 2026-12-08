@@ -2245,5 +2245,13 @@
   "sgTourFinish": "Počni sada",
   "sgTourSettingsTitle": "Vođeni obilazak",
   "sgTourSettingsHint": "Ponovo prođite kratki obilazak SmartBudgeta.",
-  "sgTourReplay": "Ponovi vođeni obilazak"
+  "sgTourReplay": "Ponovi vođeni obilazak",
+  "perTonne": "po toni",
+  "perPound": "po funti",
+  "perBarrel": "po barelu",
+  "perMMBtu": "po MMBtu",
+  "qualityMonthly": "Mjesečni prosjek",
+  "updatedJustNow": "upravo sada",
+  "updatedMinutesAgo": "prije {n} min",
+  "updatedHoursAgo": "prije {n} h"
 }

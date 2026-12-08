@@ -8,11 +8,13 @@ import 'package:smartbudget/features/markets/domain/market_category.dart';
 import 'package:smartbudget/features/markets/domain/market_data_provider.dart';
 import 'package:smartbudget/features/markets/domain/market_models.dart' show asDoubleOrNull;
 
-/// Precious-metals spot from gold-api.com (keyless, USD per troy ounce).
+/// Metal prices from gold-api.com (keyless): precious metals in USD per troy
+/// ounce, copper (HG, COMEX) in USD per pound, shown per tonne.
 ///
-/// Response: `{ name, price, symbol, updatedAt }`. Prices are indicative /
-/// delayed and labelled as such; on failure a metal is marked unavailable
-/// rather than fabricated.
+/// Response: `{ name, price, symbol, updatedAt }`. The source updates every
+/// few seconds, so prices are near real time; they are kept [_ttl] at most,
+/// and refreshed every minute while the Markets page is open. On failure a
+/// metal is marked unavailable rather than fabricated.
 ///
 /// The source gives today's price only, so each fetched price is noted in a
 /// small on-device history ([PriceHistoryStore]); the 24-hour change and the
@@ -31,7 +33,9 @@ class GoldApiMetalsRepository implements MarketDataProvider {
   @override
   MarketCategory get category => MarketCategory.preciousMetals;
 
-  static const Duration _ttl = Duration(minutes: 15);
+  /// Just under a minute, so the page's one-minute refresh always brings a
+  /// new price.
+  static const Duration _ttl = Duration(seconds: 50);
 
   @override
   Future<List<CommodityQuote>> fetch(List<CommoditySpec> specs) async {
@@ -80,8 +84,9 @@ class GoldApiMetalsRepository implements MarketDataProvider {
   /// trend line are added when it holds enough points.
   static CommodityQuote parse(CommoditySpec spec, Map<String, dynamic>? data,
       {List<PricePoint>? history, int? nowMs}) {
-    final double? price = data == null ? null : asDoubleOrNull(data['price']);
-    if (price == null) return _unavailable(spec);
+    final double? raw = data == null ? null : asDoubleOrNull(data['price']);
+    if (raw == null || raw <= 0) return _unavailable(spec);
+    final double price = toUnit(spec, raw);
     DateTime updated = AppClock.now();
     final dynamic u = data!['updatedAt'];
     if (u is String) {
@@ -104,9 +109,17 @@ class GoldApiMetalsRepository implements MarketDataProvider {
       sparkline: PriceHistory.spark(h, now),
       source: 'gold-api.com',
       updatedAt: updated,
-      quality: PriceQuality.delayed,
+      quality: PriceQuality.nearRealtime,
     );
   }
+
+  static const double poundsPerTonne = 2204.62262185;
+
+  /// The source's price in the spec's unit: copper comes per pound and is
+  /// shown per tonne. A price already in tonne range (thousands of dollars)
+  /// is kept as it is.
+  static double toUnit(CommoditySpec spec, double raw) =>
+      spec.unitLabel == 'USD/t' && raw < 100 ? raw * poundsPerTonne : raw;
 
   static CommodityQuote _unavailable(CommoditySpec spec) => CommodityQuote(
         code: spec.code,

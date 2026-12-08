@@ -2245,5 +2245,13 @@
   "sgTourFinish": "지금 시작",
   "sgTourSettingsTitle": "가이드 투어",
   "sgTourSettingsHint": "SmartBudget 짧은 투어를 다시 보세요.",
-  "sgTourReplay": "가이드 투어 다시 보기"
+  "sgTourReplay": "가이드 투어 다시 보기",
+  "perTonne": "톤당",
+  "perPound": "파운드당",
+  "perBarrel": "배럴당",
+  "perMMBtu": "MMBtu당",
+  "qualityMonthly": "월평균",
+  "updatedJustNow": "방금",
+  "updatedMinutesAgo": "{n}분 전",
+  "updatedHoursAgo": "{n}시간 전"
 }

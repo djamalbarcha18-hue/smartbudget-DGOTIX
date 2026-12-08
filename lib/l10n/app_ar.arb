@@ -2444,5 +2444,13 @@
   "sgTourFinish": "ابدأ الآن",
   "sgTourSettingsTitle": "الدليل الإرشادي",
   "sgTourSettingsHint": "خذ الجولة السريعة في SmartBudget من جديد.",
-  "sgTourReplay": "إعادة الدليل الإرشادي"
+  "sgTourReplay": "إعادة الدليل الإرشادي",
+  "perTonne": "للطن",
+  "perPound": "للرطل",
+  "perBarrel": "للبرميل",
+  "perMMBtu": "لكل مليون وحدة حرارية",
+  "qualityMonthly": "متوسط شهري",
+  "updatedJustNow": "الآن",
+  "updatedMinutesAgo": "{n, plural, =1{قبل دقيقة} =2{قبل دقيقتين} few{قبل {n} دقائق} other{قبل {n} دقيقة}}",
+  "updatedHoursAgo": "{n, plural, =1{قبل ساعة} =2{قبل ساعتين} few{قبل {n} ساعات} other{قبل {n} ساعة}}"
 }
