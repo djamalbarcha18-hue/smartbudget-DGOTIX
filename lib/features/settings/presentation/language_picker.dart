@@ -185,7 +185,7 @@ class _LanguageSheetState extends ConsumerState<_LanguageSheet> {
   void initState() {
     super.initState();
     final String current = ref.read(localeProvider).languageCode;
-    final int i = AppLang.offered.indexWhere((AppLang l) => l.code == current);
+    final int i = AppLang.menu.indexWhere((AppLang l) => l.code == current);
     // Opens with the current language in view.
     _scroll =
         ScrollController(initialScrollOffset: i > 3 ? (i - 2) * _rowHeight : 0);
@@ -200,9 +200,9 @@ class _LanguageSheetState extends ConsumerState<_LanguageSheet> {
 
   List<AppLang> _matches(AppLang ui) {
     final String q = _query.text.trim().toLowerCase();
-    if (q.isEmpty) return AppLang.offered;
+    if (q.isEmpty) return AppLang.menu;
     return <AppLang>[
-      for (final AppLang l in AppLang.offered)
+      for (final AppLang l in AppLang.menu)
         if (<String>[
           l.code,
           l.nativeName,
