@@ -2253,5 +2253,20 @@
   "qualityMonthly": "Среднее за месяц",
   "updatedJustNow": "только что",
   "updatedMinutesAgo": "{n} мин назад",
-  "updatedHoursAgo": "{n} ч назад"
+  "updatedHoursAgo": "{n} ч назад",
+  "navCrypto": "Крипто",
+  "cryptoTitle": "Моя криптовалюта",
+  "cryptoHint": "Монеты, которые у вас есть, и их стоимость сегодня в вашей валюте.",
+  "cryptoAdd": "Добавить монету",
+  "cryptoEditTitle": "Изменить",
+  "cryptoEmptyTitle": "Пока нет криптовалюты",
+  "cryptoEmptyMessage": "Выберите монету и укажите, сколько у вас есть.",
+  "cryptoFieldAmount": "Количество",
+  "cryptoFieldNote": "Заметка",
+  "cryptoFieldNoteHint": "напр. Binance, холодный кошелёк",
+  "cryptoFieldPaid": "Всего уплачено ({currency})",
+  "cryptoTotal": "Общая стоимость",
+  "cryptoDeleteTitle": "Удалить эту монету?",
+  "cryptoEstimate": "Цены CoinGecko в долларах США, пересчитаны в вашу валюту. Это оценка, а не предложение купить или продать.",
+  "cryptoOpen": "Моя криптовалюта"
 }

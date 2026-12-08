@@ -2253,5 +2253,20 @@
   "qualityMonthly": "Matsakaicin wata",
   "updatedJustNow": "yanzu nan",
   "updatedMinutesAgo": "minti {n} da suka wuce",
-  "updatedHoursAgo": "awa {n} da suka wuce"
+  "updatedHoursAgo": "awa {n} da suka wuce",
+  "navCrypto": "Kirifto",
+  "cryptoTitle": "Kirifto na",
+  "cryptoHint": "Kuɗaɗen da kake da su da darajarsu a yau a kuɗinka.",
+  "cryptoAdd": "Ƙara kuɗi",
+  "cryptoEditTitle": "Gyara",
+  "cryptoEmptyTitle": "Babu kirifto tukuna",
+  "cryptoEmptyMessage": "Zaɓi kuɗi ka shigar da yawan da kake da shi.",
+  "cryptoFieldAmount": "Yawa",
+  "cryptoFieldNote": "Bayani",
+  "cryptoFieldNoteHint": "misali Binance, walat mai sanyi",
+  "cryptoFieldPaid": "Jimillar da aka biya ({currency})",
+  "cryptoTotal": "Jimillar daraja",
+  "cryptoDeleteTitle": "A share wannan kuɗin?",
+  "cryptoEstimate": "Farashi daga CoinGecko a dalar Amurka, an canza zuwa kuɗinka. Ƙiyasi ne, ba tayin saye ko sayarwa ba.",
+  "cryptoOpen": "Kirifto na"
 }

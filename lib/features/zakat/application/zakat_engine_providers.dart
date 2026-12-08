@@ -7,6 +7,7 @@ import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/core/storage/account_keys.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/features/auth/application/auth_controller.dart';
+import 'package:smartbudget/features/crypto_wallet/application/crypto_wallet_controller.dart';
 import 'package:smartbudget/features/debts/application/debts_controller.dart';
 import 'package:smartbudget/features/exchange_rates/application/rates_controller.dart';
 import 'package:smartbudget/features/goals/application/goals_controller.dart';
@@ -128,6 +129,8 @@ final zakatAssemblyProvider = Provider<ZakatAssembly?>((ref) {
       debts: ref.watch(debtsProvider).valueOrNull ?? const [],
       metals: ref.watch(metalHoldingsProvider).valueOrNull ?? const [],
       metalPrices: ref.watch(metalPricesProvider),
+      crypto: ref.watch(cryptoHoldingsProvider).valueOrNull ?? const [],
+      cryptoUsd: ref.watch(cryptoUsdPricesProvider),
       ratesVsUsd: ref.watch(ratesProvider),
       ratesAsOf: ref.watch(fxStatusProvider).asOf,
     ),

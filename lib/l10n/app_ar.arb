@@ -2452,5 +2452,20 @@
   "qualityMonthly": "متوسط شهري",
   "updatedJustNow": "الآن",
   "updatedMinutesAgo": "{n, plural, =1{قبل دقيقة} =2{قبل دقيقتين} few{قبل {n} دقائق} other{قبل {n} دقيقة}}",
-  "updatedHoursAgo": "{n, plural, =1{قبل ساعة} =2{قبل ساعتين} few{قبل {n} ساعات} other{قبل {n} ساعة}}"
+  "updatedHoursAgo": "{n, plural, =1{قبل ساعة} =2{قبل ساعتين} few{قبل {n} ساعات} other{قبل {n} ساعة}}",
+  "navCrypto": "العملات الرقمية",
+  "cryptoTitle": "عملاتي الرقمية",
+  "cryptoHint": "العملات التي تملكها وقيمتها اليوم بعملتك.",
+  "cryptoAdd": "أضف عملة",
+  "cryptoEditTitle": "تعديل",
+  "cryptoEmptyTitle": "لا عملات رقمية بعد",
+  "cryptoEmptyMessage": "اختر العملة وأدخل الكمية التي تملكها.",
+  "cryptoFieldAmount": "الكمية المملوكة",
+  "cryptoFieldNote": "ملاحظة",
+  "cryptoFieldNoteHint": "مثل: Binance، محفظة باردة",
+  "cryptoFieldPaid": "المبلغ المدفوع ({currency})",
+  "cryptoTotal": "القيمة الإجمالية",
+  "cryptoDeleteTitle": "حذف هذه العملة؟",
+  "cryptoEstimate": "الأسعار من CoinGecko بالدولار الأمريكي ومحوّلة إلى عملتك. هي تقدير، وليست عرض شراء أو بيع.",
+  "cryptoOpen": "عملاتي الرقمية"
 }

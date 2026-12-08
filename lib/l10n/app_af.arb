@@ -2253,5 +2253,20 @@
   "qualityMonthly": "Maandgemiddeld",
   "updatedJustNow": "nou net",
   "updatedMinutesAgo": "{n} min gelede",
-  "updatedHoursAgo": "{n} uur gelede"
+  "updatedHoursAgo": "{n} uur gelede",
+  "navCrypto": "Kripto",
+  "cryptoTitle": "My kripto",
+  "cryptoHint": "Die munte wat jy besit en hul waarde vandag in jou geldeenheid.",
+  "cryptoAdd": "Voeg 'n munt by",
+  "cryptoEditTitle": "Wysig",
+  "cryptoEmptyTitle": "Nog geen kripto nie",
+  "cryptoEmptyMessage": "Kies 'n munt en vul in hoeveel jy besit.",
+  "cryptoFieldAmount": "Hoeveelheid",
+  "cryptoFieldNote": "Nota",
+  "cryptoFieldNoteHint": "bv. Binance, koue beursie",
+  "cryptoFieldPaid": "Totaal betaal ({currency})",
+  "cryptoTotal": "Totale waarde",
+  "cryptoDeleteTitle": "Skrap hierdie munt?",
+  "cryptoEstimate": "Pryse van CoinGecko in VSA-dollar, omgeskakel na jou geldeenheid. 'n Skatting, nie 'n aanbod om te koop of verkoop nie.",
+  "cryptoOpen": "My kripto"
 }

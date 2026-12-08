@@ -2253,5 +2253,20 @@
   "qualityMonthly": "मासिक औसत",
   "updatedJustNow": "अभी-अभी",
   "updatedMinutesAgo": "{n} मिनट पहले",
-  "updatedHoursAgo": "{n} घंटे पहले"
+  "updatedHoursAgo": "{n} घंटे पहले",
+  "navCrypto": "क्रिप्टो",
+  "cryptoTitle": "मेरी क्रिप्टो",
+  "cryptoHint": "आपके पास मौजूद कॉइन और आज आपकी मुद्रा में उनका मूल्य।",
+  "cryptoAdd": "कॉइन जोड़ें",
+  "cryptoEditTitle": "संपादित करें",
+  "cryptoEmptyTitle": "अभी कोई क्रिप्टो नहीं",
+  "cryptoEmptyMessage": "कॉइन चुनें और अपनी मात्रा दर्ज करें।",
+  "cryptoFieldAmount": "मात्रा",
+  "cryptoFieldNote": "नोट",
+  "cryptoFieldNoteHint": "जैसे Binance, कोल्ड वॉलेट",
+  "cryptoFieldPaid": "कुल भुगतान ({currency})",
+  "cryptoTotal": "कुल मूल्य",
+  "cryptoDeleteTitle": "यह कॉइन हटाएँ?",
+  "cryptoEstimate": "कीमतें CoinGecko से अमेरिकी डॉलर में, आपकी मुद्रा में बदली गई। यह अनुमान है, खरीदने या बेचने का प्रस्ताव नहीं।",
+  "cryptoOpen": "मेरी क्रिप्टो"
 }

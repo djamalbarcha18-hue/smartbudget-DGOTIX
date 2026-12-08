@@ -2253,5 +2253,20 @@
   "qualityMonthly": "Aylık ort.",
   "updatedJustNow": "az önce",
   "updatedMinutesAgo": "{n} dk önce",
-  "updatedHoursAgo": "{n} sa önce"
+  "updatedHoursAgo": "{n} sa önce",
+  "navCrypto": "Kripto",
+  "cryptoTitle": "Kriptolarım",
+  "cryptoHint": "Sahip olduğun coinler ve bugün senin para biriminde değerleri.",
+  "cryptoAdd": "Coin ekle",
+  "cryptoEditTitle": "Düzenle",
+  "cryptoEmptyTitle": "Henüz kripto yok",
+  "cryptoEmptyMessage": "Bir coin seç ve ne kadar sahip olduğunu gir.",
+  "cryptoFieldAmount": "Miktar",
+  "cryptoFieldNote": "Not",
+  "cryptoFieldNoteHint": "örn. Binance, soğuk cüzdan",
+  "cryptoFieldPaid": "Ödenen toplam ({currency})",
+  "cryptoTotal": "Toplam değer",
+  "cryptoDeleteTitle": "Bu coin silinsin mi?",
+  "cryptoEstimate": "Fiyatlar CoinGecko'dan ABD doları cinsinden alınıp para birimine çevrilir. Bir tahmindir, alım ya da satım teklifi değildir.",
+  "cryptoOpen": "Kriptolarım"
 }

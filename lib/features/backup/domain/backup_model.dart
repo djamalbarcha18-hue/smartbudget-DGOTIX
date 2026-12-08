@@ -13,6 +13,7 @@ import 'package:smartbudget/features/subscriptions/domain/subscription.dart';
 import 'package:smartbudget/features/transactions/domain/transaction.dart';
 import 'package:smartbudget/features/metals/domain/metal_holding.dart';
 import 'package:smartbudget/features/metals/domain/metal_sale.dart';
+import 'package:smartbudget/features/crypto_wallet/domain/crypto_holding.dart';
 import 'package:smartbudget/features/trips/domain/trip.dart';
 import 'package:smartbudget/features/wallets/domain/wallet.dart';
 
@@ -41,6 +42,7 @@ class BackupData {
     this.trips = const <Trip>[],
     this.metals = const <MetalHolding>[],
     this.metalSales = const <MetalSale>[],
+    this.crypto = const <CryptoHolding>[],
     this.subscriptions = const <Subscription>[],
     this.skipped = 0,
   });
@@ -75,6 +77,9 @@ class BackupData {
   final List<MetalHolding> metals;
   final List<MetalSale> metalSales;
 
+  /// Coins kept as savings (amounts only; prices are live).
+  final List<CryptoHolding> crypto;
+
   /// Subscriptions to be reminded of (their money is in [recurring]).
   final List<Subscription> subscriptions;
 
@@ -98,6 +103,7 @@ class BackupData {
         'trips': trips.map((Trip t) => t.toJson()).toList(),
         'metals': metals.map((MetalHolding h) => h.toJson()).toList(),
         'metalSales': metalSales.map((MetalSale s) => s.toJson()).toList(),
+        'crypto': crypto.map((CryptoHolding h) => h.toJson()).toList(),
         'subscriptions':
             subscriptions.map((Subscription s) => s.toJson()).toList(),
         'customCategories': <String, dynamic>{
@@ -155,6 +161,7 @@ class BackupData {
       trips: list<Trip>(json['trips'], Trip.fromJson),
       metals: list<MetalHolding>(json['metals'], MetalHolding.fromJson),
       metalSales: list<MetalSale>(json['metalSales'], MetalSale.fromJson),
+      crypto: list<CryptoHolding>(json['crypto'], CryptoHolding.fromJson),
       subscriptions:
           list<Subscription>(json['subscriptions'], Subscription.fromJson),
       skipped: skipped,
@@ -199,6 +206,7 @@ abstract final class BackupCodec {
       'wallets',
       'trips',
       'metals',
+      'crypto',
       'subscriptions',
     ];
     if (!sections.any(obj.containsKey)) {

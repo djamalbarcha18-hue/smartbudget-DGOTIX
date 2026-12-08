@@ -2253,5 +2253,20 @@
   "qualityMonthly": "میانگین ماهانه",
   "updatedJustNow": "همین حالا",
   "updatedMinutesAgo": "{n} دقیقه پیش",
-  "updatedHoursAgo": "{n} ساعت پیش"
+  "updatedHoursAgo": "{n} ساعت پیش",
+  "navCrypto": "رمزارز",
+  "cryptoTitle": "رمزارزهای من",
+  "cryptoHint": "سکه‌هایی که دارید و ارزش امروزشان به واحد پول شما.",
+  "cryptoAdd": "افزودن سکه",
+  "cryptoEditTitle": "ویرایش",
+  "cryptoEmptyTitle": "هنوز رمزارزی نیست",
+  "cryptoEmptyMessage": "یک سکه انتخاب کنید و مقدار آن را وارد کنید.",
+  "cryptoFieldAmount": "مقدار",
+  "cryptoFieldNote": "یادداشت",
+  "cryptoFieldNoteHint": "مثلاً Binance، کیف پول سرد",
+  "cryptoFieldPaid": "مجموع پرداختی ({currency})",
+  "cryptoTotal": "ارزش کل",
+  "cryptoDeleteTitle": "این سکه حذف شود؟",
+  "cryptoEstimate": "قیمت‌ها از CoinGecko به دلار آمریکا و تبدیل‌شده به واحد پول شما. یک برآورد است، نه پیشنهاد خرید یا فروش.",
+  "cryptoOpen": "رمزارزهای من"
 }

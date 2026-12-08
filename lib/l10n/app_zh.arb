@@ -2253,5 +2253,20 @@
   "qualityMonthly": "月均价",
   "updatedJustNow": "刚刚",
   "updatedMinutesAgo": "{n} 分钟前",
-  "updatedHoursAgo": "{n} 小时前"
+  "updatedHoursAgo": "{n} 小时前",
+  "navCrypto": "加密货币",
+  "cryptoTitle": "我的加密货币",
+  "cryptoHint": "您持有的币种及其今日以您的货币计算的价值。",
+  "cryptoAdd": "添加币种",
+  "cryptoEditTitle": "编辑",
+  "cryptoEmptyTitle": "还没有加密货币",
+  "cryptoEmptyMessage": "选择币种并输入持有数量。",
+  "cryptoFieldAmount": "持有数量",
+  "cryptoFieldNote": "备注",
+  "cryptoFieldNoteHint": "例如 Binance、冷钱包",
+  "cryptoFieldPaid": "总支付 ({currency})",
+  "cryptoTotal": "总价值",
+  "cryptoDeleteTitle": "删除此币种？",
+  "cryptoEstimate": "价格来自 CoinGecko（美元），已换算为您的货币。仅为估算，并非买卖报价。",
+  "cryptoOpen": "我的加密货币"
 }

@@ -2253,5 +2253,20 @@
   "qualityMonthly": "월평균",
   "updatedJustNow": "방금",
   "updatedMinutesAgo": "{n}분 전",
-  "updatedHoursAgo": "{n}시간 전"
+  "updatedHoursAgo": "{n}시간 전",
+  "navCrypto": "암호화폐",
+  "cryptoTitle": "내 암호화폐",
+  "cryptoHint": "보유한 코인과 오늘 내 통화 기준 가치.",
+  "cryptoAdd": "코인 추가",
+  "cryptoEditTitle": "편집",
+  "cryptoEmptyTitle": "아직 암호화폐가 없습니다",
+  "cryptoEmptyMessage": "코인을 선택하고 보유 수량을 입력하세요.",
+  "cryptoFieldAmount": "보유 수량",
+  "cryptoFieldNote": "메모",
+  "cryptoFieldNoteHint": "예: Binance, 콜드 월렛",
+  "cryptoFieldPaid": "총 지불액 ({currency})",
+  "cryptoTotal": "총 가치",
+  "cryptoDeleteTitle": "이 코인을 삭제할까요?",
+  "cryptoEstimate": "가격은 CoinGecko의 미국 달러 기준이며 내 통화로 환산됩니다. 추정치이며 매매 제안이 아닙니다.",
+  "cryptoOpen": "내 암호화폐"
 }
