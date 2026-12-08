@@ -16,6 +16,7 @@ import 'package:smartbudget/features/markets/domain/market_category.dart';
 import 'package:smartbudget/features/markets/domain/market_config.dart';
 import 'package:smartbudget/features/markets/domain/market_models.dart';
 import 'package:smartbudget/features/markets/presentation/commodity_sections.dart';
+import 'package:smartbudget/features/markets/presentation/crypto_icon.dart';
 import 'package:smartbudget/features/markets/presentation/sparkline.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 import 'package:smartbudget/features/billing/application/feature_gate_provider.dart';
@@ -674,15 +675,7 @@ class _CryptoRow extends StatelessWidget {
         children: <Widget>[
           Row(
             children: <Widget>[
-              CircleAvatar(
-                radius: 12,
-                backgroundColor: c.surfaceMuted,
-                child: Text(quote.symbol.substring(0, 1),
-                    style: Theme.of(context)
-                        .textTheme
-                        .labelSmall
-                        ?.copyWith(color: c.brand)),
-              ),
+              CryptoIcon(quote.symbol, size: 26),
               const SizedBox(width: DsSpacing.sm),
               Expanded(
                 child: Text('${quote.symbol} · ${quote.name}',
