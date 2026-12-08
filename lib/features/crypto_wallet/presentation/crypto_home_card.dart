@@ -83,6 +83,11 @@ class CryptoHomeCard extends ConsumerWidget {
                     overflow: TextOverflow.ellipsis,
                     style: t.titleLarge?.copyWith(fontWeight: FontWeight.w900),
                   ),
+                  if (s.unpriced.isNotEmpty && s.total.minorUnits > 0)
+                    Text(l.cryptoUnpriced(s.unpriced.join(', ')),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: t.labelSmall?.copyWith(color: c.warning)),
                   if (gain != null && !masked)
                     Text(
                       l.metalsSinceBought(

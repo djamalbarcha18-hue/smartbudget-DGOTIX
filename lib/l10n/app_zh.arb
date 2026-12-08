@@ -2271,5 +2271,6 @@
   "cryptoOpen": "我的加密货币",
   "cryptoWatchEdit": "选择币种",
   "cryptoWatchHint": "选择在市场中显示的币种。",
-  "usdtParallelLine": "按平行市场美元汇率：{value}"
+  "usdtParallelLine": "按平行市场美元汇率：{value}",
+  "cryptoUnpriced": "不含 {coins}：暂无价格"
 }

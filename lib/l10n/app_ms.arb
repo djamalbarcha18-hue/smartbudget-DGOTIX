@@ -2271,5 +2271,6 @@
   "cryptoOpen": "Kripto saya",
   "cryptoWatchEdit": "Pilih syiling",
   "cryptoWatchHint": "Pilih syiling yang dipaparkan dalam Pasaran.",
-  "usdtParallelLine": "Pada kadar dolar pasaran selari: {value}"
+  "usdtParallelLine": "Pada kadar dolar pasaran selari: {value}",
+  "cryptoUnpriced": "Tidak termasuk {coins}: tiada harga buat masa ini"
 }

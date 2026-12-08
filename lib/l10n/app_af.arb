@@ -2271,5 +2271,6 @@
   "cryptoOpen": "My kripto",
   "cryptoWatchEdit": "Kies munte",
   "cryptoWatchHint": "Kies watter munte in Markte gewys word.",
-  "usdtParallelLine": "Teen die dollarkoers op die parallelle mark: {value}"
+  "usdtParallelLine": "Teen die dollarkoers op die parallelle mark: {value}",
+  "cryptoUnpriced": "Sonder {coins}: tans geen prys nie"
 }

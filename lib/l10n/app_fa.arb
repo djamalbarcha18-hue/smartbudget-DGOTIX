@@ -2271,5 +2271,6 @@
   "cryptoOpen": "رمزارزهای من",
   "cryptoWatchEdit": "انتخاب سکه‌ها",
   "cryptoWatchHint": "سکه‌هایی را که در بازارها نشان داده شوند انتخاب کنید.",
-  "usdtParallelLine": "به نرخ دلار در بازار موازی: {value}"
+  "usdtParallelLine": "به نرخ دلار در بازار موازی: {value}",
+  "cryptoUnpriced": "بدون {coins}: فعلاً قیمتی در دسترس نیست"
 }

@@ -2271,5 +2271,6 @@
   "cryptoOpen": "Kirifto na",
   "cryptoWatchEdit": "Zaɓi kuɗaɗe",
   "cryptoWatchHint": "Zaɓi kuɗaɗen da za a nuna a Kasuwanni.",
-  "usdtParallelLine": "A farashin dala na kasuwar bayan fage: {value}"
+  "usdtParallelLine": "A farashin dala na kasuwar bayan fage: {value}",
+  "cryptoUnpriced": "Ban da {coins}: babu farashi yanzu"
 }

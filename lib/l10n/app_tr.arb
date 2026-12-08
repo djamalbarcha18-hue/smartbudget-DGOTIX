@@ -2271,5 +2271,6 @@
   "cryptoOpen": "Kriptolarım",
   "cryptoWatchEdit": "Coinleri seç",
   "cryptoWatchHint": "Piyasalar'da görünecek coinleri seç.",
-  "usdtParallelLine": "Paralel piyasa dolar kuruyla: {value}"
+  "usdtParallelLine": "Paralel piyasa dolar kuruyla: {value}",
+  "cryptoUnpriced": "{coins} hariç: şu an fiyat yok"
 }

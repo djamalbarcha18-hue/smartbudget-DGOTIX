@@ -84,11 +84,11 @@ class _ExchangeRatesPageState extends ConsumerState<ExchangeRatesPage> {
     final List<Currency> currencies = ref.watch(currenciesByStrengthProvider);
 
     // USDT joins the converter right after the dollar, at its live price
-    // (CoinGecko; 1 USD until the price arrives, it is a dollar stablecoin).
+    // (CoinGecko). Without that price there is no USDT result: never a guess.
     final bool usdtInUse = _from == 'USDT' || _to == 'USDT';
-    final double usdtUsd = usdtInUse
-        ? (ref.watch(cryptoUsdPricesProvider)['USDT'] ?? 1.0)
-        : 1.0;
+    final double? usdtUsd =
+        usdtInUse ? ref.watch(cryptoUsdPricesProvider)['USDT'] : null;
+    final bool usdtMissing = usdtInUse && usdtUsd == null;
     final List<Currency> choices = <Currency>[
       for (final Currency cur in currencies) ...<Currency>[
         cur,
@@ -97,7 +97,7 @@ class _ExchangeRatesPageState extends ConsumerState<ExchangeRatesPage> {
     ];
     final Map<String, double> convRates = <String, double>{
       ...rates,
-      'USDT': 1 / usdtUsd,
+      if (usdtUsd != null) 'USDT': 1 / usdtUsd,
     };
 
     final double amount =
@@ -118,7 +118,7 @@ class _ExchangeRatesPageState extends ConsumerState<ExchangeRatesPage> {
             ref.watch(parallelQuotesProvider('dz')).valueOrNull ??
                 const <FxQuote>[])
         : null;
-    final double? parallel = parUsd == null
+    final double? parallel = parUsd == null || usdtUsd == null
         ? null
         : _from == 'USDT'
             ? amount * usdtUsd * parUsd
@@ -235,7 +235,10 @@ class _ExchangeRatesPageState extends ConsumerState<ExchangeRatesPage> {
                           style: Theme.of(context).textTheme.labelSmall),
                       const SizedBox(height: 2),
                       Text(
-                        MoneyFormatter.format(Money.fromDouble(converted, _to)),
+                        usdtMissing
+                            ? '—'
+                            : MoneyFormatter.format(
+                                Money.fromDouble(converted, _to)),
                         style: Theme.of(context).textTheme.headlineSmall,
                       ),
                       if (parallel != null) ...<Widget>[

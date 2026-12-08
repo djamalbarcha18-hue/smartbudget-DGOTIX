@@ -2271,5 +2271,6 @@
   "cryptoOpen": "내 암호화폐",
   "cryptoWatchEdit": "코인 선택",
   "cryptoWatchHint": "시장에 표시할 코인을 선택하세요.",
-  "usdtParallelLine": "병행 시장 달러 환율 기준: {value}"
+  "usdtParallelLine": "병행 시장 달러 환율 기준: {value}",
+  "cryptoUnpriced": "{coins} 제외: 현재 가격 없음"
 }

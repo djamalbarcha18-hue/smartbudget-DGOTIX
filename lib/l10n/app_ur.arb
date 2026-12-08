@@ -2271,5 +2271,6 @@
   "cryptoOpen": "میری کرپٹو",
   "cryptoWatchEdit": "کوائن منتخب کریں",
   "cryptoWatchHint": "مارکیٹس میں دکھائے جانے والے کوائن منتخب کریں۔",
-  "usdtParallelLine": "متوازی مارکیٹ کے ڈالر ریٹ پر: {value}"
+  "usdtParallelLine": "متوازی مارکیٹ کے ڈالر ریٹ پر: {value}",
+  "cryptoUnpriced": "{coins} شامل نہیں: ابھی قیمت دستیاب نہیں"
 }

@@ -2271,5 +2271,6 @@
   "cryptoOpen": "マイ暗号資産",
   "cryptoWatchEdit": "コインを選択",
   "cryptoWatchHint": "マーケットに表示するコインを選んでください。",
-  "usdtParallelLine": "並行市場のドルレートで: {value}"
+  "usdtParallelLine": "並行市場のドルレートで: {value}",
+  "cryptoUnpriced": "{coins} を除く: 現在価格なし"
 }

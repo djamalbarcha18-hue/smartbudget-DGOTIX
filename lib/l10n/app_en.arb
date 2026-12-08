@@ -2637,5 +2637,7 @@
   "cryptoWatchEdit": "Choose coins",
   "cryptoWatchHint": "Pick the coins to show in Markets.",
   "usdtParallelLine": "At the parallel-market dollar rate: {value}",
-  "@usdtParallelLine": {"placeholders": {"value": {"type": "String"}}}
+  "@usdtParallelLine": {"placeholders": {"value": {"type": "String"}}},
+  "cryptoUnpriced": "Excludes {coins}: no price right now",
+  "@cryptoUnpriced": {"placeholders": {"coins": {"type": "String"}}}
 }
