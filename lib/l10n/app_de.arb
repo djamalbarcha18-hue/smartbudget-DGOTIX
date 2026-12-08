@@ -2271,5 +2271,6 @@
   "cryptoOpen": "Meine Kryptos",
   "cryptoWatchEdit": "Coins auswählen",
   "cryptoWatchHint": "Wähle die Coins, die unter Märkte angezeigt werden.",
-  "usdtParallelLine": "Zum Dollarkurs des Parallelmarkts: {value}"
+  "usdtParallelLine": "Zum Dollarkurs des Parallelmarkts: {value}",
+  "cryptoUnpriced": "Ohne {coins}: gerade kein Preis"
 }

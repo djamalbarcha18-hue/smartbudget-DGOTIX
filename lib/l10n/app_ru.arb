@@ -2271,5 +2271,6 @@
   "cryptoOpen": "Моя криптовалюта",
   "cryptoWatchEdit": "Выбрать монеты",
   "cryptoWatchHint": "Выберите монеты для раздела «Рынки».",
-  "usdtParallelLine": "По курсу доллара на параллельном рынке: {value}"
+  "usdtParallelLine": "По курсу доллара на параллельном рынке: {value}",
+  "cryptoUnpriced": "Без {coins}: сейчас нет цены"
 }

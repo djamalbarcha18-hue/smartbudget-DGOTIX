@@ -2271,5 +2271,6 @@
   "cryptoOpen": "Kripto saya",
   "cryptoWatchEdit": "Pilih koin",
   "cryptoWatchHint": "Pilih koin yang tampil di Pasar.",
-  "usdtParallelLine": "Dengan kurs dolar pasar paralel: {value}"
+  "usdtParallelLine": "Dengan kurs dolar pasar paralel: {value}",
+  "cryptoUnpriced": "Tidak termasuk {coins}: harga belum tersedia"
 }

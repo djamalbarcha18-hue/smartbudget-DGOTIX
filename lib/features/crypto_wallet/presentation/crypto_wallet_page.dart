@@ -133,6 +133,10 @@ class _SummaryCard extends ConsumerWidget {
                 : _money(context, s.total),
             style: t.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
           ),
+          // A coin without a price is left out of the total, and said so.
+          if (s.unpriced.isNotEmpty && s.total.minorUnits > 0)
+            Text(l.cryptoUnpriced(s.unpriced.join(', ')),
+                style: t.labelSmall?.copyWith(color: c.warning)),
           if (gain != null && !_masked(context))
             Text(
               l.metalsSinceBought(_percent(gain)),

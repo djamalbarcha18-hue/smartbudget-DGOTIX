@@ -2271,5 +2271,6 @@
   "cryptoOpen": "Moje kripto",
   "cryptoWatchEdit": "Odaberi kovanice",
   "cryptoWatchHint": "Odaberite kovanice koje se prikazuju u Tržištima.",
-  "usdtParallelLine": "Po kursu dolara na paralelnom tržištu: {value}"
+  "usdtParallelLine": "Po kursu dolara na paralelnom tržištu: {value}",
+  "cryptoUnpriced": "Bez {coins}: trenutno nema cijene"
 }

@@ -2271,5 +2271,6 @@
   "cryptoOpen": "Kriptot e mia",
   "cryptoWatchEdit": "Zgjidh monedhat",
   "cryptoWatchHint": "Zgjidhni monedhat që shfaqen te Tregjet.",
-  "usdtParallelLine": "Me kursin e dollarit në tregun paralel: {value}"
+  "usdtParallelLine": "Me kursin e dollarit në tregun paralel: {value}",
+  "cryptoUnpriced": "Pa {coins}: nuk ka çmim tani"
 }

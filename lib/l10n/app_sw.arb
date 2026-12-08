@@ -2271,5 +2271,6 @@
   "cryptoOpen": "Kripto zangu",
   "cryptoWatchEdit": "Chagua sarafu",
   "cryptoWatchHint": "Chagua sarafu zitakazoonyeshwa kwenye Masoko.",
-  "usdtParallelLine": "Kwa kiwango cha dola cha soko sambamba: {value}"
+  "usdtParallelLine": "Kwa kiwango cha dola cha soko sambamba: {value}",
+  "cryptoUnpriced": "Bila {coins}: hakuna bei kwa sasa"
 }

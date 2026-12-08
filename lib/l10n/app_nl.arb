@@ -2271,5 +2271,6 @@
   "cryptoOpen": "Mijn crypto",
   "cryptoWatchEdit": "Munten kiezen",
   "cryptoWatchHint": "Kies welke munten je in Markten ziet.",
-  "usdtParallelLine": "Tegen de dollarkoers op de parallelle markt: {value}"
+  "usdtParallelLine": "Tegen de dollarkoers op de parallelle markt: {value}",
+  "cryptoUnpriced": "Zonder {coins}: nu geen prijs"
 }

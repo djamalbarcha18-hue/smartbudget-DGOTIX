@@ -2271,5 +2271,6 @@
   "cryptoOpen": "मेरी क्रिप्टो",
   "cryptoWatchEdit": "कॉइन चुनें",
   "cryptoWatchHint": "बाज़ार में दिखाए जाने वाले कॉइन चुनें।",
-  "usdtParallelLine": "समानांतर बाज़ार की डॉलर दर पर: {value}"
+  "usdtParallelLine": "समानांतर बाज़ार की डॉलर दर पर: {value}",
+  "cryptoUnpriced": "{coins} शामिल नहीं: अभी कीमत उपलब्ध नहीं"
 }

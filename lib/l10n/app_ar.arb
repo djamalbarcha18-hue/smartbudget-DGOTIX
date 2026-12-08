@@ -2470,5 +2470,6 @@
   "cryptoOpen": "عملاتي الرقمية",
   "cryptoWatchEdit": "اختر العملات",
   "cryptoWatchHint": "اختر العملات التي تظهر في الأسواق.",
-  "usdtParallelLine": "بسعر الدولار في السوق الموازية: {value}"
+  "usdtParallelLine": "بسعر الدولار في السوق الموازية: {value}",
+  "cryptoUnpriced": "لا يشمل {coins}: سعرها غير متوفر الآن"
 }
