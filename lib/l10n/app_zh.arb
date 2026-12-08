@@ -2270,5 +2270,6 @@
   "cryptoEstimate": "价格来自 CoinGecko（美元），已换算为您的货币。仅为估算，并非买卖报价。",
   "cryptoOpen": "我的加密货币",
   "cryptoWatchEdit": "选择币种",
-  "cryptoWatchHint": "选择在市场中显示的币种。"
+  "cryptoWatchHint": "选择在市场中显示的币种。",
+  "usdtParallelLine": "按平行市场美元汇率：{value}"
 }

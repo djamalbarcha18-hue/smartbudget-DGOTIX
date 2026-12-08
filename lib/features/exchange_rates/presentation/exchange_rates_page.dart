@@ -16,6 +16,10 @@ import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/features/exchange_rates/application/rates_controller.dart';
 import 'package:smartbudget/features/exchange_rates/domain/exchange_rate_calculator.dart';
+import 'package:smartbudget/features/crypto_wallet/application/crypto_wallet_controller.dart';
+import 'package:smartbudget/features/markets/application/markets_controllers.dart';
+import 'package:smartbudget/features/markets/domain/market_models.dart';
+import 'package:smartbudget/features/markets/presentation/crypto_icon.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
 
@@ -24,6 +28,30 @@ class ExchangeRatesPage extends ConsumerStatefulWidget {
 
   @override
   ConsumerState<ExchangeRatesPage> createState() => _ExchangeRatesPageState();
+}
+
+/// USDT in the converter: not a currency of the app, a dollar stablecoin
+/// priced live (about 1 USD).
+const Currency _usdt = Currency(
+  code: 'USDT',
+  symbol: '₮',
+  nameEn: 'Tether (USDT)',
+  nameAr: 'تيثر (USDT)',
+  country: 'us',
+);
+
+/// DZD per 1 USD on the Algerian parallel market (mid of buy/sell), or null.
+double? _parallelUsdDzd(List<FxQuote> quotes) {
+  for (final FxQuote q in quotes) {
+    if (q.currency != 'USD') continue;
+    if (q.rate != null && q.rate! > 0) return q.rate;
+    final double? b = q.buy;
+    final double? s = q.sell;
+    if (b != null && s != null && b > 0 && s > 0) return (b + s) / 2;
+    if (b != null && b > 0) return b;
+    if (s != null && s > 0) return s;
+  }
+  return null;
 }
 
 class _ExchangeRatesPageState extends ConsumerState<ExchangeRatesPage> {
@@ -55,14 +83,46 @@ class _ExchangeRatesPageState extends ConsumerState<ExchangeRatesPage> {
     final String base = ref.watch(baseCurrencyProvider);
     final List<Currency> currencies = ref.watch(currenciesByStrengthProvider);
 
+    // USDT joins the converter right after the dollar, at its live price
+    // (CoinGecko; 1 USD until the price arrives, it is a dollar stablecoin).
+    final bool usdtInUse = _from == 'USDT' || _to == 'USDT';
+    final double usdtUsd = usdtInUse
+        ? (ref.watch(cryptoUsdPricesProvider)['USDT'] ?? 1.0)
+        : 1.0;
+    final List<Currency> choices = <Currency>[
+      for (final Currency cur in currencies) ...<Currency>[
+        cur,
+        if (cur.code == 'USD') _usdt,
+      ],
+    ];
+    final Map<String, double> convRates = <String, double>{
+      ...rates,
+      'USDT': 1 / usdtUsd,
+    };
+
     final double amount =
         AmountInput.parse(_amount.text) ?? 0;
     final double converted = ExchangeRateCalculator.convert(
       amount: amount,
       from: _from,
       to: _to,
-      ratesVsUsd: rates,
+      ratesVsUsd: convRates,
     );
+
+    // USDT ↔ DZD: in Algeria it trades near the parallel dollar, so that
+    // figure is shown too (Square Port-Saïd, unofficial; hidden if missing).
+    final bool usdtDzd = (_from == 'USDT' && _to == 'DZD') ||
+        (_from == 'DZD' && _to == 'USDT');
+    final double? parUsd = usdtDzd
+        ? _parallelUsdDzd(
+            ref.watch(parallelQuotesProvider('dz')).valueOrNull ??
+                const <FxQuote>[])
+        : null;
+    final double? parallel = parUsd == null
+        ? null
+        : _from == 'USDT'
+            ? amount * usdtUsd * parUsd
+            : amount / parUsd / usdtUsd;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(DsSpacing.pageGutter),
@@ -138,7 +198,7 @@ class _ExchangeRatesPageState extends ConsumerState<ExchangeRatesPage> {
                     Expanded(
                       child: _CurrencyDropdown(
                         value: _from,
-                        currencies: currencies,
+                        currencies: choices,
                         onChanged: (String v) => setState(() => _from = v),
                       ),
                     ),
@@ -154,7 +214,7 @@ class _ExchangeRatesPageState extends ConsumerState<ExchangeRatesPage> {
                     Expanded(
                       child: _CurrencyDropdown(
                         value: _to,
-                        currencies: currencies,
+                        currencies: choices,
                         onChanged: (String v) => setState(() => _to = v),
                       ),
                     ),
@@ -178,6 +238,15 @@ class _ExchangeRatesPageState extends ConsumerState<ExchangeRatesPage> {
                         MoneyFormatter.format(Money.fromDouble(converted, _to)),
                         style: Theme.of(context).textTheme.headlineSmall,
                       ),
+                      if (parallel != null) ...<Widget>[
+                        const SizedBox(height: DsSpacing.xs),
+                        Text(
+                          l.usdtParallelLine(MoneyFormatter.format(
+                              Money.fromDouble(parallel, _to))),
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: context.dsColors.textMuted),
+                        ),
+                      ],
                     ],
                   ),
                 ),
@@ -309,7 +378,7 @@ class _CurrencyDropdown extends StatelessWidget {
           for (final Currency cur in currencies)
             Row(
               children: <Widget>[
-                CurrencyFlag(cur, width: 22),
+                _Mark(cur),
                 const SizedBox(width: DsSpacing.sm),
                 Flexible(
                   child: Text(cur.code,
@@ -324,7 +393,7 @@ class _CurrencyDropdown extends StatelessWidget {
               value: cur.code,
               child: Row(
                 children: <Widget>[
-                  CurrencyFlag(cur, width: 22),
+                  _Mark(cur),
                   const SizedBox(width: DsSpacing.sm),
                   Expanded(
                     child: Text('${cur.code} · ${cur.symbol}',
@@ -338,6 +407,18 @@ class _CurrencyDropdown extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A currency's flag, or the coin's logo for USDT.
+class _Mark extends StatelessWidget {
+  const _Mark(this.cur);
+  final Currency cur;
+
+  @override
+  Widget build(BuildContext context) => cur.code == 'USDT'
+      ? const SizedBox(
+          width: 22, height: 16.5, child: Center(child: CryptoIcon('USDT', size: 18)))
+      : CurrencyFlag(cur, width: 22);
 }
 
 /// How a listed rate is sourced, shown honestly next to each row.

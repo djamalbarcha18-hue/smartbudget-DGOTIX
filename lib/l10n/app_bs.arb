@@ -2270,5 +2270,6 @@
   "cryptoEstimate": "Cijene s CoinGecka u američkim dolarima, pretvorene u vašu valutu. Procjena, a ne ponuda za kupovinu ili prodaju.",
   "cryptoOpen": "Moje kripto",
   "cryptoWatchEdit": "Odaberi kovanice",
-  "cryptoWatchHint": "Odaberite kovanice koje se prikazuju u Tržištima."
+  "cryptoWatchHint": "Odaberite kovanice koje se prikazuju u Tržištima.",
+  "usdtParallelLine": "Po kursu dolara na paralelnom tržištu: {value}"
 }

@@ -2270,5 +2270,6 @@
   "cryptoEstimate": "Preços da CoinGecko em dólares, convertidos para a sua moeda. Uma estimativa, não uma oferta de compra ou venda.",
   "cryptoOpen": "Minhas criptos",
   "cryptoWatchEdit": "Escolher moedas",
-  "cryptoWatchHint": "Escolha as moedas exibidas em Mercados."
+  "cryptoWatchHint": "Escolha as moedas exibidas em Mercados.",
+  "usdtParallelLine": "À cotação do dólar no mercado paralelo: {value}"
 }

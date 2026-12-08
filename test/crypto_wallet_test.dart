@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/features/backup/domain/backup_model.dart';
+import 'package:smartbudget/features/exchange_rates/domain/exchange_rate_calculator.dart';
 import 'package:smartbudget/features/markets/application/crypto_watchlist.dart';
 import 'package:smartbudget/features/markets/domain/market_config.dart';
 import 'package:smartbudget/features/crypto_wallet/domain/crypto_holding.dart';
@@ -105,5 +106,18 @@ void main() {
     };
     expect(known, containsAll(<String>['TON', 'XRP', 'TRX', 'DOGE']));
     expect(CryptoPlan.isFree('TON'), isFalse);
+  });
+
+  test('USDT converts at its live dollar price', () {
+    // 100 USDT at 0.999 USD, in DZD at 135 per USD.
+    expect(
+      ExchangeRateCalculator.convert(
+        amount: 100,
+        from: 'USDT',
+        to: 'DZD',
+        ratesVsUsd: <String, double>{...rates, 'USDT': 1 / 0.999},
+      ),
+      closeTo(13486.5, 0.001),
+    );
   });
 }

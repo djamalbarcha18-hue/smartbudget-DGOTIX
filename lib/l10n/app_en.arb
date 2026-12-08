@@ -2635,5 +2635,7 @@
   "cryptoEstimate": "Prices from CoinGecko in US dollars, converted to your currency. An estimate, not an offer to buy or sell.",
   "cryptoOpen": "My crypto",
   "cryptoWatchEdit": "Choose coins",
-  "cryptoWatchHint": "Pick the coins to show in Markets."
+  "cryptoWatchHint": "Pick the coins to show in Markets.",
+  "usdtParallelLine": "At the parallel-market dollar rate: {value}",
+  "@usdtParallelLine": {"placeholders": {"value": {"type": "String"}}}
 }
