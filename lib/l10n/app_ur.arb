@@ -2268,5 +2268,7 @@
   "cryptoTotal": "کل قیمت",
   "cryptoDeleteTitle": "یہ کوائن حذف کریں؟",
   "cryptoEstimate": "قیمتیں CoinGecko سے امریکی ڈالر میں، آپ کی کرنسی میں تبدیل شدہ۔ یہ اندازہ ہے، خرید یا فروخت کی پیشکش نہیں۔",
-  "cryptoOpen": "میری کرپٹو"
+  "cryptoOpen": "میری کرپٹو",
+  "cryptoWatchEdit": "کوائن منتخب کریں",
+  "cryptoWatchHint": "مارکیٹس میں دکھائے جانے والے کوائن منتخب کریں۔"
 }

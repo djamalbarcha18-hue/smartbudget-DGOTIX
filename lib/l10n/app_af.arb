@@ -2268,5 +2268,7 @@
   "cryptoTotal": "Totale waarde",
   "cryptoDeleteTitle": "Skrap hierdie munt?",
   "cryptoEstimate": "Pryse van CoinGecko in VSA-dollar, omgeskakel na jou geldeenheid. 'n Skatting, nie 'n aanbod om te koop of verkoop nie.",
-  "cryptoOpen": "My kripto"
+  "cryptoOpen": "My kripto",
+  "cryptoWatchEdit": "Kies munte",
+  "cryptoWatchHint": "Kies watter munte in Markte gewys word."
 }

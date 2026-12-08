@@ -2268,5 +2268,7 @@
   "cryptoTotal": "Ukupna vrijednost",
   "cryptoDeleteTitle": "Izbrisati ovu kovanicu?",
   "cryptoEstimate": "Cijene s CoinGecka u američkim dolarima, pretvorene u vašu valutu. Procjena, a ne ponuda za kupovinu ili prodaju.",
-  "cryptoOpen": "Moje kripto"
+  "cryptoOpen": "Moje kripto",
+  "cryptoWatchEdit": "Odaberi kovanice",
+  "cryptoWatchHint": "Odaberite kovanice koje se prikazuju u Tržištima."
 }

@@ -47,6 +47,10 @@ abstract final class MarketConfig {
     CryptoAsset(symbol: 'USDC', name: 'USD Coin', coingeckoId: 'usd-coin'),
     CryptoAsset(symbol: 'BNB', name: 'BNB', coingeckoId: 'binancecoin'),
     CryptoAsset(symbol: 'SOL', name: 'Solana', coingeckoId: 'solana'),
+    CryptoAsset(symbol: 'TON', name: 'Toncoin', coingeckoId: 'the-open-network'),
+    CryptoAsset(symbol: 'XRP', name: 'XRP', coingeckoId: 'ripple'),
+    CryptoAsset(symbol: 'TRX', name: 'TRON', coingeckoId: 'tron'),
+    CryptoAsset(symbol: 'DOGE', name: 'Dogecoin', coingeckoId: 'dogecoin'),
   ];
 
   static const List<CountryMarket> countries = <CountryMarket>[
