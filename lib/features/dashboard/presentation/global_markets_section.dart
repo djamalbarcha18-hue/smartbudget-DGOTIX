@@ -3,16 +3,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/design_system/components/ds_section_header.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
+import 'package:smartbudget/features/exchange_rates/application/rates_controller.dart';
 import 'package:smartbudget/features/markets/application/markets_controllers.dart';
 import 'package:smartbudget/features/markets/domain/commodity_models.dart';
 import 'package:smartbudget/features/markets/domain/market_category.dart';
 import 'package:smartbudget/features/markets/domain/market_models.dart';
 import 'package:smartbudget/features/markets/presentation/sparkline.dart';
+import 'package:smartbudget/features/metals/domain/metals_valuation.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
 
@@ -35,6 +38,11 @@ class _Indicator {
 /// A cohesive "Global markets" strip on the dashboard: live gold/silver, crypto
 /// and major FX pulled from the same keyless sources as the Markets page. Every
 /// figure is real; anything a source doesn't provide shows "—" (never faked).
+///
+/// Everything is seen from the user's own currency: gold and silver per gram
+/// (as on the metals page), and each major currency as what one unit costs in
+/// it. Gold, silver and FX get their change and line from the on-device
+/// history, so they show once it holds yesterday's price.
 class GlobalMarketsSection extends ConsumerWidget {
   const GlobalMarketsSection({super.key});
 
@@ -43,19 +51,19 @@ class GlobalMarketsSection extends ConsumerWidget {
     final AppLocalizations l = AppLocalizations.of(context);
     final AppLang lang = appLangOf(context);
 
-    final AsyncValue<FxSnapshot> fx = ref.watch(fxSnapshotProvider);
+    final String base = ref.watch(baseCurrencyProvider);
+    final Map<String, double> rates = ref.watch(ratesProvider);
+    final AsyncValue<List<FxPulse>> fx = ref.watch(fxPulseProvider);
     final AsyncValue<List<CryptoQuote>> crypto = ref.watch(cryptoQuotesProvider);
     final AsyncValue<List<CommodityQuote>> metals =
         ref.watch(commodityQuotesProvider(MarketCategory.preciousMetals));
 
     final List<_Indicator> tiles = <_Indicator>[
-      _metal(metals, 'XAU', lang),
-      _metal(metals, 'XAG', lang),
+      _metal(metals, 'XAU', lang, l, base, rates),
+      _metal(metals, 'XAG', lang, l, base, rates),
       _crypto(crypto, 'BTC'),
       _crypto(crypto, 'ETH'),
-      _fx(fx, 'EUR', l),
-      _fx(fx, 'GBP', l),
-      _fx(fx, 'JPY', l),
+      for (final String code in FxPulse.pick(base)) _fx(fx, code, base),
     ];
 
     return GlassCard(
@@ -95,7 +103,12 @@ class GlobalMarketsSection extends ConsumerWidget {
   }
 
   _Indicator _metal(
-      AsyncValue<List<CommodityQuote>> async, String code, AppLang lang) {
+      AsyncValue<List<CommodityQuote>> async,
+      String code,
+      AppLang lang,
+      AppLocalizations l,
+      String base,
+      Map<String, double> rates) {
     final CommodityQuote? q = async.whenOrNull(
         data: (List<CommodityQuote> list) {
       for (final CommodityQuote c in list) {
@@ -104,11 +117,17 @@ class GlobalMarketsSection extends ConsumerWidget {
       return null;
     });
     final String label = q == null ? code : (lang.isAr ? q.nameAr : q.nameEn);
+    final double? usd = q?.priceUsd;
+    if (q == null || usd == null) return _Indicator(label: label, value: '—');
+    // Per gram in the user's currency, as on the metals page; the world
+    // price per ounce only if the currency has no rate.
+    final double? perGram = MetalsValuation.marketPerGram(usd, base, rates);
     return _Indicator(
       label: label,
-      value: q?.priceUsd == null ? '—' : _fmtNum(q!.priceUsd!),
-      sub: q?.priceUsd == null ? null : q!.unitLabel,
-      changePct: q?.change24h,
+      value: _fmtNum(perGram ?? usd),
+      sub: perGram == null ? q.unitLabel : l.metalsPerGram(base),
+      changePct: q.change24h,
+      spark: q.sparkline,
     );
   }
 
@@ -129,14 +148,28 @@ class GlobalMarketsSection extends ConsumerWidget {
     );
   }
 
-  _Indicator _fx(AsyncValue<FxSnapshot> async, String code, AppLocalizations l) {
-    final double? rate = async.whenOrNull(
-        data: (FxSnapshot s) => s.ratesPerUsd[code]);
+  /// One [code] in the user's [base] currency ("USD  0.9203 EUR").
+  _Indicator _fx(AsyncValue<List<FxPulse>> async, String code, String base) {
+    final FxPulse? p = async.whenOrNull(data: (List<FxPulse> list) {
+      for (final FxPulse x in list) {
+        if (x.code == code) return x;
+      }
+      return null;
+    });
     return _Indicator(
       label: code,
-      value: rate == null ? '—' : _fmtNum(rate),
-      sub: l.perUsd,
+      value: p?.value == null ? '—' : _fmtRate(p!.value!),
+      sub: base,
+      changePct: p?.changePct,
+      spark: p?.spark,
     );
+  }
+
+  /// FX rates keep four significant decimals, as FX quotes do.
+  static String _fmtRate(double v) {
+    final int dp = v >= 100 ? 2 : (v >= 0.01 ? 4 : 6);
+    return NumberFormat.decimalPatternDigits(locale: 'en', decimalDigits: dp)
+        .format(v);
   }
 
   static String _fmtNum(double v) {

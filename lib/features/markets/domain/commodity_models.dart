@@ -34,6 +34,7 @@ class CommodityQuote {
     this.low52w,
     this.period,
     this.monthly = false,
+    this.sparkline,
   });
 
   final String code; // XAU, XCU, BRENT, WHEAT…
@@ -58,6 +59,10 @@ class CommodityQuote {
   final double? changeYtd;
   final double? high52w;
   final double? low52w;
+
+  /// Recent prices, oldest first, for a small trend line (null when there
+  /// is not enough history to draw one).
+  final List<double>? sparkline;
 
   final String source;
   final DateTime updatedAt;

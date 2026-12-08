@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:smartbudget/core/env/app_env.dart';
+import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/features/markets/data/backend_market_provider.dart';
 import 'package:smartbudget/features/markets/data/backend_parallel_repository.dart';
@@ -10,6 +11,7 @@ import 'package:smartbudget/features/markets/data/dolarapi_ar_repository.dart';
 import 'package:smartbudget/features/markets/data/gold_api_metals_repository.dart';
 import 'package:smartbudget/features/markets/data/market_http.dart';
 import 'package:smartbudget/features/markets/data/open_erapi_fx_repository.dart';
+import 'package:smartbudget/features/markets/data/price_history.dart';
 import 'package:smartbudget/features/markets/data/rate_cache.dart';
 import 'package:smartbudget/features/markets/data/split_market_provider.dart';
 import 'package:smartbudget/features/markets/data/square_dz_repository.dart';
@@ -57,6 +59,61 @@ final fxSnapshotProvider = FutureProvider<FxSnapshot>((ref) {
   return ref.watch(fxRatesRepositoryProvider).latestVsUsd();
 });
 
+/// A foreign currency seen from the user's own: how many [base] units one
+/// [code] buys, with its change and trend from the on-device history (the
+/// free FX feed gives today's rates only).
+class FxPulse {
+  const FxPulse({
+    required this.code,
+    required this.base,
+    this.value,
+    this.changePct,
+    this.spark,
+  });
+
+  final String code;
+  final String base;
+  final double? value;
+  final double? changePct;
+  final List<double>? spark;
+
+  /// The major currencies shown, the user's own left out.
+  static const List<String> majors = <String>['USD', 'EUR', 'GBP', 'JPY'];
+
+  static List<String> pick(String base, {int count = 3}) =>
+      majors.where((String c) => c != base).take(count).toList();
+}
+
+final priceHistoryStoreProvider =
+    Provider<PriceHistoryStore>((ref) => const PriceHistoryStore());
+
+/// The majors against the user's currency ("1 USD = 0.92 EUR"), each noted in
+/// the history so the change and the line appear from the following days.
+final fxPulseProvider = FutureProvider<List<FxPulse>>((ref) async {
+  final String base = ref.watch(baseCurrencyProvider);
+  final PriceHistoryStore store = ref.watch(priceHistoryStoreProvider);
+  final FxSnapshot snap = await ref.watch(fxSnapshotProvider.future);
+  final int nowMs = AppClock.now().millisecondsSinceEpoch;
+  final List<FxPulse> out = <FxPulse>[];
+  for (final String code in FxPulse.pick(base)) {
+    final double? v = snap.cross(code, base);
+    if (v == null || !v.isFinite || v <= 0) {
+      out.add(FxPulse(code: code, base: base));
+      continue;
+    }
+    final List<PricePoint> points =
+        await store.record('fx_${code}_$base', v, snap.updatedAt);
+    out.add(FxPulse(
+      code: code,
+      base: base,
+      value: v,
+      changePct: PriceHistory.changePct(points, nowMs),
+      spark: PriceHistory.spark(points, nowMs),
+    ));
+  }
+  return out;
+});
+
 final cryptoQuotesProvider = FutureProvider<List<CryptoQuote>>((ref) {
   ref.keepAlive();
   final String base = ref.watch(baseCurrencyProvider);
@@ -93,7 +150,10 @@ final marketProvidersProvider =
       : UnavailableMarketProvider(category);
 
   final GoldApiMetalsRepository goldApi =
-      GoldApiMetalsRepository(http: http, cache: cache);
+      GoldApiMetalsRepository(
+          http: http,
+          cache: cache,
+          history: ref.watch(priceHistoryStoreProvider));
   return <MarketCategory, MarketDataProvider>{
     // Precious metals: live free source (gold-api.com).
     MarketCategory.preciousMetals: goldApi,
