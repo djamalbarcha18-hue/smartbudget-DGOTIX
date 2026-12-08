@@ -14,6 +14,7 @@ import 'package:smartbudget/features/markets/application/markets_controllers.dar
 import 'package:smartbudget/features/markets/domain/commodity_models.dart';
 import 'package:smartbudget/features/markets/domain/market_category.dart';
 import 'package:smartbudget/features/markets/domain/market_models.dart';
+import 'package:smartbudget/features/markets/presentation/crypto_icon.dart';
 import 'package:smartbudget/features/markets/presentation/sparkline.dart';
 import 'package:smartbudget/features/metals/domain/metals_valuation.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
@@ -27,12 +28,16 @@ class _Indicator {
     this.sub,
     this.changePct,
     this.spark,
+    this.cryptoSymbol,
   });
   final String label;
   final String value;
   final String? sub;
   final double? changePct;
   final List<double>? spark;
+
+  /// Set for crypto tiles: shows the coin's logo before the label.
+  final String? cryptoSymbol;
 }
 
 /// A cohesive "Global markets" strip on the dashboard: live gold/silver, crypto
@@ -145,6 +150,7 @@ class GlobalMarketsSection extends ConsumerWidget {
       sub: 'USD',
       changePct: q?.change24h,
       spark: q?.sparkline,
+      cryptoSymbol: symbol,
     );
   }
 
@@ -203,6 +209,10 @@ class _MarketTile extends StatelessWidget {
         children: <Widget>[
           Row(
             children: <Widget>[
+              if (indicator.cryptoSymbol != null) ...<Widget>[
+                CryptoIcon(indicator.cryptoSymbol!, size: 18),
+                const SizedBox(width: DsSpacing.xs),
+              ],
               Expanded(
                 child: Text(indicator.label,
                     style: t.labelMedium?.copyWith(color: c.textMuted),

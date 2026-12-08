@@ -131,6 +131,7 @@ flutter:
   assets:
     - assets/brand/
     # Trip destinations (SmartTrip) and their optional pictures.
+    - assets/crypto/
     - assets/data/
     - assets/images/destinations/
     - assets/flags/
