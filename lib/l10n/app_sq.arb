@@ -2270,5 +2270,6 @@
   "cryptoEstimate": "Çmimet nga CoinGecko në dollarë amerikanë, të konvertuara në monedhën tuaj. Një vlerësim, jo ofertë blerjeje apo shitjeje.",
   "cryptoOpen": "Kriptot e mia",
   "cryptoWatchEdit": "Zgjidh monedhat",
-  "cryptoWatchHint": "Zgjidhni monedhat që shfaqen te Tregjet."
+  "cryptoWatchHint": "Zgjidhni monedhat që shfaqen te Tregjet.",
+  "usdtParallelLine": "Me kursin e dollarit në tregun paralel: {value}"
 }

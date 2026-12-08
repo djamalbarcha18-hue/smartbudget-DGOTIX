@@ -2270,5 +2270,6 @@
   "cryptoEstimate": "Harga daripada CoinGecko dalam dolar AS, ditukar ke mata wang anda. Anggaran, bukan tawaran beli atau jual.",
   "cryptoOpen": "Kripto saya",
   "cryptoWatchEdit": "Pilih syiling",
-  "cryptoWatchHint": "Pilih syiling yang dipaparkan dalam Pasaran."
+  "cryptoWatchHint": "Pilih syiling yang dipaparkan dalam Pasaran.",
+  "usdtParallelLine": "Pada kadar dolar pasaran selari: {value}"
 }

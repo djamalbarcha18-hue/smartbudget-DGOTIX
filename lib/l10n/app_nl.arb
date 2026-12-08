@@ -2270,5 +2270,6 @@
   "cryptoEstimate": "Prijzen van CoinGecko in Amerikaanse dollars, omgerekend naar je valuta. Een schatting, geen aanbod om te kopen of verkopen.",
   "cryptoOpen": "Mijn crypto",
   "cryptoWatchEdit": "Munten kiezen",
-  "cryptoWatchHint": "Kies welke munten je in Markten ziet."
+  "cryptoWatchHint": "Kies welke munten je in Markten ziet.",
+  "usdtParallelLine": "Tegen de dollarkoers op de parallelle markt: {value}"
 }

@@ -2270,5 +2270,6 @@
   "cryptoEstimate": "価格は CoinGecko の米ドル建てで、あなたの通貨に換算しています。目安であり、売買の提示ではありません。",
   "cryptoOpen": "マイ暗号資産",
   "cryptoWatchEdit": "コインを選択",
-  "cryptoWatchHint": "マーケットに表示するコインを選んでください。"
+  "cryptoWatchHint": "マーケットに表示するコインを選んでください。",
+  "usdtParallelLine": "並行市場のドルレートで: {value}"
 }

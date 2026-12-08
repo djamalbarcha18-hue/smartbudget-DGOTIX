@@ -2270,5 +2270,6 @@
   "cryptoEstimate": "Farashi daga CoinGecko a dalar Amurka, an canza zuwa kuɗinka. Ƙiyasi ne, ba tayin saye ko sayarwa ba.",
   "cryptoOpen": "Kirifto na",
   "cryptoWatchEdit": "Zaɓi kuɗaɗe",
-  "cryptoWatchHint": "Zaɓi kuɗaɗen da za a nuna a Kasuwanni."
+  "cryptoWatchHint": "Zaɓi kuɗaɗen da za a nuna a Kasuwanni.",
+  "usdtParallelLine": "A farashin dala na kasuwar bayan fage: {value}"
 }
