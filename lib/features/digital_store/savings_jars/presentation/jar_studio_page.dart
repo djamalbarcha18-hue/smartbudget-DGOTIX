@@ -3,8 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:pdf/pdf.dart';
-import 'package:printing/printing.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
@@ -35,6 +33,7 @@ import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_texts
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_themes.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/presentation/cell_painter.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/presentation/jar_card_view.dart';
+import 'package:smartbudget/features/reports/presentation/pdf_pages_view.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
 /// The languages a card can be printed in: the app's offered languages
@@ -312,15 +311,9 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
                 ),
               ),
               Expanded(
-                child: PdfPreview(
-                  build: (PdfPageFormat _) => bytes,
-                  initialPageFormat: JarCardPdf.formatOf(card),
-                  useActions: false,
-                  canChangePageFormat: false,
-                  canChangeOrientation: false,
-                  canDebug: false,
-                  pdfFileName: JarCardExport.fileName(card),
-                ),
+                child: PdfPagesView(
+                    bytes: bytes,
+                  ),
               ),
             ],
           ),

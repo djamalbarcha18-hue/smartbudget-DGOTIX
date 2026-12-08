@@ -2,8 +2,6 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:pdf/pdf.dart';
-import 'package:printing/printing.dart';
 
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
 import 'package:smartbudget/core/settings/islamic_features.dart';
@@ -22,6 +20,7 @@ import 'package:smartbudget/features/digital_store/prints/domain/print_design.da
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_cells.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_themes.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/presentation/jar_studio_page.dart';
+import 'package:smartbudget/features/reports/presentation/pdf_pages_view.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
 /// The words of a print in [lang].
@@ -481,15 +480,9 @@ class _PrintsStudioPageState extends State<PrintsStudioPage> {
                 height: 560,
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(16),
-                  child: PdfPreview(
+                  child: PdfPagesView(
                     key: ValueKey<int>(_version),
-                    build: (PdfPageFormat _) => _bytes(lang),
-                    initialPageFormat: PrintPdf.formatOf(d),
-                    useActions: false,
-                    canChangePageFormat: false,
-                    canChangeOrientation: false,
-                    canDebug: false,
-                    pdfFileName: PrintExport.fileName(d),
+                    bytes: _bytes(lang),
                   ),
                 ),
               ),
