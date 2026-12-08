@@ -2268,5 +2268,7 @@
   "cryptoTotal": "Valore totale",
   "cryptoDeleteTitle": "Eliminare questa cripto?",
   "cryptoEstimate": "Prezzi CoinGecko in dollari USA, convertiti nella tua valuta. Una stima, non un'offerta di acquisto o vendita.",
-  "cryptoOpen": "Le mie cripto"
+  "cryptoOpen": "Le mie cripto",
+  "cryptoWatchEdit": "Scegli le monete",
+  "cryptoWatchHint": "Scegli le monete da mostrare in Mercati."
 }

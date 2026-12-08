@@ -2633,5 +2633,7 @@
   "cryptoTotal": "Total value",
   "cryptoDeleteTitle": "Delete this coin?",
   "cryptoEstimate": "Prices from CoinGecko in US dollars, converted to your currency. An estimate, not an offer to buy or sell.",
-  "cryptoOpen": "My crypto"
+  "cryptoOpen": "My crypto",
+  "cryptoWatchEdit": "Choose coins",
+  "cryptoWatchHint": "Pick the coins to show in Markets."
 }

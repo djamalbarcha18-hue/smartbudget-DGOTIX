@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/features/backup/domain/backup_model.dart';
+import 'package:smartbudget/features/markets/application/crypto_watchlist.dart';
+import 'package:smartbudget/features/markets/domain/market_config.dart';
 import 'package:smartbudget/features/crypto_wallet/domain/crypto_holding.dart';
 import 'package:smartbudget/features/sync/domain/sync_merge.dart';
 
@@ -92,5 +94,16 @@ void main() {
     final BackupData back = BackupData.fromJson(data.toJson());
     expect(back.crypto.single.symbol, 'ETH');
     expect(back.crypto.single.amount, 1.5);
+  });
+
+  test('the watchlist keeps known coins, in order, never empty', () {
+    expect(CryptoWatchlist.normalize(<String>['doge', 'BTC', 'NOPE']),
+        <String>['BTC', 'DOGE']);
+    expect(CryptoWatchlist.normalize(<String>[]), CryptoWatchlist.defaults);
+    final Set<String> known = <String>{
+      for (final CryptoAsset a in MarketConfig.crypto) a.symbol,
+    };
+    expect(known, containsAll(<String>['TON', 'XRP', 'TRX', 'DOGE']));
+    expect(CryptoPlan.isFree('TON'), isFalse);
   });
 }

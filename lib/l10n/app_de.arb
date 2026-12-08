@@ -2268,5 +2268,7 @@
   "cryptoTotal": "Gesamtwert",
   "cryptoDeleteTitle": "Diesen Coin löschen?",
   "cryptoEstimate": "Preise von CoinGecko in US-Dollar, in deine Währung umgerechnet. Eine Schätzung, kein Kauf- oder Verkaufsangebot.",
-  "cryptoOpen": "Meine Kryptos"
+  "cryptoOpen": "Meine Kryptos",
+  "cryptoWatchEdit": "Coins auswählen",
+  "cryptoWatchHint": "Wähle die Coins, die unter Märkte angezeigt werden."
 }

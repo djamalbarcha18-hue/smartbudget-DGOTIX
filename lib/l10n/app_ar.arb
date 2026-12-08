@@ -2467,5 +2467,7 @@
   "cryptoTotal": "القيمة الإجمالية",
   "cryptoDeleteTitle": "حذف هذه العملة؟",
   "cryptoEstimate": "الأسعار من CoinGecko بالدولار الأمريكي ومحوّلة إلى عملتك. هي تقدير، وليست عرض شراء أو بيع.",
-  "cryptoOpen": "عملاتي الرقمية"
+  "cryptoOpen": "عملاتي الرقمية",
+  "cryptoWatchEdit": "اختر العملات",
+  "cryptoWatchHint": "اختر العملات التي تظهر في الأسواق."
 }

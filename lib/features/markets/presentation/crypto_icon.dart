@@ -21,6 +21,10 @@ class CryptoIcon extends StatelessWidget {
     'USDC',
     'BNB',
     'SOL',
+    'TON',
+    'XRP',
+    'TRX',
+    'DOGE',
   };
 
   static bool hasLogo(String symbol) =>

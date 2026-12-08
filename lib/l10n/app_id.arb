@@ -2268,5 +2268,7 @@
   "cryptoTotal": "Nilai total",
   "cryptoDeleteTitle": "Hapus koin ini?",
   "cryptoEstimate": "Harga dari CoinGecko dalam dolar AS, dikonversi ke mata uang Anda. Perkiraan, bukan penawaran beli atau jual.",
-  "cryptoOpen": "Kripto saya"
+  "cryptoOpen": "Kripto saya",
+  "cryptoWatchEdit": "Pilih koin",
+  "cryptoWatchHint": "Pilih koin yang tampil di Pasar."
 }

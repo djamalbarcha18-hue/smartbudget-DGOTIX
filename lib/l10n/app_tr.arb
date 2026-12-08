@@ -2268,5 +2268,7 @@
   "cryptoTotal": "Toplam değer",
   "cryptoDeleteTitle": "Bu coin silinsin mi?",
   "cryptoEstimate": "Fiyatlar CoinGecko'dan ABD doları cinsinden alınıp para birimine çevrilir. Bir tahmindir, alım ya da satım teklifi değildir.",
-  "cryptoOpen": "Kriptolarım"
+  "cryptoOpen": "Kriptolarım",
+  "cryptoWatchEdit": "Coinleri seç",
+  "cryptoWatchHint": "Piyasalar'da görünecek coinleri seç."
 }

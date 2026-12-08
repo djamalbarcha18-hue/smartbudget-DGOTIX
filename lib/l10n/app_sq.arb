@@ -2268,5 +2268,7 @@
   "cryptoTotal": "Vlera totale",
   "cryptoDeleteTitle": "Të fshihet kjo monedhë?",
   "cryptoEstimate": "Çmimet nga CoinGecko në dollarë amerikanë, të konvertuara në monedhën tuaj. Një vlerësim, jo ofertë blerjeje apo shitjeje.",
-  "cryptoOpen": "Kriptot e mia"
+  "cryptoOpen": "Kriptot e mia",
+  "cryptoWatchEdit": "Zgjidh monedhat",
+  "cryptoWatchHint": "Zgjidhni monedhat që shfaqen te Tregjet."
 }

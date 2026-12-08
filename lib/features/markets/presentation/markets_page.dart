@@ -17,7 +17,9 @@ import 'package:smartbudget/features/markets/domain/market_category.dart';
 import 'package:smartbudget/features/markets/domain/market_config.dart';
 import 'package:smartbudget/features/markets/domain/market_models.dart';
 import 'package:smartbudget/features/markets/presentation/commodity_sections.dart';
+import 'package:smartbudget/features/markets/application/crypto_watchlist.dart';
 import 'package:smartbudget/features/markets/presentation/crypto_icon.dart';
+import 'package:smartbudget/features/markets/presentation/crypto_watchlist_sheet.dart';
 import 'package:smartbudget/features/markets/presentation/sparkline.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 import 'package:smartbudget/features/billing/application/feature_gate_provider.dart';
@@ -614,6 +616,7 @@ class _CryptoSection extends ConsumerWidget {
         .watch(fxSnapshotProvider)
         .whenOrNull(data: (FxSnapshot s) => s.cross('USD', base));
     final AsyncValue<List<CryptoQuote>> crypto = ref.watch(cryptoQuotesProvider);
+    final List<String> watch = ref.watch(cryptoWatchlistProvider);
 
     return GlassCard(
       child: Column(
@@ -626,6 +629,17 @@ class _CryptoSection extends ConsumerWidget {
               Expanded(
                 child: Text(l.sectionCrypto,
                     style: Theme.of(context).textTheme.titleMedium),
+              ),
+              IconButton(
+                tooltip: l.cryptoWatchEdit,
+                visualDensity: VisualDensity.compact,
+                onPressed: () => showModalBottomSheet<void>(
+                  context: context,
+                  backgroundColor: Colors.transparent,
+                  isScrollControlled: true,
+                  builder: (BuildContext _) => const CryptoWatchlistSheet(),
+                ),
+                icon: Icon(Icons.tune_rounded, size: 20, color: c.textMuted),
               ),
               TextButton.icon(
                 onPressed: () => context.go('/crypto'),
@@ -646,7 +660,8 @@ class _CryptoSection extends ConsumerWidget {
             data: (List<CryptoQuote> quotes) => Column(
               children: <Widget>[
                 for (final CryptoQuote q in quotes)
-                  _CryptoRow(quote: q, base: base, usdToBase: usdToBase),
+                  if (watch.contains(q.symbol))
+                    _CryptoRow(quote: q, base: base, usdToBase: usdToBase),
                 const SizedBox(height: DsSpacing.sm),
                 if (quotes.isNotEmpty)
                   _SourceLine(
