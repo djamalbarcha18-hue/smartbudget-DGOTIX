@@ -91,8 +91,29 @@ jobs:
           # is served by the site itself, not Google's CDN, so the offline
           # copy (web/sw.js) can keep it.
           BUILD_ID="${GITHUB_SHA::12}"
+
+          # Hidden owner preview (docs/PREVIEW.md): the same app with the
+          # features that are not launched yet (SmartTrip, DGOTIX Digital
+          # Store), at an unlisted address: /preview-b9x1q2ohwq/. Nothing links
+          # to it, search engines are told not to index it, and it has no
+          # offline copy of its own (its service worker would clear the main
+          # site's). Built first and set aside, since both builds use build/web.
+          PREVIEW_DIR="preview-b9x1q2ohwq"
+          PREVIEW_ID="${BUILD_ID}-preview"
+          flutter build web --release --no-web-resources-cdn --base-href / $DEFINES \
+            --dart-define=SMART_TRIP=true --dart-define=DIGITAL_STORE=true \
+            --dart-define=BUILD_ID=$PREVIEW_ID
+          tool/finish_web_build.sh "$PREVIEW_ID"
+          rm build/web/sw.js
+          echo '// Preview: no offline copy (see deploy-web.yml).' > build/web/offline.js
+          sed -i 's#<head>#<head>\n  <meta name="robots" content="noindex, nofollow">#' build/web/index.html
+          grep -q 'content="noindex, nofollow"' build/web/index.html
+          rm -f build/web/CNAME build/web/robots.txt build/web/sitemap.xml
+          mv build/web "$RUNNER_TEMP/$PREVIEW_DIR"
+
           flutter build web --release --no-web-resources-cdn --base-href / $DEFINES --dart-define=BUILD_ID=$BUILD_ID
           tool/finish_web_build.sh "$BUILD_ID"
+          mv "$RUNNER_TEMP/$PREVIEW_DIR" "build/web/$PREVIEW_DIR"
           # The page's Content-Security-Policy (web/index.html) must allow the
           # Supabase project, or sign-in and sync would be blocked.
           if [ -n "$SUPABASE_URL" ] && ! grep -q "connect-src[^;]*${SUPABASE_URL%/}" build/web/index.html; then
