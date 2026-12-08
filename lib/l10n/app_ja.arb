@@ -2253,5 +2253,20 @@
   "qualityMonthly": "月平均",
   "updatedJustNow": "たった今",
   "updatedMinutesAgo": "{n}分前",
-  "updatedHoursAgo": "{n}時間前"
+  "updatedHoursAgo": "{n}時間前",
+  "navCrypto": "暗号資産",
+  "cryptoTitle": "マイ暗号資産",
+  "cryptoHint": "保有しているコインと、今日のあなたの通貨での価値。",
+  "cryptoAdd": "コインを追加",
+  "cryptoEditTitle": "編集",
+  "cryptoEmptyTitle": "まだ暗号資産はありません",
+  "cryptoEmptyMessage": "コインを選び、保有数量を入力してください。",
+  "cryptoFieldAmount": "保有数量",
+  "cryptoFieldNote": "メモ",
+  "cryptoFieldNoteHint": "例: Binance、コールドウォレット",
+  "cryptoFieldPaid": "支払総額 ({currency})",
+  "cryptoTotal": "合計評価額",
+  "cryptoDeleteTitle": "このコインを削除しますか？",
+  "cryptoEstimate": "価格は CoinGecko の米ドル建てで、あなたの通貨に換算しています。目安であり、売買の提示ではありません。",
+  "cryptoOpen": "マイ暗号資産"
 }

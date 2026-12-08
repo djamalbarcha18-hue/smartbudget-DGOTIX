@@ -2253,5 +2253,20 @@
   "qualityMonthly": "Mesatare mujore",
   "updatedJustNow": "tani",
   "updatedMinutesAgo": "{n} min më parë",
-  "updatedHoursAgo": "{n} orë më parë"
+  "updatedHoursAgo": "{n} orë më parë",
+  "navCrypto": "Kripto",
+  "cryptoTitle": "Kriptot e mia",
+  "cryptoHint": "Monedhat që zotëroni dhe vlera e tyre sot në monedhën tuaj.",
+  "cryptoAdd": "Shto monedhë",
+  "cryptoEditTitle": "Ndrysho",
+  "cryptoEmptyTitle": "Ende pa kripto",
+  "cryptoEmptyMessage": "Zgjidhni monedhën dhe shkruani sa zotëroni.",
+  "cryptoFieldAmount": "Sasia",
+  "cryptoFieldNote": "Shënim",
+  "cryptoFieldNoteHint": "p.sh. Binance, portofol i ftohtë",
+  "cryptoFieldPaid": "Paguar gjithsej ({currency})",
+  "cryptoTotal": "Vlera totale",
+  "cryptoDeleteTitle": "Të fshihet kjo monedhë?",
+  "cryptoEstimate": "Çmimet nga CoinGecko në dollarë amerikanë, të konvertuara në monedhën tuaj. Një vlerësim, jo ofertë blerjeje apo shitjeje.",
+  "cryptoOpen": "Kriptot e mia"
 }

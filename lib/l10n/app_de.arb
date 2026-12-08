@@ -2253,5 +2253,20 @@
   "qualityMonthly": "Monatsmittel",
   "updatedJustNow": "gerade eben",
   "updatedMinutesAgo": "vor {n} Min.",
-  "updatedHoursAgo": "vor {n} Std."
+  "updatedHoursAgo": "vor {n} Std.",
+  "navCrypto": "Krypto",
+  "cryptoTitle": "Meine Kryptos",
+  "cryptoHint": "Deine Coins und ihr heutiger Wert in deiner Währung.",
+  "cryptoAdd": "Coin hinzufügen",
+  "cryptoEditTitle": "Bearbeiten",
+  "cryptoEmptyTitle": "Noch keine Kryptos",
+  "cryptoEmptyMessage": "Wähle einen Coin und gib deine Menge ein.",
+  "cryptoFieldAmount": "Menge",
+  "cryptoFieldNote": "Notiz",
+  "cryptoFieldNoteHint": "z. B. Binance, Cold Wallet",
+  "cryptoFieldPaid": "Gesamt bezahlt ({currency})",
+  "cryptoTotal": "Gesamtwert",
+  "cryptoDeleteTitle": "Diesen Coin löschen?",
+  "cryptoEstimate": "Preise von CoinGecko in US-Dollar, in deine Währung umgerechnet. Eine Schätzung, kein Kauf- oder Verkaufsangebot.",
+  "cryptoOpen": "Meine Kryptos"
 }

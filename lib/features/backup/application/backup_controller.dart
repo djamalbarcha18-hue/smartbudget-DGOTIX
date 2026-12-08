@@ -24,6 +24,7 @@ import 'package:smartbudget/features/transactions/application/custom_categories_
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
 import 'package:smartbudget/features/transactions/domain/transaction.dart';
 import 'package:smartbudget/features/metals/application/metals_controller.dart';
+import 'package:smartbudget/features/crypto_wallet/application/crypto_wallet_controller.dart';
 import 'package:smartbudget/features/subscriptions/application/subscriptions_controller.dart';
 import 'package:smartbudget/features/trips/application/trips_controller.dart';
 import 'package:smartbudget/features/wallets/application/wallets_controller.dart';
@@ -91,6 +92,7 @@ class BackupService {
       trips: await _ref.read(tripStoreProvider).all(),
       metals: await _ref.read(metalStoreProvider).all(),
       metalSales: await _ref.read(metalSaleStoreProvider).all(),
+      crypto: await _ref.read(cryptoStoreProvider).all(),
       subscriptions: await _ref.read(subscriptionStoreProvider).all(),
       exportedAt: AppClock.now(),
       baseCurrency: _ref.read(baseCurrencyProvider),
@@ -176,6 +178,7 @@ class BackupService {
     await _ref.read(tripStoreProvider).replaceAll(data.trips);
     await _ref.read(metalStoreProvider).replaceAll(data.metals);
     await _ref.read(metalSaleStoreProvider).replaceAll(data.metalSales);
+    await _ref.read(cryptoStoreProvider).replaceAll(data.crypto);
     await _ref.read(subscriptionStoreProvider).replaceAll(data.subscriptions);
     if (setBaseCurrency &&
         data.baseCurrency != _ref.read(baseCurrencyProvider)) {
@@ -212,6 +215,7 @@ class BackupService {
             await _ref.read(tripStoreProvider).importMany(data.trips) +
             await _ref.read(metalStoreProvider).importMany(data.metals) +
             await _ref.read(metalSaleStoreProvider).importMany(data.metalSales) +
+            await _ref.read(cryptoStoreProvider).importMany(data.crypto) +
             await _ref
                 .read(subscriptionStoreProvider)
                 .importMany(data.subscriptions);

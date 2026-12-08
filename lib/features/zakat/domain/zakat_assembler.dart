@@ -15,6 +15,7 @@
 library;
 
 import 'package:smartbudget/core/money/money.dart';
+import 'package:smartbudget/features/crypto_wallet/domain/crypto_holding.dart';
 import 'package:smartbudget/features/debts/domain/debt.dart';
 import 'package:smartbudget/features/debts/domain/debt_calculator.dart';
 import 'package:smartbudget/features/goals/domain/goal.dart';
@@ -40,6 +41,8 @@ class ZakatSources {
     this.debts = const <Debt>[],
     this.metals = const <MetalHolding>[],
     this.metalPrices = const <Metal, MetalPrice>{},
+    this.crypto = const <CryptoHolding>[],
+    this.cryptoUsd = const <String, double>{},
     this.ratesVsUsd = const <String, double>{},
     this.ratesAsOf,
   });
@@ -56,6 +59,10 @@ class ZakatSources {
 
   /// Price of a gram of the pure metal (the app's market or own price).
   final Map<Metal, MetalPrice> metalPrices;
+
+  /// Coins held, and today's price of each in US dollars.
+  final List<CryptoHolding> crypto;
+  final Map<String, double> cryptoUsd;
 
   /// Units of each currency per 1 US dollar.
   final Map<String, double> ratesVsUsd;
@@ -184,6 +191,18 @@ abstract final class ZakatAssembler {
           amountMinor: p.saved.minorUnits,
           heldOutsideWallets: settings.goalsHeldOutside.contains(p.id)));
       quote(p.saved.currencyCode);
+    }
+
+    // ---- Crypto: counted like cash, at today's price in US dollars ----
+    for (final CryptoHolding h in sources.crypto) {
+      final double? usd = sources.cryptoUsd[h.symbol];
+      if (usd == null || usd <= 0 || h.amount <= 0) continue;
+      cash.add(ZakatCash(
+          key: 'crypto:${h.id}',
+          kind: CashKind.crypto,
+          currency: 'USD',
+          amountMinor: Money.fromDouble(h.amount * usd, 'USD').minorUnits));
+      quote('USD');
     }
 
     // ---- Metals ----

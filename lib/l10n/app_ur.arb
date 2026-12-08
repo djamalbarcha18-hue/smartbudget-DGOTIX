@@ -2253,5 +2253,20 @@
   "qualityMonthly": "ماہانہ اوسط",
   "updatedJustNow": "ابھی",
   "updatedMinutesAgo": "{n} منٹ پہلے",
-  "updatedHoursAgo": "{n} گھنٹے پہلے"
+  "updatedHoursAgo": "{n} گھنٹے پہلے",
+  "navCrypto": "کرپٹو",
+  "cryptoTitle": "میری کرپٹو",
+  "cryptoHint": "آپ کے پاس موجود کوائنز اور آج آپ کی کرنسی میں ان کی قیمت۔",
+  "cryptoAdd": "کوائن شامل کریں",
+  "cryptoEditTitle": "ترمیم",
+  "cryptoEmptyTitle": "ابھی کوئی کرپٹو نہیں",
+  "cryptoEmptyMessage": "کوائن منتخب کریں اور اپنی مقدار درج کریں۔",
+  "cryptoFieldAmount": "مقدار",
+  "cryptoFieldNote": "نوٹ",
+  "cryptoFieldNoteHint": "مثلاً Binance، کولڈ والیٹ",
+  "cryptoFieldPaid": "کل ادا شدہ ({currency})",
+  "cryptoTotal": "کل قیمت",
+  "cryptoDeleteTitle": "یہ کوائن حذف کریں؟",
+  "cryptoEstimate": "قیمتیں CoinGecko سے امریکی ڈالر میں، آپ کی کرنسی میں تبدیل شدہ۔ یہ اندازہ ہے، خرید یا فروخت کی پیشکش نہیں۔",
+  "cryptoOpen": "میری کرپٹو"
 }

@@ -43,6 +43,7 @@ import 'package:smartbudget/features/shell/nav_destinations.dart';
 import 'package:smartbudget/features/shell/placeholder_page.dart';
 import 'package:smartbudget/features/shell/splash_page.dart';
 import 'package:smartbudget/features/metals/presentation/metals_page.dart';
+import 'package:smartbudget/features/crypto_wallet/presentation/crypto_wallet_page.dart';
 import 'package:smartbudget/features/statement_import/presentation/statement_import_page.dart';
 import 'package:smartbudget/features/support/presentation/support_page.dart';
 import 'package:smartbudget/features/transactions/presentation/transactions_page.dart';
@@ -211,6 +212,11 @@ GoRouter buildRouter(Ref ref) {
                 const NoTransitionPage<void>(child: MetalsPage()),
           ),
           GoRoute(
+            path: '/crypto',
+            pageBuilder: (BuildContext context, GoRouterState state) =>
+                const NoTransitionPage<void>(child: CryptoWalletPage()),
+          ),
+          GoRoute(
             path: '/import',
             pageBuilder: (BuildContext context, GoRouterState state) =>
                 const NoTransitionPage<void>(child: StatementImportPage()),
@@ -339,6 +345,7 @@ const Set<AppSection> _implementedSections = <AppSection>{
   AppSection.daret,
   AppSection.portfolio,
   AppSection.metals,
+  AppSection.crypto,
   AppSection.debts,
   AppSection.financialHealth,
   AppSection.exchangeRates,

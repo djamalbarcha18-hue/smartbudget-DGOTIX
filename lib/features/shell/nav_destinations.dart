@@ -13,6 +13,7 @@ enum AppSection {
   transactions,
   wallets,
   metals,
+  crypto,
   income,
   expenses,
   recurring,
@@ -72,6 +73,7 @@ class NavDestination {
         AppSection.transactions => l.navTransactions,
         AppSection.wallets => l.navWallets,
         AppSection.metals => l.navMetals,
+        AppSection.crypto => l.navCrypto,
         AppSection.income => l.navIncome,
         AppSection.expenses => l.navExpenses,
         AppSection.recurring => l.navSubscriptionsRecurring,
@@ -159,6 +161,12 @@ abstract final class AppNav {
       section: AppSection.metals,
       route: '/metals',
       icon: Icons.toll_outlined,
+      group: NavGroup.planning,
+    ),
+    NavDestination(
+      section: AppSection.crypto,
+      route: '/crypto',
+      icon: Icons.currency_bitcoin_rounded,
       group: NavGroup.planning,
     ),
     // Plan & save: the month's budget and what it builds toward.
@@ -341,6 +349,7 @@ abstract final class AppMenu {
     NavFold.tools: <AppSection>[
       AppSection.wallets,
       AppSection.metals,
+      AppSection.crypto,
       AppSection.debts,
       AppSection.challenges,
       AppSection.calculator,

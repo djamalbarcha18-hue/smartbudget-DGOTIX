@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import 'package:smartbudget/core/money/amount_input.dart';
@@ -622,8 +623,16 @@ class _CryptoSection extends ConsumerWidget {
             children: <Widget>[
               Icon(Icons.currency_bitcoin_rounded, size: 18, color: c.brand),
               const SizedBox(width: DsSpacing.sm),
-              Text(l.sectionCrypto,
-                  style: Theme.of(context).textTheme.titleMedium),
+              Expanded(
+                child: Text(l.sectionCrypto,
+                    style: Theme.of(context).textTheme.titleMedium),
+              ),
+              TextButton.icon(
+                onPressed: () => context.go('/crypto'),
+                icon: const Icon(Icons.account_balance_wallet_outlined,
+                    size: 18),
+                label: Text(l.cryptoOpen),
+              ),
             ],
           ),
           const SizedBox(height: DsSpacing.md),

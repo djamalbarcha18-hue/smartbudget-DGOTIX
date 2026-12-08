@@ -20,6 +20,9 @@ enum CashKind {
 
   /// Cash the app doesn't track (at home, another bank), entered by hand.
   manual,
+
+  /// Coins held (crypto wallet), at today's price.
+  crypto,
 }
 
 class ZakatCash {

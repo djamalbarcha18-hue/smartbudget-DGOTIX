@@ -42,6 +42,7 @@ import 'package:smartbudget/features/transactions/domain/finance_calculator.dart
 import 'package:smartbudget/features/transactions/domain/transaction.dart';
 import 'package:smartbudget/features/install/presentation/install_widgets.dart';
 import 'package:smartbudget/features/metals/presentation/metals_home_card.dart';
+import 'package:smartbudget/features/crypto_wallet/presentation/crypto_home_card.dart';
 import 'package:smartbudget/features/quick_entry/presentation/quick_entry_sheet.dart';
 import 'package:smartbudget/features/transactions/presentation/transaction_editor_sheet.dart';
 import 'package:smartbudget/features/transactions/presentation/transactions_list.dart';
@@ -184,6 +185,7 @@ class DashboardPage extends ConsumerWidget {
             const PageSkeleton(child: _LoadingPanels()),
           ] else if (nothingYet) ...<Widget>[
           const MetalsHomeCard(),
+          const CryptoHomeCard(),
           ] else ...<Widget>[
           SmartGuideTarget(
             anchor: GuideAnchor.dashboardKpis,
@@ -193,6 +195,8 @@ class DashboardPage extends ConsumerWidget {
           // Gold and silver today, and the metals kept as savings (apart
           // from the money in the wallets); a tap opens all four metals.
           const MetalsHomeCard(),
+          // The coins held (only once some are added).
+          const CryptoHomeCard(),
           // SmartTrip (hidden until it launches): the trip closest in time.
           if (AppEnv.smartTrip) ...const <Widget>[
             TripHomeCard(),

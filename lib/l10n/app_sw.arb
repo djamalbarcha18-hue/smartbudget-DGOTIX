@@ -2253,5 +2253,20 @@
   "qualityMonthly": "Wastani wa mwezi",
   "updatedJustNow": "sasa hivi",
   "updatedMinutesAgo": "dakika {n} zilizopita",
-  "updatedHoursAgo": "saa {n} zilizopita"
+  "updatedHoursAgo": "saa {n} zilizopita",
+  "navCrypto": "Kripto",
+  "cryptoTitle": "Kripto zangu",
+  "cryptoHint": "Sarafu unazomiliki na thamani yake leo kwa sarafu yako.",
+  "cryptoAdd": "Ongeza sarafu",
+  "cryptoEditTitle": "Hariri",
+  "cryptoEmptyTitle": "Bado hakuna kripto",
+  "cryptoEmptyMessage": "Chagua sarafu na uweke kiasi unachomiliki.",
+  "cryptoFieldAmount": "Kiasi",
+  "cryptoFieldNote": "Dokezo",
+  "cryptoFieldNoteHint": "mfano Binance, pochi baridi",
+  "cryptoFieldPaid": "Jumla iliyolipwa ({currency})",
+  "cryptoTotal": "Thamani yote",
+  "cryptoDeleteTitle": "Futa sarafu hii?",
+  "cryptoEstimate": "Bei kutoka CoinGecko kwa dola za Marekani, zimebadilishwa kwa sarafu yako. Ni makadirio, si ofa ya kununua au kuuza.",
+  "cryptoOpen": "Kripto zangu"
 }

@@ -50,6 +50,7 @@ abstract final class SyncMerge {
     'trips',
     'metals',
     'metalSales',
+    'crypto',
     'subscriptions',
   ];
 

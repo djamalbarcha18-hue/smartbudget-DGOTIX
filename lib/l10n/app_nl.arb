@@ -2253,5 +2253,20 @@
   "qualityMonthly": "Maandgemiddelde",
   "updatedJustNow": "zojuist",
   "updatedMinutesAgo": "{n} min geleden",
-  "updatedHoursAgo": "{n} uur geleden"
+  "updatedHoursAgo": "{n} uur geleden",
+  "navCrypto": "Crypto",
+  "cryptoTitle": "Mijn crypto",
+  "cryptoHint": "De munten die je bezit en wat ze vandaag waard zijn in je valuta.",
+  "cryptoAdd": "Munt toevoegen",
+  "cryptoEditTitle": "Bewerken",
+  "cryptoEmptyTitle": "Nog geen crypto",
+  "cryptoEmptyMessage": "Kies een munt en vul in hoeveel je bezit.",
+  "cryptoFieldAmount": "Hoeveelheid",
+  "cryptoFieldNote": "Notitie",
+  "cryptoFieldNoteHint": "bijv. Binance, cold wallet",
+  "cryptoFieldPaid": "Totaal betaald ({currency})",
+  "cryptoTotal": "Totale waarde",
+  "cryptoDeleteTitle": "Deze munt verwijderen?",
+  "cryptoEstimate": "Prijzen van CoinGecko in Amerikaanse dollars, omgerekend naar je valuta. Een schatting, geen aanbod om te kopen of verkopen.",
+  "cryptoOpen": "Mijn crypto"
 }

@@ -18,6 +18,8 @@ import 'package:smartbudget/features/debts/domain/debt.dart';
 import 'package:smartbudget/features/goals/application/goals_controller.dart';
 import 'package:smartbudget/features/goals/domain/goal.dart';
 import 'package:smartbudget/features/metals/application/metals_controller.dart';
+import 'package:smartbudget/features/crypto_wallet/application/crypto_wallet_controller.dart';
+import 'package:smartbudget/features/crypto_wallet/domain/crypto_holding.dart';
 import 'package:smartbudget/features/metals/domain/metal_holding.dart';
 import 'package:smartbudget/features/metals/presentation/metal_text.dart';
 import 'package:smartbudget/features/wallets/application/wallets_controller.dart';
@@ -257,6 +259,12 @@ class _Labels {
       final String what =
           '${MetalText.name(l, h.metal)} ${MetalText.purity(l, h.metal, h.purity)} · ${MetalText.grams(l, h.grams)}';
       m['metal:${h.id}'] = h.name.isEmpty ? what : '${h.name} · $what';
+    }
+    for (final CryptoHolding h in ref.watch(cryptoHoldingsProvider).valueOrNull ??
+        const <CryptoHolding>[]) {
+      final String what =
+          '${CryptoValuation.amountText(h.amount)} ${h.symbol}';
+      m['crypto:${h.id}'] = h.note.isEmpty ? what : '${h.note} · $what';
     }
     for (final Debt d in ref.watch(debtsProvider).valueOrNull ?? const <Debt>[]) {
       m['debt:${d.id}'] = d.party;
@@ -692,7 +700,9 @@ class _OwnCard extends StatelessWidget {
           ZakatSection.cash => key.startsWith('wallet:') ||
                   key == 'acquired-during-hawl'
               ? l.zkSecWallets
-              : l.sectionGoals,
+              : key.startsWith('crypto:')
+                  ? l.navCrypto
+                  : l.sectionGoals,
           ZakatSection.metal => l.zkSecMetals,
           ZakatSection.investment => l.zakatInvestments,
           ZakatSection.receivable => l.zkSecLent,

@@ -2253,5 +2253,20 @@
   "qualityMonthly": "Purata bulanan",
   "updatedJustNow": "sebentar tadi",
   "updatedMinutesAgo": "{n} min lalu",
-  "updatedHoursAgo": "{n} jam lalu"
+  "updatedHoursAgo": "{n} jam lalu",
+  "navCrypto": "Kripto",
+  "cryptoTitle": "Kripto saya",
+  "cryptoHint": "Syiling yang anda miliki dan nilainya hari ini dalam mata wang anda.",
+  "cryptoAdd": "Tambah syiling",
+  "cryptoEditTitle": "Sunting",
+  "cryptoEmptyTitle": "Belum ada kripto",
+  "cryptoEmptyMessage": "Pilih syiling dan masukkan jumlah yang anda miliki.",
+  "cryptoFieldAmount": "Jumlah dimiliki",
+  "cryptoFieldNote": "Nota",
+  "cryptoFieldNoteHint": "cth. Binance, dompet sejuk",
+  "cryptoFieldPaid": "Jumlah dibayar ({currency})",
+  "cryptoTotal": "Jumlah nilai",
+  "cryptoDeleteTitle": "Padam syiling ini?",
+  "cryptoEstimate": "Harga daripada CoinGecko dalam dolar AS, ditukar ke mata wang anda. Anggaran, bukan tawaran beli atau jual.",
+  "cryptoOpen": "Kripto saya"
 }
