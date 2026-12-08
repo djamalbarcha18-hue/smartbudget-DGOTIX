@@ -86,7 +86,7 @@ class CryptoHomeCard extends ConsumerWidget {
                   if (gain != null && !masked)
                     Text(
                       l.metalsSinceBought(
-                          '⁦${gain >= 0 ? '+' : ''}${(gain * 100).toStringAsFixed(1)}%⁩'),
+                          '\u2066${gain >= 0 ? '+' : ''}${(gain * 100).toStringAsFixed(1)}%\u2069'),
                       style: t.labelMedium?.copyWith(
                           color: gain >= 0 ? c.income : c.expense,
                           fontWeight: FontWeight.w700),

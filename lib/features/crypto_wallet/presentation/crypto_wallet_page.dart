@@ -106,7 +106,7 @@ String _money(BuildContext context, Money m) =>
 
 String _percent(double r) {
   final String s = (r * 100).toStringAsFixed(1);
-  return '⁦${r >= 0 ? '+' : ''}$s%⁩';
+  return '\u2066${r >= 0 ? '+' : ''}$s%\u2069';
 }
 
 class _SummaryCard extends ConsumerWidget {
@@ -165,7 +165,7 @@ class _HoldingTile extends ConsumerWidget {
     final double? gain = v?.gainRatio;
     final String amount = _masked(context)
         ? MoneyPrivacy.mask
-        : '⁦${CryptoValuation.amountText(h.amount)} ${h.symbol}⁩';
+        : '\u2066${CryptoValuation.amountText(h.amount)} ${h.symbol}\u2069';
 
     return Material(
       color: c.surface,
