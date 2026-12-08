@@ -57,6 +57,13 @@ enum AppLang {
           if (!l.hidden || showHidden) l,
       ];
 
+  /// The offered languages as the language menus list them: alphabetical by
+  /// code (AR, EN, ES, FR, ID, MS, TR, UR …). Computed, so a language added
+  /// later takes its alphabetical place automatically. Display order only —
+  /// [values] / [offered] keep their order for locales, tests and exports.
+  static List<AppLang> get menu =>
+      offered..sort((AppLang a, AppLang b) => a.code.compareTo(b.code));
+
   /// The language for a locale code, or null if the app doesn't offer it.
   static AppLang? tryCode(String? code) {
     for (final AppLang l in offered) {
