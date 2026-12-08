@@ -734,4 +734,4 @@ String _money(double v, String currency) =>
 
 /// Kept left-to-right inside right-to-left text, so "+0.42%" or "24K" never
 /// flips.
-String _ltr(String s) => '⁦$s⁩';
+String _ltr(String s) => '\u2066$s\u2069';
