@@ -53,7 +53,7 @@ void main() {
         },
       );
       expect(q.priceUsd, 2650.5);
-      expect(q.quality, PriceQuality.delayed);
+      expect(q.quality, PriceQuality.nearRealtime);
       expect(q.source, 'gold-api.com');
     });
 

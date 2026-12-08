@@ -2245,5 +2245,13 @@
   "sgTourFinish": "Начать",
   "sgTourSettingsTitle": "Обзор приложения",
   "sgTourSettingsHint": "Пройдите короткий обзор SmartBudget ещё раз.",
-  "sgTourReplay": "Повторить обзор"
+  "sgTourReplay": "Повторить обзор",
+  "perTonne": "за тонну",
+  "perPound": "за фунт",
+  "perBarrel": "за баррель",
+  "perMMBtu": "за MMBtu",
+  "qualityMonthly": "Среднее за месяц",
+  "updatedJustNow": "только что",
+  "updatedMinutesAgo": "{n} мин назад",
+  "updatedHoursAgo": "{n} ч назад"
 }

@@ -2245,5 +2245,13 @@
   "sgTourFinish": "Anza sasa",
   "sgTourSettingsTitle": "Ziara ya mwongozo",
   "sgTourSettingsHint": "Pitia tena ziara fupi ya SmartBudget.",
-  "sgTourReplay": "Rudia ziara ya mwongozo"
+  "sgTourReplay": "Rudia ziara ya mwongozo",
+  "perTonne": "kwa tani",
+  "perPound": "kwa ratili",
+  "perBarrel": "kwa pipa",
+  "perMMBtu": "kwa MMBtu",
+  "qualityMonthly": "Wastani wa mwezi",
+  "updatedJustNow": "sasa hivi",
+  "updatedMinutesAgo": "dakika {n} zilizopita",
+  "updatedHoursAgo": "saa {n} zilizopita"
 }

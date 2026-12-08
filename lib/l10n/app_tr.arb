@@ -2245,5 +2245,13 @@
   "sgTourFinish": "Hemen başla",
   "sgTourSettingsTitle": "Rehberli tur",
   "sgTourSettingsHint": "SmartBudget'taki kısa turu yeniden yapın.",
-  "sgTourReplay": "Rehberli turu yeniden başlat"
+  "sgTourReplay": "Rehberli turu yeniden başlat",
+  "perTonne": "ton başına",
+  "perPound": "libre başına",
+  "perBarrel": "varil başına",
+  "perMMBtu": "MMBtu başına",
+  "qualityMonthly": "Aylık ort.",
+  "updatedJustNow": "az önce",
+  "updatedMinutesAgo": "{n} dk önce",
+  "updatedHoursAgo": "{n} sa önce"
 }

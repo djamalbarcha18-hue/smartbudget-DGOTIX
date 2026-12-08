@@ -2245,5 +2245,13 @@
   "sgTourFinish": "Fillo tani",
   "sgTourSettingsTitle": "Xhiro e udhëhequr",
   "sgTourSettingsHint": "Bëjeni sërish xhiron e shpejtë të SmartBudget.",
-  "sgTourReplay": "Riluaj xhiron e udhëhequr"
+  "sgTourReplay": "Riluaj xhiron e udhëhequr",
+  "perTonne": "për ton",
+  "perPound": "për paund",
+  "perBarrel": "për fuçi",
+  "perMMBtu": "për MMBtu",
+  "qualityMonthly": "Mesatare mujore",
+  "updatedJustNow": "tani",
+  "updatedMinutesAgo": "{n} min më parë",
+  "updatedHoursAgo": "{n} orë më parë"
 }

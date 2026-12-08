@@ -2245,5 +2245,13 @@
   "sgTourFinish": "अभी शुरू करें",
   "sgTourSettingsTitle": "गाइडेड टूर",
   "sgTourSettingsHint": "SmartBudget का छोटा टूर फिर से देखें।",
-  "sgTourReplay": "गाइडेड टूर फिर से चलाएँ"
+  "sgTourReplay": "गाइडेड टूर फिर से चलाएँ",
+  "perTonne": "प्रति टन",
+  "perPound": "प्रति पाउंड",
+  "perBarrel": "प्रति बैरल",
+  "perMMBtu": "प्रति MMBtu",
+  "qualityMonthly": "मासिक औसत",
+  "updatedJustNow": "अभी-अभी",
+  "updatedMinutesAgo": "{n} मिनट पहले",
+  "updatedHoursAgo": "{n} घंटे पहले"
 }

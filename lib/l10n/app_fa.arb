@@ -2245,5 +2245,13 @@
   "sgTourFinish": "همین حالا شروع کنید",
   "sgTourSettingsTitle": "تور راهنما",
   "sgTourSettingsHint": "تور کوتاه SmartBudget را دوباره ببینید.",
-  "sgTourReplay": "اجرای دوباره تور راهنما"
+  "sgTourReplay": "اجرای دوباره تور راهنما",
+  "perTonne": "هر تن",
+  "perPound": "هر پوند",
+  "perBarrel": "هر بشکه",
+  "perMMBtu": "هر MMBtu",
+  "qualityMonthly": "میانگین ماهانه",
+  "updatedJustNow": "همین حالا",
+  "updatedMinutesAgo": "{n} دقیقه پیش",
+  "updatedHoursAgo": "{n} ساعت پیش"
 }

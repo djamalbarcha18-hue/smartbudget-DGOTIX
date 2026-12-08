@@ -2245,5 +2245,13 @@
   "sgTourFinish": "立即开始",
   "sgTourSettingsTitle": "引导教程",
   "sgTourSettingsHint": "再看一遍 SmartBudget 快速教程。",
-  "sgTourReplay": "重新播放引导教程"
+  "sgTourReplay": "重新播放引导教程",
+  "perTonne": "每吨",
+  "perPound": "每磅",
+  "perBarrel": "每桶",
+  "perMMBtu": "每百万英热单位",
+  "qualityMonthly": "月均价",
+  "updatedJustNow": "刚刚",
+  "updatedMinutesAgo": "{n} 分钟前",
+  "updatedHoursAgo": "{n} 小时前"
 }

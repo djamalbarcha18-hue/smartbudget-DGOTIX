@@ -2245,5 +2245,13 @@
   "sgTourFinish": "今すぐ始める",
   "sgTourSettingsTitle": "ガイドツアー",
   "sgTourSettingsHint": "SmartBudgetのクイックツアーをもう一度見る。",
-  "sgTourReplay": "ガイドツアーをもう一度見る"
+  "sgTourReplay": "ガイドツアーをもう一度見る",
+  "perTonne": "1トンあたり",
+  "perPound": "1ポンドあたり",
+  "perBarrel": "1バレルあたり",
+  "perMMBtu": "MMBtuあたり",
+  "qualityMonthly": "月平均",
+  "updatedJustNow": "たった今",
+  "updatedMinutesAgo": "{n}分前",
+  "updatedHoursAgo": "{n}時間前"
 }

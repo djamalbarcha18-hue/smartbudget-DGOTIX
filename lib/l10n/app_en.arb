@@ -2607,5 +2607,15 @@
   "sgTourFinish": "Start now",
   "sgTourSettingsTitle": "Guided tour",
   "sgTourSettingsHint": "Take the quick tour of SmartBudget again.",
-  "sgTourReplay": "Replay the guided tour"
+  "sgTourReplay": "Replay the guided tour",
+  "perTonne": "per tonne",
+  "perPound": "per pound",
+  "perBarrel": "per barrel",
+  "perMMBtu": "per MMBtu",
+  "qualityMonthly": "Monthly avg",
+  "updatedJustNow": "just now",
+  "updatedMinutesAgo": "{n, plural, =1{1 min ago} other{{n} min ago}}",
+  "@updatedMinutesAgo": {"placeholders": {"n": {"type": "int"}}},
+  "updatedHoursAgo": "{n, plural, =1{1 hour ago} other{{n} hours ago}}",
+  "@updatedHoursAgo": {"placeholders": {"n": {"type": "int"}}}
 }

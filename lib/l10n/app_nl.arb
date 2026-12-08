@@ -2245,5 +2245,13 @@
   "sgTourFinish": "Nu beginnen",
   "sgTourSettingsTitle": "Rondleiding",
   "sgTourSettingsHint": "Doe de korte rondleiding door SmartBudget opnieuw.",
-  "sgTourReplay": "Rondleiding opnieuw starten"
+  "sgTourReplay": "Rondleiding opnieuw starten",
+  "perTonne": "per ton",
+  "perPound": "per pond",
+  "perBarrel": "per vat",
+  "perMMBtu": "per MMBtu",
+  "qualityMonthly": "Maandgemiddelde",
+  "updatedJustNow": "zojuist",
+  "updatedMinutesAgo": "{n} min geleden",
+  "updatedHoursAgo": "{n} uur geleden"
 }

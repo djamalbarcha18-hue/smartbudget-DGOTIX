@@ -58,10 +58,14 @@ void main() {
     final List<CommodityQuote> q = await p.fetch(specs);
     expect(q.map((CommodityQuote x) => x.code),
         specs.map((CommoditySpec s) => s.code));
-    expect(live.asked, <String>['XPT', 'XPD']);
+    // Platinum, palladium and copper (COMEX) are live from the free source.
+    expect(live.asked, <String>['XPT', 'XPD', 'XCU']);
     expect(q[0].priceUsd, 1000);
     expect(q[1].priceUsd, 1000);
-    // The base metals have no free source: unavailable, never made up.
-    expect(q.skip(2).every((CommodityQuote x) => x.priceUsd == null), isTrue);
+    expect(q[2].code, 'XCU');
+    expect(q[2].priceUsd, 1000);
+    // The other base metals have no free live source: unavailable here,
+    // never made up.
+    expect(q.skip(3).every((CommodityQuote x) => x.priceUsd == null), isTrue);
   });
 }

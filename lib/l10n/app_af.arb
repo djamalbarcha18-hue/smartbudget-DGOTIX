@@ -2245,5 +2245,13 @@
   "sgTourFinish": "Begin nou",
   "sgTourSettingsTitle": "Begeleide toer",
   "sgTourSettingsHint": "Doen die vinnige toer deur SmartBudget weer.",
-  "sgTourReplay": "Speel die begeleide toer weer"
+  "sgTourReplay": "Speel die begeleide toer weer",
+  "perTonne": "per ton",
+  "perPound": "per pond",
+  "perBarrel": "per vat",
+  "perMMBtu": "per MMBtu",
+  "qualityMonthly": "Maandgemiddeld",
+  "updatedJustNow": "nou net",
+  "updatedMinutesAgo": "{n} min gelede",
+  "updatedHoursAgo": "{n} uur gelede"
 }
