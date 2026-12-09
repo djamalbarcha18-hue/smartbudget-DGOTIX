@@ -24,6 +24,7 @@ import 'package:smartbudget/features/trips/data/trip_photos.dart';
 import 'package:smartbudget/features/trips/domain/destination.dart';
 import 'package:smartbudget/features/trips/domain/trip.dart';
 import 'package:smartbudget/features/trips/domain/trip_report.dart';
+import 'package:smartbudget/features/trips/presentation/trip_report_export.dart';
 import 'package:smartbudget/features/trips/presentation/trip_share_card.dart';
 import 'package:smartbudget/features/trips/presentation/trip_summary_page.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
@@ -421,13 +422,32 @@ class _TripSharePageState extends ConsumerState<TripSharePage> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.all(DsSpacing.lg),
-            child: DsButton(
-              label: _busy ? l.tripShareMaking : l.tripShare,
-              icon:
-                  _busy ? Icons.hourglass_top_rounded : Icons.ios_share_rounded,
-              expand: true,
-              onPressed: _busy ? null : () => _share(l, place, report),
+            padding: const EdgeInsets.fromLTRB(
+                DsSpacing.lg, DsSpacing.lg, DsSpacing.lg, DsSpacing.sm),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                DsButton(
+                  label: _busy ? l.tripShareMaking : l.tripShare,
+                  icon: _busy
+                      ? Icons.hourglass_top_rounded
+                      : Icons.ios_share_rounded,
+                  expand: true,
+                  onPressed: _busy ? null : () => _share(l, place, report),
+                ),
+                // Last, under the card: the formal report (paid plan) comes
+                // after the story, so the user sees the card before leaving
+                // with a file.
+                TextButton.icon(
+                  icon: const Icon(Icons.picture_as_pdf_outlined, size: 18),
+                  label: Text(l.tripPdfButton),
+                  onPressed: _busy
+                      ? null
+                      : () => exportTripReport(context, report, txns,
+                          place: place),
+                ),
+              ],
             ),
           ),
         ],

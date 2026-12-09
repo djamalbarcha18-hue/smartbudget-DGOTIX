@@ -23,7 +23,7 @@ import 'package:smartbudget/features/trips/domain/destination.dart';
 import 'package:smartbudget/features/trips/domain/trip.dart';
 import 'package:smartbudget/features/trips/domain/trip_item.dart';
 import 'package:smartbudget/features/trips/domain/trip_report.dart';
-import 'package:smartbudget/features/trips/presentation/trip_report_export.dart';
+import 'package:smartbudget/features/trips/presentation/trip_editor_sheet.dart';
 import 'package:smartbudget/features/trips/presentation/trip_share_page.dart';
 import 'package:smartbudget/features/trips/presentation/trip_text.dart';
 import 'package:smartbudget/features/trips/presentation/trip_widgets.dart';
@@ -102,7 +102,12 @@ class TripSummaryPage extends ConsumerWidget {
           ],
           if (r.plan.isNotEmpty) ...<Widget>[
             const SizedBox(height: DsSpacing.lg),
-            TripPlanPanel(report: r, percentOnly: pct),
+            TripPlanPanel(
+              report: r,
+              percentOnly: pct,
+              onEdit: () =>
+                  TripEditorSheet.show(context, existing: tr, editSplit: true),
+            ),
           ],
           // Shared once the trip is over: the result is complete, and it
           // never tells anyone the user is away right now.
@@ -115,19 +120,6 @@ class TripSummaryPage extends ConsumerWidget {
               icon: Icons.ios_share_rounded,
               expand: true,
               onPressed: () => TripSharePage.open(context, tripId: tr.id),
-            ),
-          ],
-          // Secondary: the formal expense report (paid plan). The share
-          // card above stays the main thing to do with a trip.
-          if (r.hasExpenses) ...<Widget>[
-            const SizedBox(height: DsSpacing.sm),
-            Center(
-              child: TextButton.icon(
-                icon: const Icon(Icons.picture_as_pdf_outlined, size: 18),
-                label: Text(l.tripPdfButton),
-                onPressed: () => exportTripReport(context, r, txns,
-                    place: catalog.display(tr.destination, appLangOf(context))),
-              ),
             ),
           ],
         ],
@@ -547,9 +539,15 @@ class _NoExpenses extends StatelessWidget {
 /// a tip when one runs over (covered from the item with the most left).
 class TripPlanPanel extends StatelessWidget {
   const TripPlanPanel(
-      {super.key, required this.report, required this.percentOnly});
+      {super.key,
+      required this.report,
+      required this.percentOnly,
+      this.onEdit});
   final TripReport report;
   final bool percentOnly;
+
+  /// Opens the trip with its split ready to change.
+  final VoidCallback? onEdit;
 
   @override
   Widget build(BuildContext context) {
@@ -563,8 +561,21 @@ class TripPlanPanel extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Text(l.tripSplitTitle,
-              style: t.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+          Row(
+            children: <Widget>[
+              Expanded(
+                child: Text(l.tripSplitTitle,
+                    style:
+                        t.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+              ),
+              if (onEdit != null)
+                TextButton.icon(
+                  icon: const Icon(Icons.tune_rounded, size: 16),
+                  label: Text(l.tripSplitEdit),
+                  onPressed: onEdit,
+                ),
+            ],
+          ),
           if (tip != null) ...<Widget>[
             const SizedBox(height: DsSpacing.sm),
             TripTipBox(tip: tip),

@@ -36,11 +36,15 @@ import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
 /// Create or edit a trip: where, when, and an optional budget.
 class TripEditorSheet extends ConsumerStatefulWidget {
-  const TripEditorSheet({super.key, this.existing});
+  const TripEditorSheet({super.key, this.existing, this.editSplit = false});
 
   final Trip? existing;
+  final bool editSplit;
 
-  static Future<void> show(BuildContext context, {Trip? existing}) {
+  /// [editSplit]: opens with the budget split ready to change (from the
+  /// trip's split panel).
+  static Future<void> show(BuildContext context,
+      {Trip? existing, bool editSplit = false}) {
     return showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -48,7 +52,7 @@ class TripEditorSheet extends ConsumerStatefulWidget {
       builder: (_) => Padding(
         padding:
             EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
-        child: TripEditorSheet(existing: existing),
+        child: TripEditorSheet(existing: existing, editSplit: editSplit),
       ),
     );
   }
@@ -487,6 +491,7 @@ class _TripEditorSheetState extends ConsumerState<TripEditorSheet> {
               ),
               _BudgetAdvice(budget: _budget, currency: currency, start: _start),
               _SplitEditor(
+                open: widget.editSplit,
                 budget: _budget,
                 currency: currency,
                 split: _effectiveSplit,
@@ -614,6 +619,7 @@ class _BudgetAdvice extends ConsumerWidget {
 /// "Adjust" (moving one shares the rest out in proportion).
 class _SplitEditor extends StatefulWidget {
   const _SplitEditor({
+    this.open = false,
     required this.budget,
     required this.currency,
     required this.split,
@@ -621,6 +627,8 @@ class _SplitEditor extends StatefulWidget {
     required this.onChanged,
     required this.onReset,
   });
+  /// Opens with the sliders shown.
+  final bool open;
   final TextEditingController budget;
   final String currency;
   final Map<TripItem, int> split;
@@ -635,7 +643,7 @@ class _SplitEditor extends StatefulWidget {
 }
 
 class _SplitEditorState extends State<_SplitEditor> {
-  bool _open = false;
+  late bool _open = widget.open;
 
   @override
   Widget build(BuildContext context) {
