@@ -2284,5 +2284,9 @@
   "printDownloadAs": "Sauke a matsayin",
   "printPdf": "Takardar PDF (vector, don bugawa)",
   "printPng": "Hoton PNG ({dpi} DPI)",
-  "printJpeg": "Hoton JPEG ({dpi} DPI)"
+  "printJpeg": "Hoton JPEG ({dpi} DPI)",
+  "printShare": "Raba",
+  "printShareAs": "Raba a matsayin",
+  "printFileReady": "A shirye: sake taɓawa don rabawa",
+  "printShareHint": "Aika zuwa WhatsApp, imel, Messenger, Facebook (hoto) ko manhajar firinta. A kwamfuta ana sauke fayil ɗin."
 }

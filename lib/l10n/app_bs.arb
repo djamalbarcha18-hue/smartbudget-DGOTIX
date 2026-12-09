@@ -2284,5 +2284,9 @@
   "printDownloadAs": "Preuzmi kao",
   "printPdf": "PDF dokument (vektorski, za ispis)",
   "printPng": "PNG slika ({dpi} DPI)",
-  "printJpeg": "JPEG slika ({dpi} DPI)"
+  "printJpeg": "JPEG slika ({dpi} DPI)",
+  "printShare": "Podijeli",
+  "printShareAs": "Podijeli kao",
+  "printFileReady": "Spremno: dodirni ponovo za dijeljenje",
+  "printShareHint": "Pošalji na WhatsApp, e-mail, Messenger, Facebook (slika) ili u aplikaciju printera. Na računaru se datoteka preuzima."
 }

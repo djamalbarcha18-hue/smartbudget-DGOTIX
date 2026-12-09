@@ -2284,5 +2284,9 @@
   "printDownloadAs": "Farklı indir",
   "printPdf": "PDF belgesi (vektörel, baskı için)",
   "printPng": "PNG resmi ({dpi} DPI)",
-  "printJpeg": "JPEG resmi ({dpi} DPI)"
+  "printJpeg": "JPEG resmi ({dpi} DPI)",
+  "printShare": "Paylaş",
+  "printShareAs": "Farklı paylaş",
+  "printFileReady": "Hazır: paylaşmak için tekrar dokunun",
+  "printShareHint": "WhatsApp, e-posta, Messenger, Facebook (resim) veya yazıcınızın uygulamasına gönderin. Bilgisayarda dosya indirilir."
 }

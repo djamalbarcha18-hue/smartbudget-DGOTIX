@@ -2284,5 +2284,9 @@
   "printDownloadAs": "Unduh sebagai",
   "printPdf": "Dokumen PDF (vektor, untuk dicetak)",
   "printPng": "Gambar PNG ({dpi} DPI)",
-  "printJpeg": "Gambar JPEG ({dpi} DPI)"
+  "printJpeg": "Gambar JPEG ({dpi} DPI)",
+  "printShare": "Bagikan",
+  "printShareAs": "Bagikan sebagai",
+  "printFileReady": "Siap: ketuk lagi untuk membagikan",
+  "printShareHint": "Kirim ke WhatsApp, email, Messenger, Facebook (gambar) atau aplikasi printer Anda. Di komputer, file akan diunduh."
 }

@@ -2483,5 +2483,9 @@
   "printDownloadAs": "تنزيل بصيغة",
   "printPdf": "مستند PDF (متجهي، للطباعة)",
   "printPng": "صورة PNG ({dpi} DPI)",
-  "printJpeg": "صورة JPEG ({dpi} DPI)"
+  "printJpeg": "صورة JPEG ({dpi} DPI)",
+  "printShare": "مشاركة",
+  "printShareAs": "مشاركة بصيغة",
+  "printFileReady": "جاهز: اضغط مرة أخرى للمشاركة",
+  "printShareHint": "أرسلها إلى واتساب أو البريد أو ماسنجر أو فيسبوك (صورة) أو تطبيق طابعتك. على الحاسوب يُنزَّل الملف."
 }

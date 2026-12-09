@@ -2284,5 +2284,9 @@
   "printDownloadAs": "Pakua kama",
   "printPdf": "Hati ya PDF (vekta, kwa kuchapisha)",
   "printPng": "Picha ya PNG ({dpi} DPI)",
-  "printJpeg": "Picha ya JPEG ({dpi} DPI)"
+  "printJpeg": "Picha ya JPEG ({dpi} DPI)",
+  "printShare": "Shiriki",
+  "printShareAs": "Shiriki kama",
+  "printFileReady": "Tayari: gusa tena kushiriki",
+  "printShareHint": "Itume kwa WhatsApp, barua pepe, Messenger, Facebook (picha) au programu ya printa yako. Kwenye kompyuta faili hupakuliwa."
 }

@@ -2653,5 +2653,9 @@
   "printPng": "PNG image ({dpi} DPI)",
   "@printPng": {"placeholders": {"dpi": {"type": "int"}}},
   "printJpeg": "JPEG image ({dpi} DPI)",
-  "@printJpeg": {"placeholders": {"dpi": {"type": "int"}}}
+  "@printJpeg": {"placeholders": {"dpi": {"type": "int"}}},
+  "printShare": "Share",
+  "printShareAs": "Share as",
+  "printFileReady": "Ready: tap again to share",
+  "printShareHint": "Send it to WhatsApp, email, Messenger, Facebook (picture) or your printer's app. On a computer the file is downloaded."
 }

@@ -2284,5 +2284,9 @@
   "printDownloadAs": "다음 형식으로 다운로드",
   "printPdf": "PDF 문서(벡터, 인쇄용)",
   "printPng": "PNG 이미지({dpi} DPI)",
-  "printJpeg": "JPEG 이미지({dpi} DPI)"
+  "printJpeg": "JPEG 이미지({dpi} DPI)",
+  "printShare": "공유",
+  "printShareAs": "다음 형식으로 공유",
+  "printFileReady": "준비됨: 다시 탭하여 공유",
+  "printShareHint": "WhatsApp, 이메일, Messenger, Facebook(이미지) 또는 프린터 앱으로 보내세요. 컴퓨터에서는 파일이 다운로드됩니다."
 }

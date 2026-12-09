@@ -2284,5 +2284,9 @@
   "printDownloadAs": "Télécharger en",
   "printPdf": "Document PDF (vectoriel, pour l'impression)",
   "printPng": "Image PNG ({dpi} DPI)",
-  "printJpeg": "Image JPEG ({dpi} DPI)"
+  "printJpeg": "Image JPEG ({dpi} DPI)",
+  "printShare": "Partager",
+  "printShareAs": "Partager en",
+  "printFileReady": "Prêt : touchez à nouveau pour partager",
+  "printShareHint": "Envoyez-la sur WhatsApp, par e-mail, Messenger, Facebook (image) ou à l'application de votre imprimante. Sur ordinateur, le fichier est téléchargé."
 }

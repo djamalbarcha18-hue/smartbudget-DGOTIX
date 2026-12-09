@@ -2284,5 +2284,9 @@
   "printDownloadAs": "इस रूप में डाउनलोड करें",
   "printPdf": "PDF दस्तावेज़ (वेक्टर, प्रिंट के लिए)",
   "printPng": "PNG छवि ({dpi} DPI)",
-  "printJpeg": "JPEG छवि ({dpi} DPI)"
+  "printJpeg": "JPEG छवि ({dpi} DPI)",
+  "printShare": "शेयर करें",
+  "printShareAs": "इस रूप में शेयर करें",
+  "printFileReady": "तैयार: शेयर करने के लिए फिर से टैप करें",
+  "printShareHint": "इसे WhatsApp, ईमेल, Messenger, Facebook (तस्वीर) या अपने प्रिंटर के ऐप पर भेजें। कंप्यूटर पर फ़ाइल डाउनलोड होती है।"
 }

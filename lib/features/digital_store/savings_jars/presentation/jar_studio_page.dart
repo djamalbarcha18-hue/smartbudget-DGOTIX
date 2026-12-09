@@ -37,6 +37,7 @@ import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_theme
 import 'package:smartbudget/features/digital_store/savings_jars/presentation/cell_painter.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/presentation/jar_card_view.dart';
 import 'package:smartbudget/features/reports/presentation/pdf_pages_view.dart';
+import 'package:smartbudget/features/share/data/native_share.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
 /// The languages a card can be printed in: the app's offered languages
@@ -392,7 +393,28 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
                       onPressed: () => Navigator.of(ctx).pop(_Out.print),
                     ),
                   ),
-                  const SizedBox(width: DsSpacing.md),
+                  const SizedBox(width: DsSpacing.sm),
+                  Expanded(
+                    child: DsButton(
+                      label: l.printShare,
+                      icon: Icons.share_rounded,
+                      variant: DsButtonVariant.secondary,
+                      expand: true,
+                      onPressed: () => showModalBottomSheet<void>(
+                        context: ctx,
+                        showDragHandle: true,
+                        builder: (BuildContext _) => _ShareSheet(
+                          pdf: bytes,
+                          format: JarCardPdf.formatOf(card),
+                          dpi: dpi,
+                          title: texts.title,
+                          fileName: (String ext) =>
+                              JarCardExport.fileName(card, ext: ext),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: DsSpacing.sm),
                   Expanded(
                     child: DsButton(
                       label: l.jarApprove,
@@ -1974,3 +1996,132 @@ class _StepBar extends StatelessWidget {
 
 /// What the print preview hands on.
 enum _Out { print, pdf, png, jpg }
+
+/// Share the sheet as a file: to WhatsApp, email, Messenger, Facebook (a
+/// picture), a printer's app… through the system share sheet (the app on
+/// Android and iOS, the browser on a phone). Where a browser cannot share
+/// files (most computers) the file is downloaded instead.
+///
+/// A picture takes a moment to draw at 300 DPI; it is shared with a second
+/// tap once ready, because browsers only open the share sheet straight
+/// after a tap.
+class _ShareSheet extends StatefulWidget {
+  const _ShareSheet({
+    required this.pdf,
+    required this.format,
+    required this.dpi,
+    required this.title,
+    required this.fileName,
+  });
+
+  final Future<Uint8List> pdf;
+  final PdfPageFormat format;
+  final int dpi;
+  final String title;
+  final String Function(String ext) fileName;
+
+  @override
+  State<_ShareSheet> createState() => _ShareSheetState();
+}
+
+class _ShareSheetState extends State<_ShareSheet> {
+  /// Pictures drawn so far, by extension.
+  final Map<String, Uint8List> _ready = <String, Uint8List>{};
+  String? _drawing;
+
+  static String _mime(String ext) => switch (ext) {
+        'pdf' => 'application/pdf',
+        'png' => 'image/png',
+        _ => 'image/jpeg',
+      };
+
+  Future<void> _send(String ext, Uint8List data) async {
+    final String name = widget.fileName(ext);
+    final NativeShareResult r = await shareNatively(
+      title: widget.title,
+      pngBytes: data,
+      filename: name,
+      mime: _mime(ext),
+    );
+    if (r == NativeShareResult.unsupported) {
+      await downloadBytes(filename: name, bytes: data, mime: _mime(ext));
+    }
+    if (mounted && r != NativeShareResult.cancelled) {
+      Navigator.of(context).maybePop();
+    }
+  }
+
+  Future<void> _pick(String ext) async {
+    final Uint8List? done = _ready[ext];
+    if (done != null) return _send(ext, done);
+    if (ext == 'pdf') {
+      // Built when the preview opened: shared on this same tap.
+      return _send(ext, await widget.pdf);
+    }
+    setState(() => _drawing = ext);
+    try {
+      final Uint8List pdf = await widget.pdf;
+      final Uint8List data = ext == 'png'
+          ? await JarCardExport.png(pdf, widget.format)
+          : await JarCardExport.jpeg(pdf, widget.format);
+      if (!mounted) return;
+      setState(() => _ready[ext] = data);
+    } catch (_) {
+      if (mounted) AppNotify.error(AppLocalizations.of(context).jarPdfFailed);
+    } finally {
+      if (mounted) setState(() => _drawing = null);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final TextTheme t = Theme.of(context).textTheme;
+    Widget tile(String ext, IconData icon, String label) {
+      final bool ready = _ready.containsKey(ext);
+      final bool drawing = _drawing == ext;
+      return ListTile(
+        leading: Icon(icon),
+        title: Text(label),
+        subtitle: ready ? Text(l.printFileReady) : null,
+        trailing: drawing
+            ? const SizedBox(
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(strokeWidth: 2))
+            : Icon(ready ? Icons.send_rounded : Icons.share_rounded,
+                color: ready ? Theme.of(context).colorScheme.primary : null),
+        enabled: _drawing == null,
+        onTap: () => _pick(ext),
+      );
+    }
+
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: DsSpacing.md),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: DsSpacing.lg),
+              child: Text(l.printShareAs,
+                  style: t.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                  DsSpacing.lg, DsSpacing.xs, DsSpacing.lg, DsSpacing.sm),
+              child: Text(l.printShareHint,
+                  style: t.bodySmall
+                      ?.copyWith(color: context.dsColors.textMuted)),
+            ),
+            tile('pdf', Icons.picture_as_pdf_rounded, l.printPdf),
+            tile('png', Icons.image_rounded, l.printPng(widget.dpi)),
+            tile('jpg', Icons.photo_rounded, l.printJpeg(widget.dpi)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+

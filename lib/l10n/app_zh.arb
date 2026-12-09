@@ -2284,5 +2284,9 @@
   "printDownloadAs": "下载为",
   "printPdf": "PDF 文档（矢量，适合打印）",
   "printPng": "PNG 图片（{dpi} DPI）",
-  "printJpeg": "JPEG 图片（{dpi} DPI）"
+  "printJpeg": "JPEG 图片（{dpi} DPI）",
+  "printShare": "分享",
+  "printShareAs": "分享为",
+  "printFileReady": "已准备好：再点一次即可分享",
+  "printShareHint": "发送到 WhatsApp、电子邮件、Messenger、Facebook（图片）或打印机应用。在电脑上会下载文件。"
 }
