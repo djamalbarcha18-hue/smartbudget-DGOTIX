@@ -268,18 +268,16 @@ class _TripSharePageState extends ConsumerState<TripSharePage> {
                     child: ListView(
                       scrollDirection: Axis.horizontal,
                       children: <Widget>[
-                        for (final (int i, Uint8List p) in <Uint8List>[
-                          _photo!,
-                          ..._more,
-                        ].indexed)
+                        // The added pictures (the first is the card's own).
+                        for (final (int i, Uint8List p) in _more.indexed)
                           Padding(
                             padding: const EdgeInsetsDirectional.only(
                                 end: DsSpacing.xs),
                             child: _Thumb(
                               bytes: p,
-                              onRemove: i == 0 || _busy
+                              onRemove: _busy
                                   ? null
-                                  : () => setState(() => _more.removeAt(i - 1)),
+                                  : () => setState(() => _more.removeAt(i)),
                             ),
                           ),
                         if (1 + _more.length < TripShareCard.maxPhotos)
@@ -538,7 +536,7 @@ class _Swatch extends StatelessWidget {
       );
 }
 
-/// A picture of the collage, with a remove button (not on the first).
+/// An added picture of the collage, with a remove button.
 class _Thumb extends StatelessWidget {
   const _Thumb({required this.bytes, required this.onRemove});
   final Uint8List bytes;
