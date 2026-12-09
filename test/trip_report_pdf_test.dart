@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import 'package:smartbudget/core/l10n/app_lang.dart';
@@ -16,6 +17,8 @@ import 'package:smartbudget/features/trips/presentation/trip_report_export.dart'
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
 void main() {
+  setUpAll(() async => initializeDateFormatting());
+
   final DateTime start = DateTime(2026, 11, 3);
   final Trip trip = Trip(
     id: 't',
