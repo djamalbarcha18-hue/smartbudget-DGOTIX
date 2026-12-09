@@ -2272,5 +2272,17 @@
   "cryptoWatchEdit": "کوائن منتخب کریں",
   "cryptoWatchHint": "مارکیٹس میں دکھائے جانے والے کوائن منتخب کریں۔",
   "usdtParallelLine": "متوازی مارکیٹ کے ڈالر ریٹ پر: {value}",
-  "cryptoUnpriced": "{coins} شامل نہیں: ابھی قیمت دستیاب نہیں"
+  "cryptoUnpriced": "{coins} شامل نہیں: ابھی قیمت دستیاب نہیں",
+  "printFit": "پرنٹ کا سائز",
+  "printFitPage": "صفحے کے مطابق",
+  "printFitOriginal": "اصل سائز",
+  "printFitCustom": "اپنی مرضی کا پیمانہ",
+  "printMargins": "حاشیے",
+  "printMarginNone": "کوئی حاشیہ نہیں",
+  "printMarginsHint": "زیادہ تر گھریلو پرنٹر کاغذ کے آخری 3–5 ملی میٹر خالی چھوڑ دیتے ہیں: حاشیہ منتخب کریں تاکہ کچھ نہ کٹے۔",
+  "printFitPageHint": "کارڈ تناسب برقرار رکھتے ہوئے پورا صفحہ بھرتا ہے؛ مرتبان اب اپنے درست سائز کے نہیں رہتے۔",
+  "printDownloadAs": "اس طرح ڈاؤن لوڈ کریں",
+  "printPdf": "PDF دستاویز (ویکٹر، پرنٹ کے لیے)",
+  "printPng": "PNG تصویر ({dpi} DPI)",
+  "printJpeg": "JPEG تصویر ({dpi} DPI)"
 }

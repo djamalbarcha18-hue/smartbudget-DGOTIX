@@ -4,10 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:pdf/pdf.dart' show PdfPageFormat;
 
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
 import 'package:smartbudget/core/money/currency.dart';
 import 'package:smartbudget/core/money/money.dart';
+import 'package:smartbudget/core/print/print_layout.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/core/settings/islamic_features.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
@@ -21,6 +23,7 @@ import 'package:smartbudget/design_system/notifications/app_notify.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
+import 'package:smartbudget/features/backup/data/file_io.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/application/jar_cards_controller.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/data/jar_card_export.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/data/jar_card_pdf.dart';
@@ -280,6 +283,31 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
 
   /// The sheet exactly as it will print (copies, cut lines), to look at
   /// before approving it: then download it, or print it.
+  /// "A4 · 210 × 297 mm · Fit to page": the sheet as it will print.
+  String _sheetLine(AppLocalizations l, JarCard card) {
+    final PdfPageFormat f = JarCardPdf.formatOf(card);
+    final String mm = '${(f.width / PrintLayout.ptPerMm).round()} × '
+        '${(f.height / PrintLayout.ptPerMm).round()} mm';
+    final String fit = card.jarMm == null
+        ? l.jarFullPage
+        : switch (card.layout.fit) {
+            PrintFit.original => '${l.printFitOriginal} · 100 %',
+            PrintFit.fitPage => l.printFitPage,
+            PrintFit.custom => '${l.printFitCustom} · ${card.layout.scalePct} %',
+          };
+    // A tiled card too big for its paper goes on the next sheet up.
+    final String paper = JarPaper.values
+            .where((JarPaper p) {
+              final PdfPageFormat q = JarCardPdf.paperFormat(p);
+              final double a = f.width < f.height ? f.width : f.height;
+              return (q.width - a).abs() < 1;
+            })
+            .firstOrNull
+            ?.label ??
+        card.paper.label;
+    return '$paper · $mm · $fit';
+  }
+
   Future<void> _previewSheet() async {
     final AppLocalizations l = AppLocalizations.of(context);
     final JarCard card =
@@ -289,7 +317,8 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
     await _store();
     if (!mounted) return;
     final Future<Uint8List> bytes = JarCardExport.bytes(card, texts, lang);
-    final bool? approve = await showDialog<bool>(
+    final int dpi = JarCardExport.dpiFor(JarCardPdf.formatOf(card));
+    final _Out? out = await showDialog<_Out>(
       context: context,
       builder: (BuildContext ctx) => Dialog.fullscreen(
         child: Scaffold(
@@ -299,21 +328,53 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
               icon: const Icon(Icons.close_rounded),
               onPressed: () => Navigator.of(ctx).pop(),
             ),
+            actions: <Widget>[
+              PopupMenuButton<_Out>(
+                tooltip: l.printDownloadAs,
+                icon: const Icon(Icons.download_rounded),
+                onSelected: (_Out o) => Navigator.of(ctx).pop(o),
+                itemBuilder: (BuildContext _) => <PopupMenuEntry<_Out>>[
+                  PopupMenuItem<_Out>(
+                    value: _Out.pdf,
+                    child: ListTile(
+                      leading: const Icon(Icons.picture_as_pdf_rounded),
+                      title: Text(l.printPdf),
+                    ),
+                  ),
+                  PopupMenuItem<_Out>(
+                    value: _Out.png,
+                    child: ListTile(
+                      leading: const Icon(Icons.image_rounded),
+                      title: Text(l.printPng(dpi)),
+                    ),
+                  ),
+                  PopupMenuItem<_Out>(
+                    value: _Out.jpg,
+                    child: ListTile(
+                      leading: const Icon(Icons.photo_rounded),
+                      title: Text(l.printJpeg(dpi)),
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ),
           body: Column(
             children: <Widget>[
               Padding(
                 padding: const EdgeInsets.all(DsSpacing.md),
                 child: Text(
-                  '${l.jarPreviewHint} ${card.jarMm != null ? l.jarPrintActual : ''}',
+                  '${l.jarPreviewHint} ${JarCardPdf.tiles(card) ? l.jarPrintActual : ''}',
                   textAlign: TextAlign.center,
                   style: Theme.of(ctx).textTheme.bodySmall,
                 ),
               ),
               Expanded(
                 child: PdfPagesView(
-                    bytes: bytes,
-                  ),
+                  bytes: bytes,
+                  safeArea: JarCardPdf.safeArea(card),
+                  caption: _sheetLine(l, card),
+                ),
               ),
             ],
           ),
@@ -328,7 +389,7 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
                       icon: Icons.print_rounded,
                       variant: DsButtonVariant.secondary,
                       expand: true,
-                      onPressed: () => Navigator.of(ctx).pop(false),
+                      onPressed: () => Navigator.of(ctx).pop(_Out.print),
                     ),
                   ),
                   const SizedBox(width: DsSpacing.md),
@@ -337,7 +398,7 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
                       label: l.jarApprove,
                       icon: Icons.check_circle_rounded,
                       expand: true,
-                      onPressed: () => Navigator.of(ctx).pop(true),
+                      onPressed: () => Navigator.of(ctx).pop(_Out.pdf),
                     ),
                   ),
                 ],
@@ -347,11 +408,11 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
         ),
       ),
     );
-    if (approve == null || !mounted) return;
-    await _export(print: !approve);
+    if (out == null || !mounted) return;
+    await _export(out);
   }
 
-  Future<void> _export({required bool print}) async {
+  Future<void> _export(_Out out) async {
     final AppLocalizations ui = AppLocalizations.of(context);
     // A pen card prints blank, ready for the pen.
     final JarCard card =
@@ -361,10 +422,24 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
     setState(() => _busy = true);
     try {
       await _store();
-      if (print) {
-        await JarCardExport.printPreview(card, texts, lang);
-      } else {
-        await JarCardExport.share(card, texts, lang);
+      switch (out) {
+        case _Out.print:
+          await JarCardExport.printPreview(card, texts, lang);
+        case _Out.pdf:
+          await JarCardExport.share(card, texts, lang);
+        case _Out.png:
+        case _Out.jpg:
+          final Uint8List pdf = await JarCardExport.bytes(card, texts, lang);
+          final PdfPageFormat f = JarCardPdf.formatOf(card);
+          final bool png = out == _Out.png;
+          final Uint8List data = png
+              ? await JarCardExport.png(pdf, f)
+              : await JarCardExport.jpeg(pdf, f);
+          await downloadBytes(
+            filename: JarCardExport.fileName(card, ext: png ? 'png' : 'jpg'),
+            bytes: data,
+            mime: png ? 'image/png' : 'image/jpeg',
+          );
       }
     } catch (_) {
       AppNotify.error(ui.jarPdfFailed);
@@ -467,14 +542,20 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
           card: card,
           busy: _busy,
           onPaper: (JarPaper p) => _set(card.copyWith(
-              paper: p, updatedAt: AppClock.now())),
+              paper: p,
+              layout: _fitScale(card.copyWith(paper: p), card.layout),
+              updatedAt: AppClock.now())),
           onLandscape: (bool v) => _set(card.copyWith(
-              landscape: v, updatedAt: AppClock.now())),
+              landscape: v,
+              layout: _fitScale(card.copyWith(landscape: v), card.layout),
+              updatedAt: AppClock.now())),
           onJarMm: (int? mm) => _set(mm == null
               ? card.copyWith(fullPage: true, updatedAt: AppClock.now())
               : card.copyWith(jarMm: mm, updatedAt: AppClock.now())),
+          onLayout: (PrintSetup s) => _set(card.copyWith(
+              layout: s, updatedAt: AppClock.now())),
           onPrint: _previewSheet,
-          onShare: () => _export(print: false),
+          onShare: () => _export(_Out.pdf),
         )
           : _settings(l, card, _step);
       final Widget wizard = Column(
@@ -1512,6 +1593,7 @@ class _ExportPanel extends StatelessWidget {
     required this.onPaper,
     required this.onLandscape,
     required this.onJarMm,
+    required this.onLayout,
     required this.onPrint,
     required this.onShare,
   });
@@ -1521,6 +1603,7 @@ class _ExportPanel extends StatelessWidget {
   final ValueChanged<JarPaper> onPaper;
   final ValueChanged<bool> onLandscape;
   final ValueChanged<int?> onJarMm;
+  final ValueChanged<PrintSetup> onLayout;
   final VoidCallback onPrint;
   final VoidCallback onShare;
 
@@ -1561,16 +1644,80 @@ class _ExportPanel extends StatelessWidget {
             ],
           ),
           const SizedBox(height: DsSpacing.sm),
-          if (card.jarMm != null)
+          if (card.jarMm != null) ...<Widget>[
             Builder(builder: (BuildContext context) {
               final JarPageMetrics m = JarCardPdf.metricsOf(card);
               const double ptCm = 72 / 2.54;
               return Text(
                 '${l.jarCardSize(_cm(m.widthPt / ptCm), _cm(m.heightPt / ptCm))}'
-                '\n${l.jarPrintActual}',
+                '${JarCardPdf.tiles(card) ? '\n${l.jarPrintActual}' : ''}',
                 style: t.bodySmall?.copyWith(color: context.dsColors.textMuted),
               );
             }),
+            const SizedBox(height: DsSpacing.md),
+            Text(l.printFit,
+                style: t.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+            const SizedBox(height: DsSpacing.sm),
+            Wrap(
+              spacing: DsSpacing.sm,
+              runSpacing: DsSpacing.sm,
+              children: <Widget>[
+                for (final (PrintFit f, String label, IconData icon)
+                    in <(PrintFit, String, IconData)>[
+                  (PrintFit.original, l.printFitOriginal,
+                      Icons.straighten_rounded),
+                  (PrintFit.fitPage, l.printFitPage, Icons.fit_screen_rounded),
+                  (PrintFit.custom, l.printFitCustom, Icons.tune_rounded),
+                ])
+                  ChoiceChip(
+                    avatar: Icon(icon, size: 16),
+                    label: Text(label),
+                    selected: card.layout.fit == f,
+                    onSelected: (_) => onLayout(_withFit(card, f)),
+                  ),
+              ],
+            ),
+            if (card.layout.fit == PrintFit.fitPage)
+              Padding(
+                padding: const EdgeInsets.only(top: DsSpacing.xs),
+                child: Text(l.printFitPageHint,
+                    style: t.bodySmall
+                        ?.copyWith(color: context.dsColors.textMuted)),
+              ),
+            if (card.layout.fit == PrintFit.custom)
+              Builder(builder: (BuildContext context) {
+                final int max = JarCardPdf.maxScalePct(card)
+                    .clamp(PrintSetup.minScale, PrintSetup.maxScale);
+                final int now =
+                    card.layout.scalePct.clamp(PrintSetup.minScale, max);
+                return Row(
+                  children: <Widget>[
+                    Expanded(
+                      child: Slider(
+                        min: PrintSetup.minScale.toDouble(),
+                        max: max.toDouble(),
+                        divisions: max > PrintSetup.minScale
+                            ? (max - PrintSetup.minScale) ~/ 5 + 1
+                            : null,
+                        value: now.toDouble(),
+                        label: '$now %',
+                        onChanged: max > PrintSetup.minScale
+                            ? (double v) => onLayout(
+                                card.layout.copyWith(scalePct: v.round()))
+                            : null,
+                      ),
+                    ),
+                    SizedBox(
+                      width: 56,
+                      child: Text('$now %',
+                          textAlign: TextAlign.end,
+                          style: t.labelLarge
+                              ?.copyWith(fontWeight: FontWeight.w700)),
+                    ),
+                  ],
+                );
+              }),
+          ],
           const SizedBox(height: DsSpacing.md),
           Text(l.jarPaper,
               style: t.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
@@ -1580,7 +1727,6 @@ class _ExportPanel extends StatelessWidget {
             runSpacing: DsSpacing.sm,
             children: <Widget>[
               for (final JarPaper p in JarPaper.values)
-                if (card.jarMm != null || p.iso)
                   Tooltip(
                     message: JarCardPdf.fits(card, p) ? '' : l.jarTooBig,
                     child: ChoiceChip(
@@ -1593,7 +1739,7 @@ class _ExportPanel extends StatelessWidget {
                   ),
             ],
           ),
-          if (card.jarMm != null && JarCardPdf.fits(card, card.paper))
+          if (JarCardPdf.tiles(card) && JarCardPdf.fits(card, card.paper))
             Padding(
               padding: const EdgeInsets.only(top: DsSpacing.xs),
               child: Builder(builder: (BuildContext context) {
@@ -1604,7 +1750,7 @@ class _ExportPanel extends StatelessWidget {
                         ?.copyWith(color: context.dsColors.textMuted));
               }),
             ),
-          if (card.jarMm == null) ...<Widget>[
+          if (!JarCardPdf.tiles(card)) ...<Widget>[
             const SizedBox(height: DsSpacing.sm),
             SegmentedButton<bool>(
               segments: <ButtonSegment<bool>>[
@@ -1619,6 +1765,29 @@ class _ExportPanel extends StatelessWidget {
               ],
               selected: <bool>{card.landscape},
               onSelectionChanged: (Set<bool> s) => onLandscape(s.first),
+            ),
+            const SizedBox(height: DsSpacing.md),
+            Text(l.printMargins,
+                style: t.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+            const SizedBox(height: DsSpacing.sm),
+            Wrap(
+              spacing: DsSpacing.sm,
+              runSpacing: DsSpacing.sm,
+              children: <Widget>[
+                for (final int mm in PrintSetup.margins)
+                  ChoiceChip(
+                    label: Text(mm == 0 ? l.printMarginNone : '$mm mm'),
+                    selected: card.layout.marginMm == mm,
+                    onSelected: (_) => onLayout(_fitScale(
+                        card, card.layout.copyWith(marginMm: mm))),
+                  ),
+              ],
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: DsSpacing.xs),
+              child: Text(l.printMarginsHint,
+                  style:
+                      t.bodySmall?.copyWith(color: context.dsColors.textMuted)),
             ),
           ],
           const SizedBox(height: DsSpacing.lg),
@@ -1696,6 +1865,19 @@ class _Swatch extends StatelessWidget {
 }
 
 /// A length in centimetres with one decimal when needed ("1", "1.5", "12.3").
+/// [c]'s print settings with fit [f]; a custom scale starts at 100 % or
+/// the biggest that fits.
+PrintSetup _withFit(JarCard c, PrintFit f) =>
+    _fitScale(c, c.layout.copyWith(fit: f));
+
+/// [s] with its custom scale lowered to what fits the sheet.
+PrintSetup _fitScale(JarCard c, PrintSetup s) {
+  if (s.fit != PrintFit.custom) return s;
+  final int max = JarCardPdf.maxScalePct(c.copyWith(layout: s))
+      .clamp(PrintSetup.minScale, PrintSetup.maxScale);
+  return s.copyWith(scalePct: s.scalePct > max ? max : s.scalePct);
+}
+
 String _cm(double v) {
   final double r = (v * 10).round() / 10;
   return r == r.roundToDouble() ? '${r.round()}' : r.toStringAsFixed(1);
@@ -1789,3 +1971,6 @@ class _StepBar extends StatelessWidget {
     );
   }
 }
+
+/// What the print preview hands on.
+enum _Out { print, pdf, png, jpg }

@@ -2272,5 +2272,17 @@
   "cryptoWatchEdit": "Choisir les cryptos",
   "cryptoWatchHint": "Choisissez les cryptos à afficher dans Marchés.",
   "usdtParallelLine": "Au taux du dollar sur le marché parallèle : {value}",
-  "cryptoUnpriced": "Hors {coins} : prix indisponible pour l'instant"
+  "cryptoUnpriced": "Hors {coins} : prix indisponible pour l'instant",
+  "printFit": "Taille d'impression",
+  "printFitPage": "Ajuster à la page",
+  "printFitOriginal": "Taille réelle",
+  "printFitCustom": "Échelle personnalisée",
+  "printMargins": "Marges",
+  "printMarginNone": "Sans marge",
+  "printMarginsHint": "La plupart des imprimantes domestiques laissent 3 à 5 mm blancs au bord de la feuille : choisissez une marge pour que rien ne soit coupé.",
+  "printFitPageHint": "La carte remplit la feuille, proportions conservées ; les bocaux n'ont plus leur taille exacte.",
+  "printDownloadAs": "Télécharger en",
+  "printPdf": "Document PDF (vectoriel, pour l'impression)",
+  "printPng": "Image PNG ({dpi} DPI)",
+  "printJpeg": "Image JPEG ({dpi} DPI)"
 }

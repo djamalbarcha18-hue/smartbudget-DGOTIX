@@ -2272,5 +2272,17 @@
   "cryptoWatchEdit": "Pilih syiling",
   "cryptoWatchHint": "Pilih syiling yang dipaparkan dalam Pasaran.",
   "usdtParallelLine": "Pada kadar dolar pasaran selari: {value}",
-  "cryptoUnpriced": "Tidak termasuk {coins}: tiada harga buat masa ini"
+  "cryptoUnpriced": "Tidak termasuk {coins}: tiada harga buat masa ini",
+  "printFit": "Saiz cetakan",
+  "printFitPage": "Muat halaman",
+  "printFitOriginal": "Saiz sebenar",
+  "printFitCustom": "Skala tersuai",
+  "printMargins": "Jidar",
+  "printMarginNone": "Tiada jidar",
+  "printMarginsHint": "Kebanyakan pencetak di rumah membiarkan 3–5 mm terakhir kertas kosong: pilih jidar supaya tiada apa-apa terpotong.",
+  "printFitPageHint": "Kad memenuhi helaian dengan nisbah dikekalkan; balang tidak lagi bersaiz tepat.",
+  "printDownloadAs": "Muat turun sebagai",
+  "printPdf": "Dokumen PDF (vektor, untuk dicetak)",
+  "printPng": "Imej PNG ({dpi} DPI)",
+  "printJpeg": "Imej JPEG ({dpi} DPI)"
 }

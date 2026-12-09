@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import 'package:smartbudget/core/print/print_layout.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_card.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_cells.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_layout.dart';
@@ -26,20 +27,27 @@ class JarPdfArt {
 }
 
 /// The savings card as a print-ready PDF: vector shapes and real text (only
-/// the owl is a picture), one page, A4 or A3, portrait or landscape. Laid
-/// out with the same bands as the screen preview ([JarPageMetrics]) and
-/// scaled to the paper, so every jar stays inside the page.
+/// the owl is a picture), embedded fonts, one page on A5, A4, A3 or Letter,
+/// portrait or landscape. Laid out with the same bands as the screen
+/// preview ([JarPageMetrics]) and placed on the sheet by the shared print
+/// engine ([PrintLayout]): proportions kept, nothing past the margins.
 abstract final class JarCardPdf {
-  /// The sheet the card prints on: its paper for a full-page card; for a
-  /// real-size card the smallest of A4 and A3 that holds it, turned if it
-  /// is wider than tall.
+  /// Real-size jars at 100 %: the card cut out at its own size, as many
+  /// copies as the sheet holds. Every other case is one card placed by
+  /// [placementOf].
+  static bool tiles(JarCard c) =>
+      c.jarMm != null && c.layout.fit == PrintFit.original;
+
+  /// The sheet the card prints on. Tiled real-size cards: the smallest of
+  /// the chosen paper and A3 that holds them, turned if wider than tall.
+  /// Otherwise the chosen paper, in the chosen orientation.
   static PdfPageFormat formatOf(JarCard c) {
-    if (c.jarMm != null) {
+    if (tiles(c)) {
       return sheetFor(metricsOf(c), c.paper) ??
           sheetFor(metricsOf(c), JarPaper.a3) ??
           PdfPageFormat.a3;
     }
-    final PdfPageFormat base = paperFormat(c.paper.iso ? c.paper : JarPaper.a4);
+    final PdfPageFormat base = paperFormat(c.paper);
     return c.landscape ? base.landscape : base.portrait;
   }
 
@@ -50,21 +58,61 @@ abstract final class JarCardPdf {
         JarPaper.letter => PdfPageFormat.letter,
       };
 
-  /// Whether [c]'s real-size card fits [p] (upright or turned).
-  static bool fits(JarCard c, JarPaper p) =>
-      c.jarMm == null ? p.iso : sheetFor(metricsOf(c), p) != null;
+  /// Where the card sits on [formatOf] (not used for tiled cards). A
+  /// full-page card fills the sheet inside its margins; a real-size card
+  /// is fitted or scaled as chosen.
+  static PrintPlacement placementOf(JarCard c) {
+    final JarPageMetrics m = metricsOf(c);
+    final PdfPageFormat f = formatOf(c);
+    final PrintSetup s = c.jarMm == null
+        ? c.layout.copyWith(fit: PrintFit.fitPage)
+        : c.layout;
+    return PrintLayout.place(
+      contentWidth: m.width,
+      contentHeight: m.height,
+      pageWidth: f.width,
+      pageHeight: f.height,
+      setup: s,
+      natural: m.pt,
+    );
+  }
+
+  /// Whether [c] can go on paper [p] (in its orientation, or turned for
+  /// tiled real-size cards) without anything cut off.
+  static bool fits(JarCard c, JarPaper p) {
+    if (tiles(c)) return sheetFor(metricsOf(c), p) != null;
+    final JarCard on = c.copyWith(paper: p);
+    return placementOf(on).fits;
+  }
 
   /// Whether [mm] jars for [c] fit at least an A3 sheet.
   static bool sizeFits(JarCard c, int mm) =>
       sheetFor(metricsOf(c.copyWith(jarMm: mm)), JarPaper.a3) != null;
+
+  /// The biggest custom scale (percent of real size) that fits the sheet.
+  static int maxScalePct(JarCard c) {
+    final JarPageMetrics m = metricsOf(c);
+    final PdfPageFormat f = formatOf(c.copyWith(
+        layout: c.layout.copyWith(fit: PrintFit.custom)));
+    return PrintLayout.maxScalePct(
+      contentWidth: m.width,
+      contentHeight: m.height,
+      pageWidth: f.width,
+      pageHeight: f.height,
+      marginMm: c.layout.marginMm,
+      natural: m.pt,
+    );
+  }
 
   static JarPageMetrics metricsOf(JarCard c) => JarPageMetrics.forCard(
         count: c.count,
         jarMm: c.jarMm,
         landscape: c.landscape,
         pen: c.pen,
-        paperScale:
-            paperFormat(c.paper.iso ? c.paper : JarPaper.a4).width / 595,
+        // A full page is drawn at A4 (595 pt wide) and scaled to the paper.
+        paperScale: c.landscape
+            ? paperFormat(c.paper).height / 842
+            : paperFormat(c.paper).width / 595,
       );
 
   /// Space around a cut-out card on its sheet.
@@ -99,6 +147,18 @@ abstract final class JarCardPdf {
     return cols * rows > 4 ? (cols, 4 ~/ cols) : (cols, rows);
   }
 
+  /// The printable area on the sheet, as fractions of its width and height
+  /// (left, top, right, bottom), for the preview's margin guides; null
+  /// when the card may run to the edge.
+  static (double, double, double, double)? safeArea(JarCard c) {
+    final PdfPageFormat f = formatOf(c);
+    final double mPt = tiles(c)
+        ? _margin
+        : c.layout.marginMm * PrintLayout.ptPerMm;
+    if (mPt <= 0) return null;
+    return (mPt / f.width, mPt / f.height, mPt / f.width, mPt / f.height);
+  }
+
   static Future<Uint8List> build(
     JarCard card,
     JarCardTexts texts, {
@@ -109,13 +169,16 @@ abstract final class JarCardPdf {
   }) async {
     final PdfPageFormat format = formatOf(card);
     final JarPageMetrics m = metricsOf(card);
+    final bool tiled = tiles(card);
+    final PrintPlacement? at = tiled ? null : placementOf(card);
     // Everything is laid out in design units times k (points per unit).
-    final double k = m.pt;
+    final double k = at?.scale ?? m.pt;
     final JarTheme t = JarThemes.resolve(card.themeId, card.accent);
 
     final pw.Document doc = pw.Document(
       title: texts.title,
       author: 'DGOTIX · SmartBudget',
+      creator: 'SmartBudget',
       theme:
           pw.ThemeData.withFont(base: base, bold: bold, fontFallback: fallback),
     );
@@ -126,7 +189,13 @@ abstract final class JarCardPdf {
         margin: pw.EdgeInsets.zero,
         textDirection: texts.rtl ? pw.TextDirection.rtl : pw.TextDirection.ltr,
         build: (pw.Context ctx) {
-          if (!m.realSize) return d.page();
+          if (at != null) {
+            return pw.Stack(
+              children: <pw.Widget>[
+                pw.Positioned(left: at.left, top: at.top, child: d.page()),
+              ],
+            );
+          }
           // Real size: the card as many times as the sheet holds, each in
           // a dashed cut line, printed at 100 %.
           final (int cols, int rows) = copiesOn(format, m);

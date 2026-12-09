@@ -2471,5 +2471,17 @@
   "cryptoWatchEdit": "اختر العملات",
   "cryptoWatchHint": "اختر العملات التي تظهر في الأسواق.",
   "usdtParallelLine": "بسعر الدولار في السوق الموازية: {value}",
-  "cryptoUnpriced": "لا يشمل {coins}: سعرها غير متوفر الآن"
+  "cryptoUnpriced": "لا يشمل {coins}: سعرها غير متوفر الآن",
+  "printFit": "حجم الطباعة",
+  "printFitPage": "ملء الصفحة",
+  "printFitOriginal": "الحجم الحقيقي",
+  "printFitCustom": "مقياس مخصّص",
+  "printMargins": "الهوامش",
+  "printMarginNone": "بلا هامش",
+  "printMarginsHint": "معظم الطابعات المنزلية تترك آخر 3–5 مم من الورقة فارغة: اختر هامشًا حتى لا يُقصّ شيء.",
+  "printFitPageHint": "البطاقة تملأ الورقة مع الحفاظ على نسبها؛ لم تعد الجرار بحجمها الدقيق.",
+  "printDownloadAs": "تنزيل بصيغة",
+  "printPdf": "مستند PDF (متجهي، للطباعة)",
+  "printPng": "صورة PNG ({dpi} DPI)",
+  "printJpeg": "صورة JPEG ({dpi} DPI)"
 }

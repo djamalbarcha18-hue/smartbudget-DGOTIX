@@ -2272,5 +2272,17 @@
   "cryptoWatchEdit": "Zaɓi kuɗaɗe",
   "cryptoWatchHint": "Zaɓi kuɗaɗen da za a nuna a Kasuwanni.",
   "usdtParallelLine": "A farashin dala na kasuwar bayan fage: {value}",
-  "cryptoUnpriced": "Ban da {coins}: babu farashi yanzu"
+  "cryptoUnpriced": "Ban da {coins}: babu farashi yanzu",
+  "printFit": "Girman bugu",
+  "printFitPage": "Cika shafi",
+  "printFitOriginal": "Ainihin girma",
+  "printFitCustom": "Ma'auni na kanka",
+  "printMargins": "Gefuna",
+  "printMarginNone": "Babu gefe",
+  "printMarginsHint": "Yawancin firintocin gida suna barin milimita 3–5 na ƙarshen takarda fanko: zaɓi gefe don kada a yanke komai.",
+  "printFitPageHint": "Katin yana cika takarda tare da kiyaye daidaito; tulunan ba su da ainihin girmansu kuma.",
+  "printDownloadAs": "Sauke a matsayin",
+  "printPdf": "Takardar PDF (vector, don bugawa)",
+  "printPng": "Hoton PNG ({dpi} DPI)",
+  "printJpeg": "Hoton JPEG ({dpi} DPI)"
 }

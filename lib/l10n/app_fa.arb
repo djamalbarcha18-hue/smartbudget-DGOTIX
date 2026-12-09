@@ -2272,5 +2272,17 @@
   "cryptoWatchEdit": "انتخاب سکه‌ها",
   "cryptoWatchHint": "سکه‌هایی را که در بازارها نشان داده شوند انتخاب کنید.",
   "usdtParallelLine": "به نرخ دلار در بازار موازی: {value}",
-  "cryptoUnpriced": "بدون {coins}: فعلاً قیمتی در دسترس نیست"
+  "cryptoUnpriced": "بدون {coins}: فعلاً قیمتی در دسترس نیست",
+  "printFit": "اندازهٔ چاپ",
+  "printFitPage": "متناسب با صفحه",
+  "printFitOriginal": "اندازهٔ واقعی",
+  "printFitCustom": "مقیاس دلخواه",
+  "printMargins": "حاشیه‌ها",
+  "printMarginNone": "بدون حاشیه",
+  "printMarginsHint": "بیشتر چاپگرهای خانگی ۳ تا ۵ میلی‌متر لبهٔ کاغذ را سفید می‌گذارند: حاشیه‌ای انتخاب کنید تا چیزی بریده نشود.",
+  "printFitPageHint": "کارت با حفظ تناسب کل صفحه را پر می‌کند؛ شیشه‌ها دیگر اندازهٔ دقیق خود را ندارند.",
+  "printDownloadAs": "دانلود به صورت",
+  "printPdf": "سند PDF (برداری، برای چاپ)",
+  "printPng": "تصویر PNG ({dpi} DPI)",
+  "printJpeg": "تصویر JPEG ({dpi} DPI)"
 }

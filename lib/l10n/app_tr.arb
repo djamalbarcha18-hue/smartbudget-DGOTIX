@@ -2272,5 +2272,17 @@
   "cryptoWatchEdit": "Coinleri seç",
   "cryptoWatchHint": "Piyasalar'da görünecek coinleri seç.",
   "usdtParallelLine": "Paralel piyasa dolar kuruyla: {value}",
-  "cryptoUnpriced": "{coins} hariç: şu an fiyat yok"
+  "cryptoUnpriced": "{coins} hariç: şu an fiyat yok",
+  "printFit": "Baskı boyutu",
+  "printFitPage": "Sayfaya sığdır",
+  "printFitOriginal": "Gerçek boyut",
+  "printFitCustom": "Özel ölçek",
+  "printMargins": "Kenar boşlukları",
+  "printMarginNone": "Kenar boşluğu yok",
+  "printMarginsHint": "Çoğu ev yazıcısı kağıdın son 3–5 mm'sini boş bırakır: hiçbir şey kesilmesin diye bir kenar boşluğu seçin.",
+  "printFitPageHint": "Kart oranlarını koruyarak sayfayı doldurur; kavanozlar artık tam boyutlarında değildir.",
+  "printDownloadAs": "Farklı indir",
+  "printPdf": "PDF belgesi (vektörel, baskı için)",
+  "printPng": "PNG resmi ({dpi} DPI)",
+  "printJpeg": "JPEG resmi ({dpi} DPI)"
 }

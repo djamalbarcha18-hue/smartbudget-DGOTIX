@@ -2639,5 +2639,19 @@
   "usdtParallelLine": "At the parallel-market dollar rate: {value}",
   "@usdtParallelLine": {"placeholders": {"value": {"type": "String"}}},
   "cryptoUnpriced": "Excludes {coins}: no price right now",
-  "@cryptoUnpriced": {"placeholders": {"coins": {"type": "String"}}}
+  "@cryptoUnpriced": {"placeholders": {"coins": {"type": "String"}}},
+  "printFit": "Print size",
+  "printFitPage": "Fit to page",
+  "printFitOriginal": "Actual size",
+  "printFitCustom": "Custom scale",
+  "printMargins": "Margins",
+  "printMarginNone": "No margin",
+  "printMarginsHint": "Most home printers leave the last 3–5 mm of the sheet blank: choose a margin so nothing is cut off.",
+  "printFitPageHint": "The card fills the sheet, proportions kept; the jars are no longer their exact size.",
+  "printDownloadAs": "Download as",
+  "printPdf": "PDF document (vector, for printing)",
+  "printPng": "PNG image ({dpi} DPI)",
+  "@printPng": {"placeholders": {"dpi": {"type": "int"}}},
+  "printJpeg": "JPEG image ({dpi} DPI)",
+  "@printJpeg": {"placeholders": {"dpi": {"type": "int"}}}
 }

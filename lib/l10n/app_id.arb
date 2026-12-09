@@ -2272,5 +2272,17 @@
   "cryptoWatchEdit": "Pilih koin",
   "cryptoWatchHint": "Pilih koin yang tampil di Pasar.",
   "usdtParallelLine": "Dengan kurs dolar pasar paralel: {value}",
-  "cryptoUnpriced": "Tidak termasuk {coins}: harga belum tersedia"
+  "cryptoUnpriced": "Tidak termasuk {coins}: harga belum tersedia",
+  "printFit": "Ukuran cetak",
+  "printFitPage": "Sesuaikan halaman",
+  "printFitOriginal": "Ukuran asli",
+  "printFitCustom": "Skala khusus",
+  "printMargins": "Margin",
+  "printMarginNone": "Tanpa margin",
+  "printMarginsHint": "Sebagian besar printer rumahan membiarkan 3–5 mm terakhir kertas kosong: pilih margin agar tidak ada yang terpotong.",
+  "printFitPageHint": "Kartu memenuhi kertas dengan proporsi tetap; toples tidak lagi berukuran tepat.",
+  "printDownloadAs": "Unduh sebagai",
+  "printPdf": "Dokumen PDF (vektor, untuk dicetak)",
+  "printPng": "Gambar PNG ({dpi} DPI)",
+  "printJpeg": "Gambar JPEG ({dpi} DPI)"
 }
