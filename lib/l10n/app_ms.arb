@@ -2310,5 +2310,17 @@
   "tripRateLabel": "1 {base} = … {local}",
   "tripRateHint": "Kadar pasaran hari ini telah diisi; tukar kepada kadar yang anda benar-benar dapat.",
   "alertTitleTripDayOver": "Bajet hari ini terlebih",
-  "alertTripDayOver": "Hari ini di {name} anda berbelanja {amount} lebih daripada bahagian harian. Berbelanja kurang sedikit beberapa hari akan datang mengekalkan bajet anda."
+  "alertTripDayOver": "Hari ini di {name} anda berbelanja {amount} lebih daripada bahagian harian. Berbelanja kurang sedikit beberapa hari akan datang mengekalkan bajet anda.",
+  "tripPdfButton": "Laporan perbelanjaan (PDF)",
+  "tripPdfTitle": "Laporan perbelanjaan perjalanan",
+  "tripPdfGenerated": "Dicipta pada {date} dengan SmartBudget",
+  "tripPdfSummary": "Ringkasan",
+  "tripPdfItems": "Mengikut item",
+  "tripPdfExpenses": "Perbelanjaan",
+  "tripPdfDate": "Tarikh",
+  "tripPdfItem": "Item",
+  "tripPdfPaid": "Dibayar",
+  "tripPdfValue": "Dalam {currency}",
+  "tripPdfCount": "Perbelanjaan direkodkan",
+  "tripPdfQr": "Rancang dan ikuti perjalanan seterusnya dengan SmartBudget"
 }

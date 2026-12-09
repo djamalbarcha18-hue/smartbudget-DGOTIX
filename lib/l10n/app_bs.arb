@@ -2310,5 +2310,17 @@
   "tripRateLabel": "1 {base} = … {local}",
   "tripRateHint": "Upisan je današnji tržišni kurs; promijeni ga u kurs koji si zaista dobio.",
   "alertTitleTripDayOver": "Današnji budžet putovanja premašen",
-  "alertTripDayOver": "Danas u {name} potrošio si {amount} više od dnevnog dijela. Malo manje trošenja narednih dana drži te u budžetu."
+  "alertTripDayOver": "Danas u {name} potrošio si {amount} više od dnevnog dijela. Malo manje trošenja narednih dana drži te u budžetu.",
+  "tripPdfButton": "Izvještaj o troškovima (PDF)",
+  "tripPdfTitle": "Izvještaj o troškovima putovanja",
+  "tripPdfGenerated": "Napravljeno {date} sa SmartBudget",
+  "tripPdfSummary": "Sažetak",
+  "tripPdfItems": "Po stavci",
+  "tripPdfExpenses": "Troškovi",
+  "tripPdfDate": "Datum",
+  "tripPdfItem": "Stavka",
+  "tripPdfPaid": "Plaćeno",
+  "tripPdfValue": "U {currency}",
+  "tripPdfCount": "Zabilježeni troškovi",
+  "tripPdfQr": "Planiraj i prati sljedeće putovanje uz SmartBudget"
 }

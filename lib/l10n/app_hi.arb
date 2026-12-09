@@ -2310,5 +2310,17 @@
   "tripRateLabel": "1 {base} = … {local}",
   "tripRateHint": "आज का बाज़ार भाव भरा गया है; इसे उस दर से बदलें जो आपको वास्तव में मिली।",
   "alertTitleTripDayOver": "आज का यात्रा बजट पार",
-  "alertTripDayOver": "आज {name} में आपने अपने रोज़ के हिस्से से {amount} ज़्यादा ख़र्च किया। अगले दिनों थोड़ा कम ख़र्च आपको बजट में रखेगा।"
+  "alertTripDayOver": "आज {name} में आपने अपने रोज़ के हिस्से से {amount} ज़्यादा ख़र्च किया। अगले दिनों थोड़ा कम ख़र्च आपको बजट में रखेगा।",
+  "tripPdfButton": "ख़र्च रिपोर्ट (PDF)",
+  "tripPdfTitle": "यात्रा ख़र्च रिपोर्ट",
+  "tripPdfGenerated": "{date} को SmartBudget से बनाई गई",
+  "tripPdfSummary": "सारांश",
+  "tripPdfItems": "मद के अनुसार",
+  "tripPdfExpenses": "ख़र्च",
+  "tripPdfDate": "तारीख़",
+  "tripPdfItem": "मद",
+  "tripPdfPaid": "भुगतान",
+  "tripPdfValue": "{currency} में",
+  "tripPdfCount": "दर्ज ख़र्च",
+  "tripPdfQr": "अपनी अगली यात्रा की योजना और ट्रैकिंग SmartBudget के साथ करें"
 }

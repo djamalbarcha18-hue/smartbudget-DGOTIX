@@ -2310,5 +2310,17 @@
   "tripRateLabel": "1 {base} = … {local}",
   "tripRateHint": "An saka farashin kasuwa na yau; canza shi zuwa farashin da ka samu a zahiri.",
   "alertTitleTripDayOver": "An wuce kasafin tafiya na yau",
-  "alertTripDayOver": "Yau a {name} ka kashe {amount} fiye da kasonka na rana. Rage kashewa kaɗan a kwanaki masu zuwa zai tsare ka cikin kasafi."
+  "alertTripDayOver": "Yau a {name} ka kashe {amount} fiye da kasonka na rana. Rage kashewa kaɗan a kwanaki masu zuwa zai tsare ka cikin kasafi.",
+  "tripPdfButton": "Rahoton kashe kuɗi (PDF)",
+  "tripPdfTitle": "Rahoton kashe kuɗin tafiya",
+  "tripPdfGenerated": "An ƙirƙira a {date} da SmartBudget",
+  "tripPdfSummary": "Taƙaitawa",
+  "tripPdfItems": "Bisa abu",
+  "tripPdfExpenses": "Kashe kuɗi",
+  "tripPdfDate": "Kwanan wata",
+  "tripPdfItem": "Abu",
+  "tripPdfPaid": "An biya",
+  "tripPdfValue": "A {currency}",
+  "tripPdfCount": "Kashe kuɗin da aka rubuta",
+  "tripPdfQr": "Tsara ka bibiyi tafiyarka ta gaba da SmartBudget"
 }

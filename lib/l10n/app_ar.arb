@@ -2509,5 +2509,17 @@
   "tripRateLabel": "1 {base} = … {local}",
   "tripRateHint": "سعر السوق اليوم مُدرج؛ غيّره إلى السعر الذي صرفت به فعلًا.",
   "alertTitleTripDayOver": "تجاوزت ميزانية الرحلة لليوم",
-  "alertTripDayOver": "اليوم في {name} أنفقت {amount} أكثر من حصتك اليومية. إنفاق أقل قليلًا في الأيام القادمة يُبقيك ضمن الميزانية."
+  "alertTripDayOver": "اليوم في {name} أنفقت {amount} أكثر من حصتك اليومية. إنفاق أقل قليلًا في الأيام القادمة يُبقيك ضمن الميزانية.",
+  "tripPdfButton": "تقرير المصاريف (PDF)",
+  "tripPdfTitle": "تقرير مصاريف الرحلة",
+  "tripPdfGenerated": "أُنشئ في {date} بواسطة SmartBudget",
+  "tripPdfSummary": "الملخص",
+  "tripPdfItems": "حسب البند",
+  "tripPdfExpenses": "المصاريف",
+  "tripPdfDate": "التاريخ",
+  "tripPdfItem": "البند",
+  "tripPdfPaid": "المدفوع",
+  "tripPdfValue": "بـ {currency}",
+  "tripPdfCount": "عدد المصاريف المسجلة",
+  "tripPdfQr": "خطّط لرحلتك القادمة وتابعها مع SmartBudget"
 }

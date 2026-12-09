@@ -2310,5 +2310,17 @@
   "tripRateLabel": "1 {base} = … {local}",
   "tripRateHint": "De marktkoers van vandaag is ingevuld; verander hem in de koers die je echt kreeg.",
   "alertTitleTripDayOver": "Dagbudget van de reis overschreden",
-  "alertTripDayOver": "Vandaag in {name} gaf je {amount} meer uit dan je dagdeel. De komende dagen iets minder uitgeven houdt je binnen het budget."
+  "alertTripDayOver": "Vandaag in {name} gaf je {amount} meer uit dan je dagdeel. De komende dagen iets minder uitgeven houdt je binnen het budget.",
+  "tripPdfButton": "Uitgavenrapport (PDF)",
+  "tripPdfTitle": "Uitgavenrapport van de reis",
+  "tripPdfGenerated": "Gemaakt op {date} met SmartBudget",
+  "tripPdfSummary": "Overzicht",
+  "tripPdfItems": "Per post",
+  "tripPdfExpenses": "Uitgaven",
+  "tripPdfDate": "Datum",
+  "tripPdfItem": "Post",
+  "tripPdfPaid": "Betaald",
+  "tripPdfValue": "In {currency}",
+  "tripPdfCount": "Geregistreerde uitgaven",
+  "tripPdfQr": "Plan en volg je volgende reis met SmartBudget"
 }

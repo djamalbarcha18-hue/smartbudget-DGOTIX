@@ -2310,5 +2310,17 @@
   "tripRateLabel": "1 {base} = … {local}",
   "tripRateHint": "نرخ بازار امروز درج شده؛ آن را به نرخی که واقعاً گرفتید تغییر دهید.",
   "alertTitleTripDayOver": "بودجهٔ امروز سفر رد شد",
-  "alertTripDayOver": "امروز در {name} {amount} بیش از سهم روزانه خرج کردید. کمی کمتر خرج کردن در روزهای آینده شما را در بودجه نگه می‌دارد."
+  "alertTripDayOver": "امروز در {name} {amount} بیش از سهم روزانه خرج کردید. کمی کمتر خرج کردن در روزهای آینده شما را در بودجه نگه می‌دارد.",
+  "tripPdfButton": "گزارش هزینه‌ها (PDF)",
+  "tripPdfTitle": "گزارش هزینه‌های سفر",
+  "tripPdfGenerated": "ساخته‌شده در {date} با SmartBudget",
+  "tripPdfSummary": "خلاصه",
+  "tripPdfItems": "به تفکیک بند",
+  "tripPdfExpenses": "هزینه‌ها",
+  "tripPdfDate": "تاریخ",
+  "tripPdfItem": "بند",
+  "tripPdfPaid": "پرداختی",
+  "tripPdfValue": "به {currency}",
+  "tripPdfCount": "هزینه‌های ثبت‌شده",
+  "tripPdfQr": "سفر بعدی‌تان را با SmartBudget برنامه‌ریزی و دنبال کنید"
 }
