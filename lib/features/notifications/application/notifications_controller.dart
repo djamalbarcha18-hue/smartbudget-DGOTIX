@@ -116,7 +116,8 @@ final notificationsProvider = Provider<List<FeedItem>>((ref) {
         ...TripAlerts.build(
             ref.watch(tripsProvider).valueOrNull ?? const <Trip>[],
             now,
-            currency),
+            currency,
+            txns: txns),
       // Price alerts are part of the PRO metals tools: after a downgrade
       // they stay saved but stop notifying (a feature's alerts follow its
       // plan).

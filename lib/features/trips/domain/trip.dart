@@ -31,6 +31,9 @@ class Trip {
     this.agency,
     this.airline,
     this.hotel,
+    this.localCurrency,
+    this.localRate,
+    this.rateBase,
   });
 
   final String id;
@@ -73,7 +76,27 @@ class Trip {
   final String? airline;
   final String? hotel;
 
-  Trip copyWith({String? goalId, bool clearGoal = false, DateTime? sharedAt}) =>
+  /// The money of the place (TRY in Istanbul), when it differs from the
+  /// user's: expenses during the trip can be entered in it.
+  final String? localCurrency;
+
+  /// The exchange rate the user got: [localCurrency] units for 1
+  /// [rateBase] unit (the base currency it was entered against). Null:
+  /// the day's market rate is used.
+  final double? localRate;
+  final String? rateBase;
+
+  /// [localRate] when it was given against [base], else null.
+  double? rateFor(String base) =>
+      rateBase == base && (localRate ?? 0) > 0 ? localRate : null;
+
+  Trip copyWith({
+    String? goalId,
+    bool clearGoal = false,
+    DateTime? sharedAt,
+    double? localRate,
+    String? rateBase,
+  }) =>
       Trip(
         id: id,
         name: name,
@@ -91,6 +114,9 @@ class Trip {
         agency: agency,
         airline: airline,
         hotel: hotel,
+        localCurrency: localCurrency,
+        localRate: localRate ?? this.localRate,
+        rateBase: rateBase ?? this.rateBase,
       );
 
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -115,6 +141,9 @@ class Trip {
         if (agency != null) 'agency': agency,
         if (airline != null) 'airline': airline,
         if (hotel != null) 'hotel': hotel,
+        if (localCurrency != null) 'local': localCurrency,
+        if (localRate != null) 'localRate': localRate,
+        if (rateBase != null) 'rateBase': rateBase,
       };
 
   factory Trip.fromJson(Map<String, dynamic> j) {
@@ -147,6 +176,9 @@ class Trip {
       agency: j['agency'] as String?,
       airline: j['airline'] as String?,
       hotel: j['hotel'] as String?,
+      localCurrency: j['local'] as String?,
+      localRate: (j['localRate'] as num?)?.toDouble(),
+      rateBase: j['rateBase'] as String?,
     );
   }
 

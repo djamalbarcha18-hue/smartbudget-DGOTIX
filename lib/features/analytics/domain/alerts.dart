@@ -72,6 +72,9 @@ enum AlertKind {
   /// A trip has just started: log expenses as you go.
   tripStarted,
 
+  /// Today's spending on a trip went past today's share of its budget.
+  tripDayOver,
+
   /// A trip is over: its summary is ready to complete and share.
   tripEnded,
 }

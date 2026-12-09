@@ -156,6 +156,86 @@ class _TransactionEditorSheetState
 
   bool get _isIncome => widget.type == TransactionType.income;
 
+  /// Paid in the trip's local currency (null: yes, by default, while it is
+  /// offered); the rate the user got against the base currency.
+  bool? _payLocal;
+  final TextEditingController _rate = TextEditingController();
+  bool _rateFilled = false;
+  bool _rateEdited = false;
+
+  Trip? _tripOf(List<Trip> trips) {
+    final String? id = _tripId(trips);
+    return id == null
+        ? null
+        : trips.where((Trip t) => t.id == id).firstOrNull;
+  }
+
+  /// The trip's local currency, when a new expense on it can be entered in
+  /// it: the wallet is in the base currency (its balance stays right).
+  String? _localOffer(List<Trip> trips) {
+    if (widget.existing != null || _isIncome || !AppEnv.smartTrip) {
+      return null;
+    }
+    final String? local = _tripOf(trips)?.localCurrency;
+    final String base = ref.read(baseCurrencyProvider);
+    if (local == null || local == base) return null;
+    if (ref.read(walletCurrencyProvider(_walletId)) != base) return null;
+    return local;
+  }
+
+  bool _paysLocal(List<Trip> trips) =>
+      _localOffer(trips) != null && (_payLocal ?? true);
+
+  /// The rate typed or filled in: local units for 1 base unit.
+  double? get _rateValue {
+    final double? r = AmountInput.parse(_rate.text);
+    return r != null && r > 0 ? r : null;
+  }
+
+  /// Fills the rate once: the one this trip used last, else the day's
+  /// market rate (never a made-up figure; empty when none is known).
+  void _fillRate(Trip trip, String local, String base) {
+    if (_rateFilled) return;
+    _rateFilled = true;
+    final double? mine = trip.rateFor(base);
+    final double? market = WalletMath.convert(
+            Money.fromDouble(1, base), local, ref.read(ratesProvider))
+        ?.asDouble;
+    final double? r = mine ?? market;
+    if (r == null || r <= 0) return;
+    // A market rate to 4 decimals (39.8123), the user's own as typed.
+    _rate.text = AmountInput.text(
+        mine ?? (r * 10000).roundToDouble() / 10000);
+    setState(() {});
+  }
+
+  /// What [money] is worth in [base]: at the rate the user got for the
+  /// trip's currency, else the day's market rate.
+  Money? _baseOf(Money money, String base) {
+    final List<Trip> trips =
+        ref.read(tripsProvider).valueOrNull ?? const <Trip>[];
+    final double? r = _rateValue;
+    if (_paysLocal(trips) && money.currencyCode == _localOffer(trips) &&
+        r != null) {
+      return Money.fromDouble(money.asDouble / r, base);
+    }
+    return WalletMath.baseValue(money, base, ref.read(ratesProvider));
+  }
+
+  /// Keeps the rate the user typed on the trip, for its next expenses.
+  Future<void> _keepRate() async {
+    final List<Trip> trips =
+        ref.read(tripsProvider).valueOrNull ?? const <Trip>[];
+    final Trip? t = _tripOf(trips);
+    final double? r = _rateValue;
+    if (t == null || r == null || !_rateEdited || !_paysLocal(trips)) return;
+    final String base = ref.read(baseCurrencyProvider);
+    if (t.rateFor(base) == r) return;
+    await ref
+        .read(tripActionsProvider)
+        .save(t.copyWith(localRate: r, rateBase: base));
+  }
+
   /// The linked trip's kind (its items: flights and stay, or a package).
   TripKind _tripKind() {
     final List<Trip> trips =
@@ -235,6 +315,9 @@ class _TransactionEditorSheetState
   String _currency() {
     final Transaction? e = widget.existing;
     if (e != null && _walletId == _initialWallet) return e.amount.currencyCode;
+    final List<Trip> trips =
+        ref.read(tripsProvider).valueOrNull ?? const <Trip>[];
+    if (_paysLocal(trips)) return _localOffer(trips)!;
     return ref.read(walletCurrencyProvider(_walletId));
   }
 
@@ -243,6 +326,7 @@ class _TransactionEditorSheetState
     _amount.dispose();
     _description.dispose();
     _notes.dispose();
+    _rate.dispose();
     for (final _SplitLine line in _split ?? const <_SplitLine>[]) {
       line.amount.dispose();
     }
@@ -283,7 +367,7 @@ class _TransactionEditorSheetState
                 old.amount == money &&
                 old.baseAmount?.currencyCode == base
             ? old.baseAmount
-            : WalletMath.baseValue(money, base, ref.read(ratesProvider));
+            : _baseOf(money, base);
     final Transaction txn = Transaction(
       id: widget.existing?.id ?? TransactionActions.newId(),
       date: _date,
@@ -313,6 +397,7 @@ class _TransactionEditorSheetState
     } else {
       await actions.update(txn);
     }
+    await _keepRate();
     if (mounted) Navigator.of(context).pop();
   }
 
@@ -321,7 +406,6 @@ class _TransactionEditorSheetState
   Future<void> _saveSplit(List<_SplitLine> split) async {
     final String currency = _currency();
     final String base = ref.read(baseCurrencyProvider);
-    final Map<String, double> rates = ref.read(ratesProvider);
     final String group = TransactionActions.newId();
     final String? tripId =
         _tripId(ref.read(tripsProvider).valueOrNull ?? const <Trip>[]);
@@ -346,7 +430,7 @@ class _TransactionEditorSheetState
         type: widget.type,
         category: category,
         amount: money,
-        baseAmount: WalletMath.baseValue(money, base, rates),
+        baseAmount: _baseOf(money, base),
         description: _description.text.trim(),
         paymentMethod: _paymentMethod,
         notes: _notes.text.trim().isEmpty ? null : _notes.text.trim(),
@@ -358,6 +442,7 @@ class _TransactionEditorSheetState
         createdAt: now,
       ));
     }
+    await _keepRate();
     if (mounted) Navigator.of(context).pop();
   }
 
@@ -448,6 +533,66 @@ class _TransactionEditorSheetState
                     ),
                   ],
                   const SizedBox(height: DsSpacing.lg),
+                  // On a trip abroad: paid in the place's money, at the
+                  // rate the user got.
+                  Builder(builder: (BuildContext context) {
+                    final List<Trip> trips =
+                        ref.watch(tripsProvider).valueOrNull ?? const <Trip>[];
+                    final String? local = _localOffer(trips);
+                    if (local == null) return const SizedBox.shrink();
+                    final Trip trip = _tripOf(trips)!;
+                    final bool paysLocal = _paysLocal(trips);
+                    if (paysLocal && !_rateFilled) {
+                      WidgetsBinding.instance.addPostFrameCallback((_) {
+                        if (mounted) _fillRate(trip, local, base);
+                      });
+                    }
+                    final TextTheme tt = Theme.of(context).textTheme;
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: DsSpacing.md),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: <Widget>[
+                          Text(l.tripPaidIn,
+                              style: tt.labelLarge
+                                  ?.copyWith(fontWeight: FontWeight.w700)),
+                          const SizedBox(height: DsSpacing.xs),
+                          SegmentedButton<bool>(
+                            showSelectedIcon: false,
+                            segments: <ButtonSegment<bool>>[
+                              ButtonSegment<bool>(
+                                  value: true, label: Text(local)),
+                              ButtonSegment<bool>(
+                                  value: false, label: Text(base)),
+                            ],
+                            selected: <bool>{paysLocal},
+                            onSelectionChanged: (Set<bool> v) =>
+                                setState(() => _payLocal = v.first),
+                          ),
+                          if (paysLocal) ...<Widget>[
+                            const SizedBox(height: DsSpacing.sm),
+                            TextField(
+                              controller: _rate,
+                              keyboardType:
+                                  const TextInputType.numberWithOptions(
+                                      decimal: true),
+                              decoration: InputDecoration(
+                                labelText: l.tripRateLabel(base, local),
+                                helperText: l.tripRateHint,
+                                helperMaxLines: 2,
+                                prefixIcon: const Icon(
+                                    Icons.currency_exchange_rounded,
+                                    size: 18),
+                              ),
+                              onChanged: (_) => setState(() {
+                                _rateEdited = true;
+                              }),
+                            ),
+                          ],
+                        ],
+                      ),
+                    );
+                  }),
                   DsTextField(
                     label: l.fieldAmount,
                     suffixText: cur.code,
@@ -472,10 +617,9 @@ class _TransactionEditorSheetState
                       builder: (BuildContext context, TextEditingValue v, _) {
                         final double n = AmountInput.parse(v.text) ??
                             0;
-                        final Money? eq = WalletMath.convert(
-                            Money.fromDouble(n, cur.code),
-                            base,
-                            ref.watch(ratesProvider));
+                        ref.watch(ratesProvider);
+                        final Money? eq = _baseOf(
+                            Money.fromDouble(n, cur.code), base);
                         return Text(
                           eq == null
                               ? l.walletForeignNoRate(cur.code)

@@ -23,6 +23,7 @@ import 'package:smartbudget/features/trips/domain/destination.dart';
 import 'package:smartbudget/features/trips/domain/trip.dart';
 import 'package:smartbudget/features/trips/domain/trip_item.dart';
 import 'package:smartbudget/features/trips/domain/trip_report.dart';
+import 'package:smartbudget/features/trips/presentation/trip_report_export.dart';
 import 'package:smartbudget/features/trips/presentation/trip_share_page.dart';
 import 'package:smartbudget/features/trips/presentation/trip_text.dart';
 import 'package:smartbudget/features/trips/presentation/trip_widgets.dart';
@@ -114,6 +115,19 @@ class TripSummaryPage extends ConsumerWidget {
               icon: Icons.ios_share_rounded,
               expand: true,
               onPressed: () => TripSharePage.open(context, tripId: tr.id),
+            ),
+          ],
+          // Secondary: the formal expense report (paid plan). The share
+          // card above stays the main thing to do with a trip.
+          if (r.hasExpenses) ...<Widget>[
+            const SizedBox(height: DsSpacing.sm),
+            Center(
+              child: TextButton.icon(
+                icon: const Icon(Icons.picture_as_pdf_outlined, size: 18),
+                label: Text(l.tripPdfButton),
+                onPressed: () => exportTripReport(context, r, txns,
+                    place: catalog.display(tr.destination, appLangOf(context))),
+              ),
             ),
           ],
         ],
