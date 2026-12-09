@@ -2302,5 +2302,6 @@
   "alertTripStarted": "よい旅を：{name}！予算内に収まるよう、支出はその都度記録しましょう。",
   "alertTitleTripEnded": "旅のまとめができました",
   "alertTripEnded": "{name} からおかえりなさい！旅の費用を確認し、写真を追加してカードを共有しましょう。",
-  "actionViewTrip": "旅行を開く"
+  "actionViewTrip": "旅行を開く",
+  "tripPhotoAdd": "写真を追加"
 }

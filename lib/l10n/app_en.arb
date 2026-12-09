@@ -2673,5 +2673,6 @@
   "alertTitleTripEnded": "Your trip summary is ready",
   "alertTripEnded": "Welcome back from {name}! See what the trip cost, add a photo and share your trip card.",
   "@alertTripEnded": {"placeholders": {"name": {"type": "String"}}},
-  "actionViewTrip": "Open the trip"
+  "actionViewTrip": "Open the trip",
+  "tripPhotoAdd": "Add a photo"
 }

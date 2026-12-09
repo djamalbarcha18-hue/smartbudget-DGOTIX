@@ -2302,5 +2302,6 @@
   "alertTripStarted": "Lekker reis: {name}! Teken jou uitgawes dadelik aan om binne die begroting te bly.",
   "alertTitleTripEnded": "Jou reisopsomming is gereed",
   "alertTripEnded": "Welkom terug van {name}! Sien wat die reis gekos het, voeg 'n foto by en deel jou reiskaart.",
-  "actionViewTrip": "Maak die reis oop"
+  "actionViewTrip": "Maak die reis oop",
+  "tripPhotoAdd": "Voeg 'n foto by"
 }

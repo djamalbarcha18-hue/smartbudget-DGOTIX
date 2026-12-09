@@ -2302,5 +2302,6 @@
   "alertTripStarted": "Safari njema: {name}! Andika gharama zako papo hapo ili ubaki ndani ya bajeti.",
   "alertTitleTripEnded": "Muhtasari wa safari yako uko tayari",
   "alertTripEnded": "Karibu tena kutoka {name}! Ona gharama ya safari, ongeza picha na ushiriki kadi yako.",
-  "actionViewTrip": "Fungua safari"
+  "actionViewTrip": "Fungua safari",
+  "tripPhotoAdd": "Ongeza picha"
 }

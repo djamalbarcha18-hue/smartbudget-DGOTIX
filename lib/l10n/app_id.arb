@@ -2302,5 +2302,6 @@
   "alertTripStarted": "Selamat jalan: {name}! Catat pengeluaranmu saat itu juga agar tetap sesuai anggaran.",
   "alertTitleTripEnded": "Ringkasan perjalananmu siap",
   "alertTripEnded": "Selamat datang kembali dari {name}! Lihat biaya perjalanan, tambahkan foto, dan bagikan kartumu.",
-  "actionViewTrip": "Buka perjalanan"
+  "actionViewTrip": "Buka perjalanan",
+  "tripPhotoAdd": "Tambah foto"
 }

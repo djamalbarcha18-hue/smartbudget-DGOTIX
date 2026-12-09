@@ -2302,5 +2302,6 @@
   "alertTripStarted": "Allah ya tsare: {name}! Rubuta kashe kuɗinka nan take don ka tsaya cikin kasafi.",
   "alertTitleTripEnded": "Taƙaitaccen tafiyarka ya shirya",
   "alertTripEnded": "Barka da dawowa daga {name}! Duba nawa tafiyar ta ci, ƙara hoto ka raba katinka.",
-  "actionViewTrip": "Buɗe tafiyar"
+  "actionViewTrip": "Buɗe tafiyar",
+  "tripPhotoAdd": "Ƙara hoto"
 }

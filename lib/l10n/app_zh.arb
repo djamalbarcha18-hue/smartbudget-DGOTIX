@@ -2302,5 +2302,6 @@
   "alertTripStarted": "旅途愉快：{name}！随时记录支出，守住预算。",
   "alertTitleTripEnded": "你的旅行总结已就绪",
   "alertTripEnded": "欢迎从 {name} 回来！看看这次旅行花了多少，添加照片并分享你的旅行卡片。",
-  "actionViewTrip": "打开旅行"
+  "actionViewTrip": "打开旅行",
+  "tripPhotoAdd": "添加照片"
 }

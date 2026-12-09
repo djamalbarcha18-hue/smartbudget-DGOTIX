@@ -59,6 +59,9 @@ class TripSharePage extends ConsumerStatefulWidget {
 class _TripSharePageState extends ConsumerState<TripSharePage> {
   final GlobalKey _cardKey = GlobalKey();
   Uint8List? _photo;
+
+  /// More pictures for a collage (paid plan), after [_photo].
+  final List<Uint8List> _more = <Uint8List>[];
   TripCardColor _color = TripCardColor.green;
   TripCardFormat _format = TripCardFormat.story;
 
@@ -95,6 +98,22 @@ class _TripSharePageState extends ConsumerState<TripSharePage> {
       final Uint8List? bytes =
           await ref.read(tripPhotoPickerProvider).pick(source);
       if (bytes != null && mounted) setState(() => _photo = bytes);
+    } on TripPhotoDenied {
+      AppNotify.warning(l.tripPhotoDenied);
+    } catch (_) {
+      AppNotify.error(l.tripPhotoFailed);
+    }
+  }
+
+  /// One more picture for the collage (paid plan), up to
+  /// [TripShareCard.maxPhotos] in all.
+  Future<void> _addPhoto(AppLocalizations l) async {
+    if (!PlanLimits.allow(context, Feature.tripPhotoCard)) return;
+    try {
+      final Uint8List? bytes = await ref
+          .read(tripPhotoPickerProvider)
+          .pick(TripPhotoSource.gallery);
+      if (bytes != null && mounted) setState(() => _more.add(bytes));
     } on TripPhotoDenied {
       AppNotify.warning(l.tripPhotoDenied);
     } catch (_) {
@@ -234,12 +253,46 @@ class _TripSharePageState extends ConsumerState<TripSharePage> {
                           ? null
                           : () => setState(() {
                                 _photo = null;
+                                _more.clear();
                                 // Clear needs a picture: back to colour.
                                 if (destination?.image == null) _clear = false;
                               }),
                     ),
                   ],
                 ),
+                // A collage: the first picture, then up to three more.
+                if (_photo != null) ...<Widget>[
+                  const SizedBox(height: DsSpacing.sm),
+                  SizedBox(
+                    height: 56,
+                    child: ListView(
+                      scrollDirection: Axis.horizontal,
+                      children: <Widget>[
+                        for (final (int i, Uint8List p) in <Uint8List>[
+                          _photo!,
+                          ..._more,
+                        ].indexed)
+                          Padding(
+                            padding: const EdgeInsetsDirectional.only(
+                                end: DsSpacing.xs),
+                            child: _Thumb(
+                              bytes: p,
+                              onRemove: i == 0 || _busy
+                                  ? null
+                                  : () => setState(() => _more.removeAt(i - 1)),
+                            ),
+                          ),
+                        if (1 + _more.length < TripShareCard.maxPhotos)
+                          OutlinedButton.icon(
+                            icon: const Icon(Icons.add_photo_alternate_outlined,
+                                size: 18),
+                            label: Text(l.tripPhotoAdd),
+                            onPressed: _busy ? null : () => _addPhoto(l),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
                 const SizedBox(height: DsSpacing.sm),
                 SegmentedButton<bool>(
                   showSelectedIcon: false,
@@ -359,6 +412,7 @@ class _TripSharePageState extends ConsumerState<TripSharePage> {
                             percentOnly: pct,
                             destination: destination,
                             photo: _photo,
+                            morePhotos: _more,
                           ),
                         ),
                       ],
@@ -483,3 +537,41 @@ class _Swatch extends StatelessWidget {
         ),
       );
 }
+
+/// A picture of the collage, with a remove button (not on the first).
+class _Thumb extends StatelessWidget {
+  const _Thumb({required this.bytes, required this.onRemove});
+  final Uint8List bytes;
+  final VoidCallback? onRemove;
+
+  @override
+  Widget build(BuildContext context) => Stack(
+        clipBehavior: Clip.none,
+        children: <Widget>[
+          ClipRRect(
+            borderRadius: DsRadius.brMd,
+            child: Image.memory(bytes,
+                width: 56, height: 56, fit: BoxFit.cover, gaplessPlayback: true),
+          ),
+          if (onRemove != null)
+            PositionedDirectional(
+              top: -6,
+              end: -6,
+              child: Material(
+                color: Colors.black54,
+                shape: const CircleBorder(),
+                child: InkWell(
+                  customBorder: const CircleBorder(),
+                  onTap: onRemove,
+                  child: const Padding(
+                    padding: EdgeInsets.all(3),
+                    child: Icon(Icons.close_rounded,
+                        size: 14, color: Colors.white),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      );
+}
+

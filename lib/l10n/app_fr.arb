@@ -2302,5 +2302,6 @@
   "alertTripStarted": "Bon voyage : {name} ! Notez vos dépenses au fur et à mesure pour rester dans le budget.",
   "alertTitleTripEnded": "Le bilan de votre voyage est prêt",
   "alertTripEnded": "Bon retour de {name} ! Voyez ce que le voyage a coûté, ajoutez une photo et partagez votre carte.",
-  "actionViewTrip": "Ouvrir le voyage"
+  "actionViewTrip": "Ouvrir le voyage",
+  "tripPhotoAdd": "Ajouter une photo"
 }

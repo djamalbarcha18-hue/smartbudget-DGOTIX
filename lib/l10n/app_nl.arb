@@ -2302,5 +2302,6 @@
   "alertTripStarted": "Goede reis: {name}! Noteer je uitgaven meteen om binnen je budget te blijven.",
   "alertTitleTripEnded": "Je reisoverzicht is klaar",
   "alertTripEnded": "Welkom terug uit {name}! Bekijk wat de reis kostte, voeg een foto toe en deel je reiskaart.",
-  "actionViewTrip": "Reis openen"
+  "actionViewTrip": "Reis openen",
+  "tripPhotoAdd": "Foto toevoegen"
 }

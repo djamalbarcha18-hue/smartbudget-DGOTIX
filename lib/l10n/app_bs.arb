@@ -2302,5 +2302,6 @@
   "alertTripStarted": "Sretan put: {name}! Bilježi troškove odmah da ostaneš u budžetu.",
   "alertTitleTripEnded": "Sažetak putovanja je spreman",
   "alertTripEnded": "Dobro došao nazad iz {name}! Pogledaj koliko je putovanje koštalo, dodaj fotografiju i podijeli karticu.",
-  "actionViewTrip": "Otvori putovanje"
+  "actionViewTrip": "Otvori putovanje",
+  "tripPhotoAdd": "Dodaj fotografiju"
 }

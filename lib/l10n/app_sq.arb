@@ -2302,5 +2302,6 @@
   "alertTripStarted": "Udhëtim të mbarë: {name}! Shëno shpenzimet në çast që të qëndrosh brenda buxhetit.",
   "alertTitleTripEnded": "Përmbledhja e udhëtimit është gati",
   "alertTripEnded": "Mirë se u ktheve nga {name}! Shih sa kushtoi udhëtimi, shto një foto dhe ndaj kartën tënde.",
-  "actionViewTrip": "Hap udhëtimin"
+  "actionViewTrip": "Hap udhëtimin",
+  "tripPhotoAdd": "Shto një foto"
 }

@@ -2302,5 +2302,6 @@
   "alertTripStarted": "İyi yolculuklar: {name}! Bütçede kalmak için harcamalarını anında kaydet.",
   "alertTitleTripEnded": "Seyahat özetin hazır",
   "alertTripEnded": "{name} dönüşüne hoş geldin! Seyahatin ne kadar tuttuğunu gör, fotoğraf ekle ve kartını paylaş.",
-  "actionViewTrip": "Seyahati aç"
+  "actionViewTrip": "Seyahati aç",
+  "tripPhotoAdd": "Fotoğraf ekle"
 }

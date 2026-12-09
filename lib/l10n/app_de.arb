@@ -2302,5 +2302,6 @@
   "alertTripStarted": "Gute Reise: {name}! Erfasse deine Ausgaben unterwegs, um im Budget zu bleiben.",
   "alertTitleTripEnded": "Deine Reiseübersicht ist fertig",
   "alertTripEnded": "Willkommen zurück von {name}! Sieh, was die Reise gekostet hat, füge ein Foto hinzu und teile deine Reisekarte.",
-  "actionViewTrip": "Reise öffnen"
+  "actionViewTrip": "Reise öffnen",
+  "tripPhotoAdd": "Foto hinzufügen"
 }

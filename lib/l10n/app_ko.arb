@@ -2302,5 +2302,6 @@
   "alertTripStarted": "즐거운 여행 되세요: {name}! 예산을 지키도록 지출을 그때그때 기록하세요.",
   "alertTitleTripEnded": "여행 요약이 준비됐어요",
   "alertTripEnded": "{name}에서 돌아온 것을 환영해요! 여행 비용을 확인하고 사진을 넣어 카드를 공유하세요.",
-  "actionViewTrip": "여행 열기"
+  "actionViewTrip": "여행 열기",
+  "tripPhotoAdd": "사진 추가"
 }
