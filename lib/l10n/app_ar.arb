@@ -2501,5 +2501,13 @@
   "alertTripStarted": "رحلة سعيدة: {name}! سجّل مصاريفك أولًا بأول لتبقى ضمن الميزانية.",
   "alertTitleTripEnded": "ملخص رحلتك جاهز",
   "alertTripEnded": "حمدًا لله على السلامة من {name}! شاهد كم كلّفتك الرحلة، وأضف صورة وشارك بطاقة رحلتك.",
-  "actionViewTrip": "فتح الرحلة"
+  "actionViewTrip": "فتح الرحلة",
+  "tripLocalCurrency": "عملة البلد",
+  "tripLocalCurrencyHint": "يمكن إدخال مصاريف الرحلة بها، وSmartBudget يحوّلها إلى عملتك.",
+  "tripLocalSame": "نفس عملتي ({currency})",
+  "tripPaidIn": "الدفع بـ",
+  "tripRateLabel": "1 {base} = … {local}",
+  "tripRateHint": "سعر السوق اليوم مُدرج؛ غيّره إلى السعر الذي صرفت به فعلًا.",
+  "alertTitleTripDayOver": "تجاوزت ميزانية الرحلة لليوم",
+  "alertTripDayOver": "اليوم في {name} أنفقت {amount} أكثر من حصتك اليومية. إنفاق أقل قليلًا في الأيام القادمة يُبقيك ضمن الميزانية."
 }

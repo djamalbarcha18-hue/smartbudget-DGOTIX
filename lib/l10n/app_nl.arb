@@ -2302,5 +2302,13 @@
   "alertTripStarted": "Goede reis: {name}! Noteer je uitgaven meteen om binnen je budget te blijven.",
   "alertTitleTripEnded": "Je reisoverzicht is klaar",
   "alertTripEnded": "Welkom terug uit {name}! Bekijk wat de reis kostte, voeg een foto toe en deel je reiskaart.",
-  "actionViewTrip": "Reis openen"
+  "actionViewTrip": "Reis openen",
+  "tripLocalCurrency": "Lokale valuta",
+  "tripLocalCurrencyHint": "Reisuitgaven kun je hierin invoeren; SmartBudget rekent ze om naar jouw valuta.",
+  "tripLocalSame": "Zelfde als de mijne ({currency})",
+  "tripPaidIn": "Betaald in",
+  "tripRateLabel": "1 {base} = … {local}",
+  "tripRateHint": "De marktkoers van vandaag is ingevuld; verander hem in de koers die je echt kreeg.",
+  "alertTitleTripDayOver": "Dagbudget van de reis overschreden",
+  "alertTripDayOver": "Vandaag in {name} gaf je {amount} meer uit dan je dagdeel. De komende dagen iets minder uitgeven houdt je binnen het budget."
 }

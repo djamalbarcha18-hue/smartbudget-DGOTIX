@@ -2302,5 +2302,13 @@
   "alertTripStarted": "よい旅を：{name}！予算内に収まるよう、支出はその都度記録しましょう。",
   "alertTitleTripEnded": "旅のまとめができました",
   "alertTripEnded": "{name} からおかえりなさい！旅の費用を確認し、写真を追加してカードを共有しましょう。",
-  "actionViewTrip": "旅行を開く"
+  "actionViewTrip": "旅行を開く",
+  "tripLocalCurrency": "現地通貨",
+  "tripLocalCurrencyHint": "旅行中の支出はこの通貨で入力でき、SmartBudget があなたの通貨に換算します。",
+  "tripLocalSame": "自分の通貨と同じ（{currency}）",
+  "tripPaidIn": "支払い通貨",
+  "tripRateLabel": "1 {base} = … {local}",
+  "tripRateHint": "今日の市場レートを入れています。実際に両替したレートに変更してください。",
+  "alertTitleTripDayOver": "今日の旅行予算を超えました",
+  "alertTripDayOver": "今日の {name} では1日の取り分より {amount} 多く使いました。これから数日少し控えると予算内に収まります。"
 }

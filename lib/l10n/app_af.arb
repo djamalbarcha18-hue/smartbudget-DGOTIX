@@ -2302,5 +2302,13 @@
   "alertTripStarted": "Lekker reis: {name}! Teken jou uitgawes dadelik aan om binne die begroting te bly.",
   "alertTitleTripEnded": "Jou reisopsomming is gereed",
   "alertTripEnded": "Welkom terug van {name}! Sien wat die reis gekos het, voeg 'n foto by en deel jou reiskaart.",
-  "actionViewTrip": "Maak die reis oop"
+  "actionViewTrip": "Maak die reis oop",
+  "tripLocalCurrency": "Plaaslike geldeenheid",
+  "tripLocalCurrencyHint": "Reisuitgawes kan daarin ingevoer word; SmartBudget skakel dit om na jou geldeenheid.",
+  "tripLocalSame": "Dieselfde as myne ({currency})",
+  "tripPaidIn": "Betaal in",
+  "tripRateLabel": "1 {base} = … {local}",
+  "tripRateHint": "Vandag se markkoers is ingevul; verander dit na die koers wat jy regtig gekry het.",
+  "alertTitleTripDayOver": "Vandag se reisbegroting oorskry",
+  "alertTripDayOver": "Vandag in {name} het jy {amount} meer as jou daaglikse deel spandeer. Effens minder die volgende dae hou jou binne die begroting."
 }

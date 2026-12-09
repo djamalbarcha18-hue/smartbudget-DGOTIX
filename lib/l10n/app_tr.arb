@@ -2302,5 +2302,13 @@
   "alertTripStarted": "İyi yolculuklar: {name}! Bütçede kalmak için harcamalarını anında kaydet.",
   "alertTitleTripEnded": "Seyahat özetin hazır",
   "alertTripEnded": "{name} dönüşüne hoş geldin! Seyahatin ne kadar tuttuğunu gör, fotoğraf ekle ve kartını paylaş.",
-  "actionViewTrip": "Seyahati aç"
+  "actionViewTrip": "Seyahati aç",
+  "tripLocalCurrency": "Yerel para birimi",
+  "tripLocalCurrencyHint": "Seyahat harcamaları bu para biriminde girilebilir; SmartBudget onları senin para birimine çevirir.",
+  "tripLocalSame": "Benimkiyle aynı ({currency})",
+  "tripPaidIn": "Ödeme birimi",
+  "tripRateLabel": "1 {base} = … {local}",
+  "tripRateHint": "Bugünkü piyasa kuru girildi; gerçekte aldığın kurla değiştir.",
+  "alertTitleTripDayOver": "Bugünkü seyahat bütçesi aşıldı",
+  "alertTripDayOver": "Bugün {name} seyahatinde günlük payından {amount} fazla harcadın. Önümüzdeki günlerde biraz daha az harcamak seni bütçede tutar."
 }

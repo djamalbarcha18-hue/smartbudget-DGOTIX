@@ -2302,5 +2302,13 @@
   "alertTripStarted": "Allah ya tsare: {name}! Rubuta kashe kuɗinka nan take don ka tsaya cikin kasafi.",
   "alertTitleTripEnded": "Taƙaitaccen tafiyarka ya shirya",
   "alertTripEnded": "Barka da dawowa daga {name}! Duba nawa tafiyar ta ci, ƙara hoto ka raba katinka.",
-  "actionViewTrip": "Buɗe tafiyar"
+  "actionViewTrip": "Buɗe tafiyar",
+  "tripLocalCurrency": "Kuɗin ƙasar",
+  "tripLocalCurrencyHint": "Ana iya shigar da kashe kuɗin tafiya da shi; SmartBudget zai mayar da su zuwa kuɗinka.",
+  "tripLocalSame": "Kamar nawa ({currency})",
+  "tripPaidIn": "An biya da",
+  "tripRateLabel": "1 {base} = … {local}",
+  "tripRateHint": "An saka farashin kasuwa na yau; canza shi zuwa farashin da ka samu a zahiri.",
+  "alertTitleTripDayOver": "An wuce kasafin tafiya na yau",
+  "alertTripDayOver": "Yau a {name} ka kashe {amount} fiye da kasonka na rana. Rage kashewa kaɗan a kwanaki masu zuwa zai tsare ka cikin kasafi."
 }

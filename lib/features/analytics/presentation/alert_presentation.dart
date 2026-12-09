@@ -89,6 +89,7 @@ AlertView describeAlert(BuildContext context, AppAlert a) {
     AlertKind.subscriptionTrialEnd => l.alertTitleSubTrial,
     AlertKind.subscriptionEnds => l.alertTitleSubEnds,
     AlertKind.tripStarted => l.alertTitleTripStarted,
+    AlertKind.tripDayOver => l.alertTitleTripDayOver,
     AlertKind.tripEnded => l.alertTitleTripEnded,
   };
   final String description = switch (a.kind) {
@@ -137,6 +138,7 @@ AlertView describeAlert(BuildContext context, AppAlert a) {
         ? l.alertSubEndsTomorrow(subject)
         : l.alertSubEnds(subject, date),
     AlertKind.tripStarted => l.alertTripStarted(subject),
+    AlertKind.tripDayOver => l.alertTripDayOver(subject, amount),
     AlertKind.tripEnded => l.alertTripEnded(subject),
   };
   final String action = switch (a.route) {

@@ -2302,5 +2302,13 @@
   "alertTripStarted": "शुभ यात्रा: {name}! बजट में रहने के लिए अपने ख़र्च साथ-साथ दर्ज करें।",
   "alertTitleTripEnded": "आपकी यात्रा का सारांश तैयार है",
   "alertTripEnded": "{name} से लौटने पर स्वागत है! देखें यात्रा कितने की पड़ी, फ़ोटो जोड़ें और अपना कार्ड शेयर करें।",
-  "actionViewTrip": "यात्रा खोलें"
+  "actionViewTrip": "यात्रा खोलें",
+  "tripLocalCurrency": "स्थानीय मुद्रा",
+  "tripLocalCurrencyHint": "यात्रा के ख़र्च इसमें दर्ज किए जा सकते हैं; SmartBudget उन्हें आपकी मुद्रा में बदल देता है।",
+  "tripLocalSame": "मेरी मुद्रा जैसी ({currency})",
+  "tripPaidIn": "भुगतान की मुद्रा",
+  "tripRateLabel": "1 {base} = … {local}",
+  "tripRateHint": "आज का बाज़ार भाव भरा गया है; इसे उस दर से बदलें जो आपको वास्तव में मिली।",
+  "alertTitleTripDayOver": "आज का यात्रा बजट पार",
+  "alertTripDayOver": "आज {name} में आपने अपने रोज़ के हिस्से से {amount} ज़्यादा ख़र्च किया। अगले दिनों थोड़ा कम ख़र्च आपको बजट में रखेगा।"
 }

@@ -2302,5 +2302,13 @@
   "alertTripStarted": "سفر مبارک: {name}! بجٹ میں رہنے کے لیے اپنے اخراجات ساتھ ساتھ درج کریں۔",
   "alertTitleTripEnded": "آپ کے سفر کا خلاصہ تیار ہے",
   "alertTripEnded": "{name} سے واپسی پر خوش آمدید! دیکھیں سفر کتنے کا پڑا، تصویر لگائیں اور اپنا کارڈ شیئر کریں۔",
-  "actionViewTrip": "سفر کھولیں"
+  "actionViewTrip": "سفر کھولیں",
+  "tripLocalCurrency": "مقامی کرنسی",
+  "tripLocalCurrencyHint": "سفر کے اخراجات اس میں درج کیے جا سکتے ہیں؛ SmartBudget انہیں آپ کی کرنسی میں بدل دیتا ہے۔",
+  "tripLocalSame": "میری کرنسی جیسی ({currency})",
+  "tripPaidIn": "ادائیگی کی کرنسی",
+  "tripRateLabel": "1 {base} = … {local}",
+  "tripRateHint": "آج کا مارکیٹ ریٹ درج ہے؛ اسے اس ریٹ سے بدلیں جو آپ کو واقعی ملا۔",
+  "alertTitleTripDayOver": "آج کا سفری بجٹ تجاوز",
+  "alertTripDayOver": "آج {name} میں آپ نے اپنے روزانہ حصے سے {amount} زیادہ خرچ کیا۔ اگلے دنوں میں تھوڑا کم خرچ آپ کو بجٹ میں رکھے گا۔"
 }
