@@ -2288,5 +2288,19 @@
   "printShare": "Kongsi",
   "printShareAs": "Kongsi sebagai",
   "printFileReady": "Sedia: ketik sekali lagi untuk berkongsi",
-  "printShareHint": "Hantar ke WhatsApp, e-mel, Messenger, Facebook (gambar) atau aplikasi pencetak anda. Di komputer, fail dimuat turun."
+  "printShareHint": "Hantar ke WhatsApp, e-mel, Messenger, Facebook (gambar) atau aplikasi pencetak anda. Di komputer, fail dimuat turun.",
+  "tripStepPlan": "Rancang",
+  "tripStepTravel": "Semasa perjalanan",
+  "tripStepBack": "Selepas pulang",
+  "tripStepPlanBody": "tetapkan bajet dan lihat berapa perlu disimpan setiap bulan.",
+  "tripStepTravelBody": "catat setiap perbelanjaan serta-merta; SmartBudget menunjukkan baki yang boleh dibelanjakan setiap hari.",
+  "tripStepBackBody": "dapatkan ringkasan perjalanan: kos sebenar mengikut item, dengan foto anda, sedia untuk dikongsi.",
+  "tripJourneyTitle": "SmartBudget menemani anda dalam setiap perjalanan",
+  "tripSetBudget": "Tetapkan bajet perjalanan",
+  "tripMakeCard": "Cipta kad perjalanan anda",
+  "alertTitleTripStarted": "Perjalanan anda telah bermula",
+  "alertTripStarted": "Selamat jalan: {name}! Catat perbelanjaan serta-merta supaya kekal dalam bajet.",
+  "alertTitleTripEnded": "Ringkasan perjalanan anda sedia",
+  "alertTripEnded": "Selamat kembali dari {name}! Lihat kos perjalanan, tambah foto dan kongsi kad anda.",
+  "actionViewTrip": "Buka perjalanan"
 }

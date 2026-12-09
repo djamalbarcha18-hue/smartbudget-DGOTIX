@@ -2288,5 +2288,19 @@
   "printShare": "Teilen",
   "printShareAs": "Teilen als",
   "printFileReady": "Fertig: zum Teilen erneut tippen",
-  "printShareHint": "Per WhatsApp, E-Mail, Messenger, Facebook (Bild) oder an die App deines Druckers senden. Am Computer wird die Datei heruntergeladen."
+  "printShareHint": "Per WhatsApp, E-Mail, Messenger, Facebook (Bild) oder an die App deines Druckers senden. Am Computer wird die Datei heruntergeladen.",
+  "tripStepPlan": "Planen",
+  "tripStepTravel": "Unterwegs",
+  "tripStepBack": "Zurück",
+  "tripStepPlanBody": "lege ein Budget fest und sieh, wie viel du monatlich sparen musst.",
+  "tripStepTravelBody": "erfasse jede Ausgabe unterwegs; SmartBudget zeigt dir, was du pro Tag noch ausgeben kannst.",
+  "tripStepBackBody": "erhalte deine Reiseübersicht: was sie wirklich gekostet hat, Posten für Posten, mit deinem Foto, bereit zum Teilen.",
+  "tripJourneyTitle": "SmartBudget begleitet dich auf jeder Reise",
+  "tripSetBudget": "Reisebudget festlegen",
+  "tripMakeCard": "Deine Reisekarte erstellen",
+  "alertTitleTripStarted": "Deine Reise hat begonnen",
+  "alertTripStarted": "Gute Reise: {name}! Erfasse deine Ausgaben unterwegs, um im Budget zu bleiben.",
+  "alertTitleTripEnded": "Deine Reiseübersicht ist fertig",
+  "alertTripEnded": "Willkommen zurück von {name}! Sieh, was die Reise gekostet hat, füge ein Foto hinzu und teile deine Reisekarte.",
+  "actionViewTrip": "Reise öffnen"
 }

@@ -2288,5 +2288,19 @@
   "printShare": "शेयर करें",
   "printShareAs": "इस रूप में शेयर करें",
   "printFileReady": "तैयार: शेयर करने के लिए फिर से टैप करें",
-  "printShareHint": "इसे WhatsApp, ईमेल, Messenger, Facebook (तस्वीर) या अपने प्रिंटर के ऐप पर भेजें। कंप्यूटर पर फ़ाइल डाउनलोड होती है।"
+  "printShareHint": "इसे WhatsApp, ईमेल, Messenger, Facebook (तस्वीर) या अपने प्रिंटर के ऐप पर भेजें। कंप्यूटर पर फ़ाइल डाउनलोड होती है।",
+  "tripStepPlan": "योजना",
+  "tripStepTravel": "यात्रा के दौरान",
+  "tripStepBack": "लौटने के बाद",
+  "tripStepPlanBody": "बजट तय करें और देखें कि हर महीने कितनी बचत करनी है।",
+  "tripStepTravelBody": "हर ख़र्च साथ-साथ दर्ज करें; SmartBudget बताता है कि रोज़ अभी कितना ख़र्च कर सकते हैं।",
+  "tripStepBackBody": "अपनी यात्रा का सारांश पाएँ: असल लागत मद-वार, आपकी फ़ोटो के साथ, शेयर करने को तैयार।",
+  "tripJourneyTitle": "SmartBudget हर यात्रा में आपके साथ",
+  "tripSetBudget": "यात्रा का बजट तय करें",
+  "tripMakeCard": "अपनी यात्रा का कार्ड बनाएँ",
+  "alertTitleTripStarted": "आपकी यात्रा शुरू हो गई",
+  "alertTripStarted": "शुभ यात्रा: {name}! बजट में रहने के लिए अपने ख़र्च साथ-साथ दर्ज करें।",
+  "alertTitleTripEnded": "आपकी यात्रा का सारांश तैयार है",
+  "alertTripEnded": "{name} से लौटने पर स्वागत है! देखें यात्रा कितने की पड़ी, फ़ोटो जोड़ें और अपना कार्ड शेयर करें।",
+  "actionViewTrip": "यात्रा खोलें"
 }

@@ -15,11 +15,14 @@ import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
 import 'package:smartbudget/features/transactions/domain/transaction.dart';
+import 'package:smartbudget/features/transactions/presentation/transaction_editor_sheet.dart';
 import 'package:smartbudget/features/trips/application/trips_controller.dart';
 import 'package:smartbudget/features/trips/domain/destination.dart';
 import 'package:smartbudget/features/trips/domain/trip.dart';
 import 'package:smartbudget/features/trips/presentation/trip_editor_sheet.dart';
+import 'package:smartbudget/features/trips/presentation/trip_share_page.dart';
 import 'package:smartbudget/features/trips/presentation/trip_text.dart';
+import 'package:smartbudget/features/trips/presentation/trip_widgets.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
 /// My trips: current and upcoming, then past.
@@ -87,6 +90,10 @@ class TripsPage extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: DsSpacing.xl),
+          if (trips.isEmpty) ...<Widget>[
+            const TripJourneyIntro(),
+            const SizedBox(height: DsSpacing.lg),
+          ],
           if (trips.isEmpty)
             DsEmpty(
               icon: Icons.flight_takeoff_outlined,
@@ -130,6 +137,35 @@ class _TripCard extends ConsumerWidget {
     final int count = TripMath.expensesOf(trip, txns).length;
     final bool over = budget != null && spent.minorUnits > budget.minorUnits;
     final Color chipColor = tripStatusColor(c, trip, now);
+    final TripStatus status = TripMath.status(trip, now);
+    // The one thing to do now, by stage.
+    final (String, IconData, VoidCallback)? next = switch (status) {
+      TripStatus.upcoming when budget == null => (
+          l.tripSetBudget,
+          Icons.account_balance_wallet_outlined,
+          () => TripEditorSheet.show(context, existing: trip),
+        ),
+      TripStatus.upcoming => null,
+      TripStatus.active => (
+          l.tripAddExpense,
+          Icons.add_rounded,
+          () => TransactionEditorSheet.show(context,
+              type: TransactionType.expense,
+              prefill: TransactionDraft(tripId: trip.id)),
+        ),
+      TripStatus.ended when count > 0 => (
+          l.tripMakeCard,
+          Icons.photo_camera_outlined,
+          () => TripSharePage.open(context, tripId: trip.id),
+        ),
+      TripStatus.ended => (
+          l.tripAddExpense,
+          Icons.add_rounded,
+          () => TransactionEditorSheet.show(context,
+              type: TransactionType.expense,
+              prefill: TransactionDraft(tripId: trip.id)),
+        ),
+    };
 
     return GlassCard(
       onTap: () => context.push('/trips/${trip.id}'),
@@ -203,6 +239,8 @@ class _TripCard extends ConsumerWidget {
               ),
             ],
           ),
+          const SizedBox(height: DsSpacing.md),
+          TripJourney(status: status),
           const SizedBox(height: DsSpacing.lg),
           Row(
             children: <Widget>[
@@ -231,6 +269,17 @@ class _TripCard extends ConsumerWidget {
                 valueColor:
                     AlwaysStoppedAnimation<Color>(over ? c.expense : c.income),
               ),
+            ),
+          ],
+          if (next case (final String label, final IconData icon,
+              final VoidCallback go)) ...<Widget>[
+            const SizedBox(height: DsSpacing.md),
+            DsButton(
+              label: label,
+              icon: icon,
+              variant: DsButtonVariant.secondary,
+              expand: true,
+              onPressed: go,
             ),
           ],
         ],

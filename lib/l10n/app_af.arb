@@ -2288,5 +2288,19 @@
   "printShare": "Deel",
   "printShareAs": "Deel as",
   "printFileReady": "Gereed: tik weer om te deel",
-  "printShareHint": "Stuur dit na WhatsApp, e-pos, Messenger, Facebook (prent) of jou drukker se toep. Op 'n rekenaar word die lêer afgelaai."
+  "printShareHint": "Stuur dit na WhatsApp, e-pos, Messenger, Facebook (prent) of jou drukker se toep. Op 'n rekenaar word die lêer afgelaai.",
+  "tripStepPlan": "Beplan",
+  "tripStepTravel": "Op die reis",
+  "tripStepBack": "Terug tuis",
+  "tripStepPlanBody": "stel 'n begroting op en sien hoeveel om elke maand te spaar.",
+  "tripStepTravelBody": "teken elke uitgawe dadelik aan; SmartBudget wys wat jy elke dag nog kan spandeer.",
+  "tripStepBackBody": "kry jou reisopsomming: wat dit regtig gekos het, item vir item, met jou eie foto, gereed om te deel.",
+  "tripJourneyTitle": "SmartBudget gaan saam op elke reis",
+  "tripSetBudget": "Stel die reisbegroting op",
+  "tripMakeCard": "Skep jou reiskaart",
+  "alertTitleTripStarted": "Jou reis het begin",
+  "alertTripStarted": "Lekker reis: {name}! Teken jou uitgawes dadelik aan om binne die begroting te bly.",
+  "alertTitleTripEnded": "Jou reisopsomming is gereed",
+  "alertTripEnded": "Welkom terug van {name}! Sien wat die reis gekos het, voeg 'n foto by en deel jou reiskaart.",
+  "actionViewTrip": "Maak die reis oop"
 }

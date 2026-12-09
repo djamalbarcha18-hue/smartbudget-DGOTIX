@@ -2487,5 +2487,19 @@
   "printShare": "مشاركة",
   "printShareAs": "مشاركة بصيغة",
   "printFileReady": "جاهز: اضغط مرة أخرى للمشاركة",
-  "printShareHint": "أرسلها إلى واتساب أو البريد أو ماسنجر أو فيسبوك (صورة) أو تطبيق طابعتك. على الحاسوب يُنزَّل الملف."
+  "printShareHint": "أرسلها إلى واتساب أو البريد أو ماسنجر أو فيسبوك (صورة) أو تطبيق طابعتك. على الحاسوب يُنزَّل الملف.",
+  "tripStepPlan": "التخطيط",
+  "tripStepTravel": "أثناء السفر",
+  "tripStepBack": "بعد العودة",
+  "tripStepPlanBody": "حدّد ميزانية وشاهد كم تدّخر كل شهر.",
+  "tripStepTravelBody": "سجّل كل مصروف أولًا بأول، وSmartBudget يبيّن لك ما يمكنك إنفاقه كل يوم.",
+  "tripStepBackBody": "احصل على ملخص رحلتك: كم كلّفتك فعلًا بندًا بندًا، مع صورتك، جاهزًا للمشاركة.",
+  "tripJourneyTitle": "SmartBudget يرافقك في كل رحلة",
+  "tripSetBudget": "حدّد ميزانية الرحلة",
+  "tripMakeCard": "أنشئ بطاقة رحلتك",
+  "alertTitleTripStarted": "رحلتك بدأت",
+  "alertTripStarted": "رحلة سعيدة: {name}! سجّل مصاريفك أولًا بأول لتبقى ضمن الميزانية.",
+  "alertTitleTripEnded": "ملخص رحلتك جاهز",
+  "alertTripEnded": "حمدًا لله على السلامة من {name}! شاهد كم كلّفتك الرحلة، وأضف صورة وشارك بطاقة رحلتك.",
+  "actionViewTrip": "فتح الرحلة"
 }

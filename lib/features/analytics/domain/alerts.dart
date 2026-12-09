@@ -66,6 +66,14 @@ enum AlertKind {
 
   /// A plan renewed by hand (a prepaid phone plan) runs out soon.
   subscriptionEnds,
+
+  // ---- SmartTrip ----
+
+  /// A trip has just started: log expenses as you go.
+  tripStarted,
+
+  /// A trip is over: its summary is ready to complete and share.
+  tripEnded,
 }
 
 /// A derived, data-backed alert. Never fabricated: every instance comes from a

@@ -2288,5 +2288,19 @@
   "printShare": "Paylaş",
   "printShareAs": "Farklı paylaş",
   "printFileReady": "Hazır: paylaşmak için tekrar dokunun",
-  "printShareHint": "WhatsApp, e-posta, Messenger, Facebook (resim) veya yazıcınızın uygulamasına gönderin. Bilgisayarda dosya indirilir."
+  "printShareHint": "WhatsApp, e-posta, Messenger, Facebook (resim) veya yazıcınızın uygulamasına gönderin. Bilgisayarda dosya indirilir.",
+  "tripStepPlan": "Planla",
+  "tripStepTravel": "Yolculukta",
+  "tripStepBack": "Dönüşte",
+  "tripStepPlanBody": "bir bütçe belirle ve her ay ne kadar biriktirmen gerektiğini gör.",
+  "tripStepTravelBody": "her harcamayı anında kaydet; SmartBudget her gün daha ne kadar harcayabileceğini gösterir.",
+  "tripStepBackBody": "seyahat özetini al: gerçekte ne kadar tuttuğu, kalem kalem, kendi fotoğrafınla, paylaşmaya hazır.",
+  "tripJourneyTitle": "SmartBudget her seyahatte yanında",
+  "tripSetBudget": "Seyahat bütçesini belirle",
+  "tripMakeCard": "Seyahat kartını oluştur",
+  "alertTitleTripStarted": "Seyahatin başladı",
+  "alertTripStarted": "İyi yolculuklar: {name}! Bütçede kalmak için harcamalarını anında kaydet.",
+  "alertTitleTripEnded": "Seyahat özetin hazır",
+  "alertTripEnded": "{name} dönüşüne hoş geldin! Seyahatin ne kadar tuttuğunu gör, fotoğraf ekle ve kartını paylaş.",
+  "actionViewTrip": "Seyahati aç"
 }

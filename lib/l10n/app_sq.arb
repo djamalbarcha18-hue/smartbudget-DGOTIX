@@ -2288,5 +2288,19 @@
   "printShare": "Ndaj",
   "printShareAs": "Ndaj si",
   "printFileReady": "Gati: prek përsëri për ta ndarë",
-  "printShareHint": "Dërgoje në WhatsApp, email, Messenger, Facebook (imazh) ose në aplikacionin e printerit. Në kompjuter skedari shkarkohet."
+  "printShareHint": "Dërgoje në WhatsApp, email, Messenger, Facebook (imazh) ose në aplikacionin e printerit. Në kompjuter skedari shkarkohet.",
+  "tripStepPlan": "Planifiko",
+  "tripStepTravel": "Gjatë udhëtimit",
+  "tripStepBack": "Pas kthimit",
+  "tripStepPlanBody": "vendos një buxhet dhe shih sa duhet të kursesh çdo muaj.",
+  "tripStepTravelBody": "shëno çdo shpenzim në çast; SmartBudget të tregon sa mund të shpenzosh ende çdo ditë.",
+  "tripStepBackBody": "merr përmbledhjen e udhëtimit: sa kushtoi vërtet, zë për zë, me foton tënde, gati për ta ndarë.",
+  "tripJourneyTitle": "SmartBudget të shoqëron në çdo udhëtim",
+  "tripSetBudget": "Vendos buxhetin e udhëtimit",
+  "tripMakeCard": "Krijo kartën e udhëtimit",
+  "alertTitleTripStarted": "Udhëtimi yt filloi",
+  "alertTripStarted": "Udhëtim të mbarë: {name}! Shëno shpenzimet në çast që të qëndrosh brenda buxhetit.",
+  "alertTitleTripEnded": "Përmbledhja e udhëtimit është gati",
+  "alertTripEnded": "Mirë se u ktheve nga {name}! Shih sa kushtoi udhëtimi, shto një foto dhe ndaj kartën tënde.",
+  "actionViewTrip": "Hap udhëtimin"
 }

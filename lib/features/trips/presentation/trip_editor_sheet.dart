@@ -28,6 +28,7 @@ import 'package:smartbudget/features/trips/domain/trip_item.dart';
 import 'package:smartbudget/features/trips/domain/trip_report.dart';
 import 'package:smartbudget/features/trips/presentation/destination_picker.dart';
 import 'package:smartbudget/features/trips/presentation/trip_text.dart';
+import 'package:smartbudget/features/trips/presentation/trip_widgets.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
 /// Create or edit a trip: where, when, and an optional budget.
@@ -222,6 +223,12 @@ class _TripEditorSheetState extends ConsumerState<TripEditorSheet> {
                   ),
                 ],
               ),
+              // A new trip: what SmartTrip will do, before, during, after.
+              if (widget.existing == null) ...<Widget>[
+                const SizedBox(height: DsSpacing.xs),
+                const TripJourneyIntro(compact: true),
+                const SizedBox(height: DsSpacing.md),
+              ],
               const SizedBox(height: DsSpacing.sm),
               DestinationPicker(
                 value: place,

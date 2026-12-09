@@ -2288,5 +2288,19 @@
   "printShare": "Podijeli",
   "printShareAs": "Podijeli kao",
   "printFileReady": "Spremno: dodirni ponovo za dijeljenje",
-  "printShareHint": "Pošalji na WhatsApp, e-mail, Messenger, Facebook (slika) ili u aplikaciju printera. Na računaru se datoteka preuzima."
+  "printShareHint": "Pošalji na WhatsApp, e-mail, Messenger, Facebook (slika) ili u aplikaciju printera. Na računaru se datoteka preuzima.",
+  "tripStepPlan": "Planiranje",
+  "tripStepTravel": "Na putovanju",
+  "tripStepBack": "Po povratku",
+  "tripStepPlanBody": "postavi budžet i vidi koliko štedjeti svaki mjesec.",
+  "tripStepTravelBody": "bilježi svaki trošak odmah; SmartBudget pokazuje koliko još možeš potrošiti svaki dan.",
+  "tripStepBackBody": "dobij sažetak putovanja: koliko je zaista koštalo, stavku po stavku, s tvojom fotografijom, spremno za dijeljenje.",
+  "tripJourneyTitle": "SmartBudget je uz tebe na svakom putovanju",
+  "tripSetBudget": "Postavi budžet putovanja",
+  "tripMakeCard": "Napravi karticu putovanja",
+  "alertTitleTripStarted": "Tvoje putovanje je počelo",
+  "alertTripStarted": "Sretan put: {name}! Bilježi troškove odmah da ostaneš u budžetu.",
+  "alertTitleTripEnded": "Sažetak putovanja je spreman",
+  "alertTripEnded": "Dobro došao nazad iz {name}! Pogledaj koliko je putovanje koštalo, dodaj fotografiju i podijeli karticu.",
+  "actionViewTrip": "Otvori putovanje"
 }
