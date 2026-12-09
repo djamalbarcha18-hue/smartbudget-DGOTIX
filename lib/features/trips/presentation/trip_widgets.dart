@@ -166,39 +166,45 @@ class TripJourney extends StatelessWidget {
               ? c.income
               : c.textFaint;
       if (s.index > 0) {
-        row.add(Expanded(
-          child: Container(
-            height: 2,
-            margin: const EdgeInsets.only(bottom: 18),
-            color: s.index <= now.index ? c.income : c.surfaceMuted,
-          ),
+        row.add(Container(
+          width: 20,
+          height: 2,
+          margin: const EdgeInsets.only(top: 13),
+          color: s.index <= now.index ? c.income : c.surfaceMuted,
         ));
       }
-      row.add(Column(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          Container(
-            width: 28,
-            height: 28,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: current ? c.brand : colour.withValues(alpha: 0.14),
+      // Each stage takes a third and its label may wrap (long languages
+      // on a narrow phone), never overflowing.
+      row.add(Expanded(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Container(
+              width: 28,
+              height: 28,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: current ? c.brand : colour.withValues(alpha: 0.14),
+              ),
+              child: Icon(done ? Icons.check_rounded : tripStepIcon(s),
+                  size: 16, color: current ? Colors.white : colour),
             ),
-            child: Icon(done ? Icons.check_rounded : tripStepIcon(s),
-                size: 16, color: current ? Colors.white : colour),
-          ),
-          const SizedBox(height: 4),
-          Text(tripStepLabel(l, s),
-              style: t.labelSmall?.copyWith(
-                  color: current ? c.brand : c.textMuted,
-                  fontWeight: current ? FontWeight.w700 : FontWeight.w500)),
-        ],
+            const SizedBox(height: 4),
+            Text(tripStepLabel(l, s),
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: t.labelSmall?.copyWith(
+                    color: current ? c.brand : c.textMuted,
+                    fontWeight: current ? FontWeight.w700 : FontWeight.w500)),
+          ],
+        ),
       ));
     }
     return Semantics(
       label: tripStepLabel(l, now),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: row,
       ),
     );
