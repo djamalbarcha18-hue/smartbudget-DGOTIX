@@ -2302,5 +2302,13 @@
   "alertTripStarted": "Udhëtim të mbarë: {name}! Shëno shpenzimet në çast që të qëndrosh brenda buxhetit.",
   "alertTitleTripEnded": "Përmbledhja e udhëtimit është gati",
   "alertTripEnded": "Mirë se u ktheve nga {name}! Shih sa kushtoi udhëtimi, shto një foto dhe ndaj kartën tënde.",
-  "actionViewTrip": "Hap udhëtimin"
+  "actionViewTrip": "Hap udhëtimin",
+  "tripLocalCurrency": "Monedha vendase",
+  "tripLocalCurrencyHint": "Shpenzimet e udhëtimit mund të shënohen në të; SmartBudget i konverton në monedhën tënde.",
+  "tripLocalSame": "Njëlloj si e imja ({currency})",
+  "tripPaidIn": "Paguar në",
+  "tripRateLabel": "1 {base} = … {local}",
+  "tripRateHint": "Është vendosur kursi i tregut i sotëm; ndryshoje me kursin që more vërtet.",
+  "alertTitleTripDayOver": "Buxheti i sotëm i udhëtimit u tejkalua",
+  "alertTripDayOver": "Sot në {name} shpenzove {amount} më shumë se pjesa jote ditore. Pak më pak shpenzime ditët në vijim të mbajnë brenda buxhetit."
 }

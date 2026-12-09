@@ -2302,5 +2302,13 @@
   "alertTripStarted": "Sretan put: {name}! Bilježi troškove odmah da ostaneš u budžetu.",
   "alertTitleTripEnded": "Sažetak putovanja je spreman",
   "alertTripEnded": "Dobro došao nazad iz {name}! Pogledaj koliko je putovanje koštalo, dodaj fotografiju i podijeli karticu.",
-  "actionViewTrip": "Otvori putovanje"
+  "actionViewTrip": "Otvori putovanje",
+  "tripLocalCurrency": "Lokalna valuta",
+  "tripLocalCurrencyHint": "Troškovi putovanja mogu se unositi u njoj; SmartBudget ih pretvara u tvoju valutu.",
+  "tripLocalSame": "Ista kao moja ({currency})",
+  "tripPaidIn": "Plaćeno u",
+  "tripRateLabel": "1 {base} = … {local}",
+  "tripRateHint": "Upisan je današnji tržišni kurs; promijeni ga u kurs koji si zaista dobio.",
+  "alertTitleTripDayOver": "Današnji budžet putovanja premašen",
+  "alertTripDayOver": "Danas u {name} potrošio si {amount} više od dnevnog dijela. Malo manje trošenja narednih dana drži te u budžetu."
 }

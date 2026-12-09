@@ -2302,5 +2302,13 @@
   "alertTripStarted": "¡Buen viaje: {name}! Anota tus gastos sobre la marcha para no salirte del presupuesto.",
   "alertTitleTripEnded": "El resumen de tu viaje está listo",
   "alertTripEnded": "¡Bienvenido de vuelta de {name}! Mira lo que costó el viaje, añade una foto y comparte tu tarjeta.",
-  "actionViewTrip": "Abrir el viaje"
+  "actionViewTrip": "Abrir el viaje",
+  "tripLocalCurrency": "Moneda local",
+  "tripLocalCurrencyHint": "Los gastos del viaje se pueden anotar en ella; SmartBudget los convierte a tu moneda.",
+  "tripLocalSame": "La misma que la mía ({currency})",
+  "tripPaidIn": "Pagado en",
+  "tripRateLabel": "1 {base} = … {local}",
+  "tripRateHint": "Se rellena el tipo de mercado de hoy; cámbialo por el que realmente obtuviste.",
+  "alertTitleTripDayOver": "Presupuesto del día superado",
+  "alertTripDayOver": "Hoy en {name} gastaste {amount} más que tu parte diaria. Gastar un poco menos los próximos días te mantiene dentro del presupuesto."
 }

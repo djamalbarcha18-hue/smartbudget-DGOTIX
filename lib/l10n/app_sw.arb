@@ -2302,5 +2302,13 @@
   "alertTripStarted": "Safari njema: {name}! Andika gharama zako papo hapo ili ubaki ndani ya bajeti.",
   "alertTitleTripEnded": "Muhtasari wa safari yako uko tayari",
   "alertTripEnded": "Karibu tena kutoka {name}! Ona gharama ya safari, ongeza picha na ushiriki kadi yako.",
-  "actionViewTrip": "Fungua safari"
+  "actionViewTrip": "Fungua safari",
+  "tripLocalCurrency": "Sarafu ya mahali",
+  "tripLocalCurrencyHint": "Gharama za safari zinaweza kuandikwa kwa sarafu hii; SmartBudget huzibadilisha kuwa sarafu yako.",
+  "tripLocalSame": "Sawa na yangu ({currency})",
+  "tripPaidIn": "Imelipwa kwa",
+  "tripRateLabel": "1 {base} = … {local}",
+  "tripRateHint": "Kiwango cha soko cha leo kimejazwa; kibadilishe kuwa kiwango ulichopata kweli.",
+  "alertTitleTripDayOver": "Bajeti ya leo ya safari imepitwa",
+  "alertTripDayOver": "Leo huko {name} umetumia {amount} zaidi ya sehemu yako ya siku. Kutumia kidogo siku zijazo kutakuweka ndani ya bajeti."
 }

@@ -4,11 +4,14 @@ import 'package:intl/intl.dart';
 
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
 import 'package:smartbudget/core/money/amount_input.dart';
+import 'package:smartbudget/core/money/currency.dart';
+import 'package:smartbudget/core/money/currency_defaults.dart';
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/design_system/components/amount_dialog.dart';
+import 'package:smartbudget/design_system/components/currency_flag.dart';
 import 'package:smartbudget/design_system/components/currency_suffix.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/components/ds_date_picker.dart';
@@ -84,6 +87,11 @@ class _TripEditorSheetState extends ConsumerState<TripEditorSheet> {
   /// The slider goes to 30 days, further for a longer trip being edited.
   late final int _maxDays = _days > 30 ? _days : 30;
   late int _travelers = widget.existing?.travelers ?? 1;
+
+  /// The money of the place; suggested from the destination's country
+  /// until the user picks one.
+  late String? _local = widget.existing?.localCurrency;
+  bool _localTouched = false;
   bool _needPlace = false;
 
   /// The user's own split; null follows the suggestion, which then keeps
@@ -167,6 +175,14 @@ class _TripEditorSheetState extends ConsumerState<TripEditorSheet> {
             agency: _kind == TripKind.organized ? _text(_agency) : null,
             airline: _text(_airline),
             hotel: _text(_hotel),
+            localCurrency: _local == currency ? null : _local,
+            // A rate given for another currency no longer applies.
+            localRate: _local == widget.existing?.localCurrency
+                ? widget.existing?.localRate
+                : null,
+            rateBase: _local == widget.existing?.localCurrency
+                ? widget.existing?.rateBase
+                : null,
           ));
       if (mounted) Navigator.of(context).pop();
     } finally {
@@ -249,6 +265,10 @@ class _TripEditorSheetState extends ConsumerState<TripEditorSheet> {
                         : TripKind.independent);
                   }
                   if (v != null) _needPlace = false;
+                  if (!_localTouched) {
+                    _local = CurrencyDefaults.forCountry(
+                        catalog.byText(v ?? '')?.country);
+                  }
                 }),
               ),
               const SizedBox(height: DsSpacing.lg),
@@ -261,6 +281,44 @@ class _TripEditorSheetState extends ConsumerState<TripEditorSheet> {
                       ? null
                       : l.tripDefaultName(catalog.display(place, lang)),
                 ),
+              ),
+              const SizedBox(height: DsSpacing.md),
+              // The place's money: expenses on the trip can be entered in
+              // it and are converted to the user's own.
+              DropdownButtonFormField<String?>(
+                // Rebuilt when the destination suggests another currency.
+                key: ValueKey<String>('local-$_local'),
+                initialValue: _local == currency ? null : _local,
+                isExpanded: true,
+                decoration: InputDecoration(
+                  labelText: l.tripLocalCurrency,
+                  helperText: l.tripLocalCurrencyHint,
+                  helperMaxLines: 2,
+                  prefixIcon: const Icon(Icons.currency_exchange_rounded,
+                      size: 18),
+                ),
+                items: <DropdownMenuItem<String?>>[
+                  DropdownMenuItem<String?>(
+                    value: null,
+                    child: Text(l.tripLocalSame(currency)),
+                  ),
+                  for (final Currency cur in Currencies.all)
+                    if (cur.code != currency)
+                      DropdownMenuItem<String?>(
+                        value: cur.code,
+                        child: Row(
+                          children: <Widget>[
+                            CurrencyFlag(cur, width: 20),
+                            const SizedBox(width: DsSpacing.sm),
+                            Text('${cur.code} · ${cur.symbol}'),
+                          ],
+                        ),
+                      ),
+                ],
+                onChanged: (String? v) => setState(() {
+                  _local = v;
+                  _localTouched = true;
+                }),
               ),
               const SizedBox(height: DsSpacing.md),
               OutlinedButton.icon(

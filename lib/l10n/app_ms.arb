@@ -2302,5 +2302,13 @@
   "alertTripStarted": "Selamat jalan: {name}! Catat perbelanjaan serta-merta supaya kekal dalam bajet.",
   "alertTitleTripEnded": "Ringkasan perjalanan anda sedia",
   "alertTripEnded": "Selamat kembali dari {name}! Lihat kos perjalanan, tambah foto dan kongsi kad anda.",
-  "actionViewTrip": "Buka perjalanan"
+  "actionViewTrip": "Buka perjalanan",
+  "tripLocalCurrency": "Mata wang tempatan",
+  "tripLocalCurrencyHint": "Perbelanjaan perjalanan boleh dicatat dalamnya; SmartBudget menukarnya ke mata wang anda.",
+  "tripLocalSame": "Sama dengan saya ({currency})",
+  "tripPaidIn": "Dibayar dalam",
+  "tripRateLabel": "1 {base} = … {local}",
+  "tripRateHint": "Kadar pasaran hari ini telah diisi; tukar kepada kadar yang anda benar-benar dapat.",
+  "alertTitleTripDayOver": "Bajet hari ini terlebih",
+  "alertTripDayOver": "Hari ini di {name} anda berbelanja {amount} lebih daripada bahagian harian. Berbelanja kurang sedikit beberapa hari akan datang mengekalkan bajet anda."
 }

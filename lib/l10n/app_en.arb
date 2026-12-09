@@ -2673,5 +2673,16 @@
   "alertTitleTripEnded": "Your trip summary is ready",
   "alertTripEnded": "Welcome back from {name}! See what the trip cost, add a photo and share your trip card.",
   "@alertTripEnded": {"placeholders": {"name": {"type": "String"}}},
-  "actionViewTrip": "Open the trip"
+  "actionViewTrip": "Open the trip",
+  "tripLocalCurrency": "Local currency",
+  "tripLocalCurrencyHint": "Expenses on the trip can be entered in it; SmartBudget converts them to your currency.",
+  "tripLocalSame": "Same as mine ({currency})",
+  "@tripLocalSame": {"placeholders": {"currency": {"type": "String"}}},
+  "tripPaidIn": "Paid in",
+  "tripRateLabel": "1 {base} = … {local}",
+  "@tripRateLabel": {"placeholders": {"base": {"type": "String"}, "local": {"type": "String"}}},
+  "tripRateHint": "Today's market rate is filled in; change it to the rate you actually got.",
+  "alertTitleTripDayOver": "Over today's trip budget",
+  "alertTripDayOver": "Today on {name} you spent {amount} more than your daily share. Spending a little less in the coming days keeps you within budget.",
+  "@alertTripDayOver": {"placeholders": {"name": {"type": "String"}, "amount": {"type": "String"}}}
 }
