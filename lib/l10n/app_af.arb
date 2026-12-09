@@ -2272,5 +2272,17 @@
   "cryptoWatchEdit": "Kies munte",
   "cryptoWatchHint": "Kies watter munte in Markte gewys word.",
   "usdtParallelLine": "Teen die dollarkoers op die parallelle mark: {value}",
-  "cryptoUnpriced": "Sonder {coins}: tans geen prys nie"
+  "cryptoUnpriced": "Sonder {coins}: tans geen prys nie",
+  "printFit": "Drukgrootte",
+  "printFitPage": "Pas op bladsy",
+  "printFitOriginal": "Werklike grootte",
+  "printFitCustom": "Eie skaal",
+  "printMargins": "Kantlyne",
+  "printMarginNone": "Geen kantlyn",
+  "printMarginsHint": "Die meeste tuisdrukkers laat die laaste 3–5 mm van die vel leeg: kies 'n kantlyn sodat niks afgesny word nie.",
+  "printFitPageHint": "Die kaart vul die vel en behou sy verhoudings; die flesse is nie meer presies hul grootte nie.",
+  "printDownloadAs": "Laai af as",
+  "printPdf": "PDF-dokument (vektor, om te druk)",
+  "printPng": "PNG-prent ({dpi} DPI)",
+  "printJpeg": "JPEG-prent ({dpi} DPI)"
 }

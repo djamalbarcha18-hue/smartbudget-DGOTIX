@@ -2272,5 +2272,17 @@
   "cryptoWatchEdit": "Munten kiezen",
   "cryptoWatchHint": "Kies welke munten je in Markten ziet.",
   "usdtParallelLine": "Tegen de dollarkoers op de parallelle markt: {value}",
-  "cryptoUnpriced": "Zonder {coins}: nu geen prijs"
+  "cryptoUnpriced": "Zonder {coins}: nu geen prijs",
+  "printFit": "Afdrukformaat",
+  "printFitPage": "Passend op pagina",
+  "printFitOriginal": "Werkelijke grootte",
+  "printFitCustom": "Aangepaste schaal",
+  "printMargins": "Marges",
+  "printMarginNone": "Geen marge",
+  "printMarginsHint": "De meeste printers thuis laten de laatste 3–5 mm van het vel leeg: kies een marge zodat er niets wordt afgesneden.",
+  "printFitPageHint": "De kaart vult het vel, verhoudingen blijven behouden; de potten hebben niet meer hun exacte maat.",
+  "printDownloadAs": "Downloaden als",
+  "printPdf": "PDF-document (vector, om af te drukken)",
+  "printPng": "PNG-afbeelding ({dpi} DPI)",
+  "printJpeg": "JPEG-afbeelding ({dpi} DPI)"
 }

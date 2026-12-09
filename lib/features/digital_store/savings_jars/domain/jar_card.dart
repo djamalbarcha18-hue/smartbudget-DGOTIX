@@ -2,27 +2,29 @@ import 'package:flutter/foundation.dart';
 
 import 'package:smartbudget/core/money/currency.dart';
 import 'package:smartbudget/core/money/money.dart';
+import 'package:smartbudget/core/print/print_layout.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_allocator.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_cells.dart';
 
-/// Paper sizes the card prints on.
-/// The paper a card prints on. A full-page card fills an ISO sheet (A5,
-/// A4, A3: one design, one proportion); a real-size card can also go on US
-/// Letter.
+/// The paper a card prints on: A5, A4, A3 or US Letter, for a full-page
+/// card (it fills the sheet, proportions kept) as for real-size jars.
 enum JarPaper {
   a5,
   a4,
   a3,
   letter;
 
-  String get label => switch (this) {
-        JarPaper.a5 => 'A5',
-        JarPaper.a4 => 'A4',
-        JarPaper.a3 => 'A3',
-        JarPaper.letter => 'Letter',
+  String get label => size.label;
+
+  PaperSize get size => switch (this) {
+        JarPaper.a5 => PaperSize.a5,
+        JarPaper.a4 => PaperSize.a4,
+        JarPaper.a3 => PaperSize.a3,
+        JarPaper.letter => PaperSize.letter,
       };
 
-  /// A full-page card needs the ISO proportion.
+  /// ISO proportions (√2): a full-page card fills these to the edge;
+  /// Letter is a little wider, so the card is centred on it.
   bool get iso => this != JarPaper.letter;
 }
 
@@ -61,6 +63,7 @@ class JarCard {
     this.shape,
     this.goal = JarGoal.none,
     this.goalText = '',
+    this.layout = const PrintSetup(),
   });
 
   /// Ids start with this prefix.
@@ -123,6 +126,10 @@ class JarCard {
 
   /// The user's own goal, when [goal] is [JarGoal.other].
   final String goalText;
+
+  /// How the card sits on its sheet: fit, margins, scale ([PrintLayout]).
+  /// A full-page card always fills its sheet inside the margins.
+  final PrintSetup layout;
 
   JarCellShape get cellShape => shape ?? JarCellShape.defaultFor(themeId);
 
@@ -232,6 +239,7 @@ class JarCard {
       shape: shape,
       goal: goal,
       goalText: goalText,
+      layout: layout,
       createdAt: createdAt,
       updatedAt: now,
     );
@@ -276,6 +284,7 @@ class JarCard {
       shape: shape,
       goal: goal,
       goalText: goalText,
+      layout: layout,
       createdAt: createdAt,
       updatedAt: now,
     );
@@ -311,6 +320,7 @@ class JarCard {
       shape: shape,
       goal: goal,
       goalText: goalText,
+      layout: layout,
       createdAt: createdAt,
       updatedAt: now,
     );
@@ -357,6 +367,7 @@ class JarCard {
     JarCellShape? shape,
     JarGoal? goal,
     String? goalText,
+    PrintSetup? layout,
     DateTime? updatedAt,
   }) =>
       JarCard(
@@ -384,6 +395,7 @@ class JarCard {
         shape: shape ?? this.shape,
         goal: goal ?? this.goal,
         goalText: goalText ?? this.goalText,
+        layout: layout ?? this.layout,
         createdAt: createdAt,
         updatedAt: updatedAt ?? this.updatedAt,
       );
@@ -416,6 +428,7 @@ class JarCard {
         if (shape != null) 'shape': shape!.name,
         'goal': goal.name,
         if (goalText.isNotEmpty) 'goalText': goalText,
+        if (layout != const PrintSetup()) 'print': layout.toJson(),
         'createdAt': createdAt.toIso8601String(),
         'updatedAt': updatedAt.toIso8601String(),
       };
@@ -459,6 +472,7 @@ class JarCard {
       shape: JarCellShape.values.asNameMap()[j['shape']],
       goal: JarGoal.values.asNameMap()[j['goal']] ?? JarGoal.none,
       goalText: (j['goalText'] as String?) ?? '',
+      layout: PrintSetup.fromJson(j['print']),
       createdAt: created,
       updatedAt: DateTime.tryParse('${j['updatedAt']}') ?? created,
     );

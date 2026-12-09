@@ -2272,5 +2272,17 @@
   "cryptoWatchEdit": "Odaberi kovanice",
   "cryptoWatchHint": "Odaberite kovanice koje se prikazuju u Tržištima.",
   "usdtParallelLine": "Po kursu dolara na paralelnom tržištu: {value}",
-  "cryptoUnpriced": "Bez {coins}: trenutno nema cijene"
+  "cryptoUnpriced": "Bez {coins}: trenutno nema cijene",
+  "printFit": "Veličina ispisa",
+  "printFitPage": "Prilagodi stranici",
+  "printFitOriginal": "Stvarna veličina",
+  "printFitCustom": "Prilagođena skala",
+  "printMargins": "Margine",
+  "printMarginNone": "Bez margine",
+  "printMarginsHint": "Većina kućnih printera ostavlja zadnjih 3–5 mm lista praznim: odaberi marginu da se ništa ne odsiječe.",
+  "printFitPageHint": "Kartica popunjava list uz očuvane proporcije; tegle više nisu tačne veličine.",
+  "printDownloadAs": "Preuzmi kao",
+  "printPdf": "PDF dokument (vektorski, za ispis)",
+  "printPng": "PNG slika ({dpi} DPI)",
+  "printJpeg": "JPEG slika ({dpi} DPI)"
 }

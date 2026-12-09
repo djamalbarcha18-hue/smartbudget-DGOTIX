@@ -2272,5 +2272,17 @@
   "cryptoWatchEdit": "Chagua sarafu",
   "cryptoWatchHint": "Chagua sarafu zitakazoonyeshwa kwenye Masoko.",
   "usdtParallelLine": "Kwa kiwango cha dola cha soko sambamba: {value}",
-  "cryptoUnpriced": "Bila {coins}: hakuna bei kwa sasa"
+  "cryptoUnpriced": "Bila {coins}: hakuna bei kwa sasa",
+  "printFit": "Ukubwa wa kuchapisha",
+  "printFitPage": "Jaza ukurasa",
+  "printFitOriginal": "Ukubwa halisi",
+  "printFitCustom": "Kipimo maalum",
+  "printMargins": "Pambizo",
+  "printMarginNone": "Bila pambizo",
+  "printMarginsHint": "Printa nyingi za nyumbani huacha milimita 3–5 za mwisho za karatasi bila kuchapisha: chagua pambizo ili kisikatwe chochote.",
+  "printFitPageHint": "Kadi inajaza karatasi huku uwiano ukibaki; mitungi haina tena ukubwa wake kamili.",
+  "printDownloadAs": "Pakua kama",
+  "printPdf": "Hati ya PDF (vekta, kwa kuchapisha)",
+  "printPng": "Picha ya PNG ({dpi} DPI)",
+  "printJpeg": "Picha ya JPEG ({dpi} DPI)"
 }

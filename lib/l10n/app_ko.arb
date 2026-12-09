@@ -2272,5 +2272,17 @@
   "cryptoWatchEdit": "코인 선택",
   "cryptoWatchHint": "시장에 표시할 코인을 선택하세요.",
   "usdtParallelLine": "병행 시장 달러 환율 기준: {value}",
-  "cryptoUnpriced": "{coins} 제외: 현재 가격 없음"
+  "cryptoUnpriced": "{coins} 제외: 현재 가격 없음",
+  "printFit": "인쇄 크기",
+  "printFitPage": "페이지에 맞춤",
+  "printFitOriginal": "실제 크기",
+  "printFitCustom": "사용자 지정 배율",
+  "printMargins": "여백",
+  "printMarginNone": "여백 없음",
+  "printMarginsHint": "대부분의 가정용 프린터는 용지 가장자리 3–5mm를 비워 둡니다. 잘리지 않도록 여백을 선택하세요.",
+  "printFitPageHint": "카드가 비율을 유지한 채 용지를 채웁니다. 병은 더 이상 정확한 크기가 아닙니다.",
+  "printDownloadAs": "다음 형식으로 다운로드",
+  "printPdf": "PDF 문서(벡터, 인쇄용)",
+  "printPng": "PNG 이미지({dpi} DPI)",
+  "printJpeg": "JPEG 이미지({dpi} DPI)"
 }

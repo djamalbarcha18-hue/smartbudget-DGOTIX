@@ -2272,5 +2272,17 @@
   "cryptoWatchEdit": "Scegli le monete",
   "cryptoWatchHint": "Scegli le monete da mostrare in Mercati.",
   "usdtParallelLine": "Al cambio del dollaro sul mercato parallelo: {value}",
-  "cryptoUnpriced": "Escluso {coins}: prezzo non disponibile ora"
+  "cryptoUnpriced": "Escluso {coins}: prezzo non disponibile ora",
+  "printFit": "Dimensione di stampa",
+  "printFitPage": "Adatta alla pagina",
+  "printFitOriginal": "Dimensione reale",
+  "printFitCustom": "Scala personalizzata",
+  "printMargins": "Margini",
+  "printMarginNone": "Nessun margine",
+  "printMarginsHint": "La maggior parte delle stampanti domestiche lascia bianchi gli ultimi 3–5 mm del foglio: scegli un margine così non viene tagliato nulla.",
+  "printFitPageHint": "La scheda riempie il foglio mantenendo le proporzioni; i barattoli non hanno più la loro misura esatta.",
+  "printDownloadAs": "Scarica come",
+  "printPdf": "Documento PDF (vettoriale, per la stampa)",
+  "printPng": "Immagine PNG ({dpi} DPI)",
+  "printJpeg": "Immagine JPEG ({dpi} DPI)"
 }

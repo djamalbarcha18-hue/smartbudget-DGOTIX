@@ -2272,5 +2272,17 @@
   "cryptoWatchEdit": "Coins auswählen",
   "cryptoWatchHint": "Wähle die Coins, die unter Märkte angezeigt werden.",
   "usdtParallelLine": "Zum Dollarkurs des Parallelmarkts: {value}",
-  "cryptoUnpriced": "Ohne {coins}: gerade kein Preis"
+  "cryptoUnpriced": "Ohne {coins}: gerade kein Preis",
+  "printFit": "Druckgröße",
+  "printFitPage": "An Seite anpassen",
+  "printFitOriginal": "Originalgröße",
+  "printFitCustom": "Eigene Skalierung",
+  "printMargins": "Ränder",
+  "printMarginNone": "Kein Rand",
+  "printMarginsHint": "Die meisten Heimdrucker lassen die letzten 3–5 mm des Blatts frei: Wähle einen Rand, damit nichts abgeschnitten wird.",
+  "printFitPageHint": "Die Karte füllt das Blatt, die Proportionen bleiben erhalten; die Gläser haben nicht mehr ihre genaue Größe.",
+  "printDownloadAs": "Herunterladen als",
+  "printPdf": "PDF-Dokument (Vektor, zum Drucken)",
+  "printPng": "PNG-Bild ({dpi} DPI)",
+  "printJpeg": "JPEG-Bild ({dpi} DPI)"
 }

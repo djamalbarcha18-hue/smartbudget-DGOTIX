@@ -2272,5 +2272,17 @@
   "cryptoWatchEdit": "Выбрать монеты",
   "cryptoWatchHint": "Выберите монеты для раздела «Рынки».",
   "usdtParallelLine": "По курсу доллара на параллельном рынке: {value}",
-  "cryptoUnpriced": "Без {coins}: сейчас нет цены"
+  "cryptoUnpriced": "Без {coins}: сейчас нет цены",
+  "printFit": "Размер печати",
+  "printFitPage": "По размеру страницы",
+  "printFitOriginal": "Реальный размер",
+  "printFitCustom": "Свой масштаб",
+  "printMargins": "Поля",
+  "printMarginNone": "Без полей",
+  "printMarginsHint": "Большинство домашних принтеров не печатают последние 3–5 мм листа: выберите поля, чтобы ничего не обрезалось.",
+  "printFitPageHint": "Карточка заполняет лист с сохранением пропорций; банки больше не точного размера.",
+  "printDownloadAs": "Скачать как",
+  "printPdf": "Документ PDF (векторный, для печати)",
+  "printPng": "Изображение PNG ({dpi} DPI)",
+  "printJpeg": "Изображение JPEG ({dpi} DPI)"
 }

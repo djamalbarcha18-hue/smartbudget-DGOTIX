@@ -2272,5 +2272,17 @@
   "cryptoWatchEdit": "选择币种",
   "cryptoWatchHint": "选择在市场中显示的币种。",
   "usdtParallelLine": "按平行市场美元汇率：{value}",
-  "cryptoUnpriced": "不含 {coins}：暂无价格"
+  "cryptoUnpriced": "不含 {coins}：暂无价格",
+  "printFit": "打印尺寸",
+  "printFitPage": "适合页面",
+  "printFitOriginal": "实际尺寸",
+  "printFitCustom": "自定义比例",
+  "printMargins": "页边距",
+  "printMarginNone": "无边距",
+  "printMarginsHint": "大多数家用打印机会在纸张边缘留出 3–5 毫米空白：请选择页边距，以免内容被裁掉。",
+  "printFitPageHint": "卡片按比例铺满纸张；储蓄罐不再是精确尺寸。",
+  "printDownloadAs": "下载为",
+  "printPdf": "PDF 文档（矢量，适合打印）",
+  "printPng": "PNG 图片（{dpi} DPI）",
+  "printJpeg": "JPEG 图片（{dpi} DPI）"
 }

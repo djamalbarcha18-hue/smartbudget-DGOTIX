@@ -2272,5 +2272,17 @@
   "cryptoWatchEdit": "コインを選択",
   "cryptoWatchHint": "マーケットに表示するコインを選んでください。",
   "usdtParallelLine": "並行市場のドルレートで: {value}",
-  "cryptoUnpriced": "{coins} を除く: 現在価格なし"
+  "cryptoUnpriced": "{coins} を除く: 現在価格なし",
+  "printFit": "印刷サイズ",
+  "printFitPage": "ページに合わせる",
+  "printFitOriginal": "実寸",
+  "printFitCustom": "カスタム倍率",
+  "printMargins": "余白",
+  "printMarginNone": "余白なし",
+  "printMarginsHint": "多くの家庭用プリンターは用紙の端 3〜5 mm を印刷しません。何も切れないよう余白を選んでください。",
+  "printFitPageHint": "カードは縦横比を保ったまま用紙いっぱいに印刷されます。瓶は正確なサイズではなくなります。",
+  "printDownloadAs": "形式を選んでダウンロード",
+  "printPdf": "PDF 文書（ベクター、印刷向け）",
+  "printPng": "PNG 画像（{dpi} DPI）",
+  "printJpeg": "JPEG 画像（{dpi} DPI）"
 }

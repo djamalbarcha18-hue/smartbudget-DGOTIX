@@ -2272,5 +2272,17 @@
   "cryptoWatchEdit": "Zgjidh monedhat",
   "cryptoWatchHint": "Zgjidhni monedhat që shfaqen te Tregjet.",
   "usdtParallelLine": "Me kursin e dollarit në tregun paralel: {value}",
-  "cryptoUnpriced": "Pa {coins}: nuk ka çmim tani"
+  "cryptoUnpriced": "Pa {coins}: nuk ka çmim tani",
+  "printFit": "Madhësia e printimit",
+  "printFitPage": "Përshtat me faqen",
+  "printFitOriginal": "Madhësia reale",
+  "printFitCustom": "Shkallë e personalizuar",
+  "printMargins": "Kufijtë",
+  "printMarginNone": "Pa kufi",
+  "printMarginsHint": "Shumica e printerëve të shtëpisë lënë bosh 3–5 mm e fundit të fletës: zgjidh një kufi që të mos pritet asgjë.",
+  "printFitPageHint": "Karta mbush fletën duke ruajtur përmasat; kavanozët nuk kanë më madhësinë e saktë.",
+  "printDownloadAs": "Shkarko si",
+  "printPdf": "Dokument PDF (vektorial, për printim)",
+  "printPng": "Imazh PNG ({dpi} DPI)",
+  "printJpeg": "Imazh JPEG ({dpi} DPI)"
 }

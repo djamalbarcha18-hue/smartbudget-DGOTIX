@@ -14,6 +14,7 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/core/l10n/app_lang.dart';
 import 'package:smartbudget/core/money/currency.dart';
+import 'package:smartbudget/core/print/print_layout.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/data/jar_card_pdf.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_allocator.dart';
 import 'package:smartbudget/features/digital_store/savings_jars/domain/jar_card.dart';
@@ -358,6 +359,98 @@ void main() {
           <JarGoal>{JarGoal.umrah, JarGoal.hajj, JarGoal.adha});
     });
 
+    group('print engine on the card', () {
+      test('fit to page: one card fills the sheet, proportions kept', () {
+        final JarCard c = _card().copyWith(
+            jarMm: 10,
+            layout: const PrintSetup(fit: PrintFit.fitPage, marginMm: 10));
+        expect(JarCardPdf.tiles(c), isFalse);
+        final PdfPageFormat f = JarCardPdf.formatOf(c);
+        expect(f.width, closeTo(PdfPageFormat.a4.width, 0.01));
+        final JarPageMetrics m = JarCardPdf.metricsOf(c);
+        final PrintPlacement at = JarCardPdf.placementOf(c);
+        // Bigger than real size, nothing past the 10 mm margins.
+        expect(at.scale, greaterThan(m.pt));
+        expect(at.fits, isTrue);
+        expect(at.left, greaterThanOrEqualTo(10 * PrintLayout.ptPerMm - 0.01));
+        expect(at.width / at.height, closeTo(m.width / m.height, 1e-9));
+        // It touches the margins on one side at least (it really fills).
+        final bool fillsW = (at.width - at.safeWidth).abs() < 0.01;
+        final bool fillsH = (at.height - at.safeHeight).abs() < 0.01;
+        expect(fillsW || fillsH, isTrue);
+      });
+
+      test('custom scale: a share of real size, never past the sheet', () {
+        final JarCard c25 = _card(count: 25).copyWith(
+            jarMm: 10,
+            layout: const PrintSetup(fit: PrintFit.custom, scalePct: 150));
+        final JarPageMetrics m = JarCardPdf.metricsOf(c25);
+        final PrintPlacement at = JarCardPdf.placementOf(c25);
+        expect(at.scale, closeTo(m.pt * 1.5, 1e-9));
+        expect(at.fits, isTrue);
+        final int max = JarCardPdf.maxScalePct(c25);
+        expect(max, greaterThanOrEqualTo(150));
+        final JarCard tooBig = c25.copyWith(
+            layout: c25.layout.copyWith(scalePct: max + 5));
+        expect(JarCardPdf.placementOf(tooBig).fits, isFalse);
+        expect(JarCardPdf.fits(tooBig, JarPaper.a4), isFalse);
+      });
+
+      test('a full page keeps its margins and fills Letter centred', () {
+        final JarCard c = _card().copyWith(
+            paper: JarPaper.letter,
+            layout: const PrintSetup(marginMm: 5));
+        final PrintPlacement at = JarCardPdf.placementOf(c);
+        expect(at.fits, isTrue);
+        expect(at.pageWidth, PdfPageFormat.letter.width);
+        // Centred: the same space left and right.
+        expect(at.left, closeTo(at.pageWidth - at.left - at.width, 1e-6));
+        // Margins drawn as a guide in the preview, none without margins.
+        expect(JarCardPdf.safeArea(c), isNotNull);
+        expect(JarCardPdf.safeArea(_card()), isNull);
+      });
+
+      test('print settings are saved with the card (old cards unchanged)', () {
+        final JarCard c = _card().copyWith(
+            jarMm: 15,
+            layout: const PrintSetup(
+                fit: PrintFit.custom, marginMm: 10, scalePct: 120));
+        final JarCard back = JarCard.fromJson(
+            jsonDecode(jsonEncode(c.toJson())) as Map<String, dynamic>);
+        expect(back.layout, c.layout);
+        expect(_card().toJson().containsKey('print'), isFalse);
+        final Map<String, dynamic> old = _card().toJson()..remove('print');
+        expect(JarCard.fromJson(old).layout, const PrintSetup());
+      });
+
+      for (final AppLang lang in <AppLang>[AppLang.ar, AppLang.en]) {
+        test('every paper, fit and orientation builds (${lang.code})',
+            () async {
+          for (final JarPaper p in JarPaper.values) {
+            for (final bool land in <bool>[false, true]) {
+              for (final PrintSetup s in <PrintSetup>[
+                const PrintSetup(fit: PrintFit.fitPage, marginMm: 10),
+                const PrintSetup(fit: PrintFit.custom, scalePct: 50),
+              ]) {
+                final JarCard c = _card(count: 25).copyWith(
+                    jarMm: 10, paper: p, landscape: land, layout: s);
+                final Uint8List bytes = await build(c, lang);
+                expect(String.fromCharCodes(bytes.take(5)), '%PDF-',
+                    reason: '${p.label} $land ${s.fit}');
+              }
+              final Uint8List full = await build(
+                  _card(count: 50).copyWith(
+                      paper: p,
+                      landscape: land,
+                      layout: const PrintSetup(marginMm: 5)),
+                  lang);
+              expect(String.fromCharCodes(full.take(5)), '%PDF-');
+            }
+          }
+        });
+      }
+    });
+
     test('A3 is the bigger page, landscape turns it', () {
       final JarCard a3 = _card().copyWith(paper: JarPaper.a3);
       expect(JarCardPdf.formatOf(a3).width, PdfPageFormat.a3.width);
@@ -477,8 +570,10 @@ void main() {
       // 200 jars of 2 cm (34 × 53 cm) do not fit even A3.
       expect(JarCardPdf.sizeFits(_card(count: 200), 20), isFalse);
       expect(JarCardPdf.sizeFits(_card(count: 200), 10), isTrue);
-      // A full-page card is drawn for ISO paper only.
-      expect(JarCardPdf.fits(_card(), JarPaper.letter), isFalse);
+      // A full-page card fills any paper, Letter included (centred).
+      expect(JarCardPdf.fits(_card(), JarPaper.letter), isTrue);
+      expect(JarCardPdf.formatOf(_card().copyWith(paper: JarPaper.letter)).width,
+          PdfPageFormat.letter.width);
       expect(JarCardPdf.fits(_card(), JarPaper.a5), isTrue);
       // The chosen paper is the sheet.
       expect(JarCardPdf.formatOf(c25.copyWith(paper: JarPaper.letter)).width,
