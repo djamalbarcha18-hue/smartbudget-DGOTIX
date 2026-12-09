@@ -2310,5 +2310,17 @@
   "tripRateLabel": "1 {base} = … {local}",
   "tripRateHint": "已填入今天的市场汇率；请改成你实际兑换的汇率。",
   "alertTitleTripDayOver": "今天的旅行预算超支了",
-  "alertTripDayOver": "今天在 {name} 你比每日额度多花了 {amount}。接下来几天少花一点，就能守住预算。"
+  "alertTripDayOver": "今天在 {name} 你比每日额度多花了 {amount}。接下来几天少花一点，就能守住预算。",
+  "tripPdfButton": "支出报告（PDF）",
+  "tripPdfTitle": "旅行支出报告",
+  "tripPdfGenerated": "于 {date} 由 SmartBudget 生成",
+  "tripPdfSummary": "概要",
+  "tripPdfItems": "按项目",
+  "tripPdfExpenses": "支出",
+  "tripPdfDate": "日期",
+  "tripPdfItem": "项目",
+  "tripPdfPaid": "支付",
+  "tripPdfValue": "以 {currency} 计",
+  "tripPdfCount": "已记录的支出",
+  "tripPdfQr": "用 SmartBudget 规划和追踪你的下一次旅行"
 }

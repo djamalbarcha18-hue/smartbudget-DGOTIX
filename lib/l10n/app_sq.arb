@@ -2310,5 +2310,17 @@
   "tripRateLabel": "1 {base} = … {local}",
   "tripRateHint": "Është vendosur kursi i tregut i sotëm; ndryshoje me kursin që more vërtet.",
   "alertTitleTripDayOver": "Buxheti i sotëm i udhëtimit u tejkalua",
-  "alertTripDayOver": "Sot në {name} shpenzove {amount} më shumë se pjesa jote ditore. Pak më pak shpenzime ditët në vijim të mbajnë brenda buxhetit."
+  "alertTripDayOver": "Sot në {name} shpenzove {amount} më shumë se pjesa jote ditore. Pak më pak shpenzime ditët në vijim të mbajnë brenda buxhetit.",
+  "tripPdfButton": "Raport shpenzimesh (PDF)",
+  "tripPdfTitle": "Raporti i shpenzimeve të udhëtimit",
+  "tripPdfGenerated": "Krijuar më {date} me SmartBudget",
+  "tripPdfSummary": "Përmbledhje",
+  "tripPdfItems": "Sipas zërit",
+  "tripPdfExpenses": "Shpenzimet",
+  "tripPdfDate": "Data",
+  "tripPdfItem": "Zëri",
+  "tripPdfPaid": "Paguar",
+  "tripPdfValue": "Në {currency}",
+  "tripPdfCount": "Shpenzime të regjistruara",
+  "tripPdfQr": "Planifiko dhe ndiq udhëtimin e ardhshëm me SmartBudget"
 }

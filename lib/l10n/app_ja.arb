@@ -2310,5 +2310,17 @@
   "tripRateLabel": "1 {base} = … {local}",
   "tripRateHint": "今日の市場レートを入れています。実際に両替したレートに変更してください。",
   "alertTitleTripDayOver": "今日の旅行予算を超えました",
-  "alertTripDayOver": "今日の {name} では1日の取り分より {amount} 多く使いました。これから数日少し控えると予算内に収まります。"
+  "alertTripDayOver": "今日の {name} では1日の取り分より {amount} 多く使いました。これから数日少し控えると予算内に収まります。",
+  "tripPdfButton": "支出レポート（PDF）",
+  "tripPdfTitle": "旅行支出レポート",
+  "tripPdfGenerated": "{date} に SmartBudget で作成",
+  "tripPdfSummary": "概要",
+  "tripPdfItems": "項目別",
+  "tripPdfExpenses": "支出",
+  "tripPdfDate": "日付",
+  "tripPdfItem": "項目",
+  "tripPdfPaid": "支払額",
+  "tripPdfValue": "{currency} 換算",
+  "tripPdfCount": "記録した支出",
+  "tripPdfQr": "次の旅行も SmartBudget で計画・管理しましょう"
 }

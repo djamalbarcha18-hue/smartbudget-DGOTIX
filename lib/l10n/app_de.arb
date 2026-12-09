@@ -2310,5 +2310,17 @@
   "tripRateLabel": "1 {base} = … {local}",
   "tripRateHint": "Der heutige Marktkurs ist eingetragen; ändere ihn auf den Kurs, den du wirklich bekommen hast.",
   "alertTitleTripDayOver": "Tagesbudget der Reise überschritten",
-  "alertTripDayOver": "Heute bei {name} hast du {amount} mehr als deinen Tagesanteil ausgegeben. Etwas weniger in den nächsten Tagen hält dich im Budget."
+  "alertTripDayOver": "Heute bei {name} hast du {amount} mehr als deinen Tagesanteil ausgegeben. Etwas weniger in den nächsten Tagen hält dich im Budget.",
+  "tripPdfButton": "Ausgabenbericht (PDF)",
+  "tripPdfTitle": "Reiseausgabenbericht",
+  "tripPdfGenerated": "Erstellt am {date} mit SmartBudget",
+  "tripPdfSummary": "Übersicht",
+  "tripPdfItems": "Nach Posten",
+  "tripPdfExpenses": "Ausgaben",
+  "tripPdfDate": "Datum",
+  "tripPdfItem": "Posten",
+  "tripPdfPaid": "Bezahlt",
+  "tripPdfValue": "In {currency}",
+  "tripPdfCount": "Erfasste Ausgaben",
+  "tripPdfQr": "Plane und verfolge deine nächste Reise mit SmartBudget"
 }
