@@ -2288,5 +2288,19 @@
   "printShare": "Bagikan",
   "printShareAs": "Bagikan sebagai",
   "printFileReady": "Siap: ketuk lagi untuk membagikan",
-  "printShareHint": "Kirim ke WhatsApp, email, Messenger, Facebook (gambar) atau aplikasi printer Anda. Di komputer, file akan diunduh."
+  "printShareHint": "Kirim ke WhatsApp, email, Messenger, Facebook (gambar) atau aplikasi printer Anda. Di komputer, file akan diunduh.",
+  "tripStepPlan": "Rencana",
+  "tripStepTravel": "Selama perjalanan",
+  "tripStepBack": "Setelah pulang",
+  "tripStepPlanBody": "tetapkan anggaran dan lihat berapa yang perlu ditabung tiap bulan.",
+  "tripStepTravelBody": "catat setiap pengeluaran saat itu juga; SmartBudget menunjukkan sisa yang bisa dibelanjakan tiap hari.",
+  "tripStepBackBody": "dapatkan ringkasan perjalanan: biaya sebenarnya per pos, dengan fotomu, siap dibagikan.",
+  "tripJourneyTitle": "SmartBudget menemanimu di setiap perjalanan",
+  "tripSetBudget": "Tetapkan anggaran perjalanan",
+  "tripMakeCard": "Buat kartu perjalananmu",
+  "alertTitleTripStarted": "Perjalananmu sudah dimulai",
+  "alertTripStarted": "Selamat jalan: {name}! Catat pengeluaranmu saat itu juga agar tetap sesuai anggaran.",
+  "alertTitleTripEnded": "Ringkasan perjalananmu siap",
+  "alertTripEnded": "Selamat datang kembali dari {name}! Lihat biaya perjalanan, tambahkan foto, dan bagikan kartumu.",
+  "actionViewTrip": "Buka perjalanan"
 }

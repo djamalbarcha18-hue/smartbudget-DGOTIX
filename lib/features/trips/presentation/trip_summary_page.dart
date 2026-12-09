@@ -75,6 +75,8 @@ class TripSummaryPage extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: DsSpacing.md),
+          TripJourney(status: TripMath.status(tr, AppClock.now())),
+          const SizedBox(height: DsSpacing.md),
           TripValueToggle(percentOnly: pct),
           const SizedBox(height: DsSpacing.lg),
           ClipRRect(

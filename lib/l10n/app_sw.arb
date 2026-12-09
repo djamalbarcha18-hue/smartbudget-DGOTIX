@@ -2288,5 +2288,19 @@
   "printShare": "Shiriki",
   "printShareAs": "Shiriki kama",
   "printFileReady": "Tayari: gusa tena kushiriki",
-  "printShareHint": "Itume kwa WhatsApp, barua pepe, Messenger, Facebook (picha) au programu ya printa yako. Kwenye kompyuta faili hupakuliwa."
+  "printShareHint": "Itume kwa WhatsApp, barua pepe, Messenger, Facebook (picha) au programu ya printa yako. Kwenye kompyuta faili hupakuliwa.",
+  "tripStepPlan": "Panga",
+  "tripStepTravel": "Safarini",
+  "tripStepBack": "Baada ya kurudi",
+  "tripStepPlanBody": "weka bajeti na uone kiasi cha kuweka akiba kila mwezi.",
+  "tripStepTravelBody": "andika kila gharama papo hapo; SmartBudget inakuonyesha kiasi unachoweza kutumia kila siku.",
+  "tripStepBackBody": "pata muhtasari wa safari: gharama halisi kwa kila kipengele, pamoja na picha yako, tayari kushiriki.",
+  "tripJourneyTitle": "SmartBudget iko nawe kila safari",
+  "tripSetBudget": "Weka bajeti ya safari",
+  "tripMakeCard": "Tengeneza kadi ya safari yako",
+  "alertTitleTripStarted": "Safari yako imeanza",
+  "alertTripStarted": "Safari njema: {name}! Andika gharama zako papo hapo ili ubaki ndani ya bajeti.",
+  "alertTitleTripEnded": "Muhtasari wa safari yako uko tayari",
+  "alertTripEnded": "Karibu tena kutoka {name}! Ona gharama ya safari, ongeza picha na ushiriki kadi yako.",
+  "actionViewTrip": "Fungua safari"
 }

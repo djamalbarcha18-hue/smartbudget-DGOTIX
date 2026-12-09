@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/features/analytics/domain/alerts.dart';
@@ -27,6 +28,9 @@ import 'package:smartbudget/features/transactions/domain/finance_calculator.dart
 import 'package:smartbudget/features/transactions/domain/transaction.dart';
 import 'package:smartbudget/features/subscriptions/application/subscriptions_controller.dart';
 import 'package:smartbudget/features/subscriptions/domain/subscription_alerts.dart';
+import 'package:smartbudget/features/trips/application/trips_controller.dart';
+import 'package:smartbudget/features/trips/domain/trip.dart';
+import 'package:smartbudget/features/trips/domain/trip_alerts.dart';
 
 /// Ticks every 15 minutes so time-based notifications (a new day, a new
 /// month, an item coming due) refresh while the app stays open.
@@ -108,6 +112,11 @@ final notificationsProvider = Provider<List<FeedItem>>((ref) {
           now),
       ...DaretMath.alerts(
           ref.watch(daretsProvider).valueOrNull ?? const <Daret>[], now),
+      if (AppEnv.smartTrip)
+        ...TripAlerts.build(
+            ref.watch(tripsProvider).valueOrNull ?? const <Trip>[],
+            now,
+            currency),
       // Price alerts are part of the PRO metals tools: after a downgrade
       // they stay saved but stop notifying (a feature's alerts follow its
       // plan).

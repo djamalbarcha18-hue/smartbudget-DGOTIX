@@ -88,6 +88,8 @@ AlertView describeAlert(BuildContext context, AppAlert a) {
     AlertKind.subscriptionRenewal => l.alertTitleSubRenewal,
     AlertKind.subscriptionTrialEnd => l.alertTitleSubTrial,
     AlertKind.subscriptionEnds => l.alertTitleSubEnds,
+    AlertKind.tripStarted => l.alertTitleTripStarted,
+    AlertKind.tripEnded => l.alertTitleTripEnded,
   };
   final String description = switch (a.kind) {
     AlertKind.budgetOver => l.alertBudgetOver(subject, amount),
@@ -134,6 +136,8 @@ AlertView describeAlert(BuildContext context, AppAlert a) {
     AlertKind.subscriptionEnds => tomorrow
         ? l.alertSubEndsTomorrow(subject)
         : l.alertSubEnds(subject, date),
+    AlertKind.tripStarted => l.alertTripStarted(subject),
+    AlertKind.tripEnded => l.alertTripEnded(subject),
   };
   final String action = switch (a.route) {
     '/budget' => l.actionViewBudget,
@@ -145,6 +149,7 @@ AlertView describeAlert(BuildContext context, AppAlert a) {
     '/seasons' => l.actionViewSeasons,
     '/daret' => l.actionViewDaret,
     '/metals' => l.actionViewMetals,
+    final String r when r.startsWith('/trips') => l.actionViewTrip,
     _ => l.actionViewReport,
   };
 

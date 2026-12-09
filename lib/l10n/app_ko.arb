@@ -2288,5 +2288,19 @@
   "printShare": "공유",
   "printShareAs": "다음 형식으로 공유",
   "printFileReady": "준비됨: 다시 탭하여 공유",
-  "printShareHint": "WhatsApp, 이메일, Messenger, Facebook(이미지) 또는 프린터 앱으로 보내세요. 컴퓨터에서는 파일이 다운로드됩니다."
+  "printShareHint": "WhatsApp, 이메일, Messenger, Facebook(이미지) 또는 프린터 앱으로 보내세요. 컴퓨터에서는 파일이 다운로드됩니다.",
+  "tripStepPlan": "계획",
+  "tripStepTravel": "여행 중",
+  "tripStepBack": "돌아온 후",
+  "tripStepPlanBody": "예산을 정하고 매달 얼마를 모아야 하는지 확인하세요.",
+  "tripStepTravelBody": "지출을 그때그때 기록하세요. SmartBudget이 하루에 더 쓸 수 있는 금액을 보여줍니다.",
+  "tripStepBackBody": "여행 요약을 받아보세요: 항목별 실제 비용을 내 사진과 함께, 바로 공유할 수 있어요.",
+  "tripJourneyTitle": "SmartBudget이 모든 여행을 함께합니다",
+  "tripSetBudget": "여행 예산 정하기",
+  "tripMakeCard": "여행 카드 만들기",
+  "alertTitleTripStarted": "여행이 시작됐어요",
+  "alertTripStarted": "즐거운 여행 되세요: {name}! 예산을 지키도록 지출을 그때그때 기록하세요.",
+  "alertTitleTripEnded": "여행 요약이 준비됐어요",
+  "alertTripEnded": "{name}에서 돌아온 것을 환영해요! 여행 비용을 확인하고 사진을 넣어 카드를 공유하세요.",
+  "actionViewTrip": "여행 열기"
 }

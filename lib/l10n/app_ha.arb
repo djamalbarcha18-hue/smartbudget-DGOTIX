@@ -2288,5 +2288,19 @@
   "printShare": "Raba",
   "printShareAs": "Raba a matsayin",
   "printFileReady": "A shirye: sake taɓawa don rabawa",
-  "printShareHint": "Aika zuwa WhatsApp, imel, Messenger, Facebook (hoto) ko manhajar firinta. A kwamfuta ana sauke fayil ɗin."
+  "printShareHint": "Aika zuwa WhatsApp, imel, Messenger, Facebook (hoto) ko manhajar firinta. A kwamfuta ana sauke fayil ɗin.",
+  "tripStepPlan": "Tsari",
+  "tripStepTravel": "A tafiya",
+  "tripStepBack": "Bayan dawowa",
+  "tripStepPlanBody": "saita kasafi ka ga nawa za ka tara kowane wata.",
+  "tripStepTravelBody": "rubuta kowane kashe kuɗi nan take; SmartBudget yana nuna abin da za ka iya kashewa kowace rana.",
+  "tripStepBackBody": "samu taƙaitaccen tafiyarka: ainihin kuɗin da ta ci bisa kowane abu, tare da hotonka, a shirye don rabawa.",
+  "tripJourneyTitle": "SmartBudget yana tare da kai a kowace tafiya",
+  "tripSetBudget": "Saita kasafin tafiya",
+  "tripMakeCard": "Ƙirƙiri katin tafiyarka",
+  "alertTitleTripStarted": "Tafiyarka ta fara",
+  "alertTripStarted": "Allah ya tsare: {name}! Rubuta kashe kuɗinka nan take don ka tsaya cikin kasafi.",
+  "alertTitleTripEnded": "Taƙaitaccen tafiyarka ya shirya",
+  "alertTripEnded": "Barka da dawowa daga {name}! Duba nawa tafiyar ta ci, ƙara hoto ka raba katinka.",
+  "actionViewTrip": "Buɗe tafiyar"
 }

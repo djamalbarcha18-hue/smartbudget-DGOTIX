@@ -133,6 +133,8 @@ class TripHomeCard extends ConsumerWidget {
                     color: c.income),
             ],
           ),
+          const SizedBox(height: DsSpacing.md),
+          TripJourney(status: status),
           const SizedBox(height: DsSpacing.lg),
           ...body,
           // One partner offer at most, and only when it helps: before the

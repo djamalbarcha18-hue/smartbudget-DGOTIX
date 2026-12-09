@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
+import 'package:smartbudget/design_system/icons/sb_icons.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
+import 'package:smartbudget/features/trips/domain/trip.dart';
 import 'package:smartbudget/features/trips/domain/trip_report.dart';
 import 'package:smartbudget/features/trips/presentation/trip_text.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
@@ -108,6 +110,162 @@ class TripTipBox extends StatelessWidget {
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The three stages SmartTrip goes with the user through: plan before,
+/// log during, summary after. Their order follows the reading direction.
+enum TripStep { plan, travel, back }
+
+TripStep tripStepOf(TripStatus s) => switch (s) {
+      TripStatus.upcoming => TripStep.plan,
+      TripStatus.active => TripStep.travel,
+      TripStatus.ended => TripStep.back,
+    };
+
+IconData tripStepIcon(TripStep s) => switch (s) {
+      TripStep.plan => SbIcons.tripTakeoff,
+      TripStep.travel => SbIcons.tripInFlight,
+      TripStep.back => SbIcons.tripLanding,
+    };
+
+String tripStepLabel(AppLocalizations l, TripStep s) => switch (s) {
+      TripStep.plan => l.tripStepPlan,
+      TripStep.travel => l.tripStepTravel,
+      TripStep.back => l.tripStepBack,
+    };
+
+String tripStepBody(AppLocalizations l, TripStep s) => switch (s) {
+      TripStep.plan => l.tripStepPlanBody,
+      TripStep.travel => l.tripStepTravelBody,
+      TripStep.back => l.tripStepBackBody,
+    };
+
+/// Where a trip is: plan → on the trip → back home, the current stage lit,
+/// the ones before it ticked. Set by the trip's dates.
+class TripJourney extends StatelessWidget {
+  const TripJourney({super.key, required this.status});
+  final TripStatus status;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
+    final TripStep now = tripStepOf(status);
+    final List<Widget> row = <Widget>[];
+    for (final TripStep s in TripStep.values) {
+      final bool done = s.index < now.index;
+      final bool current = s == now;
+      final Color colour = current
+          ? c.brand
+          : done
+              ? c.income
+              : c.textFaint;
+      if (s.index > 0) {
+        row.add(Expanded(
+          child: Container(
+            height: 2,
+            margin: const EdgeInsets.only(bottom: 18),
+            color: s.index <= now.index ? c.income : c.surfaceMuted,
+          ),
+        ));
+      }
+      row.add(Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Container(
+            width: 28,
+            height: 28,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: current ? c.brand : colour.withValues(alpha: 0.14),
+            ),
+            child: Icon(done ? Icons.check_rounded : tripStepIcon(s),
+                size: 16, color: current ? Colors.white : colour),
+          ),
+          const SizedBox(height: 4),
+          Text(tripStepLabel(l, s),
+              style: t.labelSmall?.copyWith(
+                  color: current ? c.brand : c.textMuted,
+                  fontWeight: current ? FontWeight.w700 : FontWeight.w500)),
+        ],
+      ));
+    }
+    return Semantics(
+      label: tripStepLabel(l, now),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: row,
+      ),
+    );
+  }
+}
+
+/// What SmartTrip does at each stage, shown before the first trip and when
+/// creating one: the user knows from the start the app goes all the way.
+class TripJourneyIntro extends StatelessWidget {
+  const TripJourneyIntro({super.key, this.compact = false});
+
+  /// One line per stage, without the heading (the new-trip sheet).
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
+    return Container(
+      padding: const EdgeInsets.all(DsSpacing.md),
+      decoration: BoxDecoration(
+        color: c.brand.withValues(alpha: 0.07),
+        borderRadius: DsRadius.brMd,
+        border: Border.all(color: c.brand.withValues(alpha: 0.18)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          if (!compact) ...<Widget>[
+            Text(l.tripJourneyTitle,
+                style: t.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+            const SizedBox(height: DsSpacing.md),
+          ],
+          for (final TripStep s in TripStep.values)
+            Padding(
+              padding: EdgeInsets.only(
+                  bottom: s == TripStep.back ? 0 : DsSpacing.sm),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Container(
+                    width: 30,
+                    height: 30,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: c.brand.withValues(alpha: 0.14),
+                    ),
+                    child: Icon(tripStepIcon(s), size: 16, color: c.brand),
+                  ),
+                  const SizedBox(width: DsSpacing.sm),
+                  Expanded(
+                    child: Text.rich(
+                      TextSpan(children: <InlineSpan>[
+                        TextSpan(
+                            text: '${s.index + 1}. ${tripStepLabel(l, s)}: ',
+                            style: const TextStyle(fontWeight: FontWeight.w700)),
+                        TextSpan(
+                            text: tripStepBody(l, s),
+                            style: TextStyle(color: c.textMuted)),
+                      ]),
+                      style: t.bodySmall,
+                    ),
+                  ),
+                ],
+              ),
+            ),
         ],
       ),
     );

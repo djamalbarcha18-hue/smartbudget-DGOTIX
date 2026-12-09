@@ -2288,5 +2288,19 @@
   "printShare": "分享",
   "printShareAs": "分享为",
   "printFileReady": "已准备好：再点一次即可分享",
-  "printShareHint": "发送到 WhatsApp、电子邮件、Messenger、Facebook（图片）或打印机应用。在电脑上会下载文件。"
+  "printShareHint": "发送到 WhatsApp、电子邮件、Messenger、Facebook（图片）或打印机应用。在电脑上会下载文件。",
+  "tripStepPlan": "计划",
+  "tripStepTravel": "旅途中",
+  "tripStepBack": "回来后",
+  "tripStepPlanBody": "设定预算，看看每月需要存多少。",
+  "tripStepTravelBody": "随时记录每笔支出；SmartBudget 会告诉你每天还能花多少。",
+  "tripStepBackBody": "获取旅行总结：逐项列出真实花费，配上你的照片，随时分享。",
+  "tripJourneyTitle": "SmartBudget 陪你走过每一次旅行",
+  "tripSetBudget": "设定旅行预算",
+  "tripMakeCard": "制作你的旅行卡片",
+  "alertTitleTripStarted": "你的旅行开始了",
+  "alertTripStarted": "旅途愉快：{name}！随时记录支出，守住预算。",
+  "alertTitleTripEnded": "你的旅行总结已就绪",
+  "alertTripEnded": "欢迎从 {name} 回来！看看这次旅行花了多少，添加照片并分享你的旅行卡片。",
+  "actionViewTrip": "打开旅行"
 }

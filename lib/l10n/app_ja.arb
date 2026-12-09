@@ -2288,5 +2288,19 @@
   "printShare": "共有",
   "printShareAs": "形式を選んで共有",
   "printFileReady": "準備完了：もう一度タップして共有",
-  "printShareHint": "WhatsApp、メール、Messenger、Facebook（画像）またはプリンターのアプリに送れます。パソコンではファイルがダウンロードされます。"
+  "printShareHint": "WhatsApp、メール、Messenger、Facebook（画像）またはプリンターのアプリに送れます。パソコンではファイルがダウンロードされます。",
+  "tripStepPlan": "計画",
+  "tripStepTravel": "旅行中",
+  "tripStepBack": "帰宅後",
+  "tripStepPlanBody": "予算を決めて、毎月いくら貯めればよいか確認しましょう。",
+  "tripStepTravelBody": "支出はその都度記録。SmartBudget が1日あといくら使えるかを表示します。",
+  "tripStepBackBody": "旅のまとめを受け取りましょう：項目ごとの実際の費用を、あなたの写真と一緒に。すぐに共有できます。",
+  "tripJourneyTitle": "SmartBudget はどの旅にも寄り添います",
+  "tripSetBudget": "旅行予算を設定",
+  "tripMakeCard": "旅のカードを作成",
+  "alertTitleTripStarted": "旅行が始まりました",
+  "alertTripStarted": "よい旅を：{name}！予算内に収まるよう、支出はその都度記録しましょう。",
+  "alertTitleTripEnded": "旅のまとめができました",
+  "alertTripEnded": "{name} からおかえりなさい！旅の費用を確認し、写真を追加してカードを共有しましょう。",
+  "actionViewTrip": "旅行を開く"
 }

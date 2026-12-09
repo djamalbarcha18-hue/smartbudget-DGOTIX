@@ -53,6 +53,8 @@ abstract final class NotificationFeed {
       case AlertKind.subscriptionRenewal:
       case AlertKind.subscriptionTrialEnd:
       case AlertKind.subscriptionEnds:
+      case AlertKind.tripStarted:
+      case AlertKind.tripEnded:
         return '${a.kind.name}:${a.focusKey}@${_dayKey(a.date ?? now)}';
       case AlertKind.budgetForecast:
       case AlertKind.categorySpike:

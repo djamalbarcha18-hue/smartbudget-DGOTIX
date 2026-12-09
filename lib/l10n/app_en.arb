@@ -2657,5 +2657,21 @@
   "printShare": "Share",
   "printShareAs": "Share as",
   "printFileReady": "Ready: tap again to share",
-  "printShareHint": "Send it to WhatsApp, email, Messenger, Facebook (picture) or your printer's app. On a computer the file is downloaded."
+  "printShareHint": "Send it to WhatsApp, email, Messenger, Facebook (picture) or your printer's app. On a computer the file is downloaded.",
+  "tripStepPlan": "Plan",
+  "tripStepTravel": "On the trip",
+  "tripStepBack": "Back home",
+  "tripStepPlanBody": "set a budget and see how much to save each month.",
+  "tripStepTravelBody": "log each expense as you go; SmartBudget shows what you can still spend each day.",
+  "tripStepBackBody": "get your trip summary: what it really cost, item by item, with your own photo, ready to share.",
+  "tripJourneyTitle": "SmartBudget goes with you on every trip",
+  "tripSetBudget": "Set the trip budget",
+  "tripMakeCard": "Create your trip card",
+  "alertTitleTripStarted": "Your trip has started",
+  "alertTripStarted": "Have a good trip: {name}! Log your expenses as you go to stay within budget.",
+  "@alertTripStarted": {"placeholders": {"name": {"type": "String"}}},
+  "alertTitleTripEnded": "Your trip summary is ready",
+  "alertTripEnded": "Welcome back from {name}! See what the trip cost, add a photo and share your trip card.",
+  "@alertTripEnded": {"placeholders": {"name": {"type": "String"}}},
+  "actionViewTrip": "Open the trip"
 }
