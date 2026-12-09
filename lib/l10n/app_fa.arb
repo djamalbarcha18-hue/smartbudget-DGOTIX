@@ -2284,5 +2284,9 @@
   "printDownloadAs": "دانلود به صورت",
   "printPdf": "سند PDF (برداری، برای چاپ)",
   "printPng": "تصویر PNG ({dpi} DPI)",
-  "printJpeg": "تصویر JPEG ({dpi} DPI)"
+  "printJpeg": "تصویر JPEG ({dpi} DPI)",
+  "printShare": "اشتراک‌گذاری",
+  "printShareAs": "اشتراک به صورت",
+  "printFileReady": "آماده است: برای اشتراک دوباره بزنید",
+  "printShareHint": "آن را به واتس‌اپ، ایمیل، مسنجر، فیس‌بوک (تصویر) یا برنامهٔ چاپگرتان بفرستید. در رایانه فایل دانلود می‌شود."
 }

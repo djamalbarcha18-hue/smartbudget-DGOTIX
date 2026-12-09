@@ -2284,5 +2284,9 @@
   "printDownloadAs": "اس طرح ڈاؤن لوڈ کریں",
   "printPdf": "PDF دستاویز (ویکٹر، پرنٹ کے لیے)",
   "printPng": "PNG تصویر ({dpi} DPI)",
-  "printJpeg": "JPEG تصویر ({dpi} DPI)"
+  "printJpeg": "JPEG تصویر ({dpi} DPI)",
+  "printShare": "شیئر کریں",
+  "printShareAs": "اس طرح شیئر کریں",
+  "printFileReady": "تیار: شیئر کرنے کے لیے دوبارہ ٹیپ کریں",
+  "printShareHint": "واٹس ایپ، ای میل، میسنجر، فیس بک (تصویر) یا اپنے پرنٹر کی ایپ پر بھیجیں۔ کمپیوٹر پر فائل ڈاؤن لوڈ ہو جاتی ہے۔"
 }

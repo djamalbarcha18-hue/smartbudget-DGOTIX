@@ -2284,5 +2284,9 @@
   "printDownloadAs": "Laai af as",
   "printPdf": "PDF-dokument (vektor, om te druk)",
   "printPng": "PNG-prent ({dpi} DPI)",
-  "printJpeg": "JPEG-prent ({dpi} DPI)"
+  "printJpeg": "JPEG-prent ({dpi} DPI)",
+  "printShare": "Deel",
+  "printShareAs": "Deel as",
+  "printFileReady": "Gereed: tik weer om te deel",
+  "printShareHint": "Stuur dit na WhatsApp, e-pos, Messenger, Facebook (prent) of jou drukker se toep. Op 'n rekenaar word die lêer afgelaai."
 }

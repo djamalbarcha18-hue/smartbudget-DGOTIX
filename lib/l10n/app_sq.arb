@@ -2284,5 +2284,9 @@
   "printDownloadAs": "Shkarko si",
   "printPdf": "Dokument PDF (vektorial, për printim)",
   "printPng": "Imazh PNG ({dpi} DPI)",
-  "printJpeg": "Imazh JPEG ({dpi} DPI)"
+  "printJpeg": "Imazh JPEG ({dpi} DPI)",
+  "printShare": "Ndaj",
+  "printShareAs": "Ndaj si",
+  "printFileReady": "Gati: prek përsëri për ta ndarë",
+  "printShareHint": "Dërgoje në WhatsApp, email, Messenger, Facebook (imazh) ose në aplikacionin e printerit. Në kompjuter skedari shkarkohet."
 }

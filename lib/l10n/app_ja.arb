@@ -2284,5 +2284,9 @@
   "printDownloadAs": "形式を選んでダウンロード",
   "printPdf": "PDF 文書（ベクター、印刷向け）",
   "printPng": "PNG 画像（{dpi} DPI）",
-  "printJpeg": "JPEG 画像（{dpi} DPI）"
+  "printJpeg": "JPEG 画像（{dpi} DPI）",
+  "printShare": "共有",
+  "printShareAs": "形式を選んで共有",
+  "printFileReady": "準備完了：もう一度タップして共有",
+  "printShareHint": "WhatsApp、メール、Messenger、Facebook（画像）またはプリンターのアプリに送れます。パソコンではファイルがダウンロードされます。"
 }
