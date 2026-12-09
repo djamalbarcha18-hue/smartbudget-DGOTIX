@@ -2322,5 +2322,6 @@
   "tripPdfPaid": "An biya",
   "tripPdfValue": "A {currency}",
   "tripPdfCount": "Kashe kuɗin da aka rubuta",
-  "tripPdfQr": "Tsara ka bibiyi tafiyarka ta gaba da SmartBudget"
+  "tripPdfQr": "Tsara ka bibiyi tafiyarka ta gaba da SmartBudget",
+  "tripPhotoAdd": "Ƙara hoto"
 }

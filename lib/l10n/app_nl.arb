@@ -2322,5 +2322,6 @@
   "tripPdfPaid": "Betaald",
   "tripPdfValue": "In {currency}",
   "tripPdfCount": "Geregistreerde uitgaven",
-  "tripPdfQr": "Plan en volg je volgende reis met SmartBudget"
+  "tripPdfQr": "Plan en volg je volgende reis met SmartBudget",
+  "tripPhotoAdd": "Foto toevoegen"
 }

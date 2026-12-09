@@ -68,6 +68,7 @@ class TripShareCard extends StatelessWidget {
     required this.percentOnly,
     this.destination,
     this.photo,
+    this.morePhotos = const <Uint8List>[],
     this.showBranding = true,
     this.clear = false,
     this.format = TripCardFormat.story,
@@ -86,6 +87,17 @@ class TripShareCard extends StatelessWidget {
 
   /// The user's picture; else the destination's own picture, if any.
   final Uint8List? photo;
+
+  /// More of the user's pictures (paid plan): with [photo], a collage of up
+  /// to [maxPhotos].
+  final List<Uint8List> morePhotos;
+  static const int maxPhotos = 4;
+
+  /// The user's pictures, in order, at most [maxPhotos].
+  List<Uint8List> get _photos => <Uint8List>[
+        if (photo != null) photo!,
+        if (photo != null) ...morePhotos,
+      ].take(maxPhotos).toList();
 
   /// The logo and QR code (always shown for now; see canRemoveBranding).
   final bool showBranding;
@@ -206,7 +218,7 @@ class TripShareCard extends StatelessWidget {
                 children: <Widget>[
                   if (hasPicture) ...<Widget>[
                     if (photo != null)
-                      Image.memory(photo!, fit: BoxFit.cover)
+                      TripCollage(photos: _photos, gap: 0.8 * u, line: _bg)
                     else
                       Image.asset(asset!,
                           fit: BoxFit.cover,
@@ -680,7 +692,10 @@ class TripShareCard extends StatelessWidget {
         children: <Widget>[
           ColoredBox(color: Color.lerp(_bg, Colors.black, 0.4)!),
           if (photo != null)
-            Image.memory(photo!, fit: BoxFit.cover)
+            TripCollage(
+                photos: _photos,
+                gap: w / 100 * 0.8,
+                line: Color.lerp(_bg, Colors.black, 0.4)!)
           else
             Image.asset(asset!,
                 fit: BoxFit.cover,
@@ -924,3 +939,56 @@ class TripShareCard extends StatelessWidget {
         ],
       );
 }
+
+/// One to four pictures filling their box, split by thin lines in [line]:
+/// two side by side (or one above the other in a tall box), three as one
+/// big and two small, four as a grid. Each picture is cropped to its cell,
+/// never stretched.
+class TripCollage extends StatelessWidget {
+  const TripCollage(
+      {super.key, required this.photos, required this.gap, required this.line});
+
+  final List<Uint8List> photos;
+  final double gap;
+  final Color line;
+
+  Widget _cell(Uint8List bytes) => Image.memory(bytes,
+      fit: BoxFit.cover,
+      width: double.infinity,
+      height: double.infinity,
+      gaplessPlayback: true);
+
+  @override
+  Widget build(BuildContext context) {
+    if (photos.isEmpty) return const SizedBox.shrink();
+    if (photos.length == 1) return _cell(photos.first);
+    return LayoutBuilder(builder: (BuildContext context, BoxConstraints box) {
+      final bool tall = box.maxHeight > box.maxWidth;
+      Widget split(List<Widget> parts, {required bool across, List<int>? flex}) {
+        final List<Widget> kids = <Widget>[];
+        for (int i = 0; i < parts.length; i++) {
+          if (i > 0) {
+            kids.add(across ? SizedBox(width: gap) : SizedBox(height: gap));
+          }
+          kids.add(Expanded(flex: flex?[i] ?? 1, child: parts[i]));
+        }
+        return across ? Row(children: kids) : Column(children: kids);
+      }
+
+      final List<Widget> cells = photos.map(_cell).toList();
+      final Widget grid = switch (cells.length) {
+        2 => split(cells, across: !tall),
+        3 => split(<Widget>[
+            cells[0],
+            split(<Widget>[cells[1], cells[2]], across: tall),
+          ], across: !tall, flex: <int>[3, 2]),
+        _ => split(<Widget>[
+            split(<Widget>[cells[0], cells[1]], across: true),
+            split(<Widget>[cells[2], cells[3]], across: true),
+          ], across: false),
+      };
+      return ColoredBox(color: line, child: grid);
+    });
+  }
+}
+

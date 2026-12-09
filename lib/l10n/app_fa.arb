@@ -2322,5 +2322,6 @@
   "tripPdfPaid": "پرداختی",
   "tripPdfValue": "به {currency}",
   "tripPdfCount": "هزینه‌های ثبت‌شده",
-  "tripPdfQr": "سفر بعدی‌تان را با SmartBudget برنامه‌ریزی و دنبال کنید"
+  "tripPdfQr": "سفر بعدی‌تان را با SmartBudget برنامه‌ریزی و دنبال کنید",
+  "tripPhotoAdd": "افزودن عکس"
 }

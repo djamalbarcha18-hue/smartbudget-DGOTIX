@@ -2322,5 +2322,6 @@
   "tripPdfPaid": "支付",
   "tripPdfValue": "以 {currency} 计",
   "tripPdfCount": "已记录的支出",
-  "tripPdfQr": "用 SmartBudget 规划和追踪你的下一次旅行"
+  "tripPdfQr": "用 SmartBudget 规划和追踪你的下一次旅行",
+  "tripPhotoAdd": "添加照片"
 }

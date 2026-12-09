@@ -2521,5 +2521,6 @@
   "tripPdfPaid": "المدفوع",
   "tripPdfValue": "بـ {currency}",
   "tripPdfCount": "عدد المصاريف المسجلة",
-  "tripPdfQr": "خطّط لرحلتك القادمة وتابعها مع SmartBudget"
+  "tripPdfQr": "خطّط لرحلتك القادمة وتابعها مع SmartBudget",
+  "tripPhotoAdd": "أضف صورة"
 }

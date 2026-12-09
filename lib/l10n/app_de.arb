@@ -2322,5 +2322,6 @@
   "tripPdfPaid": "Bezahlt",
   "tripPdfValue": "In {currency}",
   "tripPdfCount": "Erfasste Ausgaben",
-  "tripPdfQr": "Plane und verfolge deine nächste Reise mit SmartBudget"
+  "tripPdfQr": "Plane und verfolge deine nächste Reise mit SmartBudget",
+  "tripPhotoAdd": "Foto hinzufügen"
 }

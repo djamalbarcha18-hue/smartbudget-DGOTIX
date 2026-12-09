@@ -2322,5 +2322,6 @@
   "tripPdfPaid": "Ödenen",
   "tripPdfValue": "{currency} cinsinden",
   "tripPdfCount": "Kaydedilen harcamalar",
-  "tripPdfQr": "Bir sonraki seyahatini SmartBudget ile planla ve takip et"
+  "tripPdfQr": "Bir sonraki seyahatini SmartBudget ile planla ve takip et",
+  "tripPhotoAdd": "Fotoğraf ekle"
 }

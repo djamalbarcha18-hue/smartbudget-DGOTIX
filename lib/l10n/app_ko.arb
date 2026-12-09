@@ -2322,5 +2322,6 @@
   "tripPdfPaid": "지불액",
   "tripPdfValue": "{currency} 기준",
   "tripPdfCount": "기록된 지출",
-  "tripPdfQr": "다음 여행도 SmartBudget으로 계획하고 관리하세요"
+  "tripPdfQr": "다음 여행도 SmartBudget으로 계획하고 관리하세요",
+  "tripPhotoAdd": "사진 추가"
 }

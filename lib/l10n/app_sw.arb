@@ -2322,5 +2322,6 @@
   "tripPdfPaid": "Kilicholipwa",
   "tripPdfValue": "Kwa {currency}",
   "tripPdfCount": "Matumizi yaliyorekodiwa",
-  "tripPdfQr": "Panga na fuatilia safari yako ijayo kwa SmartBudget"
+  "tripPdfQr": "Panga na fuatilia safari yako ijayo kwa SmartBudget",
+  "tripPhotoAdd": "Ongeza picha"
 }

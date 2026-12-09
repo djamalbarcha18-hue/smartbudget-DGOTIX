@@ -2322,5 +2322,6 @@
   "tripPdfPaid": "भुगतान",
   "tripPdfValue": "{currency} में",
   "tripPdfCount": "दर्ज ख़र्च",
-  "tripPdfQr": "अपनी अगली यात्रा की योजना और ट्रैकिंग SmartBudget के साथ करें"
+  "tripPdfQr": "अपनी अगली यात्रा की योजना और ट्रैकिंग SmartBudget के साथ करें",
+  "tripPhotoAdd": "फ़ोटो जोड़ें"
 }

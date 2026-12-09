@@ -2322,5 +2322,6 @@
   "tripPdfPaid": "Paguar",
   "tripPdfValue": "Në {currency}",
   "tripPdfCount": "Shpenzime të regjistruara",
-  "tripPdfQr": "Planifiko dhe ndiq udhëtimin e ardhshëm me SmartBudget"
+  "tripPdfQr": "Planifiko dhe ndiq udhëtimin e ardhshëm me SmartBudget",
+  "tripPhotoAdd": "Shto një foto"
 }

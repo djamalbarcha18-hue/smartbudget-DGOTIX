@@ -2322,5 +2322,6 @@
   "tripPdfPaid": "Dibayar",
   "tripPdfValue": "Dalam {currency}",
   "tripPdfCount": "Perbelanjaan direkodkan",
-  "tripPdfQr": "Rancang dan ikuti perjalanan seterusnya dengan SmartBudget"
+  "tripPdfQr": "Rancang dan ikuti perjalanan seterusnya dengan SmartBudget",
+  "tripPhotoAdd": "Tambah foto"
 }

@@ -2322,5 +2322,6 @@
   "tripPdfPaid": "支払額",
   "tripPdfValue": "{currency} 換算",
   "tripPdfCount": "記録した支出",
-  "tripPdfQr": "次の旅行も SmartBudget で計画・管理しましょう"
+  "tripPdfQr": "次の旅行も SmartBudget で計画・管理しましょう",
+  "tripPhotoAdd": "写真を追加"
 }

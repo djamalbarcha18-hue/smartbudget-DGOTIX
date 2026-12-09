@@ -2322,5 +2322,6 @@
   "tripPdfPaid": "ادا شدہ",
   "tripPdfValue": "{currency} میں",
   "tripPdfCount": "درج شدہ اخراجات",
-  "tripPdfQr": "اپنے اگلے سفر کی منصوبہ بندی اور نگرانی SmartBudget کے ساتھ کریں"
+  "tripPdfQr": "اپنے اگلے سفر کی منصوبہ بندی اور نگرانی SmartBudget کے ساتھ کریں",
+  "tripPhotoAdd": "تصویر شامل کریں"
 }
