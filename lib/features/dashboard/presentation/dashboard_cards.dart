@@ -105,12 +105,17 @@ class _PulseCard extends StatelessWidget {
           const SizedBox(height: DsSpacing.sm),
           ClipRRect(
             borderRadius: DsRadius.brPill,
-            child: LinearProgressIndicator(
+            child: DsEased(
+              // Fills smoothly to where it stands (once on screen, then from
+              // the last value); the bar always ends on the real figure.
               value: (progress ?? 0).clamp(0.0, 1.0),
-              minHeight: 6,
-              backgroundColor: c.surfaceMuted,
-              valueColor: AlwaysStoppedAnimation<Color>(
+              builder: (_, double v) => LinearProgressIndicator(
+                value: v,
+                minHeight: 6,
+                backgroundColor: c.surfaceMuted,
+                valueColor: AlwaysStoppedAnimation<Color>(
                   progress == null ? Colors.transparent : (progressColor ?? c.brand)),
+              ),
             ),
           ),
         ],
@@ -460,13 +465,18 @@ class HealthDetailsDialog extends ConsumerWidget {
                           const SizedBox(height: 6),
                           ClipRRect(
                             borderRadius: DsRadius.brPill,
-                            child: LinearProgressIndicator(
+                            child: DsEased(
+                              // Fills smoothly to where it stands (once on screen, then from
+                              // the last value); the bar always ends on the real figure.
                               value: p.available
                                   ? (p.score / 100).clamp(0.0, 1.0)
                                   : 0,
-                              minHeight: 6,
-                              backgroundColor: c.surfaceMuted,
-                              valueColor: AlwaysStoppedAnimation<Color>(color),
+                              builder: (_, double v) => LinearProgressIndicator(
+                                value: v,
+                                minHeight: 6,
+                                backgroundColor: c.surfaceMuted,
+                                valueColor: AlwaysStoppedAnimation<Color>(color),
+                              ),
                             ),
                           ),
                           if (!p.available) ...<Widget>[
@@ -769,11 +779,16 @@ class _PlanRow extends StatelessWidget {
                     const SizedBox(height: 6),
                     ClipRRect(
                       borderRadius: DsRadius.brPill,
-                      child: LinearProgressIndicator(
+                      child: DsEased(
+                        // Fills smoothly to where it stands (once on screen, then from
+                        // the last value); the bar always ends on the real figure.
                         value: progress!.clamp(0.0, 1.0),
-                        minHeight: 5,
-                        backgroundColor: c.surfaceMuted,
-                        valueColor: AlwaysStoppedAnimation<Color>(c.brand),
+                        builder: (_, double v) => LinearProgressIndicator(
+                          value: v,
+                          minHeight: 5,
+                          backgroundColor: c.surfaceMuted,
+                          valueColor: AlwaysStoppedAnimation<Color>(c.brand),
+                        ),
                       ),
                     ),
                   ],

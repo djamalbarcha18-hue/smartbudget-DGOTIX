@@ -171,7 +171,7 @@ class _MonthlyBarsChartState extends State<MonthlyBarsChart>
   /// The bars rise from the baseline, month after month, when the chart
   /// first shows and when its figures change; a tap doesn't replay it.
   late final AnimationController _rise = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 900));
+      vsync: this, duration: DsMotion.chart);
   bool _started = false;
 
   static String _figures(List<MonthPoint> p) => p
@@ -273,7 +273,10 @@ class _MonthlyBarsChartState extends State<MonthlyBarsChart>
               },
               child: Stack(
                 children: <Widget>[
-                  CustomPaint(
+                  // Its own layer: while the bars rise only the chart
+                  // repaints, not the card around it.
+                  RepaintBoundary(
+                    child: CustomPaint(
                     size: size,
                     painter: _BarsPainter(
                       risen: _rise,
@@ -292,6 +295,7 @@ class _MonthlyBarsChartState extends State<MonthlyBarsChart>
                       labelStyle: Theme.of(context).textTheme.labelSmall ??
                           const TextStyle(),
                     ),
+                  ),
                   ),
                   if (sel != null)
                     _BarTooltip(
