@@ -32,9 +32,12 @@ class DsButton extends StatelessWidget {
           backgroundColor: c.brand,
           foregroundColor: c.onBrand,
         ),
+      // A hairline edge: on the light theme's pale background the muted
+      // fill alone hardly reads as a button.
       DsButtonVariant.secondary => FilledButton.styleFrom(
           backgroundColor: c.surfaceMuted,
           foregroundColor: c.textPrimary,
+          side: BorderSide(color: c.border),
         ),
       DsButtonVariant.ghost => FilledButton.styleFrom(
           backgroundColor: Colors.transparent,

@@ -28,6 +28,7 @@ import 'package:smartbudget/design_system/components/ds_skeleton.dart';
 import 'package:smartbudget/features/sync/presentation/page_skeleton.dart';
 import 'package:smartbudget/features/subscriptions/presentation/subscriptions_tab.dart';
 import 'package:smartbudget/design_system/notifications/app_notify.dart';
+import 'package:smartbudget/core/text/ltr.dart';
 
 /// "Subscriptions & recurring": subscriptions to be reminded of before they
 /// are charged, and the recurring transactions (salary, rent…). One menu item
@@ -284,9 +285,9 @@ class _RuleCard extends ConsumerWidget {
             child: FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(
-                '${rule.isIncome ? '+' : '−'} '
-                '${rule.variableAmount ? '≈ ' : ''}'
-                '${MoneyFormatter.format(rule.amount)}',
+                ltr('${rule.isIncome ? '+' : '−'} '
+                    '${rule.variableAmount ? '≈ ' : ''}'
+                    '${MoneyFormatter.format(rule.amount)}'),
                 style: t.titleSmall?.copyWith(
                   color: rule.active ? accent : c.textFaint,
                   fontWeight: FontWeight.w700,

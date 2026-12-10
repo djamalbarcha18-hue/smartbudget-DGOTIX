@@ -181,11 +181,19 @@ class SupabaseAuthRepository implements AuthRepository {
 
   AuthUser? _map(sb.User? u) {
     if (u == null || u.email == null) return null;
-    final Object? name = u.userMetadata?['display_name'];
+    // The name the user typed at sign-up, else the one their Google account
+    // carries (Google sign-in fills "full_name" / "name").
+    final String name = <Object?>[
+      u.userMetadata?['display_name'],
+      u.userMetadata?['full_name'],
+      u.userMetadata?['name'],
+    ].whereType<String>().map((String s) => s.trim()).firstWhere(
+        (String s) => s.isNotEmpty,
+        orElse: () => '');
     return AuthUser(
       id: u.id,
       email: u.email!,
-      displayName: name is String ? name : null,
+      displayName: name.isEmpty ? null : name,
       // Set by Google sign-in; absent for email accounts.
       avatarUrl: AuthUser.googleAvatarUrl(
           u.userMetadata?['avatar_url'] ?? u.userMetadata?['picture']),

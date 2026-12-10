@@ -23,6 +23,7 @@ import 'package:smartbudget/features/wallets/presentation/wallet_text.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
 import 'package:smartbudget/features/transactions/presentation/first_entry_buttons.dart';
+import 'package:smartbudget/core/text/ltr.dart';
 
 /// A searchable, filterable list of transactions. When [type] is null it shows
 /// income + expense with filter chips; otherwise it is locked to one kind.
@@ -279,7 +280,7 @@ class TransactionTile extends ConsumerWidget {
               ),
               const SizedBox(width: DsSpacing.sm),
               Text(
-                '$sign ${MoneyFormatter.format(txn.amount)}',
+                ltr('$sign ${MoneyFormatter.format(txn.amount)}'),
                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
                       color: accent,
                       fontWeight: FontWeight.w700,
