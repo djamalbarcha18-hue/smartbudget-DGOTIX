@@ -71,10 +71,10 @@ class DsButton extends StatelessWidget {
     );
 
     // A gentle press (it is a wide target, so it barely shrinks); nothing
-    // when the button is disabled.
-    final Widget button = onPressed == null
-        ? filled
-        : PressScale(scale: 0.97, child: filled);
+    // moves when the button is disabled, and the tree stays the same so the
+    // button keeps its state while a save is under way.
+    final Widget button =
+        PressScale(scale: 0.97, enabled: onPressed != null, child: filled);
 
     return expand ? SizedBox(width: double.infinity, child: button) : button;
   }
