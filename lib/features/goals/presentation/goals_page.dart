@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:smartbudget/design_system/motion/ds_counting_text.dart';
 import 'package:smartbudget/design_system/motion/ds_motion.dart';
 import 'package:smartbudget/core/money/amount_input.dart';
 import 'package:smartbudget/core/money/money.dart';
@@ -207,7 +208,10 @@ class _GoalCard extends ConsumerWidget {
             spacing: DsSpacing.xl,
             runSpacing: DsSpacing.sm,
             children: <Widget>[
-              _Metric(label: l.goalSaved, value: MoneyFormatter.format(goal.saved)),
+              _Metric(
+                  label: l.goalSaved,
+                  value: MoneyFormatter.format(goal.saved),
+                  count: DsCount.money(goal.saved)),
               _Metric(label: l.fieldTarget, value: MoneyFormatter.format(goal.target)),
               _Metric(label: l.goalMonthly, value: MoneyFormatter.format(installment)),
               if (months != null)
@@ -300,9 +304,12 @@ class _GoalCard extends ConsumerWidget {
 }
 
 class _Metric extends StatelessWidget {
-  const _Metric({required this.label, required this.value});
+  const _Metric({required this.label, required this.value, this.count});
   final String label;
   final String value;
+
+  /// Counts the figure up when it changes (display only; ends on [value]).
+  final DsCount? count;
 
   @override
   Widget build(BuildContext context) {
@@ -313,7 +320,12 @@ class _Metric extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         Text(label, style: t.labelSmall?.copyWith(color: c.textFaint)),
-        if (value.isNotEmpty)
+        if (value.isNotEmpty && count != null)
+          DsCountingText(
+              text: value,
+              count: count!,
+              style: t.titleSmall?.copyWith(color: c.textPrimary))
+        else if (value.isNotEmpty)
           Text(value, style: t.titleSmall?.copyWith(color: c.textPrimary)),
       ],
     );

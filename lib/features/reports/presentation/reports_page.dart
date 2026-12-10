@@ -6,6 +6,7 @@ import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/design_system/brand/branded_title.dart';
 import 'package:smartbudget/design_system/components/ds_states.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
+import 'package:smartbudget/design_system/motion/ds_counting_text.dart';
 import 'package:smartbudget/design_system/components/kpi_card.dart';
 import 'package:smartbudget/design_system/components/kpi_grid.dart';
 import 'package:smartbudget/design_system/icons/sb_icons.dart';
@@ -168,10 +169,10 @@ class ReportsPage extends ConsumerWidget {
 
           KpiGrid(
             children: <Widget>[
-              _kpi(l.kpiTotalIncome, hasData ? MoneyFormatter.format(report.summary.income) : null, c.income, Icons.south_west_outlined),
-              _kpi(l.kpiTotalExpenses, hasData ? MoneyFormatter.format(report.summary.expense) : null, c.expense, Icons.north_east_outlined),
-              _kpi(l.kpiNetProfit, hasData ? MoneyFormatter.format(report.summary.net) : null, c.net, null, iconChild: const Icon(SbIcons.moneyBox)),
-              _kpi(l.kpiSavingsRate, hasData ? MoneyFormatter.percent(report.summary.savingsRate) : null, c.saving, null, iconChild: const Icon(SbIcons.moneyBox)),
+              _kpi(l.kpiTotalIncome, hasData ? MoneyFormatter.format(report.summary.income) : null, c.income, Icons.south_west_outlined, count: hasData ? DsCount.money(report.summary.income) : null),
+              _kpi(l.kpiTotalExpenses, hasData ? MoneyFormatter.format(report.summary.expense) : null, c.expense, Icons.north_east_outlined, count: hasData ? DsCount.money(report.summary.expense) : null),
+              _kpi(l.kpiNetProfit, hasData ? MoneyFormatter.format(report.summary.net) : null, c.net, null, iconChild: const Icon(SbIcons.moneyBox), count: hasData ? DsCount.money(report.summary.net) : null),
+              _kpi(l.kpiSavingsRate, hasData ? MoneyFormatter.percent(report.summary.savingsRate) : null, c.saving, null, iconChild: const Icon(SbIcons.moneyBox), count: hasData ? DsCount.percent(report.summary.savingsRate) : null),
             ],
           ),
           const SizedBox(height: DsSpacing.xxl),
@@ -201,9 +202,10 @@ class ReportsPage extends ConsumerWidget {
   }
 
   Widget _kpi(String label, String? value, Color accent, IconData? icon,
-          {Widget? iconChild}) =>
+          {Widget? iconChild, DsCount? count}) =>
       KpiCard(
           label: label,
+          count: count,
           value: value,
           accent: accent,
           icon: icon,

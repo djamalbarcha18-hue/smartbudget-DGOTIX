@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:smartbudget/design_system/motion/ds_counting_text.dart';
 import 'package:smartbudget/design_system/motion/ds_motion.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
 import 'package:smartbudget/design_system/components/ds_skeleton.dart';
@@ -57,10 +58,17 @@ class KpiCard extends StatefulWidget {
     this.caption,
     this.sparkline,
     this.loading = false,
+    this.count,
   });
 
   final String label;
   final String? value;
+
+  /// Makes the figure count from its last value to the new one (from zero
+  /// the first time it shows): e.g. `DsCount.money(summary.income)` with
+  /// `value: MoneyFormatter.format(summary.income)`. Display only — the
+  /// count always ends on [value] exactly.
+  final DsCount? count;
 
   /// The figure is on its way: a shimmering bone of the figure's height
   /// stands in for it (inside a [DsShimmerScope] it sweeps).
@@ -202,7 +210,19 @@ class _KpiCardState extends State<KpiCard> {
               // A new figure (another month, a new entry) comes in softly:
               // the old one fades out first, then the new one rises in, so
               // the two never overlap.
-              child: AnimatedSwitcher(
+              child: widget.count != null && value != null && !masked && !_peeking
+                  ? DsCountingText(
+                      text: value!,
+                      count: widget.count!,
+                      style: DsTypography.mono(
+                        t.headlineMedium ?? const TextStyle(),
+                      ).copyWith(
+                        fontSize: compact ? 22 : 28,
+                        fontWeight: FontWeight.w800,
+                        color: c.textPrimary,
+                      ),
+                    )
+                  : AnimatedSwitcher(
                 duration: DsMotion.of(context, DsMotion.quick * 1.5),
                 transitionBuilder: (Widget child, Animation<double> a) {
                   final Animation<double> second = CurvedAnimation(
