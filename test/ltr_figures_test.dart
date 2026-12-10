@@ -6,7 +6,7 @@ import 'package:smartbudget/design_system/components/trend_icon.dart';
 
 void main() {
   test('a signed figure is kept in one left-to-right piece', () {
-    expect(ltr('−45.6%'), '⁦−45.6%⁩');
+    expect(ltr('−45.6%'), '\u2066−45.6%\u2069');
   });
 
   testWidgets('trend arrows are not mirrored in right-to-left languages',
