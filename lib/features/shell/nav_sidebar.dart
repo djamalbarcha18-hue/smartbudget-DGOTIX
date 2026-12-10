@@ -10,8 +10,10 @@ import 'package:smartbudget/design_system/components/ds_badge.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
 import 'package:smartbudget/design_system/components/glass_panel.dart';
+import 'package:smartbudget/design_system/components/press_scale.dart';
+import 'package:smartbudget/design_system/motion/ds_active.dart';
+import 'package:smartbudget/design_system/motion/ds_motion.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
-import 'package:smartbudget/design_system/tokens/ds_glass.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/features/billing/presentation/plan_brand_lockup.dart';
@@ -296,7 +298,6 @@ class _NavItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DsColors c = context.dsColors;
-    final DsGlass g = context.dsGlass;
     // Icons carry the logo blue, except the income / expense arrows which use
     // their universal colors; inactive icons are a touch softer.
     final Color base = switch (destination.section) {
@@ -306,27 +307,17 @@ class _NavItem extends StatelessWidget {
     };
     final Color fg = selected ? base : base.withValues(alpha: 0.75);
 
-    // Active item: a soft teal glass pill with an accent edge and glow.
-    final BoxDecoration? active = selected
-        ? BoxDecoration(
-            borderRadius: DsRadius.brMd,
-            gradient: LinearGradient(
-              begin: AlignmentDirectional.centerStart,
-              end: AlignmentDirectional.centerEnd,
-              colors: <Color>[
-                c.brand.withValues(alpha: 0.24),
-                c.brand.withValues(alpha: 0.06),
-              ],
-            ),
-            border: Border.all(color: c.brand.withValues(alpha: 0.38)),
-            boxShadow: <BoxShadow>[BoxShadow(color: g.glow, blurRadius: 16)],
-          )
-        : null;
-
+    // Active item: the app's "soft glow" (translucent blue, fine edge,
+    // still glow). It fades in on the new item as the old one lets go.
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 2),
-      child: DecoratedBox(
-        decoration: active ?? const BoxDecoration(),
+      child: PressScale(
+        scale: 0.97,
+        child: AnimatedContainer(
+          duration: DsMotion.of(context, DsMotion.quick),
+          curve: DsMotion.ease,
+          decoration: DsActive.decoration(context,
+              selected: selected, radius: DsRadius.brMd),
         child: Material(
           color: Colors.transparent,
           borderRadius: DsRadius.brMd,
@@ -373,6 +364,7 @@ class _NavItem extends StatelessWidget {
             ),
           ),
         ),
+      ),
       ),
     );
   }

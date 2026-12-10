@@ -17,6 +17,7 @@ import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/design_system/components/currency_flag.dart';
 import 'package:smartbudget/design_system/components/glass_panel.dart';
 import 'package:smartbudget/design_system/components/press_scale.dart';
+import 'package:smartbudget/design_system/motion/ds_motion.dart';
 import 'package:smartbudget/design_system/tokens/ds_breakpoints.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
@@ -668,18 +669,36 @@ class _MonthCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: selected ? colors.brand : colors.surfaceMuted,
-      borderRadius: DsRadius.brMd,
-      child: InkWell(
-        borderRadius: DsRadius.brMd,
-        onTap: onTap,
-        child: Center(
-          child: Text(
-            label,
-            style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: selected ? colors.onBrand : null,
-                fontWeight: selected ? FontWeight.w700 : null),
+    // The chosen month takes the brand blue smoothly, and the cell gives
+    // a small press as it is tapped.
+    final Duration d = DsMotion.of(context, DsMotion.quick);
+    return PressScale(
+      scale: 0.95,
+      child: AnimatedContainer(
+        duration: d,
+        curve: DsMotion.ease,
+        decoration: BoxDecoration(
+          color: selected ? colors.brand : colors.surfaceMuted,
+          borderRadius: DsRadius.brMd,
+        ),
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            borderRadius: DsRadius.brMd,
+            onTap: onTap,
+            child: Center(
+              child: AnimatedDefaultTextStyle(
+                duration: d,
+                curve: DsMotion.ease,
+                style: (Theme.of(context).textTheme.labelLarge ??
+                        const TextStyle())
+                    .copyWith(
+                        color: selected ? colors.onBrand : colors.textPrimary,
+                        fontWeight:
+                            selected ? FontWeight.w700 : FontWeight.w500),
+                child: Text(label),
+              ),
+            ),
           ),
         ),
       ),
