@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:smartbudget/design_system/components/press_scale.dart';
+import 'package:smartbudget/design_system/motion/ds_active.dart';
 
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_glass.dart';
@@ -33,11 +34,23 @@ enum _AccountAction { signOut }
 /// account (fixed title + masked e-mail) and sign out. Settings live in the
 /// side menu, so they are not repeated here. Everything shown comes from the current session:
 /// opening it asks the backend for nothing.
-class AccountMenuButton extends ConsumerWidget {
+class AccountMenuButton extends ConsumerStatefulWidget {
   const AccountMenuButton({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<AccountMenuButton> createState() => _AccountMenuButtonState();
+}
+
+class _AccountMenuButtonState extends ConsumerState<AccountMenuButton> {
+  /// The account panel is open: the avatar keeps the soft glow.
+  bool _open = false;
+
+  void _set(bool open) {
+    if (mounted && _open != open) setState(() => _open = open);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context);
     final AuthUser? user = ref.watch(authControllerProvider).user;
     // As wide as it reads well, never wider than a small phone allows.
@@ -62,7 +75,10 @@ class AccountMenuButton extends ConsumerWidget {
       elevation: 0,
       shape: const RoundedRectangleBorder(borderRadius: DsRadius.brLg),
       clipBehavior: Clip.none,
+      onOpened: () => _set(true),
+      onCanceled: () => _set(false),
       onSelected: (_AccountAction a) {
+        _set(false);
         // The same sign-out as before.
         if (a == _AccountAction.signOut) {
           ref.read(authControllerProvider.notifier).signOut();
@@ -72,7 +88,11 @@ class AccountMenuButton extends ConsumerWidget {
         _AccountPanel(user: user),
       ],
       child: PressScale(
-          child: UserAvatar(name: user?.name, imageUrl: user?.avatarUrl)),
+          child: DsActiveRing(
+              active: _open,
+              radius: const BorderRadius.all(Radius.circular(999)),
+              child:
+                  UserAvatar(name: user?.name, imageUrl: user?.avatarUrl))),
     );
   }
 }
