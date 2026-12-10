@@ -229,12 +229,18 @@ class _TripCard extends ConsumerWidget {
                     await TripEditorSheet.show(context, existing: trip);
                   } else if (v == 'delete') {
                     await _confirmDelete(context, ref, l);
+                  } else if (v == 'stillTravelling') {
+                    await ref.read(tripActionsProvider).undoReturn(trip);
                   }
                 },
                 itemBuilder: (_) => <PopupMenuEntry<String>>[
                   PopupMenuItem<String>(
                       value: 'summary', child: Text(l.tripViewSummary)),
                   PopupMenuItem<String>(value: 'edit', child: Text(l.edit)),
+                  if (TripMath.canUndoReturn(trip, now))
+                    PopupMenuItem<String>(
+                        value: 'stillTravelling',
+                        child: Text(l.tripStillTravelling)),
                   PopupMenuItem<String>(value: 'delete', child: Text(l.delete)),
                 ],
               ),
@@ -288,9 +294,46 @@ class _TripCard extends ConsumerWidget {
               onPressed: go,
             ),
           ],
+          // Back home before midnight (or before the planned last day):
+          // the trip moves to "after the return" right away.
+          if (status == TripStatus.active) ...<Widget>[
+            const SizedBox(height: DsSpacing.xs),
+            DsButton(
+              label: l.tripImBack,
+              icon: Icons.flight_land_rounded,
+              variant: DsButtonVariant.ghost,
+              expand: true,
+              onPressed: () => _confirmBack(context, ref, l),
+            ),
+          ],
         ],
       ),
     );
+  }
+
+  Future<void> _confirmBack(
+      BuildContext context, WidgetRef ref, AppLocalizations l) async {
+    final bool? ok = await showDialog<bool>(
+      context: context,
+      builder: (BuildContext ctx) => AlertDialog(
+        title: Text(l.tripImBackTitle),
+        content: Text(l.tripImBackBody),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(l.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(l.tripImBack),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    await ref.read(tripActionsProvider).markReturned(trip);
+    // Straight to the summary: the moment to see it and share the story.
+    if (context.mounted) await context.push('/trips/${trip.id}');
   }
 
   Future<void> _confirmDelete(
