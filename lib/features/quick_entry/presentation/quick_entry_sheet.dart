@@ -15,6 +15,8 @@ import 'package:smartbudget/features/quick_entry/domain/bank_message.dart';
 import 'package:smartbudget/features/quick_entry/domain/quick_entry_parser.dart';
 import 'package:smartbudget/features/quick_entry/presentation/shared_text_listener.dart';
 import 'package:smartbudget/features/quick_entry/presentation/voice_input_button.dart';
+import 'package:smartbudget/features/receipts/application/receipt_scan_controller.dart';
+import 'package:smartbudget/features/receipts/presentation/receipt_scan_button.dart';
 import 'package:smartbudget/features/transactions/application/custom_categories_controller.dart';
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
 import 'package:smartbudget/features/transactions/domain/categories.dart';
@@ -288,6 +290,19 @@ class _QuickEntrySheetState extends ConsumerState<QuickEntrySheet> {
                 ),
               ),
               const SizedBox(height: DsSpacing.md),
+              // The third quick way in, next to typing and the voice: a
+              // receipt photo. Same scan as on the Transactions page (on a
+              // free plan the receipt is read on the device and the review
+              // offers Pro); the sheet closes once the expense sheet does.
+              if (ref.watch(receiptScanEnabledProvider)) ...<Widget>[
+                ReceiptScanButton(
+                  expand: true,
+                  onFinished: () {
+                    if (mounted) Navigator.of(context).maybePop();
+                  },
+                ),
+                const SizedBox(height: DsSpacing.md),
+              ],
               if (_listening) const VoiceListeningLine(),
               if (_bank)
                 Padding(

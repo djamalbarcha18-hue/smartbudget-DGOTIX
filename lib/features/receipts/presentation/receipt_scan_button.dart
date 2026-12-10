@@ -26,7 +26,14 @@ import 'package:smartbudget/design_system/notifications/app_notify.dart';
 /// "Scan receipt" action: capture → reading (with its stages on the button) →
 /// the checked invoice → prefilled Add-expense sheet.
 class ReceiptScanButton extends ConsumerStatefulWidget {
-  const ReceiptScanButton({super.key});
+  const ReceiptScanButton({super.key, this.expand = false, this.onFinished});
+
+  /// Full width (e.g. inside the Quick entry sheet).
+  final bool expand;
+
+  /// Called once the scanned expense sheet has closed (saved or not), so a
+  /// sheet that opened the scan can close itself behind it.
+  final VoidCallback? onFinished;
 
   @override
   ConsumerState<ReceiptScanButton> createState() => _ReceiptScanButtonState();
@@ -49,6 +56,7 @@ class _ReceiptScanButtonState extends ConsumerState<ReceiptScanButton> {
       label: _busy ? busyLabel : l.scanReceipt,
       icon: Icons.document_scanner_outlined,
       variant: DsButtonVariant.secondary,
+      expand: widget.expand,
       onPressed: _busy ? null : _start,
     );
   }
@@ -148,6 +156,7 @@ class _ReceiptScanButtonState extends ConsumerState<ReceiptScanButton> {
             notes: InvoiceNotes.of(accepted),
           ),
         );
+        widget.onFinished?.call();
         return;
       }
 
@@ -168,6 +177,7 @@ class _ReceiptScanButtonState extends ConsumerState<ReceiptScanButton> {
         type: TransactionType.expense,
         prefill: draft,
       );
+      widget.onFinished?.call();
     } on ReceiptScanException catch (e) {
       if (e.code == ReceiptScanError.cancelled) return;
       // A quota wall is upgrade-only (never "use your own key").
