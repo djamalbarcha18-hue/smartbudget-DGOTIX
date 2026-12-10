@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:smartbudget/design_system/components/ds_badge.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/components/press_scale.dart';
+import 'package:smartbudget/design_system/motion/ds_active.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/features/analytics/application/alerts_controller.dart';
@@ -79,6 +80,9 @@ class _NotificationsBellState extends ConsumerState<NotificationsBell>
       parent: _anim, curve: Curves.easeOutCubic, reverseCurve: Curves.easeIn);
   OverlayEntry? _entry;
 
+  /// The panel is open (and not on its way out): the bell keeps the glow.
+  bool _shown = false;
+
   @override
   void dispose() {
     _entry?.remove();
@@ -104,11 +108,12 @@ class _NotificationsBellState extends ConsumerState<NotificationsBell>
     _entry = OverlayEntry(builder: (_) => _overlay());
     Overlay.of(context).insert(_entry!);
     _anim.forward(from: 0);
-    setState(() {});
+    setState(() => _shown = true);
   }
 
   Future<void> _close() async {
     if (_entry == null) return;
+    if (mounted) setState(() => _shown = false);
     try {
       await _anim.reverse();
     } catch (_) {
@@ -222,7 +227,9 @@ class _NotificationsBellState extends ConsumerState<NotificationsBell>
           behavior: HitTestBehavior.opaque,
           onTap: _toggle,
           child: PressScale(
-           child: Padding(
+           child: DsActiveRing(
+            active: _shown,
+            child: Padding(
             padding: EdgeInsets.all(widget.inset),
             child: Stack(
               clipBehavior: Clip.none,
@@ -259,6 +266,7 @@ class _NotificationsBellState extends ConsumerState<NotificationsBell>
                   ),
                 ),
               ],
+            ),
             ),
            ),
           ),

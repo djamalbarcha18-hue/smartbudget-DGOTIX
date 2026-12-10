@@ -52,3 +52,52 @@ abstract final class DsActive {
     );
   }
 }
+
+/// A top-bar button whose window (panel, sheet, menu) is open: it takes the
+/// soft glow — a light blue tint and a fine blue ring drawn over it, and a
+/// still blue glow around it — and lets go when the window closes. Both
+/// ways fade on the shared timing; nothing moves with "reduce motion" on.
+///
+/// The ring is a foreground layer, so buttons that paint their own fill
+/// (the period and currency chips) need no change inside.
+class DsActiveRing extends StatelessWidget {
+  const DsActiveRing({
+    super.key,
+    required this.active,
+    required this.child,
+    this.radius = const BorderRadius.all(Radius.circular(12)),
+  });
+
+  final bool active;
+  final BorderRadius radius;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final DsColors c = context.dsColors;
+    final DsGlass g = context.dsGlass;
+    final bool still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    return AnimatedContainer(
+      duration: still ? Duration.zero : const Duration(milliseconds: 220),
+      curve: Curves.easeOutCubic,
+      decoration: BoxDecoration(
+        borderRadius: radius,
+        boxShadow: <BoxShadow>[
+          BoxShadow(
+            color: active ? g.glow : g.glow.withValues(alpha: 0),
+            blurRadius: 14,
+          ),
+        ],
+      ),
+      foregroundDecoration: BoxDecoration(
+        borderRadius: radius,
+        color: c.brand.withValues(alpha: active ? 0.14 : 0),
+        border: Border.all(
+          color: c.brand.withValues(alpha: active ? 0.55 : 0),
+          width: 1.2,
+        ),
+      ),
+      child: child,
+    );
+  }
+}

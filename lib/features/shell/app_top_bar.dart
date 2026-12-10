@@ -17,6 +17,7 @@ import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/design_system/components/currency_flag.dart';
 import 'package:smartbudget/design_system/components/glass_panel.dart';
 import 'package:smartbudget/design_system/components/press_scale.dart';
+import 'package:smartbudget/design_system/motion/ds_active.dart';
 import 'package:smartbudget/design_system/motion/ds_motion.dart';
 import 'package:smartbudget/design_system/tokens/ds_breakpoints.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
@@ -279,16 +280,7 @@ class AppTopBar extends StatelessWidget {
                 anchor: GuideAnchor.currencyChip,
                 child: Padding(padding: inset, child: _CurrencyChip()),
               ),
-              PressScale(
-                child: Builder(
-                  builder: (BuildContext b) => IconButton(
-                    // The search grows out of this button.
-                    onPressed: () => AppSearchDialog.show(context, from: b),
-                    tooltip: AppLocalizations.of(context).searchHint,
-                    icon: Icon(Icons.search_rounded, color: c.brand),
-                  ),
-                ),
-              ),
+              const _SearchButton(),
               // Only when a PIN is set; otherwise no empty slot in the row.
               if (lock) const _LockNowButton(),
               const NotificationsBell(inset: _phoneInset),
@@ -297,6 +289,62 @@ class AppTopBar extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+/// Holds whether a top-bar menu is open, so its button can keep the soft
+/// glow until the menu closes.
+class _MenuGlow extends StatefulWidget {
+  const _MenuGlow({required this.builder});
+  final Widget Function(bool open, ValueChanged<bool> set) builder;
+
+  @override
+  State<_MenuGlow> createState() => _MenuGlowState();
+}
+
+class _MenuGlowState extends State<_MenuGlow> {
+  bool _open = false;
+
+  void _set(bool open) {
+    if (mounted && _open != open) setState(() => _open = open);
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.builder(_open, _set);
+}
+
+/// The phone's search button. The search grows out of it, and the button
+/// keeps the soft glow while the search is open.
+class _SearchButton extends StatefulWidget {
+  const _SearchButton();
+
+  @override
+  State<_SearchButton> createState() => _SearchButtonState();
+}
+
+class _SearchButtonState extends State<_SearchButton> {
+  bool _open = false;
+
+  Future<void> _search(BuildContext from) async {
+    setState(() => _open = true);
+    await AppSearchDialog.show(context, from: from);
+    if (mounted) setState(() => _open = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return PressScale(
+      child: DsActiveRing(
+        active: _open,
+        child: Builder(
+          builder: (BuildContext b) => IconButton(
+            onPressed: () => _search(b),
+            tooltip: AppLocalizations.of(context).searchHint,
+            icon: Icon(Icons.search_rounded, color: context.dsColors.brand),
+          ),
+        ),
+      ),
     );
   }
 }
@@ -475,23 +523,34 @@ class _MonthChip extends ConsumerWidget {
     final int month = ref.watch(selectedMonthProvider);
     final int value = (month >= 1 && month <= 12) ? month : AppClock.now().month;
 
-    return Material(
+    // The chip keeps the soft glow while its menu is open.
+    return _MenuGlow(
+      builder: (bool open, ValueChanged<bool> set) => Material(
       type: MaterialType.transparency,
       child: PopupMenuButton<int>(
+      onOpened: () => set(true),
+      onCanceled: () => set(false),
       tooltip: names[value - 1],
       borderRadius: DsRadius.brMd,
       offset: const Offset(0, 48),
       color: c.bgElevated,
-      onSelected: (int v) =>
-          ref.read(selectedMonthProvider.notifier).state = v,
+      onSelected: (int v) {
+        set(false);
+        ref.read(selectedMonthProvider.notifier).state = v;
+      },
       itemBuilder: (BuildContext context) => <PopupMenuEntry<int>>[
         for (int m = 1; m <= 12; m++)
           PopupMenuItem<int>(value: m, child: Text(names[m - 1])),
       ],
-      child: _ChipBox(
+      child: DsActiveRing(
+        active: open,
+        radius: DsRadius.brMd,
+        child: _ChipBox(
           icon: Icons.event_note_outlined,
           label: names[value - 1],
           order: value),
+        ),
+      ),
       ),
     );
   }
@@ -509,21 +568,32 @@ class _YearChip extends ConsumerWidget {
     final List<int> years = ref.watch(selectableYearsProvider);
     final int value = year;
 
-    return Material(
+    // The chip keeps the soft glow while its menu is open.
+    return _MenuGlow(
+      builder: (bool open, ValueChanged<bool> set) => Material(
       type: MaterialType.transparency,
       child: PopupMenuButton<int>(
+      onOpened: () => set(true),
+      onCanceled: () => set(false),
       tooltip: '$value',
       borderRadius: DsRadius.brMd,
       offset: const Offset(0, 48),
       color: c.bgElevated,
-      onSelected: (int v) =>
-          ref.read(selectedYearProvider.notifier).state = v,
+      onSelected: (int v) {
+        set(false);
+        ref.read(selectedYearProvider.notifier).state = v;
+      },
       itemBuilder: (BuildContext context) => <PopupMenuEntry<int>>[
         for (final int y in years)
           PopupMenuItem<int>(value: y, child: Text('$y')),
       ],
-      child: _ChipBox(
+      child: DsActiveRing(
+        active: open,
+        radius: DsRadius.brMd,
+        child: _ChipBox(
           icon: Icons.calendar_today_outlined, label: '$value', order: value),
+        ),
+      ),
       ),
     );
   }
@@ -531,33 +601,51 @@ class _YearChip extends ConsumerWidget {
 
 /// Phone: the month and year in one chip ("Oct 2026"); a tap opens one
 /// picker for both, so the bar fits without sliding sideways.
-class _PeriodChip extends ConsumerWidget {
+class _PeriodChip extends ConsumerStatefulWidget {
   const _PeriodChip();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_PeriodChip> createState() => _PeriodChipState();
+}
+
+class _PeriodChipState extends ConsumerState<_PeriodChip> {
+  /// The period picker is open: the chip keeps the soft glow until it closes.
+  bool _open = false;
+
+  Future<void> _pick() async {
+    setState(() => _open = true);
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: context.dsColors.bgElevated,
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      builder: (BuildContext ctx) => const _PeriodPicker(),
+    );
+    if (mounted) setState(() => _open = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final AppLang lang = appLangOf(context);
     final int month = ref.watch(selectedMonthProvider);
     final int year = ref.watch(selectedYearProvider);
     final int m = (month >= 1 && month <= 12) ? month : AppClock.now().month;
     return PressScale(
-      child: Material(
-      type: MaterialType.transparency,
-      child: InkWell(
-      borderRadius: DsRadius.brMd,
-      onTap: () => showModalBottomSheet<void>(
-        context: context,
-        backgroundColor: context.dsColors.bgElevated,
-        shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
-        builder: (BuildContext ctx) => const _PeriodPicker(),
-      ),
-      child: _ChipBox(
-        icon: Icons.event_note_outlined,
-        label: '${MonthNames.full(lang: lang)[m - 1]} $year',
-        order: year * 12 + m,
-      ),
-      ),
+      child: DsActiveRing(
+        active: _open,
+        radius: DsRadius.brMd,
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            borderRadius: DsRadius.brMd,
+            onTap: _pick,
+            child: _ChipBox(
+              icon: Icons.event_note_outlined,
+              label: '${MonthNames.full(lang: lang)[m - 1]} $year',
+              order: year * 12 + m,
+            ),
+          ),
+        ),
       ),
     );
   }
