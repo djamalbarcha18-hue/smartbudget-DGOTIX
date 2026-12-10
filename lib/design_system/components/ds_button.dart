@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:smartbudget/design_system/components/press_scale.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 
@@ -53,7 +54,7 @@ class DsButton extends StatelessWidget {
       ),
     );
 
-    final Widget button = FilledButton(
+    final Widget filled = FilledButton(
       onPressed: onPressed,
       style: style,
       child: Row(
@@ -68,6 +69,12 @@ class DsButton extends StatelessWidget {
         ],
       ),
     );
+
+    // A gentle press (it is a wide target, so it barely shrinks); nothing
+    // moves when the button is disabled, and the tree stays the same so the
+    // button keeps its state while a save is under way.
+    final Widget button =
+        PressScale(scale: 0.97, enabled: onPressed != null, child: filled);
 
     return expand ? SizedBox(width: double.infinity, child: button) : button;
   }
