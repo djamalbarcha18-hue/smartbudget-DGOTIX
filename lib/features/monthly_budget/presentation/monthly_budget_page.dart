@@ -7,6 +7,7 @@ import 'package:smartbudget/core/money/money_formatter.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/design_system/components/currency_suffix.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
+import 'package:smartbudget/design_system/motion/ds_counting_text.dart';
 import 'package:smartbudget/design_system/components/kpi_card.dart';
 import 'package:smartbudget/design_system/components/kpi_grid.dart';
 import 'package:smartbudget/design_system/components/latin_digits_formatter.dart';
@@ -59,10 +60,10 @@ class MonthlyBudgetPage extends ConsumerWidget {
           DsShimmerScope(
             child: KpiGrid(
               children: <Widget>[
-                _kpi(l.kpiTotalIncome, hasData ? MoneyFormatter.format(summary.income) : null, c.income, Icons.south_west_outlined, loading: waiting),
-                _kpi(l.kpiTotalExpenses, hasData ? MoneyFormatter.format(summary.expense) : null, c.expense, Icons.north_east_outlined, loading: waiting),
-                _kpi(l.kpiNetProfit, hasData ? MoneyFormatter.format(summary.net) : null, c.net, null, iconChild: const Icon(SbIcons.moneyBox), loading: waiting),
-                _kpi(l.kpiSavingsRate, hasData ? MoneyFormatter.percent(summary.savingsRate) : null, c.saving, null, iconChild: const Icon(SbIcons.moneyBox), loading: waiting),
+                _kpi(l.kpiTotalIncome, hasData ? MoneyFormatter.format(summary.income) : null, c.income, Icons.south_west_outlined, loading: waiting, count: hasData ? DsCount.money(summary.income) : null),
+                _kpi(l.kpiTotalExpenses, hasData ? MoneyFormatter.format(summary.expense) : null, c.expense, Icons.north_east_outlined, loading: waiting, count: hasData ? DsCount.money(summary.expense) : null),
+                _kpi(l.kpiNetProfit, hasData ? MoneyFormatter.format(summary.net) : null, c.net, null, iconChild: const Icon(SbIcons.moneyBox), loading: waiting, count: hasData ? DsCount.money(summary.net) : null),
+                _kpi(l.kpiSavingsRate, hasData ? MoneyFormatter.percent(summary.savingsRate) : null, c.saving, null, iconChild: const Icon(SbIcons.moneyBox), loading: waiting, count: hasData ? DsCount.percent(summary.savingsRate) : null),
               ],
             ),
           ),
@@ -104,9 +105,10 @@ class MonthlyBudgetPage extends ConsumerWidget {
   }
 
   Widget _kpi(String label, String? value, Color accent, IconData? icon,
-          {Widget? iconChild, bool loading = false}) =>
+          {Widget? iconChild, bool loading = false, DsCount? count}) =>
       KpiCard(
           label: label,
+          count: count,
           value: value,
           accent: accent,
           icon: icon,

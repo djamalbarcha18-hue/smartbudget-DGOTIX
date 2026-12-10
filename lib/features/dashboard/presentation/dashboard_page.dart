@@ -18,6 +18,7 @@ import 'package:smartbudget/design_system/components/monthly_bars_chart.dart';
 import 'package:smartbudget/design_system/icons/sb_icons.dart';
 import 'package:smartbudget/design_system/components/ds_section_header.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
+import 'package:smartbudget/design_system/motion/ds_counting_text.dart';
 import 'package:smartbudget/design_system/components/kpi_card.dart';
 import 'package:smartbudget/design_system/components/kpi_grid.dart';
 import 'package:smartbudget/design_system/tokens/ds_breakpoints.dart';
@@ -112,6 +113,7 @@ class DashboardPage extends ConsumerWidget {
       KpiCard(
         label: l.kpiTotalIncome,
         value: hasData ? MoneyFormatter.format(summary.income) : null,
+        count: hasData ? DsCount.money(summary.income) : null,
         icon: Icons.south_west_outlined,
         accent: c.income,
         delta: hasData
@@ -123,6 +125,7 @@ class DashboardPage extends ConsumerWidget {
       KpiCard(
         label: l.kpiTotalExpenses,
         value: hasData ? MoneyFormatter.format(summary.expense) : null,
+        count: hasData ? DsCount.money(summary.expense) : null,
         icon: Icons.north_east_outlined,
         accent: c.expense,
         delta: hasData
@@ -134,6 +137,7 @@ class DashboardPage extends ConsumerWidget {
       KpiCard(
         label: l.kpiNetProfit,
         value: hasData ? MoneyFormatter.format(summary.net) : null,
+        count: hasData ? DsCount.money(summary.net) : null,
         iconChild: const Icon(SbIcons.moneyBox),
         delta: hasData
             ? _pctDelta(context, netChange, positiveWhenUp: true)
@@ -144,6 +148,7 @@ class DashboardPage extends ConsumerWidget {
       KpiCard(
         label: l.kpiSavingsRate,
         value: hasData ? MoneyFormatter.percent(summary.savingsRate) : null,
+        count: hasData ? DsCount.percent(summary.savingsRate) : null,
         iconChild: const Icon(SbIcons.moneyBox),
         delta: hasData
             ? _pointsDelta(

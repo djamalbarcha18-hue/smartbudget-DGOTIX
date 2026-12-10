@@ -10,6 +10,7 @@ import 'package:smartbudget/design_system/components/ds_badge.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/components/ds_skeleton.dart';
 import 'package:smartbudget/design_system/components/ds_states.dart';
+import 'package:smartbudget/design_system/motion/ds_counting_text.dart';
 import 'package:smartbudget/design_system/components/kpi_card.dart';
 import 'package:smartbudget/design_system/components/kpi_grid.dart';
 import 'package:smartbudget/design_system/tokens/ds_breakpoints.dart';
@@ -106,18 +107,21 @@ class DebtsPage extends ConsumerWidget {
                 KpiCard(
                   label: l.debtOwedToMe,
                   value: MoneyFormatter.format(summary.owedToMe),
+                  count: DsCount.money(summary.owedToMe),
                   icon: Icons.call_received_rounded,
                   accent: c.income,
                 ),
                 KpiCard(
                   label: l.debtOwedByMe,
                   value: MoneyFormatter.format(summary.owedByMe),
+                  count: DsCount.money(summary.owedByMe),
                   icon: Icons.call_made_rounded,
                   accent: c.expense,
                 ),
                 KpiCard(
                   label: l.debtNet,
                   value: MoneyFormatter.format(summary.net),
+                  count: DsCount.money(summary.net),
                   icon: Icons.balance_rounded,
                   accent: c.net,
                 ),
