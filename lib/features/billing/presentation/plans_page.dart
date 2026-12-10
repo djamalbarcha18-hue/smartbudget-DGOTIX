@@ -26,7 +26,6 @@ import 'package:smartbudget/features/billing/domain/user_subscription.dart';
 import 'package:smartbudget/features/billing/domain/payment_links.dart';
 import 'package:smartbudget/features/billing/presentation/checkout_flow.dart';
 import 'package:smartbudget/features/billing/presentation/plan_labels.dart';
-import 'package:smartbudget/features/sync/domain/sync_scope.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
@@ -577,16 +576,15 @@ class _PlanCard extends StatelessWidget {
           if (_limit(Feature.cloudOcr) > 0)
             l.planFeatOcrMonthly(_limit(Feature.cloudOcr)),
           l.planFeatOnDeviceOcr,
-          l.planFeatSyncFree(SyncScope.freeMonths),
+          l.planFeatSyncAll,
         ];
       case Plan.pro:
         // The strongest reasons first: currencies and the parallel rate,
-        // sync, AI and cloud scans, full reports, no limits.
+        // AI and cloud scans, full reports, no limits.
         return <String>[
           l.planFeatEverythingIn(l.planFree),
           l.planFeatMultiCurrency,
           l.planFeatParallel,
-          l.planFeatSyncAll,
           l.planFeatAiMonthly(_limit(Feature.dgotixAi)),
           l.planFeatOcrMonthly(_limit(Feature.cloudOcr)),
           l.planFeatAdvancedReports,

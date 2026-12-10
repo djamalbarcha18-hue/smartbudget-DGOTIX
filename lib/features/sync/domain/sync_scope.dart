@@ -1,5 +1,10 @@
 /// What a sync round covers.
 ///
+/// Note (Dec 2026): full sync is now free on every plan
+/// (Feature.cloudSyncFull, minTier free), so every signed-in account uses
+/// [SyncScope.full]. The limited free scope below is kept, unused, in case a
+/// limit is ever needed again.
+///
 /// PRO syncs everything. FREE syncs the basics — transactions, budgets and
 /// custom categories — for the last [freeMonths] months, so a person can use
 /// the app on a phone and a computer and see the same recent data on both.
