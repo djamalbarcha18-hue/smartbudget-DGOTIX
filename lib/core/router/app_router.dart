@@ -37,6 +37,7 @@ import 'package:smartbudget/features/seasons/presentation/seasons_page.dart';
 import 'package:smartbudget/features/trips/presentation/trip_summary_page.dart';
 import 'package:smartbudget/features/trips/presentation/trips_page.dart';
 import 'package:smartbudget/core/env/app_env.dart';
+import 'package:smartbudget/core/router/ds_page.dart';
 import 'package:smartbudget/features/settings/presentation/settings_page.dart';
 import 'package:smartbudget/features/shell/app_shell.dart';
 import 'package:smartbudget/features/shell/nav_destinations.dart';
@@ -124,63 +125,63 @@ GoRouter buildRouter(Ref ref) {
           GoRoute(
             path: '/dashboard',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(child: DashboardPage()),
+                const DsPage<void>(child: DashboardPage()),
           ),
           GoRoute(
             path: '/transactions',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(child: TransactionsPage()),
+                const DsPage<void>(child: TransactionsPage()),
           ),
           GoRoute(
             path: '/income',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(child: IncomePage()),
+                const DsPage<void>(child: IncomePage()),
           ),
           GoRoute(
             path: '/expenses',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(child: ExpensesPage()),
+                const DsPage<void>(child: ExpensesPage()),
           ),
           GoRoute(
             path: '/recurring',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(child: RecurringPage()),
+                const DsPage<void>(child: RecurringPage()),
           ),
           GoRoute(
             path: '/budget',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(child: MonthlyBudgetPage()),
+                const DsPage<void>(child: MonthlyBudgetPage()),
           ),
           GoRoute(
             path: '/goals',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(child: GoalsPage()),
+                const DsPage<void>(child: GoalsPage()),
           ),
           GoRoute(
             path: '/wallets',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(child: WalletsPage()),
+                const DsPage<void>(child: WalletsPage()),
           ),
           GoRoute(
             path: '/challenges',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(child: ChallengesPage()),
+                const DsPage<void>(child: ChallengesPage()),
           ),
           GoRoute(
             path: '/seasons',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(child: SeasonsPage()),
+                const DsPage<void>(child: SeasonsPage()),
           ),
           if (AppEnv.smartTrip) ...<RouteBase>[
             GoRoute(
               path: '/trips',
               pageBuilder: (BuildContext context, GoRouterState state) =>
-                  const NoTransitionPage<void>(child: TripsPage()),
+                  const DsPage<void>(child: TripsPage()),
             ),
             GoRoute(
               path: '/trips/:id',
               pageBuilder: (BuildContext context, GoRouterState state) =>
-                  NoTransitionPage<void>(
+                  DsPage<void>(
                       child: TripSummaryPage(
                           tripId: state.pathParameters['id'] ?? '')),
             ),
@@ -188,49 +189,49 @@ GoRouter buildRouter(Ref ref) {
           GoRoute(
             path: '/daret',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(child: DaretPage()),
+                const DsPage<void>(child: DaretPage()),
           ),
           GoRoute(
             // The funding plan is part of Financial goals now.
             path: '/portfolio',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(child: GoalsPage()),
+                const DsPage<void>(child: GoalsPage()),
           ),
           GoRoute(
             path: '/debts',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(child: DebtsPage()),
+                const DsPage<void>(child: DebtsPage()),
           ),
           GoRoute(
             path: '/health',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(child: FinancialHealthPage()),
+                const DsPage<void>(child: FinancialHealthPage()),
           ),
           GoRoute(
             path: '/metals',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(child: MetalsPage()),
+                const DsPage<void>(child: MetalsPage()),
           ),
           GoRoute(
             path: '/crypto',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(child: CryptoWalletPage()),
+                const DsPage<void>(child: CryptoWalletPage()),
           ),
           GoRoute(
             path: '/import',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(child: StatementImportPage()),
+                const DsPage<void>(child: StatementImportPage()),
           ),
           GoRoute(
             path: '/exchange-rates',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(child: ExchangeRatesPage()),
+                const DsPage<void>(child: ExchangeRatesPage()),
           ),
           GoRoute(
             path: '/calculator',
             // Loaded only when opened (a separate part of the web app).
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(child: _DeferredCalculator()),
+                const DsPage<void>(child: _DeferredCalculator()),
           ),
           // DGOTIX Digital Store: not launched (AppEnv.digitalStore), never in
           // the Google Play build; its code loads only when it is opened.
@@ -238,25 +239,25 @@ GoRouter buildRouter(Ref ref) {
             GoRoute(
               path: '/store',
               pageBuilder: (BuildContext context, GoRouterState state) =>
-                  const NoTransitionPage<void>(
+                  const DsPage<void>(
                       child: _DeferredStore(_StoreRoute.home)),
             ),
             GoRoute(
               path: '/store/prints',
               pageBuilder: (BuildContext context, GoRouterState state) =>
-                  const NoTransitionPage<void>(
+                  const DsPage<void>(
                       child: _DeferredStore(_StoreRoute.prints)),
             ),
             GoRoute(
               path: '/store/savings-jars',
               pageBuilder: (BuildContext context, GoRouterState state) =>
-                  const NoTransitionPage<void>(
+                  const DsPage<void>(
                       child: _DeferredStore(_StoreRoute.jarCards)),
             ),
             GoRoute(
               path: '/store/savings-jars/:id',
               pageBuilder: (BuildContext context, GoRouterState state) =>
-                  NoTransitionPage<void>(
+                  DsPage<void>(
                       child: _DeferredStore(_StoreRoute.jarStudio,
                           id: state.pathParameters['id'] ?? 'new')),
             ),
@@ -264,62 +265,62 @@ GoRouter buildRouter(Ref ref) {
           GoRoute(
             path: '/zakat',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(child: ZakatScreen()),
+                const DsPage<void>(child: ZakatScreen()),
           ),
           GoRoute(
             path: '/sadaqah',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(child: SadaqahPage()),
+                const DsPage<void>(child: SadaqahPage()),
           ),
           GoRoute(
             path: '/reports',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(child: ReportsPage()),
+                const DsPage<void>(child: ReportsPage()),
           ),
           GoRoute(
             path: '/markets',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(child: MarketsPage()),
+                const DsPage<void>(child: MarketsPage()),
           ),
           GoRoute(
             path: '/assistant',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(child: AssistantPage()),
+                const DsPage<void>(child: AssistantPage()),
           ),
           GoRoute(
             path: '/plans',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(child: PlansPage()),
+                const DsPage<void>(child: PlansPage()),
           ),
           GoRoute(
             path: '/guide',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(
+                const DsPage<void>(
                     child: OnboardingVisitMarker(
                         step: OnboardingStepId.guide, child: GuidePage())),
           ),
           GoRoute(
             path: '/settings',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(
+                const DsPage<void>(
                     child: OnboardingVisitMarker(
                         step: OnboardingStepId.settings, child: SettingsPage())),
           ),
           GoRoute(
             path: '/support',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(child: SupportPage()),
+                const DsPage<void>(child: SupportPage()),
           ),
           GoRoute(
             path: '/legal/privacy',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(
+                const DsPage<void>(
                     child: LegalPage(doc: LegalDoc.privacy)),
           ),
           GoRoute(
             path: '/legal/terms',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const NoTransitionPage<void>(
+                const DsPage<void>(
                     child: LegalPage(doc: LegalDoc.terms)),
           ),
           ..._placeholderRoutes(),
@@ -370,7 +371,7 @@ Iterable<GoRoute> _placeholderRoutes() {
           path: d.route,
           pageBuilder: (BuildContext context, GoRouterState state) {
             final AppLocalizations l = AppLocalizations.of(context);
-            return NoTransitionPage<void>(
+            return DsPage<void>(
               child: PlaceholderPage(title: d.label(l), message: l.comingSoon),
             );
           },

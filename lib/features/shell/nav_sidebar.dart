@@ -249,7 +249,8 @@ class _FoldState extends ConsumerState<_Fold> {
                   ),
                   AnimatedRotation(
                     turns: _open ? 0.5 : 0,
-                    duration: const Duration(milliseconds: 200),
+                    duration: DsMotion.of(context, DsMotion.panel),
+                    curve: DsMotion.ease,
                     child: Icon(Icons.expand_more_rounded,
                         size: 20, color: c.textFaint),
                   ),
@@ -259,8 +260,8 @@ class _FoldState extends ConsumerState<_Fold> {
           ),
         ),
         AnimatedSize(
-          duration: const Duration(milliseconds: 220),
-          curve: Curves.easeOutCubic,
+          duration: DsMotion.of(context, DsMotion.panel),
+          curve: DsMotion.ease,
           alignment: AlignmentDirectional.topStart,
           child: _open
               ? Padding(
