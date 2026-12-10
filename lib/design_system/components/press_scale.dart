@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+import 'package:smartbudget/design_system/motion/ds_motion.dart';
+
 /// Shrinks [child] a little while a finger (or the mouse) is held on it and
 /// lets it spring back on release: the "it heard me" feel of a tap.
 ///
@@ -35,7 +37,7 @@ class _PressScaleState extends State<PressScale> {
       child: AnimatedScale(
         scale: _down && !still ? widget.scale : 1,
         // Quick in, a soft spring out.
-        duration: Duration(milliseconds: _down ? 90 : 220),
+        duration: _down ? DsMotion.press ~/ 2 : DsMotion.quick,
         curve: _down ? Curves.easeOut : Curves.easeOutBack,
         child: widget.child,
       ),
