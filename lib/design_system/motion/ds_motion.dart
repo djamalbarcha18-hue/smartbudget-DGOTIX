@@ -4,14 +4,37 @@ import 'package:flutter/widgets.dart';
 /// where they are (from nothing the first time they show) and then stay;
 /// nothing loops. With "reduce motion" on in the device's settings they
 /// simply appear.
+///
+/// The one place for timing in the app: every animation picks one of these
+/// durations and [ease], so a button, a menu and a page all move with the
+/// same feel.
 abstract final class DsMotion {
-  /// A value changing (a figure, a tab).
+  /// A finger on a button or an icon (press feedback).
+  static const Duration press = Duration(milliseconds: 170);
+
+  /// A value changing (a figure, a tab); also an item becoming the active
+  /// one (the glow and tint moving to it).
   static const Duration quick = Duration(milliseconds: 220);
+
+  /// A card, a menu or a panel opening or closing.
+  static const Duration panel = Duration(milliseconds: 260);
+
+  /// One page giving way to another.
+  static const Duration page = Duration(milliseconds: 300);
+
+  /// A money figure counting from its old value to its new one.
+  static const Duration count = Duration(milliseconds: 650);
 
   /// A ring or a bar drawing itself.
   static const Duration draw = Duration(milliseconds: 650);
 
+  /// A chart moving to new data (another month, a filter).
+  static const Duration chart = Duration(milliseconds: 750);
+
   static const Curve ease = Curves.easeOutCubic;
+
+  /// Leaving: things already on screen go quickly, without overshoot.
+  static const Curve exit = Curves.easeInCubic;
 
   /// True when the user asked the device for less motion.
   static bool reduced(BuildContext context) =>
