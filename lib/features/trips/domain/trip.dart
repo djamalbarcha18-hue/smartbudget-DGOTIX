@@ -34,6 +34,8 @@ class Trip {
     this.localCurrency,
     this.localRate,
     this.rateBase,
+    this.returnedOn,
+    this.plannedEnd,
   });
 
   final String id;
@@ -86,6 +88,14 @@ class Trip {
   final double? localRate;
   final String? rateBase;
 
+  /// The day the user said "I'm back" (the trip moves to "after the
+  /// return" at once, not at midnight after [end]). Null: the dates decide.
+  final DateTime? returnedOn;
+
+  /// The last day first planned, kept when an early return moved [end]
+  /// back to [returnedOn], so "I'm still travelling" can restore it.
+  final DateTime? plannedEnd;
+
   /// [localRate] when it was given against [base], else null.
   double? rateFor(String base) =>
       rateBase == base && (localRate ?? 0) > 0 ? localRate : null;
@@ -96,13 +106,17 @@ class Trip {
     DateTime? sharedAt,
     double? localRate,
     String? rateBase,
+    DateTime? end,
+    DateTime? returnedOn,
+    DateTime? plannedEnd,
+    bool clearReturn = false,
   }) =>
       Trip(
         id: id,
         name: name,
         destination: destination,
         start: start,
-        end: end,
+        end: end ?? this.end,
         plannedBudget: plannedBudget,
         createdAt: createdAt,
         goalId: clearGoal ? null : goalId ?? this.goalId,
@@ -117,6 +131,8 @@ class Trip {
         localCurrency: localCurrency,
         localRate: localRate ?? this.localRate,
         rateBase: rateBase ?? this.rateBase,
+        returnedOn: clearReturn ? null : returnedOn ?? this.returnedOn,
+        plannedEnd: clearReturn ? null : plannedEnd ?? this.plannedEnd,
       );
 
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -144,6 +160,8 @@ class Trip {
         if (localCurrency != null) 'local': localCurrency,
         if (localRate != null) 'localRate': localRate,
         if (rateBase != null) 'rateBase': rateBase,
+        if (returnedOn != null) 'returnedOn': _ymd(returnedOn!),
+        if (plannedEnd != null) 'plannedEnd': _ymd(plannedEnd!),
       };
 
   factory Trip.fromJson(Map<String, dynamic> j) {
@@ -179,6 +197,8 @@ class Trip {
       localCurrency: j['local'] as String?,
       localRate: (j['localRate'] as num?)?.toDouble(),
       rateBase: j['rateBase'] as String?,
+      returnedOn: j['returnedOn'] == null ? null : _parseDay(j['returnedOn']),
+      plannedEnd: j['plannedEnd'] == null ? null : _parseDay(j['plannedEnd']),
     );
   }
 
@@ -201,8 +221,32 @@ abstract final class TripMath {
     final DateTime today = _day(now);
     if (today.isBefore(t.start)) return TripStatus.upcoming;
     if (today.isAfter(t.end)) return TripStatus.ended;
+    // Back home: "after the return" from the moment the user said so,
+    // even on the last day.
+    if (t.returnedOn != null) return TripStatus.ended;
     return TripStatus.active;
   }
+
+  /// The day for "I'm back": today, the trip's last day becomes today if
+  /// the return is early (the first planned last day is kept to undo).
+  /// Only while the trip is under way.
+  static Trip markReturned(Trip t, DateTime now) {
+    final DateTime today = _day(now);
+    final bool early = today.isBefore(t.end);
+    return t.copyWith(
+      returnedOn: today,
+      end: early ? today : null,
+      plannedEnd: early ? t.end : null,
+    );
+  }
+
+  /// "I'm still travelling": back to the dates first planned.
+  static Trip undoReturn(Trip t) =>
+      t.copyWith(end: t.plannedEnd, clearReturn: true);
+
+  /// "I'm still travelling" makes sense only until the planned last day.
+  static bool canUndoReturn(Trip t, DateTime now) =>
+      t.returnedOn != null && !_day(now).isAfter(t.plannedEnd ?? t.end);
 
   /// Days until it starts (0 on the first day).
   static int daysUntil(Trip t, DateTime now) =>

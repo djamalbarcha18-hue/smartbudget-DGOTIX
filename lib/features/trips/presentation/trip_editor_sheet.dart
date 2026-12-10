@@ -187,6 +187,14 @@ class _TripEditorSheetState extends ConsumerState<TripEditorSheet> {
             rateBase: _local == widget.existing?.localCurrency
                 ? widget.existing?.rateBase
                 : null,
+            // "I'm back" stays as long as the last day is left as it was;
+            // new dates are the user's word on when the trip ends.
+            returnedOn: _end == widget.existing?.end
+                ? widget.existing?.returnedOn
+                : null,
+            plannedEnd: _end == widget.existing?.end
+                ? widget.existing?.plannedEnd
+                : null,
           ));
       if (mounted) Navigator.of(context).pop();
     } finally {

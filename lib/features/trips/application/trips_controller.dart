@@ -98,6 +98,17 @@ class TripActions {
     }
   }
 
+  /// "I'm back": the trip moves to "after the return" now (an early return
+  /// also brings its last day forward to today). Local only.
+  Future<Trip> markReturned(Trip t) async {
+    final Trip back = TripMath.markReturned(t, AppClock.now());
+    await _store.upsert(back);
+    return back;
+  }
+
+  /// "I'm still travelling": undoes [markReturned].
+  Future<void> undoReturn(Trip t) => _store.upsert(TripMath.undoReturn(t));
+
   /// Deletes the trip; its expenses stay, no longer tagged with it.
   Future<void> delete(Trip t) async {
     final List<Transaction> txns =
