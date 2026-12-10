@@ -1027,6 +1027,7 @@
   "authConfirmPassword": "Confirmer le nouveau mot de passe",
   "authResetPassword": "Réinitialiser le mot de passe",
   "authResendCode": "Renvoyer le code",
+  "authHaveCode": "J'ai déjà un code",
   "authResendIn": "Renvoyer dans {seconds} s",
   "authChangeEmail": "Utiliser un autre e-mail",
   "authPasswordUpdated": "Votre mot de passe a été mis à jour. Vous êtes connecté.",

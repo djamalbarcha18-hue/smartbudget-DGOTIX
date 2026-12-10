@@ -1027,6 +1027,7 @@
   "authConfirmPassword": "Sahkan kata laluan baharu",
   "authResetPassword": "Set semula kata laluan",
   "authResendCode": "Hantar semula kod",
+  "authHaveCode": "Saya sudah ada kod",
   "authResendIn": "Hantar semula dalam {seconds}s",
   "authChangeEmail": "Guna e-mel lain",
   "authPasswordUpdated": "Kata laluan anda telah dikemas kini. Anda telah log masuk.",

@@ -1027,6 +1027,7 @@
   "authConfirmPassword": "新しいパスワード（確認）",
   "authResetPassword": "パスワードをリセット",
   "authResendCode": "コードを再送信",
+  "authHaveCode": "コードを持っています",
   "authResendIn": "{seconds} 秒後に再送信",
   "authChangeEmail": "別のメールアドレスを使う",
   "authPasswordUpdated": "パスワードを更新しました。ログインしています。",

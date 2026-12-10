@@ -1205,6 +1205,8 @@
   "authConfirmPassword": "Confirm new password",
   "authResetPassword": "Reset password",
   "authResendCode": "Resend code",
+  "authHaveCode": "I already have a code",
+  "@authHaveCode": {"description": "Forgot-password screen: skip to the code step when a code was already emailed."},
   "authResendIn": "Resend in {seconds}s",
   "@authResendIn": {"placeholders": {"seconds": {"type": "int"}}},
   "authChangeEmail": "Use a different email",

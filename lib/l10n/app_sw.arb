@@ -1027,6 +1027,7 @@
   "authConfirmPassword": "Thibitisha nenosiri jipya",
   "authResetPassword": "Weka upya nenosiri",
   "authResendCode": "Tuma msimbo tena",
+  "authHaveCode": "Tayari nina msimbo",
   "authResendIn": "Tuma tena baada ya sekunde {seconds}",
   "authChangeEmail": "Tumia barua pepe nyingine",
   "authPasswordUpdated": "Nenosiri lako limesasishwa. Umeingia.",

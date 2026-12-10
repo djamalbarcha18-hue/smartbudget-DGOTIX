@@ -1027,6 +1027,7 @@
   "authConfirmPassword": "Yeni şifreyi onayla",
   "authResetPassword": "Şifreyi sıfırla",
   "authResendCode": "Kodu yeniden gönder",
+  "authHaveCode": "Zaten bir kodum var",
   "authResendIn": "{seconds} sn sonra yeniden gönder",
   "authChangeEmail": "Farklı bir e-posta kullan",
   "authPasswordUpdated": "Şifren güncellendi. Giriş yaptın.",
