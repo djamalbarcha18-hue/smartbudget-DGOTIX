@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:smartbudget/design_system/motion/ds_motion.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/design_system/brand/branded_title.dart';
@@ -290,13 +291,18 @@ class _CategoryCard extends StatelessWidget {
                     const SizedBox(height: 5),
                     ClipRRect(
                       borderRadius: BorderRadius.circular(999),
-                      child: LinearProgressIndicator(
+                      child: DsEased(
+                        // Fills smoothly to where it stands (once on screen, then from
+                        // the last value); the bar always ends on the real figure.
                         value: max == 0
                             ? 0
                             : (t.amount.minorUnits / max).clamp(0.02, 1.0),
-                        minHeight: 7,
-                        backgroundColor: c.surfaceMuted,
-                        valueColor: AlwaysStoppedAnimation<Color>(color),
+                        builder: (_, double v) => LinearProgressIndicator(
+                          value: v,
+                          minHeight: 7,
+                          backgroundColor: c.surfaceMuted,
+                          valueColor: AlwaysStoppedAnimation<Color>(color),
+                        ),
                       ),
                     ),
                   ],

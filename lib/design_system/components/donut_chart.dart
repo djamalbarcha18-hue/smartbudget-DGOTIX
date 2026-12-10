@@ -203,7 +203,9 @@ class _DonutChartState extends State<DonutChart>
         child: SizedBox(
           width: widget.size,
           height: widget.size,
-          child: CustomPaint(
+          // Its own layer: while the ring draws only the ring repaints.
+          child: RepaintBoundary(
+            child: CustomPaint(
             painter: _DonutPainter(
               segments: segs,
               thickness: widget.thickness,
@@ -224,6 +226,7 @@ class _DonutChartState extends State<DonutChart>
                           child: center),
                     ),
                   ),
+            ),
           ),
         ),
       ),

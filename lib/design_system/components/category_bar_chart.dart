@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:smartbudget/design_system/components/donut_chart.dart';
+import 'package:smartbudget/design_system/motion/ds_motion.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 
@@ -70,8 +71,6 @@ class _CategoryBarChartState extends State<CategoryBarChart> {
     final int pct = widget.total <= 0
         ? 0
         : (seg.value / widget.total * 100).round();
-    final Color barColor =
-        seg.color.withValues(alpha: dimmed ? 0.30 : 1.0);
     final Color nameColor = dimmed ? c.textMuted : c.textPrimary;
 
     return MouseRegion(
@@ -136,14 +135,24 @@ class _CategoryBarChartState extends State<CategoryBarChart> {
                               borderRadius: BorderRadius.circular(999),
                             ),
                           ),
-                          AnimatedContainer(
-                            duration: const Duration(milliseconds: 220),
-                            curve: Curves.easeOut,
-                            width: w * fill,
-                            height: 8,
-                            decoration: BoxDecoration(
-                              color: barColor,
-                              borderRadius: BorderRadius.circular(999),
+                          // The bar grows from the start edge the first
+                          // time it is on screen and moves to new figures
+                          // after that; a row that steps back simply fades.
+                          AnimatedOpacity(
+                            opacity: dimmed ? 0.30 : 1.0,
+                            duration: DsMotion.of(ctx, DsMotion.quick),
+                            curve: DsMotion.ease,
+                            child: DsEased(
+                              value: fill,
+                              duration: DsMotion.chart,
+                              builder: (_, double v) => Container(
+                                width: w * v,
+                                height: 8,
+                                decoration: BoxDecoration(
+                                  color: seg.color,
+                                  borderRadius: BorderRadius.circular(999),
+                                ),
+                              ),
                             ),
                           ),
                         ],

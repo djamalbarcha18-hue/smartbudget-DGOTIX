@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:smartbudget/design_system/motion/ds_motion.dart';
 import 'package:smartbudget/core/settings/islamic_features.dart';
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
@@ -203,11 +204,16 @@ class _PlanCard extends ConsumerWidget {
 
     Widget bar(double value, Color color) => ClipRRect(
           borderRadius: BorderRadius.circular(999),
-          child: LinearProgressIndicator(
+          child: DsEased(
+            // Fills smoothly to where it stands (once on screen, then from
+            // the last value); the bar always ends on the real figure.
             value: value.clamp(0.0, 1.0),
-            minHeight: 9,
-            backgroundColor: c.surfaceMuted,
-            valueColor: AlwaysStoppedAnimation<Color>(color),
+            builder: (_, double v) => LinearProgressIndicator(
+              value: v,
+              minHeight: 9,
+              backgroundColor: c.surfaceMuted,
+              valueColor: AlwaysStoppedAnimation<Color>(color),
+            ),
           ),
         );
 
