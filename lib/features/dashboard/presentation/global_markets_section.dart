@@ -19,6 +19,7 @@ import 'package:smartbudget/features/markets/presentation/sparkline.dart';
 import 'package:smartbudget/features/metals/domain/metals_valuation.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
+import 'package:smartbudget/core/text/ltr.dart';
 
 /// One global-market indicator tile (label + value + change/sub), data-backed.
 class _Indicator {
@@ -237,7 +238,7 @@ class _MarketTile extends StatelessWidget {
                 Text('  ·  ',
                     style: t.labelSmall?.copyWith(color: c.textFaint)),
               if (pct != null)
-                Text('${pct >= 0 ? '+' : ''}${pct.toStringAsFixed(2)}%',
+                Text(ltr('${pct >= 0 ? '+' : ''}${pct.toStringAsFixed(2)}%'),
                     style: t.labelSmall?.copyWith(color: changeColor)),
             ],
           ),

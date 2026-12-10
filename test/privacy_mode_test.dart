@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:smartbudget/core/text/ltr.dart';
 import 'package:smartbudget/design_system/components/kpi_card.dart';
 import 'package:smartbudget/design_system/components/money_privacy.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
@@ -84,7 +85,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text(r'$1,250.00'), findsOneWidget);
-      expect(find.text('+12%'), findsOneWidget);
+      expect(find.text(ltr('+12%')), findsOneWidget);
       // No eye on a card with nothing to hide.
       expect(find.byIcon(Icons.visibility_outlined), findsNWidgets(2));
 
@@ -92,7 +93,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(r'$1,250.00'), findsNothing);
       expect(find.text(r'$480.00'), findsNothing);
-      expect(find.text('+12%'), findsNothing);
+      expect(find.text(ltr('+12%')), findsNothing);
       expect(find.text(MoneyPrivacy.mask), findsNWidgets(2));
       expect(find.text('—'), findsOneWidget);
 

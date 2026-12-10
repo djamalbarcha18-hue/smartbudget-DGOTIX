@@ -8,6 +8,8 @@ import 'package:smartbudget/design_system/components/money_privacy.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/design_system/tokens/ds_typography.dart';
+import 'package:smartbudget/core/text/ltr.dart';
+import 'package:smartbudget/design_system/components/trend_icon.dart';
 
 /// Direction of a period-over-period change on a KPI (drives the arrow only).
 enum KpiTrend { up, down, flat }
@@ -441,11 +443,13 @@ class _TrendPill extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           if (icon != null) ...<Widget>[
-            Icon(icon, size: 13, color: color),
+            TrendIcon(icon, size: 13, color: color),
             const SizedBox(width: 3),
           ],
           Text(
-            delta.label,
+            // A change ("−7.2%") reads left to right in every language; the
+            // "no comparison" words keep the language's own direction.
+            delta.comparable ? ltr(delta.label) : delta.label,
             style: Theme.of(context)
                 .textTheme
                 .labelSmall

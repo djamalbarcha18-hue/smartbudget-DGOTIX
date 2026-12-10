@@ -56,6 +56,7 @@ import 'package:smartbudget/features/sync/presentation/page_skeleton.dart';
 import 'package:smartbudget/features/subscriptions/presentation/subscription_due.dart';
 import 'package:smartbudget/features/smart_guide/domain/smart_guide.dart';
 import 'package:smartbudget/features/smart_guide/presentation/smart_guide_target.dart';
+import 'package:smartbudget/core/text/ltr.dart';
 
 /// Live dashboard: KPIs and breakdowns computed from the user's transactions
 /// via [FinanceCalculator] (the SmartBudget rules). With no data, tiles show a
@@ -67,7 +68,11 @@ class DashboardPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l = AppLocalizations.of(context);
     final DsColors c = context.dsColors;
-    final String? name = ref.watch(authControllerProvider).user?.name;
+    // A real name only (typed at sign-up or from Google): never the part of
+    // the email before "@", which reads like a username. No name: the
+    // greeting stands alone.
+    final String? name =
+        ref.watch(authControllerProvider).user?.displayName;
     final DashboardScope scope = ref.watch(dashboardScopeProvider);
     final FinanceSummary summary = ref.watch(scopedSummaryProvider);
     final bool hasData = summary.count > 0;
@@ -472,12 +477,14 @@ class _Header extends ConsumerWidget {
         label: l.addIncome,
         icon: Icons.south_west_rounded,
         variant: DsButtonVariant.secondary,
+        expand: isMobile,
         onPressed: () => TransactionEditorSheet.show(context,
             type: TransactionType.income, initialDate: entryDate()),
       ),
       DsButton(
         label: l.addExpense,
         icon: Icons.north_east_rounded,
+        expand: isMobile,
         onPressed: () => TransactionEditorSheet.show(context,
             type: TransactionType.expense, initialDate: entryDate()),
       ),
@@ -548,11 +555,25 @@ class _Header extends ConsumerWidget {
         children: <Widget>[
           titleBlock,
           const SizedBox(height: DsSpacing.md),
+          // Period switch and quick entry on one line; "add income" and
+          // "add expense" under them, side by side and exactly the same
+          // width in every language (a long label wraps inside its button).
           Wrap(
             spacing: DsSpacing.sm,
             runSpacing: DsSpacing.sm,
             crossAxisAlignment: WrapCrossAlignment.center,
-            children: actions,
+            children: actions.sublist(0, 2),
+          ),
+          const SizedBox(height: DsSpacing.sm),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Expanded(child: actions[2]),
+                const SizedBox(width: DsSpacing.sm),
+                Expanded(child: actions[3]),
+              ],
+            ),
           ),
         ],
       );
@@ -867,7 +888,7 @@ class _TableRow extends StatelessWidget {
             cell(
               4,
               Text(
-                '${txn.isIncome ? '+' : '−'} ${MoneyFormatter.format(txn.amount)}',
+                ltr('${txn.isIncome ? '+' : '−'} ${MoneyFormatter.format(txn.amount)}'),
                 style: DsTypography.mono(t.titleSmall ?? const TextStyle())
                     .copyWith(color: tone, fontWeight: FontWeight.w700),
               ),

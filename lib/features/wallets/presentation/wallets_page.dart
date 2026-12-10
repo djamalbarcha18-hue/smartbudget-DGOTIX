@@ -24,6 +24,7 @@ import 'package:smartbudget/core/l10n/app_lang_context.dart';
 import 'package:smartbudget/design_system/components/ds_skeleton.dart';
 import 'package:smartbudget/features/sync/application/data_loading.dart';
 import 'package:smartbudget/features/sync/presentation/page_skeleton.dart';
+import 'package:smartbudget/core/text/ltr.dart';
 
 String _ymd(DateTime d) =>
     '\u2066${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}\u2069';
@@ -533,7 +534,7 @@ class _WalletDetails extends ConsumerWidget {
                             ),
                           ),
                           Text(
-                            '${x.isIncome ? '+' : '−'}${MoneyFormatter.format(x.amount)}',
+                            ltr('${x.isIncome ? '+' : '−'}${MoneyFormatter.format(x.amount)}'),
                             style: t.titleSmall?.copyWith(
                                 fontWeight: FontWeight.w700,
                                 color: x.isIncome ? c.income : c.expense),

@@ -19,6 +19,7 @@ import 'package:smartbudget/features/billing/application/feature_gate_provider.d
 import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
 import 'package:smartbudget/features/billing/presentation/upgrade_prompt.dart';
 import 'package:smartbudget/features/transactions/presentation/first_entry_buttons.dart';
+import 'package:smartbudget/design_system/components/trend_icon.dart';
 
 class FinancialHealthPage extends ConsumerWidget {
   const FinancialHealthPage({super.key});
@@ -285,7 +286,7 @@ class _TrendChip extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Icon(d.$2, size: 15, color: d.$3),
+        TrendIcon(d.$2, size: 15, color: d.$3),
         const SizedBox(width: 4),
         Text('${l.healthTrend}: ${d.$1}',
             style: Theme.of(context).textTheme.labelSmall?.copyWith(color: d.$3)),

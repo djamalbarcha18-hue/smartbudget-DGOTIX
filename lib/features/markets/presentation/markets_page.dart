@@ -28,6 +28,7 @@ import 'package:smartbudget/features/billing/presentation/upgrade_prompt.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
 import 'package:smartbudget/design_system/components/ds_skeleton.dart';
 import 'package:smartbudget/features/sync/presentation/page_skeleton.dart';
+import 'package:smartbudget/core/text/ltr.dart';
 
 /// "Exchange Rates & Markets" — official + parallel FIAT markets and a crypto
 /// section. Every number is fetched live from a keyless public source; when a
@@ -772,7 +773,7 @@ class _ChangeStat extends StatelessWidget {
         : (pct! >= 0 ? c.income : c.expense);
     final String text = pct == null
         ? '—'
-        : '${pct! >= 0 ? '+' : ''}${pct!.toStringAsFixed(2)}%';
+        : ltr('${pct! >= 0 ? '+' : ''}${pct!.toStringAsFixed(2)}%');
     return _Stat(label: label, value: text, color: color);
   }
 }

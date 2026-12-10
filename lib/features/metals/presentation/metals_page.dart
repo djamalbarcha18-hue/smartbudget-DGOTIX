@@ -33,6 +33,7 @@ import 'package:smartbudget/features/metals/presentation/metal_text.dart';
 import 'package:smartbudget/features/sync/application/data_loading.dart';
 import 'package:smartbudget/features/sync/presentation/page_skeleton.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/components/trend_icon.dart';
 
 /// Gold, silver, platinum and palladium kept as savings: each piece or bar, what it is
 /// worth at today's price, and the price per gram used.
@@ -703,7 +704,7 @@ class _PricesCard extends ConsumerWidget {
                     const SizedBox(height: 2),
                     Row(
                       children: <Widget>[
-                        Icon(
+                        TrendIcon(
                             a.above
                                 ? Icons.trending_up_rounded
                                 : Icons.trending_down_rounded,
