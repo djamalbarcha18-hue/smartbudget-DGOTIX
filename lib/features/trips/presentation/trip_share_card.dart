@@ -275,7 +275,7 @@ class TripShareCard extends StatelessWidget {
                   ConstrainedBox(
                     constraints: BoxConstraints(
                         maxHeight:
-                            h * (format == TripCardFormat.post ? 0.42 : 0.4)),
+                            h * (format == TripCardFormat.post ? 0.42 : 0.44)),
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       alignment: Alignment.bottomCenter,
@@ -325,9 +325,8 @@ class TripShareCard extends StatelessWidget {
     String money(Money m) => _money(m);
     String pct(double share) => _pct(context, (share * 100).round());
 
-    // Largest items, the rest together as "Other".
-    final int keep = compact ? 3 : (r.hasBudget ? 3 : 5);
-    final List<TripItemShare> cats = _grouped(keep);
+    // The essentials in a fixed order, the rest together as "Other".
+    final List<TripItemShare> cats = _grouped();
 
     final Widget headline;
     if (!percentOnly) {
@@ -366,7 +365,8 @@ class TripShareCard extends StatelessWidget {
     final List<Widget> rows = <Widget>[
       for (int i = 0; i < cats.length; i++)
         Padding(
-          padding: EdgeInsetsDirectional.only(top: 1.6 * u),
+          // Up to seven lines: tighter beside a picture.
+          padding: EdgeInsetsDirectional.only(top: (compact ? 1.1 : 1.6) * u),
           child: Row(
             children: <Widget>[
               Container(
@@ -407,7 +407,7 @@ class TripShareCard extends StatelessWidget {
         children: <Widget>[
           headline,
           SizedBox(height: 3 * u),
-          _segments(cats, u, keep),
+          _segments(cats, u),
           SizedBox(height: 0.6 * u),
           // One aligned list, name at the start and value at the end, with
           // or without a picture.
@@ -502,27 +502,40 @@ class TripShareCard extends StatelessWidget {
           ? '؜$value%'
           : '$value%';
 
-  /// The [keep] largest named items, the rest together as "Other", so the
-  /// lines always add up to the total.
-  List<TripItemShare> _grouped(int keep) {
+  /// What anyone planning a trip asks about first, always in this order so
+  /// cards compare at a glance: flights, stay (or the agency package), food,
+  /// transport, activities, shopping & gifts. Shown only when spent on.
+  static const List<TripItem> essentials = <TripItem>[
+    TripItem.flights,
+    TripItem.stay,
+    TripItem.package,
+    TripItem.food,
+    TripItem.transport,
+    TripItem.activities,
+    TripItem.gifts,
+  ];
+
+  /// The [essentials] spent on, in their fixed order, then everything else
+  /// together as "Other", so the lines always add up to the total.
+  List<TripItemShare> _grouped() {
     final TripReport r = report;
-    if (r.categories.length <= keep + 1) return r.categories;
-    final List<TripItemShare> named = r.categories
-        .where((TripItemShare c) => c.item != TripItem.other)
-        .take(keep)
-        .toList();
+    final List<TripItemShare> shown = <TripItemShare>[
+      for (final TripItem item in essentials)
+        ...r.categories.where(
+            (TripItemShare c) => c.item == item && c.amount.minorUnits > 0),
+    ];
     final List<TripItemShare> rest =
-        r.categories.where((TripItemShare c) => !named.contains(c)).toList();
+        r.categories.where((TripItemShare c) => !shown.contains(c)).toList();
+    final int restMinor =
+        rest.fold<int>(0, (int a, TripItemShare c) => a + c.amount.minorUnits);
     return <TripItemShare>[
-      ...named,
-      TripItemShare(
-        TripItem.other,
-        Money(
-            rest.fold<int>(
-                0, (int a, TripItemShare c) => a + c.amount.minorUnits),
-            r.currency),
-        rest.fold<double>(0, (double a, TripItemShare c) => a + c.share),
-      ),
+      ...shown,
+      if (restMinor > 0)
+        TripItemShare(
+          TripItem.other,
+          Money(restMinor, r.currency),
+          rest.fold<double>(0, (double a, TripItemShare c) => a + c.share),
+        ),
     ];
   }
 
@@ -544,7 +557,7 @@ class TripShareCard extends StatelessWidget {
     return (a > b ? a : b).toDouble();
   }
 
-  Widget _segments(List<TripItemShare> cats, double u, int keep) =>
+  Widget _segments(List<TripItemShare> cats, double u) =>
       SizedBox(
         height: 2.6 * u,
         child: Row(
@@ -641,9 +654,9 @@ class TripShareCard extends StatelessWidget {
       TripStatus.upcoming => l.tripCardNext,
     };
 
-    // The three largest items and "Other": one aligned list (name at the
-    // start, value at the end) that adds up to the total.
-    final List<TripItemShare> cats = _grouped(3);
+    // The essentials and "Other": one aligned list (name at the start,
+    // value at the end) that adds up to the total.
+    final List<TripItemShare> cats = _grouped();
     final Widget categories = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
