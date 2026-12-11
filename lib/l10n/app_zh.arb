@@ -1397,6 +1397,7 @@
   "tripTemplate": "模板",
   "tripTemplateColour": "彩色",
   "tripTemplateClear": "通透",
+  "tripTemplateCard": "卡片",
   "tripClearNeedsPhoto": "添加一张照片才能使用通透模板。",
   "tripFormatStory": "快拍 9:16",
   "tripFormatPost": "帖子 4:5",

@@ -1648,6 +1648,7 @@
   "tripTemplate": "Template",
   "tripTemplateColour": "Colour",
   "tripTemplateClear": "Clear",
+  "tripTemplateCard": "Card",
   "tripClearNeedsPhoto": "Add a photo to use the clear template.",
   "tripFormatStory": "Story 9:16",
   "tripFormatPost": "Post 4:5",

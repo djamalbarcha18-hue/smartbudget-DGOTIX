@@ -1397,6 +1397,7 @@
   "tripTemplate": "Modello",
   "tripTemplateColour": "Colore",
   "tripTemplateClear": "Trasparente",
+  "tripTemplateCard": "Scheda",
   "tripClearNeedsPhoto": "Aggiungi una foto per usare il modello trasparente.",
   "tripFormatStory": "Storia 9:16",
   "tripFormatPost": "Post 4:5",

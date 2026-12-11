@@ -1397,6 +1397,7 @@
   "tripTemplate": "قالب",
   "tripTemplateColour": "رنگ",
   "tripTemplateClear": "شفاف",
+  "tripTemplateCard": "کارت",
   "tripClearNeedsPhoto": "برای قالب شفاف یک عکس اضافه کنید.",
   "tripFormatStory": "استوری 9:16",
   "tripFormatPost": "پست 4:5",

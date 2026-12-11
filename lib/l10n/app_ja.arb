@@ -1397,6 +1397,7 @@
   "tripTemplate": "テンプレート",
   "tripTemplateColour": "カラー",
   "tripTemplateClear": "クリア",
+  "tripTemplateCard": "カード",
   "tripClearNeedsPhoto": "クリアのテンプレートを使うには写真を追加してください。",
   "tripFormatStory": "ストーリー 9:16",
   "tripFormatPost": "投稿 4:5",

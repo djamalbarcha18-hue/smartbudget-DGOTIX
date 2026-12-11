@@ -1397,6 +1397,7 @@
   "tripTemplate": "Sjabloon",
   "tripTemplateColour": "Kleur",
   "tripTemplateClear": "Transparant",
+  "tripTemplateCard": "Kaart",
   "tripClearNeedsPhoto": "Voeg een foto toe om het transparante sjabloon te gebruiken.",
   "tripFormatStory": "Story 9:16",
   "tripFormatPost": "Post 4:5",
