@@ -1339,6 +1339,8 @@
   "tripDaysCount": "{days, plural, =1{1 dan} other{{days} dana}}",
   "tripPctOfTotal": "{pct}% ukupnog",
   "tripShareTitle": "Podijeli svoje putovanje",
+  "tripPreview": "Pregled preko cijelog ekrana",
+  "tripSafeZones": "Sigurne zone priče",
   "tripPhotoGallery": "Iz galerije",
   "tripPhotoCamera": "Fotografiši",
   "tripPhotoDenied": "Da dodaš fotografije, dozvoli SmartBudgetu pristup fotografijama ili kameri u postavkama telefona.",

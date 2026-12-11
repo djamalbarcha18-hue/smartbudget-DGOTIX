@@ -1339,6 +1339,8 @@
   "tripDaysCount": "{days, plural, =1{1 dag} other{{days} dae}}",
   "tripPctOfTotal": "{pct}% van die totaal",
   "tripShareTitle": "Deel jou reis",
+  "tripPreview": "Volskerm-voorskou",
+  "tripSafeZones": "Veilige sones van die storie",
   "tripPhotoGallery": "Uit die galery",
   "tripPhotoCamera": "Neem 'n foto",
   "tripPhotoDenied": "Om foto's by te voeg, laat SmartBudget toe om jou foto's of kamera in jou foon se instellings te gebruik.",

@@ -1339,6 +1339,8 @@
   "tripDaysCount": "{days, plural, =1{1일} other{{days}일}}",
   "tripPctOfTotal": "전체의 {pct}%",
   "tripShareTitle": "여행 공유",
+  "tripPreview": "전체 화면 미리보기",
+  "tripSafeZones": "스토리 안전 영역",
   "tripPhotoGallery": "갤러리에서",
   "tripPhotoCamera": "사진 찍기",
   "tripPhotoDenied": "사진을 추가하려면 휴대폰 설정에서 SmartBudget이 사진이나 카메라를 쓰도록 허용하세요.",

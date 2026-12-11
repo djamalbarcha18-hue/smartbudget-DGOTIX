@@ -168,6 +168,31 @@ class _TripSharePageState extends ConsumerState<TripSharePage> {
     }
   }
 
+  /// The card exactly as it will be shared, full screen, with the parts
+  /// story apps cover marked on demand; "Share" from there shares it.
+  Future<void> _preview(
+      AppLocalizations l, String place, TripReport report) async {
+    setState(() => _busy = true);
+    Uint8List? png;
+    try {
+      png = await capture();
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+    if (!mounted) return;
+    if (png == null) {
+      AppNotify.error(l.tripShareFailed);
+      return;
+    }
+    final bool share = await Navigator.of(context, rootNavigator: true)
+            .push<bool>(MaterialPageRoute<bool>(
+          fullscreenDialog: true,
+          builder: (_) => TripCardPreviewPage(png: png!, format: _format),
+        )) ??
+        false;
+    if (share && mounted) await _share(l, place, report);
+  }
+
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context);
@@ -400,18 +425,42 @@ class _TripSharePageState extends ConsumerState<TripSharePage> {
                     height: _format.logicalHeight,
                     child: Stack(
                       children: <Widget>[
-                        RepaintBoundary(
-                          key: _cardKey,
-                          child: TripShareCard(
-                            clear: _clear,
-                            format: _format,
-                            report: report,
-                            color: _color,
-                            skin: themed ? themeSkin : null,
-                            percentOnly: pct,
-                            destination: destination,
-                            photo: _photo,
-                            morePhotos: _more,
+                        // A tap opens the real image full screen before
+                        // sharing.
+                        GestureDetector(
+                          onTap: _busy
+                              ? null
+                              : () => _preview(l, place, report),
+                          child: RepaintBoundary(
+                            key: _cardKey,
+                            child: TripShareCard(
+                              clear: _clear,
+                              format: _format,
+                              report: report,
+                              color: _color,
+                              skin: themed ? themeSkin : null,
+                              percentOnly: pct,
+                              destination: destination,
+                              photo: _photo,
+                              morePhotos: _more,
+                            ),
+                          ),
+                        ),
+                        // Not part of the image: outside the boundary.
+                        PositionedDirectional(
+                          bottom: 10,
+                          start: 10,
+                          child: Material(
+                            color: Colors.black54,
+                            shape: const CircleBorder(),
+                            child: IconButton(
+                              tooltip: l.tripPreview,
+                              icon: const Icon(Icons.fullscreen_rounded,
+                                  color: Colors.white),
+                              onPressed: _busy
+                                  ? null
+                                  : () => _preview(l, place, report),
+                            ),
                           ),
                         ),
                       ],
@@ -593,3 +642,121 @@ class _Thumb extends StatelessWidget {
       );
 }
 
+
+/// The shared image full screen: what the story will look like, with an
+/// optional overlay of the top and bottom bands that story apps (Instagram,
+/// Facebook, TikTok, Snapchat) cover with the account name above and the
+/// reply bar below. Sharing goes through the system share sheet, so any
+/// installed app (Reddit, X, WhatsApp…) can take the image.
+class TripCardPreviewPage extends StatefulWidget {
+  const TripCardPreviewPage(
+      {super.key, required this.png, required this.format});
+  final Uint8List png;
+  final TripCardFormat format;
+
+  @override
+  State<TripCardPreviewPage> createState() => _TripCardPreviewPageState();
+}
+
+class _TripCardPreviewPageState extends State<TripCardPreviewPage> {
+  bool _zones = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    return Scaffold(
+      backgroundColor: Colors.black,
+      body: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Row(
+              children: <Widget>[
+                IconButton(
+                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+                  icon: const Icon(Icons.close_rounded, color: Colors.white),
+                  onPressed: () => Navigator.of(context).pop(false),
+                ),
+                const Spacer(),
+                TextButton.icon(
+                  style: TextButton.styleFrom(foregroundColor: Colors.white),
+                  icon: Icon(_zones
+                      ? Icons.check_box_rounded
+                      : Icons.check_box_outline_blank_rounded),
+                  label: Text(l.tripSafeZones),
+                  onPressed: () => setState(() => _zones = !_zones),
+                ),
+              ],
+            ),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: DsSpacing.sm),
+                child: Center(
+                  child: AspectRatio(
+                    aspectRatio: widget.format.aspect,
+                    child: ClipRRect(
+                      borderRadius: DsRadius.brMd,
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: <Widget>[
+                          Image.memory(widget.png,
+                              fit: BoxFit.contain, gaplessPlayback: true),
+                          if (_zones)
+                            IgnorePointer(
+                              child: _SafeZones(share: widget.format.safeZone),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(DsSpacing.lg),
+              child: DsButton(
+                label: l.tripShare,
+                icon: Icons.ios_share_rounded,
+                expand: true,
+                onPressed: () => Navigator.of(context).pop(true),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Red bands over the top and bottom [share] of the image.
+class _SafeZones extends StatelessWidget {
+  const _SafeZones({required this.share});
+  final double share;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color band = Colors.red.withValues(alpha: 0.28);
+    final BorderSide edge =
+        BorderSide(color: Colors.red.withValues(alpha: 0.9), width: 1.5);
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints box) {
+        final double h = box.maxHeight * share;
+        return Column(
+          children: <Widget>[
+            Container(
+              height: h,
+              decoration:
+                  BoxDecoration(color: band, border: Border(bottom: edge)),
+            ),
+            const Spacer(),
+            Container(
+              height: h,
+              decoration:
+                  BoxDecoration(color: band, border: Border(top: edge)),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}

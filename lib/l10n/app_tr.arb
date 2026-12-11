@@ -1339,6 +1339,8 @@
   "tripDaysCount": "{days, plural, other{{days} gün}}",
   "tripPctOfTotal": "Toplamın %{pct} kadarı",
   "tripShareTitle": "Seyahatinizi paylaşın",
+  "tripPreview": "Tam ekran önizleme",
+  "tripSafeZones": "Hikâye güvenli alanları",
   "tripPhotoGallery": "Galeriden",
   "tripPhotoCamera": "Fotoğraf çek",
   "tripPhotoDenied": "Fotoğraf eklemek için telefon ayarlarından SmartBudget’in fotoğraflarınıza veya kameranıza erişmesine izin verin.",

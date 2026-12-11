@@ -1339,6 +1339,8 @@
   "tripDaysCount": "{days, plural, =1{1 jour} other{{days} jours}}",
   "tripPctOfTotal": "{pct} % du total",
   "tripShareTitle": "Partagez votre voyage",
+  "tripPreview": "Aperçu en plein écran",
+  "tripSafeZones": "Zones sûres de la story",
   "tripPhotoGallery": "Depuis la galerie",
   "tripPhotoCamera": "Prendre une photo",
   "tripPhotoDenied": "Pour ajouter des photos, autorisez SmartBudget à utiliser vos photos ou l’appareil photo dans les réglages du téléphone.",

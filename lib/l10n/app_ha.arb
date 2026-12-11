@@ -1339,6 +1339,8 @@
   "tripDaysCount": "{days, plural, =1{kwana 1} other{kwanaki {days}}}",
   "tripPctOfTotal": "{pct}% na jimilla",
   "tripShareTitle": "Raba tafiyarka",
+  "tripPreview": "Duba a cikakken allo",
+  "tripSafeZones": "Wurare masu aminci na labari",
   "tripPhotoGallery": "Daga hotuna",
   "tripPhotoCamera": "Ɗauki hoto",
   "tripPhotoDenied": "Don ƙara hotuna, ba SmartBudget izinin amfani da hotunanka ko kyamara a saitunan wayarka.",
