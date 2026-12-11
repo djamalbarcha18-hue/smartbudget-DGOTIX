@@ -68,6 +68,9 @@ class _TripSharePageState extends ConsumerState<TripSharePage> {
 
   /// The clear template (paid plan): the whole photo, light details.
   bool _clear = false;
+
+  /// The words' colour on the clear template (the picture is never changed).
+  Color _textColor = Colors.white;
   bool _busy = false;
 
   @override
@@ -167,6 +170,41 @@ class _TripSharePageState extends ConsumerState<TripSharePage> {
       if (mounted) setState(() => _busy = false);
     }
   }
+
+  /// A row of colour dots for the clear template's words.
+  Widget _textColours(AppLocalizations l, DsColors c) => Row(
+        children: <Widget>[
+          Text(l.tripTextColour, style: Theme.of(context).textTheme.bodyMedium),
+          const Spacer(),
+          for (final Color colour in TripShareCard.clearTextColors)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(start: DsSpacing.xs),
+              child: Semantics(
+                button: true,
+                selected: colour == _textColor,
+                label: l.tripTextColour,
+                child: InkWell(
+                  customBorder: const CircleBorder(),
+                  onTap: () => setState(() => _textColor = colour),
+                  child: Container(
+                    width: 30,
+                    height: 30,
+                    decoration: BoxDecoration(
+                      color: colour,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: colour == _textColor
+                            ? c.brand
+                            : Colors.black.withValues(alpha: 0.2),
+                        width: colour == _textColor ? 3 : 1,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      );
 
   /// The card exactly as it will be shared, full screen, with the parts
   /// story apps cover marked on demand; "Share" from there shares it.
@@ -337,6 +375,10 @@ class _TripSharePageState extends ConsumerState<TripSharePage> {
                   onSelectionChanged: (Set<bool> v) =>
                       _chooseTemplate(l, v.first, destination),
                 ),
+                if (_clear) ...<Widget>[
+                  const SizedBox(height: DsSpacing.sm),
+                  _textColours(l, c),
+                ],
                 const SizedBox(height: DsSpacing.sm),
                 // Story or feed post: each its own size, nothing stretched.
                 SegmentedButton<TripCardFormat>(
@@ -435,6 +477,7 @@ class _TripSharePageState extends ConsumerState<TripSharePage> {
                             key: _cardKey,
                             child: TripShareCard(
                               clear: _clear,
+                              textColor: _textColor,
                               format: _format,
                               report: report,
                               color: _color,

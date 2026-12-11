@@ -71,6 +71,7 @@ class TripShareCard extends StatelessWidget {
     this.morePhotos = const <Uint8List>[],
     this.showBranding = true,
     this.clear = false,
+    this.textColor = Colors.white,
     this.format = TripCardFormat.story,
     this.skin,
   });
@@ -106,6 +107,20 @@ class TripShareCard extends StatelessWidget {
   /// it, and the brand in one place. Needs a picture; without one the card
   /// is drawn in colour.
   final bool clear;
+
+  /// The words' colour on the clear template, chosen by the user to suit
+  /// their picture (see [clearTextColors]). The picture itself is never
+  /// changed: no shade, no blur.
+  final Color textColor;
+
+  /// The colours offered for the clear template's words.
+  static const List<Color> clearTextColors = <Color>[
+    Colors.white,
+    Color(0xFF111827), // black
+    Color(0xFFFFF1D6), // cream
+    Color(0xFFF5C542), // gold
+    Color(0xFF0F2A4A), // navy
+  ];
 
   final TripCardFormat format;
   double get safeZone => format.safeZone;
@@ -307,7 +322,10 @@ class TripShareCard extends StatelessWidget {
   Widget _meta(IconData icon, String text, TextStyle base, double u) => Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          Icon(icon, size: 3.6 * u, color: Colors.white),
+          Icon(icon,
+              size: 3.6 * u,
+              color: base.color ?? Colors.white,
+              shadows: base.shadows),
           SizedBox(width: 1.2 * u),
           Text(text, style: base.copyWith(fontSize: 3.4 * u)),
         ],
@@ -721,69 +739,87 @@ class TripShareCard extends StatelessWidget {
     final Trip trip = r.trip;
     String money(Money m) => _money(m);
     String pct(double share) => _pct(context, (share * 100).round());
-    final TextStyle soft =
-        base.copyWith(color: Colors.white.withValues(alpha: 0.82));
-    const List<Shadow> shade = _textShadow;
-    // The Pro theme's accent, lightly: the picture stays whole.
-    final Color? accent = skin?.accent;
+    // The user's colour for every word; the picture stays as it is. A soft
+    // halo in the opposite tone keeps the words readable on any photo.
+    final Color fg = textColor;
+    final bool darkWords = fg.computeLuminance() < 0.35; // dark words
+    final List<Shadow> glassShade = <Shadow>[
+      Shadow(
+          color: darkWords
+              ? Colors.white.withValues(alpha: 0.6)
+              : Colors.black.withValues(alpha: 0.5),
+          blurRadius: 8),
+      Shadow(
+          color: darkWords
+              ? Colors.white.withValues(alpha: 0.35)
+              : Colors.black.withValues(alpha: 0.3),
+          blurRadius: 2),
+    ];
+    final List<Shadow> shade = glassShade;
+    final TextStyle onGlass = base.copyWith(color: fg, shadows: glassShade);
+    final TextStyle softGlass = base.copyWith(
+        color: fg.withValues(alpha: 0.85), shadows: glassShade);
+    final TextStyle soft = softGlass;
+    // The Pro theme's accent, lightly, on the default white words only.
+    final Color? accent = fg == Colors.white ? skin?.accent : null;
+    final Color? figure = accent;
+    final Color good = darkWords ? _good : const Color(0xFF34D399);
     final String kicker = switch (TripMath.status(trip, AppClock.now())) {
       TripStatus.ended => l.tripCardBack,
       TripStatus.active => l.tripCardNow,
       TripStatus.upcoming => l.tripCardNext,
     };
 
-    // The essentials and "Other": one aligned list (name at the start,
-    // value at the end) that adds up to the total.
+    // The essentials and "Other", adding up to the total.
     final List<TripItemShare> cats = _grouped();
     final Widget categories = cats.length > _listMax
         ? _itemGrid(
             l,
             cats,
             u,
-            label: soft.copyWith(fontSize: 3 * u, shadows: shade),
-            value: base.copyWith(
-                fontSize: 3.8 * u, fontWeight: FontWeight.w800, shadows: shade),
-            iconShadows: shade,
+            label: softGlass.copyWith(fontSize: 3 * u),
+            value: onGlass.copyWith(
+                fontSize: 3.8 * u, fontWeight: FontWeight.w800),
+            iconShadows: glassShade,
             text: (TripItemShare c) =>
                 percentOnly ? pct(c.share) : money(c.amount),
           )
         : Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        for (int i = 0; i < cats.length; i++)
-          Padding(
-            padding: EdgeInsetsDirectional.only(top: i == 0 ? 0 : 1.2 * u),
-            child: Row(
-              children: <Widget>[
-                Container(
-                  width: 2 * u,
-                  height: 2 * u,
-                  decoration: BoxDecoration(
-                      color: tripItemColor(cats[i].item),
-                      shape: BoxShape.circle),
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              for (int i = 0; i < cats.length; i++)
+                Padding(
+                  padding:
+                      EdgeInsetsDirectional.only(top: i == 0 ? 0 : 1.2 * u),
+                  child: Row(
+                    children: <Widget>[
+                      Container(
+                        width: 2 * u,
+                        height: 2 * u,
+                        decoration: BoxDecoration(
+                            color: tripItemColor(cats[i].item),
+                            shape: BoxShape.circle),
+                      ),
+                      SizedBox(width: 2 * u),
+                      Expanded(
+                        child: Text(tripItemLabel(l, cats[i].item),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: softGlass.copyWith(fontSize: 3.4 * u)),
+                      ),
+                      SizedBox(width: 2 * u),
+                      Text(
+                          percentOnly
+                              ? pct(cats[i].share)
+                              : money(cats[i].amount),
+                          style: onGlass.copyWith(
+                              fontSize: 3.5 * u, fontWeight: FontWeight.w700)),
+                    ],
+                  ),
                 ),
-                SizedBox(width: 2 * u),
-                Expanded(
-                  child: Text(tripItemLabel(l, cats[i].item),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: soft.copyWith(fontSize: 3.4 * u, shadows: shade)),
-                ),
-                SizedBox(width: 2 * u),
-                Text(
-                    percentOnly
-                        ? pct(cats[i].share)
-                        : money(cats[i].amount),
-                    style: base.copyWith(
-                        fontSize: 3.5 * u,
-                        fontWeight: FontWeight.w700,
-                        shadows: shade)),
-              ],
-            ),
-          ),
-      ],
-    );
+            ],
+          );
 
     // The budget, so the saving has its context: a thin bar of what was
     // used, and the plan beside it (its amount only in values).
@@ -800,7 +836,7 @@ class TripShareCard extends StatelessWidget {
                       children: <Widget>[
                         Positioned.fill(
                             child: ColoredBox(
-                                color: Colors.white.withValues(alpha: 0.28))),
+                                color: fg.withValues(alpha: 0.16))),
                         FractionallySizedBox(
                           alignment: AlignmentDirectional.centerStart,
                           widthFactor: (r.spent.minorUnits / _scale)
@@ -809,7 +845,7 @@ class TripShareCard extends StatelessWidget {
                           child: ColoredBox(
                               color: r.overBudget
                                   ? const Color(0xFFF87171)
-                                  : accent ?? const Color(0xFF34D399)),
+                                  : figure ?? good),
                         ),
                       ],
                     ),
@@ -819,211 +855,217 @@ class TripShareCard extends StatelessWidget {
               if (!percentOnly) ...<Widget>[
                 SizedBox(width: 3 * u),
                 Text('${l.tripPlanned} ${money(r.budget!)}',
-                    style: soft.copyWith(fontSize: 3.1 * u, shadows: shade)),
+                    style: softGlass.copyWith(fontSize: 3.1 * u)),
               ],
             ],
           );
 
-    final String? headline = !percentOnly
-        ? money(r.spent)
-        : r.hasBudget
-            ? _pct(context, r.usedPct!)
-            : null;
     final String? caption = !percentOnly
         ? l.tripTotalSpent
         : r.hasBudget
             ? l.tripUsedPct(r.usedPct!)
             : null;
 
+    final Widget details = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        if (r.underBudget)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Container(
+              margin: EdgeInsetsDirectional.only(bottom: 2.4 * u),
+              padding: EdgeInsetsDirectional.symmetric(
+                  horizontal: 3 * u, vertical: 1 * u),
+              decoration: BoxDecoration(
+                color: fg.withValues(alpha: 0.14),
+                borderRadius: BorderRadius.circular(10 * u),
+                border: Border.all(
+                    color: accent?.withValues(alpha: 0.85) ??
+                        good.withValues(alpha: 0.6)),
+              ),
+              child: Text(l.tripSavedPct(r.savedPct!),
+                  style: onGlass.copyWith(
+                      color: darkWords ? _good : Colors.white,
+                      fontSize: 3.4 * u,
+                      fontWeight: FontWeight.w700)),
+            ),
+          ),
+        if (caption != null)
+          Text(caption,
+              style: percentOnly
+                  ? onGlass.copyWith(
+                      fontSize: 5.6 * u,
+                      fontWeight: FontWeight.w800,
+                      color: figure ?? fg)
+                  : softGlass.copyWith(fontSize: 3.2 * u)),
+        if (!percentOnly)
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: <Widget>[
+              Expanded(
+                child: Text(money(r.spent),
+                    style: onGlass.copyWith(
+                        fontSize: 9.4 * u,
+                        fontWeight: FontWeight.w800,
+                        color: figure ?? fg)),
+              ),
+              Text(l.tripPerDay(money(r.dailyAverage)),
+                  style: softGlass.copyWith(fontSize: 3.2 * u)),
+            ],
+          ),
+        if (budget != null) ...<Widget>[
+          SizedBox(height: 1.8 * u),
+          budget,
+        ],
+        SizedBox(height: 2.6 * u),
+        // The coloured bar, as in the app: one segment per item, in the
+        // same order as the list.
+        _segments(cats, u),
+        SizedBox(height: 2.4 * u),
+        categories,
+      ],
+    );
+
+    final Widget branding = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Padding(
+          padding: EdgeInsets.symmetric(vertical: 3 * u),
+          child: Container(
+              height: 1,
+              color: accent?.withValues(alpha: 0.7) ??
+                  fg.withValues(alpha: 0.2)),
+        ),
+        // The brand, once.
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Row(
+            children: <Widget>[
+              _appIcon(7.4 * u),
+              SizedBox(width: 2 * u),
+              Expanded(
+                child: Text(
+                  '${AppConfig.parentBrand} · ${AppConfig.appName}',
+                  style: onGlass.copyWith(
+                      fontSize: 3.6 * u, fontWeight: FontWeight.w700),
+                ),
+              ),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(1.6 * u),
+                child: SvgPicture.string(
+                  ShareQr.svg(AppConfig.appShareUrl, size: 256),
+                  width: 16 * u,
+                  height: 16 * u,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+
+    // The picture, untouched.
+    final Widget picture = photo != null
+        ? TripCollage(
+            photos: _photos,
+            gap: w / 100 * 0.8,
+            line: Color.lerp(_bg, Colors.black, 0.4)!)
+        : Image.asset(asset!,
+            fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) => const SizedBox.shrink());
+
+    final double side = w * 0.07;
+
+    final Widget panel = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        // The figures shrink, never overflow; the brand and its QR code
+        // keep their size.
+        Flexible(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.bottomCenter,
+            child: SizedBox(width: w - 2 * side, child: details),
+          ),
+        ),
+        if (showBranding) branding,
+      ],
+    );
+
     return ClipRect(
       child: Stack(
         fit: StackFit.expand,
         children: <Widget>[
           ColoredBox(color: Color.lerp(_bg, Colors.black, 0.4)!),
-          if (photo != null)
-            TripCollage(
-                photos: _photos,
-                gap: w / 100 * 0.8,
-                line: Color.lerp(_bg, Colors.black, 0.4)!)
-          else
-            Image.asset(asset!,
-                fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => const SizedBox.shrink()),
-          // Shade only where the words are; the middle stays the picture.
-          DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: <Color>[
-                  Colors.black.withValues(alpha: 0.42),
-                  Colors.black.withValues(alpha: 0),
-                  Colors.black.withValues(alpha: 0),
-                  // Deeper under the figures, so white text stays readable
-                  // even on a bright sky or a white wall.
-                  Colors.black.withValues(alpha: 0.55),
-                  Colors.black.withValues(alpha: 0.82),
-                ],
-                stops: const <double>[0, 0.28, 0.4, 0.62, 1],
-              ),
-            ),
-          ),
+          picture,
           Padding(
             padding: EdgeInsetsDirectional.fromSTEB(
-                w * 0.07, h * safeZone, w * 0.07, h * safeZone),
+                side, h * safeZone, side, h * safeZone),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                Row(
-                  children: <Widget>[
-                    Icon(tripStatusIcon(TripMath.status(trip, AppClock.now())),
-                        size: 4.4 * u,
-                        color: Colors.white.withValues(alpha: 0.82),
-                        shadows: shade),
-                    SizedBox(width: 1.6 * u),
-                    Expanded(
-                      child: Text(kicker,
-                          style: soft.copyWith(
-                              fontSize: 3.6 * u, shadows: shade)),
-                    ),
-                  ],
+                Padding(
+                  padding: EdgeInsets.zero,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      Row(
+                        children: <Widget>[
+                          Icon(
+                              tripStatusIcon(
+                                  TripMath.status(trip, AppClock.now())),
+                              size: 4.4 * u,
+                              color: fg.withValues(alpha: 0.85),
+                              shadows: shade),
+                          SizedBox(width: 1.6 * u),
+                          Expanded(
+                            child: Text(kicker,
+                                style: soft.copyWith(
+                                    fontSize: 3.6 * u, shadows: shade)),
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: 0.8 * u),
+                      Text(
+                        destination?.nameFor(lang) ?? trip.destination,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: onGlass.copyWith(
+                            fontSize: 9 * u, fontWeight: FontWeight.w800),
+                      ),
+                      SizedBox(height: 1.2 * u),
+                      Wrap(
+                        spacing: 4 * u,
+                        children: <Widget>[
+                          _meta(Icons.calendar_today_outlined,
+                              l.tripDaysCount(TripDays.total(trip)), onGlass, u),
+                          if (trip.travelers > 1)
+                            _meta(Icons.group_outlined,
+                                l.tripTravelersCount(trip.travelers), onGlass,
+                                u),
+                          if (trip.level != null)
+                            _meta(Icons.sell_outlined,
+                                tripLevelLabel(l, trip.level!), onGlass, u),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-                SizedBox(height: 0.8 * u),
-                Text(
-                  destination?.nameFor(lang) ?? trip.destination,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: base.copyWith(
-                      fontSize: 9 * u,
-                      fontWeight: FontWeight.w800,
-                      shadows: shade),
-                ),
-                SizedBox(height: 1.2 * u),
-                Wrap(
-                  spacing: 4 * u,
-                  children: <Widget>[
-                    _meta(Icons.calendar_today_outlined,
-                        l.tripDaysCount(TripDays.total(trip)), base, u),
-                    if (trip.travelers > 1)
-                      _meta(Icons.group_outlined,
-                          l.tripTravelersCount(trip.travelers), base, u),
-                    if (trip.level != null)
-                      _meta(Icons.sell_outlined, tripLevelLabel(l, trip.level!),
-                          base, u),
-                  ],
-                ),
-                // The figures sit at the bottom and shrink, never overflow,
-                // when the names are long or the card is a post; the brand
-                // and its QR code below keep their size.
+                // Always a gap under the place: the figures never climb over
+                // it, and take at most a little over half the card.
+                SizedBox(height: 4 * u),
                 Expanded(
                   child: Align(
                     alignment: Alignment.bottomCenter,
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.bottomCenter,
-                      child: SizedBox(
-                        width: w * 0.86,
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: <Widget>[
-                            if (r.underBudget)
-                              Align(
-                                alignment: AlignmentDirectional.centerStart,
-                                child: Container(
-                                  margin: EdgeInsetsDirectional.only(bottom: 2.4 * u),
-                                  padding: EdgeInsetsDirectional.symmetric(
-                                      horizontal: 3 * u, vertical: 1 * u),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white.withValues(alpha: 0.18),
-                                    borderRadius: BorderRadius.circular(10 * u),
-                                    border: Border.all(
-                                        color: accent?.withValues(alpha: 0.85) ??
-                                            Colors.white.withValues(alpha: 0.35)),
-                                  ),
-                                  child: Text(l.tripSavedPct(r.savedPct!),
-                                      style: base.copyWith(
-                                          fontSize: 3.4 * u, fontWeight: FontWeight.w700)),
-                                ),
-                              ),
-                            if (caption != null)
-                              Text(caption,
-                                  style: percentOnly
-                                      ? base.copyWith(
-                                          fontSize: 5.6 * u,
-                                          fontWeight: FontWeight.w800,
-                                          color: accent,
-                                          shadows: shade)
-                                      : soft.copyWith(fontSize: 3.2 * u, shadows: shade)),
-                            if (headline != null && !percentOnly)
-                              Row(
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: <Widget>[
-                                  Expanded(
-                                    child: Text(headline,
-                                        style: base.copyWith(
-                                            fontSize: 9.4 * u,
-                                            fontWeight: FontWeight.w800,
-                                            color: accent,
-                                            shadows: shade)),
-                                  ),
-                                  Text(l.tripPerDay(money(r.dailyAverage)),
-                                      style:
-                                          soft.copyWith(fontSize: 3.2 * u, shadows: shade)),
-                                ],
-                              ),
-                            if (budget != null) ...<Widget>[
-                              SizedBox(height: 1.8 * u),
-                              budget,
-                            ],
-                            SizedBox(height: 2.6 * u),
-                            // The coloured bar, as in the app: one segment
-                            // per item, in the same order as the list.
-                            _segments(cats, u),
-                            SizedBox(height: 2.4 * u),
-                            categories,
-                          ],
-                        ),
-                      ),
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(maxHeight: h * 0.56),
+                      child: panel,
                     ),
                   ),
                 ),
-                if (showBranding) ...<Widget>[
-                  Padding(
-                    padding: EdgeInsets.symmetric(vertical: 3 * u),
-                    child: Container(
-                        height: 1,
-                        color: accent?.withValues(alpha: 0.7) ??
-                            Colors.white.withValues(alpha: 0.28)),
-                  ),
-                  // The brand, once.
-                  Directionality(
-                    textDirection: TextDirection.ltr,
-                    child: Row(
-                      children: <Widget>[
-                        _appIcon(7.4 * u),
-                        SizedBox(width: 2 * u),
-                        Expanded(
-                          child: Text(
-                            '${AppConfig.parentBrand} · ${AppConfig.appName}',
-                            style: base.copyWith(
-                                fontSize: 3.6 * u,
-                                fontWeight: FontWeight.w700,
-                                shadows: shade),
-                          ),
-                        ),
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(1.6 * u),
-                          child: SvgPicture.string(
-                            ShareQr.svg(AppConfig.appShareUrl, size: 256),
-                            width: 16 * u,
-                            height: 16 * u,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
               ],
             ),
           ),
