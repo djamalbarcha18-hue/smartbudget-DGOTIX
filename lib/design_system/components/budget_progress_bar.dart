@@ -82,7 +82,9 @@ class BudgetProgressBar extends StatelessWidget {
             minHeight: minHeight,
             backgroundColor: c.surfaceMuted,
             valueColor: AlwaysStoppedAnimation<Color>(color ?? target),
-            semanticsValue: pct == null ? null : '$pct%',
+            // Flutter only accepts 0–100% here; how far over a budget went
+            // is in the text beside the bar ("+35%", "over by …").
+            semanticsValue: pct == null ? null : '${pct.clamp(0, 100)}%',
           ),
         ),
       ),
