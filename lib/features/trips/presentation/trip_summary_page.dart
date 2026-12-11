@@ -7,6 +7,8 @@ import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
+import 'package:smartbudget/core/budget/budget_alert.dart';
+import 'package:smartbudget/design_system/tokens/ds_budget_alert.dart';
 import 'package:smartbudget/design_system/components/budget_progress_bar.dart';
 import 'package:smartbudget/design_system/components/ds_back_button.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
@@ -597,8 +599,14 @@ class TripPlanPanel extends StatelessWidget {
   }
 }
 
-/// One item: its name, what it cost of its share, a bar, and what is left
-/// (red when clearly over, amber when a little over).
+/// One item: its name, what it cost of its share, a bar, and what is left.
+///
+/// The bar keeps the item's own colour (the same as in the chart and the
+/// share card) so six items never turn into six traffic lights; the trip's
+/// total bar above carries the budget colours. An item only stands out
+/// when it needs attention: from 90% of its share the "left" line turns
+/// red, and once over its share the bar takes the shared over-budget look
+/// (deeper red, a notch where the share ended, "+X%"), as everywhere else.
 class _PlanRow extends StatelessWidget {
   const _PlanRow(
       {required this.plan, required this.report, required this.percentOnly});
@@ -615,13 +623,16 @@ class _PlanRow extends StatelessWidget {
     final TripReport r = report;
     String money(Money m) => MoneyFormatter.format(m);
     final bool other = p.item == TripItem.other;
-    final Color? flag = other
-        ? null
-        : p.clearlyOver
-            ? c.expense
-            : p.over
-                ? c.warning
-                : null;
+    final int planned = p.planned.minorUnits;
+    final int spent = p.spent.minorUnits;
+    // Spent on an item that had no share at all is over it too.
+    final bool unplannedSpend = !other && planned <= 0 && spent > 0;
+    final BudgetAlertLevel level =
+        other ? BudgetAlertLevel.normal : BudgetAlert.of(spent, planned);
+    final bool over = unplannedSpend || level == BudgetAlertLevel.exceeded;
+    final bool close = level == BudgetAlertLevel.warning;
+    final int? overPct = other ? null : BudgetAlert.overPercent(spent, planned);
+    final Color? flag = over ? c.expense : null;
     return Padding(
       padding: const EdgeInsets.only(top: DsSpacing.md),
       child: Column(
@@ -646,11 +657,25 @@ class _PlanRow extends StatelessWidget {
                 style: t.bodySmall
                     ?.copyWith(fontWeight: FontWeight.w700, color: flag),
               ),
+              if (overPct != null && !percentOnly) ...<Widget>[
+                const SizedBox(width: 4),
+                Text(
+                  '+$overPct%',
+                  // Figures read left-to-right even in Arabic.
+                  textDirection: TextDirection.ltr,
+                  style: t.labelSmall?.copyWith(
+                      color: c.expense, fontWeight: FontWeight.w700),
+                ),
+              ],
             ],
           ),
           const SizedBox(height: DsSpacing.xs),
-          TripBar(
-              value: other ? 1 : p.ratio, color: flag ?? tripItemColor(p.item)),
+          if (unplannedSpend)
+            TripBar(value: 1, color: c.budgetExceeded)
+          else if (over)
+            BudgetProgressBar(spent: spent, budget: planned, minHeight: 8)
+          else
+            TripBar(value: other ? 1 : p.ratio, color: tripItemColor(p.item)),
           if (p.item != TripItem.other && !percentOnly)
             Padding(
               padding: const EdgeInsets.only(top: 2),
@@ -658,7 +683,9 @@ class _PlanRow extends StatelessWidget {
                 p.over
                     ? l.tripItemOverBy(money(p.spent - p.planned))
                     : l.tripItemLeftAmount(money(p.left)),
-                style: t.labelSmall?.copyWith(color: flag ?? c.textMuted),
+                // Red from 90% of the share: an early, quiet heads-up.
+                style: t.labelSmall?.copyWith(
+                    color: over || close ? c.expense : c.textMuted),
               ),
             ),
         ],
