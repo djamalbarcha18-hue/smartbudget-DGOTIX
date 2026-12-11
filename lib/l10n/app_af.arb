@@ -399,6 +399,7 @@
   "monthTransactions": "Transaksies hierdie maand",
   "plannedVsActual": "Beplan teenoor werklik",
   "plannedVsActualHint": "Stel 'n beplande bedrag per kategorie; werklike uitgawes word outomaties gevolg.",
+  "budgetPaceHint": "Die klein merkie is vandag: as die balk verby dit is, spandeer jy vinniger as wat die maand verbygaan.",
   "setBudget": "Stel begroting",
   "pageFinancialHealth": "Finansiële gesondheid",
   "healthScore": "Finansiële gesondheidstelling",

@@ -399,6 +399,7 @@
   "monthTransactions": "Ma'amalolin wannan wata",
   "plannedVsActual": "Tsari da gaskiya",
   "plannedVsActualHint": "Saita adadin da aka tsara ga kowane rukuni; ana bin kashe kuɗi na gaskiya kai tsaye.",
+  "budgetPaceHint": "Ƙaramar alama ita ce yau: idan sandar ta wuce ta, kashe kuɗinka ya fi tafiyar wata sauri.",
   "setBudget": "Saita kasafi",
   "pageFinancialHealth": "Lafiyar kuɗi",
   "healthScore": "Makin lafiyar kuɗi",

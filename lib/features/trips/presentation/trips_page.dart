@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:smartbudget/design_system/motion/ds_motion.dart';
+import 'package:smartbudget/design_system/components/budget_progress_bar.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
@@ -267,21 +267,10 @@ class _TripCard extends ConsumerWidget {
           ),
           if (budget != null && budget.minorUnits > 0) ...<Widget>[
             const SizedBox(height: DsSpacing.sm),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(999),
-              child: DsEased(
-                // Fills smoothly to where it stands (once on screen, then from
-                // the last value); the bar always ends on the real figure.
-                value: (spent.minorUnits / budget.minorUnits).clamp(0.0, 1.0),
-                builder: (_, double v) => LinearProgressIndicator(
-                  value: v,
-                  minHeight: 8,
-                  backgroundColor: c.surfaceMuted,
-                  valueColor:
-                    AlwaysStoppedAnimation<Color>(over ? c.expense : c.income),
-                ),
-              ),
-            ),
+            BudgetProgressBar(
+                spent: spent.minorUnits,
+                budget: budget.minorUnits,
+                minHeight: 8),
           ],
           if (next case (final String label, final IconData icon,
               final VoidCallback go)) ...<Widget>[

@@ -399,6 +399,7 @@
   "monthTransactions": "Bu ayki işlemler",
   "plannedVsActual": "Planlanan ve gerçekleşen",
   "plannedVsActualHint": "Her kategori için planlanan bir tutar belirle; gerçek harcama otomatik izlenir.",
+  "budgetPaceHint": "Küçük işaret bugünü gösterir: çubuk onu geçerse harcamanız aydan daha hızlı ilerliyor demektir.",
   "setBudget": "Bütçe belirle",
   "pageFinancialHealth": "Finansal sağlık",
   "healthScore": "Finansal sağlık puanı",

@@ -399,6 +399,7 @@
   "monthTransactions": "Movimientos del mes",
   "plannedVsActual": "Previsto vs real",
   "plannedVsActualHint": "Fija un importe previsto por categoría; el gasto real se sigue automáticamente.",
+  "budgetPaceHint": "La pequeña marca es hoy: si la barra la supera, gastas más rápido de lo que avanza el mes.",
   "setBudget": "Fijar presupuesto",
   "pageFinancialHealth": "Salud financiera",
   "healthScore": "Puntuación de salud financiera",

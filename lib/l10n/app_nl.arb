@@ -399,6 +399,7 @@
   "monthTransactions": "Transacties deze maand",
   "plannedVsActual": "Gepland vs. werkelijk",
   "plannedVsActualHint": "Stel per categorie een gepland bedrag in; de werkelijke uitgaven worden automatisch bijgehouden.",
+  "budgetPaceHint": "Het kleine streepje is vandaag: loopt de balk ervoorbij, dan geef je sneller uit dan de maand verstrijkt.",
   "setBudget": "Budget instellen",
   "pageFinancialHealth": "Financiële gezondheid",
   "healthScore": "Score financiële gezondheid",

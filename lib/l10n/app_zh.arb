@@ -399,6 +399,7 @@
   "monthTransactions": "本月交易",
   "plannedVsActual": "计划与实际",
   "plannedVsActualHint": "为每个类别设定计划金额；实际支出会自动跟踪。",
+  "budgetPaceHint": "小标记代表今天：进度条超过它，说明支出快于本月的进度。",
   "setBudget": "设定预算",
   "pageFinancialHealth": "财务健康",
   "healthScore": "财务健康评分",

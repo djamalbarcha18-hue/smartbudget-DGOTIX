@@ -399,6 +399,7 @@
   "monthTransactions": "Transazioni di questo mese",
   "plannedVsActual": "Previsto e reale",
   "plannedVsActualHint": "Imposta un importo previsto per categoria; la spesa reale viene seguita automaticamente.",
+  "budgetPaceHint": "Il piccolo segno è oggi: se la barra lo supera, stai spendendo più in fretta di quanto passi il mese.",
   "setBudget": "Imposta budget",
   "pageFinancialHealth": "Salute finanziaria",
   "healthScore": "Punteggio di salute finanziaria",

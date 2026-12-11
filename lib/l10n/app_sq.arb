@@ -399,6 +399,7 @@
   "monthTransactions": "Transaksionet e këtij muaji",
   "plannedVsActual": "Planifikuar dhe real",
   "plannedVsActualHint": "Vendos një shumë të planifikuar për kategori; shpenzimi real ndiqet automatikisht.",
+  "budgetPaceHint": "Shenja e vogël është dita e sotme: nëse shiriti e kalon, po shpenzoni më shpejt se sa ecën muaji.",
   "setBudget": "Vendos buxhetin",
   "pageFinancialHealth": "Shëndeti financiar",
   "healthScore": "Pikët e shëndetit financiar",

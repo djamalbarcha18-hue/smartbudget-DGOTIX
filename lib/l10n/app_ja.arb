@@ -399,6 +399,7 @@
   "monthTransactions": "今月の取引",
   "plannedVsActual": "予定と実績",
   "plannedVsActualHint": "カテゴリごとに予定額を設定すると、実際の支出が自動で追跡されます。",
+  "budgetPaceHint": "小さな目印は今日です。バーがそれを超えていれば、月の経過より速いペースで支出しています。",
   "setBudget": "予算を設定",
   "pageFinancialHealth": "家計の健康度",
   "healthScore": "家計の健康スコア",

@@ -399,6 +399,7 @@
   "monthTransactions": "Buchungen in diesem Monat",
   "plannedVsActual": "Geplant vs. tatsächlich",
   "plannedVsActualHint": "Lege pro Kategorie einen geplanten Betrag fest; die tatsächlichen Ausgaben werden automatisch erfasst.",
+  "budgetPaceHint": "Die kleine Markierung ist heute: Geht der Balken darüber hinaus, gibst du schneller aus, als der Monat vergeht.",
   "setBudget": "Budget festlegen",
   "pageFinancialHealth": "Finanzielle Gesundheit",
   "healthScore": "Wert der finanziellen Gesundheit",

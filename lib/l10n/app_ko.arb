@@ -399,6 +399,7 @@
   "monthTransactions": "이번 달 거래",
   "plannedVsActual": "계획 대비 실제",
   "plannedVsActualHint": "카테고리마다 계획 금액을 정하면 실제 지출이 자동으로 추적돼요.",
+  "budgetPaceHint": "작은 표시는 오늘입니다. 막대가 이를 넘으면 한 달이 지나는 속도보다 지출이 빠릅니다.",
   "setBudget": "예산 설정",
   "pageFinancialHealth": "재무 건강",
   "healthScore": "재무 건강 점수",

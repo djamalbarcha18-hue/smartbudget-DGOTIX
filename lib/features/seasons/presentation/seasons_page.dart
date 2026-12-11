@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:smartbudget/design_system/components/budget_progress_bar.dart';
 import 'package:smartbudget/design_system/motion/ds_motion.dart';
 import 'package:smartbudget/core/settings/islamic_features.dart';
 import 'package:smartbudget/core/money/money.dart';
@@ -281,8 +282,9 @@ class _PlanCard extends ConsumerWidget {
               valueColor: spent.minorUnits > budget ? c.expense : null,
             ),
             const SizedBox(height: DsSpacing.sm),
-            bar(budget == 0 ? 0 : spent.minorUnits / budget,
-                spent.minorUnits > budget ? c.expense : c.income),
+            // Spent against the season's budget: shared alert colours.
+            BudgetProgressBar(
+                spent: spent.minorUnits, budget: budget, minHeight: 9),
             const SizedBox(height: DsSpacing.md),
             Text(
               spent.minorUnits > budget

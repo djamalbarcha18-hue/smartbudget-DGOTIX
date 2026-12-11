@@ -469,6 +469,7 @@
   "monthTransactions": "Transactions this month",
   "plannedVsActual": "Planned vs actual",
   "plannedVsActualHint": "Set a planned amount per category; actual spending is tracked automatically.",
+  "budgetPaceHint": "The small mark is today: a bar past it is spending faster than the month is passing.",
   "setBudget": "Set budget",
 
   "pageFinancialHealth": "Financial Health",
