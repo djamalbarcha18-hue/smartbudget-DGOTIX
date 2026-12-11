@@ -399,6 +399,7 @@
   "monthTransactions": "Miamala ya mwezi huu",
   "plannedVsActual": "Mpango dhidi ya halisi",
   "plannedVsActualHint": "Weka kiasi kilichopangwa kwa kila kategoria; matumizi halisi yanafuatiliwa yenyewe.",
+  "budgetPaceHint": "Alama ndogo ni leo: upau ukiipita, unatumia pesa haraka kuliko mwezi unavyokwenda.",
   "setBudget": "Weka bajeti",
   "pageFinancialHealth": "Afya ya kifedha",
   "healthScore": "Alama ya afya ya kifedha",

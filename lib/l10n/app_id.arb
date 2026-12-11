@@ -399,6 +399,7 @@
   "monthTransactions": "Transaksi bulan ini",
   "plannedVsActual": "Rencana vs realisasi",
   "plannedVsActualHint": "Tetapkan jumlah rencana per kategori; pengeluaran nyata dipantau otomatis.",
+  "budgetPaceHint": "Tanda kecil adalah hari ini: jika bilah melewatinya, pengeluaran Anda lebih cepat dari berjalannya bulan.",
   "setBudget": "Atur anggaran",
   "pageFinancialHealth": "Kesehatan Keuangan",
   "healthScore": "Skor kesehatan keuangan",

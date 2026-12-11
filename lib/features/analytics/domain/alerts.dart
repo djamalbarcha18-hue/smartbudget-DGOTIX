@@ -1,3 +1,4 @@
+import 'package:smartbudget/core/budget/budget_alert.dart';
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/features/goals/domain/goal.dart';
 import 'package:smartbudget/features/goals/domain/goal_calculator.dart';
@@ -125,7 +126,6 @@ class AppAlert {
 /// fully unit-testable. Emits an alert ONLY when a real threshold is crossed.
 abstract final class AlertEngine {
   static const double _savingsFloor = 0.10; // 10%
-  static const double _budgetNearRatio = 0.9; // 90% of the planned amount
 
   static List<AppAlert> build({
     required Map<String, int> plannedByCategory, // minor units
@@ -141,7 +141,11 @@ abstract final class AlertEngine {
     plannedByCategory.forEach((String cat, int planned) {
       if (planned <= 0) return;
       final int actual = actualByCategory[cat] ?? 0;
-      if (actual > planned) {
+      // Same levels as the budget bars (one source: BudgetAlert), so the
+      // bell and the bar never disagree: red bar ⇔ "almost reached",
+      // over-budget bar ⇔ "budget exceeded".
+      final BudgetAlertLevel level = BudgetAlert.of(actual, planned);
+      if (level == BudgetAlertLevel.exceeded) {
         out.add(AppAlert(
           kind: AlertKind.budgetOver,
           severity: AlertSeverity.high,
@@ -150,7 +154,7 @@ abstract final class AlertEngine {
           route: '/budget',
           focusKey: cat,
         ));
-      } else if (actual >= planned * _budgetNearRatio) {
+      } else if (level == BudgetAlertLevel.warning) {
         out.add(AppAlert(
           kind: AlertKind.budgetNear,
           severity: AlertSeverity.medium,

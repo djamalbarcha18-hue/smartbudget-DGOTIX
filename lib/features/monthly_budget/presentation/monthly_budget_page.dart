@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:smartbudget/core/budget/budget_alert.dart';
+import 'package:smartbudget/core/time/app_clock.dart';
+import 'package:smartbudget/features/budget/domain/budget_pace.dart';
 import 'package:smartbudget/core/money/amount_input.dart';
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
@@ -156,11 +159,26 @@ class _BudgetSection extends ConsumerWidget {
       for (final String cat in all)
         if (!shown.contains(cat)) cat,
     ];
+    // "Today" on the bars of steady day-to-day categories, this month only.
+    final double? pace = BudgetPace.monthElapsed(
+        ref.watch(selectedYearProvider),
+        ref.watch(selectedMonthProvider),
+        AppClock.now());
+    double? paceFor(String cat) =>
+        Catalog.steadySpending.contains(cat) ? pace : null;
+    bool marked(String cat) {
+      final int p = planned[cat]?.minorUnits ?? 0;
+      return paceFor(cat) != null &&
+          p > 0 &&
+          BudgetAlert.of(actual[cat] ?? 0, p) != BudgetAlertLevel.exceeded;
+    }
+
     Widget row(String cat) => _BudgetRow(
           category: cat,
           plannedMinor: planned[cat]?.minorUnits ?? 0,
           actualMinor: actual[cat] ?? 0,
           currency: currency,
+          pace: paceFor(cat),
           highlighted: focusCategory == cat,
         );
 
@@ -173,6 +191,12 @@ class _BudgetSection extends ConsumerWidget {
           const SizedBox(height: DsSpacing.xs),
           Text(l.plannedVsActualHint,
               style: Theme.of(context).textTheme.bodySmall),
+          // Explains the small "today" mark, only when one is on screen.
+          if (shown.any(marked)) ...<Widget>[
+            const SizedBox(height: DsSpacing.xs),
+            Text(l.budgetPaceHint,
+                style: Theme.of(context).textTheme.labelSmall),
+          ],
           const SizedBox(height: DsSpacing.lg),
           for (final String cat in shown) row(cat),
           if (more.isNotEmpty)
@@ -199,6 +223,7 @@ class _BudgetRow extends ConsumerWidget {
     required this.plannedMinor,
     required this.actualMinor,
     required this.currency,
+    this.pace,
     this.highlighted = false,
   });
 
@@ -206,6 +231,7 @@ class _BudgetRow extends ConsumerWidget {
   final int plannedMinor;
   final int actualMinor;
   final String currency;
+  final double? pace;
   final bool highlighted;
 
   @override
@@ -213,6 +239,8 @@ class _BudgetRow extends ConsumerWidget {
     final DsColors c = context.dsColors;
     final AppLocalizations l = AppLocalizations.of(context);
     final bool over = plannedMinor > 0 && actualMinor > plannedMinor;
+    // How far over, so 101% and 300% don't read the same ("+35%").
+    final int? overPct = BudgetAlert.overPercent(actualMinor, plannedMinor);
     final String catLabel = Catalog.label(category,
         lang: appLangOf(context));
 
@@ -246,6 +274,18 @@ class _BudgetRow extends ConsumerWidget {
                       color: over ? c.expense : c.textPrimary,
                     ),
               ),
+              if (overPct != null) ...<Widget>[
+                const SizedBox(width: 4),
+                Text(
+                  '+$overPct%',
+                  // Figures read left-to-right even in Arabic.
+                  textDirection: TextDirection.ltr,
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: c.expense,
+                        fontWeight: FontWeight.w700,
+                      ),
+                ),
+              ],
               Text('  /  ', style: Theme.of(context).textTheme.labelSmall),
               InkWell(
                 onTap: () => _setPlanned(context, ref, l),
@@ -273,9 +313,11 @@ class _BudgetRow extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: 5),
-          // Colour follows the shared budget alert levels (green → orange →
-          // red → dark red, deep red only once over); full bar when over.
-          BudgetProgressBar(spent: actualMinor, budget: plannedMinor),
+          // Colour follows the shared budget alert levels (green → amber →
+          // red, a deeper red only once over, with a notch where the budget
+          // ended); a small mark shows today on steady categories.
+          BudgetProgressBar(
+              spent: actualMinor, budget: plannedMinor, pace: pace),
         ],
         ),
       ),

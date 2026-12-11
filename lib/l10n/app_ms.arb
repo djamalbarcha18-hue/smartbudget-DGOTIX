@@ -399,6 +399,7 @@
   "monthTransactions": "Transaksi bulan ini",
   "plannedVsActual": "Dirancang vs sebenar",
   "plannedVsActualHint": "Tetapkan jumlah dirancang untuk setiap kategori; perbelanjaan sebenar dijejak secara automatik.",
+  "budgetPaceHint": "Tanda kecil ialah hari ini: jika bar melepasinya, perbelanjaan anda lebih laju daripada perjalanan bulan.",
   "setBudget": "Tetapkan bajet",
   "pageFinancialHealth": "Kesihatan kewangan",
   "healthScore": "Skor kesihatan kewangan",

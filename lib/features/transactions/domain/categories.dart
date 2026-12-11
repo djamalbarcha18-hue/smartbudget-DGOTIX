@@ -73,6 +73,22 @@ abstract final class Catalog {
     'أخرى',
   ];
 
+  /// Expense categories spent little by little through the month, where
+  /// comparing spending with the days passed is meaningful (the "today"
+  /// mark on budget bars). Categories paid once or in lumps (housing,
+  /// bills, instalments, school fees, gifts…) and custom ones are left out
+  /// on purpose: a mark there would call a normal payment "too fast".
+  static const Set<String> steadySpending = <String>{
+    'الطعام',
+    'المطاعم',
+    'النقل',
+    'الوقود',
+    'التسوق',
+    'الترفيه',
+    'العناية الشخصية والتجميل',
+    'المنظفات ومستلزمات المنزل',
+  };
+
   static const List<String> paymentMethods = <String>[
     'نقداً',
     'بطاقة بنكية',

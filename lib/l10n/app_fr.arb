@@ -399,6 +399,7 @@
   "monthTransactions": "Transactions du mois",
   "plannedVsActual": "Prévu vs réel",
   "plannedVsActualHint": "Fixez un montant prévu par catégorie ; les dépenses réelles sont suivies automatiquement.",
+  "budgetPaceHint": "Le petit repère indique aujourd’hui : une barre qui le dépasse dépense plus vite que le mois ne passe.",
   "setBudget": "Fixer le budget",
   "pageFinancialHealth": "Santé financière",
   "healthScore": "Score de santé financière",

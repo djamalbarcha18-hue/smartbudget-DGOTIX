@@ -399,6 +399,7 @@
   "monthTransactions": "Transações deste mês",
   "plannedVsActual": "Planejado x real",
   "plannedVsActualHint": "Defina um valor planejado por categoria; o gasto real é acompanhado automaticamente.",
+  "budgetPaceHint": "A pequena marca é hoje: se a barra passar dela, você está gastando mais rápido do que o mês avança.",
   "setBudget": "Definir orçamento",
   "pageFinancialHealth": "Saúde financeira",
   "healthScore": "Pontuação de saúde financeira",

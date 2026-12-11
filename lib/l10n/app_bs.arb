@@ -399,6 +399,7 @@
   "monthTransactions": "Transakcije ovog mjeseca",
   "plannedVsActual": "Planirano i stvarno",
   "plannedVsActualHint": "Postavi planirani iznos po kategoriji; stvarna potrošnja se prati automatski.",
+  "budgetPaceHint": "Mala oznaka je današnji dan: ako je traka prođe, trošite brže nego što mjesec prolazi.",
   "setBudget": "Postavi budžet",
   "pageFinancialHealth": "Finansijsko zdravlje",
   "healthScore": "Ocjena finansijskog zdravlja",
