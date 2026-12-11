@@ -69,8 +69,14 @@ class _TripSharePageState extends ConsumerState<TripSharePage> {
   /// The clear template (paid plan): the whole photo, light details.
   bool _clear = false;
 
+  /// With [_clear]: everything on one dark see-through card over the photo.
+  bool _frosted = false;
+
   /// The words' colour on the clear template (the picture is never changed).
   Color _textColor = Colors.white;
+
+  /// An optional second colour for the place and the total (null: none).
+  Color? _accent;
   bool _busy = false;
 
   @override
@@ -82,9 +88,10 @@ class _TripSharePageState extends ConsumerState<TripSharePage> {
 
   /// The clear template needs the paid plan and a picture: asks for a photo
   /// when there is none.
+  /// [template]: 0 colour, 1 clear, 2 clear with a see-through card.
   Future<void> _chooseTemplate(
-      AppLocalizations l, bool clear, Destination? destination) async {
-    if (!clear) {
+      AppLocalizations l, int template, Destination? destination) async {
+    if (template == 0) {
       setState(() => _clear = false);
       return;
     }
@@ -94,7 +101,12 @@ class _TripSharePageState extends ConsumerState<TripSharePage> {
       await _pickPhoto(l, TripPhotoSource.gallery);
       if (_photo == null) return;
     }
-    if (mounted) setState(() => _clear = true);
+    if (mounted) {
+      setState(() {
+        _clear = true;
+        _frosted = template == 2;
+      });
+    }
   }
 
   Future<void> _pickPhoto(AppLocalizations l, TripPhotoSource source) async {
@@ -171,34 +183,40 @@ class _TripSharePageState extends ConsumerState<TripSharePage> {
     }
   }
 
-  /// A row of colour dots for the clear template's words.
-  Widget _textColours(AppLocalizations l, DsColors c) => Row(
+  /// A labelled row of colour dots; null is "none" (a crossed-out dot).
+  Widget _dots<T extends Color?>(String label, DsColors c, List<T> colours,
+          T selected, void Function(T) pick) =>
+      Row(
         children: <Widget>[
-          Text(l.tripTextColour, style: Theme.of(context).textTheme.bodyMedium),
+          Text(label, style: Theme.of(context).textTheme.bodyMedium),
           const Spacer(),
-          for (final Color colour in TripShareCard.clearTextColors)
+          for (final T colour in colours)
             Padding(
               padding: const EdgeInsetsDirectional.only(start: DsSpacing.xs),
               child: Semantics(
                 button: true,
-                selected: colour == _textColor,
-                label: l.tripTextColour,
+                selected: colour == selected,
+                label: label,
                 child: InkWell(
                   customBorder: const CircleBorder(),
-                  onTap: () => setState(() => _textColor = colour),
+                  onTap: () => setState(() => pick(colour)),
                   child: Container(
                     width: 30,
                     height: 30,
                     decoration: BoxDecoration(
-                      color: colour,
+                      color: colour ?? c.surface,
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: colour == _textColor
+                        color: colour == selected
                             ? c.brand
                             : Colors.black.withValues(alpha: 0.2),
-                        width: colour == _textColor ? 3 : 1,
+                        width: colour == selected ? 3 : 1,
                       ),
                     ),
+                    child: colour == null
+                        ? Icon(Icons.block_rounded,
+                            size: 18, color: c.border)
+                        : null,
                   ),
                 ),
               ),
@@ -356,28 +374,35 @@ class _TripSharePageState extends ConsumerState<TripSharePage> {
                   ),
                 ],
                 const SizedBox(height: DsSpacing.sm),
-                SegmentedButton<bool>(
+                // Three templates: labels only, so they fit a small phone.
+                SegmentedButton<int>(
                   showSelectedIcon: false,
-                  segments: <ButtonSegment<bool>>[
-                    ButtonSegment<bool>(
-                      value: false,
-                      icon: const Icon(Icons.palette_outlined, size: 18),
-                      label: Text(l.tripTemplateColour),
-                    ),
-                    ButtonSegment<bool>(
-                      value: true,
-                      icon: const Icon(Icons.workspace_premium_outlined,
-                          size: 18),
-                      label: Text(l.tripTemplateClear),
-                    ),
+                  segments: <ButtonSegment<int>>[
+                    ButtonSegment<int>(
+                        value: 0, label: Text(l.tripTemplateColour)),
+                    ButtonSegment<int>(
+                        value: 1, label: Text(l.tripTemplateClear)),
+                    ButtonSegment<int>(
+                        value: 2, label: Text(l.tripTemplateCard)),
                   ],
-                  selected: <bool>{_clear},
-                  onSelectionChanged: (Set<bool> v) =>
+                  selected: <int>{!_clear ? 0 : (_frosted ? 2 : 1)},
+                  onSelectionChanged: (Set<int> v) =>
                       _chooseTemplate(l, v.first, destination),
                 ),
                 if (_clear) ...<Widget>[
-                  const SizedBox(height: DsSpacing.sm),
-                  _textColours(l, c),
+                  // On the dark card the words are white: no choice needed.
+                  if (!_frosted) ...<Widget>[
+                    const SizedBox(height: DsSpacing.sm),
+                    _dots(l.tripTextColour, c, TripShareCard.clearTextColors,
+                        _textColor, (Color v) => _textColor = v),
+                  ],
+                  const SizedBox(height: DsSpacing.xs),
+                  _dots(
+                      l.tripAccentColour,
+                      c,
+                      <Color?>[null, ...TripShareCard.clearAccentColors],
+                      _accent,
+                      (Color? v) => _accent = v),
                 ],
                 const SizedBox(height: DsSpacing.sm),
                 // Story or feed post: each its own size, nothing stretched.
@@ -478,6 +503,8 @@ class _TripSharePageState extends ConsumerState<TripSharePage> {
                             child: TripShareCard(
                               clear: _clear,
                               textColor: _textColor,
+                              accentColor: _accent,
+                              frostedCard: _frosted,
                               format: _format,
                               report: report,
                               color: _color,

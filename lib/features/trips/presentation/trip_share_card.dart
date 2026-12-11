@@ -72,6 +72,8 @@ class TripShareCard extends StatelessWidget {
     this.showBranding = true,
     this.clear = false,
     this.textColor = Colors.white,
+    this.accentColor,
+    this.frostedCard = false,
     this.format = TripCardFormat.story,
     this.skin,
   });
@@ -113,13 +115,26 @@ class TripShareCard extends StatelessWidget {
   /// changed: no shade, no blur.
   final Color textColor;
 
-  /// The colours offered for the clear template's words.
+  /// The colours offered for the clear template's words: neutral, so the
+  /// small figures read on any photo.
   static const List<Color> clearTextColors = <Color>[
     Colors.white,
     Color(0xFF111827), // black
-    Color(0xFFFFF1D6), // cream
-    Color(0xFFF5C542), // gold
-    Color(0xFF0F2A4A), // navy
+  ];
+
+  /// On the clear template, an optional second colour for the two big words
+  /// only (the place and the total); null: the same as [textColor].
+  final Color? accentColor;
+
+  /// On the clear template, everything on one dark see-through card at the
+  /// bottom (the photo stays whole above it).
+  final bool frostedCard;
+
+  /// The accent colours offered (gold, cream, DGOTIX blue).
+  static const List<Color> clearAccentColors = <Color>[
+    Color(0xFFF5C542),
+    Color(0xFFFFE8C2),
+    Color(0xFF3B8BFF),
   ];
 
   final TripCardFormat format;
@@ -741,7 +756,8 @@ class TripShareCard extends StatelessWidget {
     String pct(double share) => _pct(context, (share * 100).round());
     // The user's colour for every word; the picture stays as it is. A soft
     // halo in the opposite tone keeps the words readable on any photo.
-    final Color fg = textColor;
+    // On the dark see-through card the words are always white.
+    final Color fg = frostedCard ? Colors.white : textColor;
     final bool darkWords = fg.computeLuminance() < 0.35; // dark words
     final List<Shadow> glassShade = <Shadow>[
       Shadow(
@@ -762,7 +778,21 @@ class TripShareCard extends StatelessWidget {
     final TextStyle soft = softGlass;
     // The Pro theme's accent, lightly, on the default white words only.
     final Color? accent = fg == Colors.white ? skin?.accent : null;
-    final Color? figure = accent;
+    // The user's accent, if any, for the two big words (place and total),
+    // with a halo that suits the accent itself.
+    TextStyle accented(Color? c) => c == null
+        ? onGlass
+        : base.copyWith(color: c, shadows: <Shadow>[
+            Shadow(
+                color: c.computeLuminance() < 0.35
+                    ? Colors.white.withValues(alpha: 0.6)
+                    : Colors.black.withValues(alpha: 0.5),
+                blurRadius: 8),
+          ]);
+    // The total: the user's accent, else the theme's touch.
+    final TextStyle bigWords = accented(accentColor ?? accent);
+    // The place: the user's accent only.
+    final TextStyle placeWords = accented(accentColor);
     final Color good = darkWords ? _good : const Color(0xFF34D399);
     final String kicker = switch (TripMath.status(trip, AppClock.now())) {
       TripStatus.ended => l.tripCardBack,
@@ -845,18 +875,13 @@ class TripShareCard extends StatelessWidget {
                           child: ColoredBox(
                               color: r.overBudget
                                   ? const Color(0xFFF87171)
-                                  : figure ?? good),
+                                  : good),
                         ),
                       ],
                     ),
                   ),
                 ),
               ),
-              if (!percentOnly) ...<Widget>[
-                SizedBox(width: 3 * u),
-                Text('${l.tripPlanned} ${money(r.budget!)}',
-                    style: softGlass.copyWith(fontSize: 3.1 * u)),
-              ],
             ],
           );
 
@@ -894,26 +919,21 @@ class TripShareCard extends StatelessWidget {
         if (caption != null)
           Text(caption,
               style: percentOnly
-                  ? onGlass.copyWith(
-                      fontSize: 5.6 * u,
-                      fontWeight: FontWeight.w800,
-                      color: figure ?? fg)
+                  ? bigWords.copyWith(
+                      fontSize: 5.6 * u, fontWeight: FontWeight.w800)
                   : softGlass.copyWith(fontSize: 3.2 * u)),
-        if (!percentOnly)
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: <Widget>[
-              Expanded(
-                child: Text(money(r.spent),
-                    style: onGlass.copyWith(
-                        fontSize: 9.4 * u,
-                        fontWeight: FontWeight.w800,
-                        color: figure ?? fg)),
-              ),
-              Text(l.tripPerDay(money(r.dailyAverage)),
-                  style: softGlass.copyWith(fontSize: 3.2 * u)),
-            ],
-          ),
+        if (!percentOnly) ...<Widget>[
+          Text(money(r.spent),
+              style: bigWords.copyWith(
+                  fontSize: 9.4 * u, fontWeight: FontWeight.w800)),
+          // What belongs to the total sits right under it, on the same side.
+          Text(
+              <String>[
+                l.tripPerDay(money(r.dailyAverage)),
+                if (r.hasBudget) '${l.tripPlanned} ${money(r.budget!)}',
+              ].join('  ·  '),
+              style: softGlass.copyWith(fontSize: 3.2 * u)),
+        ],
         if (budget != null) ...<Widget>[
           SizedBox(height: 1.8 * u),
           budget,
@@ -966,15 +986,59 @@ class TripShareCard extends StatelessWidget {
       ],
     );
 
-    // The picture, untouched.
+    // The picture, untouched; a thin white seam between collage photos.
     final Widget picture = photo != null
-        ? TripCollage(
-            photos: _photos,
-            gap: w / 100 * 0.8,
-            line: Color.lerp(_bg, Colors.black, 0.4)!)
+        ? TripCollage(photos: _photos, gap: w / 100 * 0.5, line: Colors.white)
         : Image.asset(asset!,
             fit: BoxFit.cover,
             errorBuilder: (_, __, ___) => const SizedBox.shrink());
+
+    // The place, its days and level.
+    final Widget header = Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              Icon(
+                  tripStatusIcon(
+                      TripMath.status(trip, AppClock.now())),
+                  size: 4.4 * u,
+                  color: fg.withValues(alpha: 0.85),
+                  shadows: shade),
+              SizedBox(width: 1.6 * u),
+              Expanded(
+                child: Text(kicker,
+                    style: soft.copyWith(
+                        fontSize: 3.6 * u, shadows: shade)),
+              ),
+            ],
+          ),
+          SizedBox(height: 0.8 * u),
+          Text(
+            destination?.nameFor(lang) ?? trip.destination,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: placeWords.copyWith(
+                fontSize: 9 * u, fontWeight: FontWeight.w800),
+          ),
+          SizedBox(height: 1.2 * u),
+          Wrap(
+            spacing: 4 * u,
+            children: <Widget>[
+              _meta(Icons.calendar_today_outlined,
+                  l.tripDaysCount(TripDays.total(trip)), onGlass, u),
+              if (trip.travelers > 1)
+                _meta(Icons.group_outlined,
+                    l.tripTravelersCount(trip.travelers), onGlass,
+                    u),
+              if (trip.level != null)
+                _meta(Icons.sell_outlined,
+                    tripLevelLabel(l, trip.level!), onGlass, u),
+            ],
+          ),
+        ],
+      );
 
     final double side = w * 0.07;
 
@@ -1001,59 +1065,50 @@ class TripShareCard extends StatelessWidget {
         children: <Widget>[
           ColoredBox(color: Color.lerp(_bg, Colors.black, 0.4)!),
           picture,
+          if (frostedCard)
+            // The photo whole, and one dark see-through card at the bottom
+            // holding everything.
+            Padding(
+              padding: EdgeInsetsDirectional.fromSTEB(
+                  w * 0.05, h * safeZone, w * 0.05, h * safeZone),
+              child: Align(
+                alignment: Alignment.bottomCenter,
+                child: Container(
+                  padding: EdgeInsets.all(5 * u),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withValues(alpha: 0.52),
+                    borderRadius: BorderRadius.circular(5 * u),
+                    border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.16)),
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      header,
+                      SizedBox(height: 3 * u),
+                      Flexible(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.topCenter,
+                          child: SizedBox(
+                              width: w * 0.9 - 10 * u, child: details),
+                        ),
+                      ),
+                      if (showBranding) branding,
+                    ],
+                  ),
+                ),
+              ),
+            )
+          else
           Padding(
             padding: EdgeInsetsDirectional.fromSTEB(
                 side, h * safeZone, side, h * safeZone),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                Padding(
-                  padding: EdgeInsets.zero,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: <Widget>[
-                      Row(
-                        children: <Widget>[
-                          Icon(
-                              tripStatusIcon(
-                                  TripMath.status(trip, AppClock.now())),
-                              size: 4.4 * u,
-                              color: fg.withValues(alpha: 0.85),
-                              shadows: shade),
-                          SizedBox(width: 1.6 * u),
-                          Expanded(
-                            child: Text(kicker,
-                                style: soft.copyWith(
-                                    fontSize: 3.6 * u, shadows: shade)),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 0.8 * u),
-                      Text(
-                        destination?.nameFor(lang) ?? trip.destination,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: onGlass.copyWith(
-                            fontSize: 9 * u, fontWeight: FontWeight.w800),
-                      ),
-                      SizedBox(height: 1.2 * u),
-                      Wrap(
-                        spacing: 4 * u,
-                        children: <Widget>[
-                          _meta(Icons.calendar_today_outlined,
-                              l.tripDaysCount(TripDays.total(trip)), onGlass, u),
-                          if (trip.travelers > 1)
-                            _meta(Icons.group_outlined,
-                                l.tripTravelersCount(trip.travelers), onGlass,
-                                u),
-                          if (trip.level != null)
-                            _meta(Icons.sell_outlined,
-                                tripLevelLabel(l, trip.level!), onGlass, u),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
+                header,
                 // Always a gap under the place: the figures never climb over
                 // it, and take at most a little over half the card.
                 SizedBox(height: 4 * u),
