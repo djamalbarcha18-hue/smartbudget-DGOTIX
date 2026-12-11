@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart' hide TextDirection;
+import 'package:intl/intl.dart';
 
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
 import 'package:smartbudget/core/money/money.dart';
@@ -657,16 +657,6 @@ class _PlanRow extends StatelessWidget {
                 style: t.bodySmall
                     ?.copyWith(fontWeight: FontWeight.w700, color: flag),
               ),
-              if (overPct != null && !percentOnly) ...<Widget>[
-                const SizedBox(width: 4),
-                Text(
-                  '+$overPct%',
-                  // Figures read left-to-right even in Arabic.
-                  textDirection: TextDirection.ltr,
-                  style: t.labelSmall?.copyWith(
-                      color: c.expense, fontWeight: FontWeight.w700),
-                ),
-              ],
             ],
           ),
           const SizedBox(height: DsSpacing.xs),
@@ -681,7 +671,10 @@ class _PlanRow extends StatelessWidget {
               padding: const EdgeInsets.only(top: 2),
               child: Text(
                 p.over
-                    ? l.tripItemOverBy(money(p.spent - p.planned))
+                    // "+X%" on the line below, where there is room: the
+                    // name row is already full on narrow phones.
+                    ? '${l.tripItemOverBy(money(p.spent - p.planned))}'
+                        '${overPct == null ? '' : ' · \u2066+$overPct%\u2069'}'
                     : l.tripItemLeftAmount(money(p.left)),
                 // Red from 90% of the share: an early, quiet heads-up.
                 style: t.labelSmall?.copyWith(
