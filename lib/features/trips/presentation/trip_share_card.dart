@@ -774,18 +774,19 @@ class TripShareCard extends StatelessWidget {
     final Color? accent = fg == Colors.white ? skin?.accent : null;
     // The user's accent, if any, for the two big words (place and total),
     // with a halo that suits the accent itself.
-    final Color? figure = accentColor ?? accent;
-    final TextStyle bigWords = figure == null
+    TextStyle accented(Color? c) => c == null
         ? onGlass
-        : base.copyWith(
-            color: figure,
-            shadows: <Shadow>[
-              Shadow(
-                  color: figure.computeLuminance() < 0.35
-                      ? Colors.white.withValues(alpha: 0.6)
-                      : Colors.black.withValues(alpha: 0.5),
-                  blurRadius: 8),
-            ]);
+        : base.copyWith(color: c, shadows: <Shadow>[
+            Shadow(
+                color: c.computeLuminance() < 0.35
+                    ? Colors.white.withValues(alpha: 0.6)
+                    : Colors.black.withValues(alpha: 0.5),
+                blurRadius: 8),
+          ]);
+    // The total: the user's accent, else the theme's touch.
+    final TextStyle bigWords = accented(accentColor ?? accent);
+    // The place: the user's accent only.
+    final TextStyle placeWords = accented(accentColor);
     final Color good = darkWords ? _good : const Color(0xFF34D399);
     final String kicker = switch (TripMath.status(trip, AppClock.now())) {
       TripStatus.ended => l.tripCardBack,
@@ -1043,7 +1044,7 @@ class TripShareCard extends StatelessWidget {
                         destination?.nameFor(lang) ?? trip.destination,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: bigWords.copyWith(
+                        style: placeWords.copyWith(
                             fontSize: 9 * u, fontWeight: FontWeight.w800),
                       ),
                       SizedBox(height: 1.2 * u),
