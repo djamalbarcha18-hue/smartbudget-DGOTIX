@@ -52,8 +52,6 @@ class _PulseCard extends StatelessWidget {
     required this.caption,
     required this.onTap,
     this.valueColor,
-    this.progress,
-    this.progressColor,
     this.budget,
   });
 
@@ -63,11 +61,9 @@ class _PulseCard extends StatelessWidget {
   final String caption;
   final VoidCallback onTap;
   final Color? valueColor;
-  final double? progress;
-  final Color? progressColor;
-
-  /// Spent and planned (minor units) when the bar is a budget bar: it then
-  /// takes the shared budget alert colours instead of [progressColor].
+  /// Spent and planned (minor units) for the bar, which takes the shared
+  /// budget alert colours. Without it the bar is an empty track, so every
+  /// card in the row keeps the same height.
   final ({int spent, int planned})? budget;
 
   @override
@@ -109,24 +105,7 @@ class _PulseCard extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: t.bodySmall?.copyWith(color: c.textMuted)),
           const SizedBox(height: DsSpacing.sm),
-          if (budget case (spent: final int spent, planned: final int planned))
-            BudgetProgressBar(spent: spent, budget: planned)
-          else
-          ClipRRect(
-            borderRadius: DsRadius.brPill,
-            child: DsEased(
-              // Fills smoothly to where it stands (once on screen, then from
-              // the last value); the bar always ends on the real figure.
-              value: (progress ?? 0).clamp(0.0, 1.0),
-              builder: (_, double v) => LinearProgressIndicator(
-                value: v,
-                minHeight: 6,
-                backgroundColor: c.surfaceMuted,
-                valueColor: AlwaysStoppedAnimation<Color>(
-                  progress == null ? Colors.transparent : (progressColor ?? c.brand)),
-              ),
-            ),
-          ),
+          BudgetProgressBar(spent: budget?.spent, budget: budget?.planned),
         ],
       ),
     );
