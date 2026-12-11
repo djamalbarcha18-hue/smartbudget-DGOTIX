@@ -1342,6 +1342,7 @@
   "tripPreview": "Tam ekran önizleme",
   "tripSafeZones": "Hikâye güvenli alanları",
   "tripTextColour": "Yazı rengi",
+  "tripAccentColour": "Vurgu rengi",
   "tripPhotoGallery": "Galeriden",
   "tripPhotoCamera": "Fotoğraf çek",
   "tripPhotoDenied": "Fotoğraf eklemek için telefon ayarlarından SmartBudget’in fotoğraflarınıza veya kameranıza erişmesine izin verin.",

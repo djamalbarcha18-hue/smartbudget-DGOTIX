@@ -71,6 +71,9 @@ class _TripSharePageState extends ConsumerState<TripSharePage> {
 
   /// The words' colour on the clear template (the picture is never changed).
   Color _textColor = Colors.white;
+
+  /// An optional second colour for the place and the total (null: none).
+  Color? _accent;
   bool _busy = false;
 
   @override
@@ -171,34 +174,40 @@ class _TripSharePageState extends ConsumerState<TripSharePage> {
     }
   }
 
-  /// A row of colour dots for the clear template's words.
-  Widget _textColours(AppLocalizations l, DsColors c) => Row(
+  /// A labelled row of colour dots; null is "none" (a crossed-out dot).
+  Widget _dots<T extends Color?>(String label, DsColors c, List<T> colours,
+          T selected, void Function(T) pick) =>
+      Row(
         children: <Widget>[
-          Text(l.tripTextColour, style: Theme.of(context).textTheme.bodyMedium),
+          Text(label, style: Theme.of(context).textTheme.bodyMedium),
           const Spacer(),
-          for (final Color colour in TripShareCard.clearTextColors)
+          for (final T colour in colours)
             Padding(
               padding: const EdgeInsetsDirectional.only(start: DsSpacing.xs),
               child: Semantics(
                 button: true,
-                selected: colour == _textColor,
-                label: l.tripTextColour,
+                selected: colour == selected,
+                label: label,
                 child: InkWell(
                   customBorder: const CircleBorder(),
-                  onTap: () => setState(() => _textColor = colour),
+                  onTap: () => setState(() => pick(colour)),
                   child: Container(
                     width: 30,
                     height: 30,
                     decoration: BoxDecoration(
-                      color: colour,
+                      color: colour ?? c.surface,
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: colour == _textColor
+                        color: colour == selected
                             ? c.brand
                             : Colors.black.withValues(alpha: 0.2),
-                        width: colour == _textColor ? 3 : 1,
+                        width: colour == selected ? 3 : 1,
                       ),
                     ),
+                    child: colour == null
+                        ? Icon(Icons.block_rounded,
+                            size: 18, color: c.border)
+                        : null,
                   ),
                 ),
               ),
@@ -377,7 +386,15 @@ class _TripSharePageState extends ConsumerState<TripSharePage> {
                 ),
                 if (_clear) ...<Widget>[
                   const SizedBox(height: DsSpacing.sm),
-                  _textColours(l, c),
+                  _dots(l.tripTextColour, c, TripShareCard.clearTextColors,
+                      _textColor, (Color v) => _textColor = v),
+                  const SizedBox(height: DsSpacing.xs),
+                  _dots(
+                      l.tripAccentColour,
+                      c,
+                      <Color?>[null, ...TripShareCard.clearAccentColors],
+                      _accent,
+                      (Color? v) => _accent = v),
                 ],
                 const SizedBox(height: DsSpacing.sm),
                 // Story or feed post: each its own size, nothing stretched.
@@ -478,6 +495,7 @@ class _TripSharePageState extends ConsumerState<TripSharePage> {
                             child: TripShareCard(
                               clear: _clear,
                               textColor: _textColor,
+                              accentColor: _accent,
                               format: _format,
                               report: report,
                               color: _color,

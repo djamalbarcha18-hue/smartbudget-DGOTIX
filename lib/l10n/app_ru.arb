@@ -1342,6 +1342,7 @@
   "tripPreview": "Полноэкранный просмотр",
   "tripSafeZones": "Безопасные зоны истории",
   "tripTextColour": "Цвет текста",
+  "tripAccentColour": "Акцентный цвет",
   "tripPhotoGallery": "Из галереи",
   "tripPhotoCamera": "Сделать фото",
   "tripPhotoDenied": "Чтобы добавить фото, разрешите SmartBudget доступ к фото или камере в настройках телефона.",

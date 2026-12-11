@@ -1342,6 +1342,7 @@
   "tripPreview": "全屏预览",
   "tripSafeZones": "快拍安全区域",
   "tripTextColour": "文字颜色",
+  "tripAccentColour": "强调色",
   "tripPhotoGallery": "从相册",
   "tripPhotoCamera": "拍照",
   "tripPhotoDenied": "要添加照片，请在手机设置中允许 SmartBudget 使用你的照片或相机。",

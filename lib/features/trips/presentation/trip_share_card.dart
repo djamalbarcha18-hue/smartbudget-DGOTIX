@@ -72,6 +72,7 @@ class TripShareCard extends StatelessWidget {
     this.showBranding = true,
     this.clear = false,
     this.textColor = Colors.white,
+    this.accentColor,
     this.format = TripCardFormat.story,
     this.skin,
   });
@@ -113,13 +114,22 @@ class TripShareCard extends StatelessWidget {
   /// changed: no shade, no blur.
   final Color textColor;
 
-  /// The colours offered for the clear template's words.
+  /// The colours offered for the clear template's words: neutral, so the
+  /// small figures read on any photo.
   static const List<Color> clearTextColors = <Color>[
     Colors.white,
     Color(0xFF111827), // black
-    Color(0xFFFFF1D6), // cream
-    Color(0xFFF5C542), // gold
-    Color(0xFF0F2A4A), // navy
+  ];
+
+  /// On the clear template, an optional second colour for the two big words
+  /// only (the place and the total); null: the same as [textColor].
+  final Color? accentColor;
+
+  /// The accent colours offered (gold, cream, DGOTIX blue).
+  static const List<Color> clearAccentColors = <Color>[
+    Color(0xFFF5C542),
+    Color(0xFFFFE8C2),
+    Color(0xFF3B8BFF),
   ];
 
   final TripCardFormat format;
@@ -762,7 +772,20 @@ class TripShareCard extends StatelessWidget {
     final TextStyle soft = softGlass;
     // The Pro theme's accent, lightly, on the default white words only.
     final Color? accent = fg == Colors.white ? skin?.accent : null;
-    final Color? figure = accent;
+    // The user's accent, if any, for the two big words (place and total),
+    // with a halo that suits the accent itself.
+    final Color? figure = accentColor ?? accent;
+    final TextStyle bigWords = figure == null
+        ? onGlass
+        : base.copyWith(
+            color: figure,
+            shadows: <Shadow>[
+              Shadow(
+                  color: figure.computeLuminance() < 0.35
+                      ? Colors.white.withValues(alpha: 0.6)
+                      : Colors.black.withValues(alpha: 0.5),
+                  blurRadius: 8),
+            ]);
     final Color good = darkWords ? _good : const Color(0xFF34D399);
     final String kicker = switch (TripMath.status(trip, AppClock.now())) {
       TripStatus.ended => l.tripCardBack,
@@ -845,18 +868,13 @@ class TripShareCard extends StatelessWidget {
                           child: ColoredBox(
                               color: r.overBudget
                                   ? const Color(0xFFF87171)
-                                  : figure ?? good),
+                                  : good),
                         ),
                       ],
                     ),
                   ),
                 ),
               ),
-              if (!percentOnly) ...<Widget>[
-                SizedBox(width: 3 * u),
-                Text('${l.tripPlanned} ${money(r.budget!)}',
-                    style: softGlass.copyWith(fontSize: 3.1 * u)),
-              ],
             ],
           );
 
@@ -894,26 +912,21 @@ class TripShareCard extends StatelessWidget {
         if (caption != null)
           Text(caption,
               style: percentOnly
-                  ? onGlass.copyWith(
-                      fontSize: 5.6 * u,
-                      fontWeight: FontWeight.w800,
-                      color: figure ?? fg)
+                  ? bigWords.copyWith(
+                      fontSize: 5.6 * u, fontWeight: FontWeight.w800)
                   : softGlass.copyWith(fontSize: 3.2 * u)),
-        if (!percentOnly)
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: <Widget>[
-              Expanded(
-                child: Text(money(r.spent),
-                    style: onGlass.copyWith(
-                        fontSize: 9.4 * u,
-                        fontWeight: FontWeight.w800,
-                        color: figure ?? fg)),
-              ),
-              Text(l.tripPerDay(money(r.dailyAverage)),
-                  style: softGlass.copyWith(fontSize: 3.2 * u)),
-            ],
-          ),
+        if (!percentOnly) ...<Widget>[
+          Text(money(r.spent),
+              style: bigWords.copyWith(
+                  fontSize: 9.4 * u, fontWeight: FontWeight.w800)),
+          // What belongs to the total sits right under it, on the same side.
+          Text(
+              <String>[
+                l.tripPerDay(money(r.dailyAverage)),
+                if (r.hasBudget) '${l.tripPlanned} ${money(r.budget!)}',
+              ].join('  ·  '),
+              style: softGlass.copyWith(fontSize: 3.2 * u)),
+        ],
         if (budget != null) ...<Widget>[
           SizedBox(height: 1.8 * u),
           budget,
@@ -966,12 +979,9 @@ class TripShareCard extends StatelessWidget {
       ],
     );
 
-    // The picture, untouched.
+    // The picture, untouched; a thin white seam between collage photos.
     final Widget picture = photo != null
-        ? TripCollage(
-            photos: _photos,
-            gap: w / 100 * 0.8,
-            line: Color.lerp(_bg, Colors.black, 0.4)!)
+        ? TripCollage(photos: _photos, gap: w / 100 * 0.5, line: Colors.white)
         : Image.asset(asset!,
             fit: BoxFit.cover,
             errorBuilder: (_, __, ___) => const SizedBox.shrink());
@@ -1033,7 +1043,7 @@ class TripShareCard extends StatelessWidget {
                         destination?.nameFor(lang) ?? trip.destination,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: onGlass.copyWith(
+                        style: bigWords.copyWith(
                             fontSize: 9 * u, fontWeight: FontWeight.w800),
                       ),
                       SizedBox(height: 1.2 * u),
