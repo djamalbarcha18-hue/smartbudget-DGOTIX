@@ -275,7 +275,7 @@ class TripShareCard extends StatelessWidget {
                   ConstrainedBox(
                     constraints: BoxConstraints(
                         maxHeight:
-                            h * (format == TripCardFormat.post ? 0.42 : 0.4)),
+                            h * (format == TripCardFormat.post ? 0.42 : 0.44)),
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       alignment: Alignment.bottomCenter,
@@ -322,33 +322,11 @@ class TripShareCard extends StatelessWidget {
     final TripReport r = report;
     final TextStyle ink = base.copyWith(color: _ink);
     final TextStyle muted = base.copyWith(color: _muted, fontSize: 3 * u);
-    String money(Money m) => MoneyFormatter.format(m);
-    String pct(double share) => '${(share * 100).round()}%';
+    String money(Money m) => _money(m);
+    String pct(double share) => _pct(context, (share * 100).round());
 
-    // Largest items, the rest together as "Other".
-    final int keep = compact ? 3 : (r.hasBudget ? 3 : 5);
-    final List<TripItemShare> named = r.categories
-        .where((TripItemShare c) => c.item != TripItem.other)
-        .toList();
-    final List<TripItemShare> cats;
-    if (r.categories.length <= keep + 1) {
-      cats = r.categories;
-    } else {
-      final List<TripItemShare> rest = r.categories
-          .where((TripItemShare c) => !named.take(keep).contains(c))
-          .toList();
-      cats = <TripItemShare>[
-        ...named.take(keep),
-        TripItemShare(
-          TripItem.other,
-          Money(
-              rest.fold<int>(
-                  0, (int a, TripItemShare c) => a + c.amount.minorUnits),
-              r.currency),
-          rest.fold<double>(0, (double a, TripItemShare c) => a + c.share),
-        ),
-      ];
-    }
+    // The essentials in a fixed order, the rest together as "Other".
+    final List<TripItemShare> cats = _grouped();
 
     final Widget headline;
     if (!percentOnly) {
@@ -387,7 +365,8 @@ class TripShareCard extends StatelessWidget {
     final List<Widget> rows = <Widget>[
       for (int i = 0; i < cats.length; i++)
         Padding(
-          padding: EdgeInsetsDirectional.only(top: 1.6 * u),
+          // Tighter beside a picture.
+          padding: EdgeInsetsDirectional.only(top: (compact ? 1.1 : 1.6) * u),
           child: Row(
             children: <Widget>[
               Container(
@@ -428,41 +407,22 @@ class TripShareCard extends StatelessWidget {
         children: <Widget>[
           headline,
           SizedBox(height: 3 * u),
-          _segments(cats, u, keep),
+          _segments(cats, u),
           SizedBox(height: 0.6 * u),
-          if (compact)
+          // Up to four items: one aligned list. More: two columns, each
+          // name with its value under it, so eight fit at full text size.
+          if (cats.length > _listMax)
             Padding(
-              padding: EdgeInsetsDirectional.only(top: 2.2 * u),
-              child: Wrap(
-                spacing: 3.4 * u,
-                runSpacing: 1.2 * u,
-                children: <Widget>[
-                  for (int i = 0; i < cats.length; i++)
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: <Widget>[
-                        Container(
-                          width: 2 * u,
-                          height: 2 * u,
-                          decoration: BoxDecoration(
-                            color: tripItemColor(cats[i].item),
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                        SizedBox(width: 1.2 * u),
-                        // A long name never runs off the card.
-                        Flexible(
-                          child: Text(
-                            '${tripItemLabel(l, cats[i].item)} '
-                            '${percentOnly ? pct(cats[i].share) : money(cats[i].amount)}',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: ink.copyWith(fontSize: 3.1 * u),
-                          ),
-                        ),
-                      ],
-                    ),
-                ],
+              padding: EdgeInsetsDirectional.only(top: 2.4 * u),
+              child: _itemGrid(
+                l,
+                cats,
+                u,
+                label: base.copyWith(color: _muted, fontSize: 3 * u),
+                value: ink.copyWith(
+                    fontSize: 3.8 * u, fontWeight: FontWeight.w800),
+                text: (TripItemShare c) =>
+                    percentOnly ? pct(c.share) : money(c.amount),
               ),
             )
           else
@@ -472,12 +432,15 @@ class TripShareCard extends StatelessWidget {
               padding: EdgeInsets.symmetric(vertical: 3 * u),
               child: const Divider(height: 1, color: _track),
             ),
-            _bar(l.tripPlanned, percentOnly ? '100%' : money(r.budget!),
-                r.budget!.minorUnits / _scale, _mark, ink, muted, u),
-            SizedBox(height: 2 * u),
+            // In percentages the plan is always 100%: one bar says it all.
+            if (!percentOnly) ...<Widget>[
+              _bar(l.tripPlanned, money(r.budget!),
+                  r.budget!.minorUnits / _scale, _mark, ink, muted, u),
+              SizedBox(height: 2 * u),
+            ],
             _bar(
                 l.tripActual,
-                percentOnly ? '${r.usedPct}%' : money(r.spent),
+                percentOnly ? _pct(context, r.usedPct!) : money(r.spent),
                 r.spent.minorUnits / _scale,
                 r.overBudget ? _bad : _good,
                 ink,
@@ -510,7 +473,7 @@ class TripShareCard extends StatelessWidget {
                   _tile(
                       l.tripDailyAverage,
                       percentOnly
-                          ? '${r.dailyPctOfBudget}%'
+                          ? _pct(context, r.dailyPctOfBudget!)
                           : money(r.dailyAverage),
                       ink,
                       muted,
@@ -518,7 +481,8 @@ class TripShareCard extends StatelessWidget {
                   _tile(
                       r.overBudget ? l.tripOverBudget : l.tripSavedLabel,
                       percentOnly
-                          ? '${r.overBudget ? r.overPct : (r.savedPct ?? 0)}%'
+                          ? _pct(context,
+                              r.overBudget ? r.overPct! : (r.savedPct ?? 0))
                           : money(r.overBudget
                               ? r.spent - r.budget!
                               : r.difference!),
@@ -528,7 +492,7 @@ class TripShareCard extends StatelessWidget {
                   if (r.top != null)
                     _tile(
                         l.tripTopSpentOn, // in the traveller's own words
-                        tripItemLabel(l, r.top!.item),
+                        _topLabel(l),
                         ink,
                         muted,
                         u),
@@ -540,6 +504,130 @@ class TripShareCard extends StatelessWidget {
     );
   }
 
+  /// Money on the card: whole amounts without ".00", so it reads at a glance.
+  static String _money(Money m) =>
+      MoneyFormatter.format(m, trimWholeDecimals: true);
+
+  /// A percentage that looks the same everywhere on the card. In a
+  /// right-to-left language a lone "22%" and "22%" after a word were drawn
+  /// differently ("22%" vs "%22"); the Arabic letter mark puts every one in
+  /// the same order as inside a sentence.
+  static String _pct(BuildContext context, int value) =>
+      Directionality.of(context) == TextDirection.rtl
+          ? '؜$value%'
+          : '$value%';
+
+  /// What anyone planning a trip asks about, always in this order so cards
+  /// compare at a glance: flights, stay (or the agency package), food,
+  /// transport, activities, shopping & gifts, internet & phone. Shown only
+  /// when spent on; emergencies and anything else go under "Other".
+  static const List<TripItem> essentials = <TripItem>[
+    TripItem.flights,
+    TripItem.stay,
+    TripItem.package,
+    TripItem.food,
+    TripItem.transport,
+    TripItem.activities,
+    TripItem.gifts,
+    TripItem.connectivity,
+  ];
+
+  /// The [essentials] spent on, in their fixed order, then everything else
+  /// together as "Other", so the lines always add up to the total.
+  List<TripItemShare> _grouped() {
+    final TripReport r = report;
+    final List<TripItemShare> shown = <TripItemShare>[
+      for (final TripItem item in essentials)
+        ...r.categories.where(
+            (TripItemShare c) => c.item == item && c.amount.minorUnits > 0),
+    ];
+    final List<TripItemShare> rest =
+        r.categories.where((TripItemShare c) => !shown.contains(c)).toList();
+    final int restMinor =
+        rest.fold<int>(0, (int a, TripItemShare c) => a + c.amount.minorUnits);
+    return <TripItemShare>[
+      ...shown,
+      if (restMinor > 0)
+        TripItemShare(
+          TripItem.other,
+          Money(restMinor, r.currency),
+          rest.fold<double>(0, (double a, TripItemShare c) => a + c.share),
+        ),
+    ];
+  }
+
+  /// Above this many items the card uses the two-column grid.
+  static const int _listMax = 4;
+
+  /// The items two by two: the item's icon in its colour, its name, and its
+  /// value under the name. Half the lines of a list at the same text size.
+  Widget _itemGrid(
+    AppLocalizations l,
+    List<TripItemShare> cats,
+    double u, {
+    required TextStyle label,
+    required TextStyle value,
+    required String Function(TripItemShare) text,
+    List<Shadow>? iconShadows,
+  }) {
+    Widget cell(TripItemShare c) => Row(
+          children: <Widget>[
+            Icon(tripItemIcon(c.item),
+                size: 4.6 * u,
+                color: tripItemColor(c.item),
+                shadows: iconShadows),
+            SizedBox(width: 1.8 * u),
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(tripItemLabel(l, c.item),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: label),
+                  Text(text(c),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: value),
+                ],
+              ),
+            ),
+          ],
+        );
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        for (int i = 0; i < cats.length; i += 2)
+          Padding(
+            padding: EdgeInsetsDirectional.only(top: i == 0 ? 0 : 2 * u),
+            child: Row(
+              children: <Widget>[
+                Expanded(child: cell(cats[i])),
+                SizedBox(width: 3 * u),
+                Expanded(
+                    child: i + 1 < cats.length
+                        ? cell(cats[i + 1])
+                        : const SizedBox.shrink()),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+
+  /// The largest item; two when they are tied ("Transport · Flights").
+  String _topLabel(AppLocalizations l) {
+    final List<TripItemShare> cats = report.categories;
+    final TripItemShare top = cats.first;
+    return cats
+        .where((TripItemShare c) => c.amount.minorUnits == top.amount.minorUnits)
+        .take(2)
+        .map((TripItemShare c) => tripItemLabel(l, c.item))
+        .join(' · ');
+  }
+
   double get _scale {
     final TripReport r = report;
     final int a = r.budget!.minorUnits;
@@ -547,7 +635,7 @@ class TripShareCard extends StatelessWidget {
     return (a > b ? a : b).toDouble();
   }
 
-  Widget _segments(List<TripItemShare> cats, double u, int keep) =>
+  Widget _segments(List<TripItemShare> cats, double u) =>
       SizedBox(
         height: 2.6 * u,
         child: Row(
@@ -631,8 +719,8 @@ class TripShareCard extends StatelessWidget {
       TextStyle base, double w, double h, double u, String? asset) {
     final TripReport r = report;
     final Trip trip = r.trip;
-    String money(Money m) => MoneyFormatter.format(m);
-    String pct(double share) => '${(share * 100).round()}%';
+    String money(Money m) => _money(m);
+    String pct(double share) => _pct(context, (share * 100).round());
     final TextStyle soft =
         base.copyWith(color: Colors.white.withValues(alpha: 0.82));
     const List<Shadow> shade = _textShadow;
@@ -644,41 +732,102 @@ class TripShareCard extends StatelessWidget {
       TripStatus.upcoming => l.tripCardNext,
     };
 
-    // One line: the three largest categories.
-    final List<TripItemShare> top = r.categories.take(3).toList();
-    final Widget categories = Wrap(
-      spacing: 3.2 * u,
-      runSpacing: 1 * u,
+    // The essentials and "Other": one aligned list (name at the start,
+    // value at the end) that adds up to the total.
+    final List<TripItemShare> cats = _grouped();
+    final Widget categories = cats.length > _listMax
+        ? _itemGrid(
+            l,
+            cats,
+            u,
+            label: soft.copyWith(fontSize: 3 * u, shadows: shade),
+            value: base.copyWith(
+                fontSize: 3.8 * u, fontWeight: FontWeight.w800, shadows: shade),
+            iconShadows: shade,
+            text: (TripItemShare c) =>
+                percentOnly ? pct(c.share) : money(c.amount),
+          )
+        : Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        for (int i = 0; i < top.length; i++)
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              Container(
-                width: 1.8 * u,
-                height: 1.8 * u,
-                decoration: BoxDecoration(
-                    color: tripItemColor(top[i].item), shape: BoxShape.circle),
-              ),
-              SizedBox(width: 1.2 * u),
-              Flexible(
-                child: Text(
-                  '${tripItemLabel(l, top[i].item)} '
-                  '${percentOnly ? pct(top[i].share) : money(top[i].amount)}',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: soft.copyWith(fontSize: 3.1 * u, shadows: shade),
+        for (int i = 0; i < cats.length; i++)
+          Padding(
+            padding: EdgeInsetsDirectional.only(top: i == 0 ? 0 : 1.2 * u),
+            child: Row(
+              children: <Widget>[
+                Container(
+                  width: 2 * u,
+                  height: 2 * u,
+                  decoration: BoxDecoration(
+                      color: tripItemColor(cats[i].item),
+                      shape: BoxShape.circle),
                 ),
-              ),
-            ],
+                SizedBox(width: 2 * u),
+                Expanded(
+                  child: Text(tripItemLabel(l, cats[i].item),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: soft.copyWith(fontSize: 3.4 * u, shadows: shade)),
+                ),
+                SizedBox(width: 2 * u),
+                Text(
+                    percentOnly
+                        ? pct(cats[i].share)
+                        : money(cats[i].amount),
+                    style: base.copyWith(
+                        fontSize: 3.5 * u,
+                        fontWeight: FontWeight.w700,
+                        shadows: shade)),
+              ],
+            ),
           ),
       ],
     );
 
+    // The budget, so the saving has its context: a thin bar of what was
+    // used, and the plan beside it (its amount only in values).
+    final Widget? budget = !r.hasBudget
+        ? null
+        : Row(
+            children: <Widget>[
+              Expanded(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(2 * u),
+                  child: SizedBox(
+                    height: 1.6 * u,
+                    child: Stack(
+                      children: <Widget>[
+                        Positioned.fill(
+                            child: ColoredBox(
+                                color: Colors.white.withValues(alpha: 0.28))),
+                        FractionallySizedBox(
+                          alignment: AlignmentDirectional.centerStart,
+                          widthFactor: (r.spent.minorUnits / _scale)
+                              .clamp(0.0, 1.0),
+                          heightFactor: 1,
+                          child: ColoredBox(
+                              color: r.overBudget
+                                  ? const Color(0xFFF87171)
+                                  : accent ?? const Color(0xFF34D399)),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              if (!percentOnly) ...<Widget>[
+                SizedBox(width: 3 * u),
+                Text('${l.tripPlanned} ${money(r.budget!)}',
+                    style: soft.copyWith(fontSize: 3.1 * u, shadows: shade)),
+              ],
+            ],
+          );
+
     final String? headline = !percentOnly
         ? money(r.spent)
         : r.hasBudget
-            ? '${r.usedPct}%'
+            ? _pct(context, r.usedPct!)
             : null;
     final String? caption = !percentOnly
         ? l.tripTotalSpent
@@ -710,9 +859,12 @@ class TripShareCard extends StatelessWidget {
                   Colors.black.withValues(alpha: 0.42),
                   Colors.black.withValues(alpha: 0),
                   Colors.black.withValues(alpha: 0),
-                  Colors.black.withValues(alpha: 0.72),
+                  // Deeper under the figures, so white text stays readable
+                  // even on a bright sky or a white wall.
+                  Colors.black.withValues(alpha: 0.55),
+                  Colors.black.withValues(alpha: 0.82),
                 ],
-                stops: const <double>[0, 0.3, 0.52, 1],
+                stops: const <double>[0, 0.28, 0.4, 0.62, 1],
               ),
             ),
           ),
@@ -760,54 +912,82 @@ class TripShareCard extends StatelessWidget {
                           base, u),
                   ],
                 ),
-                const Spacer(),
-                if (r.underBudget)
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: Container(
-                      margin: EdgeInsetsDirectional.only(bottom: 2.4 * u),
-                      padding: EdgeInsetsDirectional.symmetric(
-                          horizontal: 3 * u, vertical: 1 * u),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.18),
-                        borderRadius: BorderRadius.circular(10 * u),
-                        border: Border.all(
-                            color: accent?.withValues(alpha: 0.85) ??
-                                Colors.white.withValues(alpha: 0.35)),
+                // The figures sit at the bottom and shrink, never overflow,
+                // when the names are long or the card is a post; the brand
+                // and its QR code below keep their size.
+                Expanded(
+                  child: Align(
+                    alignment: Alignment.bottomCenter,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.bottomCenter,
+                      child: SizedBox(
+                        width: w * 0.86,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: <Widget>[
+                            if (r.underBudget)
+                              Align(
+                                alignment: AlignmentDirectional.centerStart,
+                                child: Container(
+                                  margin: EdgeInsetsDirectional.only(bottom: 2.4 * u),
+                                  padding: EdgeInsetsDirectional.symmetric(
+                                      horizontal: 3 * u, vertical: 1 * u),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white.withValues(alpha: 0.18),
+                                    borderRadius: BorderRadius.circular(10 * u),
+                                    border: Border.all(
+                                        color: accent?.withValues(alpha: 0.85) ??
+                                            Colors.white.withValues(alpha: 0.35)),
+                                  ),
+                                  child: Text(l.tripSavedPct(r.savedPct!),
+                                      style: base.copyWith(
+                                          fontSize: 3.4 * u, fontWeight: FontWeight.w700)),
+                                ),
+                              ),
+                            if (caption != null)
+                              Text(caption,
+                                  style: percentOnly
+                                      ? base.copyWith(
+                                          fontSize: 5.6 * u,
+                                          fontWeight: FontWeight.w800,
+                                          color: accent,
+                                          shadows: shade)
+                                      : soft.copyWith(fontSize: 3.2 * u, shadows: shade)),
+                            if (headline != null && !percentOnly)
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: <Widget>[
+                                  Expanded(
+                                    child: Text(headline,
+                                        style: base.copyWith(
+                                            fontSize: 9.4 * u,
+                                            fontWeight: FontWeight.w800,
+                                            color: accent,
+                                            shadows: shade)),
+                                  ),
+                                  Text(l.tripPerDay(money(r.dailyAverage)),
+                                      style:
+                                          soft.copyWith(fontSize: 3.2 * u, shadows: shade)),
+                                ],
+                              ),
+                            if (budget != null) ...<Widget>[
+                              SizedBox(height: 1.8 * u),
+                              budget,
+                            ],
+                            SizedBox(height: 2.6 * u),
+                            // The coloured bar, as in the app: one segment
+                            // per item, in the same order as the list.
+                            _segments(cats, u),
+                            SizedBox(height: 2.4 * u),
+                            categories,
+                          ],
+                        ),
                       ),
-                      child: Text(l.tripSavedPct(r.savedPct!),
-                          style: base.copyWith(
-                              fontSize: 3.4 * u, fontWeight: FontWeight.w700)),
                     ),
                   ),
-                if (caption != null)
-                  Text(caption,
-                      style: percentOnly
-                          ? base.copyWith(
-                              fontSize: 5.6 * u,
-                              fontWeight: FontWeight.w800,
-                              color: accent,
-                              shadows: shade)
-                          : soft.copyWith(fontSize: 3.2 * u, shadows: shade)),
-                if (headline != null && !percentOnly)
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: <Widget>[
-                      Expanded(
-                        child: Text(headline,
-                            style: base.copyWith(
-                                fontSize: 9.4 * u,
-                                fontWeight: FontWeight.w800,
-                                color: accent,
-                                shadows: shade)),
-                      ),
-                      Text(l.tripPerDay(money(r.dailyAverage)),
-                          style:
-                              soft.copyWith(fontSize: 3.2 * u, shadows: shade)),
-                    ],
-                  ),
-                SizedBox(height: 1.8 * u),
-                categories,
+                ),
                 if (showBranding) ...<Widget>[
                   Padding(
                     padding: EdgeInsets.symmetric(vertical: 3 * u),

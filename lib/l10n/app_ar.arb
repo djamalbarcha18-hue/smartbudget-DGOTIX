@@ -1538,6 +1538,8 @@
   "tripDaysCount": "{days, plural, =1{يوم واحد} =2{يومان} few{{days} أيام} other{{days} يومًا}}",
   "tripPctOfTotal": "{pct}% من الإجمالي",
   "tripShareTitle": "شارك رحلتك",
+  "tripPreview": "معاينة بملء الشاشة",
+  "tripSafeZones": "المناطق الآمنة في الستوري",
   "tripPhotoGallery": "من المعرض",
   "tripPhotoCamera": "التقط صورة",
   "tripPhotoDenied": "لإضافة صور، اسمح لـ SmartBudget باستخدام الصور أو الكاميرا من إعدادات هاتفك.",

@@ -1339,6 +1339,8 @@
   "tripDaysCount": "{days, plural, one{{days} день} few{{days} дня} many{{days} дней} other{{days} дня}}",
   "tripPctOfTotal": "{pct}% от общей суммы",
   "tripShareTitle": "Поделиться поездкой",
+  "tripPreview": "Полноэкранный просмотр",
+  "tripSafeZones": "Безопасные зоны истории",
   "tripPhotoGallery": "Из галереи",
   "tripPhotoCamera": "Сделать фото",
   "tripPhotoDenied": "Чтобы добавить фото, разрешите SmartBudget доступ к фото или камере в настройках телефона.",

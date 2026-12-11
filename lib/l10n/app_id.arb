@@ -1339,6 +1339,8 @@
   "tripDaysCount": "{days, plural, other{{days} hari}}",
   "tripPctOfTotal": "{pct}% dari total",
   "tripShareTitle": "Bagikan perjalanan Anda",
+  "tripPreview": "Pratinjau layar penuh",
+  "tripSafeZones": "Zona aman story",
   "tripPhotoGallery": "Dari galeri",
   "tripPhotoCamera": "Ambil foto",
   "tripPhotoDenied": "Untuk menambah foto, izinkan SmartBudget memakai foto atau kamera di pengaturan ponsel Anda.",

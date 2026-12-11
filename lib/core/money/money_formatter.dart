@@ -13,11 +13,15 @@ abstract final class MoneyFormatter {
   /// The user's [NumberStyle]; set by the app from Settings.
   static NumberStyle style = NumberStyle.commaDot;
 
-  static String format(Money money, {bool withSymbol = true}) {
+  /// [trimWholeDecimals]: a whole amount without its zero decimals
+  /// ("€ 3,240" rather than "€ 3,240.00"); used on share images.
+  static String format(Money money,
+      {bool withSymbol = true, bool trimWholeDecimals = false}) {
     final Currency c = money.currency;
+    final bool whole = money.minorUnits % c.minorPerUnit == 0;
     final NumberFormat f = NumberFormat.decimalPatternDigits(
       locale: 'en',
-      decimalDigits: c.decimals,
+      decimalDigits: trimWholeDecimals && whole ? 0 : c.decimals,
     );
     final String number = style.apply(f.format(money.asDouble));
     // Symbol BEFORE the number (e.g. "$ 1,234.00"). The leading LRM keeps the

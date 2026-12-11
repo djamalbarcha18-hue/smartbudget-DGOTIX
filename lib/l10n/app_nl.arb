@@ -1339,6 +1339,8 @@
   "tripDaysCount": "{days, plural, =1{1 dag} other{{days} dagen}}",
   "tripPctOfTotal": "{pct}% van het totaal",
   "tripShareTitle": "Deel je reis",
+  "tripPreview": "Voorbeeld op volledig scherm",
+  "tripSafeZones": "Veilige zones van de story",
   "tripPhotoGallery": "Uit de galerij",
   "tripPhotoCamera": "Foto maken",
   "tripPhotoDenied": "Sta SmartBudget in de instellingen van je telefoon toe je foto's of camera te gebruiken om foto's toe te voegen.",
