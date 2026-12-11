@@ -49,8 +49,9 @@ abstract final class BudgetAlert {
     if (spent == null || spent.isNaN || spent <= 0) {
       return BudgetAlertLevel.normal;
     }
-    if (spent > budget) return BudgetAlertLevel.exceeded; // also +infinity
+    if (spent.isInfinite) return BudgetAlertLevel.exceeded;
     if (spent is int && budget is int) {
+      if (spent > budget) return BudgetAlertLevel.exceeded;
       final int s = spent * 100;
       if (s >= budget * criticalPct) return BudgetAlertLevel.critical;
       if (s >= budget * warningPct) return BudgetAlertLevel.warning;
