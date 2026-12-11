@@ -365,7 +365,7 @@ class TripShareCard extends StatelessWidget {
     final List<Widget> rows = <Widget>[
       for (int i = 0; i < cats.length; i++)
         Padding(
-          // Up to seven lines: tighter beside a picture.
+          // Tighter beside a picture.
           padding: EdgeInsetsDirectional.only(top: (compact ? 1.1 : 1.6) * u),
           child: Row(
             children: <Widget>[
@@ -409,9 +409,24 @@ class TripShareCard extends StatelessWidget {
           SizedBox(height: 3 * u),
           _segments(cats, u),
           SizedBox(height: 0.6 * u),
-          // One aligned list, name at the start and value at the end, with
-          // or without a picture.
-          ...rows,
+          // Up to four items: one aligned list. More: two columns, each
+          // name with its value under it, so eight fit at full text size.
+          if (cats.length > _listMax)
+            Padding(
+              padding: EdgeInsetsDirectional.only(top: 2.4 * u),
+              child: _itemGrid(
+                l,
+                cats,
+                u,
+                label: base.copyWith(color: _muted, fontSize: 3 * u),
+                value: ink.copyWith(
+                    fontSize: 3.8 * u, fontWeight: FontWeight.w800),
+                text: (TripItemShare c) =>
+                    percentOnly ? pct(c.share) : money(c.amount),
+              ),
+            )
+          else
+            ...rows,
           if (r.hasBudget) ...<Widget>[
             Padding(
               padding: EdgeInsets.symmetric(vertical: 3 * u),
@@ -502,9 +517,10 @@ class TripShareCard extends StatelessWidget {
           ? '؜$value%'
           : '$value%';
 
-  /// What anyone planning a trip asks about first, always in this order so
-  /// cards compare at a glance: flights, stay (or the agency package), food,
-  /// transport, activities, shopping & gifts. Shown only when spent on.
+  /// What anyone planning a trip asks about, always in this order so cards
+  /// compare at a glance: flights, stay (or the agency package), food,
+  /// transport, activities, shopping & gifts, internet & phone. Shown only
+  /// when spent on; emergencies and anything else go under "Other".
   static const List<TripItem> essentials = <TripItem>[
     TripItem.flights,
     TripItem.stay,
@@ -513,6 +529,7 @@ class TripShareCard extends StatelessWidget {
     TripItem.transport,
     TripItem.activities,
     TripItem.gifts,
+    TripItem.connectivity,
   ];
 
   /// The [essentials] spent on, in their fixed order, then everything else
@@ -537,6 +554,67 @@ class TripShareCard extends StatelessWidget {
           rest.fold<double>(0, (double a, TripItemShare c) => a + c.share),
         ),
     ];
+  }
+
+  /// Above this many items the card uses the two-column grid.
+  static const int _listMax = 4;
+
+  /// The items two by two: the item's icon in its colour, its name, and its
+  /// value under the name. Half the lines of a list at the same text size.
+  Widget _itemGrid(
+    AppLocalizations l,
+    List<TripItemShare> cats,
+    double u, {
+    required TextStyle label,
+    required TextStyle value,
+    required String Function(TripItemShare) text,
+    List<Shadow>? iconShadows,
+  }) {
+    Widget cell(TripItemShare c) => Row(
+          children: <Widget>[
+            Icon(tripItemIcon(c.item),
+                size: 4.6 * u,
+                color: tripItemColor(c.item),
+                shadows: iconShadows),
+            SizedBox(width: 1.8 * u),
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(tripItemLabel(l, c.item),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: label),
+                  Text(text(c),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: value),
+                ],
+              ),
+            ),
+          ],
+        );
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        for (int i = 0; i < cats.length; i += 2)
+          Padding(
+            padding: EdgeInsetsDirectional.only(top: i == 0 ? 0 : 2 * u),
+            child: Row(
+              children: <Widget>[
+                Expanded(child: cell(cats[i])),
+                SizedBox(width: 3 * u),
+                Expanded(
+                    child: i + 1 < cats.length
+                        ? cell(cats[i + 1])
+                        : const SizedBox.shrink()),
+              ],
+            ),
+          ),
+      ],
+    );
   }
 
   /// The largest item; two when they are tied ("Transport · Flights").
@@ -657,7 +735,19 @@ class TripShareCard extends StatelessWidget {
     // The essentials and "Other": one aligned list (name at the start,
     // value at the end) that adds up to the total.
     final List<TripItemShare> cats = _grouped();
-    final Widget categories = Column(
+    final Widget categories = cats.length > _listMax
+        ? _itemGrid(
+            l,
+            cats,
+            u,
+            label: soft.copyWith(fontSize: 3 * u, shadows: shade),
+            value: base.copyWith(
+                fontSize: 3.8 * u, fontWeight: FontWeight.w800, shadows: shade),
+            iconShadows: shade,
+            text: (TripItemShare c) =>
+                percentOnly ? pct(c.share) : money(c.amount),
+          )
+        : Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[

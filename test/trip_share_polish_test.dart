@@ -19,7 +19,7 @@ void main() {
             trimWholeDecimals: true),
         endsWith('3,240.50'));
   });
-  test('the card shows the six essentials in a fixed order', () {
+  test('the card shows every item but emergencies, in a fixed order', () {
     expect(TripShareCard.essentials, <TripItem>[
       TripItem.flights,
       TripItem.stay,
@@ -28,10 +28,10 @@ void main() {
       TripItem.transport,
       TripItem.activities,
       TripItem.gifts,
-    ]);
-    // Internet, emergencies and the rest go under "Other".
-    for (final TripItem i in <TripItem>[
       TripItem.connectivity,
+    ]);
+    // Emergencies and the rest go under "Other".
+    for (final TripItem i in <TripItem>[
       TripItem.emergency,
       TripItem.other,
     ]) {
