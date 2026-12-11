@@ -977,6 +977,10 @@ class TripShareCard extends StatelessWidget {
                               budget,
                             ],
                             SizedBox(height: 2.6 * u),
+                            // The coloured bar, as in the app: one segment
+                            // per item, in the same order as the list.
+                            _segments(cats, u),
+                            SizedBox(height: 2.4 * u),
                             categories,
                           ],
                         ),
