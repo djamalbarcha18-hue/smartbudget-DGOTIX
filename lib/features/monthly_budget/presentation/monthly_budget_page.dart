@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:smartbudget/design_system/motion/ds_motion.dart';
 import 'package:smartbudget/core/money/amount_input.dart';
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
+import 'package:smartbudget/design_system/components/budget_progress_bar.dart';
 import 'package:smartbudget/design_system/components/currency_suffix.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
 import 'package:smartbudget/design_system/motion/ds_counting_text.dart';
@@ -213,8 +213,6 @@ class _BudgetRow extends ConsumerWidget {
     final DsColors c = context.dsColors;
     final AppLocalizations l = AppLocalizations.of(context);
     final bool over = plannedMinor > 0 && actualMinor > plannedMinor;
-    final double fraction =
-        plannedMinor == 0 ? 0 : actualMinor / plannedMinor;
     final String catLabel = Catalog.label(category,
         lang: appLangOf(context));
 
@@ -275,22 +273,9 @@ class _BudgetRow extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: 5),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(999),
-            child: DsEased(
-              // Fills smoothly to where it stands (once on screen, then from
-              // the last value); the bar always ends on the real figure.
-              value: plannedMinor == 0 ? 0 : fraction.clamp(0.0, 1.0),
-              builder: (_, double v) => LinearProgressIndicator(
-                value: v,
-                minHeight: 6,
-                backgroundColor: c.surfaceMuted,
-                valueColor: AlwaysStoppedAnimation<Color>(
-                over ? c.expense : c.saving,
-              ),
-              ),
-            ),
-          ),
+          // Colour follows the shared budget alert levels (green → orange →
+          // red → dark red, deep red only once over); full bar when over.
+          BudgetProgressBar(spent: actualMinor, budget: plannedMinor),
         ],
         ),
       ),

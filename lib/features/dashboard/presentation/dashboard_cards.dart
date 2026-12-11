@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:smartbudget/design_system/components/budget_progress_bar.dart';
 import 'package:smartbudget/design_system/motion/ds_motion.dart';
 import 'package:smartbudget/core/l10n/date_text.dart';
 import 'package:smartbudget/core/money/money.dart';
@@ -53,6 +54,7 @@ class _PulseCard extends StatelessWidget {
     this.valueColor,
     this.progress,
     this.progressColor,
+    this.budget,
   });
 
   final String title;
@@ -63,6 +65,10 @@ class _PulseCard extends StatelessWidget {
   final Color? valueColor;
   final double? progress;
   final Color? progressColor;
+
+  /// Spent and planned (minor units) when the bar is a budget bar: it then
+  /// takes the shared budget alert colours instead of [progressColor].
+  final ({int spent, int planned})? budget;
 
   @override
   Widget build(BuildContext context) {
@@ -103,6 +109,9 @@ class _PulseCard extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: t.bodySmall?.copyWith(color: c.textMuted)),
           const SizedBox(height: DsSpacing.sm),
+          if (budget case (spent: final int spent, planned: final int planned))
+            BudgetProgressBar(spent: spent, budget: planned)
+          else
           ClipRRect(
             borderRadius: DsRadius.brPill,
             child: DsEased(
@@ -162,9 +171,6 @@ class BudgetPulseCard extends ConsumerWidget {
         onTap: () => context.go('/budget'),
       );
     }
-    final double used = spent / plannedMinor;
-    final Color tone =
-        used > 1 ? c.expense : (used >= 0.8 ? c.warning : c.brand);
 
     // The headline is what can still be spent today, not the share of the
     // month already gone: "63% used" doesn't answer "can I buy this?", and
@@ -189,8 +195,8 @@ class BudgetPulseCard extends ConsumerWidget {
               MoneyFormatter.format(Money(-left.minorUnits, currency)))
           : '${l.budgetDailyLeft(MoneyFormatter.format(left))}'
               ' · ${l.chDaysLeft(DailyAllowance.daysLeftInMonth(now))}',
-      progress: used,
-      progressColor: tone,
+      // Shared budget alert colours; a full deep-red bar once overspent.
+      budget: (spent: spent, planned: plannedMinor),
       onTap: () => context.go('/budget'),
     );
   }

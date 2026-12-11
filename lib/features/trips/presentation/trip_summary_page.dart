@@ -7,6 +7,7 @@ import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
+import 'package:smartbudget/design_system/components/budget_progress_bar.dart';
 import 'package:smartbudget/design_system/components/ds_back_button.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/components/ds_states.dart';
@@ -435,7 +436,7 @@ class _BudgetPanel extends StatelessWidget {
     final TripItemShare? top = r.top;
     final Money diff = r.difference!;
 
-    Widget bar(String label, String value, double ratio, Color color) => Column(
+    Widget bar(String label, String value, Widget track) => Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
             Row(
@@ -448,7 +449,7 @@ class _BudgetPanel extends StatelessWidget {
               ],
             ),
             const SizedBox(height: DsSpacing.xs),
-            TripBar(value: ratio, color: color),
+            track,
           ],
         );
 
@@ -464,10 +465,18 @@ class _BudgetPanel extends StatelessWidget {
             const SizedBox(height: DsSpacing.md),
           ],
           bar(l.tripPlanned, percentOnly ? '100%' : money(r.budget!),
-              r.budget!.minorUnits / scale, c.brand),
+              TripBar(value: r.budget!.minorUnits / scale, color: c.brand)),
           const SizedBox(height: DsSpacing.sm),
-          bar(l.tripActual, percentOnly ? '${r.usedPct}%' : money(r.spent),
-              r.spent.minorUnits / scale, r.overBudget ? c.expense : c.income),
+          bar(
+              l.tripActual,
+              percentOnly ? '${r.usedPct}%' : money(r.spent),
+              // Same scale as the planned bar above; colour from the shared
+              // budget alert levels.
+              BudgetProgressBar(
+                  spent: r.spent.minorUnits,
+                  budget: r.budget!.minorUnits,
+                  fill: r.spent.minorUnits / scale,
+                  minHeight: 8)),
           const SizedBox(height: DsSpacing.lg),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,

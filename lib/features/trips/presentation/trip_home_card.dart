@@ -7,6 +7,7 @@ import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
+import 'package:smartbudget/design_system/components/budget_progress_bar.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/icons/sb_icons.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
@@ -254,8 +255,10 @@ class TripHomeCard extends ConsumerWidget {
           ],
         ),
         const SizedBox(height: DsSpacing.sm),
-        TripBar(
-            value: r.usedRatio!, color: r.overBudget ? c.expense : c.income),
+        BudgetProgressBar(
+            spent: r.spent.minorUnits,
+            budget: r.budget!.minorUnits,
+            minHeight: 8),
         const SizedBox(height: DsSpacing.md),
       ],
       Row(
