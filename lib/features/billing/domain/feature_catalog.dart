@@ -185,9 +185,11 @@ abstract final class FeatureCatalog {
       feature: Feature.advancedReports,
       minTier: Plan.pro,
     ),
+    // Sync is everyone's: every record, all the history, on every plan.
+    // (Was PRO-only, with FREE limited to the last few months.)
     Feature.cloudSyncFull: FeatureRule(
       feature: Feature.cloudSyncFull,
-      minTier: Plan.pro,
+      minTier: Plan.free,
     ),
     Feature.portfolioFull: FeatureRule(
       feature: Feature.portfolioFull,

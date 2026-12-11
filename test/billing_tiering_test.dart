@@ -156,12 +156,18 @@ void main() {
           isFalse);
     });
 
+    test('full sync is free: every record, all the history', () {
+      expect(
+          FeatureGate.evaluate(Feature.cloudSyncFull, plan: Plan.free, used: 0)
+              .allowed,
+          isTrue);
+    });
+
     test('every paid feature: FREE is asked to go Pro, Pro has it', () {
       for (final Feature f in <Feature>[
         Feature.multiCurrency,
         Feature.advancedReports,
         Feature.parallelRates,
-        Feature.cloudSyncFull,
         Feature.healthDetails,
         Feature.salarySplit,
         Feature.calculatorPro,

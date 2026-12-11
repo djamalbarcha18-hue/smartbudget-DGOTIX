@@ -48,10 +48,6 @@ abstract final class ProHighlights {
           l.planFeatOcrMonthly(_quota(Feature.cloudOcr)),
     ),
     ProHighlight(
-      icon: Icons.sync_rounded,
-      text: (AppLocalizations l) => l.planFeatSyncAll,
-    ),
-    ProHighlight(
       icon: Icons.bar_chart_rounded,
       text: (AppLocalizations l) => l.planFeatAdvancedReports,
     ),

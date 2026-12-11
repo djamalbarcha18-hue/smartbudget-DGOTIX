@@ -62,7 +62,6 @@ void main() {
       for (final Feature f in <Feature>[
         Feature.dgotixAi, // assistant requests cost money per call
         Feature.cloudOcr, // so does cloud receipt scanning
-        Feature.cloudSyncFull, // storage and transfer
         Feature.parallelRates, // goes through our own function
         Feature.multiCurrency,
         Feature.prioritySupport, // costs the owner's time
@@ -113,9 +112,9 @@ void main() {
     });
 
     test('a reward does not make the account PRO', () {
-      // It opens the two features it names and nothing else: cloud sync is
-      // the test, because that one really does cost money.
-      expect(_gate(Feature.cloudSyncFull, rewards: _all).allowed, isFalse);
+      // It opens the two features it names and nothing else: the longer
+      // reports are the test, because they are what PRO sells.
+      expect(_gate(Feature.advancedReports, rewards: _all).allowed, isFalse);
     });
   });
 
