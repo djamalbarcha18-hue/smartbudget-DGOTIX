@@ -2356,5 +2356,15 @@
   "dashShortcuts": "Prečice",
   "dashMore": "Više detalja",
   "dashLess": "Manje detalja",
-  "dashAddBalance": "Dodajte trenutno stanje"
+  "dashAddBalance": "Dodajte trenutno stanje",
+  "alertTitleDebtDue": "Dug uskoro dospijeva",
+  "alertDebtDue": "{subject}: {amount} dospijeva {date}.",
+  "alertDebtDueToday": "{subject}: {amount} dospijeva danas.",
+  "alertTitleDebtOverdue": "Dug je dospio",
+  "alertDebtOverdue": "{subject}: {amount} je dospio {date}.",
+  "alertTitleZakatHawl": "Zekatska godina uskoro ističe",
+  "alertZakatHawl": "Vaša zekatska godina (hevl) ističe {date}. Provjerite zekat.",
+  "alertZakatHawlDue": "Vaša zekatska godina je navršena. Zekat za dati: {amount}.",
+  "alertZakatHawlDone": "Vaša zekatska godina je navršena. Provjerite zekat.",
+  "dashFocusHide": "Sakrij"
 }

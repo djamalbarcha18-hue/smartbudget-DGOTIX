@@ -2356,5 +2356,15 @@
   "dashShortcuts": "Gajerun hanyoyi",
   "dashMore": "Ƙarin bayani",
   "dashLess": "Ƙananan bayani",
-  "dashAddBalance": "Ƙara ma'aunin kuɗinka na yanzu"
+  "dashAddBalance": "Ƙara ma'aunin kuɗinka na yanzu",
+  "alertTitleDebtDue": "Lokacin biyan bashi ya kusa",
+  "alertDebtDue": "{subject}: {amount} za a biya a {date}.",
+  "alertDebtDueToday": "{subject}: {amount} za a biya yau.",
+  "alertTitleDebtOverdue": "Bashi ya wuce lokaci",
+  "alertDebtOverdue": "{subject}: {amount} ya kamata a biya a {date}.",
+  "alertTitleZakatHawl": "Shekarar zakka na gab da ƙarewa",
+  "alertZakatHawl": "Shekarar zakkarka (hauli) za ta ƙare a {date}. Duba zakkarka.",
+  "alertZakatHawlDue": "Shekarar zakkarka ta cika. Zakkar da ake bin ka: {amount}.",
+  "alertZakatHawlDone": "Shekarar zakkarka ta cika. Duba zakkarka.",
+  "dashFocusHide": "Ɓoye"
 }

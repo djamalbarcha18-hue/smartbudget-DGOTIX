@@ -2356,5 +2356,15 @@
   "dashShortcuts": "快捷入口",
   "dashMore": "更多详情",
   "dashLess": "收起详情",
-  "dashAddBalance": "添加当前余额"
+  "dashAddBalance": "添加当前余额",
+  "alertTitleDebtDue": "债务即将到期",
+  "alertDebtDue": "{subject}：{amount}，{date} 到期。",
+  "alertDebtDueToday": "{subject}：{amount}，今天到期。",
+  "alertTitleDebtOverdue": "债务已逾期",
+  "alertDebtOverdue": "{subject}：{amount}，已于 {date} 到期。",
+  "alertTitleZakatHawl": "天课年即将结束",
+  "alertZakatHawl": "你的天课年将于 {date} 结束。请查看你的天课。",
+  "alertZakatHawlDue": "你的天课年已满。应付天课：{amount}。",
+  "alertZakatHawlDone": "你的天课年已满。请查看你的天课。",
+  "dashFocusHide": "隐藏"
 }

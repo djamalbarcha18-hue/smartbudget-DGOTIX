@@ -2356,5 +2356,15 @@
   "dashShortcuts": "바로가기",
   "dashMore": "자세히 보기",
   "dashLess": "간단히 보기",
-  "dashAddBalance": "현재 잔액 추가"
+  "dashAddBalance": "현재 잔액 추가",
+  "alertTitleDebtDue": "상환일이 다가옵니다",
+  "alertDebtDue": "{subject}: {amount}, {date} 상환 예정.",
+  "alertDebtDueToday": "{subject}: {amount}, 오늘 상환일.",
+  "alertTitleDebtOverdue": "상환일이 지났습니다",
+  "alertDebtOverdue": "{subject}: {amount}, {date}이 상환일이었습니다.",
+  "alertTitleZakatHawl": "자카트 연도가 곧 끝납니다",
+  "alertZakatHawl": "자카트 연도(하울)가 {date}에 끝납니다. 자카트를 확인하세요.",
+  "alertZakatHawlDue": "자카트 연도가 끝났습니다. 낼 자카트: {amount}.",
+  "alertZakatHawlDone": "자카트 연도가 끝났습니다. 자카트를 확인하세요.",
+  "dashFocusHide": "숨기기"
 }

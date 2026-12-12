@@ -2356,5 +2356,15 @@
   "dashShortcuts": "Быстрые действия",
   "dashMore": "Подробнее",
   "dashLess": "Скрыть детали",
-  "dashAddBalance": "Добавьте текущий баланс"
+  "dashAddBalance": "Добавьте текущий баланс",
+  "alertTitleDebtDue": "Скоро срок долга",
+  "alertDebtDue": "{subject}: {amount} к оплате {date}.",
+  "alertDebtDueToday": "{subject}: {amount} к оплате сегодня.",
+  "alertTitleDebtOverdue": "Долг просрочен",
+  "alertDebtOverdue": "{subject}: {amount} нужно было оплатить {date}.",
+  "alertTitleZakatHawl": "Год закята скоро закончится",
+  "alertZakatHawl": "Ваш год закята (хауль) заканчивается {date}. Проверьте закят.",
+  "alertZakatHawlDue": "Ваш год закята завершён. Закят к уплате: {amount}.",
+  "alertZakatHawlDone": "Ваш год закята завершён. Проверьте закят.",
+  "dashFocusHide": "Скрыть"
 }

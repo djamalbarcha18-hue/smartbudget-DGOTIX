@@ -42,6 +42,7 @@ NotifGroup notifGroupOf(AppAlert a) {
     case AlertKind.daretPayment:
     case AlertKind.daretPayout:
     case AlertKind.goalSaving: // money to put aside this month
+    case AlertKind.debtDue:
       return NotifGroup.payments;
     default:
       return switch (a.severity) {

@@ -2737,5 +2737,20 @@
   "dashShortcuts": "Shortcuts",
   "dashMore": "More details",
   "dashLess": "Fewer details",
-  "dashAddBalance": "Add your current balance"
+  "dashAddBalance": "Add your current balance",
+  "alertTitleDebtDue": "Debt due soon",
+  "alertDebtDue": "{subject}: {amount} due on {date}.",
+  "@alertDebtDue": {"placeholders": {"subject": {"type": "String"}, "amount": {"type": "String"}, "date": {"type": "String"}}},
+  "alertDebtDueToday": "{subject}: {amount} due today.",
+  "@alertDebtDueToday": {"placeholders": {"subject": {"type": "String"}, "amount": {"type": "String"}}},
+  "alertTitleDebtOverdue": "Debt overdue",
+  "alertDebtOverdue": "{subject}: {amount} was due on {date}.",
+  "@alertDebtOverdue": {"placeholders": {"subject": {"type": "String"}, "amount": {"type": "String"}, "date": {"type": "String"}}},
+  "alertTitleZakatHawl": "Zakat year ends soon",
+  "alertZakatHawl": "Your zakat year (hawl) ends on {date}. Review your zakat.",
+  "@alertZakatHawl": {"placeholders": {"date": {"type": "String"}}},
+  "alertZakatHawlDue": "Your zakat year is complete. Zakat due: {amount}.",
+  "@alertZakatHawlDue": {"placeholders": {"amount": {"type": "String"}}},
+  "alertZakatHawlDone": "Your zakat year is complete. Review your zakat.",
+  "dashFocusHide": "Hide"
 }

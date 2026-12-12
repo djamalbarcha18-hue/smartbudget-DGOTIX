@@ -2356,5 +2356,15 @@
   "dashShortcuts": "Scorciatoie",
   "dashMore": "Più dettagli",
   "dashLess": "Meno dettagli",
-  "dashAddBalance": "Aggiungi il saldo attuale"
+  "dashAddBalance": "Aggiungi il saldo attuale",
+  "alertTitleDebtDue": "Debito in scadenza",
+  "alertDebtDue": "{subject}: {amount} in scadenza il {date}.",
+  "alertDebtDueToday": "{subject}: {amount} in scadenza oggi.",
+  "alertTitleDebtOverdue": "Debito scaduto",
+  "alertDebtOverdue": "{subject}: {amount} era in scadenza il {date}.",
+  "alertTitleZakatHawl": "L'anno della zakat sta finendo",
+  "alertZakatHawl": "Il tuo anno di zakat (hawl) finisce il {date}. Controlla la tua zakat.",
+  "alertZakatHawlDue": "Il tuo anno di zakat è completo. Zakat dovuta: {amount}.",
+  "alertZakatHawlDone": "Il tuo anno di zakat è completo. Controlla la tua zakat.",
+  "dashFocusHide": "Nascondi"
 }

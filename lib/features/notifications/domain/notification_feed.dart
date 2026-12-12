@@ -1,9 +1,12 @@
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/features/analytics/domain/alerts.dart';
+import 'package:smartbudget/features/debts/domain/debt.dart';
+import 'package:smartbudget/features/debts/domain/debt_calculator.dart';
 import 'package:smartbudget/features/goals/domain/goal.dart';
 import 'package:smartbudget/features/goals/domain/monthly_save.dart';
 import 'package:smartbudget/features/recurring/domain/recurrence_engine.dart';
 import 'package:smartbudget/features/recurring/domain/recurring_rule.dart';
+import 'package:smartbudget/features/zakat/domain/hawl.dart';
 
 /// One entry in the notifications bell: an alert plus the stable id used to
 /// remember whether the user has already seen it.
@@ -58,7 +61,12 @@ abstract final class NotificationFeed {
       case AlertKind.tripStarted:
       case AlertKind.tripDayOver:
       case AlertKind.tripEnded:
+      case AlertKind.debtDue:
+      case AlertKind.zakatHawl:
         return '${a.kind.name}:${a.focusKey}@${_dayKey(a.date ?? now)}';
+      case AlertKind.debtOverdue:
+        // Again each month while it stays unpaid.
+        return 'debtOverdue:${a.focusKey}@${periodKey(now)}';
       case AlertKind.budgetForecast:
       case AlertKind.categorySpike:
       case AlertKind.budgetOver:
@@ -71,6 +79,73 @@ abstract final class NotificationFeed {
         final String subject = a.focusKey.isNotEmpty ? a.focusKey : a.subject;
         return '${a.kind.name}:$subject@${periodKey(now)}';
     }
+  }
+
+  /// How far ahead a debt's due date is announced.
+  static const int debtDays = 7;
+
+  /// Unpaid debts due within [debtDays] days (today included), and those
+  /// past their due date. Only debts with a due date the user set.
+  static List<AppAlert> debts(List<Debt> debts, DateTime now) {
+    final DateTime today = DateTime(now.year, now.month, now.day);
+    final DateTime limit =
+        DateTime(today.year, today.month, today.day + debtDays);
+    final List<AppAlert> out = <AppAlert>[];
+    for (final Debt d in debts) {
+      final DateTime? due = d.dueDate;
+      if (due == null) continue;
+      final Money left = DebtCalculator.remaining(d);
+      if (left.minorUnits <= 0) continue;
+      final DateTime day = DateTime(due.year, due.month, due.day);
+      if (day.isBefore(today)) {
+        out.add(AppAlert(
+          kind: AlertKind.debtOverdue,
+          severity: AlertSeverity.high,
+          subject: d.party,
+          amount: left,
+          route: '/debts',
+          focusKey: d.id,
+          date: day,
+        ));
+      } else if (!day.isAfter(limit)) {
+        out.add(AppAlert(
+          kind: AlertKind.debtDue,
+          severity: AlertSeverity.medium,
+          subject: d.party,
+          amount: left,
+          route: '/debts',
+          focusKey: d.id,
+          date: day,
+        ));
+      }
+    }
+    return out;
+  }
+
+  /// How far ahead the end of the zakat year is announced, and how long the
+  /// notice stays once it has come.
+  static const int hawlDaysBefore = 10;
+  static const int hawlDaysAfter = 7;
+
+  /// The end of the zakat year (hawl) from the start date the user set:
+  /// from [hawlDaysBefore] days ahead until [hawlDaysAfter] days after it.
+  /// [due] is the zakat owed, when it is (null otherwise).
+  static AppAlert? zakatHawl(DateTime? hawlStart, DateTime now,
+      {required String currency, Money? due}) {
+    if (hawlStart == null) return null;
+    final HawlStatus h = HawlStatus.compute(hawlStart, now);
+    final DateTime today = DateTime(now.year, now.month, now.day);
+    final int days = h.due.difference(today).inDays;
+    if (days > hawlDaysBefore || days < -hawlDaysAfter) return null;
+    return AppAlert(
+      kind: AlertKind.zakatHawl,
+      severity: AlertSeverity.medium,
+      subject: '',
+      amount: due ?? Money.zero(currency),
+      route: '/zakat',
+      focusKey: 'hawl',
+      date: h.due,
+    );
   }
 
   /// Active recurring rules whose next unposted occurrence falls after today

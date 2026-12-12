@@ -2356,5 +2356,15 @@
   "dashShortcuts": "Verknüpfungen",
   "dashMore": "Mehr Details",
   "dashLess": "Weniger Details",
-  "dashAddBalance": "Aktuellen Kontostand hinzufügen"
+  "dashAddBalance": "Aktuellen Kontostand hinzufügen",
+  "alertTitleDebtDue": "Schuld bald fällig",
+  "alertDebtDue": "{subject}: {amount} fällig am {date}.",
+  "alertDebtDueToday": "{subject}: {amount} heute fällig.",
+  "alertTitleDebtOverdue": "Schuld überfällig",
+  "alertDebtOverdue": "{subject}: {amount} war am {date} fällig.",
+  "alertTitleZakatHawl": "Zakat-Jahr endet bald",
+  "alertZakatHawl": "Dein Zakat-Jahr (Hawl) endet am {date}. Prüfe deine Zakat.",
+  "alertZakatHawlDue": "Dein Zakat-Jahr ist vollendet. Fällige Zakat: {amount}.",
+  "alertZakatHawlDone": "Dein Zakat-Jahr ist vollendet. Prüfe deine Zakat.",
+  "dashFocusHide": "Ausblenden"
 }

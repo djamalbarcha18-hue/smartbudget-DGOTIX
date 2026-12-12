@@ -2356,5 +2356,15 @@
   "dashShortcuts": "शॉर्टकट",
   "dashMore": "अधिक विवरण",
   "dashLess": "कम विवरण",
-  "dashAddBalance": "अपना मौजूदा बैलेंस जोड़ें"
+  "dashAddBalance": "अपना मौजूदा बैलेंस जोड़ें",
+  "alertTitleDebtDue": "कर्ज़ की तारीख़ नज़दीक",
+  "alertDebtDue": "{subject}: {amount} की तारीख़ {date} है।",
+  "alertDebtDueToday": "{subject}: {amount} आज देय है।",
+  "alertTitleDebtOverdue": "कर्ज़ की तारीख़ निकल गई",
+  "alertDebtOverdue": "{subject}: {amount} {date} को देय था।",
+  "alertTitleZakatHawl": "ज़कात का साल ख़त्म होने वाला है",
+  "alertZakatHawl": "आपका ज़कात साल (हौल) {date} को ख़त्म होगा। अपनी ज़कात देखें।",
+  "alertZakatHawlDue": "आपका ज़कात साल पूरा हुआ। देय ज़कात: {amount}।",
+  "alertZakatHawlDone": "आपका ज़कात साल पूरा हुआ। अपनी ज़कात देखें।",
+  "dashFocusHide": "छिपाएँ"
 }

@@ -2356,5 +2356,15 @@
   "dashShortcuts": "شارٹ کٹس",
   "dashMore": "مزید تفصیلات",
   "dashLess": "کم تفصیلات",
-  "dashAddBalance": "اپنا موجودہ بیلنس شامل کریں"
+  "dashAddBalance": "اپنا موجودہ بیلنس شامل کریں",
+  "alertTitleDebtDue": "قرض کی ادائیگی قریب",
+  "alertDebtDue": "{subject}: {amount} کی ادائیگی {date} کو ہے۔",
+  "alertDebtDueToday": "{subject}: {amount} کی ادائیگی آج ہے۔",
+  "alertTitleDebtOverdue": "قرض کی تاریخ گزر گئی",
+  "alertDebtOverdue": "{subject}: {amount} کی ادائیگی {date} کو تھی۔",
+  "alertTitleZakatHawl": "زکوٰۃ کا سال ختم ہونے کو ہے",
+  "alertZakatHawl": "آپ کی زکوٰۃ کا سال (حول) {date} کو ختم ہوگا۔ اپنی زکوٰۃ دیکھیں۔",
+  "alertZakatHawlDue": "آپ کی زکوٰۃ کا سال مکمل ہوا۔ واجب زکوٰۃ: {amount}۔",
+  "alertZakatHawlDone": "آپ کی زکوٰۃ کا سال مکمل ہوا۔ اپنی زکوٰۃ دیکھیں۔",
+  "dashFocusHide": "چھپائیں"
 }

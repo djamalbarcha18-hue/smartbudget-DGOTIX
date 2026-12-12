@@ -2356,5 +2356,15 @@
   "dashShortcuts": "Snelkoppelingen",
   "dashMore": "Meer details",
   "dashLess": "Minder details",
-  "dashAddBalance": "Voeg je huidige saldo toe"
+  "dashAddBalance": "Voeg je huidige saldo toe",
+  "alertTitleDebtDue": "Schuld bijna verschuldigd",
+  "alertDebtDue": "{subject}: {amount} verschuldigd op {date}.",
+  "alertDebtDueToday": "{subject}: {amount} vandaag verschuldigd.",
+  "alertTitleDebtOverdue": "Schuld te laat",
+  "alertDebtOverdue": "{subject}: {amount} was verschuldigd op {date}.",
+  "alertTitleZakatHawl": "Zakatjaar eindigt binnenkort",
+  "alertZakatHawl": "Je zakatjaar (hawl) eindigt op {date}. Bekijk je zakat.",
+  "alertZakatHawlDue": "Je zakatjaar is voltooid. Verschuldigde zakat: {amount}.",
+  "alertZakatHawlDone": "Je zakatjaar is voltooid. Bekijk je zakat.",
+  "dashFocusHide": "Verbergen"
 }

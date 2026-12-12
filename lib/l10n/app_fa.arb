@@ -2356,5 +2356,15 @@
   "dashShortcuts": "میان‌برها",
   "dashMore": "جزئیات بیشتر",
   "dashLess": "جزئیات کمتر",
-  "dashAddBalance": "موجودی فعلی‌تان را اضافه کنید"
+  "dashAddBalance": "موجودی فعلی‌تان را اضافه کنید",
+  "alertTitleDebtDue": "سررسید بدهی نزدیک است",
+  "alertDebtDue": "{subject}: {amount} سررسید {date}.",
+  "alertDebtDueToday": "{subject}: {amount} سررسید امروز.",
+  "alertTitleDebtOverdue": "بدهی سررسید گذشته",
+  "alertDebtOverdue": "{subject}: {amount} سررسید {date} بود.",
+  "alertTitleZakatHawl": "سال زکات رو به پایان است",
+  "alertZakatHawl": "سال زکات شما (حول) در {date} تمام می‌شود. زکات خود را بررسی کنید.",
+  "alertZakatHawlDue": "سال زکات شما کامل شد. زکات واجب: {amount}.",
+  "alertZakatHawlDone": "سال زکات شما کامل شد. زکات خود را بررسی کنید.",
+  "dashFocusHide": "پنهان کردن"
 }

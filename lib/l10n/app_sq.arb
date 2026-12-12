@@ -2356,5 +2356,15 @@
   "dashShortcuts": "Shkurtore",
   "dashMore": "Më shumë detaje",
   "dashLess": "Më pak detaje",
-  "dashAddBalance": "Shtoni bilancin aktual"
+  "dashAddBalance": "Shtoni bilancin aktual",
+  "alertTitleDebtDue": "Borxhi skadon së shpejti",
+  "alertDebtDue": "{subject}: {amount} skadon më {date}.",
+  "alertDebtDueToday": "{subject}: {amount} skadon sot.",
+  "alertTitleDebtOverdue": "Borxhi ka kaluar afatin",
+  "alertDebtOverdue": "{subject}: {amount} skadonte më {date}.",
+  "alertTitleZakatHawl": "Viti i zekatit po mbaron",
+  "alertZakatHawl": "Viti juaj i zekatit (havli) mbaron më {date}. Shikoni zekatin.",
+  "alertZakatHawlDue": "Viti juaj i zekatit u plotësua. Zekati për t'u dhënë: {amount}.",
+  "alertZakatHawlDone": "Viti juaj i zekatit u plotësua. Shikoni zekatin.",
+  "dashFocusHide": "Fshih"
 }
