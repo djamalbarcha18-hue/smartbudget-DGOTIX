@@ -2349,5 +2349,12 @@
   "goalSavingSkip": "Пропустить месяц",
   "goalSavingDone": "{amount} добавлено к «{goal}»",
   "alertTitleGoalSaving": "Пора откладывать",
-  "alertGoalSaving": "Отложите {amount} в этом месяце для: {goals}."
+  "alertGoalSaving": "Отложите {amount} в этом месяце для: {goals}.",
+  "dashBalance": "Ваш баланс",
+  "dashNetMonth": "Итог месяца",
+  "dashBudgetLeft": "Остаток бюджета",
+  "dashShortcuts": "Быстрые действия",
+  "dashMore": "Подробнее",
+  "dashLess": "Скрыть детали",
+  "dashAddBalance": "Добавьте текущий баланс"
 }

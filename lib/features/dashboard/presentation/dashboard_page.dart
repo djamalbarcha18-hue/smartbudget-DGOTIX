@@ -36,7 +36,6 @@ import 'package:smartbudget/features/dashboard/presentation/income_expense_card.
 import 'package:smartbudget/features/dashboard/presentation/global_markets_section.dart';
 import 'package:smartbudget/features/onboarding/presentation/welcome_card.dart';
 import 'package:smartbudget/features/recurring/domain/recurrence_engine.dart';
-import 'package:smartbudget/features/onboarding/application/onboarding_controller.dart';
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
 import 'package:smartbudget/features/transactions/domain/categories.dart';
 import 'package:smartbudget/features/transactions/domain/finance_calculator.dart';
@@ -57,6 +56,15 @@ import 'package:smartbudget/features/subscriptions/presentation/subscription_due
 import 'package:smartbudget/features/smart_guide/domain/smart_guide.dart';
 import 'package:smartbudget/features/smart_guide/presentation/smart_guide_target.dart';
 import 'package:smartbudget/core/text/ltr.dart';
+import 'package:smartbudget/core/money/money.dart';
+import 'package:smartbudget/core/settings/base_currency_controller.dart';
+import 'package:smartbudget/features/analytics/domain/alerts.dart';
+import 'package:smartbudget/features/analytics/presentation/alert_presentation.dart';
+import 'package:smartbudget/features/budget/application/budget_controller.dart';
+import 'package:smartbudget/features/notifications/application/notifications_controller.dart';
+import 'package:smartbudget/features/notifications/domain/notification_feed.dart';
+import 'package:smartbudget/features/wallets/application/wallets_controller.dart';
+import 'package:smartbudget/features/wallets/domain/wallet.dart';
 
 /// Live dashboard: KPIs and breakdowns computed from the user's transactions
 /// via [FinanceCalculator] (the SmartBudget rules). With no data, tiles show a
@@ -165,20 +173,20 @@ class DashboardPage extends ConsumerWidget {
     ];
 
     const double gap = DsSpacing.gridGap;
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(DsSpacing.pageGutter),
+    final Widget page = SingleChildScrollView(
+      // Room under the last card for the floating add button.
+      padding: const EdgeInsets.fromLTRB(DsSpacing.pageGutter,
+          DsSpacing.pageGutter, DsSpacing.pageGutter, 96),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          // Nothing recorded and the welcome card is up: the card carries
-          // the one button that matters, so the header keeps to the greeting.
           SmartGuideTarget(
             anchor: GuideAnchor.dashboardHeader,
             child: _Header(
                 hello: hello,
                 name: firstNameOf(name),
                 scope: scope,
-                quiet: nothingYet && ref.watch(welcomeVisibleProvider)),
+                quiet: nothingYet),
           ),
           const SizedBox(height: DsSpacing.xl),
           const WelcomeCard(),
@@ -186,54 +194,474 @@ class DashboardPage extends ConsumerWidget {
           const BackupReminderCard(),
           const InstallBanner(),
 
-          // ① The four headline figures: one row on wide screens, two pairs
-          //    on a phone. ②–④ below keep their heights while loading.
           if (waiting) ...<Widget>[
-            DsShimmerScope(child: KpiGrid(children: kpis)),
-            const SizedBox(height: gap),
-            const MetalsHomeCard(),
             const PageSkeleton(child: _LoadingPanels()),
-          ] else if (nothingYet) ...<Widget>[
-          const MetalsHomeCard(),
-          const CryptoHomeCard(),
-          ] else ...<Widget>[
-          SmartGuideTarget(
-            anchor: GuideAnchor.dashboardKpis,
-            child: KpiGrid(children: kpis),
-          ),
-          const SizedBox(height: gap),
-          // Gold and silver today, and the metals kept as savings (apart
-          // from the money in the wallets); a tap opens all four metals.
-          const MetalsHomeCard(),
-          // The coins held (only once some are added).
-          const CryptoHomeCard(),
-          // SmartTrip (hidden until it launches): the trip closest in time.
-          if (AppEnv.smartTrip) ...const <Widget>[
-            TripHomeCard(),
-            SizedBox(height: gap),
+          ] else if (!nothingYet) ...<Widget>[
+            // ① Where you stand: the balance, the month's four figures and
+            //    the two buttons that matter most.
+            SmartGuideTarget(
+              anchor: GuideAnchor.dashboardKpis,
+              child: _OverviewCard(scope: scope, summary: summary),
+            ),
+            const SizedBox(height: gap),
+            // A subscription charge waiting for "was it charged?" (only then).
+            const SubscriptionDueBanner(),
+            // ② Smart Focus: the one financial event that matters now, from
+            //    the same alerts as the bell; nothing at all when there is
+            //    none.
+            const _SmartFocus(),
+            // ③ The month in four small figures.
+            const _SnapshotGrid(),
+            const SizedBox(height: gap),
+            // SmartTrip (hidden until it launches): the trip closest in time.
+            if (AppEnv.smartTrip) ...const <Widget>[
+              TripHomeCard(),
+              SizedBox(height: gap),
+            ],
+            // ④ The last few entries, and the way to all of them.
+            const _RecentTransactionsCard(),
+            const SizedBox(height: gap),
+            // ⑤ The features used most, one tap away (everything else is in
+            //    the menu).
+            const _Shortcuts(),
+            const SizedBox(height: gap),
+            // ⑥ Everything the dashboard showed before, folded: comparisons,
+            //    breakdowns, charts, plans, metals, crypto and markets. Built
+            //    only once opened, so nothing there loads or fetches before.
+            _MoreDetails(kpis: kpis),
           ],
+        ],
+      ),
+    );
+    return Stack(
+      children: <Widget>[
+        Positioned.fill(child: page),
+        // Quick entry, always at hand.
+        PositionedDirectional(
+          end: DsSpacing.lg,
+          bottom: DsSpacing.lg,
+          child: FloatingActionButton(
+            heroTag: 'dashboard-quick-entry',
+            tooltip: l.quickTitle,
+            backgroundColor: c.brand,
+            foregroundColor: c.onBrand,
+            onPressed: () => QuickEntrySheet.show(context),
+            child: const Icon(Icons.add_rounded, size: 30),
+          ),
+        ),
+      ],
+    );
+  }
+}
 
-          // A subscription charge waiting for "was it charged?" (only then).
-          const SubscriptionDueBanner(),
+/// The date a new entry gets: in the period the dashboard shows, not
+/// necessarily today's month.
+DateTime _entryDate(WidgetRef ref, DashboardScope scope) {
+  final DateTime now = AppClock.now();
+  final int y = ref.read(selectedYearProvider);
+  final int m = scope == DashboardScope.month
+      ? ref.read(selectedMonthProvider).clamp(1, 12)
+      : now.month;
+  return entryDateForMonth(now, y, m);
+}
 
-          // ② Month pulse: budget used · health score · what's due soon.
-          const _EqualRow(
-            height: 150,
+/// ① The overview: the real balance when the user keeps one (a wallet of
+/// their own, or an opening balance), otherwise the period's net under its
+/// own name — never a running total that only looks like a balance. Below
+/// it income, expenses, budget left and savings rate, then add buttons.
+class _OverviewCard extends ConsumerWidget {
+  const _OverviewCard({required this.scope, required this.summary});
+  final DashboardScope scope;
+  final FinanceSummary summary;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
+    final String currency = ref.watch(baseCurrencyProvider);
+
+    final List<Wallet> wallets = ref.watch(walletsProvider);
+    final bool keepsBalance = ref.watch(hasWalletsProvider) ||
+        wallets.any((Wallet w) => w.opening.minorUnits != 0);
+    final String headLabel = keepsBalance ? l.dashBalance : l.dashNetMonth;
+    final Money head = keepsBalance
+        ? Money(ref.watch(walletTotalProvider).total, currency)
+        : summary.net;
+
+    // Budget left: planned minus spent, counting only the categories that
+    // have a budget (as on the budget page).
+    final Map<String, Money> planned = ref.watch(monthPlannedByCategoryProvider);
+    int plannedMinor = 0;
+    final Set<String> budgeted = <String>{};
+    for (final MapEntry<String, Money> e in planned.entries) {
+      if (e.value.currencyCode != currency) continue;
+      plannedMinor += e.value.minorUnits;
+      budgeted.add(e.key);
+    }
+    int spent = 0;
+    for (final CategoryTotal ct
+        in ref.watch(monthExpenseCategoryTotalsProvider)) {
+      if (budgeted.contains(ct.category)) spent += ct.amount.minorUnits;
+    }
+    final Money? budgetLeft =
+        plannedMinor > 0 ? Money(plannedMinor - spent, currency) : null;
+
+    Widget mini(String label, String value, {Color? color, String? route}) {
+      final Widget box = Container(
+        padding: const EdgeInsets.symmetric(
+            horizontal: DsSpacing.md, vertical: DsSpacing.sm),
+        decoration: BoxDecoration(
+          color: c.surfaceMuted,
+          borderRadius: DsRadius.brMd,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text(label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: t.labelSmall?.copyWith(color: c.textMuted)),
+            const SizedBox(height: 2),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(ltr(value),
+                  style: DsTypography.mono(t.titleSmall ?? const TextStyle())
+                      .copyWith(color: color, fontWeight: FontWeight.w700)),
+            ),
+          ],
+        ),
+      );
+      if (route == null) return box;
+      return InkWell(
+          borderRadius: DsRadius.brMd,
+          onTap: () => context.go(route),
+          child: box);
+    }
+
+    return GlassCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Row(
             children: <Widget>[
-              BudgetPulseCard(),
-              HealthPulseCard(),
-              UpcomingPulseCard(),
+              Icon(Icons.account_balance_wallet_outlined,
+                  size: 18, color: c.brand),
+              const SizedBox(width: DsSpacing.sm),
+              Expanded(
+                child: Text(headLabel,
+                    style: t.bodyMedium?.copyWith(color: c.textMuted)),
+              ),
             ],
           ),
-          const SizedBox(height: gap),
+          const SizedBox(height: DsSpacing.xs),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: DsCountingText(
+              count: DsCount.money(head),
+              text: MoneyFormatter.format(head),
+              style: DsTypography.mono(t.headlineMedium ?? const TextStyle())
+                  .copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: head.minorUnits < 0 ? c.expense : null),
+            ),
+          ),
+          if (!keepsBalance)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                style: TextButton.styleFrom(
+                    foregroundColor: c.brand,
+                    padding: EdgeInsets.zero,
+                    visualDensity: VisualDensity.compact),
+                onPressed: () => context.go('/wallets'),
+                icon: const Icon(Icons.add_rounded, size: 16),
+                label: Text(l.dashAddBalance),
+              ),
+            ),
+          const SizedBox(height: DsSpacing.md),
+          Row(
+            children: <Widget>[
+              Expanded(
+                  child: mini(l.kpiTotalIncome,
+                      MoneyFormatter.format(summary.income),
+                      color: c.income, route: '/income')),
+              const SizedBox(width: DsSpacing.sm),
+              Expanded(
+                  child: mini(l.kpiTotalExpenses,
+                      MoneyFormatter.format(summary.expense),
+                      color: c.expense, route: '/expenses')),
+            ],
+          ),
+          const SizedBox(height: DsSpacing.sm),
+          Row(
+            children: <Widget>[
+              Expanded(
+                  child: mini(
+                      l.dashBudgetLeft,
+                      budgetLeft == null
+                          ? '—'
+                          : MoneyFormatter.format(budgetLeft),
+                      color: (budgetLeft?.minorUnits ?? 0) < 0
+                          ? c.expense
+                          : null,
+                      route: '/budget')),
+              const SizedBox(width: DsSpacing.sm),
+              Expanded(
+                  child: mini(l.kpiSavingsRate,
+                      MoneyFormatter.percent(summary.savingsRate))),
+            ],
+          ),
+          const SizedBox(height: DsSpacing.md),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Expanded(
+                  child: DsButton(
+                    label: l.addExpense,
+                    icon: Icons.north_east_rounded,
+                    expand: true,
+                    onPressed: () => TransactionEditorSheet.show(context,
+                        type: TransactionType.expense,
+                        initialDate: _entryDate(ref, scope)),
+                  ),
+                ),
+                const SizedBox(width: DsSpacing.sm),
+                Expanded(
+                  child: DsButton(
+                    label: l.addIncome,
+                    icon: Icons.south_west_rounded,
+                    variant: DsButtonVariant.secondary,
+                    expand: true,
+                    onPressed: () => TransactionEditorSheet.show(context,
+                        type: TransactionType.income,
+                        initialDate: _entryDate(ref, scope)),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
 
-          // ③ Right under the month pulse, where the money came from and
-          //    where it went: one card, income and expenses as two pages.
+/// ② Smart Focus: the most important current financial event (high, then
+/// medium), taken from the bell's own feed so the two never disagree; "+N"
+/// when there are more (they are all in the bell). Nothing is shown when
+/// nothing needs attention.
+class _SmartFocus extends ConsumerWidget {
+  const _SmartFocus();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final List<AppAlert> events = <AppAlert>[
+      for (final FeedItem f in ref.watch(notificationsProvider))
+        if (f.alert.severity == AlertSeverity.high) f.alert,
+      for (final FeedItem f in ref.watch(notificationsProvider))
+        if (f.alert.severity == AlertSeverity.medium) f.alert,
+    ];
+    if (events.isEmpty) return const SizedBox.shrink();
+    final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
+    final AlertView v = describeAlert(context, events.first);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: DsSpacing.gridGap),
+      child: Material(
+        color: v.color.withValues(alpha: 0.10),
+        shape: RoundedRectangleBorder(
+          borderRadius: DsRadius.brLg,
+          side: BorderSide(color: v.color.withValues(alpha: 0.35)),
+        ),
+        child: InkWell(
+          borderRadius: DsRadius.brLg,
+          onTap: () => context.go(v.route),
+          child: Padding(
+            padding: const EdgeInsets.all(DsSpacing.md),
+            child: Row(
+              children: <Widget>[
+                Icon(v.icon, color: v.color, size: 26),
+                const SizedBox(width: DsSpacing.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(v.title,
+                          style: t.titleSmall
+                              ?.copyWith(fontWeight: FontWeight.w700)),
+                      const SizedBox(height: 2),
+                      Text(v.description,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: t.bodySmall?.copyWith(color: c.textMuted)),
+                    ],
+                  ),
+                ),
+                if (events.length > 1) ...<Widget>[
+                  const SizedBox(width: DsSpacing.sm),
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: v.color,
+                      borderRadius: DsRadius.brPill,
+                    ),
+                    child: Text(ltr('+${events.length - 1}'),
+                        style: t.labelSmall?.copyWith(
+                            color: Colors.white, fontWeight: FontWeight.w700)),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// ③ The month in four small figures: what can be spent today, the health
+/// score, goals and what is due soon. Two by two on a phone, one row of
+/// four on a wide screen.
+class _SnapshotGrid extends StatelessWidget {
+  const _SnapshotGrid();
+
+  @override
+  Widget build(BuildContext context) {
+    const double gap = DsSpacing.gridGap;
+    const List<Widget> cards = <Widget>[
+      BudgetPulseCard(),
+      HealthPulseCard(),
+      GoalsPulseCard(),
+      UpcomingPulseCard(),
+    ];
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints cons) {
+        if (cons.maxWidth >= 900) {
+          return const _EqualRow(height: 150, children: cards);
+        }
+        return Column(
+          children: <Widget>[
+            _EqualRow(
+                height: 150, minRowWidth: 0, children: cards.sublist(0, 2)),
+            const SizedBox(height: gap),
+            _EqualRow(
+                height: 150, minRowWidth: 0, children: cards.sublist(2, 4)),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// ⑤ The features people use most, one tap away.
+class _Shortcuts extends StatelessWidget {
+  const _Shortcuts();
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
+    final List<(IconData, String, String)> items = <(IconData, String, String)>[
+      (Icons.calendar_month_outlined, l.navMonthlyBudget, '/budget'),
+      (Icons.flag_outlined, l.navGoals, '/goals'),
+      (Icons.insights_outlined, l.navReports, '/reports'),
+      (Icons.auto_awesome_outlined, l.navAiAssistant, '/assistant'),
+    ];
+    return GlassCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          DsSectionHeader(
+              title: l.dashShortcuts, icon: Icons.bolt_rounded),
+          const SizedBox(height: DsSpacing.md),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              for (final (IconData icon, String label, String route) in items)
+                Expanded(
+                  child: InkWell(
+                    borderRadius: DsRadius.brMd,
+                    onTap: () => context.go(route),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      child: Column(
+                        children: <Widget>[
+                          Container(
+                            width: 48,
+                            height: 48,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: c.brand.withValues(alpha: 0.12),
+                              borderRadius: DsRadius.brMd,
+                            ),
+                            child: Icon(icon, color: c.brand, size: 24),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(label,
+                              maxLines: 2,
+                              textAlign: TextAlign.center,
+                              overflow: TextOverflow.ellipsis,
+                              style: t.labelSmall
+                                  ?.copyWith(fontWeight: FontWeight.w600)),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// ⑥ The rest of what the dashboard used to show, folded until asked for:
+/// month-over-month figures, where the money came from and went, the
+/// 12-month chart, alerts, plans (goals, debts, zakat), metals, crypto,
+/// insights and live markets. Nothing is removed; it is simply not built
+/// (nor fetched) until opened.
+class _MoreDetails extends StatefulWidget {
+  const _MoreDetails({required this.kpis});
+  final List<Widget> kpis;
+
+  @override
+  State<_MoreDetails> createState() => _MoreDetailsState();
+}
+
+class _MoreDetailsState extends State<_MoreDetails> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final DsColors c = context.dsColors;
+    const double gap = DsSpacing.gridGap;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Center(
+          child: TextButton.icon(
+            style: TextButton.styleFrom(foregroundColor: c.brand),
+            onPressed: () => setState(() => _open = !_open),
+            icon: Icon(_open
+                ? Icons.keyboard_arrow_up_rounded
+                : Icons.keyboard_arrow_down_rounded),
+            label: Text(_open ? l.dashLess : l.dashMore),
+          ),
+        ),
+        if (_open) ...<Widget>[
+          const SizedBox(height: DsSpacing.sm),
+          KpiGrid(children: widget.kpis),
+          const SizedBox(height: gap),
           const IncomeExpenseCard(),
           const SizedBox(height: gap),
-
-          // ④ Every analysis row is a main panel (8/12) and a companion
-          //    (4/12) of the same height, so nothing leaves a gap.
           const _PanelRow(
             height: 380,
             main: _MonthlyComparisonCard(),
@@ -241,26 +669,15 @@ class DashboardPage extends ConsumerWidget {
             sideNarrowHeight: 300,
           ),
           const SizedBox(height: gap),
-          const _PanelRow(
-            height: 392,
-            main: _RecentTransactionsCard(),
-            side: PlansCard(),
-            sideNarrowHeight: 300,
-          ),
+          const SizedBox(height: 300, child: PlansCard()),
           const SizedBox(height: gap),
-
-          ],
-          // ⑤ DGOTIX AI insights, then live global markets at the bottom.
-          if (!nothingYet) ...const <Widget>[
-            DgotixInsightsSection(),
-            SizedBox(height: gap),
-          ],
-          // Gold and bitcoin prices are no help to someone who has not
-          // recorded a thing yet; they come with the first entry (and are
-          // always in the menu).
-          if (!nothingYet) const GlobalMarketsSection(),
+          const MetalsHomeCard(),
+          const CryptoHomeCard(),
+          const DgotixInsightsSection(),
+          const SizedBox(height: gap),
+          const GlobalMarketsSection(),
         ],
-      ),
+      ],
     );
   }
 }
@@ -453,42 +870,9 @@ class _Header extends ConsumerWidget {
             MonthNames.full(lang: appLangOf(context))[month - 1], year)
         : l.dashSummaryYear(year);
 
-    // A new entry lands in the period the summary shows, not today's month.
-    DateTime entryDate() {
-      final DateTime now = AppClock.now();
-      final int y = ref.read(selectedYearProvider);
-      final int m = scope == DashboardScope.month
-          ? ref.read(selectedMonthProvider).clamp(1, 12)
-          : now.month;
-      return entryDateForMonth(now, y, m);
-    }
-
     final List<Widget> actions = quiet
         ? const <Widget>[]
-        : <Widget>[
-      _ScopeToggle(scope: scope),
-      DsButton(
-        label: l.quickTitle,
-        icon: Icons.bolt_rounded,
-        variant: DsButtonVariant.secondary,
-        onPressed: () => QuickEntrySheet.show(context),
-      ),
-      DsButton(
-        label: l.addIncome,
-        icon: Icons.south_west_rounded,
-        variant: DsButtonVariant.secondary,
-        expand: isMobile,
-        onPressed: () => TransactionEditorSheet.show(context,
-            type: TransactionType.income, initialDate: entryDate()),
-      ),
-      DsButton(
-        label: l.addExpense,
-        icon: Icons.north_east_rounded,
-        expand: isMobile,
-        onPressed: () => TransactionEditorSheet.show(context,
-            type: TransactionType.expense, initialDate: entryDate()),
-      ),
-    ];
+        : <Widget>[_ScopeToggle(scope: scope)];
 
     final Widget titleBlock = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -557,42 +941,12 @@ class _Header extends ConsumerWidget {
     );
 
     if (actions.isEmpty) return titleBlock;
-    if (isMobile) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          titleBlock,
-          const SizedBox(height: DsSpacing.md),
-          // Period switch and quick entry on one line; "add income" and
-          // "add expense" under them, side by side and exactly the same
-          // width in every language (a long label wraps inside its button).
-          Wrap(
-            spacing: DsSpacing.sm,
-            runSpacing: DsSpacing.sm,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: actions.sublist(0, 2),
-          ),
-          const SizedBox(height: DsSpacing.sm),
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                Expanded(child: actions[2]),
-                const SizedBox(width: DsSpacing.sm),
-                Expanded(child: actions[3]),
-              ],
-            ),
-          ),
-        ],
-      );
-    }
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
       children: <Widget>[
         Expanded(child: titleBlock),
-        for (final Widget a in actions) ...<Widget>[
-          const SizedBox(width: DsSpacing.sm),
-          a,
-        ],
+        const SizedBox(width: DsSpacing.sm),
+        ...actions,
       ],
     );
   }
@@ -703,7 +1057,7 @@ class _RecentTransactionsCard extends ConsumerWidget {
     final DsColors c = context.dsColors;
     final List<Transaction> all =
         ref.watch(transactionsProvider).valueOrNull ?? const <Transaction>[];
-    final List<Transaction> recent = all.take(5).toList();
+    final List<Transaction> recent = all.take(3).toList();
 
     return GlassCard(
       child: Column(
@@ -721,29 +1075,23 @@ class _RecentTransactionsCard extends ConsumerWidget {
                   ),
           ),
           const SizedBox(height: DsSpacing.md),
-          Expanded(
-            child: recent.isEmpty
-                ? Center(
-                    child: Text(l.emptyTransactionsMessage,
-                        style: Theme.of(context).textTheme.bodySmall,
-                        textAlign: TextAlign.center),
-                  )
-                : LayoutBuilder(
-                    builder: (BuildContext context, BoxConstraints cons) {
-                      // Wide: a proper table. Narrow: the compact tiles.
-                      if (cons.maxWidth >= 640) {
-                        return SingleChildScrollView(
-                            child: _TransactionsTable(txns: recent));
-                      }
-                      return ListView.separated(
-                        itemCount: recent.length,
-                        separatorBuilder: (_, __) =>
-                            const SizedBox(height: DsSpacing.sm),
-                        itemBuilder: (BuildContext context, int i) =>
-                            TransactionTile(txn: recent[i]),
-                      );
-                    },
-                  ),
+          // Sized to its few rows: no fixed height, no inner scrolling.
+          LayoutBuilder(
+            builder: (BuildContext context, BoxConstraints cons) {
+              // Wide: a proper table. Narrow: the compact tiles.
+              if (cons.maxWidth >= 640) {
+                return _TransactionsTable(txns: recent);
+              }
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  for (int i = 0; i < recent.length; i++) ...<Widget>[
+                    if (i > 0) const SizedBox(height: DsSpacing.sm),
+                    TransactionTile(txn: recent[i]),
+                  ],
+                ],
+              );
+            },
           ),
         ],
       ),

@@ -2349,5 +2349,12 @@
   "goalSavingSkip": "Langkau bulan ini",
   "goalSavingDone": "{amount} ditambah ke “{goal}”",
   "alertTitleGoalSaving": "Masa untuk menyimpan",
-  "alertGoalSaving": "Simpan {amount} bulan ini untuk: {goals}."
+  "alertGoalSaving": "Simpan {amount} bulan ini untuk: {goals}.",
+  "dashBalance": "Baki anda",
+  "dashNetMonth": "Bersih bulan ini",
+  "dashBudgetLeft": "Baki bajet",
+  "dashShortcuts": "Pintasan",
+  "dashMore": "Butiran lanjut",
+  "dashLess": "Kurangkan butiran",
+  "dashAddBalance": "Tambah baki semasa anda"
 }

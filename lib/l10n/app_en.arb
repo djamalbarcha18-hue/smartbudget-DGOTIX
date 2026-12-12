@@ -2730,5 +2730,12 @@
   "@goalSavingDone": {"placeholders": {"amount": {"type": "String"}, "goal": {"type": "String"}}},
   "alertTitleGoalSaving": "Time to save",
   "alertGoalSaving": "Put aside {amount} this month for: {goals}.",
-  "@alertGoalSaving": {"placeholders": {"goals": {"type": "String"}, "amount": {"type": "String"}}}
+  "@alertGoalSaving": {"placeholders": {"goals": {"type": "String"}, "amount": {"type": "String"}}},
+  "dashBalance": "Your balance",
+  "dashNetMonth": "Net this month",
+  "dashBudgetLeft": "Budget left",
+  "dashShortcuts": "Shortcuts",
+  "dashMore": "More details",
+  "dashLess": "Fewer details",
+  "dashAddBalance": "Add your current balance"
 }

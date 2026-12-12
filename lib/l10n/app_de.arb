@@ -2349,5 +2349,12 @@
   "goalSavingSkip": "Diesen Monat überspringen",
   "goalSavingDone": "{amount} zu „{goal}“ hinzugefügt",
   "alertTitleGoalSaving": "Zeit zum Sparen",
-  "alertGoalSaving": "Lege diesen Monat {amount} zurück für: {goals}."
+  "alertGoalSaving": "Lege diesen Monat {amount} zurück für: {goals}.",
+  "dashBalance": "Dein Kontostand",
+  "dashNetMonth": "Netto diesen Monat",
+  "dashBudgetLeft": "Restbudget",
+  "dashShortcuts": "Verknüpfungen",
+  "dashMore": "Mehr Details",
+  "dashLess": "Weniger Details",
+  "dashAddBalance": "Aktuellen Kontostand hinzufügen"
 }

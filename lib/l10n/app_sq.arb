@@ -2349,5 +2349,12 @@
   "goalSavingSkip": "Kapërce këtë muaj",
   "goalSavingDone": "{amount} u shtua te “{goal}”",
   "alertTitleGoalSaving": "Koha për të kursyer",
-  "alertGoalSaving": "Lëre mënjanë {amount} këtë muaj për: {goals}."
+  "alertGoalSaving": "Lëre mënjanë {amount} këtë muaj për: {goals}.",
+  "dashBalance": "Bilanci juaj",
+  "dashNetMonth": "Neto këtë muaj",
+  "dashBudgetLeft": "Buxheti i mbetur",
+  "dashShortcuts": "Shkurtore",
+  "dashMore": "Më shumë detaje",
+  "dashLess": "Më pak detaje",
+  "dashAddBalance": "Shtoni bilancin aktual"
 }

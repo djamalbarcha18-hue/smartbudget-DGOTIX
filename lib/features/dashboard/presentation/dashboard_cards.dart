@@ -540,6 +540,37 @@ class UpcomingPulseCard extends ConsumerWidget {
   }
 }
 
+/// Financial goals in one figure: how much of their targets is saved (goals
+/// in the base currency), and how many there are.
+class GoalsPulseCard extends ConsumerWidget {
+  const GoalsPulseCard({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final List<Goal> goals =
+        ref.watch(goalsProvider).valueOrNull ?? const <Goal>[];
+    final String currency = ref.watch(baseCurrencyProvider);
+    int saved = 0;
+    int target = 0;
+    for (final Goal g in goals) {
+      if (g.target.currencyCode != currency) continue;
+      saved += g.saved.minorUnits;
+      target += g.target.minorUnits;
+    }
+    final bool none = goals.isEmpty || target <= 0;
+    return _PulseCard(
+      title: l.sectionGoals,
+      icon: Icons.flag_outlined,
+      value: none ? '—' : '${(saved / target * 100).round()}%',
+      caption: goals.isEmpty
+          ? l.emptyGoalsTitle
+          : '${goals.length} · ${l.goalSaved}',
+      onTap: () => context.go('/goals'),
+    );
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Side panels (the 4-column companions of the main panels).
 // ---------------------------------------------------------------------------

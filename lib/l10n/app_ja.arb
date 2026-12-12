@@ -2349,5 +2349,12 @@
   "goalSavingSkip": "今月はスキップ",
   "goalSavingDone": "{amount} を「{goal}」に追加しました",
   "alertTitleGoalSaving": "積み立ての時間です",
-  "alertGoalSaving": "今月は次の目標のために {amount} を取り分けましょう：{goals}。"
+  "alertGoalSaving": "今月は次の目標のために {amount} を取り分けましょう：{goals}。",
+  "dashBalance": "残高",
+  "dashNetMonth": "今月の収支",
+  "dashBudgetLeft": "残りの予算",
+  "dashShortcuts": "ショートカット",
+  "dashMore": "詳細を表示",
+  "dashLess": "詳細を隠す",
+  "dashAddBalance": "現在の残高を追加"
 }

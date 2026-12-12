@@ -2349,5 +2349,12 @@
   "goalSavingSkip": "Deze maand overslaan",
   "goalSavingDone": "{amount} toegevoegd aan ‘{goal}’",
   "alertTitleGoalSaving": "Tijd om te sparen",
-  "alertGoalSaving": "Zet deze maand {amount} opzij voor: {goals}."
+  "alertGoalSaving": "Zet deze maand {amount} opzij voor: {goals}.",
+  "dashBalance": "Je saldo",
+  "dashNetMonth": "Netto deze maand",
+  "dashBudgetLeft": "Resterend budget",
+  "dashShortcuts": "Snelkoppelingen",
+  "dashMore": "Meer details",
+  "dashLess": "Minder details",
+  "dashAddBalance": "Voeg je huidige saldo toe"
 }

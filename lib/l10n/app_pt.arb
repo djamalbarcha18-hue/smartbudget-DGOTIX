@@ -2349,5 +2349,12 @@
   "goalSavingSkip": "Pular este mês",
   "goalSavingDone": "{amount} adicionado a “{goal}”",
   "alertTitleGoalSaving": "Hora de poupar",
-  "alertGoalSaving": "Guarde {amount} este mês para: {goals}."
+  "alertGoalSaving": "Guarde {amount} este mês para: {goals}.",
+  "dashBalance": "Seu saldo",
+  "dashNetMonth": "Líquido do mês",
+  "dashBudgetLeft": "Orçamento restante",
+  "dashShortcuts": "Atalhos",
+  "dashMore": "Mais detalhes",
+  "dashLess": "Menos detalhes",
+  "dashAddBalance": "Adicione seu saldo atual"
 }

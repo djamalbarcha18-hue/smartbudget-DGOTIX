@@ -2349,5 +2349,12 @@
   "goalSavingSkip": "यह महीना छोड़ें",
   "goalSavingDone": "{amount} “{goal}” में जोड़ा गया",
   "alertTitleGoalSaving": "बचत का समय",
-  "alertGoalSaving": "इस महीने {amount} अलग रखें: {goals}।"
+  "alertGoalSaving": "इस महीने {amount} अलग रखें: {goals}।",
+  "dashBalance": "आपका बैलेंस",
+  "dashNetMonth": "इस महीने का शुद्ध",
+  "dashBudgetLeft": "बचा बजट",
+  "dashShortcuts": "शॉर्टकट",
+  "dashMore": "अधिक विवरण",
+  "dashLess": "कम विवरण",
+  "dashAddBalance": "अपना मौजूदा बैलेंस जोड़ें"
 }
