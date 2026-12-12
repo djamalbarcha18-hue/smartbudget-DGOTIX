@@ -16,6 +16,9 @@ enum AlertKind {
   goalOverdue,
   goalUrgent,
 
+  /// A goal's monthly saving day has come (the user turned the reminder on).
+  goalSaving,
+
   /// A recurring transaction falls due within the next few days.
   recurringUpcoming,
 
@@ -190,6 +193,7 @@ abstract final class AlertEngine {
     // --- Goals behind schedule ---
     for (final Goal g in goals) {
       if (g.deadline == null || GoalCalculator.progress(g) >= 1) continue;
+      final bool reminded = g.monthlySave != null;
       final int? months = GoalCalculator.monthsRemaining(g, now: now);
       if (months == 0) {
         out.add(AppAlert(
@@ -200,7 +204,9 @@ abstract final class AlertEngine {
           route: '/goals',
           focusKey: g.id,
         ));
-      } else if (months != null && months <= 6) {
+      } else if (months != null && months <= 6 && !reminded) {
+        // With the monthly saving reminder on, that reminder already asks
+        // for the month's amount: no second nudge for the same goal.
         out.add(AppAlert(
           kind: AlertKind.goalUrgent,
           severity: AlertSeverity.medium,

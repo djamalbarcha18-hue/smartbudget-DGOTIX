@@ -2334,5 +2334,20 @@
   "tripPdfValue": "В {currency}",
   "tripPdfCount": "Записано расходов",
   "tripPdfQr": "Планируйте и отслеживайте следующую поездку в SmartBudget",
-  "tripPhotoAdd": "Добавить фото"
+  "tripPhotoAdd": "Добавить фото",
+  "goalMonthlySave": "Напоминать откладывать каждый месяц",
+  "goalMonthlySaveHint": "Напоминание в выбранный день — с суммой, которую нужно отложить.",
+  "goalMonthlySaveSummary": "{day}-го числа каждого месяца · {amount}",
+  "goalMonthlySaveNeedAmount": "Укажите срок или ежемесячную сумму",
+  "goalMonthlySaveDay": "День",
+  "goalMonthlySaveAmount": "Сумма в месяц",
+  "goalMonthlySaveAuto": "Автоматически",
+  "goalMonthlySaveChip": "Ежемесячно · {day}-го числа",
+  "goalSavingDueTitle": "Накопления этого месяца",
+  "goalSavingConfirm": "Отложил",
+  "goalSavingOther": "Другая сумма",
+  "goalSavingSkip": "Пропустить месяц",
+  "goalSavingDone": "{amount} добавлено к «{goal}»",
+  "alertTitleGoalSaving": "Пора откладывать",
+  "alertGoalSaving": "Отложите {amount} в этом месяце для: {goals}."
 }

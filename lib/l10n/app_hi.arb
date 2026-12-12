@@ -2334,5 +2334,20 @@
   "tripPdfValue": "{currency} में",
   "tripPdfCount": "दर्ज ख़र्च",
   "tripPdfQr": "अपनी अगली यात्रा की योजना और ट्रैकिंग SmartBudget के साथ करें",
-  "tripPhotoAdd": "फ़ोटो जोड़ें"
+  "tripPhotoAdd": "फ़ोटो जोड़ें",
+  "goalMonthlySave": "हर महीने बचत की याद दिलाएँ",
+  "goalMonthlySaveHint": "आपके चुने दिन एक रिमाइंडर, अलग रखने वाली रकम के साथ।",
+  "goalMonthlySaveSummary": "हर महीने की {day} तारीख · {amount}",
+  "goalMonthlySaveNeedAmount": "समय-सीमा या मासिक रकम तय करें",
+  "goalMonthlySaveDay": "दिन",
+  "goalMonthlySaveAmount": "मासिक रकम",
+  "goalMonthlySaveAuto": "अपने-आप",
+  "goalMonthlySaveChip": "मासिक बचत · {day} तारीख",
+  "goalSavingDueTitle": "इस महीने की बचत",
+  "goalSavingConfirm": "बचत कर ली",
+  "goalSavingOther": "दूसरी रकम",
+  "goalSavingSkip": "यह महीना छोड़ें",
+  "goalSavingDone": "{amount} “{goal}” में जोड़ा गया",
+  "alertTitleGoalSaving": "बचत का समय",
+  "alertGoalSaving": "इस महीने {amount} अलग रखें: {goals}।"
 }

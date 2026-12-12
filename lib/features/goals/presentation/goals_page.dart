@@ -21,6 +21,11 @@ import 'package:smartbudget/features/analytics/application/alerts_controller.dar
 import 'package:smartbudget/features/goals/application/goals_controller.dart';
 import 'package:smartbudget/features/goals/domain/goal.dart';
 import 'package:smartbudget/features/goals/domain/goal_calculator.dart';
+import 'package:smartbudget/features/goals/domain/monthly_save.dart';
+import 'package:smartbudget/core/time/app_clock.dart';
+import 'package:smartbudget/design_system/components/amount_dialog.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
+import 'package:smartbudget/features/notifications/application/notifications_controller.dart';
 import 'package:smartbudget/features/goals/presentation/goal_editor_sheet.dart';
 import 'package:smartbudget/features/goals/presentation/goals_funding_card.dart';
 import 'package:smartbudget/features/portfolio/application/portfolio_controller.dart';
@@ -84,14 +89,17 @@ class GoalsPage extends ConsumerWidget {
                       icon: Icons.flag_outlined,
                     )
                   : ListView.separated(
-                      itemCount: goals.length + 1,
-                      separatorBuilder: (_, __) =>
-                          const SizedBox(height: DsSpacing.md),
-                      // First, in a sentence (free): is the monthly saving
-                      // enough for all of them? Then the goals.
+                      itemCount: goals.length + 2,
+                      separatorBuilder: (_, i) => i == 0
+                          ? const SizedBox.shrink()
+                          : const SizedBox(height: DsSpacing.md),
+                      // First this month's savings to put aside (only when
+                      // due), then in a sentence (free): is the monthly
+                      // saving enough for all of them? Then the goals.
                       itemBuilder: (BuildContext context, int i) {
-                        if (i == 0) return const GoalsFundingCard();
-                        final Goal g = goals[i - 1];
+                        if (i == 0) return const _MonthlySaveDueCard();
+                        if (i == 1) return const GoalsFundingCard();
+                        final Goal g = goals[i - 2];
                         return _GoalCard(
                           goal: g,
                           highlighted: g.id == focusGoalId,
@@ -218,6 +226,17 @@ class _GoalCard extends ConsumerWidget {
                 _Metric(label: l.goalMonthsLeft(months), value: ''),
             ],
           ),
+          if (goal.monthlySave != null && status != GoalStatus.completed) ...<Widget>[
+            const SizedBox(height: DsSpacing.sm),
+            Row(
+              children: <Widget>[
+                Icon(Icons.event_repeat_rounded, size: 15, color: c.saving),
+                const SizedBox(width: 6),
+                Text(l.goalMonthlySaveChip(goal.monthlySave!.day),
+                    style: t.labelSmall?.copyWith(color: c.saving)),
+              ],
+            ),
+          ],
           const SizedBox(height: DsSpacing.md),
           Container(
             width: double.infinity,
@@ -345,5 +364,130 @@ class _GoalStatusBadge extends StatelessWidget {
       GoalStatus.notStarted => (l.goalStatusNotStarted, DsBadgeTone.neutral),
     };
     return DsBadge(label: data.$1, tone: data.$2);
+  }
+}
+
+/// This month's savings to put aside, at the top of the goals (only when
+/// one is due): each goal with its amount and three choices: saved (one
+/// tap), another amount, or skip this month. Saving adds to the goal only,
+/// like any contribution.
+class _MonthlySaveDueCard extends ConsumerWidget {
+  const _MonthlySaveDueCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
+    // The same clock as the bell, so both change together at midnight.
+    final DateTime now =
+        ref.watch(notificationClockProvider).valueOrNull ?? AppClock.now();
+    final List<Goal> due = MonthlySaving.due(
+        ref.watch(goalsProvider).valueOrNull ?? const <Goal>[], now);
+    if (due.isEmpty) return const SizedBox.shrink();
+    final GoalActions actions = ref.read(goalActionsProvider);
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: DsSpacing.md),
+      child: GlassCard(
+        accent: c.saving,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Row(
+              children: <Widget>[
+                Icon(Icons.savings_outlined, size: 20, color: c.saving),
+                const SizedBox(width: DsSpacing.sm),
+                Expanded(
+                    child: Text(l.goalSavingDueTitle, style: t.titleMedium)),
+              ],
+            ),
+            for (final Goal g in due) ...<Widget>[
+              const SizedBox(height: DsSpacing.md),
+              _DueRow(
+                goal: g,
+                amount: MonthlySaving.amountFor(g, now: now)!,
+                onSaved: (Money m) async {
+                  await actions.confirmMonthlySave(g, m, now);
+                  AppNotify.success(
+                      l.goalSavingDone(MoneyFormatter.format(m), g.name));
+                },
+                onSkip: () => actions.skipMonthlySave(g, now),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _DueRow extends StatelessWidget {
+  const _DueRow({
+    required this.goal,
+    required this.amount,
+    required this.onSaved,
+    required this.onSkip,
+  });
+
+  final Goal goal;
+  final Money amount;
+  final Future<void> Function(Money amount) onSaved;
+  final Future<void> Function() onSkip;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Row(
+          children: <Widget>[
+            Expanded(
+              child: Text(goal.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: t.bodyMedium?.copyWith(color: c.textPrimary)),
+            ),
+            Text(MoneyFormatter.format(amount),
+                style: t.titleSmall?.copyWith(
+                    color: c.textPrimary, fontWeight: FontWeight.w700)),
+          ],
+        ),
+        const SizedBox(height: DsSpacing.sm),
+        Wrap(
+          spacing: DsSpacing.sm,
+          runSpacing: DsSpacing.xs,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: <Widget>[
+            DsButton(
+              label: l.goalSavingConfirm,
+              icon: Icons.check_rounded,
+              onPressed: () => onSaved(amount),
+            ),
+            DsButton(
+              label: l.goalSavingOther,
+              variant: DsButtonVariant.secondary,
+              onPressed: () async {
+                final double? n = await showAmountDialog(context,
+                    title: l.contributeTo(goal.name),
+                    initial: amount.asDouble,
+                    currency: amount.currencyCode);
+                if (n != null) {
+                  await onSaved(Money.fromDouble(n, amount.currencyCode));
+                }
+              },
+            ),
+            TextButton(
+              onPressed: onSkip,
+              child: Text(l.goalSavingSkip,
+                  style: t.labelLarge?.copyWith(color: c.textMuted)),
+            ),
+          ],
+        ),
+      ],
+    );
   }
 }

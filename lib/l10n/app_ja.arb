@@ -2334,5 +2334,20 @@
   "tripPdfValue": "{currency} 換算",
   "tripPdfCount": "記録した支出",
   "tripPdfQr": "次の旅行も SmartBudget で計画・管理しましょう",
-  "tripPhotoAdd": "写真を追加"
+  "tripPhotoAdd": "写真を追加",
+  "goalMonthlySave": "毎月の積み立てをリマインド",
+  "goalMonthlySaveHint": "選んだ日に、積み立てる金額と一緒にお知らせします。",
+  "goalMonthlySaveSummary": "毎月{day}日 · {amount}",
+  "goalMonthlySaveNeedAmount": "期限か毎月の金額を設定してください",
+  "goalMonthlySaveDay": "日",
+  "goalMonthlySaveAmount": "毎月の金額",
+  "goalMonthlySaveAuto": "自動",
+  "goalMonthlySaveChip": "毎月の積み立て · {day}日",
+  "goalSavingDueTitle": "今月の積み立て",
+  "goalSavingConfirm": "積み立てた",
+  "goalSavingOther": "別の金額",
+  "goalSavingSkip": "今月はスキップ",
+  "goalSavingDone": "{amount} を「{goal}」に追加しました",
+  "alertTitleGoalSaving": "積み立ての時間です",
+  "alertGoalSaving": "今月は次の目標のために {amount} を取り分けましょう：{goals}。"
 }

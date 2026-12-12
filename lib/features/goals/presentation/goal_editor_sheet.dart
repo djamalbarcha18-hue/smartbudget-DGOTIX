@@ -5,6 +5,7 @@ import 'package:smartbudget/core/l10n/date_text.dart';
 import 'package:smartbudget/core/money/amount_input.dart';
 import 'package:smartbudget/core/money/currency.dart';
 import 'package:smartbudget/core/money/money.dart';
+import 'package:smartbudget/core/money/money_formatter.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
@@ -15,6 +16,9 @@ import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/features/goals/application/goals_controller.dart';
 import 'package:smartbudget/features/goals/domain/goal.dart';
+import 'package:smartbudget/features/goals/domain/monthly_save.dart';
+import 'package:smartbudget/features/recurring/application/recurring_controller.dart';
+import 'package:smartbudget/features/recurring/domain/recurring_rule.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
 import 'package:smartbudget/features/billing/presentation/upgrade_prompt.dart';
@@ -48,6 +52,11 @@ class _GoalEditorSheetState extends ConsumerState<GoalEditorSheet> {
   DateTime? _deadline;
   bool _saving = false;
 
+  // "Remind me to save every month".
+  late bool _monthly;
+  late int _day;
+  late final TextEditingController _monthlyAmount;
+
   @override
   void initState() {
     super.initState();
@@ -56,12 +65,51 @@ class _GoalEditorSheetState extends ConsumerState<GoalEditorSheet> {
     _target = TextEditingController(
         text: e == null ? '' : AmountInput.text(e.target.asDouble));
     _deadline = e?.deadline;
+    final MonthlySave? m = e?.monthlySave;
+    _monthly = m != null;
+    // Payday when a monthly salary is set up, else the 1st.
+    _day = m?.day ??
+        MonthlySaving.suggestedDay(ref.read(recurringRulesProvider).valueOrNull ??
+            const <RecurringRule>[]);
+    _monthlyAmount = TextEditingController(
+        text: m?.amount == null ? '' : AmountInput.text(m!.amount!.asDouble));
+    // The summary line follows what is typed.
+    _target.addListener(_refresh);
+    _monthlyAmount.addListener(_refresh);
+  }
+
+  void _refresh() {
+    if (mounted && _monthly) setState(() {});
+  }
+
+  String get _currency =>
+      widget.existing?.target.currencyCode ?? ref.read(baseCurrencyProvider);
+
+  /// The goal as currently typed, for the monthly amount preview.
+  Goal _draft() {
+    final Goal? e = widget.existing;
+    final String cur = _currency;
+    final double typed = AmountInput.parse(_monthlyAmount.text) ?? 0;
+    return Goal(
+      id: e?.id ?? '',
+      name: '',
+      target: Money.fromDouble(AmountInput.parse(_target.text) ?? 0, cur),
+      saved: e?.saved ?? Money.zero(cur),
+      deadline: _deadline,
+      createdAt: e?.createdAt ?? AppClock.now(),
+      monthlySave: MonthlySave(
+        day: _day,
+        amount: typed > 0 ? Money.fromDouble(typed, cur) : null,
+        since: AppClock.now(),
+      ),
+    );
   }
 
   @override
   void dispose() {
     _name.dispose();
     _target.dispose();
+    _monthlyAmount.dispose();
     super.dispose();
   }
 
@@ -76,6 +124,8 @@ class _GoalEditorSheetState extends ConsumerState<GoalEditorSheet> {
     final double target =
         AmountInput.parse(_target.text) ?? 0;
     final Goal? e = widget.existing;
+    final double fixed = AmountInput.parse(_monthlyAmount.text) ?? 0;
+    final MonthlySave? was = e?.monthlySave;
     final Goal goal = Goal(
       id: e?.id ?? GoalActions.newId(),
       name: _name.text.trim(),
@@ -84,6 +134,18 @@ class _GoalEditorSheetState extends ConsumerState<GoalEditorSheet> {
       saved: e?.saved ?? Money.zero(currency),
       deadline: _deadline,
       createdAt: e?.createdAt ?? AppClock.now(),
+      // The funding plan's fields are not edited here: kept as they were.
+      horizon: e?.horizon,
+      note: e?.note,
+      monthlySave: !_monthly
+          ? null
+          : MonthlySave(
+              day: _day,
+              amount: fixed > 0 ? Money.fromDouble(fixed, currency) : null,
+              // Kept from before, so this month isn't asked again.
+              since: was?.since ?? AppClock.now(),
+              handled: was?.handled,
+            ),
     );
     final GoalActions actions = ref.read(goalActionsProvider);
     if (e == null) {
@@ -92,6 +154,81 @@ class _GoalEditorSheetState extends ConsumerState<GoalEditorSheet> {
       await actions.update(goal);
     }
     if (mounted) Navigator.of(context).pop();
+  }
+
+  /// One switch; when on, the day and an optional fixed amount, with a
+  /// one-line summary of what will be asked each month.
+  Widget _monthlySection(BuildContext context, AppLocalizations l, String code) {
+    final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
+    final Money? amount = _monthly ? MonthlySaving.amountFor(_draft()) : null;
+    final String summary = !_monthly
+        ? l.goalMonthlySaveHint
+        : amount == null
+            ? l.goalMonthlySaveNeedAmount
+            : l.goalMonthlySaveSummary(_day, MoneyFormatter.format(amount));
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        SwitchListTile.adaptive(
+          contentPadding: EdgeInsets.zero,
+          value: _monthly,
+          onChanged: (bool v) => setState(() => _monthly = v),
+          title: Text(l.goalMonthlySave, style: t.bodyMedium),
+          subtitle: Text(summary,
+              style: t.bodySmall?.copyWith(
+                  color: _monthly && amount == null ? c.warning : c.textMuted)),
+        ),
+        if (_monthly) ...<Widget>[
+          const SizedBox(height: DsSpacing.sm),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              SizedBox(
+                width: 116,
+                child: DropdownButtonFormField<int>(
+                  initialValue: _day,
+                  dropdownColor: c.bgElevated,
+                  menuMaxHeight: 320,
+                  decoration:
+                      InputDecoration(labelText: l.goalMonthlySaveDay),
+                  items: <DropdownMenuItem<int>>[
+                    for (int d = 1; d <= 31; d++)
+                      DropdownMenuItem<int>(value: d, child: Text('$d')),
+                  ],
+                  onChanged: (int? d) {
+                    if (d != null) setState(() => _day = d);
+                  },
+                ),
+              ),
+              const SizedBox(width: DsSpacing.md),
+              Expanded(
+                child: DsTextField(
+                  label: l.goalMonthlySaveAmount,
+                  hintText: l.goalMonthlySaveAuto,
+                  suffixText: code,
+                  controller: _monthlyAmount,
+                  keyboardType:
+                      const TextInputType.numberWithOptions(decimal: true),
+                  // Empty = automatic; without a deadline an amount is needed.
+                  validator: (String? v) {
+                    if (!_monthly) return null;
+                    final double n = AmountInput.parse(v ?? '') ?? 0;
+                    if ((v ?? '').trim().isNotEmpty && n <= 0) {
+                      return l.valAmountInvalid;
+                    }
+                    if (n <= 0 && _deadline == null) {
+                      return l.goalMonthlySaveNeedAmount;
+                    }
+                    return null;
+                  },
+                ),
+              ),
+            ],
+          ),
+        ],
+      ],
+    );
   }
 
   @override
@@ -172,6 +309,8 @@ class _GoalEditorSheetState extends ConsumerState<GoalEditorSheet> {
                     },
                     onClear: () => setState(() => _deadline = null),
                   ),
+                  const SizedBox(height: DsSpacing.md),
+                  _monthlySection(context, l, cur.code),
                   const SizedBox(height: DsSpacing.xl),
                   DsButton(
                       label: l.save,

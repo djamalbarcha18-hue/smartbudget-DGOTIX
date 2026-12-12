@@ -2334,5 +2334,20 @@
   "tripPdfValue": "Em {currency}",
   "tripPdfCount": "Gastos registrados",
   "tripPdfQr": "Planeje e acompanhe sua próxima viagem com o SmartBudget",
-  "tripPhotoAdd": "Adicionar foto"
+  "tripPhotoAdd": "Adicionar foto",
+  "goalMonthlySave": "Lembrar-me de poupar todo mês",
+  "goalMonthlySaveHint": "Um lembrete no dia que você escolher, com o valor a guardar.",
+  "goalMonthlySaveSummary": "Dia {day} de cada mês · {amount}",
+  "goalMonthlySaveNeedAmount": "Defina um prazo ou um valor mensal",
+  "goalMonthlySaveDay": "Dia",
+  "goalMonthlySaveAmount": "Valor mensal",
+  "goalMonthlySaveAuto": "Automático",
+  "goalMonthlySaveChip": "Poupança mensal · dia {day}",
+  "goalSavingDueTitle": "A poupança deste mês",
+  "goalSavingConfirm": "Já guardei",
+  "goalSavingOther": "Outro valor",
+  "goalSavingSkip": "Pular este mês",
+  "goalSavingDone": "{amount} adicionado a “{goal}”",
+  "alertTitleGoalSaving": "Hora de poupar",
+  "alertGoalSaving": "Guarde {amount} este mês para: {goals}."
 }

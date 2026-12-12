@@ -2334,5 +2334,20 @@
   "tripPdfValue": "{currency} 기준",
   "tripPdfCount": "기록된 지출",
   "tripPdfQr": "다음 여행도 SmartBudget으로 계획하고 관리하세요",
-  "tripPhotoAdd": "사진 추가"
+  "tripPhotoAdd": "사진 추가",
+  "goalMonthlySave": "매달 저축 알림 받기",
+  "goalMonthlySaveHint": "선택한 날에 모아 둘 금액과 함께 알려 드려요.",
+  "goalMonthlySaveSummary": "매달 {day}일 · {amount}",
+  "goalMonthlySaveNeedAmount": "기한이나 월 저축액을 정해 주세요",
+  "goalMonthlySaveDay": "날짜",
+  "goalMonthlySaveAmount": "월 저축액",
+  "goalMonthlySaveAuto": "자동",
+  "goalMonthlySaveChip": "월 저축 · {day}일",
+  "goalSavingDueTitle": "이번 달 저축",
+  "goalSavingConfirm": "저축했어요",
+  "goalSavingOther": "다른 금액",
+  "goalSavingSkip": "이번 달 건너뛰기",
+  "goalSavingDone": "{amount}을(를) “{goal}”에 추가했어요",
+  "alertTitleGoalSaving": "저축할 시간이에요",
+  "alertGoalSaving": "이번 달에 {amount}을(를) 모아 두세요: {goals}."
 }

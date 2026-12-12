@@ -2334,5 +2334,20 @@
   "tripPdfValue": "Dalam {currency}",
   "tripPdfCount": "Perbelanjaan direkodkan",
   "tripPdfQr": "Rancang dan ikuti perjalanan seterusnya dengan SmartBudget",
-  "tripPhotoAdd": "Tambah foto"
+  "tripPhotoAdd": "Tambah foto",
+  "goalMonthlySave": "Ingatkan saya menyimpan setiap bulan",
+  "goalMonthlySaveHint": "Peringatan pada hari yang anda pilih, dengan jumlah untuk disimpan.",
+  "goalMonthlySaveSummary": "Hari {day} setiap bulan · {amount}",
+  "goalMonthlySaveNeedAmount": "Tetapkan tarikh akhir atau jumlah bulanan",
+  "goalMonthlySaveDay": "Hari",
+  "goalMonthlySaveAmount": "Jumlah bulanan",
+  "goalMonthlySaveAuto": "Automatik",
+  "goalMonthlySaveChip": "Simpanan bulanan · hari {day}",
+  "goalSavingDueTitle": "Simpanan bulan ini",
+  "goalSavingConfirm": "Sudah simpan",
+  "goalSavingOther": "Jumlah lain",
+  "goalSavingSkip": "Langkau bulan ini",
+  "goalSavingDone": "{amount} ditambah ke “{goal}”",
+  "alertTitleGoalSaving": "Masa untuk menyimpan",
+  "alertGoalSaving": "Simpan {amount} bulan ini untuk: {goals}."
 }

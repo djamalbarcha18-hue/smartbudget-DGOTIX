@@ -107,6 +107,8 @@ final notificationsProvider = Provider<List<FeedItem>>((ref) {
       ...SubscriptionAlerts.bell(ref.watch(subscriptionItemsProvider), now),
     ],
     planning: <AppAlert>[
+      // Goals whose monthly saving day has come (free, like goals).
+      ...NotificationFeed.goalSavings(goals, now),
       ...SeasonAlerts.build(
           ref.watch(seasonPlansProvider).valueOrNull ?? const <SeasonPlan>[],
           now),

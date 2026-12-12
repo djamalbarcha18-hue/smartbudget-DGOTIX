@@ -132,7 +132,12 @@ class ProjectActions {
   final List<Goal> Function() _current;
 
   Future<void> add(Project p) => _goals.add(p.toGoal());
-  Future<void> update(Project p) => _goals.update(p.toGoal());
+  /// The plan edits a goal's plan fields; what the plan doesn't know (its
+  /// monthly saving reminder) is kept.
+  Future<void> update(Project p) {
+    final Goal? g = _current().where((Goal g) => g.id == p.id).firstOrNull;
+    return _goals.update(p.toGoal().withMonthlySave(g?.monthlySave));
+  }
   Future<void> delete(String id) => _goals.delete(id);
 
   /// Adds to the goal's saved amount (never negative); the rest of the goal,

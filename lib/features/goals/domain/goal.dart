@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
+import 'package:smartbudget/features/goals/domain/monthly_save.dart';
 import 'package:smartbudget/features/portfolio/domain/project.dart';
 
 /// A savings goal (domain entity).
@@ -20,6 +21,7 @@ class Goal {
     required this.createdAt,
     this.horizon,
     this.note,
+    this.monthlySave,
   });
 
   final String id;
@@ -36,6 +38,9 @@ class Goal {
   /// A note written in the funding plan.
   final String? note;
 
+  /// "Remind me to save every month", when turned on.
+  final MonthlySave? monthlySave;
+
   Goal copyWith({
     String? name,
     Money? target,
@@ -51,8 +56,22 @@ class Goal {
       createdAt: createdAt,
       horizon: horizon,
       note: note,
+      monthlySave: monthlySave,
     );
   }
+
+  /// The same goal with [m] as its monthly saving (null turns it off).
+  Goal withMonthlySave(MonthlySave? m) => Goal(
+        id: id,
+        name: name,
+        target: target,
+        saved: saved,
+        deadline: deadline,
+        createdAt: createdAt,
+        horizon: horizon,
+        note: note,
+        monthlySave: m,
+      );
 
   Map<String, dynamic> toJson() => <String, dynamic>{
         'id': id,
@@ -64,6 +83,7 @@ class Goal {
         'createdAt': createdAt.toIso8601String(),
         if (horizon != null) 'horizon': horizon!.name,
         if (note != null) 'note': note,
+        if (monthlySave != null) 'monthlySave': monthlySave!.toJson(),
       };
 
   factory Goal.fromJson(Map<String, dynamic> json) {
@@ -82,6 +102,7 @@ class Goal {
           .where((ProjectHorizon h) => h.name == json['horizon'])
           .firstOrNull,
       note: json['note'] as String?,
+      monthlySave: MonthlySave.fromJson(json['monthlySave'], currency),
     );
   }
 }

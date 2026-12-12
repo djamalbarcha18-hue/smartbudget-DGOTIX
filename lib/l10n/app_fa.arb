@@ -2334,5 +2334,20 @@
   "tripPdfValue": "به {currency}",
   "tripPdfCount": "هزینه‌های ثبت‌شده",
   "tripPdfQr": "سفر بعدی‌تان را با SmartBudget برنامه‌ریزی و دنبال کنید",
-  "tripPhotoAdd": "افزودن عکس"
+  "tripPhotoAdd": "افزودن عکس",
+  "goalMonthlySave": "هر ماه پس‌انداز را یادآوری کن",
+  "goalMonthlySaveHint": "یادآوری در روزی که انتخاب می‌کنید، همراه با مبلغی که باید کنار بگذارید.",
+  "goalMonthlySaveSummary": "روز {day} هر ماه · {amount}",
+  "goalMonthlySaveNeedAmount": "یک موعد یا مبلغ ماهانه تعیین کنید",
+  "goalMonthlySaveDay": "روز",
+  "goalMonthlySaveAmount": "مبلغ ماهانه",
+  "goalMonthlySaveAuto": "خودکار",
+  "goalMonthlySaveChip": "پس‌انداز ماهانه · روز {day}",
+  "goalSavingDueTitle": "پس‌انداز این ماه",
+  "goalSavingConfirm": "پس‌انداز کردم",
+  "goalSavingOther": "مبلغ دیگر",
+  "goalSavingSkip": "رد کردن این ماه",
+  "goalSavingDone": "{amount} به «{goal}» اضافه شد",
+  "alertTitleGoalSaving": "وقت پس‌انداز است",
+  "alertGoalSaving": "این ماه {amount} کنار بگذارید برای: {goals}."
 }
