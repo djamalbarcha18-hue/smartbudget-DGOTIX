@@ -158,8 +158,6 @@ class SettingsPage extends ConsumerWidget {
                               Text(l.baseCurrency,
                                   style:
                                       Theme.of(context).textTheme.titleSmall),
-                              Text(l.baseCurrencyHint,
-                                  style: Theme.of(context).textTheme.bodySmall),
                             ],
                           ),
                         ),
@@ -261,15 +259,11 @@ class SettingsPage extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    Text(l.categoriesManageHint,
-                        style: Theme.of(context).textTheme.bodySmall),
-                    const SizedBox(height: DsSpacing.md),
                     Consumer(
                       builder: (BuildContext context, WidgetRef ref, _) =>
                           SwitchListTile.adaptive(
                         contentPadding: EdgeInsets.zero,
                         title: Text(l.categoryIconsPlain),
-                        subtitle: Text(l.categoryIconsPlainHint),
                         value: ref.watch(categoryIconsPlainProvider),
                         onChanged: (bool v) => ref
                             .read(categoryIconsPlainProvider.notifier)
@@ -333,12 +327,6 @@ class SettingsPage extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
-                    Text(l.shareSettingsHint,
-                        style: Theme.of(context)
-                            .textTheme
-                            .bodySmall
-                            ?.copyWith(color: context.dsColors.textMuted)),
-                    const SizedBox(height: DsSpacing.md),
                     DsButton(
                       label: l.shareOpen,
                       icon: Icons.ios_share_rounded,
@@ -365,12 +353,6 @@ class SettingsPage extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
-                    Text(l.sgTourSettingsHint,
-                        style: Theme.of(context)
-                            .textTheme
-                            .bodySmall
-                            ?.copyWith(color: context.dsColors.textMuted)),
-                    const SizedBox(height: DsSpacing.md),
                     DsButton(
                       key: const ValueKey<String>('smart-guide-replay'),
                       label: l.sgTourReplay,
@@ -395,8 +377,6 @@ class SettingsPage extends ConsumerWidget {
                       value: '${AppConfig.parentBrand} · ${AppConfig.appName}',
                     ),
                     _AboutRow(label: l.aboutVersion, value: AppConfig.version),
-                    _AboutRow(
-                        label: l.aboutBackend, value: AppEnv.backendLabel),
                   ],
                 ),
               ),
@@ -489,9 +469,6 @@ class _ThemeStylePicker extends ConsumerWidget {
             );
           },
         ),
-        const SizedBox(height: DsSpacing.xs),
-        Text(l.settingsThemeStyleHint,
-            style: t.bodySmall?.copyWith(color: c.textFaint)),
       ],
     );
   }
@@ -982,8 +959,6 @@ class _BackupSectionState extends ConsumerState<_BackupSection> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         const _DataWhereLine(),
-        const SizedBox(height: DsSpacing.md),
-        Text(l.dataBackupHint, style: Theme.of(context).textTheme.bodySmall),
         const SizedBox(height: DsSpacing.sm),
         _LastBackupLine(status: ref.watch(backupStatusProvider)),
         const SizedBox(height: DsSpacing.lg),
@@ -1158,9 +1133,7 @@ class _SyncSection extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        Text(l.syncHint, style: t.bodySmall),
         if (!fullSync) ...<Widget>[
-          const SizedBox(height: DsSpacing.sm),
           // FREE syncs the basics for the last few months: say so, and what
           // PRO adds, instead of leaving it to be discovered.
           Text(l.syncFreeNote(SyncScope.freeMonths),
@@ -1496,7 +1469,6 @@ class _NumberStyleField extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Text(l.numberStyleTitle, style: t.titleSmall),
-        Text(l.numberStyleHint, style: t.bodySmall),
         const SizedBox(height: DsSpacing.sm),
         Wrap(
           spacing: DsSpacing.sm,
