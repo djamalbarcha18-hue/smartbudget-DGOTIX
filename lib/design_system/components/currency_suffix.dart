@@ -11,8 +11,12 @@ class CurrencySuffix extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Both factors: without heightFactor, Center grows to all the height it
+    // is offered, and inside a dialog that stretched the field (and the
+    // dialog) to nearly the whole screen.
     return Center(
       widthFactor: 1,
+      heightFactor: 1,
       child: Padding(
         padding: const EdgeInsetsDirectional.only(start: 8, end: 14),
         child: Text(
