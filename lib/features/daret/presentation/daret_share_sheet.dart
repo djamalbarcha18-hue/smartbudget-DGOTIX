@@ -5,6 +5,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:smartbudget/design_system/brand/brand_assets.dart';
 import 'package:smartbudget/core/config/app_config.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
@@ -152,7 +153,9 @@ class _DaretShareSheetState extends ConsumerState<DaretShareSheet> {
                     alignment: AlignmentDirectional.centerEnd,
                     child: Text(AppConfig.appName,
                         style: t.labelSmall?.copyWith(
-                            color: c.brand, fontWeight: FontWeight.w700)),
+                            // The brand's own blue in every theme.
+                            color: BrandAssets.logoBlue,
+                            fontWeight: FontWeight.w700)),
                   ),
                 ),
               ),
