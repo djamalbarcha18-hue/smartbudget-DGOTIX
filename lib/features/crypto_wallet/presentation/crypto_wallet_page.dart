@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:smartbudget/features/markets/presentation/market_attribution.dart';
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
@@ -90,6 +91,9 @@ class CryptoWalletPage extends ConsumerWidget {
             const SizedBox(height: DsSpacing.md),
             Text(l.cryptoEstimate,
                 style: t.bodySmall?.copyWith(color: c.textFaint)),
+            // Prices come from CoinGecko, whose free terms require a credit.
+            if (holdings.isNotEmpty)
+              const MarketAttribution(MarketCredit.coinGecko),
             const SizedBox(height: DsSpacing.xl),
           ],
         ),

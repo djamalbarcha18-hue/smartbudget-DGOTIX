@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 
-/// Renders a title where every occurrence of the "DGOTIX" wordmark is tinted
-/// with the brand color, while the rest uses the base text color.
+/// Renders a title where every occurrence of a brand wordmark ("DGOTIX", or
+/// the assistant's name "SmartBudget AI") is tinted with the brand color,
+/// while the rest uses the base text color.
 ///
 /// Used sparingly to badge the premium "intelligence" surfaces (Insights,
 /// Analytics, AI) as DGOTIX products — brand presence without repetition.
@@ -13,7 +14,7 @@ class BrandedTitle extends StatelessWidget {
   final String text;
   final TextStyle? style;
 
-  static const String _token = 'DGOTIX';
+  static const List<String> _tokens = <String>['SmartBudget AI', 'DGOTIX'];
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +31,16 @@ class BrandedTitle extends StatelessWidget {
     final List<TextSpan> spans = <TextSpan>[];
     int i = 0;
     while (i < text.length) {
-      final int idx = text.indexOf(_token, i);
+      // The nearest wordmark from here (the longer one first on a tie).
+      int idx = -1;
+      String token = '';
+      for (final String t in _tokens) {
+        final int at = text.indexOf(t, i);
+        if (at >= 0 && (idx < 0 || at < idx)) {
+          idx = at;
+          token = t;
+        }
+      }
       if (idx < 0) {
         spans.add(TextSpan(text: text.substring(i), style: base));
         break;
@@ -38,8 +48,8 @@ class BrandedTitle extends StatelessWidget {
       if (idx > i) {
         spans.add(TextSpan(text: text.substring(i, idx), style: base));
       }
-      spans.add(TextSpan(text: _token, style: brand));
-      i = idx + _token.length;
+      spans.add(TextSpan(text: token, style: brand));
+      i = idx + token.length;
     }
 
     return Text.rich(

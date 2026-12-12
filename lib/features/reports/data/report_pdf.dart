@@ -1224,7 +1224,7 @@ abstract final class ReportPdfBuilder {
               style: const pw.TextStyle(
                   color: _ink, fontWeight: pw.FontWeight.bold, fontSize: 14)),
           pw.SizedBox(height: 4),
-          pw.Text('DGOTIX AI',
+          pw.Text('SmartBudget AI',
               style: const pw.TextStyle(
                   color: _brand,
                   fontWeight: pw.FontWeight.bold,

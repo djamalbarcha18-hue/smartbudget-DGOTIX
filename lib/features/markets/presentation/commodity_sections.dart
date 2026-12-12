@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:smartbudget/features/markets/presentation/market_attribution.dart';
 import 'package:smartbudget/core/l10n/date_text.dart';
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
@@ -417,8 +418,8 @@ class _PeriodLine extends StatelessWidget {
                 ),
               ],
             ),
-          Text('$when · ${l.marketSource}: ${quote.source}',
-              style: t.labelSmall?.copyWith(color: c.textFaint)),
+          Text(when, style: t.labelSmall?.copyWith(color: c.textFaint)),
+          MarketAttribution.forSource(quote.source),
         ],
       ),
     );
@@ -685,10 +686,20 @@ class _SourceLine extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context);
     final DsColors c = context.dsColors;
-    return Text(
-        '${l.marketSource}: $source · ${l.marketUpdated}: ${updatedText(l, updatedAt, AppClock.now())}',
-        style:
-            Theme.of(context).textTheme.labelSmall?.copyWith(color: c.textFaint));
+    // Only when it was updated; the provider is named only where its terms
+    // require a credit (a small linked line, see MarketAttribution).
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        Text('${l.marketUpdated}: ${updatedText(l, updatedAt, AppClock.now())}',
+            style: Theme.of(context)
+                .textTheme
+                .labelSmall
+                ?.copyWith(color: c.textFaint)),
+        MarketAttribution.forSource(source),
+      ],
+    );
   }
 }
 

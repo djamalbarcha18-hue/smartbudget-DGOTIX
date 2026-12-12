@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import 'package:smartbudget/features/markets/presentation/market_attribution.dart';
 import 'package:smartbudget/core/money/amount_input.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/design_system/components/currency_flag.dart';
@@ -789,9 +790,21 @@ class _SourceLine extends StatelessWidget {
     final DsColors c = context.dsColors;
     final String updated =
         updatedAt == null ? '—' : _fmtUpdated(updatedAt!);
-    return Text(
-      '${l.marketSource}: $source · ${l.marketUpdated}: $updated',
-      style: Theme.of(context).textTheme.labelSmall?.copyWith(color: c.textFaint),
+    // Only when it was updated; the provider is named only where its terms
+    // require a credit (a small linked line, see MarketAttribution).
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        Text(
+          '${l.marketUpdated}: $updated',
+          style: Theme.of(context)
+              .textTheme
+              .labelSmall
+              ?.copyWith(color: c.textFaint),
+        ),
+        MarketAttribution.forSource(source),
+      ],
     );
   }
 }
