@@ -326,45 +326,55 @@ abstract final class AppNav {
 /// The menu's folding parts, closed until opened (or holding the page open).
 enum NavFold { tools, occasions, markets }
 
-/// What the side menu shows, so a newcomer understands it at first sight:
-/// a few everyday items, then the rest folded by purpose, then settings and
-/// help. Everything stays in search and at its route; income and expenses
+/// What the side menu shows, so a newcomer understands it at first sight,
+/// ordered by how often people need each thing (the same order for
+/// everyone, never learned from use): what is used every day, then what is
+/// planned and checked each month, then the occasional tools and markets
+/// folded away, then what comes once a year or in a season (zakat, Ramadan
+/// and Eid, trips), then settings and help. Everything stays in search and at its route; income and expenses
 /// are filters of the transactions page, the guide is under help, and the
 /// plans behind the upgrade card.
 abstract final class AppMenu {
-  /// Always shown, in this order.
+  /// Every day: always shown, under "Daily".
   static const List<AppSection> main = <AppSection>[
     AppSection.dashboard,
     AppSection.transactions,
+    AppSection.wallets,
+    AppSection.aiAssistant,
+  ];
+
+  /// Every month: always shown, under "Planning & saving".
+  static const List<AppSection> monthly = <AppSection>[
     AppSection.monthlyBudget,
     // Subscriptions & recurring: close at hand, so a charge isn't missed.
     AppSection.recurring,
     AppSection.goals,
+    AppSection.debts,
     AppSection.reports,
     AppSection.financialHealth,
-    AppSection.aiAssistant,
+    AppSection.challenges,
+    // Weekly or monthly giving commitments.
+    AppSection.sadaqah,
   ];
 
+  /// Now and then, folded (in this order): prices and markets, small tools,
+  /// and last what comes once a year or in a season.
   static const Map<NavFold, List<AppSection>> folds = <NavFold, List<AppSection>>{
-    NavFold.tools: <AppSection>[
-      AppSection.wallets,
+    NavFold.markets: <AppSection>[
+      AppSection.exchangeRates,
       AppSection.metals,
       AppSection.crypto,
-      AppSection.debts,
-      AppSection.challenges,
+      AppSection.markets,
+    ],
+    NavFold.tools: <AppSection>[
       AppSection.calculator,
+      AppSection.daret,
       AppSection.digitalStore,
     ],
     NavFold.occasions: <AppSection>[
-      AppSection.seasons,
-      AppSection.daret,
       AppSection.zakat,
-      AppSection.sadaqah,
+      AppSection.seasons,
       AppSection.trips,
-    ],
-    NavFold.markets: <AppSection>[
-      AppSection.exchangeRates,
-      AppSection.markets,
     ],
   };
 
