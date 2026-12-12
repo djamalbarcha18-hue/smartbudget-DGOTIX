@@ -142,9 +142,14 @@ class NavSidebar extends StatelessWidget {
           onTap: () => onSelect(d.route),
         );
     return <Widget>[
+      _GroupLabel(l.navGroupDaily),
       for (final AppSection s in AppMenu.main)
         if (AppMenu.of(s) case final NavDestination d) item(d),
-      const SizedBox(height: DsSpacing.sm),
+      const SizedBox(height: DsSpacing.md),
+      _GroupLabel(l.navGroupPlanning),
+      for (final AppSection s in AppMenu.monthly)
+        if (AppMenu.of(s) case final NavDestination d) item(d),
+      const SizedBox(height: DsSpacing.md),
       for (final MapEntry<NavFold, List<AppSection>> f in AppMenu.folds.entries)
         if (<NavDestination>[
           for (final AppSection s in f.value)
@@ -159,6 +164,29 @@ class NavSidebar extends StatelessWidget {
             children: <Widget>[for (final NavDestination d in items) item(d)],
           ),
     ];
+  }
+}
+
+/// The small heading over an always-shown part of the menu.
+class _GroupLabel extends StatelessWidget {
+  const _GroupLabel(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final DsColors c = context.dsColors;
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(
+          DsSpacing.md, DsSpacing.xs, DsSpacing.md, DsSpacing.xs),
+      child: Text(
+        text,
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              color: c.textFaint,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.2,
+            ),
+      ),
+    );
   }
 }
 
