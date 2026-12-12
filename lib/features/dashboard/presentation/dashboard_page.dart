@@ -546,11 +546,13 @@ class _SnapshotGrid extends StatelessWidget {
         }
         return Column(
           children: <Widget>[
+            // Half a phone's width: a little taller, so the health gauge
+            // and its label fit beside each other.
             _EqualRow(
-                height: 150, minRowWidth: 0, children: cards.sublist(0, 2)),
+                height: 190, minRowWidth: 0, children: cards.sublist(0, 2)),
             const SizedBox(height: gap),
             _EqualRow(
-                height: 150, minRowWidth: 0, children: cards.sublist(2, 4)),
+                height: 190, minRowWidth: 0, children: cards.sublist(2, 4)),
           ],
         );
       },
