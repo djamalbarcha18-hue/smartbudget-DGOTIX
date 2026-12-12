@@ -467,7 +467,11 @@ class _BudgetPanel extends StatelessWidget {
             const SizedBox(height: DsSpacing.md),
           ],
           bar(l.tripPlanned, percentOnly ? '100%' : money(r.budget!),
-              TripBar(value: r.budget!.minorUnits / scale, color: c.brand)),
+              // Neutral: the reference, so the actual bar below is the one
+              // that speaks (a red brand, as in Pomegranate, hid an overspend).
+              TripBar(
+                  value: r.budget!.minorUnits / scale,
+                  color: c.textFaint.withValues(alpha: 0.7))),
           const SizedBox(height: DsSpacing.sm),
           bar(
               l.tripActual,

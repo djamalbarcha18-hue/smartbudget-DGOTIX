@@ -165,7 +165,9 @@ class DsColors extends ThemeExtension<DsColors> {
     income: Color(0xFF2B7349),
     expense: Color(0xFFA3304A),
     saving: Color(0xFF7B3F75),
-    net: Color(0xFF8A4B5E),
+    // Net apart from expense (wine) and income (green): a deep steel blue,
+    // like the teal/blue net of the other themes.
+    net: Color(0xFF2F6E8C),
     warning: Color(0xFF9A6A16),
     bgPage: Color(0xFFF8E7EA),
     bgElevated: Color(0xFFFDF6F6),

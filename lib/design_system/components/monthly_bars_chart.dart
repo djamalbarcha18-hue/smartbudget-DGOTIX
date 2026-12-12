@@ -468,7 +468,9 @@ class _BarsPainter extends CustomPainter {
               b.rect.top + b.rect.height * t);
       final bool dim = selected != null &&
           (selected!.month != b.month || selected!.series != b.series);
-      final Color col = _color(b.series).withValues(alpha: dim ? 0.28 : 1.0);
+      // The other bars step back but stay readable (on light themes a
+      // faint green on a tinted card almost vanished at 0.28).
+      final Color col = _color(b.series).withValues(alpha: dim ? 0.45 : 1.0);
       // Vertical gradient: full color at the value end, fading to the base.
       final Paint paint = Paint()
         ..shader = LinearGradient(
