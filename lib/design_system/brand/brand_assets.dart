@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 
 /// Central registry for DGOTIX brand assets.
 ///
@@ -26,4 +29,28 @@ abstract final class BrandAssets {
   /// automatically on theme change (no reload).
   static String dgotixFor(Brightness brightness) =>
       brightness == Brightness.dark ? dgotixMono : dgotixColored;
+
+  /// The logo's own blue.
+  static const Color logoBlue = Color(0xFF1680F7);
+
+  /// Themes that keep the original colored logo on their dark surface
+  /// (Black Gold): the blue mark as it is, only its dark letters lightened
+  /// ([OnDarkLogoColors]). Other dark themes use the gray logo.
+  static bool keepsColoredLogo(DsColors c) => c.brand == DsColors.black.brand;
+}
+
+/// The colored logo on a dark surface: every color of the file kept as is,
+/// except its near-black letters, painted [letters] so they stay readable.
+/// The SVG file itself is never changed.
+class OnDarkLogoColors extends ColorMapper {
+  const OnDarkLogoColors(this.letters);
+
+  final Color letters;
+
+  static const Color _dark = Color(0xFF111827);
+
+  @override
+  Color substitute(
+          String? id, String elementName, String attributeName, Color color) =>
+      color.toARGB32() == _dark.toARGB32() ? letters : color;
 }
