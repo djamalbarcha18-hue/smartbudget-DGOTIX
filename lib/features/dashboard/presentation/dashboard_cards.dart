@@ -227,24 +227,31 @@ class HealthPulseCard extends ConsumerWidget {
                     title: l.sectionFinancialHealth,
                     icon: Icons.monitor_heart_outlined),
                 const Spacer(),
-                Row(
-                  children: <Widget>[
-                    HealthGauge(
-                      score: hasData ? r.score : null,
-                      color: hasData ? tone : c.textFaint,
-                      size: 58,
-                    ),
-                    const SizedBox(width: DsSpacing.sm),
-                    Expanded(
-                      child: Text(hasData ? status : l.healthEmpty,
-                          maxLines: 3,
-                          overflow: TextOverflow.ellipsis,
-                          style: t.titleSmall?.copyWith(
-                              color: hasData ? tone : c.textMuted,
-                              fontWeight: FontWeight.w700)),
-                    ),
-                  ],
+                // The score and its word, like the other small cards (the
+                // ring is in the details).
+                Text.rich(
+                  TextSpan(children: <InlineSpan>[
+                    TextSpan(
+                        text: hasData ? '${r.score.round()}' : '—',
+                        style: DsTypography.mono(
+                                t.headlineSmall ?? const TextStyle())
+                            .copyWith(
+                                fontWeight: FontWeight.w800,
+                                color: c.textPrimary)),
+                    if (hasData)
+                      TextSpan(
+                          text: '/100',
+                          style: t.bodySmall?.copyWith(color: c.textMuted)),
+                  ]),
+                  textDirection: TextDirection.ltr,
                 ),
+                const SizedBox(height: DsSpacing.xs),
+                Text(hasData ? status : l.healthEmpty,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: t.titleSmall?.copyWith(
+                        color: hasData ? tone : c.textMuted,
+                        fontWeight: FontWeight.w700)),
               ],
             );
           }
@@ -309,16 +316,16 @@ class _CompactHeader extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Icon(icon, size: 18, color: c.brand),
-        const SizedBox(width: DsSpacing.xs + 2),
+        Icon(icon, size: 20, color: c.brand),
+        const SizedBox(width: DsSpacing.sm),
         Expanded(
           child: Text(title,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: Theme.of(context)
                   .textTheme
-                  .labelLarge
-                  ?.copyWith(fontWeight: FontWeight.w700)),
+                  .bodyMedium
+                  ?.copyWith(color: c.textMuted)),
         ),
       ],
     );

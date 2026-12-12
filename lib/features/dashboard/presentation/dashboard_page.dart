@@ -45,7 +45,6 @@ import 'package:smartbudget/features/metals/presentation/metals_home_card.dart';
 import 'package:smartbudget/features/crypto_wallet/presentation/crypto_home_card.dart';
 import 'package:smartbudget/features/quick_entry/presentation/quick_entry_sheet.dart';
 import 'package:smartbudget/features/transactions/presentation/transaction_editor_sheet.dart';
-import 'package:smartbudget/features/transactions/presentation/transactions_list.dart';
 import 'package:smartbudget/features/trips/presentation/trip_home_card.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
@@ -56,6 +55,9 @@ import 'package:smartbudget/features/subscriptions/presentation/subscription_due
 import 'package:smartbudget/features/smart_guide/domain/smart_guide.dart';
 import 'package:smartbudget/features/smart_guide/presentation/smart_guide_target.dart';
 import 'package:smartbudget/core/text/ltr.dart';
+import 'package:smartbudget/core/l10n/date_text.dart';
+import 'package:smartbudget/design_system/components/money_privacy.dart';
+import 'package:smartbudget/features/transactions/presentation/category_badge.dart';
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/features/analytics/domain/alerts.dart';
@@ -228,7 +230,7 @@ class DashboardPage extends ConsumerWidget {
             // ⑥ Everything the dashboard showed before, folded: comparisons,
             //    breakdowns, charts, plans, metals, crypto and markets. Built
             //    only once opened, so nothing there loads or fetches before.
-            _MoreDetails(kpis: kpis),
+            _MoreDetails(kpis: kpis, scope: scope),
           ],
         ],
       ),
@@ -282,6 +284,9 @@ class _OverviewCard extends ConsumerWidget {
     final DsColors c = context.dsColors;
     final TextTheme t = Theme.of(context).textTheme;
     final String currency = ref.watch(baseCurrencyProvider);
+    // The eye on the card (the app's privacy mode) hides every figure here.
+    final bool masked = MoneyPrivacy.maybeOf(context)?.masked ?? false;
+    String money(Money m) => masked ? MoneyPrivacy.mask : MoneyFormatter.format(m);
 
     final List<Wallet> wallets = ref.watch(walletsProvider);
     final bool keepsBalance = ref.watch(hasWalletsProvider) ||
@@ -355,13 +360,19 @@ class _OverviewCard extends ConsumerWidget {
                 child: Text(headLabel,
                     style: t.bodyMedium?.copyWith(color: c.textMuted)),
               ),
+              PrivacyEyeButton.of(context),
             ],
           ),
           const SizedBox(height: DsSpacing.xs),
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: AlignmentDirectional.centerStart,
-            child: DsCountingText(
+            child: masked
+                ? Text(MoneyPrivacy.mask,
+                    style: DsTypography.mono(
+                            t.headlineMedium ?? const TextStyle())
+                        .copyWith(fontWeight: FontWeight.w800))
+                : DsCountingText(
               count: DsCount.money(head),
               text: MoneyFormatter.format(head),
               style: DsTypography.mono(t.headlineMedium ?? const TextStyle())
@@ -387,13 +398,11 @@ class _OverviewCard extends ConsumerWidget {
           Row(
             children: <Widget>[
               Expanded(
-                  child: mini(l.kpiTotalIncome,
-                      MoneyFormatter.format(summary.income),
+                  child: mini(l.kpiTotalIncome, money(summary.income),
                       color: c.income, route: '/income')),
               const SizedBox(width: DsSpacing.sm),
               Expanded(
-                  child: mini(l.kpiTotalExpenses,
-                      MoneyFormatter.format(summary.expense),
+                  child: mini(l.kpiTotalExpenses, money(summary.expense),
                       color: c.expense, route: '/expenses')),
             ],
           ),
@@ -403,9 +412,7 @@ class _OverviewCard extends ConsumerWidget {
               Expanded(
                   child: mini(
                       l.dashBudgetLeft,
-                      budgetLeft == null
-                          ? '—'
-                          : MoneyFormatter.format(budgetLeft),
+                      budgetLeft == null ? '—' : money(budgetLeft),
                       color: (budgetLeft?.minorUnits ?? 0) < 0
                           ? c.expense
                           : null,
@@ -423,8 +430,9 @@ class _OverviewCard extends ConsumerWidget {
               children: <Widget>[
                 Expanded(
                   child: DsButton(
-                    label: l.addExpense,
-                    icon: Icons.north_east_rounded,
+                    // Short ("+ Expense"): one line in every language.
+                    label: l.txnTypeExpense,
+                    icon: Icons.add_rounded,
                     expand: true,
                     onPressed: () => TransactionEditorSheet.show(context,
                         type: TransactionType.expense,
@@ -434,8 +442,8 @@ class _OverviewCard extends ConsumerWidget {
                 const SizedBox(width: DsSpacing.sm),
                 Expanded(
                   child: DsButton(
-                    label: l.addIncome,
-                    icon: Icons.south_west_rounded,
+                    label: l.txnTypeIncome,
+                    icon: Icons.add_rounded,
                     variant: DsButtonVariant.secondary,
                     expand: true,
                     onPressed: () => TransactionEditorSheet.show(context,
@@ -630,8 +638,9 @@ class _Shortcuts extends StatelessWidget {
 /// insights and live markets. Nothing is removed; it is simply not built
 /// (nor fetched) until opened.
 class _MoreDetails extends StatefulWidget {
-  const _MoreDetails({required this.kpis});
+  const _MoreDetails({required this.kpis, required this.scope});
   final List<Widget> kpis;
+  final DashboardScope scope;
 
   @override
   State<_MoreDetails> createState() => _MoreDetailsState();
@@ -660,6 +669,11 @@ class _MoreDetailsState extends State<_MoreDetails> {
         ),
         if (_open) ...<Widget>[
           const SizedBox(height: DsSpacing.sm),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: _ScopeToggle(scope: widget.scope),
+          ),
+          const SizedBox(height: DsSpacing.md),
           KpiGrid(children: widget.kpis),
           const SizedBox(height: gap),
           const IncomeExpenseCard(),
@@ -872,9 +886,9 @@ class _Header extends ConsumerWidget {
             MonthNames.full(lang: appLangOf(context))[month - 1], year)
         : l.dashSummaryYear(year);
 
-    final List<Widget> actions = quiet
-        ? const <Widget>[]
-        : <Widget>[_ScopeToggle(scope: scope)];
+    // The month/year switch lives under "More details"; the period itself
+    // is picked in the top bar.
+    const List<Widget> actions = <Widget>[];
 
     final Widget titleBlock = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1088,8 +1102,8 @@ class _RecentTransactionsCard extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
                   for (int i = 0; i < recent.length; i++) ...<Widget>[
-                    if (i > 0) const SizedBox(height: DsSpacing.sm),
-                    TransactionTile(txn: recent[i]),
+                    if (i > 0) Divider(height: 1, color: c.border),
+                    _RecentRow(txn: recent[i]),
                   ],
                 ],
               );
@@ -1357,6 +1371,59 @@ class _PanelRow extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+}
+
+/// One recent entry on a phone: its category badge, name and date, and the
+/// amount. A tap opens it, as everywhere else entries appear (the full
+/// actions are on the transactions page).
+class _RecentRow extends StatelessWidget {
+  const _RecentRow({required this.txn});
+  final Transaction txn;
+
+  @override
+  Widget build(BuildContext context) {
+    final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
+    final AppLang lang = appLangOf(context);
+    final Color tone = txn.isIncome ? c.income : c.expense;
+    final String category = Catalog.label(txn.category, lang: lang);
+    final bool masked = MoneyPrivacy.maybeOf(context)?.masked ?? false;
+    return InkWell(
+      borderRadius: DsRadius.brMd,
+      onTap: () =>
+          TransactionEditorSheet.show(context, type: txn.type, existing: txn),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: DsSpacing.sm + 2),
+        child: Row(
+          children: <Widget>[
+            CategoryBadge(category: txn.category, type: txn.type, size: 40),
+            const SizedBox(width: DsSpacing.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(txn.description.isEmpty ? category : txn.description,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: t.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+                  Text(shortDayText(Localizations.localeOf(context), txn.date),
+                      style: t.bodySmall?.copyWith(color: c.textMuted)),
+                ],
+              ),
+            ),
+            const SizedBox(width: DsSpacing.sm),
+            Text(
+              ltr(masked
+                  ? MoneyPrivacy.mask
+                  : '${txn.isIncome ? '+' : '−'} ${MoneyFormatter.format(txn.amount)}'),
+              style: DsTypography.mono(t.titleSmall ?? const TextStyle())
+                  .copyWith(color: tone, fontWeight: FontWeight.w700),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
