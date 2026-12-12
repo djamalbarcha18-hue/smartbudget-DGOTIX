@@ -2349,5 +2349,12 @@
   "goalSavingSkip": "이번 달 건너뛰기",
   "goalSavingDone": "{amount}을(를) “{goal}”에 추가했어요",
   "alertTitleGoalSaving": "저축할 시간이에요",
-  "alertGoalSaving": "이번 달에 {amount}을(를) 모아 두세요: {goals}."
+  "alertGoalSaving": "이번 달에 {amount}을(를) 모아 두세요: {goals}.",
+  "dashBalance": "내 잔액",
+  "dashNetMonth": "이번 달 순액",
+  "dashBudgetLeft": "남은 예산",
+  "dashShortcuts": "바로가기",
+  "dashMore": "자세히 보기",
+  "dashLess": "간단히 보기",
+  "dashAddBalance": "현재 잔액 추가"
 }

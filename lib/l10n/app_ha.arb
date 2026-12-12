@@ -2349,5 +2349,12 @@
   "goalSavingSkip": "Tsallake wannan wata",
   "goalSavingDone": "An ƙara {amount} zuwa “{goal}”",
   "alertTitleGoalSaving": "Lokacin ajiya ya yi",
-  "alertGoalSaving": "Ajiye {amount} a wannan wata don: {goals}."
+  "alertGoalSaving": "Ajiye {amount} a wannan wata don: {goals}.",
+  "dashBalance": "Ma'aunin kuɗinka",
+  "dashNetMonth": "Ragowar wannan wata",
+  "dashBudgetLeft": "Sauran kasafi",
+  "dashShortcuts": "Gajerun hanyoyi",
+  "dashMore": "Ƙarin bayani",
+  "dashLess": "Ƙananan bayani",
+  "dashAddBalance": "Ƙara ma'aunin kuɗinka na yanzu"
 }

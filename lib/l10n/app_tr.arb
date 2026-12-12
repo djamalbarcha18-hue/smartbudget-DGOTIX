@@ -2349,5 +2349,12 @@
   "goalSavingSkip": "Bu ayı atla",
   "goalSavingDone": "{amount} “{goal}” hedefine eklendi",
   "alertTitleGoalSaving": "Birikim zamanı",
-  "alertGoalSaving": "Bu ay şunlar için {amount} kenara koy: {goals}."
+  "alertGoalSaving": "Bu ay şunlar için {amount} kenara koy: {goals}.",
+  "dashBalance": "Bakiyen",
+  "dashNetMonth": "Bu ayın neti",
+  "dashBudgetLeft": "Kalan bütçe",
+  "dashShortcuts": "Kısayollar",
+  "dashMore": "Daha fazla ayrıntı",
+  "dashLess": "Daha az ayrıntı",
+  "dashAddBalance": "Güncel bakiyeni ekle"
 }

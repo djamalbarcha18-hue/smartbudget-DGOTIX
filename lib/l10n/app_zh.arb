@@ -2349,5 +2349,12 @@
   "goalSavingSkip": "跳过本月",
   "goalSavingDone": "已将 {amount} 存入“{goal}”",
   "alertTitleGoalSaving": "该储蓄了",
-  "alertGoalSaving": "本月请为以下目标存下 {amount}：{goals}。"
+  "alertGoalSaving": "本月请为以下目标存下 {amount}：{goals}。",
+  "dashBalance": "你的余额",
+  "dashNetMonth": "本月净额",
+  "dashBudgetLeft": "剩余预算",
+  "dashShortcuts": "快捷入口",
+  "dashMore": "更多详情",
+  "dashLess": "收起详情",
+  "dashAddBalance": "添加当前余额"
 }

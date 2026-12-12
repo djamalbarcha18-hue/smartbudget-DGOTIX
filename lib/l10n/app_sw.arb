@@ -2349,5 +2349,12 @@
   "goalSavingSkip": "Ruka mwezi huu",
   "goalSavingDone": "{amount} imeongezwa kwenye “{goal}”",
   "alertTitleGoalSaving": "Wakati wa kuweka akiba",
-  "alertGoalSaving": "Weka kando {amount} mwezi huu kwa: {goals}."
+  "alertGoalSaving": "Weka kando {amount} mwezi huu kwa: {goals}.",
+  "dashBalance": "Salio lako",
+  "dashNetMonth": "Halisi mwezi huu",
+  "dashBudgetLeft": "Bajeti iliyobaki",
+  "dashShortcuts": "Njia za mkato",
+  "dashMore": "Maelezo zaidi",
+  "dashLess": "Maelezo machache",
+  "dashAddBalance": "Ongeza salio lako la sasa"
 }

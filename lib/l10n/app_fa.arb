@@ -2349,5 +2349,12 @@
   "goalSavingSkip": "رد کردن این ماه",
   "goalSavingDone": "{amount} به «{goal}» اضافه شد",
   "alertTitleGoalSaving": "وقت پس‌انداز است",
-  "alertGoalSaving": "این ماه {amount} کنار بگذارید برای: {goals}."
+  "alertGoalSaving": "این ماه {amount} کنار بگذارید برای: {goals}.",
+  "dashBalance": "موجودی شما",
+  "dashNetMonth": "خالص این ماه",
+  "dashBudgetLeft": "بودجهٔ باقی‌مانده",
+  "dashShortcuts": "میان‌برها",
+  "dashMore": "جزئیات بیشتر",
+  "dashLess": "جزئیات کمتر",
+  "dashAddBalance": "موجودی فعلی‌تان را اضافه کنید"
 }

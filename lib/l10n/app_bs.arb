@@ -2349,5 +2349,12 @@
   "goalSavingSkip": "Preskoči ovaj mjesec",
   "goalSavingDone": "{amount} dodano u „{goal}”",
   "alertTitleGoalSaving": "Vrijeme je za štednju",
-  "alertGoalSaving": "Odvoji {amount} ovaj mjesec za: {goals}."
+  "alertGoalSaving": "Odvoji {amount} ovaj mjesec za: {goals}.",
+  "dashBalance": "Vaše stanje",
+  "dashNetMonth": "Neto ovog mjeseca",
+  "dashBudgetLeft": "Preostali budžet",
+  "dashShortcuts": "Prečice",
+  "dashMore": "Više detalja",
+  "dashLess": "Manje detalja",
+  "dashAddBalance": "Dodajte trenutno stanje"
 }

@@ -45,6 +45,10 @@ import 'package:smartbudget/core/l10n/app_lang_context.dart';
 /// The shared shape of every pulse card, so the row reads as one unit: a
 /// header, one large figure, a caption and an optional progress bar.
 class _PulseCard extends StatelessWidget {
+  /// Below this width (two cards side by side on a phone) the header keeps
+  /// the whole title on up to two lines instead of cutting it.
+  static const double narrow = 240;
+
   const _PulseCard({
     required this.title,
     required this.icon,
@@ -73,17 +77,23 @@ class _PulseCard extends StatelessWidget {
     final bool rtl = Directionality.of(context) == TextDirection.rtl;
     return GlassCard(
       onTap: onTap,
-      child: Column(
+      child: LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints cons) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          DsSectionHeader(
-            title: title,
-            icon: icon,
-            trailing: Icon(
-                rtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
-                size: 18,
-                color: c.textFaint),
-          ),
+          if (cons.maxWidth < _PulseCard.narrow)
+            _CompactHeader(title: title, icon: icon)
+          else
+            DsSectionHeader(
+              title: title,
+              icon: icon,
+              trailing: Icon(
+                  rtl
+                      ? Icons.chevron_left_rounded
+                      : Icons.chevron_right_rounded,
+                  size: 18,
+                  color: c.textFaint),
+            ),
           const Spacer(),
           FittedBox(
             fit: BoxFit.scaleDown,
@@ -101,12 +111,13 @@ class _PulseCard extends StatelessWidget {
           ),
           const SizedBox(height: DsSpacing.xs),
           Text(caption,
-              maxLines: 1,
+              maxLines: cons.maxWidth < _PulseCard.narrow ? 2 : 1,
               overflow: TextOverflow.ellipsis,
               style: t.bodySmall?.copyWith(color: c.textMuted)),
           const SizedBox(height: DsSpacing.sm),
           BudgetProgressBar(spent: budget?.spent, budget: budget?.planned),
         ],
+      ),
       ),
     );
   }
@@ -206,7 +217,45 @@ class HealthPulseCard extends ConsumerWidget {
     final bool rtl = Directionality.of(context) == TextDirection.rtl;
     return GlassCard(
       onTap: () => HealthDetailsDialog.show(context),
-      child: Column(
+      child: LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints cons) {
+          if (cons.maxWidth < _PulseCard.narrow) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                _CompactHeader(
+                    title: l.sectionFinancialHealth,
+                    icon: Icons.monitor_heart_outlined),
+                const Spacer(),
+                // The score and its word, like the other small cards (the
+                // ring is in the details).
+                Text.rich(
+                  TextSpan(children: <InlineSpan>[
+                    TextSpan(
+                        text: hasData ? '${r.score.round()}' : '—',
+                        style: DsTypography.mono(
+                                t.headlineSmall ?? const TextStyle())
+                            .copyWith(
+                                fontWeight: FontWeight.w800,
+                                color: c.textPrimary)),
+                    if (hasData)
+                      TextSpan(
+                          text: '/100',
+                          style: t.bodySmall?.copyWith(color: c.textMuted)),
+                  ]),
+                  textDirection: TextDirection.ltr,
+                ),
+                const SizedBox(height: DsSpacing.xs),
+                Text(hasData ? status : l.healthEmpty,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: t.titleSmall?.copyWith(
+                        color: hasData ? tone : c.textMuted,
+                        fontWeight: FontWeight.w700)),
+              ],
+            );
+          }
+          return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           DsSectionHeader(
@@ -247,7 +296,38 @@ class HealthPulseCard extends ConsumerWidget {
             ),
           ),
         ],
+      );
+        },
       ),
+    );
+  }
+}
+
+/// A small card's title on up to two lines, with its icon: at half a phone's
+/// width a one-line header would cut "Available today" to "Avail…".
+class _CompactHeader extends StatelessWidget {
+  const _CompactHeader({required this.title, required this.icon});
+  final String title;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final DsColors c = context.dsColors;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Icon(icon, size: 20, color: c.brand),
+        const SizedBox(width: DsSpacing.sm),
+        Expanded(
+          child: Text(title,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context)
+                  .textTheme
+                  .bodyMedium
+                  ?.copyWith(color: c.textMuted)),
+        ),
+      ],
     );
   }
 }
@@ -536,6 +616,37 @@ class UpcomingPulseCard extends ConsumerWidget {
       value: due.isEmpty ? '—' : '${due.length}',
       caption: caption,
       onTap: () => context.go('/recurring'),
+    );
+  }
+}
+
+/// Financial goals in one figure: how much of their targets is saved (goals
+/// in the base currency), and how many there are.
+class GoalsPulseCard extends ConsumerWidget {
+  const GoalsPulseCard({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final List<Goal> goals =
+        ref.watch(goalsProvider).valueOrNull ?? const <Goal>[];
+    final String currency = ref.watch(baseCurrencyProvider);
+    int saved = 0;
+    int target = 0;
+    for (final Goal g in goals) {
+      if (g.target.currencyCode != currency) continue;
+      saved += g.saved.minorUnits;
+      target += g.target.minorUnits;
+    }
+    final bool none = goals.isEmpty || target <= 0;
+    return _PulseCard(
+      title: l.sectionGoals,
+      icon: Icons.flag_outlined,
+      value: none ? '—' : '${(saved / target * 100).round()}%',
+      caption: goals.isEmpty
+          ? l.emptyGoalsTitle
+          : '${goals.length} · ${l.goalSaved}',
+      onTap: () => context.go('/goals'),
     );
   }
 }

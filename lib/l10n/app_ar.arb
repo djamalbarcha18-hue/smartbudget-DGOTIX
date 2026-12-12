@@ -2548,5 +2548,12 @@
   "goalSavingSkip": "تخطَّ هذا الشهر",
   "goalSavingDone": "أُضيف {amount} إلى «{goal}»",
   "alertTitleGoalSaving": "حان وقت الادخار",
-  "alertGoalSaving": "ادّخر {amount} هذا الشهر لـ: {goals}."
+  "alertGoalSaving": "ادّخر {amount} هذا الشهر لـ: {goals}.",
+  "dashBalance": "رصيدك الحالي",
+  "dashNetMonth": "صافي الشهر",
+  "dashBudgetLeft": "المتبقي من الميزانية",
+  "dashShortcuts": "اختصارات",
+  "dashMore": "تفاصيل أكثر",
+  "dashLess": "إخفاء التفاصيل",
+  "dashAddBalance": "أضف رصيدك الحالي"
 }

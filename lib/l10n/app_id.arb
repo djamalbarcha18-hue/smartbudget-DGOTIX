@@ -2349,5 +2349,12 @@
   "goalSavingSkip": "Lewati bulan ini",
   "goalSavingDone": "{amount} ditambahkan ke “{goal}”",
   "alertTitleGoalSaving": "Saatnya menabung",
-  "alertGoalSaving": "Sisihkan {amount} bulan ini untuk: {goals}."
+  "alertGoalSaving": "Sisihkan {amount} bulan ini untuk: {goals}.",
+  "dashBalance": "Saldo Anda",
+  "dashNetMonth": "Bersih bulan ini",
+  "dashBudgetLeft": "Sisa anggaran",
+  "dashShortcuts": "Pintasan",
+  "dashMore": "Detail lainnya",
+  "dashLess": "Sembunyikan detail",
+  "dashAddBalance": "Tambahkan saldo Anda saat ini"
 }
