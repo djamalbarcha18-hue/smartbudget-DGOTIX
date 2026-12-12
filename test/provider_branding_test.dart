@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:smartbudget/features/markets/presentation/market_attribution.dart';
+import 'package:smartbudget/features/receipts/presentation/receipt_scan_button.dart';
 
 /// Provider names stay out of the app's own text (the assistant is DGOTIX
 /// AI); only the credits whose
@@ -66,5 +67,16 @@ void main() {
       });
       expect(arb['brandAi'], 'DGOTIX AI', reason: f.path);
     }
+  });
+
+  test('scanner errors show only the short cause code', () {
+    expect(scanCauseCode('model_400'), 'model_400');
+    expect(
+        scanCauseCode('model_400 * GenerateContentRequest: models/gemini-x '
+            'at https://generativelanguage.googleapis.com is not found'),
+        'model_400');
+    expect(scanCauseCode('limit_daily'), 'limit_daily');
+    expect(scanCauseCode(null), isNull);
+    expect(scanCauseCode('  '), isNull);
   });
 }
