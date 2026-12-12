@@ -2366,5 +2366,9 @@
   "alertZakatHawl": "자카트 연도(하울)가 {date}에 끝납니다. 자카트를 확인하세요.",
   "alertZakatHawlDue": "자카트 연도가 끝났습니다. 낼 자카트: {amount}.",
   "alertZakatHawlDone": "자카트 연도가 끝났습니다. 자카트를 확인하세요.",
-  "dashFocusHide": "숨기기"
+  "dashFocusHide": "숨기기",
+  "alertTitleGoalHalf": "절반 달성",
+  "alertGoalHalf": "‘{subject}’의 절반을 모았어요. 계속하세요.",
+  "alertTitleGoalReached": "목표 달성",
+  "alertGoalReached": "‘{subject}’을(를) 달성했어요. 잘했어요."
 }

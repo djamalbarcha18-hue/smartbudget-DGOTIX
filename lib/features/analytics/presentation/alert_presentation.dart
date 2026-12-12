@@ -95,6 +95,9 @@ AlertView describeAlert(BuildContext context, AppAlert a) {
     AlertKind.debtDue => l.alertTitleDebtDue,
     AlertKind.debtOverdue => l.alertTitleDebtOverdue,
     AlertKind.zakatHawl => l.alertTitleZakatHawl,
+    AlertKind.goalMilestone => (a.ratio ?? 0) >= 1
+        ? l.alertTitleGoalReached
+        : l.alertTitleGoalHalf,
   };
   final bool today = when != null &&
       DateTime(when.year, when.month, when.day) ==
@@ -161,6 +164,10 @@ AlertView describeAlert(BuildContext context, AppAlert a) {
         : a.amount.minorUnits > 0
             ? l.alertZakatHawlDue(amount)
             : l.alertZakatHawlDone,
+    // The goal's name as the user typed it.
+    AlertKind.goalMilestone => (a.ratio ?? 0) >= 1
+        ? l.alertGoalReached(a.subject)
+        : l.alertGoalHalf(a.subject),
   };
   final String action = switch (a.route) {
     '/budget' => l.actionViewBudget,

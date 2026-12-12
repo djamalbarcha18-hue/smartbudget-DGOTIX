@@ -92,6 +92,9 @@ enum AlertKind {
 
   /// The zakat year (hawl) ends soon, or has just ended (Islamic features on).
   zakatHawl,
+
+  /// A goal reached half way or its target (good news, for two weeks).
+  goalMilestone,
 }
 
 /// A derived, data-backed alert. Never fabricated: every instance comes from a

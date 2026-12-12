@@ -2366,5 +2366,9 @@
   "alertZakatHawl": "Dein Zakat-Jahr (Hawl) endet am {date}. Prüfe deine Zakat.",
   "alertZakatHawlDue": "Dein Zakat-Jahr ist vollendet. Fällige Zakat: {amount}.",
   "alertZakatHawlDone": "Dein Zakat-Jahr ist vollendet. Prüfe deine Zakat.",
-  "dashFocusHide": "Ausblenden"
+  "dashFocusHide": "Ausblenden",
+  "alertTitleGoalHalf": "Halbzeit",
+  "alertGoalHalf": "Du hast die Hälfte von „{subject}“ gespart. Weiter so.",
+  "alertTitleGoalReached": "Ziel erreicht",
+  "alertGoalReached": "Du hast „{subject}“ erreicht. Gut gemacht."
 }

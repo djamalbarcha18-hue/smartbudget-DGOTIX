@@ -2366,5 +2366,9 @@
   "alertZakatHawl": "आपका ज़कात साल (हौल) {date} को ख़त्म होगा। अपनी ज़कात देखें।",
   "alertZakatHawlDue": "आपका ज़कात साल पूरा हुआ। देय ज़कात: {amount}।",
   "alertZakatHawlDone": "आपका ज़कात साल पूरा हुआ। अपनी ज़कात देखें।",
-  "dashFocusHide": "छिपाएँ"
+  "dashFocusHide": "छिपाएँ",
+  "alertTitleGoalHalf": "आधा रास्ता",
+  "alertGoalHalf": "आपने “{subject}” का आधा बचा लिया। लगे रहें।",
+  "alertTitleGoalReached": "लक्ष्य पूरा",
+  "alertGoalReached": "आपने “{subject}” पूरा कर लिया। शाबाश।"
 }

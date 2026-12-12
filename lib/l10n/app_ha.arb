@@ -2366,5 +2366,9 @@
   "alertZakatHawl": "Shekarar zakkarka (hauli) za ta ƙare a {date}. Duba zakkarka.",
   "alertZakatHawlDue": "Shekarar zakkarka ta cika. Zakkar da ake bin ka: {amount}.",
   "alertZakatHawlDone": "Shekarar zakkarka ta cika. Duba zakkarka.",
-  "dashFocusHide": "Ɓoye"
+  "dashFocusHide": "Ɓoye",
+  "alertTitleGoalHalf": "Rabin hanya",
+  "alertGoalHalf": "Ka tara rabin “{subject}”. Ci gaba.",
+  "alertTitleGoalReached": "An cimma buri",
+  "alertGoalReached": "Ka cimma “{subject}”. Madalla."
 }

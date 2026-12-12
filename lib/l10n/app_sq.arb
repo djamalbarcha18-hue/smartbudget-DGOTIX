@@ -2366,5 +2366,9 @@
   "alertZakatHawl": "Viti juaj i zekatit (havli) mbaron më {date}. Shikoni zekatin.",
   "alertZakatHawlDue": "Viti juaj i zekatit u plotësua. Zekati për t'u dhënë: {amount}.",
   "alertZakatHawlDone": "Viti juaj i zekatit u plotësua. Shikoni zekatin.",
-  "dashFocusHide": "Fshih"
+  "dashFocusHide": "Fshih",
+  "alertTitleGoalHalf": "Në gjysmë të rrugës",
+  "alertGoalHalf": "Keni kursyer gjysmën e “{subject}”. Vazhdoni.",
+  "alertTitleGoalReached": "Qëllimi u arrit",
+  "alertGoalReached": "E arritët “{subject}”. Të lumtë."
 }

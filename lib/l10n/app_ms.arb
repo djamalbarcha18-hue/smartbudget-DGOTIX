@@ -2366,5 +2366,9 @@
   "alertZakatHawl": "Haul zakat anda tamat pada {date}. Semak zakat anda.",
   "alertZakatHawlDue": "Haul zakat anda telah cukup. Zakat perlu dibayar: {amount}.",
   "alertZakatHawlDone": "Haul zakat anda telah cukup. Semak zakat anda.",
-  "dashFocusHide": "Sembunyikan"
+  "dashFocusHide": "Sembunyikan",
+  "alertTitleGoalHalf": "Separuh jalan",
+  "alertGoalHalf": "Anda telah menyimpan separuh daripada “{subject}”. Teruskan.",
+  "alertTitleGoalReached": "Matlamat tercapai",
+  "alertGoalReached": "Anda telah mencapai “{subject}”. Syabas."
 }

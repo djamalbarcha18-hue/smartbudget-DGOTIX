@@ -2366,5 +2366,9 @@
   "alertZakatHawl": "Mwaka wako wa zaka (hauli) unaisha {date}. Kagua zaka yako.",
   "alertZakatHawlDue": "Mwaka wako wa zaka umetimia. Zaka inayodaiwa: {amount}.",
   "alertZakatHawlDone": "Mwaka wako wa zaka umetimia. Kagua zaka yako.",
-  "dashFocusHide": "Ficha"
+  "dashFocusHide": "Ficha",
+  "alertTitleGoalHalf": "Nusu ya njia",
+  "alertGoalHalf": "Umeweka akiba nusu ya “{subject}”. Endelea.",
+  "alertTitleGoalReached": "Lengo limefikiwa",
+  "alertGoalReached": "Umefikia “{subject}”. Hongera."
 }

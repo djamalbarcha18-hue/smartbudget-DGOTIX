@@ -2752,5 +2752,11 @@
   "alertZakatHawlDue": "Your zakat year is complete. Zakat due: {amount}.",
   "@alertZakatHawlDue": {"placeholders": {"amount": {"type": "String"}}},
   "alertZakatHawlDone": "Your zakat year is complete. Review your zakat.",
-  "dashFocusHide": "Hide"
+  "dashFocusHide": "Hide",
+  "alertTitleGoalHalf": "Half way there",
+  "alertGoalHalf": "You've saved half of “{subject}”. Keep going.",
+  "@alertGoalHalf": {"placeholders": {"subject": {"type": "String"}}},
+  "alertTitleGoalReached": "Goal reached",
+  "alertGoalReached": "You've reached “{subject}”. Well done.",
+  "@alertGoalReached": {"placeholders": {"subject": {"type": "String"}}}
 }
