@@ -706,7 +706,7 @@
   "sectionCrypto": "Kripto tržište",
   "marketSource": "Izvor",
   "marketUpdated": "Ažurirano",
-  "marketsDisclaimer": "Cijene uživo dolaze iz javnih izvora (open.er-api.com, CoinGecko i, gdje postoje, API-ji paralelnih kurseva po zemljama). Paralelni/P2P podaci se pojavljuju samo kad postoji pouzdan izvor — inače piše „nije dostupno“, nikad izmišljen broj.",
+  "marketsDisclaimer": "Cijene uživo dolaze iz javnih izvora. Paralelni/P2P podaci se pojavljuju samo kad postoji pouzdan izvor — inače piše „nije dostupno“, nikad izmišljen broj.",
   "tabExchangeRates": "Kursna lista",
   "tabCrypto": "Kripto",
   "tabPreciousMetals": "Plemeniti metali",

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:smartbudget/features/markets/presentation/market_attribution.dart';
 import 'package:smartbudget/core/money/amount_input.dart';
 import 'package:smartbudget/core/money/currency.dart';
 import 'package:smartbudget/core/money/money.dart';
@@ -286,7 +287,8 @@ class _ExchangeRatesPageState extends ConsumerState<ExchangeRatesPage> {
                   ],
                 ),
                 const SizedBox(height: DsSpacing.xs),
-                _FxStatusLine(status: fx),
+                _FxStatusLine(
+                    status: fx, usesCrypto: usdtInUse && usdtUsd != null),
                 const SizedBox(height: DsSpacing.md),
                 for (final Currency cur in currencies)
                   _RateRow(
@@ -545,8 +547,11 @@ class _RateTagChip extends StatelessWidget {
 /// Live-status line under the rates header: live + as-of + source, or an honest
 /// "unavailable" note. Never shows a fabricated freshness claim.
 class _FxStatusLine extends StatelessWidget {
-  const _FxStatusLine({required this.status});
+  const _FxStatusLine({required this.status, this.usesCrypto = false});
   final FxStatus status;
+
+  /// USDT is in the converter at its live crypto price.
+  final bool usesCrypto;
 
   @override
   Widget build(BuildContext context) {
@@ -561,14 +566,20 @@ class _FxStatusLine extends StatelessWidget {
     if (status.live) {
       final List<String> parts = <String>[l.fxLiveRates];
       if (status.asOf != null) parts.add(l.fxAsOf(_fmtDate(status.asOf!)));
-      if (status.source != null && status.source!.isNotEmpty) {
-        parts.add(l.fxSource(status.source!));
-      }
-      return Row(
+      // No provider name; only the credits their terms require.
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          Icon(Icons.circle, size: 8, color: c.income),
-          const SizedBox(width: DsSpacing.xs),
-          Expanded(child: Text(parts.join(' · '), style: style)),
+          Row(
+            children: <Widget>[
+              Icon(Icons.circle, size: 8, color: c.income),
+              const SizedBox(width: DsSpacing.xs),
+              Expanded(child: Text(parts.join(' · '), style: style)),
+            ],
+          ),
+          MarketAttribution.forSource(status.source),
+          if (usesCrypto) const MarketAttribution(MarketCredit.coinGecko),
         ],
       );
     }

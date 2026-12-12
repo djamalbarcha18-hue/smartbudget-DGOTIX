@@ -824,7 +824,7 @@
   "sectionCrypto": "Crypto Market",
   "marketSource": "Source",
   "marketUpdated": "Updated",
-  "marketsDisclaimer": "Live prices come from public sources (open.er-api.com, CoinGecko, and per-country parallel APIs where available). Parallel/P2P data appears only when a reliable source exists — otherwise it reads “unavailable”, never an invented number.",
+  "marketsDisclaimer": "Live prices come from public sources. Parallel/P2P data appears only when a reliable source exists — otherwise it reads “unavailable”, never an invented number.",
 
   "tabExchangeRates": "Exchange Rates",
   "tabCrypto": "Crypto",
@@ -2644,7 +2644,7 @@
   "@cryptoFieldPaid": {"placeholders": {"currency": {"type": "String"}}},
   "cryptoTotal": "Total value",
   "cryptoDeleteTitle": "Delete this coin?",
-  "cryptoEstimate": "Prices from CoinGecko in US dollars, converted to your currency. An estimate, not an offer to buy or sell.",
+  "cryptoEstimate": "Market prices in US dollars, converted to your currency. An estimate, not an offer to buy or sell.",
   "cryptoOpen": "My crypto",
   "cryptoWatchEdit": "Choose coins",
   "cryptoWatchHint": "Pick the coins to show in Markets.",

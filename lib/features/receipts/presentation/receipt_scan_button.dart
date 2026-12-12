@@ -183,8 +183,10 @@ class _ReceiptScanButtonState extends ConsumerState<ReceiptScanButton> {
       // A quota wall is upgrade-only (never "use your own key").
       final bool quota = e.code == ReceiptScanError.quotaExceeded;
       // The scanner unavailable: its short cause code too (e.g. "model_400"),
-      // so it can be reported and fixed.
-      final String? code = e.detail;
+      // so it can be reported and fixed — the code only: the server may add
+      // the upstream model's own error text, which can name the provider,
+      // the model or its address, and never belongs on screen.
+      final String? code = scanCauseCode(e.detail);
       AppNotify.show(
         code == null ? _messageFor(e.code, l) : '${_messageFor(e.code, l)} ($code)',
         type: quota ? NotifyType.warning : NotifyType.error,
@@ -234,4 +236,13 @@ class _ReceiptScanButtonState extends ConsumerState<ReceiptScanButton> {
         return l.receiptErrGeneric;
     }
   }
+}
+
+/// The short cause code of a scanner failure ("model_400", "no_key",
+/// "limit_daily"), without anything the server appended after it; null when
+/// there is no code. Shown in brackets after the localized message.
+String? scanCauseCode(String? detail) {
+  if (detail == null) return null;
+  final RegExpMatch? m = RegExp(r'^[a-z0-9_]+').firstMatch(detail.trim());
+  return m?.group(0);
 }
