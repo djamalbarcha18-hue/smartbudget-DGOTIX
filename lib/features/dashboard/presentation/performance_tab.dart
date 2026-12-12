@@ -31,12 +31,15 @@ import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
 /// The period the Performance tab looks at. Its own choice, apart from the
 /// month picked in the top bar: "this month" or a rolling window to today.
-enum PerfPeriod { month, days30, months3, months12 }
+enum PerfPeriod { month, days30, months3, months12, custom }
 
 /// The figure the curve follows.
 enum PerfMetric { expense, income, net }
 
 final perfPeriodProvider = StateProvider<PerfPeriod>((ref) => PerfPeriod.month);
+/// The dates chosen for [PerfPeriod.custom] (both days included).
+final perfRangeProvider = StateProvider<DateTimeRange?>((ref) => null);
+
 final perfMetricProvider =
     StateProvider<PerfMetric>((ref) => PerfMetric.expense);
 
@@ -44,7 +47,10 @@ final perfMetricProvider =
 /// before it of the same length for the comparison. Pure.
 class PerfWindow {
   PerfWindow._(this.period, this.start, this.end, this.bucketStarts,
-      this.prevStart, this.prevEnd);
+      this.prevStart, this.prevEnd, {this.monthly = false});
+
+  /// Buckets are calendar months (axis labels are month names).
+  final bool monthly;
 
   final PerfPeriod period;
 
@@ -61,10 +67,39 @@ class PerfWindow {
   /// bucket's own amount.
   bool get cumulative => period == PerfPeriod.month;
 
-  static PerfWindow of(PerfPeriod p, DateTime now) {
+  static PerfWindow of(PerfPeriod p, DateTime now, {DateTimeRange? range}) {
     final DateTime today = DateTime(now.year, now.month, now.day);
+    if (p == PerfPeriod.custom && range != null) {
+      final DateTime s =
+          DateTime(range.start.year, range.start.month, range.start.day);
+      final DateTime e =
+          DateTime(range.end.year, range.end.month, range.end.day + 1);
+      final int n = e.difference(s).inDays;
+      final DateTime ps = DateTime(s.year, s.month, s.day - n);
+      // Days for up to two months, weeks up to about half a year, then
+      // calendar months.
+      if (n <= 62) {
+        return PerfWindow._(p, s, e,
+            <DateTime>[for (int i = 0; i < n; i++) DateTime(s.year, s.month, s.day + i)],
+            ps, s);
+      }
+      if (n <= 200) {
+        return PerfWindow._(p, s, e, <DateTime>[
+          for (int i = 0; i * 7 < n; i++) DateTime(s.year, s.month, s.day + i * 7)
+        ], ps, s);
+      }
+      final List<DateTime> months = <DateTime>[];
+      for (DateTime m = DateTime(s.year, s.month);
+          m.isBefore(e);
+          m = DateTime(m.year, m.month + 1)) {
+        months.add(m.isBefore(s) ? s : m);
+      }
+      return PerfWindow._(p, s, e, months, ps, s, monthly: true);
+    }
     switch (p) {
+      case PerfPeriod.custom:
       case PerfPeriod.month:
+      // (custom without dates: this month)
         final DateTime s = DateTime(now.year, now.month);
         final DateTime e = DateTime(now.year, now.month + 1);
         final int days = e.difference(s).inDays;
@@ -104,7 +139,8 @@ class PerfWindow {
             e,
             <DateTime>[for (int i = 0; i < 12; i++) DateTime(s.year, s.month + i)],
             DateTime(s.year - 1, s.month),
-            s);
+            s,
+            monthly: true);
     }
   }
 
@@ -161,8 +197,9 @@ class PerfData {
   }
 
   static PerfData build(
-      List<Transaction> all, PerfPeriod p, String currency, DateTime now) {
-    final PerfWindow w = PerfWindow.of(p, now);
+      List<Transaction> all, PerfPeriod p, String currency, DateTime now,
+      {DateTimeRange? range}) {
+    final PerfWindow w = PerfWindow.of(p, now, range: range);
     final DateTime tomorrow = DateTime(now.year, now.month, now.day + 1);
     final List<Transaction> inWindow = <Transaction>[];
     final List<Transaction> inPrev = <Transaction>[];
@@ -196,7 +233,9 @@ class PerfData {
       incomeByCategory: FinanceCalculator.categoryTotals(
           inWindow, TransactionType.income, currency),
       currency: currency,
-      todayIndex: w.bucketOf(today),
+      // The curve stops at today (or at the end of a past period).
+      todayIndex: w.bucketOf(
+          today.isBefore(w.end) ? today : w.end.subtract(const Duration(days: 1))),
     );
   }
 }
@@ -207,6 +246,7 @@ final perfDataProvider = Provider<PerfData>((ref) {
     ref.watch(perfPeriodProvider),
     ref.watch(baseCurrencyProvider),
     AppClock.now(),
+    range: ref.watch(perfRangeProvider),
   );
 });
 
@@ -312,16 +352,45 @@ class _PeriodPicker extends ConsumerWidget {
     final AppLocalizations l = AppLocalizations.of(context);
     final DsColors c = context.dsColors;
     final PerfPeriod p = ref.watch(perfPeriodProvider);
+    final DateTimeRange? range = ref.watch(perfRangeProvider);
+    final Locale locale = Localizations.localeOf(context);
     String label(PerfPeriod x) => switch (x) {
           PerfPeriod.month => l.perfPeriodMonth,
           PerfPeriod.days30 => l.perfPeriod30,
           PerfPeriod.months3 => l.perfPeriod3m,
           PerfPeriod.months12 => l.perfPeriod12m,
+          PerfPeriod.custom => range == null || p != PerfPeriod.custom
+              ? l.perfPeriodCustom
+              : ltr('${shortDayText(locale, range.start)} – '
+                  '${shortDayText(locale, range.end)}'),
         };
+
+    Future<void> pickRange() async {
+      final DateTime now = AppClock.now();
+      final DateTime today = DateTime(now.year, now.month, now.day);
+      final DateTimeRange? picked = await showDateRangePicker(
+        context: context,
+        firstDate: DateTime(2000),
+        lastDate: today,
+        initialDateRange: range ??
+            DateTimeRange(
+                start: DateTime(today.year, today.month, today.day - 6),
+                end: today),
+      );
+      if (picked == null) return;
+      ref.read(perfRangeProvider.notifier).state = picked;
+      ref.read(perfPeriodProvider.notifier).state = PerfPeriod.custom;
+    }
+
     return PopupMenuButton<PerfPeriod>(
       initialValue: p,
-      onSelected: (PerfPeriod x) =>
-          ref.read(perfPeriodProvider.notifier).state = x,
+      onSelected: (PerfPeriod x) {
+        if (x == PerfPeriod.custom) {
+          pickRange();
+        } else {
+          ref.read(perfPeriodProvider.notifier).state = x;
+        }
+      },
       itemBuilder: (BuildContext context) => <PopupMenuEntry<PerfPeriod>>[
         for (final PerfPeriod x in PerfPeriod.values)
           PopupMenuItem<PerfPeriod>(value: x, child: Text(label(x))),
@@ -449,7 +518,6 @@ class _ChartCard extends StatelessWidget {
   final bool bare;
 
   void _open(BuildContext context) {
-    final AppLocalizations l = AppLocalizations.of(context);
     showDialog<void>(
       context: context,
       builder: (BuildContext ctx) => Dialog.fullscreen(
@@ -548,10 +616,11 @@ class _TrendChart extends ConsumerWidget {
     }
 
     final Locale locale = Localizations.localeOf(context);
-    String axis(DateTime d) => w.period == PerfPeriod.months12
+    String axis(DateTime d) => w.monthly
         ? MonthNames.short(lang: appLangOf(context))[d.month - 1]
         : shortDayText(locale, d);
-    final DateTime last = w.period == PerfPeriod.month
+    final DateTime last = w.period == PerfPeriod.month ||
+            (w.period == PerfPeriod.custom && !w.monthly)
         ? DateTime(w.end.year, w.end.month, w.end.day - 1)
         : w.bucketStarts.last;
 

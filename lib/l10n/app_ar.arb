@@ -2586,5 +2586,6 @@
   "perfMore": "أكثر",
   "perfFullReport": "التقرير الكامل",
   "perfEnlarge": "تكبير",
-  "perfNoSpendDay": "لا معاملات في هذا اليوم."
+  "perfNoSpendDay": "لا معاملات في هذا اليوم.",
+  "perfPeriodCustom": "فترة مخصّصة…"
 }

@@ -2387,5 +2387,6 @@
   "perfMore": "Больше",
   "perfFullReport": "Полный отчёт",
   "perfEnlarge": "Увеличить",
-  "perfNoSpendDay": "В этот день операций нет."
+  "perfNoSpendDay": "В этот день операций нет.",
+  "perfPeriodCustom": "Свой период…"
 }

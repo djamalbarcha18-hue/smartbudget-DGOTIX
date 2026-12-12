@@ -2776,5 +2776,6 @@
   "perfMore": "More",
   "perfFullReport": "Full report",
   "perfEnlarge": "Enlarge",
-  "perfNoSpendDay": "No entries on this day."
+  "perfNoSpendDay": "No entries on this day.",
+  "perfPeriodCustom": "Custom range…"
 }

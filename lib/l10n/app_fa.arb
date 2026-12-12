@@ -2387,5 +2387,6 @@
   "perfMore": "بیشتر",
   "perfFullReport": "گزارش کامل",
   "perfEnlarge": "بزرگ‌نمایی",
-  "perfNoSpendDay": "در این روز تراکنشی نیست."
+  "perfNoSpendDay": "در این روز تراکنشی نیست.",
+  "perfPeriodCustom": "بازهٔ دلخواه…"
 }

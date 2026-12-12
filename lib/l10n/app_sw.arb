@@ -2387,5 +2387,6 @@
   "perfMore": "Zaidi",
   "perfFullReport": "Ripoti kamili",
   "perfEnlarge": "Kuza",
-  "perfNoSpendDay": "Hakuna miamala siku hii."
+  "perfNoSpendDay": "Hakuna miamala siku hii.",
+  "perfPeriodCustom": "Kipindi maalum…"
 }

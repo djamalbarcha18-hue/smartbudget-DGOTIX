@@ -2387,5 +2387,6 @@
   "perfMore": "Meer",
   "perfFullReport": "Volledige verslag",
   "perfEnlarge": "Vergroot",
-  "perfNoSpendDay": "Geen transaksies op hierdie dag nie."
+  "perfNoSpendDay": "Geen transaksies op hierdie dag nie.",
+  "perfPeriodCustom": "Eie tydperk…"
 }

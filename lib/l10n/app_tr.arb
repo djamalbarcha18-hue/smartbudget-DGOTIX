@@ -2387,5 +2387,6 @@
   "perfMore": "Çok",
   "perfFullReport": "Tam rapor",
   "perfEnlarge": "Büyüt",
-  "perfNoSpendDay": "Bu günde işlem yok."
+  "perfNoSpendDay": "Bu günde işlem yok.",
+  "perfPeriodCustom": "Özel aralık…"
 }

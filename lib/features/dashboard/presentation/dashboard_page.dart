@@ -49,6 +49,7 @@ import 'package:smartbudget/features/smart_guide/presentation/smart_guide_target
 import 'package:smartbudget/core/text/ltr.dart';
 import 'package:smartbudget/core/l10n/date_text.dart';
 import 'package:smartbudget/design_system/components/money_privacy.dart';
+import 'package:smartbudget/design_system/components/kpi_card.dart';
 import 'package:smartbudget/features/transactions/presentation/category_badge.dart';
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';

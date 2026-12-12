@@ -2387,5 +2387,6 @@
   "perfMore": "Más",
   "perfFullReport": "Informe completo",
   "perfEnlarge": "Ampliar",
-  "perfNoSpendDay": "Sin movimientos este día."
+  "perfNoSpendDay": "Sin movimientos este día.",
+  "perfPeriodCustom": "Periodo personalizado…"
 }
