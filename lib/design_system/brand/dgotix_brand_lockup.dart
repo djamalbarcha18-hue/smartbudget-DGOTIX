@@ -20,7 +20,8 @@ enum LockupBadgeStyle {
 /// badge (the plan, e.g. "PRO"), as in the brand master (DGOTIX_MASTER).
 ///
 /// Dark mode shows it all in the logo's gray; light mode in color (blue mark,
-/// "Smart" dark, "Budget" blue, a colored badge). The two lines under the
+/// "Smart" dark, "Budget" in the logo blue in every theme, a blue badge;
+/// Black Gold keeps the colored logo too). The two lines under the
 /// logo are text rather than part of the SVG: at the master's proportions
 /// they would be about 3 px tall at in-app sizes.
 class DgotixBrandLockup extends StatelessWidget {
@@ -85,12 +86,10 @@ class DgotixBrandLockup extends StatelessWidget {
             ),
             TextSpan(
               text: 'Budget',
+              // The logo's own blue in every theme (not the theme's accent):
+              // the brand keeps its colors; only the gray dark logo differs.
               style: product.copyWith(
-                  color: mono
-                      ? _monoText
-                      : original
-                          ? BrandAssets.logoBlue
-                          : c.brand),
+                  color: mono ? _monoText : BrandAssets.logoBlue),
             ),
           ]),
         ),
@@ -167,7 +166,8 @@ class _Badge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const Color mono = DgotixBrandLockup._mono;
-    final Color brand = colors.brand;
+    // The logo's blue, whatever the theme's accent.
+    const Color brand = BrandAssets.logoBlue;
     final (Color fill, Color border, Color text) = dark
         ? (mono.withValues(alpha: 0.18), mono.withValues(alpha: 0.7),
             DgotixBrandLockup._monoText)

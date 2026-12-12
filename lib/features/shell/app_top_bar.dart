@@ -113,11 +113,11 @@ class _LogoMenuButtonState extends State<_LogoMenuButton>
         alignment: Alignment.centerLeft,
         widthFactor: _markShare,
         child: SvgPicture.asset(
-          // Painted in the theme's own accent, like the icons beside it, so
-          // the mark belongs to the bar in every theme (dark, Black Gold, the
-          // light Pro themes and any added later).
+          // Always the logo's own blue: the brand mark keeps its original
+          // color in every theme (themes color the icons, not the logo).
           BrandAssets.dgotixColored,
-          colorFilter: ColorFilter.mode(c.brand, BlendMode.srcIn),
+          colorFilter:
+              const ColorFilter.mode(BrandAssets.logoBlue, BlendMode.srcIn),
           height: h,
           width: DgotixBrandLockup.logoWidthFor(h),
           fit: BoxFit.contain,
