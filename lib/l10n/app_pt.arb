@@ -2356,5 +2356,15 @@
   "dashShortcuts": "Atalhos",
   "dashMore": "Mais detalhes",
   "dashLess": "Menos detalhes",
-  "dashAddBalance": "Adicione seu saldo atual"
+  "dashAddBalance": "Adicione seu saldo atual",
+  "alertTitleDebtDue": "Dívida a vencer",
+  "alertDebtDue": "{subject}: {amount} vence em {date}.",
+  "alertDebtDueToday": "{subject}: {amount} vence hoje.",
+  "alertTitleDebtOverdue": "Dívida em atraso",
+  "alertDebtOverdue": "{subject}: {amount} venceu em {date}.",
+  "alertTitleZakatHawl": "Seu ano de zakat termina em breve",
+  "alertZakatHawl": "Seu ano de zakat (hawl) termina em {date}. Revise sua zakat.",
+  "alertZakatHawlDue": "Seu ano de zakat terminou. Zakat devida: {amount}.",
+  "alertZakatHawlDone": "Seu ano de zakat terminou. Revise sua zakat.",
+  "dashFocusHide": "Ocultar"
 }

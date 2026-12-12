@@ -2356,5 +2356,15 @@
   "dashShortcuts": "Kısayollar",
   "dashMore": "Daha fazla ayrıntı",
   "dashLess": "Daha az ayrıntı",
-  "dashAddBalance": "Güncel bakiyeni ekle"
+  "dashAddBalance": "Güncel bakiyeni ekle",
+  "alertTitleDebtDue": "Borç vadesi yaklaşıyor",
+  "alertDebtDue": "{subject}: {amount}, vade {date}.",
+  "alertDebtDueToday": "{subject}: {amount}, vadesi bugün.",
+  "alertTitleDebtOverdue": "Borcun vadesi geçti",
+  "alertDebtOverdue": "{subject}: {amount}, vadesi {date} idi.",
+  "alertTitleZakatHawl": "Zekât yılı bitiyor",
+  "alertZakatHawl": "Zekât yılın (havl) {date} tarihinde bitiyor. Zekâtını gözden geçir.",
+  "alertZakatHawlDue": "Zekât yılın tamamlandı. Ödenecek zekât: {amount}.",
+  "alertZakatHawlDone": "Zekât yılın tamamlandı. Zekâtını gözden geçir.",
+  "dashFocusHide": "Gizle"
 }

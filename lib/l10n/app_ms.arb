@@ -2356,5 +2356,15 @@
   "dashShortcuts": "Pintasan",
   "dashMore": "Butiran lanjut",
   "dashLess": "Kurangkan butiran",
-  "dashAddBalance": "Tambah baki semasa anda"
+  "dashAddBalance": "Tambah baki semasa anda",
+  "alertTitleDebtDue": "Hutang hampir tamat tempoh",
+  "alertDebtDue": "{subject}: {amount} perlu dibayar pada {date}.",
+  "alertDebtDueToday": "{subject}: {amount} perlu dibayar hari ini.",
+  "alertTitleDebtOverdue": "Hutang lewat",
+  "alertDebtOverdue": "{subject}: {amount} sepatutnya dibayar pada {date}.",
+  "alertTitleZakatHawl": "Haul zakat hampir tamat",
+  "alertZakatHawl": "Haul zakat anda tamat pada {date}. Semak zakat anda.",
+  "alertZakatHawlDue": "Haul zakat anda telah cukup. Zakat perlu dibayar: {amount}.",
+  "alertZakatHawlDone": "Haul zakat anda telah cukup. Semak zakat anda.",
+  "dashFocusHide": "Sembunyikan"
 }

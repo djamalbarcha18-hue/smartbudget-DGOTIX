@@ -65,6 +65,7 @@ import 'package:smartbudget/features/analytics/presentation/alert_presentation.d
 import 'package:smartbudget/features/budget/application/budget_controller.dart';
 import 'package:smartbudget/features/notifications/application/notifications_controller.dart';
 import 'package:smartbudget/features/notifications/domain/notification_feed.dart';
+import 'package:smartbudget/features/dashboard/application/focus_hidden.dart';
 import 'package:smartbudget/features/wallets/application/wallets_controller.dart';
 import 'package:smartbudget/features/wallets/domain/wallet.dart';
 
@@ -469,16 +470,22 @@ class _SmartFocus extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final List<AppAlert> events = <AppAlert>[
-      for (final FeedItem f in ref.watch(notificationsProvider))
-        if (f.alert.severity == AlertSeverity.high) f.alert,
-      for (final FeedItem f in ref.watch(notificationsProvider))
-        if (f.alert.severity == AlertSeverity.medium) f.alert,
+    final Set<String> hidden =
+        ref.watch(focusHiddenProvider) ?? const <String>{};
+    final List<FeedItem> feed = <FeedItem>[
+      for (final AlertSeverity level in const <AlertSeverity>[
+        AlertSeverity.high,
+        AlertSeverity.medium,
+      ])
+        for (final FeedItem f in ref.watch(notificationsProvider))
+          if (f.alert.severity == level && !hidden.contains(f.id)) f,
     ];
-    if (events.isEmpty) return const SizedBox.shrink();
+    if (feed.isEmpty) return const SizedBox.shrink();
+    final AppLocalizations l = AppLocalizations.of(context);
     final DsColors c = context.dsColors;
     final TextTheme t = Theme.of(context).textTheme;
-    final AlertView v = describeAlert(context, events.first);
+    final FeedItem top = feed.first;
+    final AlertView v = describeAlert(context, top.alert);
     return Padding(
       padding: const EdgeInsets.only(bottom: DsSpacing.gridGap),
       child: Material(
@@ -491,7 +498,8 @@ class _SmartFocus extends ConsumerWidget {
           borderRadius: DsRadius.brLg,
           onTap: () => context.go(v.route),
           child: Padding(
-            padding: const EdgeInsets.all(DsSpacing.md),
+            padding: const EdgeInsetsDirectional.fromSTEB(
+                DsSpacing.md, DsSpacing.md, DsSpacing.xs, DsSpacing.md),
             child: Row(
               children: <Widget>[
                 Icon(v.icon, color: v.color, size: 26),
@@ -511,7 +519,7 @@ class _SmartFocus extends ConsumerWidget {
                     ],
                   ),
                 ),
-                if (events.length > 1) ...<Widget>[
+                if (feed.length > 1) ...<Widget>[
                   const SizedBox(width: DsSpacing.sm),
                   Container(
                     padding:
@@ -520,11 +528,21 @@ class _SmartFocus extends ConsumerWidget {
                       color: v.color,
                       borderRadius: DsRadius.brPill,
                     ),
-                    child: Text(ltr('+${events.length - 1}'),
+                    child: Text(ltr('+${feed.length - 1}'),
                         style: t.labelSmall?.copyWith(
                             color: Colors.white, fontWeight: FontWeight.w700)),
                   ),
                 ],
+                // Hide this one here: the next event (if any) takes its
+                // place. It stays in the bell, and comes back when its
+                // situation changes (a new date, a new month).
+                IconButton(
+                  tooltip: l.dashFocusHide,
+                  visualDensity: VisualDensity.compact,
+                  icon: Icon(Icons.close_rounded, size: 18, color: c.textMuted),
+                  onPressed: () =>
+                      ref.read(focusHiddenProvider.notifier).hide(top.id),
+                ),
               ],
             ),
           ),

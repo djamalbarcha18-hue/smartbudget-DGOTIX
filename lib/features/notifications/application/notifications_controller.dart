@@ -4,6 +4,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
+import 'package:smartbudget/core/settings/islamic_features.dart';
+import 'package:smartbudget/features/debts/application/debts_controller.dart';
+import 'package:smartbudget/features/debts/domain/debt.dart';
+import 'package:smartbudget/features/zakat/application/zakat_engine_providers.dart';
+import 'package:smartbudget/features/zakat/application/zakat_history_controller.dart';
 import 'package:smartbudget/features/analytics/domain/alerts.dart';
 import 'package:smartbudget/features/auth/application/auth_controller.dart';
 import 'package:smartbudget/features/backup/application/backup_status_controller.dart';
@@ -125,6 +130,19 @@ final notificationsProvider = Provider<List<FeedItem>>((ref) {
       // plan).
       if (ref.watch(featureGateProvider(Feature.metalsAdvanced)).allowed)
         ...ref.watch(metalAlertNoticesProvider),
+      // Debts with a due date the user set: soon, or past it.
+      ...NotificationFeed.debts(
+          ref.watch(debtsProvider).valueOrNull ?? const <Debt>[], now),
+      // The end of the zakat year, from the hawl start the user set.
+      if (IslamicFeatures.enabled.value)
+        if (NotificationFeed.zakatHawl(
+                ref.watch(zakatSettingsProvider).hawlStart, now,
+                currency: currency,
+                due: ref.watch(zakatDueProvider).obligatory
+                    ? ref.watch(zakatDueProvider).due
+                    : null)
+            case final AppAlert hawl)
+          hawl,
     ],
     backupDue: ref.watch(backupReminderDueProvider),
     currency: currency,

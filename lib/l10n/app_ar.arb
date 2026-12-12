@@ -2555,5 +2555,15 @@
   "dashShortcuts": "اختصارات",
   "dashMore": "تفاصيل أكثر",
   "dashLess": "إخفاء التفاصيل",
-  "dashAddBalance": "أضف رصيدك الحالي"
+  "dashAddBalance": "أضف رصيدك الحالي",
+  "alertTitleDebtDue": "موعد سداد قريب",
+  "alertDebtDue": "{subject}: {amount} مستحق في {date}.",
+  "alertDebtDueToday": "{subject}: {amount} مستحق اليوم.",
+  "alertTitleDebtOverdue": "دين تجاوز موعده",
+  "alertDebtOverdue": "{subject}: {amount} كان مستحقًا في {date}.",
+  "alertTitleZakatHawl": "حول زكاتك يقترب",
+  "alertZakatHawl": "ينتهي حول زكاتك في {date}. راجع زكاتك.",
+  "alertZakatHawlDue": "اكتمل حول زكاتك. الزكاة المستحقة: {amount}.",
+  "alertZakatHawlDone": "اكتمل حول زكاتك. راجع حساب زكاتك.",
+  "dashFocusHide": "إخفاء"
 }

@@ -2356,5 +2356,15 @@
   "dashShortcuts": "ショートカット",
   "dashMore": "詳細を表示",
   "dashLess": "詳細を隠す",
-  "dashAddBalance": "現在の残高を追加"
+  "dashAddBalance": "現在の残高を追加",
+  "alertTitleDebtDue": "返済期限が近づいています",
+  "alertDebtDue": "{subject}：{amount}、期限は {date}。",
+  "alertDebtDueToday": "{subject}：{amount}、期限は今日です。",
+  "alertTitleDebtOverdue": "返済期限を過ぎています",
+  "alertDebtOverdue": "{subject}：{amount}、期限は {date} でした。",
+  "alertTitleZakatHawl": "ザカートの年がまもなく終わります",
+  "alertZakatHawl": "ザカートの年（ハウル）は {date} に終わります。ザカートを確認しましょう。",
+  "alertZakatHawlDue": "ザカートの年が満了しました。支払うザカート：{amount}。",
+  "alertZakatHawlDone": "ザカートの年が満了しました。ザカートを確認しましょう。",
+  "dashFocusHide": "非表示"
 }

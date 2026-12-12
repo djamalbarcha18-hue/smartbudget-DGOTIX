@@ -2356,5 +2356,15 @@
   "dashShortcuts": "Njia za mkato",
   "dashMore": "Maelezo zaidi",
   "dashLess": "Maelezo machache",
-  "dashAddBalance": "Ongeza salio lako la sasa"
+  "dashAddBalance": "Ongeza salio lako la sasa",
+  "alertTitleDebtDue": "Deni linakaribia kulipwa",
+  "alertDebtDue": "{subject}: {amount} linalipwa {date}.",
+  "alertDebtDueToday": "{subject}: {amount} linalipwa leo.",
+  "alertTitleDebtOverdue": "Deni limepita muda",
+  "alertDebtOverdue": "{subject}: {amount} lilitakiwa {date}.",
+  "alertTitleZakatHawl": "Mwaka wa zaka unakaribia kuisha",
+  "alertZakatHawl": "Mwaka wako wa zaka (hauli) unaisha {date}. Kagua zaka yako.",
+  "alertZakatHawlDue": "Mwaka wako wa zaka umetimia. Zaka inayodaiwa: {amount}.",
+  "alertZakatHawlDone": "Mwaka wako wa zaka umetimia. Kagua zaka yako.",
+  "dashFocusHide": "Ficha"
 }

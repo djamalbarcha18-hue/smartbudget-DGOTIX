@@ -81,6 +81,17 @@ enum AlertKind {
 
   /// A trip is over: its summary is ready to complete and share.
   tripEnded,
+
+  // ---- Debts and zakat (dates the user set) ----
+
+  /// A debt's due date is within the next few days.
+  debtDue,
+
+  /// A debt's due date has passed and it is not fully paid.
+  debtOverdue,
+
+  /// The zakat year (hawl) ends soon, or has just ended (Islamic features on).
+  zakatHawl,
 }
 
 /// A derived, data-backed alert. Never fabricated: every instance comes from a

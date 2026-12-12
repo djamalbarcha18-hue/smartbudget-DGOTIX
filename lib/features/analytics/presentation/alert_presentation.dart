@@ -92,7 +92,16 @@ AlertView describeAlert(BuildContext context, AppAlert a) {
     AlertKind.tripStarted => l.alertTitleTripStarted,
     AlertKind.tripDayOver => l.alertTitleTripDayOver,
     AlertKind.tripEnded => l.alertTitleTripEnded,
+    AlertKind.debtDue => l.alertTitleDebtDue,
+    AlertKind.debtOverdue => l.alertTitleDebtOverdue,
+    AlertKind.zakatHawl => l.alertTitleZakatHawl,
   };
+  final bool today = when != null &&
+      DateTime(when.year, when.month, when.day) ==
+          DateTime(now.year, now.month, now.day);
+  final bool past = when != null &&
+      DateTime(when.year, when.month, when.day)
+          .isBefore(DateTime(now.year, now.month, now.day));
   final String description = switch (a.kind) {
     AlertKind.budgetOver => l.alertBudgetOver(subject, amount),
     AlertKind.budgetNear => l.alertBudgetNear(subject, amount),
@@ -142,6 +151,16 @@ AlertView describeAlert(BuildContext context, AppAlert a) {
     AlertKind.tripStarted => l.alertTripStarted(subject),
     AlertKind.tripDayOver => l.alertTripDayOver(subject, amount),
     AlertKind.tripEnded => l.alertTripEnded(subject),
+    // A debt names the person as the user typed it.
+    AlertKind.debtDue => today
+        ? l.alertDebtDueToday(a.subject, amount)
+        : l.alertDebtDue(a.subject, amount, date),
+    AlertKind.debtOverdue => l.alertDebtOverdue(a.subject, amount, date),
+    AlertKind.zakatHawl => !(past || today)
+        ? l.alertZakatHawl(date)
+        : a.amount.minorUnits > 0
+            ? l.alertZakatHawlDue(amount)
+            : l.alertZakatHawlDone,
   };
   final String action = switch (a.route) {
     '/budget' => l.actionViewBudget,
@@ -153,6 +172,8 @@ AlertView describeAlert(BuildContext context, AppAlert a) {
     '/seasons' => l.actionViewSeasons,
     '/daret' => l.actionViewDaret,
     '/metals' => l.actionViewMetals,
+    '/debts' => l.navDebts,
+    '/zakat' => l.navZakat,
     final String r when r.startsWith('/trips') => l.actionViewTrip,
     _ => l.actionViewReport,
   };
