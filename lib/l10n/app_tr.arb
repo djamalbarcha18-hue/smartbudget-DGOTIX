@@ -2334,5 +2334,20 @@
   "tripPdfValue": "{currency} cinsinden",
   "tripPdfCount": "Kaydedilen harcamalar",
   "tripPdfQr": "Bir sonraki seyahatini SmartBudget ile planla ve takip et",
-  "tripPhotoAdd": "Fotoğraf ekle"
+  "tripPhotoAdd": "Fotoğraf ekle",
+  "goalMonthlySave": "Her ay birikim yapmamı hatırlat",
+  "goalMonthlySaveHint": "Seçtiğin günde, kenara koyacağın tutarla bir hatırlatma.",
+  "goalMonthlySaveSummary": "Her ayın {day}. günü · {amount}",
+  "goalMonthlySaveNeedAmount": "Bir hedef tarihi ya da aylık tutar belirle",
+  "goalMonthlySaveDay": "Gün",
+  "goalMonthlySaveAmount": "Aylık tutar",
+  "goalMonthlySaveAuto": "Otomatik",
+  "goalMonthlySaveChip": "Aylık birikim · {day}. gün",
+  "goalSavingDueTitle": "Bu ayın birikimi",
+  "goalSavingConfirm": "Biriktirdim",
+  "goalSavingOther": "Başka tutar",
+  "goalSavingSkip": "Bu ayı atla",
+  "goalSavingDone": "{amount} “{goal}” hedefine eklendi",
+  "alertTitleGoalSaving": "Birikim zamanı",
+  "alertGoalSaving": "Bu ay şunlar için {amount} kenara koy: {goals}."
 }

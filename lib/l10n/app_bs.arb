@@ -2334,5 +2334,20 @@
   "tripPdfValue": "U {currency}",
   "tripPdfCount": "Zabilježeni troškovi",
   "tripPdfQr": "Planiraj i prati sljedeće putovanje uz SmartBudget",
-  "tripPhotoAdd": "Dodaj fotografiju"
+  "tripPhotoAdd": "Dodaj fotografiju",
+  "goalMonthlySave": "Podsjeti me da štedim svaki mjesec",
+  "goalMonthlySaveHint": "Podsjetnik na dan koji odabereš, s iznosom koji treba odvojiti.",
+  "goalMonthlySaveSummary": "{day}. dan svakog mjeseca · {amount}",
+  "goalMonthlySaveNeedAmount": "Postavi rok ili mjesečni iznos",
+  "goalMonthlySaveDay": "Dan",
+  "goalMonthlySaveAmount": "Mjesečni iznos",
+  "goalMonthlySaveAuto": "Automatski",
+  "goalMonthlySaveChip": "Mjesečna štednja · {day}. dan",
+  "goalSavingDueTitle": "Štednja ovog mjeseca",
+  "goalSavingConfirm": "Uštedio sam",
+  "goalSavingOther": "Drugi iznos",
+  "goalSavingSkip": "Preskoči ovaj mjesec",
+  "goalSavingDone": "{amount} dodano u „{goal}”",
+  "alertTitleGoalSaving": "Vrijeme je za štednju",
+  "alertGoalSaving": "Odvoji {amount} ovaj mjesec za: {goals}."
 }

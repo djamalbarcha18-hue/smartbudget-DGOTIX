@@ -2334,5 +2334,20 @@
   "tripPdfValue": "A {currency}",
   "tripPdfCount": "Kashe kuɗin da aka rubuta",
   "tripPdfQr": "Tsara ka bibiyi tafiyarka ta gaba da SmartBudget",
-  "tripPhotoAdd": "Ƙara hoto"
+  "tripPhotoAdd": "Ƙara hoto",
+  "goalMonthlySave": "Tunatar da ni in yi ajiya kowane wata",
+  "goalMonthlySaveHint": "Tunatarwa a ranar da ka zaɓa, tare da adadin da za ka ajiye.",
+  "goalMonthlySaveSummary": "Rana ta {day} kowane wata · {amount}",
+  "goalMonthlySaveNeedAmount": "Saka ranar ƙarshe ko adadin kowane wata",
+  "goalMonthlySaveDay": "Rana",
+  "goalMonthlySaveAmount": "Adadin kowane wata",
+  "goalMonthlySaveAuto": "Ta atomatik",
+  "goalMonthlySaveChip": "Ajiyar wata · rana ta {day}",
+  "goalSavingDueTitle": "Ajiyar wannan wata",
+  "goalSavingConfirm": "Na ajiye",
+  "goalSavingOther": "Wani adadi",
+  "goalSavingSkip": "Tsallake wannan wata",
+  "goalSavingDone": "An ƙara {amount} zuwa “{goal}”",
+  "alertTitleGoalSaving": "Lokacin ajiya ya yi",
+  "alertGoalSaving": "Ajiye {amount} a wannan wata don: {goals}."
 }

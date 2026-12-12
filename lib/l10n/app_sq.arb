@@ -2334,5 +2334,20 @@
   "tripPdfValue": "Në {currency}",
   "tripPdfCount": "Shpenzime të regjistruara",
   "tripPdfQr": "Planifiko dhe ndiq udhëtimin e ardhshëm me SmartBudget",
-  "tripPhotoAdd": "Shto një foto"
+  "tripPhotoAdd": "Shto një foto",
+  "goalMonthlySave": "Më kujto të kursej çdo muaj",
+  "goalMonthlySaveHint": "Një kujtesë në ditën që zgjedh, me shumën për të lënë mënjanë.",
+  "goalMonthlySaveSummary": "Dita {day} e çdo muaji · {amount}",
+  "goalMonthlySaveNeedAmount": "Cakto një afat ose një shumë mujore",
+  "goalMonthlySaveDay": "Dita",
+  "goalMonthlySaveAmount": "Shuma mujore",
+  "goalMonthlySaveAuto": "Automatike",
+  "goalMonthlySaveChip": "Kursim mujor · dita {day}",
+  "goalSavingDueTitle": "Kursimi i këtij muaji",
+  "goalSavingConfirm": "E kursova",
+  "goalSavingOther": "Shumë tjetër",
+  "goalSavingSkip": "Kapërce këtë muaj",
+  "goalSavingDone": "{amount} u shtua te “{goal}”",
+  "alertTitleGoalSaving": "Koha për të kursyer",
+  "alertGoalSaving": "Lëre mënjanë {amount} këtë muaj për: {goals}."
 }

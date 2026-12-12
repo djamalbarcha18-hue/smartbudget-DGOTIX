@@ -73,6 +73,7 @@ AlertView describeAlert(BuildContext context, AppAlert a) {
     AlertKind.savingsLow => l.alertTitleSavingsLow,
     AlertKind.goalOverdue => l.alertTitleGoalOverdue,
     AlertKind.goalUrgent => l.alertTitleGoalUrgent,
+    AlertKind.goalSaving => l.alertTitleGoalSaving,
     AlertKind.recurringUpcoming => l.alertTitleRecurringUpcoming,
     AlertKind.recurringConfirm => l.alertTitleRecurringConfirm,
     AlertKind.backupDue => l.alertTitleBackupDue,
@@ -99,6 +100,7 @@ AlertView describeAlert(BuildContext context, AppAlert a) {
     AlertKind.savingsLow => l.alertSavingsLow,
     AlertKind.goalOverdue => l.alertGoalOverdue(subject, amount),
     AlertKind.goalUrgent => l.alertGoalUrgent(subject, amount),
+    AlertKind.goalSaving => l.alertGoalSaving(a.subject, amount),
     AlertKind.recurringUpcoming => tomorrow
         ? l.alertRecurringTomorrow(subject, amount)
         : l.alertRecurringUpcoming(subject, amount, date),

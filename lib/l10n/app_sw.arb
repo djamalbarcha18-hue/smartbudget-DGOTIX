@@ -2334,5 +2334,20 @@
   "tripPdfValue": "Kwa {currency}",
   "tripPdfCount": "Matumizi yaliyorekodiwa",
   "tripPdfQr": "Panga na fuatilia safari yako ijayo kwa SmartBudget",
-  "tripPhotoAdd": "Ongeza picha"
+  "tripPhotoAdd": "Ongeza picha",
+  "goalMonthlySave": "Nikumbushe kuweka akiba kila mwezi",
+  "goalMonthlySaveHint": "Kikumbusho siku utakayochagua, pamoja na kiasi cha kuweka kando.",
+  "goalMonthlySaveSummary": "Siku ya {day} ya kila mwezi · {amount}",
+  "goalMonthlySaveNeedAmount": "Weka tarehe ya mwisho au kiasi cha kila mwezi",
+  "goalMonthlySaveDay": "Siku",
+  "goalMonthlySaveAmount": "Kiasi cha mwezi",
+  "goalMonthlySaveAuto": "Kiotomatiki",
+  "goalMonthlySaveChip": "Akiba ya mwezi · siku ya {day}",
+  "goalSavingDueTitle": "Akiba ya mwezi huu",
+  "goalSavingConfirm": "Nimeweka",
+  "goalSavingOther": "Kiasi kingine",
+  "goalSavingSkip": "Ruka mwezi huu",
+  "goalSavingDone": "{amount} imeongezwa kwenye “{goal}”",
+  "alertTitleGoalSaving": "Wakati wa kuweka akiba",
+  "alertGoalSaving": "Weka kando {amount} mwezi huu kwa: {goals}."
 }

@@ -1,5 +1,7 @@
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/features/analytics/domain/alerts.dart';
+import 'package:smartbudget/features/goals/domain/goal.dart';
+import 'package:smartbudget/features/goals/domain/monthly_save.dart';
 import 'package:smartbudget/features/recurring/domain/recurrence_engine.dart';
 import 'package:smartbudget/features/recurring/domain/recurring_rule.dart';
 
@@ -65,6 +67,7 @@ abstract final class NotificationFeed {
       case AlertKind.savingsLow:
       case AlertKind.goalOverdue:
       case AlertKind.goalUrgent:
+      case AlertKind.goalSaving:
         final String subject = a.focusKey.isNotEmpty ? a.focusKey : a.subject;
         return '${a.kind.name}:$subject@${periodKey(now)}';
     }
@@ -126,6 +129,31 @@ abstract final class NotificationFeed {
             date: p.date,
           ),
       ];
+
+  /// This month's goal savings to put aside, as ONE notice: the goals'
+  /// names together and their total (in the first goal's currency). Its id
+  /// names the goals, so a goal that falls due later in the month is a new
+  /// notice.
+  static List<AppAlert> goalSavings(List<Goal> goals, DateTime now) {
+    final List<Goal> due = MonthlySaving.due(goals, now);
+    if (due.isEmpty) return const <AppAlert>[];
+    final String currency = due.first.target.currencyCode;
+    int total = 0;
+    for (final Goal g in due) {
+      final Money? m = MonthlySaving.amountFor(g, now: now);
+      if (m != null && m.currencyCode == currency) total += m.minorUnits;
+    }
+    return <AppAlert>[
+      AppAlert(
+        kind: AlertKind.goalSaving,
+        severity: AlertSeverity.info,
+        subject: due.map((Goal g) => g.name).join(' · '),
+        amount: Money(total, currency),
+        route: '/goals',
+        focusKey: (due.map((Goal g) => g.id).toList()..sort()).join(','),
+      ),
+    ];
+  }
 
   /// The backup reminder as a notification.
   static AppAlert backupAlert(String currency) => AppAlert(

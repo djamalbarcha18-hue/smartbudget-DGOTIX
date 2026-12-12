@@ -2334,5 +2334,20 @@
   "tripPdfValue": "In {currency}",
   "tripPdfCount": "Geregistreerde uitgaven",
   "tripPdfQr": "Plan en volg je volgende reis met SmartBudget",
-  "tripPhotoAdd": "Foto toevoegen"
+  "tripPhotoAdd": "Foto toevoegen",
+  "goalMonthlySave": "Herinner me elke maand om te sparen",
+  "goalMonthlySaveHint": "Een herinnering op de dag die je kiest, met het bedrag om opzij te zetten.",
+  "goalMonthlySaveSummary": "Dag {day} van elke maand · {amount}",
+  "goalMonthlySaveNeedAmount": "Stel een einddatum of een maandbedrag in",
+  "goalMonthlySaveDay": "Dag",
+  "goalMonthlySaveAmount": "Maandbedrag",
+  "goalMonthlySaveAuto": "Automatisch",
+  "goalMonthlySaveChip": "Maandelijks sparen · dag {day}",
+  "goalSavingDueTitle": "Sparen deze maand",
+  "goalSavingConfirm": "Gespaard",
+  "goalSavingOther": "Ander bedrag",
+  "goalSavingSkip": "Deze maand overslaan",
+  "goalSavingDone": "{amount} toegevoegd aan ‘{goal}’",
+  "alertTitleGoalSaving": "Tijd om te sparen",
+  "alertGoalSaving": "Zet deze maand {amount} opzij voor: {goals}."
 }

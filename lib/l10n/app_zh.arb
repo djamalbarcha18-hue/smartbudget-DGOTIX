@@ -2334,5 +2334,20 @@
   "tripPdfValue": "以 {currency} 计",
   "tripPdfCount": "已记录的支出",
   "tripPdfQr": "用 SmartBudget 规划和追踪你的下一次旅行",
-  "tripPhotoAdd": "添加照片"
+  "tripPhotoAdd": "添加照片",
+  "goalMonthlySave": "每月提醒我储蓄",
+  "goalMonthlySaveHint": "在你选择的日期提醒你，并告诉你要存下的金额。",
+  "goalMonthlySaveSummary": "每月 {day} 日 · {amount}",
+  "goalMonthlySaveNeedAmount": "请设置截止日期或每月金额",
+  "goalMonthlySaveDay": "日期",
+  "goalMonthlySaveAmount": "每月金额",
+  "goalMonthlySaveAuto": "自动",
+  "goalMonthlySaveChip": "每月储蓄 · {day} 日",
+  "goalSavingDueTitle": "本月储蓄",
+  "goalSavingConfirm": "已存",
+  "goalSavingOther": "其他金额",
+  "goalSavingSkip": "跳过本月",
+  "goalSavingDone": "已将 {amount} 存入“{goal}”",
+  "alertTitleGoalSaving": "该储蓄了",
+  "alertGoalSaving": "本月请为以下目标存下 {amount}：{goals}。"
 }

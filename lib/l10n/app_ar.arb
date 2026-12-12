@@ -2533,5 +2533,20 @@
   "tripPdfValue": "بـ {currency}",
   "tripPdfCount": "عدد المصاريف المسجلة",
   "tripPdfQr": "خطّط لرحلتك القادمة وتابعها مع SmartBudget",
-  "tripPhotoAdd": "أضف صورة"
+  "tripPhotoAdd": "أضف صورة",
+  "goalMonthlySave": "ذكّرني بالادخار كل شهر",
+  "goalMonthlySaveHint": "تذكير في اليوم الذي تختاره، مع المبلغ الذي تدّخره.",
+  "goalMonthlySaveSummary": "يوم {day} من كل شهر · {amount}",
+  "goalMonthlySaveNeedAmount": "حدّد موعدًا للهدف أو مبلغًا شهريًا",
+  "goalMonthlySaveDay": "اليوم",
+  "goalMonthlySaveAmount": "المبلغ الشهري",
+  "goalMonthlySaveAuto": "تلقائي",
+  "goalMonthlySaveChip": "ادخار شهري · يوم {day}",
+  "goalSavingDueTitle": "ادخار هذا الشهر",
+  "goalSavingConfirm": "ادّخرت",
+  "goalSavingOther": "مبلغ آخر",
+  "goalSavingSkip": "تخطَّ هذا الشهر",
+  "goalSavingDone": "أُضيف {amount} إلى «{goal}»",
+  "alertTitleGoalSaving": "حان وقت الادخار",
+  "alertGoalSaving": "ادّخر {amount} هذا الشهر لـ: {goals}."
 }
