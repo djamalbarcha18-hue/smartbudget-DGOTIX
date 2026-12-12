@@ -22,8 +22,6 @@ class PrivacySection extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        Text(l.privacyHint, style: t.bodySmall),
-        const SizedBox(height: DsSpacing.sm),
         SwitchListTile.adaptive(
           contentPadding: EdgeInsets.zero,
           title: Text(l.privacyHideAll, style: t.titleSmall),
@@ -33,7 +31,6 @@ class PrivacySection extends ConsumerWidget {
         SwitchListTile.adaptive(
           contentPadding: EdgeInsets.zero,
           title: Text(l.privacyHideWhileEntering, style: t.titleSmall),
-          subtitle: Text(l.privacyHideWhileEnteringHint, style: t.bodySmall),
           value: s.hideWhileEntering,
           onChanged: ctrl.setHideWhileEntering,
         ),

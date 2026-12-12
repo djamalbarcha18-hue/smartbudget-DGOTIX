@@ -32,8 +32,6 @@ class AppLockSection extends ConsumerWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text(l.lockHint, style: t.bodySmall?.copyWith(color: c.textMuted)),
-          const SizedBox(height: DsSpacing.sm),
           _BackupAdvice(last: ref.watch(backupStatusProvider)?.lastBackup),
           const SizedBox(height: DsSpacing.md),
           DsButton(
@@ -122,11 +120,10 @@ class AppLockSection extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Text(l.lockDevice, style: t.titleSmall),
-                  Text(
-                      deviceAvailable == false
-                          ? l.lockDeviceUnavailable
-                          : l.lockDeviceHint,
-                      style: t.bodySmall?.copyWith(color: c.textMuted)),
+                  // Only when it cannot work: the title says what it is.
+                  if (deviceAvailable == false)
+                    Text(l.lockDeviceUnavailable,
+                        style: t.bodySmall?.copyWith(color: c.textMuted)),
                 ],
               ),
             ),

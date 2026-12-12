@@ -48,8 +48,6 @@ class _ReminderSectionState extends ConsumerState<ReminderSection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        Text(l.reminderHint, style: t.bodySmall?.copyWith(color: c.textMuted)),
-        const SizedBox(height: DsSpacing.sm),
         SwitchListTile.adaptive(
           contentPadding: EdgeInsets.zero,
           value: s.enabled,
