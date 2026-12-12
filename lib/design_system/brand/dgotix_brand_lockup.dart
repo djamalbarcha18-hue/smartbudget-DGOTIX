@@ -53,6 +53,9 @@ class DgotixBrandLockup extends StatelessWidget {
     final Brightness brightness = Theme.of(context).brightness;
     final bool dark = brightness == Brightness.dark;
     final DsColors c = context.dsColors;
+    // Black Gold keeps the original colored logo; other dark themes are gray.
+    final bool original = dark && BrandAssets.keepsColoredLogo(c);
+    final bool mono = dark && !original;
     final double width = logoWidthFor(logoHeight);
     // Readable at the smallest lockup, growing with larger ones.
     final double taglineSize = (logoHeight * 0.17).clamp(9.0, 14.0);
@@ -62,7 +65,7 @@ class DgotixBrandLockup extends StatelessWidget {
       fontSize: taglineSize,
       fontWeight: FontWeight.w400,
       letterSpacing: taglineSize * 0.16,
-      color: dark ? _monoText.withValues(alpha: 0.85) : c.textMuted,
+      color: mono ? _monoText.withValues(alpha: 0.85) : c.textMuted,
     );
     final TextStyle product = GoogleFonts.inter(
       fontSize: productSize,
@@ -78,11 +81,16 @@ class DgotixBrandLockup extends StatelessWidget {
           TextSpan(children: <TextSpan>[
             TextSpan(
               text: 'Smart',
-              style: product.copyWith(color: dark ? _monoText : c.textPrimary),
+              style: product.copyWith(color: mono ? _monoText : c.textPrimary),
             ),
             TextSpan(
               text: 'Budget',
-              style: product.copyWith(color: dark ? _monoText : c.brand),
+              style: product.copyWith(
+                  color: mono
+                      ? _monoText
+                      : original
+                          ? BrandAssets.logoBlue
+                          : c.brand),
             ),
           ]),
         ),
@@ -92,7 +100,8 @@ class DgotixBrandLockup extends StatelessWidget {
             label: badge!,
             style: badgeStyle,
             size: productSize * 0.62,
-            dark: dark,
+            // Black Gold: the badge in the theme's gold, beside the colored logo.
+            dark: mono,
             colors: c,
           ),
         ],
@@ -113,7 +122,11 @@ class DgotixBrandLockup extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
                 SvgPicture.asset(
-                  BrandAssets.dgotixFor(brightness),
+                  original
+                      ? BrandAssets.dgotixColored
+                      : BrandAssets.dgotixFor(brightness),
+                  colorMapper:
+                      original ? OnDarkLogoColors(c.textPrimary) : null,
                   height: logoHeight,
                   width: width,
                   fit: BoxFit.contain,

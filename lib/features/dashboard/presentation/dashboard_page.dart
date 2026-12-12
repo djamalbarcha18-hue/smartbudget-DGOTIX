@@ -502,7 +502,15 @@ class _Header extends ConsumerWidget {
             label: AppConfig.parentBrand,
             image: true,
             child: SvgPicture.asset(
-              BrandAssets.dgotixFor(Theme.of(context).brightness),
+              // Black Gold keeps the original colored logo (see the lockup).
+              Theme.of(context).brightness == Brightness.dark &&
+                      BrandAssets.keepsColoredLogo(context.dsColors)
+                  ? BrandAssets.dgotixColored
+                  : BrandAssets.dgotixFor(Theme.of(context).brightness),
+              colorMapper: Theme.of(context).brightness == Brightness.dark &&
+                      BrandAssets.keepsColoredLogo(context.dsColors)
+                  ? OnDarkLogoColors(context.dsColors.textPrimary)
+                  : null,
               height: 26,
               width: DgotixBrandLockup.logoWidthFor(26),
               fit: BoxFit.contain,
