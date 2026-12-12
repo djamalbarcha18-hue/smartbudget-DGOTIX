@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:smartbudget/features/billing/domain/plan.dart';
+import 'package:smartbudget/features/billing/application/entitlement_controller.dart';
 import 'package:smartbudget/core/settings/islamic_features.dart';
 import 'package:smartbudget/features/billing/presentation/plan_labels.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -103,11 +105,17 @@ class NavSidebar extends StatelessWidget {
             ],
           ),
         ),
-        // The store app does not sell: no upgrade card.
+        // The store app does not sell: no upgrade card. Nor for someone
+        // already on Pro (the lockup above says PRO).
         if (!AppEnv.storeFreeMode)
-          Padding(
-            padding: const EdgeInsets.all(DsSpacing.md),
-            child: _UpgradeCard(l: l),
+          Consumer(
+            builder: (BuildContext context, WidgetRef ref, _) =>
+                ref.watch(effectivePlanProvider) == Plan.pro
+                    ? const SizedBox.shrink()
+                    : Padding(
+                        padding: const EdgeInsets.all(DsSpacing.md),
+                        child: _UpgradeCard(l: l),
+                      ),
           ),
       ],
     );
