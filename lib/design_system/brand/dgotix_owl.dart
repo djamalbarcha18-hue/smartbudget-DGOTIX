@@ -5,6 +5,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:smartbudget/design_system/brand/brand_assets.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 
 /// What the owl is doing, set by the screen it lives on.
@@ -34,7 +35,7 @@ enum OwlMood {
 /// The DGOTIX owl: the mascot of DGOTIX AI, with the logo's "DG" drawn on its
 /// eyes (the swoops are its brows, the D and the G frame its eyes).
 ///
-/// Drawn in code (no image, no network), tinted with the theme's brand color.
+/// Drawn in code (no image, no network), always in the brand's blue.
 /// [headOnly] gives the icon form; [animate] the waiting form, which sways,
 /// looks around, blinks and twinkles. [smiling] closes its eyes in a happy
 /// smile (^ ^) while nobody is pointing nearby. An [interactive] owl blinks
@@ -264,11 +265,11 @@ class _DgotixOwlState extends State<DgotixOwl> with TickerProviderStateMixin {
   }
 }
 
-/// The owl's colors for a theme: the body follows the brand color; the
-/// logo and eyes are always white; the rest follows how light that color is.
-/// A light brand (Black Gold's gold) takes dark-brown pupils, a bronze beak,
-/// a pale-gold sparkle and no blush; the others navy pupils, an amber beak
-/// and sparkle, and pink cheeks.
+/// The owl's colors: always the brand's own blue (the logo's), in every
+/// theme — the mascot is part of the identity, like the logo, so themes
+/// never repaint it. The logo and eyes are white; navy pupils, an amber
+/// beak and sparkle, and pink cheeks. (The code still handles a light body
+/// color — dark-brown pupils, a bronze beak, no blush — should one be used.)
 @immutable
 class _OwlColors {
   const _OwlColors({
@@ -287,7 +288,7 @@ class _OwlColors {
   factory _OwlColors.of(DsColors c) {
     const Color white = Color(0xFFFFFFFF);
     const Color black = Color(0xFF000000);
-    final Color b = c.brand;
+    const Color b = BrandAssets.logoBlue;
     final bool lightBrand = b.computeLuminance() > 0.35;
     return _OwlColors(
       body: b,
