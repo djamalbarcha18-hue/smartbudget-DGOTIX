@@ -134,6 +134,10 @@ void main() {
         ));
         await tester.runAsync(() =>
             Future<void>.delayed(const Duration(milliseconds: 200)));
+        await tester.pump(const Duration(seconds: 1));
+        // A tiny scroll: the animated figures start once "seen" on screen.
+        await tester.drag(
+            find.byType(SingleChildScrollView).first, const Offset(0, -2));
         await tester.pump(const Duration(seconds: 3));
         await tester.pump(const Duration(seconds: 3));
         await expectLater(find.byType(MaterialApp),

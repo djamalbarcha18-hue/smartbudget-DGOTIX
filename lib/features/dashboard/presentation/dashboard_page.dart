@@ -242,6 +242,8 @@ class DashboardPage extends ConsumerWidget {
           bottom: DsSpacing.lg,
           child: FloatingActionButton(
             heroTag: 'dashboard-quick-entry',
+            elevation: 2,
+            shape: const CircleBorder(),
             tooltip: l.quickTitle,
             backgroundColor: c.brand,
             foregroundColor: c.onBrand,
@@ -546,13 +548,11 @@ class _SnapshotGrid extends StatelessWidget {
         }
         return Column(
           children: <Widget>[
-            // Half a phone's width: a little taller, so the health gauge
-            // and its label fit beside each other.
             _EqualRow(
-                height: 190, minRowWidth: 0, children: cards.sublist(0, 2)),
+                height: 160, minRowWidth: 0, children: cards.sublist(0, 2)),
             const SizedBox(height: gap),
             _EqualRow(
-                height: 190, minRowWidth: 0, children: cards.sublist(2, 4)),
+                height: 160, minRowWidth: 0, children: cards.sublist(2, 4)),
           ],
         );
       },

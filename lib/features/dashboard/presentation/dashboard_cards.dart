@@ -45,6 +45,10 @@ import 'package:smartbudget/core/l10n/app_lang_context.dart';
 /// The shared shape of every pulse card, so the row reads as one unit: a
 /// header, one large figure, a caption and an optional progress bar.
 class _PulseCard extends StatelessWidget {
+  /// Below this width (two cards side by side on a phone) the header keeps
+  /// the whole title on up to two lines instead of cutting it.
+  static const double narrow = 240;
+
   const _PulseCard({
     required this.title,
     required this.icon,
@@ -73,17 +77,23 @@ class _PulseCard extends StatelessWidget {
     final bool rtl = Directionality.of(context) == TextDirection.rtl;
     return GlassCard(
       onTap: onTap,
-      child: Column(
+      child: LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints cons) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          DsSectionHeader(
-            title: title,
-            icon: icon,
-            trailing: Icon(
-                rtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
-                size: 18,
-                color: c.textFaint),
-          ),
+          if (cons.maxWidth < _PulseCard.narrow)
+            _CompactHeader(title: title, icon: icon)
+          else
+            DsSectionHeader(
+              title: title,
+              icon: icon,
+              trailing: Icon(
+                  rtl
+                      ? Icons.chevron_left_rounded
+                      : Icons.chevron_right_rounded,
+                  size: 18,
+                  color: c.textFaint),
+            ),
           const Spacer(),
           FittedBox(
             fit: BoxFit.scaleDown,
@@ -101,12 +111,13 @@ class _PulseCard extends StatelessWidget {
           ),
           const SizedBox(height: DsSpacing.xs),
           Text(caption,
-              maxLines: 1,
+              maxLines: cons.maxWidth < _PulseCard.narrow ? 2 : 1,
               overflow: TextOverflow.ellipsis,
               style: t.bodySmall?.copyWith(color: c.textMuted)),
           const SizedBox(height: DsSpacing.sm),
           BudgetProgressBar(spent: budget?.spent, budget: budget?.planned),
         ],
+      ),
       ),
     );
   }
@@ -206,7 +217,38 @@ class HealthPulseCard extends ConsumerWidget {
     final bool rtl = Directionality.of(context) == TextDirection.rtl;
     return GlassCard(
       onTap: () => HealthDetailsDialog.show(context),
-      child: Column(
+      child: LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints cons) {
+          if (cons.maxWidth < _PulseCard.narrow) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                _CompactHeader(
+                    title: l.sectionFinancialHealth,
+                    icon: Icons.monitor_heart_outlined),
+                const Spacer(),
+                Row(
+                  children: <Widget>[
+                    HealthGauge(
+                      score: hasData ? r.score : null,
+                      color: hasData ? tone : c.textFaint,
+                      size: 58,
+                    ),
+                    const SizedBox(width: DsSpacing.sm),
+                    Expanded(
+                      child: Text(hasData ? status : l.healthEmpty,
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                          style: t.titleSmall?.copyWith(
+                              color: hasData ? tone : c.textMuted,
+                              fontWeight: FontWeight.w700)),
+                    ),
+                  ],
+                ),
+              ],
+            );
+          }
+          return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           DsSectionHeader(
@@ -247,7 +289,38 @@ class HealthPulseCard extends ConsumerWidget {
             ),
           ),
         ],
+      );
+        },
       ),
+    );
+  }
+}
+
+/// A small card's title on up to two lines, with its icon: at half a phone's
+/// width a one-line header would cut "Available today" to "Avail…".
+class _CompactHeader extends StatelessWidget {
+  const _CompactHeader({required this.title, required this.icon});
+  final String title;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final DsColors c = context.dsColors;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Icon(icon, size: 18, color: c.brand),
+        const SizedBox(width: DsSpacing.xs + 2),
+        Expanded(
+          child: Text(title,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context)
+                  .textTheme
+                  .labelLarge
+                  ?.copyWith(fontWeight: FontWeight.w700)),
+        ),
+      ],
     );
   }
 }
