@@ -170,14 +170,20 @@ class _GoalEditorSheetState extends ConsumerState<GoalEditorSheet> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        SwitchListTile.adaptive(
-          contentPadding: EdgeInsets.zero,
-          value: _monthly,
-          onChanged: (bool v) => setState(() => _monthly = v),
-          title: Text(l.goalMonthlySave, style: t.bodyMedium),
-          subtitle: Text(summary,
-              style: t.bodySmall?.copyWith(
-                  color: _monthly && amount == null ? c.warning : c.textMuted)),
+        // Its own transparent Material: the sheet's colored box would hide
+        // the tile's ink.
+        Material(
+          type: MaterialType.transparency,
+          child: SwitchListTile.adaptive(
+            contentPadding: EdgeInsets.zero,
+            value: _monthly,
+            onChanged: (bool v) => setState(() => _monthly = v),
+            title: Text(l.goalMonthlySave, style: t.bodyMedium),
+            subtitle: Text(summary,
+                style: t.bodySmall?.copyWith(
+                    color:
+                        _monthly && amount == null ? c.warning : c.textMuted)),
+          ),
         ),
         if (_monthly) ...<Widget>[
           const SizedBox(height: DsSpacing.sm),

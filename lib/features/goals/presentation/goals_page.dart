@@ -11,6 +11,7 @@ import 'package:smartbudget/design_system/components/ds_badge.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/components/ds_skeleton.dart';
 import 'package:smartbudget/design_system/components/ds_states.dart';
+import 'package:smartbudget/design_system/icons/sb_icons.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
 import 'package:smartbudget/design_system/components/latin_digits_formatter.dart';
 import 'package:smartbudget/design_system/tokens/ds_breakpoints.dart';
@@ -396,7 +397,7 @@ class _MonthlySaveDueCard extends ConsumerWidget {
           children: <Widget>[
             Row(
               children: <Widget>[
-                Icon(Icons.savings_outlined, size: 20, color: c.saving),
+                Icon(SbIcons.moneyBox, size: 20, color: c.saving),
                 const SizedBox(width: DsSpacing.sm),
                 Expanded(
                     child: Text(l.goalSavingDueTitle, style: t.titleMedium)),
