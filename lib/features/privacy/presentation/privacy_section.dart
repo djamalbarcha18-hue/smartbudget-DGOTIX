@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/core/errors/error_reporter.dart';
 import 'package:smartbudget/core/stats/app_stats.dart';
-import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/features/privacy/application/privacy_controller.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
