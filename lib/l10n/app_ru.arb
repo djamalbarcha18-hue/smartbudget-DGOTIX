@@ -2370,5 +2370,22 @@
   "alertTitleGoalHalf": "Половина пути",
   "alertGoalHalf": "Вы накопили половину цели «{subject}». Так держать.",
   "alertTitleGoalReached": "Цель достигнута",
-  "alertGoalReached": "Вы достигли цели «{subject}». Отлично."
+  "alertGoalReached": "Вы достигли цели «{subject}». Отлично.",
+  "dashTabPerformance": "Динамика",
+  "perfPeriodMonth": "Этот месяц",
+  "perfPeriod30": "Последние 30 дней",
+  "perfPeriod3m": "Последние 3 месяца",
+  "perfPeriod12m": "Последние 12 месяцев",
+  "perfVsPrevious": "к прошлому периоду",
+  "perfNet": "Итог",
+  "perfForecast": "В таком темпе месяц закончится на {amount}",
+  "perfExpenseSplit": "Куда ушли деньги",
+  "perfIncomeSplit": "Откуда пришли деньги",
+  "perfHeatmapTitle": "Ваши траты по дням",
+  "perfHeatmapHint": "Чем насыщеннее цвет, тем больше трат. Нажмите на день, чтобы увидеть операции.",
+  "perfLess": "Меньше",
+  "perfMore": "Больше",
+  "perfFullReport": "Полный отчёт",
+  "perfEnlarge": "Увеличить",
+  "perfNoSpendDay": "В этот день операций нет."
 }

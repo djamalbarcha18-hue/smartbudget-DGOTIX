@@ -2569,5 +2569,22 @@
   "alertTitleGoalHalf": "منتصف الطريق",
   "alertGoalHalf": "ادّخرت نصف هدف «{subject}». واصل.",
   "alertTitleGoalReached": "حققت هدفك",
-  "alertGoalReached": "اكتمل هدف «{subject}». أحسنت."
+  "alertGoalReached": "اكتمل هدف «{subject}». أحسنت.",
+  "dashTabPerformance": "الأداء",
+  "perfPeriodMonth": "هذا الشهر",
+  "perfPeriod30": "آخر 30 يوماً",
+  "perfPeriod3m": "آخر 3 أشهر",
+  "perfPeriod12m": "آخر 12 شهراً",
+  "perfVsPrevious": "عن الفترة السابقة",
+  "perfNet": "الصافي",
+  "perfForecast": "بهذه الوتيرة ستنهي الشهر بـ {amount}",
+  "perfExpenseSplit": "توزيع المصروفات",
+  "perfIncomeSplit": "توزيع المداخيل",
+  "perfHeatmapTitle": "خريطة إنفاقك اليومية",
+  "perfHeatmapHint": "كلما اشتدّ اللون زاد الإنفاق. اضغط على يوم لترى معاملاته.",
+  "perfLess": "أقل",
+  "perfMore": "أكثر",
+  "perfFullReport": "التقرير الكامل",
+  "perfEnlarge": "تكبير",
+  "perfNoSpendDay": "لا معاملات في هذا اليوم."
 }

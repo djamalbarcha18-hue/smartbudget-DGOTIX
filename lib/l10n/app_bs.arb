@@ -2370,5 +2370,22 @@
   "alertTitleGoalHalf": "Pola puta",
   "alertGoalHalf": "Uštedjeli ste pola cilja „{subject}“. Samo naprijed.",
   "alertTitleGoalReached": "Cilj ostvaren",
-  "alertGoalReached": "Ostvarili ste „{subject}“. Bravo."
+  "alertGoalReached": "Ostvarili ste „{subject}“. Bravo.",
+  "dashTabPerformance": "Učinak",
+  "perfPeriodMonth": "Ovaj mjesec",
+  "perfPeriod30": "Zadnjih 30 dana",
+  "perfPeriod3m": "Zadnja 3 mjeseca",
+  "perfPeriod12m": "Zadnjih 12 mjeseci",
+  "perfVsPrevious": "u odnosu na prethodni period",
+  "perfNet": "Neto",
+  "perfForecast": "Ovim tempom završit ćete mjesec sa {amount}",
+  "perfExpenseSplit": "Gdje je otišao vaš novac",
+  "perfIncomeSplit": "Odakle je došao vaš novac",
+  "perfHeatmapTitle": "Vaša dnevna potrošnja",
+  "perfHeatmapHint": "Što je boja tamnija, to je potrošnja veća. Dodirnite dan da vidite transakcije.",
+  "perfLess": "Manje",
+  "perfMore": "Više",
+  "perfFullReport": "Puni izvještaj",
+  "perfEnlarge": "Uvećaj",
+  "perfNoSpendDay": "Nema transakcija tog dana."
 }

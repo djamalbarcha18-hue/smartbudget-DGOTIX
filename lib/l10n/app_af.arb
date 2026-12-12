@@ -2370,5 +2370,22 @@
   "alertTitleGoalHalf": "Halfpad",
   "alertGoalHalf": "Jy het die helfte van “{subject}” gespaar. Hou so aan.",
   "alertTitleGoalReached": "Doel bereik",
-  "alertGoalReached": "Jy het “{subject}” bereik. Mooi so."
+  "alertGoalReached": "Jy het “{subject}” bereik. Mooi so.",
+  "dashTabPerformance": "Prestasie",
+  "perfPeriodMonth": "Hierdie maand",
+  "perfPeriod30": "Laaste 30 dae",
+  "perfPeriod3m": "Laaste 3 maande",
+  "perfPeriod12m": "Laaste 12 maande",
+  "perfVsPrevious": "teenoor vorige tydperk",
+  "perfNet": "Netto",
+  "perfForecast": "Teen hierdie tempo eindig jy die maand op {amount}",
+  "perfExpenseSplit": "Waarheen jou geld gegaan het",
+  "perfIncomeSplit": "Waarvandaan jou geld gekom het",
+  "perfHeatmapTitle": "Jou daaglikse besteding",
+  "perfHeatmapHint": "Hoe dieper die kleur, hoe meer het jy bestee. Tik op 'n dag vir sy transaksies.",
+  "perfLess": "Minder",
+  "perfMore": "Meer",
+  "perfFullReport": "Volledige verslag",
+  "perfEnlarge": "Vergroot",
+  "perfNoSpendDay": "Geen transaksies op hierdie dag nie."
 }

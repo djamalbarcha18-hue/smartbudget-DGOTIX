@@ -2370,5 +2370,22 @@
   "alertTitleGoalHalf": "Setengah jalan",
   "alertGoalHalf": "Anda sudah menabung setengah dari “{subject}”. Lanjutkan.",
   "alertTitleGoalReached": "Target tercapai",
-  "alertGoalReached": "Anda mencapai “{subject}”. Hebat."
+  "alertGoalReached": "Anda mencapai “{subject}”. Hebat.",
+  "dashTabPerformance": "Performa",
+  "perfPeriodMonth": "Bulan ini",
+  "perfPeriod30": "30 hari terakhir",
+  "perfPeriod3m": "3 bulan terakhir",
+  "perfPeriod12m": "12 bulan terakhir",
+  "perfVsPrevious": "vs. periode sebelumnya",
+  "perfNet": "Bersih",
+  "perfForecast": "Dengan laju ini Anda akan menutup bulan di {amount}",
+  "perfExpenseSplit": "Ke mana uang Anda pergi",
+  "perfIncomeSplit": "Dari mana uang Anda datang",
+  "perfHeatmapTitle": "Pengeluaran harian Anda",
+  "perfHeatmapHint": "Makin pekat warnanya, makin besar pengeluaran. Ketuk satu hari untuk melihat transaksinya.",
+  "perfLess": "Sedikit",
+  "perfMore": "Banyak",
+  "perfFullReport": "Laporan lengkap",
+  "perfEnlarge": "Perbesar",
+  "perfNoSpendDay": "Tidak ada transaksi pada hari ini."
 }

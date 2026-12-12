@@ -2370,5 +2370,22 @@
   "alertTitleGoalHalf": "À mi-chemin",
   "alertGoalHalf": "Vous avez épargné la moitié de « {subject} ». Continuez.",
   "alertTitleGoalReached": "Objectif atteint",
-  "alertGoalReached": "Vous avez atteint « {subject} ». Bravo."
+  "alertGoalReached": "Vous avez atteint « {subject} ». Bravo.",
+  "dashTabPerformance": "Performance",
+  "perfPeriodMonth": "Ce mois-ci",
+  "perfPeriod30": "30 derniers jours",
+  "perfPeriod3m": "3 derniers mois",
+  "perfPeriod12m": "12 derniers mois",
+  "perfVsPrevious": "vs période précédente",
+  "perfNet": "Net",
+  "perfForecast": "À ce rythme, vous finirez le mois à {amount}",
+  "perfExpenseSplit": "Où est allé votre argent",
+  "perfIncomeSplit": "D'où vient votre argent",
+  "perfHeatmapTitle": "Vos dépenses jour par jour",
+  "perfHeatmapHint": "Plus la couleur est foncée, plus vous avez dépensé. Touchez un jour pour voir ses opérations.",
+  "perfLess": "Moins",
+  "perfMore": "Plus",
+  "perfFullReport": "Rapport complet",
+  "perfEnlarge": "Agrandir",
+  "perfNoSpendDay": "Aucune opération ce jour-là."
 }

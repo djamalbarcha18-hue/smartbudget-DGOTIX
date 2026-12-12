@@ -2370,5 +2370,22 @@
   "alertTitleGoalHalf": "절반 달성",
   "alertGoalHalf": "‘{subject}’의 절반을 모았어요. 계속하세요.",
   "alertTitleGoalReached": "목표 달성",
-  "alertGoalReached": "‘{subject}’을(를) 달성했어요. 잘했어요."
+  "alertGoalReached": "‘{subject}’을(를) 달성했어요. 잘했어요.",
+  "dashTabPerformance": "성과",
+  "perfPeriodMonth": "이번 달",
+  "perfPeriod30": "최근 30일",
+  "perfPeriod3m": "최근 3개월",
+  "perfPeriod12m": "최근 12개월",
+  "perfVsPrevious": "이전 기간 대비",
+  "perfNet": "순액",
+  "perfForecast": "이 속도라면 이번 달은 {amount}로 끝나요",
+  "perfExpenseSplit": "돈이 나간 곳",
+  "perfIncomeSplit": "돈이 들어온 곳",
+  "perfHeatmapTitle": "일별 지출",
+  "perfHeatmapHint": "색이 진할수록 많이 쓴 날이에요. 날짜를 누르면 내역을 볼 수 있어요.",
+  "perfLess": "적음",
+  "perfMore": "많음",
+  "perfFullReport": "전체 보고서",
+  "perfEnlarge": "확대",
+  "perfNoSpendDay": "이날은 내역이 없어요."
 }

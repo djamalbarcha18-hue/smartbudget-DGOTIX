@@ -2370,5 +2370,22 @@
   "alertTitleGoalHalf": "Nusu ya njia",
   "alertGoalHalf": "Umeweka akiba nusu ya “{subject}”. Endelea.",
   "alertTitleGoalReached": "Lengo limefikiwa",
-  "alertGoalReached": "Umefikia “{subject}”. Hongera."
+  "alertGoalReached": "Umefikia “{subject}”. Hongera.",
+  "dashTabPerformance": "Utendaji",
+  "perfPeriodMonth": "Mwezi huu",
+  "perfPeriod30": "Siku 30 zilizopita",
+  "perfPeriod3m": "Miezi 3 iliyopita",
+  "perfPeriod12m": "Miezi 12 iliyopita",
+  "perfVsPrevious": "ikilinganishwa na kipindi kilichopita",
+  "perfNet": "Halisi",
+  "perfForecast": "Kwa kasi hii utamaliza mwezi kwa {amount}",
+  "perfExpenseSplit": "Pesa zako zilikwenda wapi",
+  "perfIncomeSplit": "Pesa zako zilitoka wapi",
+  "perfHeatmapTitle": "Matumizi yako ya kila siku",
+  "perfHeatmapHint": "Rangi ikizidi kuwa nzito, matumizi ni makubwa. Gusa siku kuona miamala yake.",
+  "perfLess": "Kidogo",
+  "perfMore": "Zaidi",
+  "perfFullReport": "Ripoti kamili",
+  "perfEnlarge": "Kuza",
+  "perfNoSpendDay": "Hakuna miamala siku hii."
 }

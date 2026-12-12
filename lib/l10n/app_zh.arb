@@ -2370,5 +2370,22 @@
   "alertTitleGoalHalf": "已完成一半",
   "alertGoalHalf": "你已存够“{subject}”的一半。继续加油。",
   "alertTitleGoalReached": "目标达成",
-  "alertGoalReached": "你已达成“{subject}”。干得好。"
+  "alertGoalReached": "你已达成“{subject}”。干得好。",
+  "dashTabPerformance": "表现",
+  "perfPeriodMonth": "本月",
+  "perfPeriod30": "最近 30 天",
+  "perfPeriod3m": "最近 3 个月",
+  "perfPeriod12m": "最近 12 个月",
+  "perfVsPrevious": "较上期",
+  "perfNet": "净额",
+  "perfForecast": "按此速度，本月将以 {amount} 结束",
+  "perfExpenseSplit": "钱花在了哪里",
+  "perfIncomeSplit": "钱从哪里来",
+  "perfHeatmapTitle": "每日支出",
+  "perfHeatmapHint": "颜色越深，支出越多。点按某天查看当天记录。",
+  "perfLess": "少",
+  "perfMore": "多",
+  "perfFullReport": "完整报告",
+  "perfEnlarge": "放大",
+  "perfNoSpendDay": "这一天没有记录。"
 }

@@ -2370,5 +2370,22 @@
   "alertTitleGoalHalf": "半分達成",
   "alertGoalHalf": "「{subject}」の半分を貯めました。この調子で。",
   "alertTitleGoalReached": "目標達成",
-  "alertGoalReached": "「{subject}」を達成しました。お見事です。"
+  "alertGoalReached": "「{subject}」を達成しました。お見事です。",
+  "dashTabPerformance": "パフォーマンス",
+  "perfPeriodMonth": "今月",
+  "perfPeriod30": "過去30日",
+  "perfPeriod3m": "過去3か月",
+  "perfPeriod12m": "過去12か月",
+  "perfVsPrevious": "前期間比",
+  "perfNet": "収支",
+  "perfForecast": "このペースだと今月は {amount} で終わります",
+  "perfExpenseSplit": "お金の使い道",
+  "perfIncomeSplit": "お金の入り先",
+  "perfHeatmapTitle": "毎日の支出",
+  "perfHeatmapHint": "色が濃いほど支出が多い日です。日付をタップすると明細を表示します。",
+  "perfLess": "少",
+  "perfMore": "多",
+  "perfFullReport": "詳細レポート",
+  "perfEnlarge": "拡大",
+  "perfNoSpendDay": "この日の取引はありません。"
 }
