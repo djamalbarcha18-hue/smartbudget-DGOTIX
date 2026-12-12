@@ -203,7 +203,7 @@ abstract final class GuideContent {
     ),
     GuideTopic(
       route: '/assistant',
-      title: 'SmartBudget AI assistant',
+      title: 'DGOTIX AI assistant',
       summary: 'Ask questions about your finances in plain language.',
       steps: <String>[
         'Type a question or tap a suggestion; the assistant answers using a '
@@ -375,7 +375,7 @@ abstract final class GuideContent {
     ),
     GuideTopic(
       route: '/assistant',
-      title: 'مساعد SmartBudget AI',
+      title: 'مساعد DGOTIX AI',
       summary: 'اسأل عن أموالك بلغة بسيطة.',
       steps: <String>[
         'اكتب سؤالك أو اضغط اقتراحاً؛ يجيب المساعد اعتماداً على ملخّص موجز '
@@ -586,7 +586,7 @@ abstract final class GuideContent {
     ),
     GuideTopic(
       route: '/assistant',
-      title: 'Assistant SmartBudget AI',
+      title: 'Assistant DGOTIX AI',
       summary: 'Posez vos questions sur vos finances en langage courant.',
       steps: <String>[
         'Tapez une question ou touchez une suggestion ; l\'assistant répond à '
@@ -790,7 +790,7 @@ abstract final class GuideContent {
     ),
     GuideTopic(
       route: '/assistant',
-      title: 'Asisten SmartBudget AI',
+      title: 'Asisten DGOTIX AI',
       summary: 'Tanyakan tentang keuangan Anda dengan bahasa sehari-hari.',
       steps: <String>[
         'Ketik pertanyaan atau ketuk saran; asisten menjawab memakai ringkasan '
@@ -988,7 +988,7 @@ abstract final class GuideContent {
     ),
     GuideTopic(
       route: '/assistant',
-      title: 'Asistente SmartBudget AI',
+      title: 'Asistente DGOTIX AI',
       summary: 'Pregunta por tus finanzas con tus propias palabras.',
       steps: <String>[
         'Escribe una pregunta o toca una sugerencia; el asistente responde '
@@ -1185,7 +1185,7 @@ abstract final class GuideContent {
     ),
     GuideTopic(
       route: '/assistant',
-      title: 'SmartBudget AI asistanı',
+      title: 'DGOTIX AI asistanı',
       summary: 'Finansların hakkında sade bir dille soru sor.',
       steps: <String>[
         'Bir soru yaz veya bir öneriye dokun; asistan rakamlarının kısa bir '
@@ -1398,7 +1398,7 @@ abstract final class GuideContent {
     ),
     GuideTopic(
       route: '/assistant',
-      title: 'Pembantu SmartBudget AI',
+      title: 'Pembantu DGOTIX AI',
       summary: 'Tanya soalan tentang kewangan anda dalam bahasa mudah.',
       steps: <String>[
         'Taip soalan atau ketik cadangan; pembantu menjawab menggunakan '
@@ -1595,7 +1595,7 @@ abstract final class GuideContent {
     ),
     GuideTopic(
       route: '/assistant',
-      title: 'SmartBudget AI اسسٹنٹ',
+      title: 'DGOTIX AI اسسٹنٹ',
       summary: 'اپنے مالی معاملات کے بارے میں آسان زبان میں سوال پوچھیں۔',
       steps: <String>[
         'سوال لکھیں یا کسی تجویز پر ٹیپ کریں؛ اسسٹنٹ آپ کے اعداد کے مختصر '
@@ -1808,7 +1808,7 @@ abstract final class GuideContent {
     ),
     GuideTopic(
       route: '/assistant',
-      title: 'KI-Assistent SmartBudget AI',
+      title: 'KI-Assistent DGOTIX AI',
       summary: 'Stell Fragen zu deinen Finanzen in einfachen Worten.',
       steps: <String>[
         'Tippe eine Frage ein oder wähle einen Vorschlag; der Assistent '
@@ -2015,7 +2015,7 @@ abstract final class GuideContent {
     ),
     GuideTopic(
       route: '/assistant',
-      title: 'Assistente SmartBudget AI',
+      title: 'Assistente DGOTIX AI',
       summary: 'Faça perguntas sobre suas finanças em linguagem simples.',
       steps: <String>[
         'Digite uma pergunta ou toque numa sugestão; o assistente responde com'
@@ -2221,7 +2221,7 @@ abstract final class GuideContent {
     ),
     GuideTopic(
       route: '/assistant',
-      title: 'Assistente SmartBudget AI',
+      title: 'Assistente DGOTIX AI',
       summary: 'Fai domande sulle tue finanze con parole semplici.',
       steps: <String>[
         'Scrivi una domanda o tocca un suggerimento; l\'assistente risponde in'
@@ -2425,7 +2425,7 @@ abstract final class GuideContent {
     ),
     GuideTopic(
       route: '/assistant',
-      title: 'AI-assistent SmartBudget AI',
+      title: 'AI-assistent DGOTIX AI',
       summary: 'Stel vragen over je financiën in gewone taal.',
       steps: <String>[
         'Typ een vraag of tik op een suggestie; de assistent antwoordt op basis'
@@ -2622,7 +2622,7 @@ abstract final class GuideContent {
     ),
     GuideTopic(
       route: '/assistant',
-      title: 'SmartBudget AI asistent',
+      title: 'DGOTIX AI asistent',
       summary: 'Postavljaj pitanja o svojim finansijama običnim jezikom.',
       steps: <String>[
         'Upiši pitanje ili dodirni prijedlog; asistent odgovara na osnovu '
@@ -2825,7 +2825,7 @@ abstract final class GuideContent {
     ),
     GuideTopic(
       route: '/assistant',
-      title: 'Asistenti SmartBudget AI',
+      title: 'Asistenti DGOTIX AI',
       summary: 'Bëj pyetje për financat e tua me fjalë të thjeshta.',
       steps: <String>[
         'Shkruaj një pyetje ose prek një sugjerim; asistenti përgjigjet bazuar'
@@ -3027,7 +3027,7 @@ abstract final class GuideContent {
     ),
     GuideTopic(
       route: '/assistant',
-      title: 'Ассистент SmartBudget AI',
+      title: 'Ассистент DGOTIX AI',
       summary: 'Задавайте вопросы о своих финансах простыми словами.',
       steps: <String>[
         'Напишите вопрос или нажмите на подсказку; ассистент отвечает по '
@@ -3230,7 +3230,7 @@ abstract final class GuideContent {
     ),
     GuideTopic(
       route: '/assistant',
-      title: 'Msaidizi wa SmartBudget AI',
+      title: 'Msaidizi wa DGOTIX AI',
       summary: 'Uliza maswali kuhusu fedha zako kwa lugha rahisi.',
       steps: <String>[
         'Andika swali au gusa pendekezo; msaidizi anajibu kwa kutumia '
@@ -3426,7 +3426,7 @@ abstract final class GuideContent {
     ),
     GuideTopic(
       route: '/assistant',
-      title: 'Mataimakin SmartBudget AI',
+      title: 'Mataimakin DGOTIX AI',
       summary: 'Yi tambayoyi game da kuɗinka cikin sauƙaƙan harshe.',
       steps: <String>[
         'Rubuta tambaya ko taɓa shawara; mataimakin yana amsawa ta amfani da '
@@ -3630,7 +3630,7 @@ abstract final class GuideContent {
     ),
     GuideTopic(
       route: '/assistant',
-      title: 'KI-assistent SmartBudget AI',
+      title: 'KI-assistent DGOTIX AI',
       summary: 'Vra vrae oor jou finansies in gewone taal.',
       steps: <String>[
         'Tik \'n vraag of tik op \'n voorstel; die assistent antwoord met '
@@ -3822,7 +3822,7 @@ abstract final class GuideContent {
     ),
     GuideTopic(
       route: '/assistant',
-      title: 'دستیار SmartBudget AI',
+      title: 'دستیار DGOTIX AI',
       summary: 'درباره وضعیت مالی خود به زبان ساده بپرسید.',
       steps: <String>[
         'پرسشی بنویسید یا روی پیشنهادی بزنید؛ دستیار با خلاصه‌ای کوتاه از '
@@ -4005,7 +4005,7 @@ abstract final class GuideContent {
     ),
     GuideTopic(
       route: '/assistant',
-      title: 'SmartBudget AI सहायक',
+      title: 'DGOTIX AI सहायक',
       summary: 'अपने पैसों के बारे में सीधी भाषा में सवाल पूछें।',
       steps: <String>[
         'सवाल लिखें या किसी सुझाव पर टैप करें; सहायक आपके अंकों के छोटे सारांश'
@@ -4178,7 +4178,7 @@ abstract final class GuideContent {
     ),
     GuideTopic(
       route: '/assistant',
-      title: 'SmartBudget AI 助手',
+      title: 'DGOTIX AI 助手',
       summary: '用日常语言询问关于你的钱的问题。',
       steps: <String>[
         '输入问题或点击一个建议；助手会根据你数字的简短摘要来回答。',
@@ -4366,7 +4366,7 @@ abstract final class GuideContent {
     ),
     GuideTopic(
       route: '/assistant',
-      title: 'SmartBudget AI アシスタント',
+      title: 'DGOTIX AI アシスタント',
       summary: 'お金について、ふだんの言葉で質問できます。',
       steps: <String>[
         '質問を入力するか提案をタップすると、アシスタントがあなたの数'
@@ -4565,7 +4565,7 @@ abstract final class GuideContent {
     ),
     GuideTopic(
       route: '/assistant',
-      title: 'SmartBudget AI 도우미',
+      title: 'DGOTIX AI 도우미',
       summary: '돈에 대해 평소 말투로 질문하세요.',
       steps: <String>[
         '질문을 입력하거나 추천 질문을 누르면, 도우미가 숫자의'

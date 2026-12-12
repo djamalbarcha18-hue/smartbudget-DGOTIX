@@ -5,7 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:smartbudget/features/markets/presentation/market_attribution.dart';
 
-/// Provider names stay out of the app's own text; only the credits whose
+/// Provider names stay out of the app's own text (the assistant is DGOTIX
+/// AI); only the credits whose
 /// free terms require them remain (small linked lines), plus the AI consent
 /// and legal pages, where naming the AI provider is a disclosure.
 void main() {
@@ -36,7 +37,7 @@ void main() {
     });
   });
 
-  test('UI strings: no data-provider hosts, the assistant is SmartBudget AI',
+  test('UI strings: no data-provider hosts, the assistant is DGOTIX AI',
       () {
     const List<String> hidden = <String>[
       'open.er-api.com',
@@ -44,7 +45,6 @@ void main() {
       'gold-api.com',
       'dolarapi',
       'squarealgerie',
-      'DGOTIX AI',
     ];
     // Naming the AI provider stays where it is a disclosure: the consent.
     bool disclosure(String key) => key.startsWith('aiConsent');
@@ -64,7 +64,7 @@ void main() {
               reason: '${f.path} $key names a data provider');
         }
       });
-      expect(arb['brandAi'], 'SmartBudget AI', reason: f.path);
+      expect(arb['brandAi'], 'DGOTIX AI', reason: f.path);
     }
   });
 }
