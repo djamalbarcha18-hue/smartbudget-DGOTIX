@@ -5,6 +5,7 @@ copy of the app with the features that are not launched yet turned on:
 
 - SmartTrip (`SMART_TRIP=true`)
 - DGOTIX Digital Store (`DIGITAL_STORE=true`)
+- The hidden Pro themes picker (`PRO_THEMES=true`)
 
 Address: https://smartbudget.dgotix.com/preview-b9x1q2ohwq/
 

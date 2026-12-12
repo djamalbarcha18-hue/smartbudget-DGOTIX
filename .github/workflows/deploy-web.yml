@@ -94,7 +94,7 @@ jobs:
 
           # Hidden owner preview (docs/PREVIEW.md): the same app with the
           # features that are not launched yet (SmartTrip, DGOTIX Digital
-          # Store), at an unlisted address: /preview-b9x1q2ohwq/. Nothing links
+          # Store, the hidden Pro themes), at an unlisted address: /preview-b9x1q2ohwq/. Nothing links
           # to it, search engines are told not to index it, and it has no
           # offline copy of its own (its service worker would clear the main
           # site's). Built first and set aside, since both builds use build/web.
@@ -102,6 +102,7 @@ jobs:
           PREVIEW_ID="${BUILD_ID}-preview"
           flutter build web --release --no-web-resources-cdn --base-href / $DEFINES \
             --dart-define=SMART_TRIP=true --dart-define=DIGITAL_STORE=true \
+            --dart-define=PRO_THEMES=true \
             --dart-define=BUILD_ID=$PREVIEW_ID
           tool/finish_web_build.sh "$PREVIEW_ID"
           rm build/web/sw.js
