@@ -2366,5 +2366,9 @@
   "alertZakatHawl": "Vaša zekatska godina (hevl) ističe {date}. Provjerite zekat.",
   "alertZakatHawlDue": "Vaša zekatska godina je navršena. Zekat za dati: {amount}.",
   "alertZakatHawlDone": "Vaša zekatska godina je navršena. Provjerite zekat.",
-  "dashFocusHide": "Sakrij"
+  "dashFocusHide": "Sakrij",
+  "alertTitleGoalHalf": "Pola puta",
+  "alertGoalHalf": "Uštedjeli ste pola cilja „{subject}“. Samo naprijed.",
+  "alertTitleGoalReached": "Cilj ostvaren",
+  "alertGoalReached": "Ostvarili ste „{subject}“. Bravo."
 }

@@ -2366,5 +2366,9 @@
   "alertZakatHawl": "ザカートの年（ハウル）は {date} に終わります。ザカートを確認しましょう。",
   "alertZakatHawlDue": "ザカートの年が満了しました。支払うザカート：{amount}。",
   "alertZakatHawlDone": "ザカートの年が満了しました。ザカートを確認しましょう。",
-  "dashFocusHide": "非表示"
+  "dashFocusHide": "非表示",
+  "alertTitleGoalHalf": "半分達成",
+  "alertGoalHalf": "「{subject}」の半分を貯めました。この調子で。",
+  "alertTitleGoalReached": "目標達成",
+  "alertGoalReached": "「{subject}」を達成しました。お見事です。"
 }

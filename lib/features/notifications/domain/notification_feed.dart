@@ -64,6 +64,9 @@ abstract final class NotificationFeed {
       case AlertKind.debtDue:
       case AlertKind.zakatHawl:
         return '${a.kind.name}:${a.focusKey}@${_dayKey(a.date ?? now)}';
+      case AlertKind.goalMilestone:
+        // Once per goal and milestone.
+        return 'goalMilestone:${a.focusKey}';
       case AlertKind.debtOverdue:
         // Again each month while it stays unpaid.
         return 'debtOverdue:${a.focusKey}@${periodKey(now)}';

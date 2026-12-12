@@ -2366,5 +2366,9 @@
   "alertZakatHawl": "Zekât yılın (havl) {date} tarihinde bitiyor. Zekâtını gözden geçir.",
   "alertZakatHawlDue": "Zekât yılın tamamlandı. Ödenecek zekât: {amount}.",
   "alertZakatHawlDone": "Zekât yılın tamamlandı. Zekâtını gözden geçir.",
-  "dashFocusHide": "Gizle"
+  "dashFocusHide": "Gizle",
+  "alertTitleGoalHalf": "Yarı yoldasın",
+  "alertGoalHalf": "“{subject}” hedefinin yarısını biriktirdin. Devam et.",
+  "alertTitleGoalReached": "Hedefe ulaşıldı",
+  "alertGoalReached": "“{subject}” hedefine ulaştın. Tebrikler."
 }

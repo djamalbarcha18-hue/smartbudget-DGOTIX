@@ -479,6 +479,11 @@ class _SmartFocus extends ConsumerWidget {
       ])
         for (final FeedItem f in ref.watch(notificationsProvider))
           if (f.alert.severity == level && !hidden.contains(f.id)) f,
+      // Then good news worth seeing (a goal half way or reached), never
+      // routine information.
+      for (final FeedItem f in ref.watch(notificationsProvider))
+        if (f.alert.kind == AlertKind.goalMilestone && !hidden.contains(f.id))
+          f,
     ];
     if (feed.isEmpty) return const SizedBox.shrink();
     final AppLocalizations l = AppLocalizations.of(context);

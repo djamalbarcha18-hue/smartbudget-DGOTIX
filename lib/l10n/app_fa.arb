@@ -2366,5 +2366,9 @@
   "alertZakatHawl": "سال زکات شما (حول) در {date} تمام می‌شود. زکات خود را بررسی کنید.",
   "alertZakatHawlDue": "سال زکات شما کامل شد. زکات واجب: {amount}.",
   "alertZakatHawlDone": "سال زکات شما کامل شد. زکات خود را بررسی کنید.",
-  "dashFocusHide": "پنهان کردن"
+  "dashFocusHide": "پنهان کردن",
+  "alertTitleGoalHalf": "نیمهٔ راه",
+  "alertGoalHalf": "نیمی از «{subject}» را پس‌انداز کرده‌اید. ادامه دهید.",
+  "alertTitleGoalReached": "هدف محقق شد",
+  "alertGoalReached": "به «{subject}» رسیدید. آفرین."
 }

@@ -2366,5 +2366,9 @@
   "alertZakatHawl": "Je zakatjaar (hawl) eindigt op {date}. Bekijk je zakat.",
   "alertZakatHawlDue": "Je zakatjaar is voltooid. Verschuldigde zakat: {amount}.",
   "alertZakatHawlDone": "Je zakatjaar is voltooid. Bekijk je zakat.",
-  "dashFocusHide": "Verbergen"
+  "dashFocusHide": "Verbergen",
+  "alertTitleGoalHalf": "Halverwege",
+  "alertGoalHalf": "Je hebt de helft van ‘{subject}’ gespaard. Ga zo door.",
+  "alertTitleGoalReached": "Doel bereikt",
+  "alertGoalReached": "Je hebt ‘{subject}’ bereikt. Goed gedaan."
 }

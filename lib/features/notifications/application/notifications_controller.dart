@@ -4,6 +4,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
+import 'package:smartbudget/features/goals/application/goal_milestones.dart';
+import 'package:smartbudget/features/goals/domain/goal_milestones.dart';
 import 'package:smartbudget/core/settings/islamic_features.dart';
 import 'package:smartbudget/features/debts/application/debts_controller.dart';
 import 'package:smartbudget/features/debts/domain/debt.dart';
@@ -114,6 +116,10 @@ final notificationsProvider = Provider<List<FeedItem>>((ref) {
     planning: <AppAlert>[
       // Goals whose monthly saving day has come (free, like goals).
       ...NotificationFeed.goalSavings(goals, now),
+      // Half way to a goal, or a goal reached: good news for two weeks.
+      ...GoalMilestones.alerts(goals,
+          ref.watch(goalMilestonesProvider) ?? const <String, Map<int, DateTime>>{},
+          now),
       ...SeasonAlerts.build(
           ref.watch(seasonPlansProvider).valueOrNull ?? const <SeasonPlan>[],
           now),

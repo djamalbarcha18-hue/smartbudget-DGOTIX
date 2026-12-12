@@ -2366,5 +2366,9 @@
   "alertZakatHawl": "Ваш год закята (хауль) заканчивается {date}. Проверьте закят.",
   "alertZakatHawlDue": "Ваш год закята завершён. Закят к уплате: {amount}.",
   "alertZakatHawlDone": "Ваш год закята завершён. Проверьте закят.",
-  "dashFocusHide": "Скрыть"
+  "dashFocusHide": "Скрыть",
+  "alertTitleGoalHalf": "Половина пути",
+  "alertGoalHalf": "Вы накопили половину цели «{subject}». Так держать.",
+  "alertTitleGoalReached": "Цель достигнута",
+  "alertGoalReached": "Вы достигли цели «{subject}». Отлично."
 }

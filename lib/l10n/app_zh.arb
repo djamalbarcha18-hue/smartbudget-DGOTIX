@@ -2366,5 +2366,9 @@
   "alertZakatHawl": "你的天课年将于 {date} 结束。请查看你的天课。",
   "alertZakatHawlDue": "你的天课年已满。应付天课：{amount}。",
   "alertZakatHawlDone": "你的天课年已满。请查看你的天课。",
-  "dashFocusHide": "隐藏"
+  "dashFocusHide": "隐藏",
+  "alertTitleGoalHalf": "已完成一半",
+  "alertGoalHalf": "你已存够“{subject}”的一半。继续加油。",
+  "alertTitleGoalReached": "目标达成",
+  "alertGoalReached": "你已达成“{subject}”。干得好。"
 }

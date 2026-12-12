@@ -2565,5 +2565,9 @@
   "alertZakatHawl": "ينتهي حول زكاتك في {date}. راجع زكاتك.",
   "alertZakatHawlDue": "اكتمل حول زكاتك. الزكاة المستحقة: {amount}.",
   "alertZakatHawlDone": "اكتمل حول زكاتك. راجع حساب زكاتك.",
-  "dashFocusHide": "إخفاء"
+  "dashFocusHide": "إخفاء",
+  "alertTitleGoalHalf": "منتصف الطريق",
+  "alertGoalHalf": "ادّخرت نصف هدف «{subject}». واصل.",
+  "alertTitleGoalReached": "حققت هدفك",
+  "alertGoalReached": "اكتمل هدف «{subject}». أحسنت."
 }
