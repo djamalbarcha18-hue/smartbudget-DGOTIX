@@ -23,6 +23,8 @@ import 'package:smartbudget/features/billing/application/feature_gate_provider.d
 import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
 import 'package:smartbudget/features/dashboard/presentation/dashboard_page.dart';
 import 'package:smartbudget/features/dashboard/presentation/income_expense_card.dart';
+import 'package:smartbudget/features/reports/application/reports_controller.dart';
+import 'package:smartbudget/features/reports/domain/report_period.dart';
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
 import 'package:smartbudget/features/transactions/domain/finance_calculator.dart';
 import 'package:smartbudget/features/transactions/domain/transaction.dart';
@@ -276,6 +278,13 @@ class PerformanceTab extends ConsumerWidget {
                       ?.copyWith(fontWeight: FontWeight.w700)),
             ),
             const _PeriodPicker(),
+            // The PDF is made on the reports page (its rules per report
+            // type, its plan limits): this opens it on the matching report.
+            IconButton(
+              tooltip: l.reportExportPdf,
+              icon: Icon(Icons.picture_as_pdf_outlined, color: c.textMuted),
+              onPressed: () => _openReport(context, ref),
+            ),
           ],
         ),
         const SizedBox(height: DsSpacing.md),
@@ -336,6 +345,23 @@ class PerformanceTab extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// Opens the reports page on the report that matches the period: this month
+/// and rolling or custom spans the monthly report, three months the
+/// quarterly, twelve the yearly. A plan without full reports gets the
+/// monthly one there anyway (the reports page applies its own limits).
+void _openReport(BuildContext context, WidgetRef ref) {
+  final DateTime now = AppClock.now();
+  final ReportPeriod rp = switch (ref.read(perfPeriodProvider)) {
+    PerfPeriod.months3 => ReportPeriod.quarterly,
+    PerfPeriod.months12 => ReportPeriod.yearly,
+    _ => ReportPeriod.monthly,
+  };
+  ref.read(selectedReportPeriodProvider.notifier).state = rp;
+  ref.read(selectedReportSubProvider.notifier).state =
+      rp == ReportPeriod.monthly ? now.month : ReportPeriods.defaultSub(rp, now);
+  context.go('/reports');
 }
 
 String _metricLabel(AppLocalizations l, PerfMetric m) => switch (m) {
