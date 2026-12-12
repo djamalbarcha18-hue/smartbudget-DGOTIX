@@ -2278,7 +2278,7 @@
   "cryptoFieldPaid": "支払総額 ({currency})",
   "cryptoTotal": "合計評価額",
   "cryptoDeleteTitle": "このコインを削除しますか？",
-  "cryptoEstimate": "価格は CoinGecko の米ドル建てで、あなたの通貨に換算しています。目安であり、売買の提示ではありません。",
+  "cryptoEstimate": "価格は市場の米ドル建てで、あなたの通貨に換算しています。目安であり、売買の提示ではありません。",
   "cryptoOpen": "マイ暗号資産",
   "cryptoWatchEdit": "コインを選択",
   "cryptoWatchHint": "マーケットに表示するコインを選んでください。",

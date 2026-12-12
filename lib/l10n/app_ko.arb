@@ -2278,7 +2278,7 @@
   "cryptoFieldPaid": "총 지불액 ({currency})",
   "cryptoTotal": "총 가치",
   "cryptoDeleteTitle": "이 코인을 삭제할까요?",
-  "cryptoEstimate": "가격은 CoinGecko의 미국 달러 기준이며 내 통화로 환산됩니다. 추정치이며 매매 제안이 아닙니다.",
+  "cryptoEstimate": "가격은 시장의 미국 달러 기준이며 내 통화로 환산됩니다. 추정치이며 매매 제안이 아닙니다.",
   "cryptoOpen": "내 암호화폐",
   "cryptoWatchEdit": "코인 선택",
   "cryptoWatchHint": "시장에 표시할 코인을 선택하세요.",

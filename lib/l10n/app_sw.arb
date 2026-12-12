@@ -2278,7 +2278,7 @@
   "cryptoFieldPaid": "Jumla iliyolipwa ({currency})",
   "cryptoTotal": "Thamani yote",
   "cryptoDeleteTitle": "Futa sarafu hii?",
-  "cryptoEstimate": "Bei kutoka CoinGecko kwa dola za Marekani, zimebadilishwa kwa sarafu yako. Ni makadirio, si ofa ya kununua au kuuza.",
+  "cryptoEstimate": "Bei za soko kwa dola za Marekani, zimebadilishwa kwa sarafu yako. Ni makadirio, si ofa ya kununua au kuuza.",
   "cryptoOpen": "Kripto zangu",
   "cryptoWatchEdit": "Chagua sarafu",
   "cryptoWatchHint": "Chagua sarafu zitakazoonyeshwa kwenye Masoko.",

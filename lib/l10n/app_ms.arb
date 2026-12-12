@@ -2278,7 +2278,7 @@
   "cryptoFieldPaid": "Jumlah dibayar ({currency})",
   "cryptoTotal": "Jumlah nilai",
   "cryptoDeleteTitle": "Padam syiling ini?",
-  "cryptoEstimate": "Harga daripada CoinGecko dalam dolar AS, ditukar ke mata wang anda. Anggaran, bukan tawaran beli atau jual.",
+  "cryptoEstimate": "Harga pasaran dalam dolar AS, ditukar ke mata wang anda. Anggaran, bukan tawaran beli atau jual.",
   "cryptoOpen": "Kripto saya",
   "cryptoWatchEdit": "Pilih syiling",
   "cryptoWatchHint": "Pilih syiling yang dipaparkan dalam Pasaran.",

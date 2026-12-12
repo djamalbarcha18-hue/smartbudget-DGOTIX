@@ -2278,7 +2278,7 @@
   "cryptoFieldPaid": "Total pagado ({currency})",
   "cryptoTotal": "Valor total",
   "cryptoDeleteTitle": "¿Eliminar esta cripto?",
-  "cryptoEstimate": "Precios de CoinGecko en dólares, convertidos a tu moneda. Una estimación, no una oferta de compra o venta.",
+  "cryptoEstimate": "Precios de mercado en dólares, convertidos a tu moneda. Una estimación, no una oferta de compra o venta.",
   "cryptoOpen": "Mis criptos",
   "cryptoWatchEdit": "Elegir monedas",
   "cryptoWatchHint": "Elige las monedas que se muestran en Mercados.",
