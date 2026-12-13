@@ -154,7 +154,7 @@ const Map<String, IconData> pickableCategoryIcons = <String, IconData>{
   'tools': Icons.build_outlined,
   'work': Icons.work_outline_rounded,
   'star': Icons.star_border_rounded,
-  // Added Dec 2026 (owner's picks; drawn in the app's outline style, so a
+  // 32 added Dec 2026 (owner's picks; drawn in the app's outline style, so a
   // category looks like the built-in ones). Keys are stored: never rename.
   // Road and vehicle
   'fuel': Icons.local_gas_station_outlined,
