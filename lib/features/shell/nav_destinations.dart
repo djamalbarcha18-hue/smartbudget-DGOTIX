@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:smartbudget/core/settings/optional_features.dart';
 import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/core/settings/islamic_features.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
@@ -109,9 +110,26 @@ abstract final class AppNav {
   static List<NavDestination> get destinations => <NavDestination>[
         for (final NavDestination d in all)
           if ((isLaunched(d) || _inTesting(d)) &&
-              (!d.islamic || IslamicFeatures.enabled.value))
+              (!d.islamic || IslamicFeatures.enabled.value) &&
+              _optionalOn(d.section))
             d,
       ];
+
+  /// The feature a section belongs to when it is optional (Settings →
+  /// Features), or null when it is always there.
+  static OptionalFeature? optionalOf(AppSection s) => switch (s) {
+        AppSection.daret => OptionalFeature.daret,
+        AppSection.sadaqah => OptionalFeature.giving,
+        AppSection.seasons => OptionalFeature.seasons,
+        AppSection.metals => OptionalFeature.metals,
+        AppSection.crypto => OptionalFeature.crypto,
+        _ => null,
+      };
+
+  static bool _optionalOn(AppSection s) {
+    final OptionalFeature? f = optionalOf(s);
+    return f == null || OptionalFeatures.isOn(f);
+  }
 
   /// In every build (SmartTrip and the Digital Store are still in testing).
   static bool isLaunched(NavDestination d) =>
@@ -228,7 +246,6 @@ abstract final class AppNav {
       route: '/seasons',
       icon: Icons.celebration_outlined,
       group: NavGroup.special,
-      isNew: true,
     ),
     NavDestination(
       section: AppSection.daret,
@@ -247,8 +264,6 @@ abstract final class AppNav {
       route: '/zakat',
       icon: Icons.mosque_outlined,
       group: NavGroup.special,
-      // Islamic features: shown as new until first opened.
-      isNew: true,
       islamic: true,
     ),
     NavDestination(
@@ -256,9 +271,6 @@ abstract final class AppNav {
       route: '/sadaqah',
       icon: Icons.volunteer_activism_outlined,
       group: NavGroup.special,
-      // Sadaqah Planner, or Giving Planner when the Islamic features are
-      // hidden: in the menu either way.
-      isNew: true,
     ),
     // Advanced features.
     NavDestination(
@@ -354,19 +366,16 @@ abstract final class AppMenu {
     AppSection.goals,
     AppSection.debts,
     AppSection.reports,
-    AppSection.financialHealth,
-    // Weekly or monthly giving commitments.
-    AppSection.sadaqah,
   ];
 
   /// Now and then, folded (in this order): prices and markets, small tools,
   /// and last what comes once a year or in a season.
   static const Map<NavFold, List<AppSection>> folds = <NavFold, List<AppSection>>{
     NavFold.markets: <AppSection>[
-      AppSection.exchangeRates,
+      // Rates and the converter are reached from the markets page.
+      AppSection.markets,
       AppSection.metals,
       AppSection.crypto,
-      AppSection.markets,
     ],
     NavFold.tools: <AppSection>[
       AppSection.calculator,
@@ -377,6 +386,8 @@ abstract final class AppMenu {
     ],
     NavFold.occasions: <AppSection>[
       AppSection.zakat,
+      // Weekly or monthly giving (optional), and the seasons (optional).
+      AppSection.sadaqah,
       AppSection.seasons,
       AppSection.trips,
     ],
@@ -395,6 +406,10 @@ abstract final class AppMenu {
     AppSection.guide: AppSection.helpSupport,
     // The funding plan is a tab of Financial goals.
     AppSection.portfolio: AppSection.goals,
+    // The health score is a card on Home; its page opens from there.
+    AppSection.financialHealth: AppSection.dashboard,
+    // The converter opens from the markets page.
+    AppSection.exchangeRates: AppSection.markets,
   };
 
   /// The destination of [s] in this build, or null (not launched).

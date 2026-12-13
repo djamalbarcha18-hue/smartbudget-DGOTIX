@@ -2413,5 +2413,8 @@
   "storyTooFew": "اس مہینے کہانی کے لیے ابھی کافی اندراجات نہیں۔",
   "storyReady": "{month} کی کہانی تیار ہے",
   "storyReadySub": "آپ کا مہینہ ایک منٹ میں",
-  "storyOpenMonth": "{month} کی کہانی"
+  "storyOpenMonth": "{month} کی کہانی",
+  "settingsFeatures": "خصوصیات",
+  "settingsFeaturesHint": "صرف وہی دکھائیں جو آپ استعمال کرتے ہیں۔ چھپانے سے ڈیٹا حذف نہیں ہوتا۔",
+  "featWeeklyDigest": "اطلاعات میں ہفتہ وار خلاصہ"
 }

@@ -58,6 +58,13 @@ class MarketsPage extends ConsumerWidget {
                     child: Text(l.pageMarkets,
                         style: Theme.of(context).textTheme.headlineSmall),
                   ),
+                  // The converter, reached from here (not from the menu).
+                  IconButton(
+                    tooltip: l.navExchangeRates,
+                    onPressed: () => context.go('/exchange-rates'),
+                    icon: Icon(Icons.currency_exchange_rounded,
+                        color: c.textMuted),
+                  ),
                   IconButton(
                     tooltip: l.marketsRefresh,
                     onPressed: () => ref.read(refreshMarketsProvider)(),

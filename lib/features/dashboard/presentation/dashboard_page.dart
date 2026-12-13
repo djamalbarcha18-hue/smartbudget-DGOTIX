@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
+import 'package:smartbudget/core/settings/optional_features.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/features/sadaqah/presentation/sadaqah_promo_card.dart';
 import 'package:smartbudget/features/transactions/domain/entry_date.dart';
@@ -123,7 +124,10 @@ class DashboardPage extends ConsumerWidget {
             const PerformanceTab()
           else ...<Widget>[
           const WelcomeCard(),
-          const SadaqahHomeCard(),
+          if (ref
+              .watch(optionalFeaturesProvider)
+              .contains(OptionalFeature.giving))
+            const SadaqahHomeCard(),
           const BackupReminderCard(),
           const InstallBanner(),
 

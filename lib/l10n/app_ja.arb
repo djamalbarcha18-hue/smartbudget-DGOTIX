@@ -2413,5 +2413,8 @@
   "storyTooFew": "ストーリーを作るにはまだ取引が足りません。",
   "storyReady": "{month}のストーリーができました",
   "storyReadySub": "今月を1分で",
-  "storyOpenMonth": "{month}のストーリー"
+  "storyOpenMonth": "{month}のストーリー",
+  "settingsFeatures": "機能",
+  "settingsFeaturesHint": "使う機能だけを表示。非表示にしてもデータは残ります。",
+  "featWeeklyDigest": "通知に週間サマリーを表示"
 }

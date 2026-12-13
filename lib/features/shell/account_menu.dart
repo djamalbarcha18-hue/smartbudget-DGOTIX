@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:smartbudget/features/share/presentation/share_app_sheet.dart';
 import 'package:smartbudget/design_system/components/press_scale.dart';
 import 'package:smartbudget/design_system/motion/ds_active.dart';
 
@@ -28,7 +29,7 @@ String maskEmail(String email) {
   return '${local.take(keep)}•••@$domain';
 }
 
-enum _AccountAction { signOut }
+enum _AccountAction { invite, signOut }
 
 /// The avatar in the top bar and the small account menu under it: the
 /// account (fixed title + masked e-mail) and sign out. Settings live in the
@@ -83,6 +84,8 @@ class _AccountMenuButtonState extends ConsumerState<AccountMenuButton> {
         if (a == _AccountAction.signOut) {
           ref.read(authControllerProvider.notifier).signOut();
         }
+        // Invite friends and the rewards (moved here from Settings).
+        if (a == _AccountAction.invite) ShareAppSheet.show(context);
       },
       itemBuilder: (BuildContext context) => <PopupMenuEntry<_AccountAction>>[
         _AccountPanel(user: user),
@@ -261,6 +264,14 @@ class _AccountPanelState extends State<_AccountPanel>
                 ),
                 _Line(color: g.borderColor),
                 const SizedBox(height: DsSpacing.xs),
+                _Row(
+                  icon: Icons.card_giftcard_rounded,
+                  label: l.shareTabInvite,
+                  color: c.textPrimary,
+                  iconColor: c.brand,
+                  hover: c.brand.withValues(alpha: 0.08),
+                  onTap: () => _pick(_AccountAction.invite),
+                ),
                 // A calm red: softened toward the text colour.
                 _Row(
                   icon: Icons.logout_rounded,

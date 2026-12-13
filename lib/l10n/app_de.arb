@@ -2413,5 +2413,8 @@
   "storyTooFew": "Noch nicht genug Buchungen für eine Geschichte.",
   "storyReady": "Deine {month}-Geschichte ist da",
   "storyReadySub": "Dein Monat in einer Minute",
-  "storyOpenMonth": "{month}-Geschichte"
+  "storyOpenMonth": "{month}-Geschichte",
+  "settingsFeatures": "Funktionen",
+  "settingsFeaturesHint": "Zeige nur, was du nutzt. Ausblenden behält die Daten.",
+  "featWeeklyDigest": "Wochenübersicht in den Benachrichtigungen"
 }

@@ -2413,5 +2413,8 @@
   "storyTooFew": "Belum cukup transaksi untuk cerita bulan ini.",
   "storyReady": "Cerita {month} siap",
   "storyReadySub": "Bulanmu dalam semenit",
-  "storyOpenMonth": "Cerita {month}"
+  "storyOpenMonth": "Cerita {month}",
+  "settingsFeatures": "Fitur",
+  "settingsFeaturesHint": "Tampilkan yang Anda pakai saja. Menyembunyikan fitur tetap menyimpan datanya.",
+  "featWeeklyDigest": "Ringkasan mingguan di notifikasi"
 }

@@ -2413,5 +2413,8 @@
   "storyTooFew": "Nog niet genoeg transacties voor een verhaal.",
   "storyReady": "Je verhaal van {month} is klaar",
   "storyReadySub": "Je maand in een minuut",
-  "storyOpenMonth": "Verhaal van {month}"
+  "storyOpenMonth": "Verhaal van {month}",
+  "settingsFeatures": "Functies",
+  "settingsFeaturesHint": "Toon alleen wat je gebruikt. Verbergen bewaart de gegevens.",
+  "featWeeklyDigest": "Weekoverzicht in meldingen"
 }

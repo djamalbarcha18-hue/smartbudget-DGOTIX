@@ -2413,5 +2413,8 @@
   "storyTooFew": "Pas encore assez d'opérations ce mois-ci pour une histoire.",
   "storyReady": "L'histoire de {month} est prête",
   "storyReadySub": "Votre mois en une minute",
-  "storyOpenMonth": "Histoire de {month}"
+  "storyOpenMonth": "Histoire de {month}",
+  "settingsFeatures": "Fonctionnalités",
+  "settingsFeaturesHint": "Affichez seulement ce que vous utilisez. Masquer une fonctionnalité conserve ses données.",
+  "featWeeklyDigest": "Résumé hebdomadaire dans les notifications"
 }

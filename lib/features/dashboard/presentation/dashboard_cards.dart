@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:smartbudget/design_system/components/budget_progress_bar.dart';
-import 'package:smartbudget/design_system/motion/ds_motion.dart';
 import 'package:smartbudget/core/l10n/date_text.dart';
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
@@ -16,13 +15,8 @@ import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/design_system/tokens/ds_typography.dart';
-import 'package:smartbudget/features/analytics/application/alerts_controller.dart';
-import 'package:smartbudget/features/analytics/domain/alerts.dart';
-import 'package:smartbudget/features/analytics/presentation/alert_presentation.dart';
 import 'package:smartbudget/features/budget/application/budget_controller.dart';
 import 'package:smartbudget/features/budget/domain/daily_allowance.dart';
-import 'package:smartbudget/features/debts/application/debts_controller.dart';
-import 'package:smartbudget/features/debts/domain/debt_calculator.dart';
 import 'package:smartbudget/features/financial_health/application/health_controller.dart';
 import 'package:smartbudget/features/financial_health/domain/health_engine.dart';
 import 'package:smartbudget/features/goals/application/goals_controller.dart';
@@ -33,7 +27,6 @@ import 'package:smartbudget/features/recurring/domain/recurring_rule.dart';
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
 import 'package:smartbudget/features/transactions/domain/categories.dart';
 import 'package:smartbudget/features/transactions/domain/finance_calculator.dart';
-import 'package:smartbudget/features/zakat/application/zakat_history_controller.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
 
@@ -647,259 +640,6 @@ class GoalsPulseCard extends ConsumerWidget {
           ? l.emptyGoalsTitle
           : '${goals.length} · ${l.goalSaved}',
       onTap: () => context.go('/goals'),
-    );
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Side panels (the 4-column companions of the main panels).
-// ---------------------------------------------------------------------------
-
-/// Smart alerts beside the monthly chart. Never an empty block: with nothing
-/// to flag it says so.
-class AlertsPanel extends ConsumerWidget {
-  const AlertsPanel({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final AppLocalizations l = AppLocalizations.of(context);
-    final DsColors c = context.dsColors;
-    final List<AppAlert> alerts = ref.watch(alertsProvider);
-    return GlassCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          DsSectionHeader(
-              title: l.alertsSection,
-              icon: Icons.notifications_active_outlined),
-          const SizedBox(height: DsSpacing.md),
-          Expanded(
-            child: alerts.isEmpty
-                ? Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: <Widget>[
-                        Icon(Icons.check_circle_outline_rounded,
-                            size: 32, color: c.income),
-                        const SizedBox(height: DsSpacing.sm),
-                        Text(l.alertsAllClear,
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodySmall
-                                ?.copyWith(color: c.textMuted)),
-                      ],
-                    ),
-                  )
-                : ListView.separated(
-                    itemCount: alerts.length,
-                    separatorBuilder: (_, __) =>
-                        Divider(height: DsSpacing.md, color: c.border),
-                    itemBuilder: (BuildContext context, int i) =>
-                        _AlertRow(alert: alerts[i]),
-                  ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _AlertRow extends StatelessWidget {
-  const _AlertRow({required this.alert});
-  final AppAlert alert;
-
-  @override
-  Widget build(BuildContext context) {
-    final DsColors c = context.dsColors;
-    final TextTheme t = Theme.of(context).textTheme;
-    final AlertView v = describeAlert(context, alert);
-    return InkWell(
-      borderRadius: DsRadius.brSm,
-      onTap: () => context.go(v.route),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: DsSpacing.xs),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Container(
-              width: 28,
-              height: 28,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: v.color.withValues(alpha: 0.14),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Icon(v.icon, size: 16, color: v.color),
-            ),
-            const SizedBox(width: DsSpacing.sm),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(v.title,
-                      style: t.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
-                  Text(v.description,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: t.bodySmall?.copyWith(color: c.textMuted)),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// "My plans": goals, debts and zakat as three compact rows in one card.
-class PlansCard extends ConsumerWidget {
-  const PlansCard({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final AppLocalizations l = AppLocalizations.of(context);
-    final DsColors c = context.dsColors;
-
-    final List<Goal> goals =
-        ref.watch(goalsProvider).valueOrNull ?? const <Goal>[];
-    // Goals in the base currency: one kept from before a currency change
-    // can't be added to them unit for unit.
-    final String currency = ref.watch(baseCurrencyProvider);
-    int saved = 0;
-    int target = 0;
-    for (final Goal g in goals) {
-      if (g.target.currencyCode != currency) continue;
-      saved += g.saved.minorUnits;
-      target += g.target.minorUnits;
-    }
-    final double goalPct = target > 0 ? saved / target : 0;
-    final DebtSummary debts = ref.watch(debtSummaryProvider);
-    final ZakatDue zakat = ref.watch(zakatDueProvider);
-
-    return GlassCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          DsSectionHeader(title: l.myPlansTitle, icon: Icons.task_alt_outlined),
-          const SizedBox(height: DsSpacing.sm),
-          Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                _PlanRow(
-                  icon: Icons.flag_outlined,
-                  title: l.sectionGoals,
-                  value: goals.isEmpty ? '—' : '${(goalPct * 100).round()}%',
-                  caption: goals.isEmpty
-                      ? l.emptyGoalsTitle
-                      : '${goals.length} · ${l.goalSaved}',
-                  progress: goals.isEmpty ? null : goalPct,
-                  route: '/goals',
-                ),
-                Divider(height: 1, color: c.border),
-                _PlanRow(
-                  icon: Icons.account_balance_outlined,
-                  title: l.sectionDebts,
-                  value: MoneyFormatter.format(debts.net),
-                  valueColor: debts.net.minorUnits >= 0 ? c.income : c.expense,
-                  caption: '${l.debtNet} · ${debts.openCount}',
-                  route: '/debts',
-                ),
-                Divider(height: 1, color: c.border),
-                _PlanRow(
-                  icon: Icons.mosque_outlined,
-                  title: l.sectionZakat,
-                  value: zakat.obligatory
-                      ? MoneyFormatter.format(zakat.due)
-                      : '—',
-                  caption:
-                      zakat.obligatory ? l.zakatObligatory : l.zakatNotDue,
-                  route: '/zakat',
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _PlanRow extends StatelessWidget {
-  const _PlanRow({
-    required this.icon,
-    required this.title,
-    required this.value,
-    required this.caption,
-    required this.route,
-    this.valueColor,
-    this.progress,
-  });
-
-  final IconData icon;
-  final String title;
-  final String value;
-  final String caption;
-  final String route;
-  final Color? valueColor;
-  final double? progress;
-
-  @override
-  Widget build(BuildContext context) {
-    final DsColors c = context.dsColors;
-    final TextTheme t = Theme.of(context).textTheme;
-    return InkWell(
-      borderRadius: DsRadius.brMd,
-      onTap: () => context.go(route),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-            horizontal: DsSpacing.xs, vertical: DsSpacing.sm),
-        child: Row(
-          children: <Widget>[
-            Icon(icon, size: 20, color: c.brand),
-            const SizedBox(width: DsSpacing.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(title,
-                      style: t.titleSmall?.copyWith(color: c.textPrimary)),
-                  Text(caption,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: t.labelSmall),
-                  if (progress != null) ...<Widget>[
-                    const SizedBox(height: 6),
-                    ClipRRect(
-                      borderRadius: DsRadius.brPill,
-                      child: DsEased(
-                        // Fills smoothly to where it stands (once on screen, then from
-                        // the last value); the bar always ends on the real figure.
-                        value: progress!.clamp(0.0, 1.0),
-                        builder: (_, double v) => LinearProgressIndicator(
-                          value: v,
-                          minHeight: 5,
-                          backgroundColor: c.surfaceMuted,
-                          valueColor: AlwaysStoppedAnimation<Color>(c.brand),
-                        ),
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-            const SizedBox(width: DsSpacing.md),
-            Text(value,
-                style: DsTypography.mono(t.titleMedium ?? const TextStyle())
-                    .copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: valueColor ?? c.textPrimary)),
-          ],
-        ),
-      ),
     );
   }
 }

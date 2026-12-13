@@ -2413,5 +2413,8 @@
   "storyTooFew": "هنوز تراکنش کافی برای داستان این ماه نیست.",
   "storyReady": "داستان {month} آماده است",
   "storyReadySub": "ماه شما در یک دقیقه",
-  "storyOpenMonth": "داستان {month}"
+  "storyOpenMonth": "داستان {month}",
+  "settingsFeatures": "ویژگی‌ها",
+  "settingsFeaturesHint": "فقط آنچه استفاده می‌کنید نمایش دهید. پنهان کردن، داده‌ها را حذف نمی‌کند.",
+  "featWeeklyDigest": "خلاصهٔ هفتگی در اعلان‌ها"
 }

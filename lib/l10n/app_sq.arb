@@ -2413,5 +2413,8 @@
   "storyTooFew": "Ende nuk ka mjaft transaksione për një histori.",
   "storyReady": "Historia e {month} është gati",
   "storyReadySub": "Muaji juaj në një minutë",
-  "storyOpenMonth": "Historia e {month}"
+  "storyOpenMonth": "Historia e {month}",
+  "settingsFeatures": "Veçoritë",
+  "settingsFeaturesHint": "Shfaqni vetëm atë që përdorni. Fshehja i ruan të dhënat.",
+  "featWeeklyDigest": "Përmbledhje javore në njoftime"
 }

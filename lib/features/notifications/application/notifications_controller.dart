@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:smartbudget/core/settings/optional_features.dart';
 import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
@@ -67,6 +68,8 @@ final notificationsProvider = Provider<List<FeedItem>>((ref) {
   ];
   final bool smartAllowed =
       ref.watch(featureGateProvider(Feature.smartAlerts)).allowed;
+  // Features the user turned off send nothing to the bell.
+  final Set<OptionalFeature> optional = ref.watch(optionalFeaturesProvider);
 
   final Map<String, int> planned = <String, int>{
     for (final BudgetTarget b in budgets)
@@ -93,12 +96,18 @@ final notificationsProvider = Provider<List<FeedItem>>((ref) {
       now: now,
     );
     if (smartAllowed) {
-      smart = SmartAlertEngine.build(
-        transactions: txns,
-        plannedThisMonth: planned,
-        currency: currency,
-        now: now,
-      );
+      smart = <AppAlert>[
+        for (final AppAlert a in SmartAlertEngine.build(
+          transactions: txns,
+          plannedThisMonth: planned,
+          currency: currency,
+          now: now,
+        ))
+          // The weekly summary only for those who want it.
+          if (a.kind != AlertKind.weeklyDigest ||
+              optional.contains(OptionalFeature.weeklyDigest))
+            a,
+      ];
     }
   }
 
@@ -120,11 +129,13 @@ final notificationsProvider = Provider<List<FeedItem>>((ref) {
       ...GoalMilestones.alerts(goals,
           ref.watch(goalMilestonesProvider) ?? const <String, Map<int, DateTime>>{},
           now),
-      ...SeasonAlerts.build(
-          ref.watch(seasonPlansProvider).valueOrNull ?? const <SeasonPlan>[],
-          now),
-      ...DaretMath.alerts(
-          ref.watch(daretsProvider).valueOrNull ?? const <Daret>[], now),
+      if (optional.contains(OptionalFeature.seasons))
+        ...SeasonAlerts.build(
+            ref.watch(seasonPlansProvider).valueOrNull ?? const <SeasonPlan>[],
+            now),
+      if (optional.contains(OptionalFeature.daret))
+        ...DaretMath.alerts(
+            ref.watch(daretsProvider).valueOrNull ?? const <Daret>[], now),
       if (AppEnv.smartTrip)
         ...TripAlerts.build(
             ref.watch(tripsProvider).valueOrNull ?? const <Trip>[],
