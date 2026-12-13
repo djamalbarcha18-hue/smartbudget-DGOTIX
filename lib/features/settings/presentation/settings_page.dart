@@ -779,10 +779,13 @@ class _ThemeOptionState extends State<_ThemeOption> {
                                       color: dot, shape: BoxShape.circle),
                                 ),
                               ),
-                              const SizedBox(width: 3),
+                              const SizedBox(width: 2),
                             ],
                             const Spacer(),
-                            Container(width: 14, height: 4, color: p.textMuted),
+                            // Gives way first on a narrow phone.
+                            Flexible(
+                                child: Container(
+                                    width: 14, height: 4, color: p.textMuted)),
                           ],
                         ),
                       ),
