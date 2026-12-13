@@ -334,13 +334,13 @@ class _SmartFocus extends ConsumerWidget {
     final AlertView v = describeAlert(context, top.alert);
     return Padding(
       padding: const EdgeInsets.only(bottom: DsSpacing.gridGap),
-      // A calm surface: the colour is in the icon only, so the alert is
-      // clear without being louder than the home card.
+      // Tinted by how serious it is (red, amber, green or blue), softly, so
+      // the colour says the level without being louder than the home card.
       child: Material(
-        color: c.surface,
+        color: Color.alphaBlend(v.color.withValues(alpha: 0.07), c.surface),
         shape: RoundedRectangleBorder(
           borderRadius: DsRadius.brLg,
-          side: BorderSide(color: c.border),
+          side: BorderSide(color: v.color.withValues(alpha: 0.30)),
         ),
         child: InkWell(
           borderRadius: DsRadius.brLg,
@@ -354,7 +354,7 @@ class _SmartFocus extends ConsumerWidget {
                   width: 38,
                   height: 38,
                   decoration: BoxDecoration(
-                      color: v.color.withValues(alpha: 0.12),
+                      color: v.color.withValues(alpha: 0.16),
                       shape: BoxShape.circle),
                   child: Icon(v.icon, color: v.color, size: 20),
                 ),
@@ -381,12 +381,12 @@ class _SmartFocus extends ConsumerWidget {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                     decoration: BoxDecoration(
-                      color: c.surfaceMuted,
+                      color: v.color.withValues(alpha: 0.14),
                       borderRadius: DsRadius.brPill,
                     ),
                     child: Text(ltr('+${feed.length - 1}'),
                         style: t.labelSmall?.copyWith(
-                            color: c.textMuted, fontWeight: FontWeight.w700)),
+                            color: v.color, fontWeight: FontWeight.w700)),
                   ),
                 ],
                 // Hide this one here: the next event (if any) takes its

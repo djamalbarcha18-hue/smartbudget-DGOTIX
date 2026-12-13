@@ -102,14 +102,20 @@ void main() {
             firstCloudCopyPendingProvider.overrideWithValue(false),
             dashboardTabProvider.overrideWith((Ref ref) => tab),
             // One alert, to see how the Smart Focus line looks.
+            // A high alert in light mode, a medium one in dark mode.
             notificationsProvider.overrideWith((Ref ref) => <FeedItem>[
-                  const FeedItem(
-                      id: 'budgetOver:preview',
+                  FeedItem(
+                      id: 'budget:preview',
                       alert: AppAlert(
-                          kind: AlertKind.budgetOver,
-                          severity: AlertSeverity.high,
+                          kind: dark
+                              ? AlertKind.budgetNear
+                              : AlertKind.budgetOver,
+                          severity: dark
+                              ? AlertSeverity.medium
+                              : AlertSeverity.high,
                           subject: 'الصحة',
-                          amount: Money(20518, 'EUR'),
+                          amount: const Money(20518, 'EUR'),
+                          ratio: 0.9,
                           route: '/budget')),
                 ]),
             transactionsProvider.overrideWith(
