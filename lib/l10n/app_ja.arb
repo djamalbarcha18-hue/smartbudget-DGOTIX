@@ -1408,7 +1408,7 @@
   "tripLevelLuxury": "ラグジュアリー",
   "tripDaysLabel": "日数：{days}",
   "featProThemes": "Pro テーマ",
-  "featCategoryIcons": "カテゴリーに自分だけのアイコンと色",
+  "featCategoryIcons": "カテゴリーに自分だけの色",
   "categoryIconsPlain": "色なしのシンプルなアイコン",
   "categoryIconsPlainHint": "形で見分けるグレーのアイコン。グラフの色はそのままです。",
   "errorReportsTitle": "匿名のエラー報告を送信",

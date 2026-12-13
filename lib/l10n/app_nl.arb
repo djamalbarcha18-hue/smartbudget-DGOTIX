@@ -1408,7 +1408,7 @@
   "tripLevelLuxury": "Luxe",
   "tripDaysLabel": "Dagen: {days}",
   "featProThemes": "Pro-thema's",
-  "featCategoryIcons": "Eigen pictogrammen en kleuren voor je categorieën",
+  "featCategoryIcons": "Eigen kleuren voor je categorieën",
   "categoryIconsPlain": "Eenvoudige pictogrammen, zonder kleuren",
   "categoryIconsPlainHint": "Grijze pictogrammen die je aan de vorm herkent. Grafieken behouden hun kleuren.",
   "errorReportsTitle": "Anonieme foutrapporten versturen",

@@ -1408,7 +1408,7 @@
   "tripLevelLuxury": "Lüks",
   "tripDaysLabel": "Gün sayısı: {days}",
   "featProThemes": "Pro temalar",
-  "featCategoryIcons": "Kategorileriniz için kendi simgeleriniz ve renkleriniz",
+  "featCategoryIcons": "Kategorileriniz için kendi renkleriniz",
   "categoryIconsPlain": "Sade simgeler, renksiz",
   "categoryIconsPlainHint": "Şeklinden tanıdığınız gri simgeler. Grafikler renklerini korur.",
   "errorReportsTitle": "Anonim hata raporları gönder",

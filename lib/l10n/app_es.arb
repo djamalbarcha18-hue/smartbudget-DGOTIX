@@ -1408,7 +1408,7 @@
   "tripLevelLuxury": "Lujo",
   "tripDaysLabel": "Días: {days}",
   "featProThemes": "Temas Pro",
-  "featCategoryIcons": "Iconos y colores propios para tus categorías",
+  "featCategoryIcons": "Colores propios para tus categorías",
   "categoryIconsPlain": "Iconos simples, sin colores",
   "categoryIconsPlainHint": "Iconos grises que distingues por su forma. Los gráficos conservan sus colores.",
   "errorReportsTitle": "Enviar informes de errores anónimos",

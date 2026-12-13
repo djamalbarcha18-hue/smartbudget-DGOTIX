@@ -1660,7 +1660,7 @@
   "tripDaysLabel": "Days: {days}",
   "@tripDaysLabel": {"placeholders": {"days": {"type": "int"}}},
   "featProThemes": "Pro themes",
-  "featCategoryIcons": "Your own icons and colours for categories",
+  "featCategoryIcons": "Your own colours for categories",
   "categoryIconsPlain": "Plain icons, no colours",
   "categoryIconsPlainHint": "Grey icons you tell apart by shape. Charts keep their colours.",
   "errorReportsTitle": "Send anonymous error reports",

@@ -1408,7 +1408,7 @@
   "tripLevelLuxury": "Luxus",
   "tripDaysLabel": "Tage: {days}",
   "featProThemes": "Pro-Designs",
-  "featCategoryIcons": "Eigene Symbole und Farben für Ihre Kategorien",
+  "featCategoryIcons": "Eigene Farben für Ihre Kategorien",
   "categoryIconsPlain": "Einfache Symbole ohne Farben",
   "categoryIconsPlainHint": "Graue Symbole, die Sie an der Form erkennen. Diagramme behalten ihre Farben.",
   "errorReportsTitle": "Anonyme Fehlerberichte senden",

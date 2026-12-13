@@ -1408,7 +1408,7 @@
   "tripLevelLuxury": "लग्ज़री",
   "tripDaysLabel": "दिन: {days}",
   "featProThemes": "Pro थीम",
-  "featCategoryIcons": "अपनी श्रेणियों के लिए अपने आइकन और रंग",
+  "featCategoryIcons": "अपनी श्रेणियों के लिए अपने रंग",
   "categoryIconsPlain": "सादे आइकन, बिना रंग",
   "categoryIconsPlainHint": "धूसर आइकन जिन्हें आप आकार से पहचानते हैं। चार्ट अपने रंग बनाए रखते हैं।",
   "errorReportsTitle": "गुमनाम त्रुटि रिपोर्ट भेजें",
