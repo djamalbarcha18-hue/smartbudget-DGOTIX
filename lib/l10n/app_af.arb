@@ -2476,5 +2476,17 @@
   "homeFigTopCategoryDesc": "Waarheen die meeste geld gegaan het",
   "homeFigGoalsDesc": "Hoe ver jou doelwitte is",
   "homeFigBalanceDesc": "Die geld in jou beursies nou",
-  "homeFigBudgetLeftDesc": "Wat oor is van die begrotings"
+  "homeFigBudgetLeftDesc": "Wat oor is van die begrotings",
+  "setRegionTitle": "Taal en streek",
+  "setRemindersTitle": "Herinneringe",
+  "setSecurityTitle": "Sekuriteit en privaatheid",
+  "setDataTitle": "Data en sinkronisering",
+  "setAccountTitle": "Rekening en plan",
+  "setHelpTitle": "Hulp en oor",
+  "setCategoriesSub": "Inkomste- en uitgawekategorieë, ikone",
+  "setFeaturesSub": "Opsionele en Islamitiese kenmerke",
+  "setSecuritySub": "Toepassingslot, bedrae versteek",
+  "setDataSub": "Rugsteun, sinkronisering, uitvoer",
+  "setAccountSub": "Plan, uitnodigings, skrap rekening",
+  "setHelpSub": "Gidstoer, oor die toepassing"
 }

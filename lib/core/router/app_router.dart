@@ -307,6 +307,18 @@ GoRouter buildRouter(Ref ref) {
                 const DsPage<void>(
                     child: OnboardingVisitMarker(
                         step: OnboardingStepId.settings, child: SettingsPage())),
+            routes: <RouteBase>[
+              // One area of the settings (appearance, data...). An unknown
+              // name shows the list.
+              GoRoute(
+                path: ':area',
+                pageBuilder: (BuildContext context, GoRouterState state) =>
+                    DsPage<void>(
+                        child: SettingsPage(
+                            area: SettingsArea.byName(
+                                state.pathParameters['area']))),
+              ),
+            ],
           ),
           GoRoute(
             path: '/support',

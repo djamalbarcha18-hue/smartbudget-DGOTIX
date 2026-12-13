@@ -2476,5 +2476,17 @@
   "homeFigTopCategoryDesc": "Dónde fue la mayor parte",
   "homeFigGoalsDesc": "Cómo van tus metas",
   "homeFigBalanceDesc": "El dinero en tus carteras ahora",
-  "homeFigBudgetLeftDesc": "Lo que queda de los presupuestos"
+  "homeFigBudgetLeftDesc": "Lo que queda de los presupuestos",
+  "setRegionTitle": "Idioma y región",
+  "setRemindersTitle": "Recordatorios",
+  "setSecurityTitle": "Seguridad y privacidad",
+  "setDataTitle": "Datos y sincronización",
+  "setAccountTitle": "Cuenta y plan",
+  "setHelpTitle": "Ayuda y acerca de",
+  "setCategoriesSub": "Categorías de ingresos y gastos, iconos",
+  "setFeaturesSub": "Funciones opcionales e islámicas",
+  "setSecuritySub": "Bloqueo, ocultar importes",
+  "setDataSub": "Copia, sincronización, exportar",
+  "setAccountSub": "Plan, invitaciones, eliminar cuenta",
+  "setHelpSub": "Visita guiada, acerca de"
 }

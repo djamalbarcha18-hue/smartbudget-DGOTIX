@@ -148,7 +148,7 @@ class WelcomeCard extends ConsumerWidget {
                     InkWell(
                       key: const ValueKey<String>('onb-currency'),
                       borderRadius: DsRadius.brPill,
-                      onTap: () => context.go('/settings'),
+                      onTap: () => context.go('/settings/region'),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 6, vertical: 6),

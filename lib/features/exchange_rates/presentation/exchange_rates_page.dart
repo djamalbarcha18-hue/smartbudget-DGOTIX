@@ -166,7 +166,7 @@ class _ExchangeRatesPageState extends ConsumerState<ExchangeRatesPage> {
                       ],
                     ),
                     TextButton.icon(
-                      onPressed: () => context.go('/settings'),
+                      onPressed: () => context.go('/settings/region'),
                       icon: const Icon(Icons.settings_outlined, size: 16),
                       label: Text(l.baseCurrencyChangeInSettings),
                     ),

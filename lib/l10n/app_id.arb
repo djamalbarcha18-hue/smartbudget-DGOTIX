@@ -2476,5 +2476,17 @@
   "homeFigTopCategoryDesc": "Ke mana uangmu paling banyak",
   "homeFigGoalsDesc": "Seberapa jauh tujuanmu",
   "homeFigBalanceDesc": "Uang di dompetmu sekarang",
-  "homeFigBudgetLeftDesc": "Sisa anggaran"
+  "homeFigBudgetLeftDesc": "Sisa anggaran",
+  "setRegionTitle": "Bahasa dan wilayah",
+  "setRemindersTitle": "Pengingat",
+  "setSecurityTitle": "Keamanan dan privasi",
+  "setDataTitle": "Data dan sinkronisasi",
+  "setAccountTitle": "Akun dan paket",
+  "setHelpTitle": "Bantuan dan tentang",
+  "setCategoriesSub": "Kategori pemasukan dan pengeluaran, ikon",
+  "setFeaturesSub": "Fitur opsional dan Islami",
+  "setSecuritySub": "Kunci aplikasi, sembunyikan jumlah",
+  "setDataSub": "Cadangan, sinkronisasi, ekspor",
+  "setAccountSub": "Paket, undangan, hapus akun",
+  "setHelpSub": "Tur panduan, tentang aplikasi"
 }

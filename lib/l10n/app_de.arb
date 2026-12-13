@@ -2476,5 +2476,17 @@
   "homeFigTopCategoryDesc": "Wohin das meiste Geld ging",
   "homeFigGoalsDesc": "Wie weit deine Ziele sind",
   "homeFigBalanceDesc": "Das Geld in deinen Konten",
-  "homeFigBudgetLeftDesc": "Was von den Budgets übrig ist"
+  "homeFigBudgetLeftDesc": "Was von den Budgets übrig ist",
+  "setRegionTitle": "Sprache und Region",
+  "setRemindersTitle": "Erinnerungen",
+  "setSecurityTitle": "Sicherheit und Datenschutz",
+  "setDataTitle": "Daten und Sync",
+  "setAccountTitle": "Konto und Plan",
+  "setHelpTitle": "Hilfe und Info",
+  "setCategoriesSub": "Einnahmen- und Ausgabenkategorien, Symbole",
+  "setFeaturesSub": "Optionale und islamische Funktionen",
+  "setSecuritySub": "App-Sperre, Beträge verbergen",
+  "setDataSub": "Sicherung, Sync, Export",
+  "setAccountSub": "Plan, Einladungen, Konto löschen",
+  "setHelpSub": "Rundgang, über die App"
 }

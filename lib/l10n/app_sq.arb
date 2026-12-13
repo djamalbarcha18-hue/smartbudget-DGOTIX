@@ -2476,5 +2476,17 @@
   "homeFigTopCategoryDesc": "Ku shkuan më shumë para",
   "homeFigGoalsDesc": "Sa kanë përparuar qëllimet",
   "homeFigBalanceDesc": "Paratë në portofolat e tu tani",
-  "homeFigBudgetLeftDesc": "Ç'ka mbetur nga buxhetet"
+  "homeFigBudgetLeftDesc": "Ç'ka mbetur nga buxhetet",
+  "setRegionTitle": "Gjuha dhe rajoni",
+  "setRemindersTitle": "Kujtesat",
+  "setSecurityTitle": "Siguria dhe privatësia",
+  "setDataTitle": "Të dhënat dhe sinkronizimi",
+  "setAccountTitle": "Llogaria dhe plani",
+  "setHelpTitle": "Ndihmë dhe rreth",
+  "setCategoriesSub": "Kategoritë e të ardhurave dhe shpenzimeve, ikona",
+  "setFeaturesSub": "Veçori opsionale dhe islame",
+  "setSecuritySub": "Kyçja, fshehja e shumave",
+  "setDataSub": "Kopje, sinkronizim, eksport",
+  "setAccountSub": "Plani, ftesat, fshi llogarinë",
+  "setHelpSub": "Turi udhëzues, rreth aplikacionit"
 }

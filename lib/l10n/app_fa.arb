@@ -2476,5 +2476,17 @@
   "homeFigTopCategoryDesc": "بیشتر پول کجا رفت",
   "homeFigGoalsDesc": "پیشرفت اهدافتان",
   "homeFigBalanceDesc": "پول کیف‌پول‌هایتان اکنون",
-  "homeFigBudgetLeftDesc": "باقی‌ماندهٔ بودجه‌ها"
+  "homeFigBudgetLeftDesc": "باقی‌ماندهٔ بودجه‌ها",
+  "setRegionTitle": "زبان و منطقه",
+  "setRemindersTitle": "یادآورها",
+  "setSecurityTitle": "امنیت و حریم خصوصی",
+  "setDataTitle": "داده و همگام‌سازی",
+  "setAccountTitle": "حساب و اشتراک",
+  "setHelpTitle": "راهنما و درباره",
+  "setCategoriesSub": "دسته‌های درآمد و هزینه، نمادها",
+  "setFeaturesSub": "ویژگی‌های اختیاری و اسلامی",
+  "setSecuritySub": "قفل برنامه، پنهان کردن مبالغ",
+  "setDataSub": "پشتیبان، همگام‌سازی، خروجی",
+  "setAccountSub": "اشتراک، دعوت‌ها، حذف حساب",
+  "setHelpSub": "تور راهنما، درباره برنامه"
 }

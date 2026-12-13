@@ -2675,5 +2675,17 @@
   "homeFigTopCategoryDesc": "أين ذهب أكبر جزء من مالك",
   "homeFigGoalsDesc": "مدى تقدّم أهدافك",
   "homeFigBalanceDesc": "المال الموجود في محافظك الآن",
-  "homeFigBudgetLeftDesc": "ما بقي من الميزانيات"
+  "homeFigBudgetLeftDesc": "ما بقي من الميزانيات",
+  "setRegionTitle": "اللغة والمنطقة",
+  "setRemindersTitle": "التذكيرات",
+  "setSecurityTitle": "الأمان والخصوصية",
+  "setDataTitle": "البيانات والمزامنة",
+  "setAccountTitle": "الحساب والاشتراك",
+  "setHelpTitle": "المساعدة وحول التطبيق",
+  "setCategoriesSub": "فئات الدخل والمصروف وأيقوناتها",
+  "setFeaturesSub": "الميزات الاختيارية والإسلامية",
+  "setSecuritySub": "قفل التطبيق، إخفاء المبالغ",
+  "setDataSub": "النسخ الاحتياطي، المزامنة، التصدير",
+  "setAccountSub": "الخطة، الدعوات، حذف الحساب",
+  "setHelpSub": "الجولة التعريفية، حول التطبيق"
 }

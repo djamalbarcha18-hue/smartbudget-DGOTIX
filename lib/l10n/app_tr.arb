@@ -2476,5 +2476,17 @@
   "homeFigTopCategoryDesc": "Paranın çoğu nereye gitti",
   "homeFigGoalsDesc": "Hedeflerin ne durumda",
   "homeFigBalanceDesc": "Şu an cüzdanlarındaki para",
-  "homeFigBudgetLeftDesc": "Bütçelerden kalan"
+  "homeFigBudgetLeftDesc": "Bütçelerden kalan",
+  "setRegionTitle": "Dil ve bölge",
+  "setRemindersTitle": "Hatırlatıcılar",
+  "setSecurityTitle": "Güvenlik ve gizlilik",
+  "setDataTitle": "Veri ve eşitleme",
+  "setAccountTitle": "Hesap ve plan",
+  "setHelpTitle": "Yardım ve hakkında",
+  "setCategoriesSub": "Gelir ve gider kategorileri, simgeler",
+  "setFeaturesSub": "İsteğe bağlı ve İslami özellikler",
+  "setSecuritySub": "Uygulama kilidi, tutarları gizle",
+  "setDataSub": "Yedek, eşitleme, dışa aktar",
+  "setAccountSub": "Plan, davetler, hesabı sil",
+  "setHelpSub": "Rehberli tur, hakkında"
 }

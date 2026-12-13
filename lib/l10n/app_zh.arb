@@ -2476,5 +2476,17 @@
   "homeFigTopCategoryDesc": "钱主要花在哪里",
   "homeFigGoalsDesc": "目标进度",
   "homeFigBalanceDesc": "现在钱包里的钱",
-  "homeFigBudgetLeftDesc": "预算剩余"
+  "homeFigBudgetLeftDesc": "预算剩余",
+  "setRegionTitle": "语言和地区",
+  "setRemindersTitle": "提醒",
+  "setSecurityTitle": "安全和隐私",
+  "setDataTitle": "数据和同步",
+  "setAccountTitle": "账户和方案",
+  "setHelpTitle": "帮助和关于",
+  "setCategoriesSub": "收入和支出分类、图标",
+  "setFeaturesSub": "可选功能和伊斯兰功能",
+  "setSecuritySub": "应用锁、隐藏金额",
+  "setDataSub": "备份、同步、导出",
+  "setAccountSub": "方案、邀请、删除账户",
+  "setHelpSub": "引导、关于应用"
 }
