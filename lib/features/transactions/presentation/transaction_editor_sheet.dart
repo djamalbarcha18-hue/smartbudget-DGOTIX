@@ -22,6 +22,7 @@ import 'package:smartbudget/features/transactions/application/custom_categories_
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
 import 'package:smartbudget/features/transactions/domain/categories.dart';
 import 'package:smartbudget/features/transactions/presentation/category_badge.dart';
+import 'package:smartbudget/features/transactions/presentation/category_picker.dart';
 import 'package:smartbudget/features/transactions/domain/transaction.dart';
 import 'package:smartbudget/features/trips/application/trips_controller.dart';
 import 'package:smartbudget/features/trips/domain/trip.dart';
@@ -651,13 +652,16 @@ class _TransactionEditorSheetState
                     ),
                     const SizedBox(height: DsSpacing.md),
                   ],
-                  _CategoryDropdown(
+                  // A grid to pick from (most used first), with "New
+                  // category" to add one on the spot.
+                  CategoryPickerField(
+                    // Follows a value set from outside (a trip item).
+                    key: ValueKey<String?>(_category),
                     label: l.fieldCategory,
                     hint: l.selectCategory,
+                    type: widget.type,
                     value: _category,
-                    badgeType: widget.type,
-                    items: ref.watch(categoriesForProvider(widget.type)),
-                    onChanged: (String? v) => setState(() => _category = v),
+                    onChanged: (String v) => setState(() => _category = v),
                     validator: (String? v) =>
                         v == null ? l.selectCategory : null,
                   ),
@@ -1285,6 +1289,8 @@ class _SplitSection extends StatelessWidget {
                 Expanded(
                   flex: 3,
                   child: _CategoryDropdown(
+                    // A split is always an expense: its lines show their badges.
+                    badgeType: TransactionType.expense,
                     hint: l.selectCategory,
                     value: line.category,
                     items: categories,

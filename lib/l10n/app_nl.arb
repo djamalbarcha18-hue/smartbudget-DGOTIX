@@ -2418,5 +2418,8 @@
   "settingsFeaturesHint": "Toon alleen wat je gebruikt. Verbergen bewaart de gegevens.",
   "featWeeklyDigest": "Weekoverzicht in meldingen",
   "perfNotes": "Opmerkingen",
-  "aiPrivacyNote": "Als je DGOTIX AI iets vraagt, wordt een korte cijfermatige samenvatting van je financiën (zonder namen of omschrijvingen) verstuurd om te antwoorden."
+  "aiPrivacyNote": "Als je DGOTIX AI iets vraagt, wordt een korte cijfermatige samenvatting van je financiën (zonder namen of omschrijvingen) verstuurd om te antwoorden.",
+  "catSearch": "Categorie zoeken",
+  "catMostUsed": "Meest gebruikt",
+  "catNew": "Nieuwe categorie"
 }

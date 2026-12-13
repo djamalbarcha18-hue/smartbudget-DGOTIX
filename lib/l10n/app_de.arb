@@ -2418,5 +2418,8 @@
   "settingsFeaturesHint": "Zeige nur, was du nutzt. Ausblenden behält die Daten.",
   "featWeeklyDigest": "Wochenübersicht in den Benachrichtigungen",
   "perfNotes": "Hinweise",
-  "aiPrivacyNote": "Wenn du DGOTIX AI fragst, wird eine kurze Zahlenübersicht deiner Finanzen (ohne Namen oder Beschreibungen) gesendet, um zu antworten."
+  "aiPrivacyNote": "Wenn du DGOTIX AI fragst, wird eine kurze Zahlenübersicht deiner Finanzen (ohne Namen oder Beschreibungen) gesendet, um zu antworten.",
+  "catSearch": "Kategorie suchen",
+  "catMostUsed": "Meistgenutzt",
+  "catNew": "Neue Kategorie"
 }

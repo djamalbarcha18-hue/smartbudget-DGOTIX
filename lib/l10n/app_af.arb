@@ -2418,5 +2418,8 @@
   "settingsFeaturesHint": "Wys net wat jy gebruik. Versteek hou die data.",
   "featWeeklyDigest": "Weeklikse opsomming in kennisgewings",
   "perfNotes": "Notas",
-  "aiPrivacyNote": "Wanneer jy DGOTIX AI vra, word 'n kort numeriese opsomming van jou finansies (sonder name of beskrywings) gestuur om te antwoord."
+  "aiPrivacyNote": "Wanneer jy DGOTIX AI vra, word 'n kort numeriese opsomming van jou finansies (sonder name of beskrywings) gestuur om te antwoord.",
+  "catSearch": "Soek kategorie",
+  "catMostUsed": "Mees gebruik",
+  "catNew": "Nuwe kategorie"
 }

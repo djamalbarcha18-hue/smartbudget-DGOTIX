@@ -2418,5 +2418,8 @@
   "settingsFeaturesHint": "只显示你用的功能。隐藏不会删除数据。",
   "featWeeklyDigest": "在通知中显示每周摘要",
   "perfNotes": "提示",
-  "aiPrivacyNote": "当你询问 DGOTIX AI 时，会发送一份简短的财务数字摘要（不含名称或描述）用于回答。"
+  "aiPrivacyNote": "当你询问 DGOTIX AI 时，会发送一份简短的财务数字摘要（不含名称或描述）用于回答。",
+  "catSearch": "搜索类别",
+  "catMostUsed": "最常用",
+  "catNew": "新类别"
 }

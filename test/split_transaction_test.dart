@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:smartbudget/features/transactions/presentation/category_picker.dart';
 import 'package:smartbudget/core/l10n/app_lang.dart';
 import 'package:smartbudget/core/localization/fallback_localizations.dart';
 import 'package:smartbudget/core/money/money.dart';
@@ -64,22 +65,30 @@ void main() {
 
   Finder dropdowns() => find.byType(DropdownButtonFormField<String>);
 
+  /// The entry's own category: the grid picker.
+  Future<void> pickMain(WidgetTester tester, String item) async {
+    await tester.tap(find.byType(CategoryPickerField));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(label(item)).last);
+    await tester.pumpAndSettle();
+  }
+
   testWidgets('a supermarket receipt: food, home, a gift; the rest is food',
       (WidgetTester tester) async {
     final (ProviderContainer c, AppLocalizations l) = await open(tester);
     await tester.enterText(find.byType(TextFormField).first, '120');
-    await pick(tester, dropdowns().first, 'الطعام');
+    await pickMain(tester, 'الطعام');
     // Amount, then description, before the split lines.
     await tester.enterText(find.byType(TextFormField).at(1), 'Supermarket');
 
     await tester.tap(find.text(l.splitAction));
     await tester.pumpAndSettle();
-    await pick(tester, dropdowns().at(1), 'الأثاث والمنزل');
+    await pick(tester, dropdowns().at(0), 'الأثاث والمنزل');
     await tester.enterText(
         find.widgetWithText(TextFormField, l.fieldAmount).last, '30');
     await tester.tap(find.text(l.splitAddLine));
     await tester.pumpAndSettle();
-    await pick(tester, dropdowns().at(2), 'الهدايا');
+    await pick(tester, dropdowns().at(1), 'الهدايا');
     await tester.enterText(
         find.widgetWithText(TextFormField, l.fieldAmount).last, '50');
     await tester.pumpAndSettle();
@@ -111,10 +120,10 @@ void main() {
       (WidgetTester tester) async {
     final (ProviderContainer c, AppLocalizations l) = await open(tester);
     await tester.enterText(find.byType(TextFormField).first, '20');
-    await pick(tester, dropdowns().first, 'الطعام');
+    await pickMain(tester, 'الطعام');
     await tester.tap(find.text(l.splitAction));
     await tester.pumpAndSettle();
-    await pick(tester, dropdowns().at(1), 'الهدايا');
+    await pick(tester, dropdowns().at(0), 'الهدايا');
     await tester.enterText(
         find.widgetWithText(TextFormField, l.fieldAmount).last, '25');
     await tester.pumpAndSettle();
@@ -161,7 +170,7 @@ void main() {
       financeRepositoryProvider.overrideWithValue(slow),
     ]);
     await tester.enterText(find.byType(TextFormField).first, '12');
-    await pick(tester, dropdowns().first, 'الطعام');
+    await pickMain(tester, 'الطعام');
     await tester.tap(find.text(l.save));
     await tester.tap(find.text(l.save), warnIfMissed: false);
     await tester.pumpAndSettle(const Duration(milliseconds: 100));

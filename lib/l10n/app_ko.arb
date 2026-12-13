@@ -2418,5 +2418,8 @@
   "settingsFeaturesHint": "사용하는 기능만 표시하세요. 숨겨도 데이터는 유지돼요.",
   "featWeeklyDigest": "알림에 주간 요약",
   "perfNotes": "메모",
-  "aiPrivacyNote": "DGOTIX AI에 질문하면 답변을 위해 재정의 짧은 숫자 요약(이름·설명 제외)이 전송돼요."
+  "aiPrivacyNote": "DGOTIX AI에 질문하면 답변을 위해 재정의 짧은 숫자 요약(이름·설명 제외)이 전송돼요.",
+  "catSearch": "카테고리 검색",
+  "catMostUsed": "자주 사용",
+  "catNew": "새 카테고리"
 }
