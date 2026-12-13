@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/design_system/brand/brand_assets.dart';
+import 'package:smartbudget/design_system/icons/sb_icons.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
@@ -415,7 +416,7 @@ class HomeMonthCard extends ConsumerWidget {
               upIsGood: true),
           _Tile(
               l.kpiSavingsRate,
-              Icons.savings_outlined,
+              SbIcons.moneyBox,
               c.brand,
               MoneyFormatter.percent(summary.savingsRate),
               // In points: 40% to 45% is +5, not +12.5%.
