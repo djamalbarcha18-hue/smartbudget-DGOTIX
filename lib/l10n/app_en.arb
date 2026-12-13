@@ -2840,5 +2840,7 @@
   "@safeSpentToday": {"placeholders": {"amount": {"type": "String"}}},
   "@safeIncomeAhead": {"placeholders": {"amount": {"type": "String"}}},
   "@safeBillsAhead": {"placeholders": {"amount": {"type": "String"}}},
-  "@safeOverIncome": {"placeholders": {"amount": {"type": "String"}}}
+  "@safeOverIncome": {"placeholders": {"amount": {"type": "String"}}},
+  "safeOverToday": "Today's share exceeded by {amount}",
+  "@safeOverToday": {"placeholders": {"amount": {"type": "String"}}}
 }

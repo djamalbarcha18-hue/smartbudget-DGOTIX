@@ -2436,5 +2436,6 @@
   "safeSpentToday": "Vandaag {amount} uitgegeven",
   "safeIncomeAhead": "incl. {amount} verwacht inkomen",
   "safeBillsAhead": "{amount} gereserveerd voor rekeningen",
-  "safeOverIncome": "Uitgaven boven inkomen met {amount}"
+  "safeOverIncome": "Uitgaven boven inkomen met {amount}",
+  "safeOverToday": "Dagdeel overschreden met {amount}"
 }

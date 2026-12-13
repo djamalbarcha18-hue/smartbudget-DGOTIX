@@ -2436,5 +2436,6 @@
   "safeSpentToday": "{amount} spesi oggi",
   "safeIncomeAhead": "include {amount} di entrate in arrivo",
   "safeBillsAhead": "{amount} accantonati per bollette",
-  "safeOverIncome": "Le spese superano le entrate di {amount}"
+  "safeOverIncome": "Le spese superano le entrate di {amount}",
+  "safeOverToday": "Quota di oggi superata di {amount}"
 }

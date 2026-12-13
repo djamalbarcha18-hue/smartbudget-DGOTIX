@@ -2436,5 +2436,6 @@
   "safeSpentToday": "Danas potrošeno {amount}",
   "safeIncomeAhead": "uključuje {amount} očekivanih prihoda",
   "safeBillsAhead": "{amount} odvojeno za račune",
-  "safeOverIncome": "Troškovi su veći od prihoda za {amount}"
+  "safeOverIncome": "Troškovi su veći od prihoda za {amount}",
+  "safeOverToday": "Današnji dio prekoračen za {amount}"
 }

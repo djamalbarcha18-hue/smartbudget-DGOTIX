@@ -2436,5 +2436,6 @@
   "safeSpentToday": "{amount} zimetumika leo",
   "safeIncomeAhead": "inajumuisha mapato {amount} yanayotarajiwa",
   "safeBillsAhead": "{amount} zimetengwa kwa bili",
-  "safeOverIncome": "Matumizi yamezidi mapato kwa {amount}"
+  "safeOverIncome": "Matumizi yamezidi mapato kwa {amount}",
+  "safeOverToday": "Fungu la leo limezidi kwa {amount}"
 }

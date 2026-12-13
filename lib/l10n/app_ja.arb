@@ -2436,5 +2436,6 @@
   "safeSpentToday": "今日の支出 {amount}",
   "safeIncomeAhead": "予定収入 {amount} を含む",
   "safeBillsAhead": "請求用に {amount} を確保",
-  "safeOverIncome": "支出が収入を {amount} 上回っています"
+  "safeOverIncome": "支出が収入を {amount} 上回っています",
+  "safeOverToday": "今日の枠を {amount} 超過"
 }

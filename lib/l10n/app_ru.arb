@@ -2436,5 +2436,6 @@
   "safeSpentToday": "Сегодня потрачено {amount}",
   "safeIncomeAhead": "включая {amount} ожидаемого дохода",
   "safeBillsAhead": "{amount} отложено на счета",
-  "safeOverIncome": "Расходы превышают доход на {amount}"
+  "safeOverIncome": "Расходы превышают доход на {amount}",
+  "safeOverToday": "Дневная доля превышена на {amount}"
 }

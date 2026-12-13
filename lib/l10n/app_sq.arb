@@ -2436,5 +2436,6 @@
   "safeSpentToday": "{amount} shpenzuar sot",
   "safeIncomeAhead": "përfshin {amount} të ardhura në pritje",
   "safeBillsAhead": "{amount} të ndara për fatura",
-  "safeOverIncome": "Shpenzimet i kalojnë të ardhurat me {amount}"
+  "safeOverIncome": "Shpenzimet i kalojnë të ardhurat me {amount}",
+  "safeOverToday": "Pjesa e sotme u tejkalua me {amount}"
 }

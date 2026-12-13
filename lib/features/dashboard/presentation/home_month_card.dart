@@ -317,7 +317,12 @@ class HomeMonthCard extends ConsumerWidget {
                         l.safeFromBudget
                       else
                         l.safeFromIncome,
-                      if (safe.spentToday > 0)
+                      // Past today's share: by how much, since 0 alone
+                      // does not say it.
+                      if (safe.spentToday > safe.perDay)
+                        l.safeOverToday(money(Money(
+                            safe.spentToday - safe.perDay, currency)))
+                      else if (safe.spentToday > 0)
                         l.safeSpentToday(
                             money(Money(safe.spentToday, currency))),
                       if (safe.incomeAhead > 0)

@@ -2635,5 +2635,6 @@
   "safeSpentToday": "صرفت اليوم {amount}",
   "safeIncomeAhead": "يشمل {amount} دخلًا منتظرًا",
   "safeBillsAhead": "بعد حجز {amount} لفواتير قادمة",
-  "safeOverIncome": "مصروفاتك تجاوزت دخلك بـ {amount}"
+  "safeOverIncome": "مصروفاتك تجاوزت دخلك بـ {amount}",
+  "safeOverToday": "تجاوزت حصة اليوم بـ {amount}"
 }

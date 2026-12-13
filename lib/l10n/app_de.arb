@@ -2436,5 +2436,6 @@
   "safeSpentToday": "Heute {amount} ausgegeben",
   "safeIncomeAhead": "inkl. {amount} erwartetes Einkommen",
   "safeBillsAhead": "{amount} für Rechnungen zurückgelegt",
-  "safeOverIncome": "Ausgaben über dem Einkommen um {amount}"
+  "safeOverIncome": "Ausgaben über dem Einkommen um {amount}",
+  "safeOverToday": "Tagesanteil um {amount} überschritten"
 }

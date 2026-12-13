@@ -2436,5 +2436,6 @@
   "safeSpentToday": "{amount} dépensés aujourd'hui",
   "safeIncomeAhead": "dont {amount} de revenus à venir",
   "safeBillsAhead": "{amount} réservés aux factures",
-  "safeOverIncome": "Vos dépenses dépassent vos revenus de {amount}"
+  "safeOverIncome": "Vos dépenses dépassent vos revenus de {amount}",
+  "safeOverToday": "Part du jour dépassée de {amount}"
 }

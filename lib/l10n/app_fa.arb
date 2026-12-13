@@ -2436,5 +2436,6 @@
   "safeSpentToday": "امروز {amount} خرج شد",
   "safeIncomeAhead": "شامل {amount} درآمد آینده",
   "safeBillsAhead": "{amount} برای قبض‌ها کنار گذاشته شد",
-  "safeOverIncome": "خرج از درآمد {amount} بیشتر است"
+  "safeOverIncome": "خرج از درآمد {amount} بیشتر است",
+  "safeOverToday": "سهم امروز {amount} رد شد"
 }

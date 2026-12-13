@@ -2436,5 +2436,6 @@
   "safeSpentToday": "An kashe {amount} yau",
   "safeIncomeAhead": "ya haɗa da {amount} kuɗin shiga mai zuwa",
   "safeBillsAhead": "An ware {amount} don kuɗaɗen biya",
-  "safeOverIncome": "Kashewa ta wuce kuɗin shiga da {amount}"
+  "safeOverIncome": "Kashewa ta wuce kuɗin shiga da {amount}",
+  "safeOverToday": "An wuce rabon yau da {amount}"
 }

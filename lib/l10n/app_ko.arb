@@ -2436,5 +2436,6 @@
   "safeSpentToday": "오늘 {amount} 지출",
   "safeIncomeAhead": "예정 수입 {amount} 포함",
   "safeBillsAhead": "청구서용 {amount} 확보",
-  "safeOverIncome": "지출이 수입보다 {amount} 많아요"
+  "safeOverIncome": "지출이 수입보다 {amount} 많아요",
+  "safeOverToday": "오늘 몫을 {amount} 초과"
 }

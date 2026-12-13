@@ -2436,5 +2436,6 @@
   "safeSpentToday": "{amount} terpakai hari ini",
   "safeIncomeAhead": "termasuk {amount} pemasukan mendatang",
   "safeBillsAhead": "{amount} disisihkan untuk tagihan",
-  "safeOverIncome": "Pengeluaran melebihi pemasukan {amount}"
+  "safeOverIncome": "Pengeluaran melebihi pemasukan {amount}",
+  "safeOverToday": "Jatah hari ini terlampaui {amount}"
 }

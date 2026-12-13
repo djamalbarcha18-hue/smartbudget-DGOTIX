@@ -2436,5 +2436,6 @@
   "safeSpentToday": "آج {amount} خرچ",
   "safeIncomeAhead": "{amount} متوقع آمدنی شامل",
   "safeBillsAhead": "بلوں کے لیے {amount} الگ",
-  "safeOverIncome": "خرچ آمدنی سے {amount} زیادہ"
+  "safeOverIncome": "خرچ آمدنی سے {amount} زیادہ",
+  "safeOverToday": "آج کا حصہ {amount} سے تجاوز"
 }
