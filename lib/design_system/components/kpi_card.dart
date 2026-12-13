@@ -62,7 +62,11 @@ class KpiCard extends StatefulWidget {
     this.loading = false,
     this.count,
     this.large = false,
+    this.showEye = true,
   });
+
+  /// Off when the eye sits once on the card that holds these figures.
+  final bool showEye;
 
   /// Keeps the big figure and icon even when two cards sit side by side
   /// (the home card's "figures" style); the layout still tightens.
@@ -179,7 +183,7 @@ class _KpiCardState extends State<KpiCard> {
                   ),
                 ),
               ),
-              if (privacy != null)
+              if (privacy != null && widget.showEye)
                 PrivacyEyeButton(
                   hidden: privacy.masked,
                   tooltip:
