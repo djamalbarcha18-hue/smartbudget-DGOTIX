@@ -757,10 +757,12 @@ class _RingCard extends StatelessWidget {
           children: <Widget>[
             Row(
               children: <Widget>[
-                const Expanded(
+                Expanded(
                   child: Align(
                     alignment: AlignmentDirectional.centerStart,
-                    child: BrandMark(onDark: false),
+                    child: BrandMark(
+                        onDark:
+                            Theme.of(context).brightness == Brightness.dark),
                   ),
                 ),
                 PrivacyEyeButton.of(context),
@@ -1137,10 +1139,12 @@ class _TilesCard extends StatelessWidget {
           children: <Widget>[
             Row(
               children: <Widget>[
-                const Expanded(
+                Expanded(
                   child: Align(
                     alignment: AlignmentDirectional.centerStart,
-                    child: BrandMark(onDark: false),
+                    child: BrandMark(
+                        onDark:
+                            Theme.of(context).brightness == Brightness.dark),
                   ),
                 ),
                 PrivacyEyeButton.of(context),
