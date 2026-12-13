@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/core/l10n/app_lang.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
@@ -342,6 +343,205 @@ class _NewCategoryDialogState extends State<_NewCategoryDialog> {
             onPressed: () => Navigator.of(context).pop(),
             child: Text(l.cancel)),
         FilledButton(onPressed: _done, child: Text(l.addCategory)),
+      ],
+    );
+  }
+}
+
+/// The categories page in Settings: every category of both kinds as a grid
+/// of badges (the same as the picker), "+ New category" with the smart
+/// dialog, and a tap on one's own category to change its icon (and, PRO, its
+/// colour) or delete it. Built-in categories keep their fixed look, so the
+/// charts keep telling neighbours apart.
+class CategoryHub extends ConsumerStatefulWidget {
+  const CategoryHub({super.key});
+
+  @override
+  ConsumerState<CategoryHub> createState() => _CategoryHubState();
+}
+
+class _CategoryHubState extends ConsumerState<CategoryHub> {
+  TransactionType _type = TransactionType.expense;
+
+  Future<void> _addNew() async {
+    final (String, CustomCategoryLook?)? r =
+        await showDialog<(String, CustomCategoryLook?)>(
+      context: context,
+      builder: (BuildContext ctx) => _NewCategoryDialog(type: _type),
+    );
+    final String v = (r?.$1 ?? '').trim();
+    if (v.isEmpty || !mounted) return;
+    await ref.read(customCategoriesProvider.notifier).add(_type, v);
+    saveCategoryLook(ref, _type, v, r!.$2);
+  }
+
+  Future<void> _open(String cat, bool custom) async {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final AppLang lang = appLangOf(context);
+    if (!custom) {
+      AppNotify.info(l.catBuiltIn);
+      return;
+    }
+    final TransactionType type = _type;
+    final String? action = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      builder: (BuildContext ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            CategoryBadge(category: cat, type: type, size: 52),
+            const SizedBox(height: DsSpacing.sm),
+            Text(Catalog.label(cat, lang: lang),
+                style: Theme.of(ctx)
+                    .textTheme
+                    .titleMedium
+                    ?.copyWith(fontWeight: FontWeight.w700)),
+            const SizedBox(height: DsSpacing.sm),
+            ListTile(
+              leading: const Icon(Icons.palette_outlined),
+              title: Text(l.catChangeIcon),
+              onTap: () => Navigator.of(ctx).pop('look'),
+            ),
+            ListTile(
+              leading: Icon(Icons.delete_outline_rounded,
+                  color: ctx.dsColors.expense),
+              title: Text(l.catDelete,
+                  style: TextStyle(color: ctx.dsColors.expense)),
+              onTap: () => Navigator.of(ctx).pop('delete'),
+            ),
+            const SizedBox(height: DsSpacing.sm),
+          ],
+        ),
+      ),
+    );
+    if (!mounted || action == null) return;
+    if (action == 'delete') {
+      await ref.read(customCategoriesProvider.notifier).remove(type, cat);
+      await ref.read(categoryStylesProvider.notifier).remove(type, cat);
+      return;
+    }
+    final CustomCategoryLook? look = await CategoryLookSheet.show(context,
+        type: type,
+        look: ref.read(categoryStylesProvider)[categoryLookKey(type, cat)] ??
+            autoCategoryLook(cat, type));
+    if (look == null || !mounted) return;
+    saveCategoryLook(ref, type, cat, look);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
+    final AppLang lang = appLangOf(context);
+    final List<String> all = ref.watch(categoriesForProvider(_type));
+    final Set<String> custom =
+        ref.watch(customCategoriesProvider).forType(_type).toSet();
+
+    Widget tile(String cat) {
+      final bool mine = custom.contains(cat);
+      return InkWell(
+        borderRadius: DsRadius.brMd,
+        onTap: () => _open(cat, mine),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 2),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Stack(
+                clipBehavior: Clip.none,
+                children: <Widget>[
+                  CategoryBadge(category: cat, type: _type, size: 44),
+                  // One's own categories carry a small pencil: they can be
+                  // changed.
+                  if (mine)
+                    PositionedDirectional(
+                      end: -4,
+                      bottom: -2,
+                      child: Container(
+                        padding: const EdgeInsets.all(2),
+                        decoration: BoxDecoration(
+                            color: c.surface, shape: BoxShape.circle),
+                        child: Icon(Icons.edit_rounded,
+                            size: 12, color: c.brand),
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Text(Catalog.label(cat, lang: lang),
+                  maxLines: 2,
+                  textAlign: TextAlign.center,
+                  overflow: TextOverflow.ellipsis,
+                  style: t.labelSmall?.copyWith(fontWeight: FontWeight.w600)),
+            ],
+          ),
+        ),
+      );
+    }
+
+    final Widget addTile = InkWell(
+      borderRadius: DsRadius.brMd,
+      onTap: _addNew,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: <Widget>[
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: c.brand, width: 1.5),
+            ),
+            child: Icon(Icons.add_rounded, color: c.brand),
+          ),
+          const SizedBox(height: 6),
+          Text(l.catNew,
+              maxLines: 2,
+              textAlign: TextAlign.center,
+              style: t.labelSmall
+                  ?.copyWith(color: c.brand, fontWeight: FontWeight.w700)),
+        ],
+      ),
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        SegmentedButton<TransactionType>(
+          segments: <ButtonSegment<TransactionType>>[
+            ButtonSegment<TransactionType>(
+                value: TransactionType.expense,
+                label: Text(l.txnTypeExpense),
+                icon: const Icon(Icons.north_east_rounded, size: 16)),
+            ButtonSegment<TransactionType>(
+                value: TransactionType.income,
+                label: Text(l.txnTypeIncome),
+                icon: const Icon(Icons.south_west_rounded, size: 16)),
+          ],
+          selected: <TransactionType>{_type},
+          onSelectionChanged: (Set<TransactionType> s) =>
+              setState(() => _type = s.first),
+        ),
+        const SizedBox(height: DsSpacing.sm),
+        Text(l.catHubHint, style: t.bodySmall?.copyWith(color: c.textMuted)),
+        const SizedBox(height: DsSpacing.md),
+        GridView.count(
+          crossAxisCount: 4,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          mainAxisSpacing: DsSpacing.sm,
+          crossAxisSpacing: DsSpacing.xs,
+          childAspectRatio: 0.7,
+          children: <Widget>[
+            addTile,
+            // One's own first, then the built-in ones.
+            for (final String cat in all) if (custom.contains(cat)) tile(cat),
+            for (final String cat in all) if (!custom.contains(cat)) tile(cat),
+          ],
+        ),
       ],
     );
   }

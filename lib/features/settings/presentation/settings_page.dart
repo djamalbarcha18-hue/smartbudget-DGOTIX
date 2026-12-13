@@ -8,13 +8,15 @@ import 'package:smartbudget/features/settings/presentation/optional_features_sec
 import 'package:smartbudget/features/settings/presentation/islamic_features_section.dart';
 import 'package:smartbudget/features/billing/presentation/upgrade_popup.dart';
 import 'package:smartbudget/core/time/clock_sync_controller.dart';
-import 'package:smartbudget/core/config/app_config.dart';
 import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
 import 'package:smartbudget/features/auth/domain/auth_user.dart';
 import 'package:smartbudget/features/dashboard/application/dashboard_controller.dart';
 import 'package:smartbudget/features/dashboard/presentation/home_card_sheet.dart';
 import 'package:smartbudget/features/transactions/domain/category_icon_suggest.dart';
+import 'package:smartbudget/features/transactions/presentation/category_picker.dart';
+import 'package:smartbudget/features/billing/domain/pro_highlights.dart';
+import 'package:smartbudget/design_system/components/glass_card.dart';
 import 'package:smartbudget/core/money/currency.dart';
 import 'package:smartbudget/core/money/number_style.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
@@ -24,8 +26,6 @@ import 'package:smartbudget/core/theme/theme_reveal.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/design_system/components/currency_flag.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
-import 'package:smartbudget/design_system/components/glass_card.dart';
-import 'package:smartbudget/design_system/components/latin_digits_formatter.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
@@ -49,7 +49,6 @@ import 'package:smartbudget/features/goals/application/goals_controller.dart';
 import 'package:smartbudget/features/portfolio/application/portfolio_controller.dart';
 import 'package:smartbudget/features/account/presentation/delete_account_section.dart';
 import 'package:smartbudget/features/app_lock/presentation/app_lock_section.dart';
-import 'package:smartbudget/features/install/presentation/install_widgets.dart';
 import 'package:smartbudget/features/reminders/data/reminder_notifications.dart';
 import 'package:smartbudget/features/reminders/presentation/reminder_section.dart';
 import 'package:smartbudget/features/settings/presentation/language_picker.dart';
@@ -58,19 +57,13 @@ import 'package:smartbudget/features/offers/presentation/partner_offer_card.dart
 import 'package:smartbudget/features/settings/presentation/base_currency_change.dart';
 import 'package:smartbudget/features/settings/presentation/clock_section.dart';
 import 'package:smartbudget/features/transactions/application/category_icon_style.dart';
-import 'package:smartbudget/features/transactions/application/category_styles_controller.dart';
-import 'package:smartbudget/features/transactions/application/custom_categories_controller.dart';
-import 'package:smartbudget/features/transactions/presentation/category_badge.dart';
-import 'package:smartbudget/features/transactions/presentation/category_look_picker.dart';
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
-import 'package:smartbudget/features/transactions/domain/transaction.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 import 'package:smartbudget/features/billing/application/feature_gate_provider.dart';
 import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
 import 'package:smartbudget/features/billing/presentation/upgrade_prompt.dart';
 import 'package:smartbudget/features/privacy/presentation/privacy_section.dart';
 import 'package:smartbudget/design_system/notifications/app_notify.dart';
-import 'package:smartbudget/features/smart_guide/application/smart_guide_controller.dart';
 
 /// Settings, as WhatsApp does it: a short list of areas, each with one line
 /// saying what it holds (or its current value), and each opening its own
@@ -85,8 +78,7 @@ enum SettingsArea {
   reminders,
   security,
   data,
-  account,
-  help;
+  account;
 
   static SettingsArea? byName(String? name) {
     for (final SettingsArea a in values) {
@@ -111,7 +103,6 @@ class SettingsPage extends ConsumerWidget {
         SettingsArea.security => l.setSecurityTitle,
         SettingsArea.data => l.setDataTitle,
         SettingsArea.account => l.setAccountTitle,
-        SettingsArea.help => l.setHelpTitle,
       };
 
   @override
@@ -160,6 +151,23 @@ class SettingsPage extends ConsumerWidget {
                       _ThemeStylePicker(mode: mode),
                     ],
                   ],
+                ),
+              ),
+              const SizedBox(height: DsSpacing.lg),
+              // Plain icons: how the app looks, so here (not in categories).
+              _SettingsSection(
+                icon: Icons.category_outlined,
+                title: l.categoryIconsPlain,
+                header: false,
+                child: Consumer(
+                  builder: (BuildContext context, WidgetRef ref, _) =>
+                      SwitchListTile.adaptive(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(l.categoryIconsPlain),
+                    value: ref.watch(categoryIconsPlainProvider),
+                    onChanged: (bool v) =>
+                        ref.read(categoryIconsPlainProvider.notifier).set(v),
+                  ),
                 ),
               ),
               const SizedBox(height: DsSpacing.lg),
@@ -242,32 +250,8 @@ class SettingsPage extends ConsumerWidget {
               _SettingsSection(
                 icon: Icons.category_outlined,
                 title: l.settingsCategories,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    Consumer(
-                      builder: (BuildContext context, WidgetRef ref, _) =>
-                          SwitchListTile.adaptive(
-                        contentPadding: EdgeInsets.zero,
-                        title: Text(l.categoryIconsPlain),
-                        value: ref.watch(categoryIconsPlainProvider),
-                        onChanged: (bool v) => ref
-                            .read(categoryIconsPlainProvider.notifier)
-                            .set(v),
-                      ),
-                    ),
-                    const SizedBox(height: DsSpacing.lg),
-                    _CategoryManager(
-                      title: l.customIncomeCategories,
-                      type: TransactionType.income,
-                    ),
-                    const SizedBox(height: DsSpacing.lg),
-                    _CategoryManager(
-                      title: l.customExpenseCategories,
-                      type: TransactionType.expense,
-                    ),
-                  ],
-                ),
+                header: false,
+                child: const CategoryHub(),
               ),
             ],
       SettingsArea.features => <Widget>[
@@ -300,6 +284,7 @@ class SettingsPage extends ConsumerWidget {
                 _SettingsSection(
                   icon: Icons.notifications_active_outlined,
                   title: l.reminderTitle,
+                  header: false,
                   child: const ReminderSection(),
                 ),
                 const SizedBox(height: DsSpacing.lg),
@@ -316,6 +301,13 @@ class SettingsPage extends ConsumerWidget {
                 icon: Icons.visibility_off_outlined,
                 title: l.settingsPrivacy,
                 child: const PrivacySection(),
+              ),
+              const SizedBox(height: DsSpacing.lg),
+              // Last, apart: deleting the account and its data.
+              _SettingsSection(
+                icon: Icons.delete_forever_outlined,
+                title: l.setDeleteTitle,
+                child: const DeleteAccountSection(),
               ),
             ],
       SettingsArea.data => <Widget>[
@@ -344,53 +336,20 @@ class SettingsPage extends ConsumerWidget {
               ],
             ],
       SettingsArea.account => <Widget>[
+              // The plan first: what you are on, and the way to Pro or to
+              // managing it.
+              const _PlanCard(),
+              const SizedBox(height: DsSpacing.lg),
               const InviteRewardsCard(),
               const SizedBox(height: DsSpacing.lg),
-              _SettingsSection(
-                icon: Icons.manage_accounts_outlined,
-                title: l.settingsAccount,
-                child: const DeleteAccountSection(),
-              ),
-            ],
-      SettingsArea.help => <Widget>[
-              _SettingsSection(
-                icon: Icons.explore_outlined,
-                title: l.sgTourSettingsTitle,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    DsButton(
-                      key: const ValueKey<String>('smart-guide-replay'),
-                      label: l.sgTourReplay,
-                      icon: Icons.play_circle_outline_rounded,
-                      variant: DsButtonVariant.secondary,
-                      onPressed: () =>
-                          ref.read(smartGuideProvider.notifier).start(),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: DsSpacing.lg),
-              if (kIsWeb) ...<Widget>[
-                _SettingsSection(
-                  icon: Icons.install_mobile_rounded,
-                  title: l.installSettingsTitle,
-                  child: const InstallSection(),
-                ),
-                const SizedBox(height: DsSpacing.lg),
-              ],
-
-              _SettingsSection(
-                icon: Icons.info_outline_rounded,
-                title: l.settingsAbout,
-                child: Column(
-                  children: <Widget>[
-                    _AboutRow(
-                      label: l.aboutAppName,
-                      value: '${AppConfig.parentBrand} · ${AppConfig.appName}',
-                    ),
-                    _AboutRow(label: l.aboutVersion, value: AppConfig.version),
-                  ],
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: DsButton(
+                  label: l.authSignOut,
+                  icon: Icons.logout_rounded,
+                  variant: DsButtonVariant.secondary,
+                  onPressed: () =>
+                      ref.read(authControllerProvider.notifier).signOut(),
                 ),
               ),
             ],
@@ -477,11 +436,11 @@ class _SettingsHomeState extends ConsumerState<_SettingsHome> {
           (w, SettingsArea.region),
         for (final String w in <String>[
           l.settingsCategories,
-          l.customIncomeCategories,
-          l.customExpenseCategories,
-          l.categoryIconsPlain,
+          l.catNew,
+          l.catChangeIcon,
         ])
           (w, SettingsArea.categories),
+        (l.categoryIconsPlain, SettingsArea.appearance),
         for (final String w in <String>[
           l.settingsFeatures,
           l.islamicFeaturesSection,
@@ -502,17 +461,12 @@ class _SettingsHomeState extends ConsumerState<_SettingsHome> {
           (w, SettingsArea.data),
         for (final String w in <String>[
           l.settingsAccount,
+          l.planCurrent,
           l.inviteTitle,
-          l.deleteAccount,
+          l.authSignOut,
         ])
           (w, SettingsArea.account),
-        for (final String w in <String>[
-          l.sgTourSettingsTitle,
-          if (kIsWeb) l.installSettingsTitle,
-          l.settingsAbout,
-          l.aboutVersion,
-        ])
-          (w, SettingsArea.help),
+        (l.deleteAccount, SettingsArea.security),
       ];
 
   @override
@@ -554,7 +508,6 @@ class _SettingsHomeState extends ConsumerState<_SettingsHome> {
       (SettingsArea.security, Icons.lock_outline_rounded, l.setSecuritySub),
       (SettingsArea.data, Icons.cloud_outlined, l.setDataSub),
       (SettingsArea.account, Icons.person_outline_rounded, l.setAccountSub),
-      (SettingsArea.help, Icons.help_outline_rounded, l.setHelpSub),
     ];
 
     final String? name = user?.displayName;
@@ -714,10 +667,99 @@ class _SettingsHomeState extends ConsumerState<_SettingsHome> {
                   ],
                 ),
               ),
+              const SizedBox(height: DsSpacing.lg),
+              // Help lives in one place: the support page.
+              Material(
+                color: c.surface,
+                borderRadius: BorderRadius.circular(18),
+                clipBehavior: Clip.antiAlias,
+                child: ListTile(
+                  key: const ValueKey<String>('settings-support'),
+                  contentPadding: const EdgeInsets.symmetric(
+                      horizontal: DsSpacing.lg, vertical: 4),
+                  leading: Icon(Icons.help_outline_rounded, color: c.textMuted),
+                  title: Text(l.pageSupport,
+                      style:
+                          t.bodyLarge?.copyWith(fontWeight: FontWeight.w600)),
+                  subtitle: Text(l.setHelpSub,
+                      style: t.bodySmall?.copyWith(color: c.textMuted)),
+                  onTap: () => context.go('/support'),
+                ),
+              ),
               ],
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// The plan on the account page: the one you are on, and either the best of
+/// Pro with the way to it, or the way to manage Pro.
+class _PlanCard extends ConsumerWidget {
+  const _PlanCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
+    final Plan plan = ref.watch(effectivePlanProvider);
+    final bool pro = plan == Plan.pro;
+    return GlassCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              Icon(Icons.workspace_premium_outlined, size: 20, color: c.brand),
+              const SizedBox(width: DsSpacing.sm),
+              Expanded(
+                child: Text(l.planCurrent,
+                    style: t.titleMedium?.copyWith(color: c.textMuted)),
+              ),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                decoration: BoxDecoration(
+                  color: c.brand.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(planName(l, plan),
+                    style: t.labelLarge?.copyWith(
+                        color: c.brand, fontWeight: FontWeight.w800)),
+              ),
+            ],
+          ),
+          if (!pro) ...<Widget>[
+            const SizedBox(height: DsSpacing.md),
+            for (final ProHighlight h in ProHighlights.forPopup().take(3))
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Row(
+                  children: <Widget>[
+                    Icon(h.icon, size: 18, color: c.brand),
+                    const SizedBox(width: DsSpacing.sm),
+                    Expanded(
+                        child: Text(h.text(l),
+                            style: t.bodyMedium
+                                ?.copyWith(color: c.textPrimary))),
+                  ],
+                ),
+              ),
+          ],
+          const SizedBox(height: DsSpacing.md),
+          DsButton(
+            label: pro ? l.setManagePlan : upgradeLabel(l),
+            icon: pro
+                ? Icons.manage_accounts_outlined
+                : Icons.workspace_premium_rounded,
+            variant: pro ? DsButtonVariant.secondary : DsButtonVariant.primary,
+            expand: true,
+            onPressed: () => context.go('/plans'),
+          ),
+        ],
       ),
     );
   }
@@ -1041,11 +1083,15 @@ class _SettingsSection extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.child,
+    this.header = true,
   });
 
   final IconData icon;
   final String title;
   final Widget child;
+
+  /// Off when the page's own title already says it (a page of one section).
+  final bool header;
 
   @override
   Widget build(BuildContext context) {
@@ -1054,14 +1100,16 @@ class _SettingsSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Row(
-            children: <Widget>[
-              Icon(icon, size: 18, color: c.brand),
-              const SizedBox(width: DsSpacing.sm),
-              Text(title, style: Theme.of(context).textTheme.titleMedium),
-            ],
-          ),
-          const SizedBox(height: DsSpacing.lg),
+          if (header) ...<Widget>[
+            Row(
+              children: <Widget>[
+                Icon(icon, size: 18, color: c.brand),
+                const SizedBox(width: DsSpacing.sm),
+                Text(title, style: Theme.of(context).textTheme.titleMedium),
+              ],
+            ),
+            const SizedBox(height: DsSpacing.lg),
+          ],
           child,
         ],
       ),
@@ -1159,31 +1207,6 @@ class _SegmentChip extends StatelessWidget {
   }
 }
 
-class _AboutRow extends StatelessWidget {
-  const _AboutRow({required this.label, required this.value});
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    final DsColors c = context.dsColors;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: DsSpacing.sm),
-      child: Row(
-        children: <Widget>[
-          Expanded(
-            child: Text(label,
-                style: Theme.of(context)
-                    .textTheme
-                    .bodyMedium
-                    ?.copyWith(color: c.textMuted)),
-          ),
-          Text(value, style: Theme.of(context).textTheme.titleSmall),
-        ],
-      ),
-    );
-  }
-}
 
 /// Developer tools: load deterministic 2026 sample data to test the template.
 class _DeveloperSection extends ConsumerStatefulWidget {
@@ -1614,183 +1637,7 @@ class _ActionButton extends StatelessWidget {
   }
 }
 
-/// Add/remove user-defined categories for one [TransactionType].
-class _CategoryManager extends ConsumerStatefulWidget {
-  const _CategoryManager({required this.title, required this.type});
-  final String title;
-  final TransactionType type;
 
-  @override
-  ConsumerState<_CategoryManager> createState() => _CategoryManagerState();
-}
-
-class _CategoryManagerState extends ConsumerState<_CategoryManager> {
-  final TextEditingController _ctrl = TextEditingController();
-
-  /// The look the new category gets: picked from its name while typing,
-  /// until the user picks one by hand.
-  CustomCategoryLook? _look;
-  bool _picked = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _ctrl.addListener(_onName);
-  }
-
-  void _onName() {
-    setState(() {
-      if (!_picked) _look = autoCategoryLook(_ctrl.text, widget.type);
-    });
-  }
-
-  @override
-  void dispose() {
-    _ctrl.removeListener(_onName);
-    _ctrl.dispose();
-    super.dispose();
-  }
-
-  void _add() {
-    final String name = _ctrl.text.trim();
-    if (name.isEmpty) return;
-    ref.read(customCategoriesProvider.notifier).add(widget.type, name);
-    // The look is a PRO extra; a free category keeps the neutral tag.
-    saveCategoryLook(ref, widget.type, name, _look);
-    _picked = false;
-    _ctrl.clear();
-  }
-
-  /// A tap on one's own category changes its icon (and, PRO, its colour).
-  Future<void> _edit(String name) async {
-    final CustomCategoryLook? look = await CategoryLookSheet.show(context,
-        type: widget.type,
-        look: ref.read(categoryStylesProvider)[
-                categoryLookKey(widget.type, name)] ??
-            autoCategoryLook(name, widget.type));
-    if (look == null || !mounted) return;
-    saveCategoryLook(ref, widget.type, name, look);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final DsColors c = context.dsColors;
-    final AppLocalizations l = AppLocalizations.of(context);
-    final List<String> items =
-        ref.watch(customCategoriesProvider).forType(widget.type);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Text(widget.title, style: Theme.of(context).textTheme.titleSmall),
-        const SizedBox(height: DsSpacing.sm),
-        Row(
-          children: <Widget>[
-            Expanded(
-              child: TextField(
-                inputFormatters: LatinDigitsFormatter.only,
-                controller: _ctrl,
-                textInputAction: TextInputAction.done,
-                onSubmitted: (_) => _add(),
-                decoration: InputDecoration(
-                  isDense: true,
-                  hintText: l.addCategoryHint,
-                  filled: true,
-                  fillColor: c.surfaceMuted,
-                  contentPadding: const EdgeInsets.symmetric(
-                      horizontal: DsSpacing.md, vertical: DsSpacing.sm),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: DsRadius.brMd,
-                    borderSide: BorderSide(color: c.border),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: DsRadius.brMd,
-                    borderSide: BorderSide(color: c.brand),
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(width: DsSpacing.sm),
-            Material(
-              color: c.brand,
-              borderRadius: DsRadius.brMd,
-              child: InkWell(
-                onTap: _add,
-                borderRadius: DsRadius.brMd,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: DsSpacing.lg, vertical: DsSpacing.md),
-                  child: Text(l.addCategory,
-                      style: Theme.of(context)
-                          .textTheme
-                          .labelLarge
-                          ?.copyWith(color: c.onBrand)),
-                ),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: DsSpacing.md),
-        // Shown once a name is typed: the icon follows the name.
-        AnimatedSize(
-          duration: const Duration(milliseconds: 200),
-          alignment: AlignmentDirectional.topStart,
-          child: AppEnv.categoryIconPicker && _ctrl.text.trim().isNotEmpty
-              ? Padding(
-                  padding: const EdgeInsets.only(bottom: DsSpacing.md),
-                  child: CategoryLookRow(
-                    type: widget.type,
-                    name: _ctrl.text,
-                    look: _look,
-                    onPicked: (CustomCategoryLook l) => setState(() {
-                      _look = l;
-                      _picked = true;
-                    }),
-                  ),
-                )
-              : const SizedBox(width: double.infinity),
-        ),
-        if (items.isEmpty)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: DsSpacing.xs),
-            child: Text(l.noCustomCategories,
-                style: Theme.of(context)
-                    .textTheme
-                    .bodySmall
-                    ?.copyWith(color: c.textFaint)),
-          )
-        else
-          Wrap(
-            spacing: DsSpacing.sm,
-            runSpacing: DsSpacing.sm,
-            children: <Widget>[
-              for (final String name in items)
-                InputChip(
-                  onPressed: AppEnv.categoryIconPicker
-                      ? () => _edit(name)
-                      : null,
-                  avatar: CategoryBadge(
-                      category: name, type: widget.type, size: 24),
-                  label: Text(name),
-                  backgroundColor: c.surfaceMuted,
-                  side: BorderSide(color: c.border),
-                  deleteIcon: const Icon(Icons.close_rounded, size: 16),
-                  deleteButtonTooltipMessage: l.removeCategory,
-                  onDeleted: () {
-                    ref
-                        .read(customCategoriesProvider.notifier)
-                        .remove(widget.type, name);
-                    ref
-                        .read(categoryStylesProvider.notifier)
-                        .remove(widget.type, name);
-                  },
-                ),
-            ],
-          ),
-      ],
-    );
-  }
-}
 
 /// The three ways of writing amounts, each shown as it looks.
 class _NumberStyleField extends ConsumerWidget {
