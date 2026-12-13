@@ -364,8 +364,9 @@ class _SmartFocus extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       Text(v.title,
-                          style: t.titleSmall
-                              ?.copyWith(fontWeight: FontWeight.w700)),
+                          style: t.titleSmall?.copyWith(
+                              color: c.textPrimary,
+                              fontWeight: FontWeight.w700)),
                       const SizedBox(height: 2),
                       Text(v.description,
                           maxLines: 2,
