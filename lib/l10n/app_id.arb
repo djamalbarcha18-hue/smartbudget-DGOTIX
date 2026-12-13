@@ -2421,5 +2421,11 @@
   "aiPrivacyNote": "Saat bertanya ke DGOTIX AI, ringkasan angka singkat keuangan Anda (tanpa nama atau deskripsi) dikirim untuk menjawab.",
   "catSearch": "Cari kategori",
   "catMostUsed": "Paling sering dipakai",
-  "catNew": "Kategori baru"
+  "catNew": "Kategori baru",
+  "dashDifference": "Selisih",
+  "dashPaceLine": "Terpakai {percent} · hari {day} dari {days}",
+  "dashPaceOn": "Sesuai rencana",
+  "dashPaceFast": "Belanja terlalu cepat",
+  "dashPaceOver": "Melebihi anggaran",
+  "dashSetBudget": "Atur anggaran untuk melihat lajumu"
 }

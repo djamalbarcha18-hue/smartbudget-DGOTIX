@@ -2421,5 +2421,11 @@
   "aiPrivacyNote": "Als je DGOTIX AI iets vraagt, wordt een korte cijfermatige samenvatting van je financiën (zonder namen of omschrijvingen) verstuurd om te antwoorden.",
   "catSearch": "Categorie zoeken",
   "catMostUsed": "Meest gebruikt",
-  "catNew": "Nieuwe categorie"
+  "catNew": "Nieuwe categorie",
+  "dashDifference": "Verschil",
+  "dashPaceLine": "Uitgegeven {percent} · dag {day} van {days}",
+  "dashPaceOn": "Op schema",
+  "dashPaceFast": "Te snel",
+  "dashPaceOver": "Budget overschreden",
+  "dashSetBudget": "Stel een budget in om je tempo te zien"
 }

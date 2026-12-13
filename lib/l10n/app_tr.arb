@@ -2421,5 +2421,11 @@
   "aiPrivacyNote": "DGOTIX AI'ya sorduğunda, yanıt için mali durumunun kısa sayısal özeti (isim ve açıklama olmadan) gönderilir.",
   "catSearch": "Kategori ara",
   "catMostUsed": "En çok kullanılanlar",
-  "catNew": "Yeni kategori"
+  "catNew": "Yeni kategori",
+  "dashDifference": "Fark",
+  "dashPaceLine": "Harcanan {percent} · {days} günün {day}. günü",
+  "dashPaceOn": "Planında",
+  "dashPaceFast": "Hızlı harcıyorsun",
+  "dashPaceOver": "Bütçe aşıldı",
+  "dashSetBudget": "Hızını görmek için bütçe belirle"
 }

@@ -2421,5 +2421,11 @@
   "aiPrivacyNote": "Quando chiedi a DGOTIX AI, viene inviato un breve riepilogo numerico delle tue finanze (senza nomi né descrizioni) per risponderti.",
   "catSearch": "Cerca categoria",
   "catMostUsed": "Più usate",
-  "catNew": "Nuova categoria"
+  "catNew": "Nuova categoria",
+  "dashDifference": "Differenza",
+  "dashPaceLine": "Speso {percent} · giorno {day} di {days}",
+  "dashPaceOn": "In linea",
+  "dashPaceFast": "Spendi in fretta",
+  "dashPaceOver": "Budget superato",
+  "dashSetBudget": "Imposta un budget per vedere il tuo ritmo"
 }

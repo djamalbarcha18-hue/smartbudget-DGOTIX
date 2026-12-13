@@ -2421,5 +2421,11 @@
   "aiPrivacyNote": "DGOTIX AI에 질문하면 답변을 위해 재정의 짧은 숫자 요약(이름·설명 제외)이 전송돼요.",
   "catSearch": "카테고리 검색",
   "catMostUsed": "자주 사용",
-  "catNew": "새 카테고리"
+  "catNew": "새 카테고리",
+  "dashDifference": "차액",
+  "dashPaceLine": "지출 {percent} · {days}일 중 {day}일째",
+  "dashPaceOn": "계획대로",
+  "dashPaceFast": "빠른 지출",
+  "dashPaceOver": "예산 초과",
+  "dashSetBudget": "예산을 정하면 속도를 볼 수 있어요"
 }

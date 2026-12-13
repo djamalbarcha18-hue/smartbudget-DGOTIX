@@ -2421,5 +2421,11 @@
   "aiPrivacyNote": "جب آپ DGOTIX AI سے پوچھتے ہیں تو جواب کے لیے آپ کی مالیات کا مختصر عددی خلاصہ (بغیر ناموں اور تفصیل کے) بھیجا جاتا ہے۔",
   "catSearch": "کیٹیگری تلاش کریں",
   "catMostUsed": "سب سے زیادہ استعمال",
-  "catNew": "نئی کیٹیگری"
+  "catNew": "نئی کیٹیگری",
+  "dashDifference": "فرق",
+  "dashPaceLine": "خرچ {percent} · {days} میں سے دن {day}",
+  "dashPaceOn": "رفتار درست ہے",
+  "dashPaceFast": "تیز خرچ",
+  "dashPaceOver": "بجٹ سے زیادہ",
+  "dashSetBudget": "اپنی رفتار دیکھنے کے لیے بجٹ مقرر کریں"
 }

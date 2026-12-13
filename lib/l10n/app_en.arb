@@ -2815,5 +2815,18 @@
   "aiPrivacyNote": "When you ask DGOTIX AI, a short numeric summary of your finances (no names or descriptions) is sent to answer you.",
   "catSearch": "Search categories",
   "catMostUsed": "Most used",
-  "catNew": "New category"
+  "catNew": "New category",
+  "dashDifference": "Difference",
+  "dashPaceLine": "Spent {percent} · day {day} of {days}",
+  "@dashPaceLine": {
+    "placeholders": {
+      "percent": {"type": "String"},
+      "day": {"type": "int"},
+      "days": {"type": "int"}
+    }
+  },
+  "dashPaceOn": "On pace",
+  "dashPaceFast": "Spending fast",
+  "dashPaceOver": "Over budget",
+  "dashSetBudget": "Set a budget to see your pace"
 }

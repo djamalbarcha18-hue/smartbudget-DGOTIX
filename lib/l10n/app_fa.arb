@@ -2421,5 +2421,11 @@
   "aiPrivacyNote": "وقتی از DGOTIX AI می‌پرسید، خلاصهٔ عددی کوتاهی از وضعیت مالی شما (بدون نام و توضیح) برای پاسخ فرستاده می‌شود.",
   "catSearch": "جستجوی دسته",
   "catMostUsed": "پرکاربردترین",
-  "catNew": "دستهٔ جدید"
+  "catNew": "دستهٔ جدید",
+  "dashDifference": "تفاوت",
+  "dashPaceLine": "خرج‌شده {percent} · روز {day} از {days}",
+  "dashPaceOn": "مطابق برنامه",
+  "dashPaceFast": "خرج سریع",
+  "dashPaceOver": "فراتر از بودجه",
+  "dashSetBudget": "برای دیدن روند خود بودجه تعیین کنید"
 }

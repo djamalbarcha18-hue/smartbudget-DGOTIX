@@ -2421,5 +2421,11 @@
   "aiPrivacyNote": "जब आप DGOTIX AI से पूछते हैं, जवाब के लिए आपकी वित्तीय स्थिति का छोटा अंकीय सारांश (बिना नाम या विवरण) भेजा जाता है।",
   "catSearch": "श्रेणी खोजें",
   "catMostUsed": "सबसे ज़्यादा इस्तेमाल",
-  "catNew": "नई श्रेणी"
+  "catNew": "नई श्रेणी",
+  "dashDifference": "अंतर",
+  "dashPaceLine": "खर्च {percent} · {days} में से दिन {day}",
+  "dashPaceOn": "सही रफ़्तार",
+  "dashPaceFast": "तेज़ खर्च",
+  "dashPaceOver": "बजट से ज़्यादा",
+  "dashSetBudget": "अपनी रफ़्तार देखने के लिए बजट तय करें"
 }

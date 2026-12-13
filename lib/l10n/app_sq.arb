@@ -2421,5 +2421,11 @@
   "aiPrivacyNote": "Kur pyetni DGOTIX AI, për përgjigje dërgohet një përmbledhje e shkurtër numerike e financave tuaja (pa emra apo përshkrime).",
   "catSearch": "Kërko kategori",
   "catMostUsed": "Më të përdorurat",
-  "catNew": "Kategori e re"
+  "catNew": "Kategori e re",
+  "dashDifference": "Diferenca",
+  "dashPaceLine": "Shpenzuar {percent} · dita {day} nga {days}",
+  "dashPaceOn": "Në ritëm",
+  "dashPaceFast": "Po shpenzon shpejt",
+  "dashPaceOver": "Buxheti u tejkalua",
+  "dashSetBudget": "Cakto një buxhet për të parë ritmin"
 }

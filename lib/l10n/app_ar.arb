@@ -2620,5 +2620,11 @@
   "aiPrivacyNote": "عند سؤال DGOTIX AI يُرسَل ملخّص رقمي مختصر لماليتك (بلا أسماء ولا أوصاف) ليُجيبك.",
   "catSearch": "ابحث عن فئة",
   "catMostUsed": "الأكثر استعمالاً",
-  "catNew": "فئة جديدة"
+  "catNew": "فئة جديدة",
+  "dashDifference": "الفرق",
+  "dashPaceLine": "صرفت {percent} · اليوم {day} من {days}",
+  "dashPaceOn": "في الإيقاع",
+  "dashPaceFast": "أسرع من خطتك",
+  "dashPaceOver": "تجاوزت الميزانية",
+  "dashSetBudget": "حدّد ميزانية لترى إيقاعك"
 }

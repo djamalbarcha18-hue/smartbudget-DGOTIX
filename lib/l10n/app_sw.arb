@@ -2421,5 +2421,11 @@
   "aiPrivacyNote": "Unapouliza DGOTIX AI, muhtasari mfupi wa namba wa fedha zako (bila majina wala maelezo) hutumwa ili kukujibu.",
   "catSearch": "Tafuta kundi",
   "catMostUsed": "Zinazotumika zaidi",
-  "catNew": "Kundi jipya"
+  "catNew": "Kundi jipya",
+  "dashDifference": "Tofauti",
+  "dashPaceLine": "Umetumia {percent} · siku {day} kati ya {days}",
+  "dashPaceOn": "Kwa mpango",
+  "dashPaceFast": "Unatumia haraka",
+  "dashPaceOver": "Bajeti imezidi",
+  "dashSetBudget": "Weka bajeti uone kasi yako"
 }

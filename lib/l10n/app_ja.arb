@@ -2421,5 +2421,11 @@
   "aiPrivacyNote": "DGOTIX AI に質問すると、回答のためにお金の短い数値サマリー（名前や説明は含みません）が送信されます。",
   "catSearch": "カテゴリーを検索",
   "catMostUsed": "よく使う",
-  "catNew": "新しいカテゴリー"
+  "catNew": "新しいカテゴリー",
+  "dashDifference": "差額",
+  "dashPaceLine": "支出 {percent} · {days}日中{day}日目",
+  "dashPaceOn": "ペース通り",
+  "dashPaceFast": "使いすぎ気味",
+  "dashPaceOver": "予算オーバー",
+  "dashSetBudget": "予算を設定してペースを確認"
 }

@@ -2421,5 +2421,11 @@
   "aiPrivacyNote": "Kada pitate DGOTIX AI, za odgovor se šalje kratak brojčani sažetak vaših finansija (bez imena i opisa).",
   "catSearch": "Traži kategoriju",
   "catMostUsed": "Najčešće korištene",
-  "catNew": "Nova kategorija"
+  "catNew": "Nova kategorija",
+  "dashDifference": "Razlika",
+  "dashPaceLine": "Potrošeno {percent} · dan {day} od {days}",
+  "dashPaceOn": "U planu",
+  "dashPaceFast": "Brzo trošiš",
+  "dashPaceOver": "Budžet prekoračen",
+  "dashSetBudget": "Postavi budžet da vidiš tempo"
 }
