@@ -2842,5 +2842,19 @@
   "@safeBillsAhead": {"placeholders": {"amount": {"type": "String"}}},
   "@safeOverIncome": {"placeholders": {"amount": {"type": "String"}}},
   "safeOverToday": "Today's share exceeded by {amount}",
-  "@safeOverToday": {"placeholders": {"amount": {"type": "String"}}}
+  "@safeOverToday": {"placeholders": {"amount": {"type": "String"}}},
+  "homeCustomize": "Customise the card",
+  "homeStyle": "Style",
+  "homeStylePremium": "Premium",
+  "homeStyleRing": "Ring",
+  "homeStyleTiles": "Figures",
+  "homeColor": "Colour",
+  "homeColorTheme": "App colour",
+  "homeColorMidnight": "Midnight",
+  "homeColorEmerald": "Emerald",
+  "homeColorAmethyst": "Amethyst",
+  "homeColorGold": "Gold",
+  "homeColorBurgundy": "Burgundy",
+  "homeRows": "Rows under the card",
+  "homeReset": "Default"
 }

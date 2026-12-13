@@ -2437,5 +2437,19 @@
   "safeIncomeAhead": "예정 수입 {amount} 포함",
   "safeBillsAhead": "청구서용 {amount} 확보",
   "safeOverIncome": "지출이 수입보다 {amount} 많아요",
-  "safeOverToday": "오늘 몫을 {amount} 초과"
+  "safeOverToday": "오늘 몫을 {amount} 초과",
+  "homeCustomize": "카드 맞춤 설정",
+  "homeStyle": "스타일",
+  "homeStylePremium": "프리미엄",
+  "homeStyleRing": "링",
+  "homeStyleTiles": "숫자",
+  "homeColor": "색상",
+  "homeColorTheme": "앱 색상",
+  "homeColorMidnight": "미드나잇",
+  "homeColorEmerald": "에메랄드",
+  "homeColorAmethyst": "자수정",
+  "homeColorGold": "골드",
+  "homeColorBurgundy": "버건디",
+  "homeRows": "카드 아래 행",
+  "homeReset": "기본값"
 }

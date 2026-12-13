@@ -2437,5 +2437,19 @@
   "safeIncomeAhead": "incl. {amount} verwacht inkomen",
   "safeBillsAhead": "{amount} gereserveerd voor rekeningen",
   "safeOverIncome": "Uitgaven boven inkomen met {amount}",
-  "safeOverToday": "Dagdeel overschreden met {amount}"
+  "safeOverToday": "Dagdeel overschreden met {amount}",
+  "homeCustomize": "Kaart aanpassen",
+  "homeStyle": "Stijl",
+  "homeStylePremium": "Premium",
+  "homeStyleRing": "Ring",
+  "homeStyleTiles": "Cijfers",
+  "homeColor": "Kleur",
+  "homeColorTheme": "App-kleur",
+  "homeColorMidnight": "Middernacht",
+  "homeColorEmerald": "Smaragd",
+  "homeColorAmethyst": "Amethist",
+  "homeColorGold": "Goud",
+  "homeColorBurgundy": "Bordeaux",
+  "homeRows": "Regels onder de kaart",
+  "homeReset": "Standaard"
 }

@@ -2437,5 +2437,19 @@
   "safeIncomeAhead": "termasuk {amount} pemasukan mendatang",
   "safeBillsAhead": "{amount} disisihkan untuk tagihan",
   "safeOverIncome": "Pengeluaran melebihi pemasukan {amount}",
-  "safeOverToday": "Jatah hari ini terlampaui {amount}"
+  "safeOverToday": "Jatah hari ini terlampaui {amount}",
+  "homeCustomize": "Sesuaikan kartu",
+  "homeStyle": "Gaya",
+  "homeStylePremium": "Premium",
+  "homeStyleRing": "Cincin",
+  "homeStyleTiles": "Angka",
+  "homeColor": "Warna",
+  "homeColorTheme": "Warna aplikasi",
+  "homeColorMidnight": "Tengah malam",
+  "homeColorEmerald": "Zamrud",
+  "homeColorAmethyst": "Ametis",
+  "homeColorGold": "Emas",
+  "homeColorBurgundy": "Merah anggur",
+  "homeRows": "Baris di bawah kartu",
+  "homeReset": "Bawaan"
 }

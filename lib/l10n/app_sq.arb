@@ -2437,5 +2437,19 @@
   "safeIncomeAhead": "përfshin {amount} të ardhura në pritje",
   "safeBillsAhead": "{amount} të ndara për fatura",
   "safeOverIncome": "Shpenzimet i kalojnë të ardhurat me {amount}",
-  "safeOverToday": "Pjesa e sotme u tejkalua me {amount}"
+  "safeOverToday": "Pjesa e sotme u tejkalua me {amount}",
+  "homeCustomize": "Personalizo kartën",
+  "homeStyle": "Stili",
+  "homeStylePremium": "Premium",
+  "homeStyleRing": "Unaza",
+  "homeStyleTiles": "Shifrat",
+  "homeColor": "Ngjyra",
+  "homeColorTheme": "Ngjyra e aplikacionit",
+  "homeColorMidnight": "Mesnatë",
+  "homeColorEmerald": "Smerald",
+  "homeColorAmethyst": "Ametist",
+  "homeColorGold": "Ar",
+  "homeColorBurgundy": "Bordo",
+  "homeRows": "Rreshtat nën kartë",
+  "homeReset": "Parazgjedhje"
 }

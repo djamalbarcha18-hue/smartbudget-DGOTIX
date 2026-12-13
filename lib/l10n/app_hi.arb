@@ -2437,5 +2437,19 @@
   "safeIncomeAhead": "{amount} आने वाली आय शामिल",
   "safeBillsAhead": "बिलों के लिए {amount} अलग",
   "safeOverIncome": "खर्च आय से {amount} ज़्यादा",
-  "safeOverToday": "आज का हिस्सा {amount} से पार"
+  "safeOverToday": "आज का हिस्सा {amount} से पार",
+  "homeCustomize": "कार्ड अनुकूलित करें",
+  "homeStyle": "शैली",
+  "homeStylePremium": "प्रीमियम",
+  "homeStyleRing": "रिंग",
+  "homeStyleTiles": "आंकड़े",
+  "homeColor": "रंग",
+  "homeColorTheme": "ऐप का रंग",
+  "homeColorMidnight": "आधी रात",
+  "homeColorEmerald": "पन्ना",
+  "homeColorAmethyst": "नीलम",
+  "homeColorGold": "सुनहरा",
+  "homeColorBurgundy": "मैरून",
+  "homeRows": "कार्ड के नीचे पंक्तियाँ",
+  "homeReset": "डिफ़ॉल्ट"
 }

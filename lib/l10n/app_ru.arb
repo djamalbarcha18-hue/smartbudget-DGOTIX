@@ -2437,5 +2437,19 @@
   "safeIncomeAhead": "включая {amount} ожидаемого дохода",
   "safeBillsAhead": "{amount} отложено на счета",
   "safeOverIncome": "Расходы превышают доход на {amount}",
-  "safeOverToday": "Дневная доля превышена на {amount}"
+  "safeOverToday": "Дневная доля превышена на {amount}",
+  "homeCustomize": "Настроить карту",
+  "homeStyle": "Стиль",
+  "homeStylePremium": "Премиум",
+  "homeStyleRing": "Кольцо",
+  "homeStyleTiles": "Цифры",
+  "homeColor": "Цвет",
+  "homeColorTheme": "Цвет приложения",
+  "homeColorMidnight": "Полночь",
+  "homeColorEmerald": "Изумруд",
+  "homeColorAmethyst": "Аметист",
+  "homeColorGold": "Золото",
+  "homeColorBurgundy": "Бордо",
+  "homeRows": "Строки под картой",
+  "homeReset": "По умолчанию"
 }

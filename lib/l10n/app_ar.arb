@@ -2636,5 +2636,19 @@
   "safeIncomeAhead": "يشمل {amount} دخلًا منتظرًا",
   "safeBillsAhead": "بعد حجز {amount} لفواتير قادمة",
   "safeOverIncome": "مصروفاتك تجاوزت دخلك بـ {amount}",
-  "safeOverToday": "تجاوزت حصة اليوم بـ {amount}"
+  "safeOverToday": "تجاوزت حصة اليوم بـ {amount}",
+  "homeCustomize": "تخصيص البطاقة",
+  "homeStyle": "الشكل",
+  "homeStylePremium": "فاخر",
+  "homeStyleRing": "حلقة",
+  "homeStyleTiles": "لوحة الأرقام",
+  "homeColor": "اللون",
+  "homeColorTheme": "لون التطبيق",
+  "homeColorMidnight": "منتصف الليل",
+  "homeColorEmerald": "زمرّدي",
+  "homeColorAmethyst": "جمشتي",
+  "homeColorGold": "ذهبي",
+  "homeColorBurgundy": "عنّابي",
+  "homeRows": "الأسطر تحت البطاقة",
+  "homeReset": "الافتراضي"
 }

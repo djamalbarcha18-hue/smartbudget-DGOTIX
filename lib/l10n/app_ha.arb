@@ -2437,5 +2437,19 @@
   "safeIncomeAhead": "ya haɗa da {amount} kuɗin shiga mai zuwa",
   "safeBillsAhead": "An ware {amount} don kuɗaɗen biya",
   "safeOverIncome": "Kashewa ta wuce kuɗin shiga da {amount}",
-  "safeOverToday": "An wuce rabon yau da {amount}"
+  "safeOverToday": "An wuce rabon yau da {amount}",
+  "homeCustomize": "Keɓance katin",
+  "homeStyle": "Salo",
+  "homeStylePremium": "Premium",
+  "homeStyleRing": "Zobe",
+  "homeStyleTiles": "Lambobi",
+  "homeColor": "Launi",
+  "homeColorTheme": "Launin manhaja",
+  "homeColorMidnight": "Tsakar dare",
+  "homeColorEmerald": "Kore mai haske",
+  "homeColorAmethyst": "Shunayya",
+  "homeColorGold": "Zinariya",
+  "homeColorBurgundy": "Ja mai duhu",
+  "homeRows": "Layuka a ƙarƙashin katin",
+  "homeReset": "Na asali"
 }

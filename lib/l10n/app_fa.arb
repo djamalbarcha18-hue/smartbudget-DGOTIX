@@ -2437,5 +2437,19 @@
   "safeIncomeAhead": "شامل {amount} درآمد آینده",
   "safeBillsAhead": "{amount} برای قبض‌ها کنار گذاشته شد",
   "safeOverIncome": "خرج از درآمد {amount} بیشتر است",
-  "safeOverToday": "سهم امروز {amount} رد شد"
+  "safeOverToday": "سهم امروز {amount} رد شد",
+  "homeCustomize": "سفارشی‌سازی کارت",
+  "homeStyle": "سبک",
+  "homeStylePremium": "پریمیوم",
+  "homeStyleRing": "حلقه",
+  "homeStyleTiles": "ارقام",
+  "homeColor": "رنگ",
+  "homeColorTheme": "رنگ برنامه",
+  "homeColorMidnight": "نیمه‌شب",
+  "homeColorEmerald": "زمردی",
+  "homeColorAmethyst": "یاقوتی",
+  "homeColorGold": "طلایی",
+  "homeColorBurgundy": "شرابی",
+  "homeRows": "ردیف‌های زیر کارت",
+  "homeReset": "پیش‌فرض"
 }

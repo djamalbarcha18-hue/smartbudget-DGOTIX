@@ -2437,5 +2437,19 @@
   "safeIncomeAhead": "inclui {amount} de rendimento a receber",
   "safeBillsAhead": "{amount} reservados para contas",
   "safeOverIncome": "Os gastos excedem o rendimento em {amount}",
-  "safeOverToday": "Parte de hoje excedida em {amount}"
+  "safeOverToday": "Parte de hoje excedida em {amount}",
+  "homeCustomize": "Personalizar o cartão",
+  "homeStyle": "Estilo",
+  "homeStylePremium": "Premium",
+  "homeStyleRing": "Anel",
+  "homeStyleTiles": "Números",
+  "homeColor": "Cor",
+  "homeColorTheme": "Cor da app",
+  "homeColorMidnight": "Meia-noite",
+  "homeColorEmerald": "Esmeralda",
+  "homeColorAmethyst": "Ametista",
+  "homeColorGold": "Dourado",
+  "homeColorBurgundy": "Bordô",
+  "homeRows": "Linhas abaixo do cartão",
+  "homeReset": "Predefinido"
 }

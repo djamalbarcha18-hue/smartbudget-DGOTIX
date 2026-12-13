@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:smartbudget/core/l10n/app_lang_context.dart';
-import 'package:smartbudget/core/l10n/month_names.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:smartbudget/core/money/money.dart';
+import 'package:smartbudget/design_system/brand/brand_assets.dart';
+import 'package:smartbudget/design_system/components/glass_card.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/core/text/ltr.dart';
@@ -18,6 +20,12 @@ import 'package:smartbudget/design_system/tokens/ds_typography.dart';
 import 'package:smartbudget/features/budget/application/budget_controller.dart';
 import 'package:smartbudget/features/budget/domain/daily_allowance.dart';
 import 'package:smartbudget/features/dashboard/application/dashboard_controller.dart';
+import 'package:smartbudget/features/analytics/domain/alerts.dart';
+import 'package:smartbudget/features/dashboard/application/focus_hidden.dart';
+import 'package:smartbudget/features/dashboard/application/home_card_prefs.dart';
+import 'package:smartbudget/features/dashboard/presentation/home_card_sheet.dart';
+import 'package:smartbudget/features/notifications/application/notifications_controller.dart';
+import 'package:smartbudget/features/notifications/domain/notification_feed.dart';
 import 'package:smartbudget/features/budget/domain/safe_to_spend.dart';
 import 'package:smartbudget/features/recurring/application/recurring_controller.dart';
 import 'package:smartbudget/features/recurring/domain/recurring_rule.dart';
@@ -65,9 +73,14 @@ class PaceReading {
 /// gone), and income, expenses and the difference in one quiet row. Only
 /// figures the app already works out; nothing new is stored or fetched.
 class HomeMonthCard extends ConsumerWidget {
-  const HomeMonthCard({super.key, required this.scope, required this.summary});
+  const HomeMonthCard(
+      {super.key, required this.scope, required this.summary, this.preview});
   final DashboardScope scope;
   final FinanceSummary summary;
+
+  /// Choices to show instead of the saved ones (the customise sheet's
+  /// live preview).
+  final HomeCardPrefs? preview;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -79,11 +92,18 @@ class HomeMonthCard extends ConsumerWidget {
     String money(Money m) =>
         masked ? MoneyPrivacy.mask : MoneyFormatter.format(m);
 
-    // The card's colours come from the theme's brand colour, made deep.
-    final Color bg = Color.lerp(c.brand, Colors.black, 0.62)!;
-    final Color line = Color.lerp(c.brand, Colors.black, 0.35)!;
-    final Color soft = Color.lerp(c.brand, Colors.white, 0.62)!;
-    final Color softer = Color.lerp(c.brand, Colors.white, 0.42)!;
+    final HomeCardPrefs prefs = preview ?? ref.watch(homeCardPrefsProvider);
+
+    // The premium card's colours: the theme's brand colour made deep, or a
+    // deep solid colour the user picked; lines and labels are lighter
+    // shades of the same colour.
+    final Color? fixed = prefs.color.base;
+    final Color bg = fixed ?? Color.lerp(c.brand, Colors.black, 0.62)!;
+    final Color line = fixed == null
+        ? Color.lerp(c.brand, Colors.black, 0.35)!
+        : Color.lerp(fixed, Colors.white, 0.16)!;
+    final Color soft = Color.lerp(fixed ?? c.brand, Colors.white, 0.62)!;
+    final Color softer = Color.lerp(fixed ?? c.brand, Colors.white, 0.42)!;
     const Color green = Color(0xFF5DCAA5);
     const Color amber = Color(0xFFF2B35B);
     const Color red = Color(0xFFF09595);
@@ -95,9 +115,6 @@ class HomeMonthCard extends ConsumerWidget {
     final bool current = monthly && year == now.year && month == now.month;
     final bool past = monthly &&
         (year < now.year || (year == now.year && month < now.month));
-    final String period = monthly
-        ? '${MonthNames.full(lang: appLangOf(context))[month - 1]} $year'
-        : '$year';
 
     // The budget, as on the budget page: only the categories that have one.
     int planned = 0;
@@ -225,8 +242,16 @@ class HomeMonthCard extends ConsumerWidget {
             MonthPace.under => l.dashPaceUnderBy(gapMoney(pace.gap)),
             MonthPace.onPace => l.dashPaceOn,
           };
-    final String? paceNote =
-        mixed ? l.dashPaceCategoriesOver(categoriesOver) : null;
+    // Said once on the page: when the alert line under the card already
+    // tells of a category over its budget, the card keeps its amber colour
+    // but not the words.
+    final Set<String> hidden = ref.watch(focusHiddenProvider) ?? const <String>{};
+    final bool alertSaysIt = ref.watch(notificationsProvider).any(
+        (FeedItem f) =>
+            f.alert.kind == AlertKind.budgetOver && !hidden.contains(f.id));
+    final String? paceNote = mixed && !alertSaysIt
+        ? l.dashPaceCategoriesOver(categoriesOver)
+        : null;
 
     final String whole =
         masked ? MoneyPrivacy.mask : MoneyFormatter.format(head);
@@ -275,12 +300,143 @@ class HomeMonthCard extends ConsumerWidget {
     Widget divider() => Container(width: 0.6, height: 30, color: line);
 
     final Money diff = summary.net;
+
+    // The line under the big figure: where it comes from and today.
+    final String? safeLine = safe == null
+        ? null
+        : <String>[
+            if (safe.source == SafeSource.budget)
+              l.safeFromBudget
+            else
+              l.safeFromIncome,
+            if (safe.spentToday > safe.perDay)
+              l.safeOverToday(
+                  money(Money(safe.spentToday - safe.perDay, currency)))
+            else if (safe.spentToday > 0)
+              l.safeSpentToday(money(Money(safe.spentToday, currency))),
+            if (safe.incomeAhead > 0)
+              l.safeIncomeAhead(money(Money(safe.incomeAhead, currency))),
+            if (safe.billsAhead > 0)
+              l.safeBillsAhead(money(Money(safe.billsAhead, currency))),
+          ].join(' · ');
+    final String? message = pace != null
+        ? (paceNote == null ? paceMessage! : '${paceMessage!} · $paceNote')
+        : (safe != null && safe.over > 0
+            ? l.safeOverIncome(money(Money(safe.over, currency)))
+            : null);
+    void customise() => HomeCardSheet.show(context, scope, summary);
+
+    if (prefs.style == HomeCardStyle.ring) {
+      return _RingCard(
+        headLabel: headLabel,
+        head: whole,
+        headNegative: head.minorUnits < 0,
+        safeLine: safeLine,
+        spentShare: pace?.spentShare ??
+            (summary.income.minorUnits > 0
+                ? summary.expense.minorUnits / summary.income.minorUnits
+                : null),
+        dayShare: monthly ? dayShare : null,
+        tone: switch (pace?.pace) {
+          MonthPace.over => c.expense,
+          MonthPace.fast || MonthPace.slightlyFast => c.warning,
+          _ => mixed ? c.warning : c.income,
+        },
+        spentLabel: pace != null
+            ? l.dashPaceSpent(pct(pace.spentShare))
+            : (summary.income.minorUnits > 0
+                ? l.dashPaceSpent(pct(summary.expense.minorUnits /
+                    summary.income.minorUnits))
+                : null),
+        monthLabel: monthly ? l.dashPaceMonth(pct(dayShare)) : null,
+        message: message,
+        setBudget: pace == null && monthly,
+        income: money(summary.income),
+        expense: money(summary.expense),
+        net: headIsNet
+            ? null
+            : (masked
+                ? MoneyPrivacy.mask
+                : '${diff.minorUnits > 0 ? '+' : ''}'
+                    '${MoneyFormatter.format(diff)}'),
+        netNegative: diff.minorUnits < 0,
+        onCustomise: customise,
+      );
+    }
+    if (prefs.style == HomeCardStyle.tiles) {
+      // Last month (or last year) for the change on each tile.
+      final List<Transaction> all =
+          ref.watch(transactionsProvider).valueOrNull ?? const <Transaction>[];
+      final FinanceSummary? before = monthly
+          ? FinanceCalculator.summarize(
+              FinanceCalculator.forMonth(all, month == 1 ? year - 1 : year,
+                  month == 1 ? 12 : month - 1),
+              currency)
+          : null;
+      double? change(int now, int then) =>
+          then == 0 ? null : (now - then) / then.abs();
+      return _TilesCard(
+        headLabel: headIsNet ? null : headLabel,
+        head: headIsNet ? null : whole,
+        safeLine: safeLine,
+        message: message,
+        messageColor: switch (pace?.pace) {
+          MonthPace.over => c.expense,
+          MonthPace.fast || MonthPace.slightlyFast => c.warning,
+          _ => mixed ? c.warning : c.income,
+        },
+        tiles: <_Tile>[
+          _Tile(l.kpiTotalIncome, Icons.south_west_rounded, c.income,
+              money(summary.income),
+              before == null
+                  ? null
+                  : change(summary.income.minorUnits,
+                      before.income.minorUnits),
+              upIsGood: true,
+              route: '/income'),
+          _Tile(l.kpiTotalExpenses, Icons.north_east_rounded, c.expense,
+              money(summary.expense),
+              before == null
+                  ? null
+                  : change(summary.expense.minorUnits,
+                      before.expense.minorUnits),
+              upIsGood: false,
+              route: '/expenses'),
+          _Tile(
+              l.dashDifference,
+              Icons.account_balance_wallet_outlined,
+              c.brand,
+              masked
+                  ? MoneyPrivacy.mask
+                  : '${diff.minorUnits > 0 ? '+' : ''}'
+                      '${MoneyFormatter.format(diff)}',
+              before == null
+                  ? null
+                  : change(diff.minorUnits, before.net.minorUnits),
+              upIsGood: true),
+          _Tile(
+              l.kpiSavingsRate,
+              Icons.savings_outlined,
+              c.brand,
+              MoneyFormatter.percent(summary.savingsRate),
+              // In points: 40% to 45% is +5, not +12.5%.
+              before == null || before.income.minorUnits == 0
+                  ? null
+                  : (summary.savingsRate - before.savingsRate),
+              upIsGood: true,
+              points: true),
+        ],
+        onCustomise: customise,
+      );
+    }
+
     return Material(
       color: bg,
       borderRadius: BorderRadius.circular(22),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () => context.go('/budget'),
+        onLongPress: customise,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 14),
           child: Column(
@@ -288,12 +444,16 @@ class HomeMonthCard extends ConsumerWidget {
             children: <Widget>[
               Row(
                 children: <Widget>[
-                  Expanded(
-                    child: Text(period,
-                        style: t.labelMedium?.copyWith(
-                            color: softer, fontWeight: FontWeight.w600)),
+                  // The brand at the top, small, like a bank card's (the
+                  // month is already in the top bar).
+                  const Expanded(
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: BrandMark(onDark: true),
+                    ),
                   ),
                   PrivacyEyeButton.of(context, color: softer),
+                  _CustomiseButton(color: softer, onTap: customise),
                 ],
               ),
               const SizedBox(height: DsSpacing.sm),
@@ -309,29 +469,9 @@ class HomeMonthCard extends ConsumerWidget {
                         text: whole,
                         style: bigStyle),
               ),
-              if (safe != null) ...<Widget>[
+              if (safeLine != null) ...<Widget>[
                 const SizedBox(height: 2),
-                Text(
-                    <String>[
-                      if (safe.source == SafeSource.budget)
-                        l.safeFromBudget
-                      else
-                        l.safeFromIncome,
-                      // Past today's share: by how much, since 0 alone
-                      // does not say it.
-                      if (safe.spentToday > safe.perDay)
-                        l.safeOverToday(money(Money(
-                            safe.spentToday - safe.perDay, currency)))
-                      else if (safe.spentToday > 0)
-                        l.safeSpentToday(
-                            money(Money(safe.spentToday, currency))),
-                      if (safe.incomeAhead > 0)
-                        l.safeIncomeAhead(
-                            money(Money(safe.incomeAhead, currency))),
-                      if (safe.billsAhead > 0)
-                        l.safeBillsAhead(
-                            money(Money(safe.billsAhead, currency))),
-                    ].join(' · '),
+                Text(safeLine,
                     maxLines: 2,
                     style: t.labelSmall?.copyWith(color: softer)),
               ],
@@ -361,15 +501,12 @@ class HomeMonthCard extends ConsumerWidget {
                   ],
                 ),
                 const SizedBox(height: 6),
-                Text(
-                    paceNote == null
-                        ? paceMessage!
-                        : '${paceMessage!} · $paceNote',
+                Text(message!,
                     maxLines: 2,
                     style: t.bodySmall?.copyWith(
                         color: paceColor, fontWeight: FontWeight.w600)),
               ] else if (safe != null && safe.over > 0) ...<Widget>[
-                Text(l.safeOverIncome(money(Money(safe.over, currency))),
+                Text(message!,
                     style: t.bodySmall?.copyWith(
                         color: red, fontWeight: FontWeight.w600)),
                 const SizedBox(height: 6),
@@ -508,6 +645,565 @@ class _Legend extends StatelessWidget {
         const SizedBox(width: 6),
         Text(text, style: style),
       ],
+    );
+  }
+}
+
+
+/// DGOTIX · SmartBudget, small, at the top of the home card: the official
+/// logo in its own colours (its dark letters lightened on a dark card), and
+/// "SmartBudget" in the logo's blue.
+class BrandMark extends StatelessWidget {
+  const BrandMark({super.key, required this.onDark});
+  final bool onDark;
+
+  @override
+  Widget build(BuildContext context) {
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          SvgPicture.asset(
+            BrandAssets.dgotixColored,
+            height: 12,
+            width: 12 * 708 / 189,
+            colorMapper: onDark ? const OnDarkLogoColors(Colors.white) : null,
+          ),
+          Container(
+            width: 0.8,
+            height: 10,
+            margin: const EdgeInsets.symmetric(horizontal: 7),
+            color: BrandAssets.logoBlue.withValues(alpha: 0.5),
+          ),
+          Text('SmartBudget',
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: BrandAssets.logoBlue,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 0.3)),
+        ],
+      ),
+    );
+  }
+}
+
+/// The small pencil that opens the card's customise sheet.
+class _CustomiseButton extends StatelessWidget {
+  const _CustomiseButton({required this.color, required this.onTap});
+  final Color color;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      visualDensity: VisualDensity.compact,
+      tooltip: AppLocalizations.of(context).homeCustomize,
+      icon: Icon(Icons.tune_rounded, size: 19, color: color),
+      onPressed: onTap,
+    );
+  }
+}
+
+/// The ring style: a light card with two rings (spent share outside, month
+/// share inside) around the big figure, then income, expenses and net.
+class _RingCard extends StatelessWidget {
+  const _RingCard({
+    required this.headLabel,
+    required this.head,
+    required this.headNegative,
+    required this.safeLine,
+    required this.spentShare,
+    required this.dayShare,
+    required this.tone,
+    required this.spentLabel,
+    required this.monthLabel,
+    required this.message,
+    required this.setBudget,
+    required this.income,
+    required this.expense,
+    required this.net,
+    required this.netNegative,
+    required this.onCustomise,
+  });
+
+  final String headLabel;
+  final String head;
+  final bool headNegative;
+  final String? safeLine;
+  final double? spentShare;
+  final double? dayShare;
+  final Color tone;
+  final String? spentLabel;
+  final String? monthLabel;
+  final String? message;
+  final bool setBudget;
+  final String income;
+  final String expense;
+  final String? net;
+  final bool netNegative;
+  final VoidCallback onCustomise;
+
+  @override
+  Widget build(BuildContext context) {
+    final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
+    final AppLocalizations l = AppLocalizations.of(context);
+    return GlassCard(
+      onTap: () => context.go('/budget'),
+      child: GestureDetector(
+        onLongPress: onCustomise,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Row(
+              children: <Widget>[
+                const Expanded(
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: BrandMark(onDark: false),
+                  ),
+                ),
+                PrivacyEyeButton.of(context),
+                _CustomiseButton(color: c.textMuted, onTap: onCustomise),
+              ],
+            ),
+            const SizedBox(height: DsSpacing.sm),
+            Row(
+              children: <Widget>[
+                SizedBox(
+                  width: 136,
+                  height: 136,
+                  child: CustomPaint(
+                    painter: _RingsPainter(
+                      outer: spentShare,
+                      inner: dayShare,
+                      outerColor: tone,
+                      innerColor: c.brand,
+                      track: c.surfaceMuted,
+                    ),
+                    child: Center(
+                      child: Padding(
+                        padding: const EdgeInsets.all(26),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: <Widget>[
+                            Text(headLabel,
+                                maxLines: 2,
+                                textAlign: TextAlign.center,
+                                style: t.labelSmall
+                                    ?.copyWith(color: c.textMuted)),
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(ltr(head),
+                                  style: DsTypography.mono(
+                                          t.titleLarge ?? const TextStyle())
+                                      .copyWith(
+                                          color: headNegative
+                                              ? c.expense
+                                              : c.textPrimary,
+                                          fontWeight: FontWeight.w700)),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: DsSpacing.lg),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      if (spentLabel != null)
+                        _Legend(
+                            mark: _LegendMark.dot,
+                            color: tone,
+                            text: spentLabel!,
+                            style: t.bodySmall
+                                ?.copyWith(color: c.textMuted)),
+                      if (monthLabel != null) ...<Widget>[
+                        const SizedBox(height: 6),
+                        _Legend(
+                            mark: _LegendMark.dot,
+                            color: c.brand,
+                            text: monthLabel!,
+                            style: t.bodySmall
+                                ?.copyWith(color: c.textMuted)),
+                      ],
+                      if (message != null) ...<Widget>[
+                        const SizedBox(height: DsSpacing.sm),
+                        Text(message!,
+                            maxLines: 3,
+                            style: t.bodySmall?.copyWith(
+                                color: tone, fontWeight: FontWeight.w700)),
+                      ] else if (setBudget) ...<Widget>[
+                        const SizedBox(height: DsSpacing.sm),
+                        Text(l.dashSetBudget,
+                            style: t.labelSmall?.copyWith(
+                                color: c.brand,
+                                decoration: TextDecoration.underline,
+                                decorationColor: c.brand)),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            if (safeLine != null) ...<Widget>[
+              const SizedBox(height: DsSpacing.sm),
+              Text(safeLine!,
+                  maxLines: 2,
+                  style: t.labelSmall?.copyWith(color: c.textMuted)),
+            ],
+            const SizedBox(height: DsSpacing.md),
+            Divider(height: 1, color: c.border),
+            const SizedBox(height: DsSpacing.sm),
+            _TotalsRow(
+              income: income,
+              expense: expense,
+              net: net,
+              netNegative: netNegative,
+              label: c.textMuted,
+              incomeColor: c.income,
+              expenseColor: c.expense,
+              netColor: c.textPrimary,
+              line: c.border,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Two arcs from the top: [outer] (spent share) and [inner] (month share).
+class _RingsPainter extends CustomPainter {
+  _RingsPainter({
+    required this.outer,
+    required this.inner,
+    required this.outerColor,
+    required this.innerColor,
+    required this.track,
+  });
+
+  final double? outer;
+  final double? inner;
+  final Color outerColor;
+  final Color innerColor;
+  final Color track;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const double outerW = 11;
+    const double innerW = 5;
+    final Offset c = size.center(Offset.zero);
+    final double r1 = size.shortestSide / 2 - outerW / 2;
+    final double r2 = r1 - outerW / 2 - 6 - innerW / 2;
+    void ring(double r, double w, double? share, Color color) {
+      final Paint base = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w
+        ..color = track;
+      canvas.drawCircle(c, r, base);
+      if (share == null || share <= 0) return;
+      final Paint arc = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w
+        ..strokeCap = StrokeCap.round
+        ..color = color;
+      canvas.drawArc(Rect.fromCircle(center: c, radius: r), -1.5708,
+          6.2832 * share.clamp(0.0, 1.0), false, arc);
+    }
+
+    ring(r1, outerW, outer, outerColor);
+    if (inner != null) ring(r2, innerW, inner, innerColor);
+  }
+
+  @override
+  bool shouldRepaint(_RingsPainter old) =>
+      old.outer != outer ||
+      old.inner != inner ||
+      old.outerColor != outerColor ||
+      old.track != track;
+}
+
+/// Income, expenses and (when the big figure is not the net) the net, in
+/// one row of three.
+class _TotalsRow extends StatelessWidget {
+  const _TotalsRow({
+    required this.income,
+    required this.expense,
+    required this.net,
+    required this.netNegative,
+    required this.label,
+    required this.incomeColor,
+    required this.expenseColor,
+    required this.netColor,
+    required this.line,
+  });
+
+  final String income;
+  final String expense;
+  final String? net;
+  final bool netNegative;
+  final Color label;
+  final Color incomeColor;
+  final Color expenseColor;
+  final Color netColor;
+  final Color line;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final TextTheme t = Theme.of(context).textTheme;
+    Widget cell(String name, String value, Color color,
+        {IconData? icon, String? route}) {
+      final Widget w = Padding(
+        padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
+        child: Column(
+          children: <Widget>[
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  if (icon != null) ...<Widget>[
+                    Icon(icon, size: 13, color: color),
+                    const SizedBox(width: 3),
+                  ],
+                  Text(name,
+                      maxLines: 1,
+                      style: t.labelSmall?.copyWith(color: label)),
+                ],
+              ),
+            ),
+            const SizedBox(height: 4),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(ltr(value),
+                  style: DsTypography.mono(t.titleSmall ?? const TextStyle())
+                      .copyWith(color: color, fontWeight: FontWeight.w600)),
+            ),
+          ],
+        ),
+      );
+      if (route == null) return w;
+      return InkWell(onTap: () => context.go(route), child: w);
+    }
+
+    Widget divider() => Container(width: 0.6, height: 30, color: line);
+    return Row(
+      children: <Widget>[
+        Expanded(
+            child: cell(l.kpiTotalIncome, income, incomeColor,
+                icon: Icons.south_west_rounded, route: '/income')),
+        divider(),
+        Expanded(
+            child: cell(l.kpiTotalExpenses, expense, expenseColor,
+                icon: Icons.north_east_rounded, route: '/expenses')),
+        if (net != null) ...<Widget>[
+          divider(),
+          Expanded(
+              child: cell(l.dashDifference, net!,
+                  netNegative ? expenseColor : netColor)),
+        ],
+      ],
+    );
+  }
+}
+
+/// One tile of the tiles style.
+class _Tile {
+  const _Tile(this.label, this.icon, this.tone, this.value, this.change,
+      {required this.upIsGood, this.points = false, this.route});
+  final String label;
+  final IconData icon;
+  final Color tone;
+  final String value;
+
+  /// Change from last month: a share (0.12 = +12%), or points for a rate.
+  final double? change;
+  final bool upIsGood;
+  final bool points;
+  final String? route;
+}
+
+/// The tiles style: the four figures of the month, each with its change from
+/// last month (green when it is good news, red when not).
+class _TilesCard extends StatelessWidget {
+  const _TilesCard({
+    required this.headLabel,
+    required this.head,
+    required this.safeLine,
+    required this.message,
+    required this.messageColor,
+    required this.tiles,
+    required this.onCustomise,
+  });
+
+  final String? headLabel;
+  final String? head;
+  final String? safeLine;
+  final String? message;
+  final Color messageColor;
+  final List<_Tile> tiles;
+  final VoidCallback onCustomise;
+
+  @override
+  Widget build(BuildContext context) {
+    final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
+    final AppLocalizations l = AppLocalizations.of(context);
+
+    Widget tile(_Tile x) {
+      final double? ch = x.change;
+      final bool good = ch != null && (ch == 0 || (ch > 0) == x.upIsGood);
+      final Color chColor = good ? c.income : c.expense;
+      final String chText = ch == null
+          ? ''
+          : x.points
+              ? '${ch > 0 ? '+' : ''}${(ch * 100).toStringAsFixed(1)}'
+              : '${ch > 0 ? '+' : ''}${(ch * 100).toStringAsFixed(1)}%';
+      final Widget box = Container(
+        padding: const EdgeInsets.all(DsSpacing.md),
+        decoration: BoxDecoration(
+          color: c.surfaceMuted,
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Row(
+              children: <Widget>[
+                Icon(x.icon, size: 15, color: x.tone),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(x.label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: t.labelSmall?.copyWith(color: c.textMuted)),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(ltr(x.value),
+                  style: DsTypography.mono(t.titleMedium ?? const TextStyle())
+                      .copyWith(
+                          color: c.textPrimary, fontWeight: FontWeight.w700)),
+            ),
+            const SizedBox(height: 6),
+            if (ch != null)
+              Row(
+                children: <Widget>[
+                  Icon(
+                      ch >= 0
+                          ? Icons.trending_up_rounded
+                          : Icons.trending_down_rounded,
+                      size: 14,
+                      color: chColor),
+                  const SizedBox(width: 3),
+                  Text(ltr(chText),
+                      style: t.labelSmall?.copyWith(
+                          color: chColor, fontWeight: FontWeight.w700)),
+                  const SizedBox(width: 4),
+                  Flexible(
+                    child: Text(l.vsPreviousMonth,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: t.labelSmall?.copyWith(color: c.textFaint)),
+                  ),
+                ],
+              )
+            else
+              const SizedBox(height: 16),
+          ],
+        ),
+      );
+      if (x.route == null) return box;
+      return InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: () => context.go(x.route!),
+          child: box);
+    }
+
+    return GlassCard(
+      child: GestureDetector(
+        onLongPress: onCustomise,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Row(
+              children: <Widget>[
+                const Expanded(
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: BrandMark(onDark: false),
+                  ),
+                ),
+                PrivacyEyeButton.of(context),
+                _CustomiseButton(color: c.textMuted, onTap: onCustomise),
+              ],
+            ),
+            if (head != null) ...<Widget>[
+              const SizedBox(height: DsSpacing.xs),
+              InkWell(
+                onTap: () => context.go('/budget'),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
+                  children: <Widget>[
+                    Text(headLabel!,
+                        style: t.bodyMedium?.copyWith(color: c.textMuted)),
+                    const SizedBox(width: DsSpacing.sm),
+                    Flexible(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text(ltr(head!),
+                            style: DsTypography.mono(
+                                    t.titleLarge ?? const TextStyle())
+                                .copyWith(
+                                    color: c.textPrimary,
+                                    fontWeight: FontWeight.w800)),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+            if (safeLine != null)
+              Text(safeLine!,
+                  maxLines: 2,
+                  style: t.labelSmall?.copyWith(color: c.textMuted)),
+            if (message != null) ...<Widget>[
+              const SizedBox(height: 4),
+              Text(message!,
+                  maxLines: 2,
+                  style: t.bodySmall?.copyWith(
+                      color: messageColor, fontWeight: FontWeight.w700)),
+            ],
+            const SizedBox(height: DsSpacing.md),
+            Row(
+              children: <Widget>[
+                Expanded(child: tile(tiles[0])),
+                const SizedBox(width: DsSpacing.sm),
+                Expanded(child: tile(tiles[1])),
+              ],
+            ),
+            const SizedBox(height: DsSpacing.sm),
+            Row(
+              children: <Widget>[
+                Expanded(child: tile(tiles[2])),
+                const SizedBox(width: DsSpacing.sm),
+                Expanded(child: tile(tiles[3])),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

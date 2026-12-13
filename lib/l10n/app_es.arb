@@ -2437,5 +2437,19 @@
   "safeIncomeAhead": "incluye {amount} de ingresos por llegar",
   "safeBillsAhead": "{amount} reservado para facturas",
   "safeOverIncome": "Tus gastos superan tus ingresos en {amount}",
-  "safeOverToday": "Parte de hoy superada en {amount}"
+  "safeOverToday": "Parte de hoy superada en {amount}",
+  "homeCustomize": "Personalizar la tarjeta",
+  "homeStyle": "Estilo",
+  "homeStylePremium": "Premium",
+  "homeStyleRing": "Anillo",
+  "homeStyleTiles": "Cifras",
+  "homeColor": "Color",
+  "homeColorTheme": "Color de la app",
+  "homeColorMidnight": "Medianoche",
+  "homeColorEmerald": "Esmeralda",
+  "homeColorAmethyst": "Amatista",
+  "homeColorGold": "Oro",
+  "homeColorBurgundy": "Burdeos",
+  "homeRows": "Filas bajo la tarjeta",
+  "homeReset": "Predeterminado"
 }

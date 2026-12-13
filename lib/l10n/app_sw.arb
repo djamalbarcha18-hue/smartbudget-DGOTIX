@@ -2437,5 +2437,19 @@
   "safeIncomeAhead": "inajumuisha mapato {amount} yanayotarajiwa",
   "safeBillsAhead": "{amount} zimetengwa kwa bili",
   "safeOverIncome": "Matumizi yamezidi mapato kwa {amount}",
-  "safeOverToday": "Fungu la leo limezidi kwa {amount}"
+  "safeOverToday": "Fungu la leo limezidi kwa {amount}",
+  "homeCustomize": "Badilisha kadi",
+  "homeStyle": "Mtindo",
+  "homeStylePremium": "Premium",
+  "homeStyleRing": "Pete",
+  "homeStyleTiles": "Takwimu",
+  "homeColor": "Rangi",
+  "homeColorTheme": "Rangi ya programu",
+  "homeColorMidnight": "Usiku wa manane",
+  "homeColorEmerald": "Zumaridi",
+  "homeColorAmethyst": "Amethisti",
+  "homeColorGold": "Dhahabu",
+  "homeColorBurgundy": "Burgundi",
+  "homeRows": "Mistari chini ya kadi",
+  "homeReset": "Chaguo-msingi"
 }

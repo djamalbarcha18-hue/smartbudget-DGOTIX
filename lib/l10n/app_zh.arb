@@ -2437,5 +2437,19 @@
   "safeIncomeAhead": "含待到账收入 {amount}",
   "safeBillsAhead": "已为账单预留 {amount}",
   "safeOverIncome": "支出超出收入 {amount}",
-  "safeOverToday": "今日额度超出 {amount}"
+  "safeOverToday": "今日额度超出 {amount}",
+  "homeCustomize": "自定义卡片",
+  "homeStyle": "样式",
+  "homeStylePremium": "尊享",
+  "homeStyleRing": "圆环",
+  "homeStyleTiles": "数字",
+  "homeColor": "颜色",
+  "homeColorTheme": "应用颜色",
+  "homeColorMidnight": "午夜",
+  "homeColorEmerald": "祖母绿",
+  "homeColorAmethyst": "紫晶",
+  "homeColorGold": "金色",
+  "homeColorBurgundy": "酒红",
+  "homeRows": "卡片下方的行",
+  "homeReset": "默认"
 }

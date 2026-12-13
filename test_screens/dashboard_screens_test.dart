@@ -93,8 +93,15 @@ void main() {
         tester.view.physicalSize = Size(1080, tab == 0 ? 4200 : 6600);
         tester.view.devicePixelRatio = 3;
         addTearDown(tester.view.reset);
-        SharedPreferences.setMockInitialValues(
-            <String, Object>{'sb_base_currency': 'EUR'});
+        // One home card style per shot: ar light premium (app colour),
+        // ar dark ring, en light figures, en dark premium in gold.
+        final String card = locale.languageCode == 'ar'
+            ? (dark ? 'ring|theme' : 'premium|theme')
+            : (dark ? 'premium|gold' : 'tiles|theme');
+        SharedPreferences.setMockInitialValues(<String, Object>{
+          'sb_base_currency': 'EUR',
+          'sb_home_card_guest': card,
+        });
         final DateTime now = AppClock.now();
         await tester.pumpWidget(ProviderScope(
           overrides: <Override>[

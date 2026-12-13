@@ -2437,5 +2437,19 @@
   "safeIncomeAhead": "dont {amount} de revenus à venir",
   "safeBillsAhead": "{amount} réservés aux factures",
   "safeOverIncome": "Vos dépenses dépassent vos revenus de {amount}",
-  "safeOverToday": "Part du jour dépassée de {amount}"
+  "safeOverToday": "Part du jour dépassée de {amount}",
+  "homeCustomize": "Personnaliser la carte",
+  "homeStyle": "Style",
+  "homeStylePremium": "Premium",
+  "homeStyleRing": "Anneau",
+  "homeStyleTiles": "Chiffres",
+  "homeColor": "Couleur",
+  "homeColorTheme": "Couleur de l'app",
+  "homeColorMidnight": "Minuit",
+  "homeColorEmerald": "Émeraude",
+  "homeColorAmethyst": "Améthyste",
+  "homeColorGold": "Or",
+  "homeColorBurgundy": "Bordeaux",
+  "homeRows": "Lignes sous la carte",
+  "homeReset": "Par défaut"
 }
