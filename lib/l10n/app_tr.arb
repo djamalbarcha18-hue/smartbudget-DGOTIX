@@ -2418,5 +2418,8 @@
   "settingsFeaturesHint": "Yalnızca kullandıklarını göster. Gizlemek verileri silmez.",
   "featWeeklyDigest": "Bildirimlerde haftalık özet",
   "perfNotes": "Notlar",
-  "aiPrivacyNote": "DGOTIX AI'ya sorduğunda, yanıt için mali durumunun kısa sayısal özeti (isim ve açıklama olmadan) gönderilir."
+  "aiPrivacyNote": "DGOTIX AI'ya sorduğunda, yanıt için mali durumunun kısa sayısal özeti (isim ve açıklama olmadan) gönderilir.",
+  "catSearch": "Kategori ara",
+  "catMostUsed": "En çok kullanılanlar",
+  "catNew": "Yeni kategori"
 }

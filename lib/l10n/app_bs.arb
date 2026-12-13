@@ -2418,5 +2418,8 @@
   "settingsFeaturesHint": "Prikažite samo ono što koristite. Skrivanje čuva podatke.",
   "featWeeklyDigest": "Sedmični sažetak u obavještenjima",
   "perfNotes": "Napomene",
-  "aiPrivacyNote": "Kada pitate DGOTIX AI, za odgovor se šalje kratak brojčani sažetak vaših finansija (bez imena i opisa)."
+  "aiPrivacyNote": "Kada pitate DGOTIX AI, za odgovor se šalje kratak brojčani sažetak vaših finansija (bez imena i opisa).",
+  "catSearch": "Traži kategoriju",
+  "catMostUsed": "Najčešće korištene",
+  "catNew": "Nova kategorija"
 }

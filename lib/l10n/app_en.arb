@@ -2812,5 +2812,8 @@
   "settingsFeaturesHint": "Show only what you use. Hiding a feature keeps its data.",
   "featWeeklyDigest": "Weekly summary in notifications",
   "perfNotes": "Notes",
-  "aiPrivacyNote": "When you ask DGOTIX AI, a short numeric summary of your finances (no names or descriptions) is sent to answer you."
+  "aiPrivacyNote": "When you ask DGOTIX AI, a short numeric summary of your finances (no names or descriptions) is sent to answer you.",
+  "catSearch": "Search categories",
+  "catMostUsed": "Most used",
+  "catNew": "New category"
 }
