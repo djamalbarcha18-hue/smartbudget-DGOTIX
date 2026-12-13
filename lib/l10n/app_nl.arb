@@ -2388,5 +2388,6 @@
   "perfFullReport": "Volledig rapport",
   "perfEnlarge": "Vergroten",
   "perfNoSpendDay": "Geen transacties op deze dag.",
-  "perfPeriodCustom": "Aangepaste periode…"
+  "perfPeriodCustom": "Aangepaste periode…",
+  "perfPeriod6m": "Laatste 6 maanden"
 }

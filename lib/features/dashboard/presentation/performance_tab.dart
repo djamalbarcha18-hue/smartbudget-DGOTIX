@@ -33,7 +33,7 @@ import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
 /// The period the Performance tab looks at. Its own choice, apart from the
 /// month picked in the top bar: "this month" or a rolling window to today.
-enum PerfPeriod { month, days30, months3, months12, custom }
+enum PerfPeriod { month, days30, months3, months6, months12, custom }
 
 /// The figure the curve follows.
 enum PerfMetric { expense, income, net }
@@ -132,6 +132,16 @@ class PerfWindow {
             <DateTime>[for (int i = 0; i < 13; i++) DateTime(s.year, s.month, s.day + i * 7)],
             DateTime(s.year, s.month, s.day - 91),
             s);
+      case PerfPeriod.months6:
+        final DateTime s6 = DateTime(now.year, now.month - 5);
+        return PerfWindow._(
+            p,
+            s6,
+            DateTime(now.year, now.month + 1),
+            <DateTime>[for (int i = 0; i < 6; i++) DateTime(s6.year, s6.month + i)],
+            DateTime(s6.year, s6.month - 6),
+            s6,
+            monthly: true);
       case PerfPeriod.months12:
         final DateTime s = DateTime(now.year, now.month - 11);
         final DateTime e = DateTime(now.year, now.month + 1);
@@ -349,12 +359,13 @@ class PerformanceTab extends ConsumerWidget {
 
 /// Opens the reports page on the report that matches the period: this month
 /// and rolling or custom spans the monthly report, three months the
-/// quarterly, twelve the yearly. A plan without full reports gets the
+/// quarterly, six the half-yearly, twelve the yearly. A plan without full reports gets the
 /// monthly one there anyway (the reports page applies its own limits).
 void _openReport(BuildContext context, WidgetRef ref) {
   final DateTime now = AppClock.now();
   final ReportPeriod rp = switch (ref.read(perfPeriodProvider)) {
     PerfPeriod.months3 => ReportPeriod.quarterly,
+    PerfPeriod.months6 => ReportPeriod.halfYearly,
     PerfPeriod.months12 => ReportPeriod.yearly,
     _ => ReportPeriod.monthly,
   };
@@ -384,6 +395,7 @@ class _PeriodPicker extends ConsumerWidget {
           PerfPeriod.month => l.perfPeriodMonth,
           PerfPeriod.days30 => l.perfPeriod30,
           PerfPeriod.months3 => l.perfPeriod3m,
+          PerfPeriod.months6 => l.perfPeriod6m,
           PerfPeriod.months12 => l.perfPeriod12m,
           PerfPeriod.custom => range == null || p != PerfPeriod.custom
               ? l.perfPeriodCustom

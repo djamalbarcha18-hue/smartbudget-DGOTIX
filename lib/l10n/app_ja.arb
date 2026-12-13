@@ -2388,5 +2388,6 @@
   "perfFullReport": "詳細レポート",
   "perfEnlarge": "拡大",
   "perfNoSpendDay": "この日の取引はありません。",
-  "perfPeriodCustom": "期間を指定…"
+  "perfPeriodCustom": "期間を指定…",
+  "perfPeriod6m": "過去6か月"
 }

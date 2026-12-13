@@ -2587,5 +2587,6 @@
   "perfFullReport": "التقرير الكامل",
   "perfEnlarge": "تكبير",
   "perfNoSpendDay": "لا معاملات في هذا اليوم.",
-  "perfPeriodCustom": "فترة مخصّصة…"
+  "perfPeriodCustom": "فترة مخصّصة…",
+  "perfPeriod6m": "آخر 6 أشهر"
 }

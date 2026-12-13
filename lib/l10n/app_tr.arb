@@ -2388,5 +2388,6 @@
   "perfFullReport": "Tam rapor",
   "perfEnlarge": "Büyüt",
   "perfNoSpendDay": "Bu günde işlem yok.",
-  "perfPeriodCustom": "Özel aralık…"
+  "perfPeriodCustom": "Özel aralık…",
+  "perfPeriod6m": "Son 6 ay"
 }

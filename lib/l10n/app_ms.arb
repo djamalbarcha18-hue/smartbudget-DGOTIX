@@ -2388,5 +2388,6 @@
   "perfFullReport": "Laporan penuh",
   "perfEnlarge": "Besarkan",
   "perfNoSpendDay": "Tiada transaksi pada hari ini.",
-  "perfPeriodCustom": "Julat tersuai…"
+  "perfPeriodCustom": "Julat tersuai…",
+  "perfPeriod6m": "6 bulan lepas"
 }

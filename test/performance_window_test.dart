@@ -60,4 +60,12 @@ void main() {
     expect(w.bucketStarts.first, DateTime(2025, 1, 15));
     expect(w.bucketStarts.length, 18);
   });
+
+  test('six months: monthly buckets, the half-year before', () {
+    final PerfWindow w = PerfWindow.of(PerfPeriod.months6, now);
+    expect(w.monthly, isTrue);
+    expect(w.bucketStarts.first, DateTime(2026, 7));
+    expect(w.bucketStarts.length, 6);
+    expect(w.prevStart, DateTime(2026, 1));
+  });
 }

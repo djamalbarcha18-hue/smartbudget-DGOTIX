@@ -2388,5 +2388,6 @@
   "perfFullReport": "전체 보고서",
   "perfEnlarge": "확대",
   "perfNoSpendDay": "이날은 내역이 없어요.",
-  "perfPeriodCustom": "기간 직접 선택…"
+  "perfPeriodCustom": "기간 직접 선택…",
+  "perfPeriod6m": "최근 6개월"
 }

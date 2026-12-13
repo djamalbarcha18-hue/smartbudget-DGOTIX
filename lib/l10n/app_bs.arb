@@ -2388,5 +2388,6 @@
   "perfFullReport": "Puni izvještaj",
   "perfEnlarge": "Uvećaj",
   "perfNoSpendDay": "Nema transakcija tog dana.",
-  "perfPeriodCustom": "Prilagođeni period…"
+  "perfPeriodCustom": "Prilagođeni period…",
+  "perfPeriod6m": "Zadnjih 6 mjeseci"
 }

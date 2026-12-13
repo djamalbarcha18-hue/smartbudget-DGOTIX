@@ -2388,5 +2388,6 @@
   "perfFullReport": "Relatório completo",
   "perfEnlarge": "Ampliar",
   "perfNoSpendDay": "Nenhuma transação neste dia.",
-  "perfPeriodCustom": "Período personalizado…"
+  "perfPeriodCustom": "Período personalizado…",
+  "perfPeriod6m": "Últimos 6 meses"
 }

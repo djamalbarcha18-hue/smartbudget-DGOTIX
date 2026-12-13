@@ -2388,5 +2388,6 @@
   "perfFullReport": "पूरी रिपोर्ट",
   "perfEnlarge": "बड़ा करें",
   "perfNoSpendDay": "इस दिन कोई लेन-देन नहीं।",
-  "perfPeriodCustom": "अपनी अवधि…"
+  "perfPeriodCustom": "अपनी अवधि…",
+  "perfPeriod6m": "पिछले 6 महीने"
 }

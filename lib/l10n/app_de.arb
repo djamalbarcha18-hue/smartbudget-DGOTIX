@@ -2388,5 +2388,6 @@
   "perfFullReport": "Vollständiger Bericht",
   "perfEnlarge": "Vergrößern",
   "perfNoSpendDay": "An diesem Tag keine Buchungen.",
-  "perfPeriodCustom": "Eigener Zeitraum…"
+  "perfPeriodCustom": "Eigener Zeitraum…",
+  "perfPeriod6m": "Letzte 6 Monate"
 }

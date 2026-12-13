@@ -2388,5 +2388,6 @@
   "perfFullReport": "Raport i plotë",
   "perfEnlarge": "Zmadho",
   "perfNoSpendDay": "Asnjë transaksion këtë ditë.",
-  "perfPeriodCustom": "Periudhë e zgjedhur…"
+  "perfPeriodCustom": "Periudhë e zgjedhur…",
+  "perfPeriod6m": "6 muajt e fundit"
 }

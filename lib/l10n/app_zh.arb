@@ -2388,5 +2388,6 @@
   "perfFullReport": "完整报告",
   "perfEnlarge": "放大",
   "perfNoSpendDay": "这一天没有记录。",
-  "perfPeriodCustom": "自定义时间段…"
+  "perfPeriodCustom": "自定义时间段…",
+  "perfPeriod6m": "最近 6 个月"
 }
