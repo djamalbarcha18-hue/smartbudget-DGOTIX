@@ -33,6 +33,37 @@ enum HomeCardColor {
 /// The quiet rows under the home card.
 enum HomeRow { health, goals, due }
 
+/// The big figure on the home card.
+enum HomeHead { safeToday, balance, net, budgetLeft }
+
+/// The small figures on the home card. The first three are the essentials
+/// (chosen by default); the rest are extras.
+enum HomeFigure {
+  income,
+  expense,
+  net,
+  savingsRate,
+  spentToday,
+  dailyAverage,
+  topCategory,
+  goals,
+  balance,
+  budgetLeft;
+
+  bool get essential => index < 3;
+
+  /// The same figure as [head], so never both on the card.
+  bool sameAs(HomeHead head) => switch (this) {
+        HomeFigure.net => head == HomeHead.net,
+        HomeFigure.balance => head == HomeHead.balance,
+        HomeFigure.budgetLeft => head == HomeHead.budgetLeft,
+        _ => false,
+      };
+
+  /// Shown by a row under the card, so not on the card while it is on.
+  HomeRow? get row => this == HomeFigure.goals ? HomeRow.goals : null;
+}
+
 @immutable
 class HomeCardPrefs {
   const HomeCardPrefs({
@@ -40,7 +71,17 @@ class HomeCardPrefs {
     this.color = HomeCardColor.theme,
     this.rows = HomeRow.values,
     this.hiddenRows = const <HomeRow>{},
+    this.head = HomeHead.safeToday,
+    this.figures = defaultFigures,
   });
+
+  /// Three on the premium and ring cards, four on the figures card.
+  static const List<HomeFigure> defaultFigures = <HomeFigure>[
+    HomeFigure.income,
+    HomeFigure.expense,
+    HomeFigure.net,
+    HomeFigure.savingsRate,
+  ];
 
   final HomeCardStyle style;
   final HomeCardColor color;
@@ -48,6 +89,13 @@ class HomeCardPrefs {
   /// The rows in the order they are shown.
   final List<HomeRow> rows;
   final Set<HomeRow> hiddenRows;
+  final HomeHead head;
+
+  /// Four slots in order; the premium and ring cards use the first three.
+  final List<HomeFigure> figures;
+
+  /// How many slots the style shows.
+  int get slots => style == HomeCardStyle.tiles ? 4 : 3;
 
   static const HomeCardPrefs defaults = HomeCardPrefs();
 
@@ -56,20 +104,26 @@ class HomeCardPrefs {
     HomeCardColor? color,
     List<HomeRow>? rows,
     Set<HomeRow>? hiddenRows,
+    HomeHead? head,
+    List<HomeFigure>? figures,
   }) =>
       HomeCardPrefs(
         style: style ?? this.style,
         color: color ?? this.color,
         rows: rows ?? this.rows,
         hiddenRows: hiddenRows ?? this.hiddenRows,
+        head: head ?? this.head,
+        figures: figures ?? this.figures,
       );
 
-  /// Stored as one short text: "style|color|rows|hidden".
+  /// Stored as one short text: "style|color|rows|hidden|head|figures".
   String encode() => <String>[
         style.name,
         color.name,
         rows.map((HomeRow r) => r.name).join(','),
         hiddenRows.map((HomeRow r) => r.name).join(','),
+        head.name,
+        figures.map((HomeFigure f) => f.name).join(','),
       ].join('|');
 
   /// Unknown or damaged values fall back to the defaults, part by part.
@@ -93,7 +147,20 @@ class HomeCardPrefs {
       ...order.toSet(),
       ...HomeRow.values.where((HomeRow r) => !order.contains(r)),
     ];
+    // Four different figures: the stored ones, then the defaults to fill.
+    final List<HomeFigure> stored = <HomeFigure>[
+      for (final String n in (p.length > 5 ? p[5] : '').split(','))
+        if (pick(HomeFigure.values, n) != null) pick(HomeFigure.values, n)!,
+    ];
+    final List<HomeFigure> figures = <HomeFigure>{
+      ...stored,
+      ...defaultFigures,
+      ...HomeFigure.values,
+    }.take(4).toList();
     return HomeCardPrefs(
+      head: pick(HomeHead.values, p.length > 4 ? p[4] : null) ??
+          HomeHead.safeToday,
+      figures: figures,
       style: pick(HomeCardStyle.values, p.isNotEmpty ? p[0] : null) ??
           HomeCardStyle.premium,
       color: pick(HomeCardColor.values, p.length > 1 ? p[1] : null) ??

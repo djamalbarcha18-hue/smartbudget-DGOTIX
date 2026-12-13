@@ -27,6 +27,10 @@ import 'package:smartbudget/features/dashboard/presentation/home_card_sheet.dart
 import 'package:smartbudget/features/notifications/application/notifications_controller.dart';
 import 'package:smartbudget/features/notifications/domain/notification_feed.dart';
 import 'package:smartbudget/features/budget/domain/safe_to_spend.dart';
+import 'package:smartbudget/features/goals/application/goals_controller.dart';
+import 'package:smartbudget/features/goals/domain/goal.dart';
+import 'package:smartbudget/features/transactions/domain/categories.dart';
+import 'package:smartbudget/core/l10n/app_lang_context.dart';
 import 'package:smartbudget/features/recurring/application/recurring_controller.dart';
 import 'package:smartbudget/features/recurring/domain/recurring_rule.dart';
 import 'package:smartbudget/features/transactions/domain/transaction.dart';
@@ -151,12 +155,15 @@ class HomeMonthCard extends ConsumerWidget {
     // today's share; bills still to come are set aside, fixed recurring
     // income still to come is counted.
     SafeToSpend? safe;
+    int? todayExpense;
     if (current) {
       final DateTime day = DateTime(now.year, now.month, now.day);
       final List<Transaction> todays = <Transaction>[
         for (final Transaction x in ref.watch(monthTransactionsProvider))
           if (DateTime(x.date.year, x.date.month, x.date.day) == day) x,
       ];
+      todayExpense =
+          FinanceCalculator.summarize(todays, currency).expense.minorUnits;
       final List<RecurringRule> rules =
           ref.watch(recurringRulesProvider).valueOrNull ??
               const <RecurringRule>[];
@@ -195,23 +202,28 @@ class HomeMonthCard extends ConsumerWidget {
       }
     }
 
-    // The big figure.
-    final String headLabel;
-    final Money head;
-    final bool headIsNet;
-    if (safe != null) {
-      headLabel = l.budgetDailyTitle;
-      head = Money(safe.today, currency);
-      headIsNet = false;
-    } else if (keepsBalance && (current || !monthly)) {
-      headLabel = l.dashBalance;
-      head = Money(ref.watch(walletTotalProvider).total, currency);
-      headIsNet = false;
-    } else {
-      headLabel = l.dashNetMonth;
-      head = summary.net;
-      headIsNet = true;
+    // The big figure: the user's choice, or the nearest that has a value
+    // (no budget, no balance kept, not this month).
+    final bool balanceOk = keepsBalance && (current || !monthly);
+    HomeHead shown = prefs.head;
+    if (shown == HomeHead.safeToday && safe == null) {
+      shown = balanceOk ? HomeHead.balance : HomeHead.net;
     }
+    if (shown == HomeHead.balance && !balanceOk) shown = HomeHead.net;
+    if (shown == HomeHead.budgetLeft && !budget) shown = HomeHead.net;
+    final String headLabel = switch (shown) {
+      HomeHead.safeToday => l.budgetDailyTitle,
+      HomeHead.balance => l.dashBalance,
+      HomeHead.budgetLeft => l.dashBudgetLeft,
+      HomeHead.net => l.dashNetMonth,
+    };
+    final Money head = switch (shown) {
+      HomeHead.safeToday => Money(safe!.today, currency),
+      HomeHead.balance => Money(ref.watch(walletTotalProvider).total, currency),
+      HomeHead.budgetLeft => Money(planned - spent, currency),
+      HomeHead.net => summary.net,
+    };
+    final bool headIsNet = shown == HomeHead.net;
 
     // The pace line.
     final int daysInMonth = DateTime(year, month + 1, 0).day;
@@ -261,48 +273,11 @@ class HomeMonthCard extends ConsumerWidget {
             fontWeight: FontWeight.w300,
             letterSpacing: -1);
 
-    Widget total(String label, String value, Color color,
-        {IconData? icon, String? route}) {
-      final Widget cell = Padding(
-        padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
-        child: Column(
-          children: <Widget>[
-            // The whole label, made smaller when the column is narrow.
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  if (icon != null) ...<Widget>[
-                    Icon(icon, size: 13, color: color),
-                    const SizedBox(width: 3),
-                  ],
-                  Text(label,
-                      maxLines: 1,
-                      style: t.labelSmall?.copyWith(color: softer)),
-                ],
-              ),
-            ),
-            const SizedBox(height: 4),
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(ltr(value),
-                  style: DsTypography.mono(t.titleSmall ?? const TextStyle())
-                      .copyWith(color: color, fontWeight: FontWeight.w600)),
-            ),
-          ],
-        ),
-      );
-      if (route == null) return cell;
-      return InkWell(onTap: () => context.go(route), child: cell);
-    }
-
-    Widget divider() => Container(width: 0.6, height: 30, color: line);
 
     final Money diff = summary.net;
 
     // The line under the big figure: where it comes from and today.
-    final String? safeLine = safe == null
+    final String? safeLine = safe == null || shown != HomeHead.safeToday
         ? null
         : <String>[
             if (safe.source == SafeSource.budget)
@@ -325,6 +300,116 @@ class HomeMonthCard extends ConsumerWidget {
             ? l.safeOverIncome(money(Money(safe.over, currency)))
             : null);
     void customise() => HomeCardSheet.show(context, scope, summary);
+
+    // The small figures the user chose, in order, without one that is the
+    // big figure, one a row under the card already shows, or one with no
+    // value here (no budget, not this month...). Last month (or year) for
+    // the change on the figures card.
+    final List<Transaction> all =
+        ref.watch(transactionsProvider).valueOrNull ?? const <Transaction>[];
+    final FinanceSummary? before = monthly
+        ? FinanceCalculator.summarize(
+            FinanceCalculator.forMonth(all, month == 1 ? year - 1 : year,
+                month == 1 ? 12 : month - 1),
+            currency)
+        : null;
+    double? change(int now, int then) =>
+        then == 0 ? null : (now - then) / then.abs();
+    final List<Goal> goals =
+        ref.watch(goalsProvider).valueOrNull ?? const <Goal>[];
+    int goalSaved = 0;
+    int goalTarget = 0;
+    for (final Goal g in goals) {
+      if (g.target.currencyCode != currency) continue;
+      goalSaved += g.saved.minorUnits;
+      goalTarget += g.target.minorUnits;
+    }
+    final List<CategoryTotal> cats =
+        ref.watch(monthExpenseCategoryTotalsProvider);
+    CategoryTotal? top;
+    for (final CategoryTotal ct in cats) {
+      if (top == null || ct.amount.minorUnits > top.amount.minorUnits) {
+        top = ct;
+      }
+    }
+    final int daysGone = current ? now.day : (past ? daysInMonth : 0);
+    String signed(Money m) => masked
+        ? MoneyPrivacy.mask
+        : '${m.minorUnits > 0 ? '+' : ''}${MoneyFormatter.format(m)}';
+    final List<_Slot> slots = <_Slot>[];
+    for (final HomeFigure f in prefs.figures.take(prefs.slots)) {
+      if (f.sameAs(shown)) continue;
+      if (f.row != null && !prefs.hiddenRows.contains(f.row)) continue;
+      final _Slot? slot = switch (f) {
+        HomeFigure.income => _Slot(
+            l.kpiTotalIncome, money(summary.income), _Kind.income,
+            icon: Icons.south_west_rounded,
+            route: '/income',
+            change: before == null
+                ? null
+                : change(summary.income.minorUnits, before.income.minorUnits)),
+        HomeFigure.expense => _Slot(
+            l.kpiTotalExpenses, money(summary.expense), _Kind.expense,
+            icon: Icons.north_east_rounded,
+            route: '/expenses',
+            upIsGood: false,
+            change: before == null
+                ? null
+                : change(
+                    summary.expense.minorUnits, before.expense.minorUnits)),
+        HomeFigure.net => _Slot(l.dashDifference, signed(diff),
+            diff.minorUnits < 0 ? _Kind.expense : _Kind.plain,
+            icon: Icons.account_balance_wallet_outlined,
+            change: before == null
+                ? null
+                : change(diff.minorUnits, before.net.minorUnits)),
+        HomeFigure.savingsRate => _Slot(l.kpiSavingsRate,
+            MoneyFormatter.percent(summary.savingsRate), _Kind.plain,
+            icon: SbIcons.moneyBox,
+            points: true,
+            // In points: 40% to 45% is +5, not +12.5%.
+            change: before == null || before.income.minorUnits == 0
+                ? null
+                : summary.savingsRate - before.savingsRate),
+        HomeFigure.spentToday => todayExpense == null
+            ? null
+            : _Slot(l.homeFigSpentToday, money(Money(todayExpense, currency)),
+                _Kind.plain,
+                icon: Icons.today_outlined, route: '/expenses'),
+        HomeFigure.dailyAverage => daysGone == 0
+            ? null
+            : _Slot(
+                l.homeFigDailyAverage,
+                money(Money(summary.expense.minorUnits ~/ daysGone, currency)),
+                _Kind.plain,
+                icon: Icons.av_timer_rounded),
+        HomeFigure.topCategory => top == null
+            ? null
+            : _Slot(Catalog.label(top.category, lang: appLangOf(context)),
+                money(top.amount), _Kind.plain,
+                icon: Icons.leaderboard_outlined, route: '/expenses'),
+        HomeFigure.goals => goalTarget <= 0
+            ? null
+            : _Slot(l.sectionGoals,
+                ltr('${(goalSaved / goalTarget * 100).round()}%'), _Kind.plain,
+                icon: Icons.flag_outlined, route: '/goals'),
+        HomeFigure.balance => !keepsBalance
+            ? null
+            : _Slot(
+                l.dashBalance,
+                money(Money(ref.watch(walletTotalProvider).total, currency)),
+                _Kind.plain,
+                icon: Icons.account_balance_outlined,
+                route: '/wallets'),
+        HomeFigure.budgetLeft => !budget
+            ? null
+            : _Slot(l.dashBudgetLeft, money(Money(planned - spent, currency)),
+                planned - spent < 0 ? _Kind.expense : _Kind.plain,
+                icon: Icons.account_balance_wallet_outlined,
+                route: '/budget'),
+      };
+      if (slot != null) slots.add(slot);
+    }
 
     if (prefs.style == HomeCardStyle.ring) {
       return _RingCard(
@@ -351,30 +436,11 @@ class HomeMonthCard extends ConsumerWidget {
         monthLabel: monthly ? l.dashPaceMonth(pct(dayShare)) : null,
         message: message,
         setBudget: pace == null && monthly,
-        income: money(summary.income),
-        expense: money(summary.expense),
-        net: headIsNet
-            ? null
-            : (masked
-                ? MoneyPrivacy.mask
-                : '${diff.minorUnits > 0 ? '+' : ''}'
-                    '${MoneyFormatter.format(diff)}'),
-        netNegative: diff.minorUnits < 0,
+        slots: slots,
         onCustomise: customise,
       );
     }
     if (prefs.style == HomeCardStyle.tiles) {
-      // Last month (or last year) for the change on each tile.
-      final List<Transaction> all =
-          ref.watch(transactionsProvider).valueOrNull ?? const <Transaction>[];
-      final FinanceSummary? before = monthly
-          ? FinanceCalculator.summarize(
-              FinanceCalculator.forMonth(all, month == 1 ? year - 1 : year,
-                  month == 1 ? 12 : month - 1),
-              currency)
-          : null;
-      double? change(int now, int then) =>
-          then == 0 ? null : (now - then) / then.abs();
       return _TilesCard(
         headLabel: headIsNet ? null : headLabel,
         head: headIsNet ? null : whole,
@@ -385,47 +451,7 @@ class HomeMonthCard extends ConsumerWidget {
           MonthPace.fast || MonthPace.slightlyFast => c.warning,
           _ => mixed ? c.warning : c.income,
         },
-        tiles: <_Tile>[
-          _Tile(l.kpiTotalIncome, Icons.south_west_rounded, c.income,
-              money(summary.income),
-              before == null
-                  ? null
-                  : change(summary.income.minorUnits,
-                      before.income.minorUnits),
-              upIsGood: true,
-              route: '/income'),
-          _Tile(l.kpiTotalExpenses, Icons.north_east_rounded, c.expense,
-              money(summary.expense),
-              before == null
-                  ? null
-                  : change(summary.expense.minorUnits,
-                      before.expense.minorUnits),
-              upIsGood: false,
-              route: '/expenses'),
-          _Tile(
-              l.dashDifference,
-              Icons.account_balance_wallet_outlined,
-              c.brand,
-              masked
-                  ? MoneyPrivacy.mask
-                  : '${diff.minorUnits > 0 ? '+' : ''}'
-                      '${MoneyFormatter.format(diff)}',
-              before == null
-                  ? null
-                  : change(diff.minorUnits, before.net.minorUnits),
-              upIsGood: true),
-          _Tile(
-              l.kpiSavingsRate,
-              SbIcons.moneyBox,
-              c.brand,
-              MoneyFormatter.percent(summary.savingsRate),
-              // In points: 40% to 45% is +5, not +12.5%.
-              before == null || before.income.minorUnits == 0
-                  ? null
-                  : (summary.savingsRate - before.savingsRate),
-              upIsGood: true,
-              points: true),
-        ],
+        slots: slots,
         onCustomise: customise,
       );
     }
@@ -524,29 +550,13 @@ class HomeMonthCard extends ConsumerWidget {
               const SizedBox(height: DsSpacing.md),
               Container(height: 0.6, color: line),
               const SizedBox(height: DsSpacing.sm),
-              Row(
-                children: <Widget>[
-                  Expanded(
-                      child: total(
-                          l.kpiTotalIncome, money(summary.income), green,
-                          icon: Icons.south_west_rounded, route: '/income')),
-                  divider(),
-                  Expanded(
-                      child: total(
-                          l.kpiTotalExpenses, money(summary.expense), red,
-                          icon: Icons.north_east_rounded, route: '/expenses')),
-                  if (!headIsNet) ...<Widget>[
-                    divider(),
-                    Expanded(
-                        child: total(
-                            l.dashDifference,
-                            masked
-                                ? MoneyPrivacy.mask
-                                : '${diff.minorUnits > 0 ? '+' : ''}'
-                                    '${MoneyFormatter.format(diff)}',
-                            diff.minorUnits < 0 ? red : Colors.white)),
-                  ],
-                ],
+              _SlotsRow(
+                slots: slots,
+                label: softer,
+                income: green,
+                expense: red,
+                plain: Colors.white,
+                line: line,
               ),
             ],
           ),
@@ -719,10 +729,7 @@ class _RingCard extends StatelessWidget {
     required this.monthLabel,
     required this.message,
     required this.setBudget,
-    required this.income,
-    required this.expense,
-    required this.net,
-    required this.netNegative,
+    required this.slots,
     required this.onCustomise,
   });
 
@@ -737,10 +744,7 @@ class _RingCard extends StatelessWidget {
   final String? monthLabel;
   final String? message;
   final bool setBudget;
-  final String income;
-  final String expense;
-  final String? net;
-  final bool netNegative;
+  final List<_Slot> slots;
   final VoidCallback onCustomise;
 
   @override
@@ -860,15 +864,12 @@ class _RingCard extends StatelessWidget {
             const SizedBox(height: DsSpacing.md),
             Divider(height: 1, color: c.border),
             const SizedBox(height: DsSpacing.sm),
-            _TotalsRow(
-              income: income,
-              expense: expense,
-              net: net,
-              netNegative: netNegative,
+            _SlotsRow(
+              slots: slots,
               label: c.textMuted,
-              incomeColor: c.income,
-              expenseColor: c.expense,
-              netColor: c.textPrimary,
+              income: c.income,
+              expense: c.expense,
+              plain: c.textPrimary,
               line: c.border,
             ),
           ],
@@ -929,51 +930,71 @@ class _RingsPainter extends CustomPainter {
       old.track != track;
 }
 
-/// Income, expenses and (when the big figure is not the net) the net, in
-/// one row of three.
-class _TotalsRow extends StatelessWidget {
-  const _TotalsRow({
+enum _Kind { income, expense, plain }
+
+/// One small figure on the card.
+class _Slot {
+  const _Slot(this.label, this.value, this.kind,
+      {this.icon,
+      this.route,
+      this.change,
+      this.upIsGood = true,
+      this.points = false});
+  final String label;
+  final String value;
+  final _Kind kind;
+  final IconData? icon;
+  final String? route;
+
+  /// Change from last month (figures card): a share (0.12 = +12%), or
+  /// points for a rate.
+  final double? change;
+  final bool upIsGood;
+  final bool points;
+}
+
+/// The small figures side by side, with thin lines between them.
+class _SlotsRow extends StatelessWidget {
+  const _SlotsRow({
+    required this.slots,
+    required this.label,
     required this.income,
     required this.expense,
-    required this.net,
-    required this.netNegative,
-    required this.label,
-    required this.incomeColor,
-    required this.expenseColor,
-    required this.netColor,
+    required this.plain,
     required this.line,
   });
 
-  final String income;
-  final String expense;
-  final String? net;
-  final bool netNegative;
+  final List<_Slot> slots;
   final Color label;
-  final Color incomeColor;
-  final Color expenseColor;
-  final Color netColor;
+  final Color income;
+  final Color expense;
+  final Color plain;
   final Color line;
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations l = AppLocalizations.of(context);
     final TextTheme t = Theme.of(context).textTheme;
-    Widget cell(String name, String value, Color color,
-        {IconData? icon, String? route}) {
+    Widget cell(_Slot x) {
+      final Color color = switch (x.kind) {
+        _Kind.income => income,
+        _Kind.expense => expense,
+        _Kind.plain => plain,
+      };
       final Widget w = Padding(
         padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
         child: Column(
           children: <Widget>[
+            // The whole label, made smaller when the column is narrow.
             FittedBox(
               fit: BoxFit.scaleDown,
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  if (icon != null) ...<Widget>[
-                    Icon(icon, size: 13, color: color),
+                  if (x.icon != null && x.kind != _Kind.plain) ...<Widget>[
+                    Icon(x.icon, size: 13, color: color),
                     const SizedBox(width: 3),
                   ],
-                  Text(name,
+                  Text(x.label,
                       maxLines: 1,
                       style: t.labelSmall?.copyWith(color: label)),
                 ],
@@ -982,52 +1003,27 @@ class _TotalsRow extends StatelessWidget {
             const SizedBox(height: 4),
             FittedBox(
               fit: BoxFit.scaleDown,
-              child: Text(ltr(value),
+              child: Text(ltr(x.value),
                   style: DsTypography.mono(t.titleSmall ?? const TextStyle())
                       .copyWith(color: color, fontWeight: FontWeight.w600)),
             ),
           ],
         ),
       );
-      if (route == null) return w;
-      return InkWell(onTap: () => context.go(route), child: w);
+      if (x.route == null) return w;
+      return InkWell(onTap: () => context.go(x.route!), child: w);
     }
 
-    Widget divider() => Container(width: 0.6, height: 30, color: line);
+    if (slots.isEmpty) return const SizedBox.shrink();
     return Row(
       children: <Widget>[
-        Expanded(
-            child: cell(l.kpiTotalIncome, income, incomeColor,
-                icon: Icons.south_west_rounded, route: '/income')),
-        divider(),
-        Expanded(
-            child: cell(l.kpiTotalExpenses, expense, expenseColor,
-                icon: Icons.north_east_rounded, route: '/expenses')),
-        if (net != null) ...<Widget>[
-          divider(),
-          Expanded(
-              child: cell(l.dashDifference, net!,
-                  netNegative ? expenseColor : netColor)),
+        for (int i = 0; i < slots.length; i++) ...<Widget>[
+          if (i > 0) Container(width: 0.6, height: 30, color: line),
+          Expanded(child: cell(slots[i])),
         ],
       ],
     );
   }
-}
-
-/// One tile of the tiles style.
-class _Tile {
-  const _Tile(this.label, this.icon, this.tone, this.value, this.change,
-      {required this.upIsGood, this.points = false, this.route});
-  final String label;
-  final IconData icon;
-  final Color tone;
-  final String value;
-
-  /// Change from last month: a share (0.12 = +12%), or points for a rate.
-  final double? change;
-  final bool upIsGood;
-  final bool points;
-  final String? route;
 }
 
 /// The tiles style: the four figures of the month, each with its change from
@@ -1039,7 +1035,7 @@ class _TilesCard extends StatelessWidget {
     required this.safeLine,
     required this.message,
     required this.messageColor,
-    required this.tiles,
+    required this.slots,
     required this.onCustomise,
   });
 
@@ -1048,7 +1044,7 @@ class _TilesCard extends StatelessWidget {
   final String? safeLine;
   final String? message;
   final Color messageColor;
-  final List<_Tile> tiles;
+  final List<_Slot> slots;
   final VoidCallback onCustomise;
 
   @override
@@ -1057,10 +1053,15 @@ class _TilesCard extends StatelessWidget {
     final TextTheme t = Theme.of(context).textTheme;
     final AppLocalizations l = AppLocalizations.of(context);
 
-    Widget tile(_Tile x) {
+    Widget tile(_Slot x) {
       final double? ch = x.change;
       final bool good = ch != null && (ch == 0 || (ch > 0) == x.upIsGood);
       final Color chColor = good ? c.income : c.expense;
+      final Color tone = switch (x.kind) {
+        _Kind.income => c.income,
+        _Kind.expense => c.expense,
+        _Kind.plain => c.brand,
+      };
       final String chText = ch == null
           ? ''
           : x.points
@@ -1077,7 +1078,7 @@ class _TilesCard extends StatelessWidget {
           children: <Widget>[
             Row(
               children: <Widget>[
-                Icon(x.icon, size: 15, color: x.tone),
+                Icon(x.icon ?? Icons.circle_outlined, size: 15, color: tone),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(x.label,
@@ -1190,21 +1191,20 @@ class _TilesCard extends StatelessWidget {
                       color: messageColor, fontWeight: FontWeight.w700)),
             ],
             const SizedBox(height: DsSpacing.md),
-            Row(
-              children: <Widget>[
-                Expanded(child: tile(tiles[0])),
-                const SizedBox(width: DsSpacing.sm),
-                Expanded(child: tile(tiles[1])),
-              ],
-            ),
-            const SizedBox(height: DsSpacing.sm),
-            Row(
-              children: <Widget>[
-                Expanded(child: tile(tiles[2])),
-                const SizedBox(width: DsSpacing.sm),
-                Expanded(child: tile(tiles[3])),
-              ],
-            ),
+            // Two by two; an odd last one keeps half the width.
+            for (int i = 0; i < slots.length; i += 2) ...<Widget>[
+              if (i > 0) const SizedBox(height: DsSpacing.sm),
+              Row(
+                children: <Widget>[
+                  Expanded(child: tile(slots[i])),
+                  const SizedBox(width: DsSpacing.sm),
+                  Expanded(
+                      child: i + 1 < slots.length
+                          ? tile(slots[i + 1])
+                          : const SizedBox.shrink()),
+                ],
+              ),
+            ],
           ],
         ),
       ),

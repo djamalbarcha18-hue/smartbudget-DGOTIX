@@ -173,6 +173,13 @@ void main() {
         await tester.pump(const Duration(seconds: 3));
         await expectLater(find.byType(MaterialApp),
             matchesGoldenFile('goldens/$name.png'));
+        // The customise sheet, once (Arabic, light).
+        if (tab == 0 && locale.languageCode == 'ar' && !dark) {
+          await tester.tap(find.byIcon(Icons.tune_rounded).first);
+          await tester.pumpAndSettle();
+          await expectLater(find.byType(MaterialApp),
+              matchesGoldenFile('goldens/home_sheet_ar.png'));
+        }
       });
     }
   }

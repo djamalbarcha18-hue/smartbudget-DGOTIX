@@ -22,4 +22,35 @@ void main() {
     // Every row once: the stored ones first, then the missing ones.
     expect(p.rows, <HomeRow>[HomeRow.goals, HomeRow.health, HomeRow.due]);
   });
+
+  test('big figure and small figures: stored, and always four different', () {
+    const HomeCardPrefs p = HomeCardPrefs(
+      head: HomeHead.balance,
+      figures: <HomeFigure>[
+        HomeFigure.spentToday,
+        HomeFigure.income,
+        HomeFigure.topCategory,
+        HomeFigure.expense,
+      ],
+    );
+    expect(HomeCardPrefs.decode(p.encode()), p);
+    // Damaged or repeated: filled from the defaults, never twice.
+    final HomeCardPrefs q =
+        HomeCardPrefs.decode('premium|theme|||net|income,income,zzz');
+    expect(q.head, HomeHead.net);
+    expect(q.figures, <HomeFigure>[
+      HomeFigure.income,
+      HomeFigure.expense,
+      HomeFigure.net,
+      HomeFigure.savingsRate,
+    ]);
+  });
+
+  test('a figure that is the big figure or a row is not on the card twice',
+      () {
+    expect(HomeFigure.net.sameAs(HomeHead.net), isTrue);
+    expect(HomeFigure.balance.sameAs(HomeHead.balance), isTrue);
+    expect(HomeFigure.income.sameAs(HomeHead.net), isFalse);
+    expect(HomeFigure.goals.row, HomeRow.goals);
+  });
 }
