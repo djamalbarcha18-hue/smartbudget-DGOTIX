@@ -2416,5 +2416,7 @@
   "storyOpenMonth": "Historia e {month}",
   "settingsFeatures": "Veçoritë",
   "settingsFeaturesHint": "Shfaqni vetëm atë që përdorni. Fshehja i ruan të dhënat.",
-  "featWeeklyDigest": "Përmbledhje javore në njoftime"
+  "featWeeklyDigest": "Përmbledhje javore në njoftime",
+  "perfNotes": "Shënime",
+  "aiPrivacyNote": "Kur pyetni DGOTIX AI, për përgjigje dërgohet një përmbledhje e shkurtër numerike e financave tuaja (pa emra apo përshkrime)."
 }

@@ -2416,5 +2416,7 @@
   "storyOpenMonth": "Hadithi ya {month}",
   "settingsFeatures": "Vipengele",
   "settingsFeaturesHint": "Onyesha unachotumia tu. Kuficha hakufuti data.",
-  "featWeeklyDigest": "Muhtasari wa wiki kwenye arifa"
+  "featWeeklyDigest": "Muhtasari wa wiki kwenye arifa",
+  "perfNotes": "Maelezo",
+  "aiPrivacyNote": "Unapouliza DGOTIX AI, muhtasari mfupi wa namba wa fedha zako (bila majina wala maelezo) hutumwa ili kukujibu."
 }

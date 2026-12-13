@@ -2416,5 +2416,7 @@
   "storyOpenMonth": "{month} کی کہانی",
   "settingsFeatures": "خصوصیات",
   "settingsFeaturesHint": "صرف وہی دکھائیں جو آپ استعمال کرتے ہیں۔ چھپانے سے ڈیٹا حذف نہیں ہوتا۔",
-  "featWeeklyDigest": "اطلاعات میں ہفتہ وار خلاصہ"
+  "featWeeklyDigest": "اطلاعات میں ہفتہ وار خلاصہ",
+  "perfNotes": "نوٹس",
+  "aiPrivacyNote": "جب آپ DGOTIX AI سے پوچھتے ہیں تو جواب کے لیے آپ کی مالیات کا مختصر عددی خلاصہ (بغیر ناموں اور تفصیل کے) بھیجا جاتا ہے۔"
 }

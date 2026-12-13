@@ -8,21 +8,15 @@ import 'package:smartbudget/design_system/brand/dgotix_owl.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
-import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/features/assistant/application/ai_backend.dart';
-import 'package:smartbudget/features/assistant/application/assistant_controller.dart';
-import 'package:smartbudget/features/assistant/domain/insight_engine.dart';
 import 'package:smartbudget/features/assistant/presentation/ai_usage_card.dart';
 import 'package:smartbudget/features/assistant/presentation/ask_dgotix_card.dart';
-import 'package:smartbudget/features/assistant/presentation/insight_view.dart';
-import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
-import 'package:smartbudget/features/transactions/presentation/first_entry_buttons.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
-/// AI Assistant — rule-based "smart insights" computed entirely on-device from
-/// the user's own data. No financial rule is invented here: every line is
-/// phrased by the presentation from an [Insight] the domain engine produced.
+/// DGOTIX AI: the real AI only (ask DGOTIX, the AI report analysis and the
+/// questions left). The rule-based notes computed on the device are not AI
+/// and live in the dashboard's Performance tab, under "Notes".
 ///
 /// The conversational assistant is provided by DGOTIX itself (server gateway,
 /// plan quotas); users never bring their own AI key.
@@ -32,7 +26,6 @@ class AssistantPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l = AppLocalizations.of(context);
-    final List<Insight> insights = ref.watch(insightsProvider);
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(DsSpacing.pageGutter),
@@ -49,9 +42,7 @@ class AssistantPage extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: DsSpacing.xs),
-              Text(l.assistantSubtitle,
-                  style: Theme.of(context).textTheme.bodySmall),
-              const SizedBox(height: DsSpacing.xl),
+              const SizedBox(height: DsSpacing.lg),
               // DGOTIX AI answers through our servers within the plan quota;
               // signed out, a card invites the user to sign in.
               if (ref.watch(assistantReadyProvider)) ...<Widget>[
@@ -60,91 +51,11 @@ class AssistantPage extends ConsumerWidget {
                 const AiUsageCard(),
               ] else
                 const _AssistantLockedCard(),
-              const SizedBox(height: DsSpacing.xl),
-              if (insights.isEmpty)
-                _EmptyInsights(
-                  message: l.assistantEmpty,
-                  start: ref.watch(transactionsProvider).valueOrNull?.isEmpty ??
-                      false,
-                )
-              else ...<Widget>[
-                Text(l.assistantInsightsTitle,
-                    style: Theme.of(context).textTheme.titleMedium),
-                const SizedBox(height: DsSpacing.md),
-                for (final Insight insight in insights) ...<Widget>[
-                  _InsightCard(insight: insight),
-                  const SizedBox(height: DsSpacing.md),
-                ],
-              ],
-              const SizedBox(height: DsSpacing.sm),
-              _DisclaimerNote(message: l.assistantDisclaimer),
+              const SizedBox(height: DsSpacing.lg),
+              _DisclaimerNote(message: l.aiPrivacyNote),
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _InsightCard extends StatelessWidget {
-  const _InsightCard({required this.insight});
-  final Insight insight;
-
-  @override
-  Widget build(BuildContext context) {
-    final InsightView v = describeInsight(context, insight);
-    return GlassCard(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              color: v.color.withValues(alpha: 0.14),
-              borderRadius: DsRadius.brSm,
-            ),
-            child: Icon(v.icon, size: 20, color: v.color),
-          ),
-          const SizedBox(width: DsSpacing.md),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(top: DsSpacing.xxs),
-              child: Text(
-                v.message,
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _EmptyInsights extends StatelessWidget {
-  const _EmptyInsights({required this.message, this.start = false});
-  final String message;
-
-  /// Nothing recorded yet: offer to add the first entry here.
-  final bool start;
-
-  @override
-  Widget build(BuildContext context) {
-    final DsColors c = context.dsColors;
-    return GlassCard(
-      child: Column(
-        children: <Widget>[
-          Icon(Icons.insights_outlined, size: 32, color: c.textFaint),
-          const SizedBox(height: DsSpacing.sm),
-          Text(message,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodyMedium),
-          if (start) ...<Widget>[
-            const SizedBox(height: DsSpacing.md),
-            const FirstEntryButtons(),
-          ],
-        ],
       ),
     );
   }

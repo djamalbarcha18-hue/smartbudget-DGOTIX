@@ -2416,5 +2416,7 @@
   "storyOpenMonth": "Kisah {month}",
   "settingsFeatures": "Ciri",
   "settingsFeaturesHint": "Tunjukkan yang anda guna sahaja. Menyembunyikan ciri mengekalkan datanya.",
-  "featWeeklyDigest": "Ringkasan mingguan dalam pemberitahuan"
+  "featWeeklyDigest": "Ringkasan mingguan dalam pemberitahuan",
+  "perfNotes": "Nota",
+  "aiPrivacyNote": "Apabila anda bertanya DGOTIX AI, ringkasan angka ringkas kewangan anda (tanpa nama atau keterangan) dihantar untuk menjawab."
 }
