@@ -2422,7 +2422,7 @@
   "catSearch": "Kategori ara",
   "catMostUsed": "En çok kullanılanlar",
   "catNew": "Yeni kategori",
-  "dashDifference": "Kalan",
+  "dashDifference": "Net",
   "dashPaceOn": "Harcaman planında",
   "dashSetBudget": "Hızını görmek için bütçe belirle",
   "dashPaceSpent": "Harcanan {percent}",

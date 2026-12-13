@@ -2816,7 +2816,7 @@
   "catSearch": "Search categories",
   "catMostUsed": "Most used",
   "catNew": "New category",
-  "dashDifference": "Left over",
+  "dashDifference": "Net",
   "dashPaceOn": "Your spending is on pace",
   "dashSetBudget": "Set a budget to see your pace",
   "dashPaceSpent": "Spent {percent}",

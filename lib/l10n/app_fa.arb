@@ -2422,7 +2422,7 @@
   "catSearch": "جستجوی دسته",
   "catMostUsed": "پرکاربردترین",
   "catNew": "دستهٔ جدید",
-  "dashDifference": "باقی‌مانده",
+  "dashDifference": "خالص",
   "dashPaceOn": "خرج شما مطابق برنامه است",
   "dashSetBudget": "برای دیدن روند خود بودجه تعیین کنید",
   "dashPaceSpent": "خرج {percent}",

@@ -2422,7 +2422,7 @@
   "catSearch": "Traži kategoriju",
   "catMostUsed": "Najčešće korištene",
   "catNew": "Nova kategorija",
-  "dashDifference": "Preostalo",
+  "dashDifference": "Neto",
   "dashPaceOn": "Potrošnja je u planu",
   "dashSetBudget": "Postavi budžet da vidiš tempo",
   "dashPaceSpent": "Potrošeno {percent}",

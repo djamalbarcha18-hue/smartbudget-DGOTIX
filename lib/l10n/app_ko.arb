@@ -2422,7 +2422,7 @@
   "catSearch": "카테고리 검색",
   "catMostUsed": "자주 사용",
   "catNew": "새 카테고리",
-  "dashDifference": "남은 금액",
+  "dashDifference": "순액",
   "dashPaceOn": "지출이 계획대로예요",
   "dashSetBudget": "예산을 정하면 속도를 볼 수 있어요",
   "dashPaceSpent": "지출 {percent}",

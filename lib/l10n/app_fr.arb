@@ -2422,7 +2422,7 @@
   "catSearch": "Rechercher une catégorie",
   "catMostUsed": "Les plus utilisées",
   "catNew": "Nouvelle catégorie",
-  "dashDifference": "Reste",
+  "dashDifference": "Net",
   "dashPaceOn": "Vos dépenses suivent le rythme",
   "dashSetBudget": "Fixez un budget pour voir votre rythme",
   "dashPaceSpent": "Dépensé {percent}",
