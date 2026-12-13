@@ -28,6 +28,7 @@ import 'package:smartbudget/features/backup/presentation/backup_reminder_card.da
 import 'package:smartbudget/features/dashboard/application/dashboard_controller.dart';
 import 'package:smartbudget/features/dashboard/presentation/dashboard_cards.dart';
 import 'package:smartbudget/features/dashboard/presentation/performance_tab.dart';
+import 'package:smartbudget/features/month_story/presentation/month_story_page.dart';
 import 'package:smartbudget/features/onboarding/presentation/welcome_card.dart';
 import 'package:smartbudget/features/recurring/domain/recurrence_engine.dart';
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
@@ -129,6 +130,8 @@ class DashboardPage extends ConsumerWidget {
           if (waiting) ...<Widget>[
             const PageSkeleton(child: _LoadingPanels()),
           ] else if (!nothingYet) ...<Widget>[
+            // Last month's story, the first week of the month.
+            const MonthStoryHomeCard(),
             // ① Where you stand: the balance, the month's four figures and
             //    the two buttons that matter most.
             SmartGuideTarget(

@@ -23,6 +23,7 @@ import 'package:smartbudget/features/billing/application/feature_gate_provider.d
 import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
 import 'package:smartbudget/features/dashboard/presentation/dashboard_page.dart';
 import 'package:smartbudget/features/dashboard/presentation/income_expense_card.dart';
+import 'package:smartbudget/features/month_story/presentation/month_story_page.dart';
 import 'package:smartbudget/features/reports/application/reports_controller.dart';
 import 'package:smartbudget/features/reports/domain/report_period.dart';
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
@@ -344,7 +345,12 @@ class PerformanceTab extends ConsumerWidget {
           builder: (BuildContext context, bool large) =>
               _SpendingCalendar(large: large),
         ),
-        const SizedBox(height: DsSpacing.md),
+        const SizedBox(height: DsSpacing.lg),
+        // The story of the month picked in the top bar (enough entries only).
+        MonthStoryButton(
+            year: ref.watch(selectedYearProvider),
+            month: ref.watch(selectedMonthProvider).clamp(1, 12)),
+        const SizedBox(height: DsSpacing.sm),
         Center(
           child: TextButton(
             style: TextButton.styleFrom(foregroundColor: c.brand),
