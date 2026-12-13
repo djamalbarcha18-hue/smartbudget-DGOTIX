@@ -2422,7 +2422,7 @@
   "catSearch": "Cerca categoria",
   "catMostUsed": "Più usate",
   "catNew": "Nuova categoria",
-  "dashDifference": "Differenza",
+  "dashDifference": "Rimanente",
   "dashPaceOn": "La tua spesa è in linea",
   "dashSetBudget": "Imposta un budget per vedere il tuo ritmo",
   "dashPaceSpent": "Speso {percent}",

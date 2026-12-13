@@ -2422,7 +2422,7 @@
   "catSearch": "カテゴリーを検索",
   "catMostUsed": "よく使う",
   "catNew": "新しいカテゴリー",
-  "dashDifference": "差額",
+  "dashDifference": "残り",
   "dashPaceOn": "支出はペース通りです",
   "dashSetBudget": "予算を設定してペースを確認",
   "dashPaceSpent": "支出 {percent}",

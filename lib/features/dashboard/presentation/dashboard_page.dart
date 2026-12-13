@@ -218,7 +218,7 @@ class _AddButtons extends ConsumerWidget {
       children: <Widget>[
         Expanded(
           child: _FlowButton(
-            label: l.txnTypeIncome,
+            label: l.addIncome,
             icon: Icons.south_west_rounded,
             tone: c.income,
             onTap: () => TransactionEditorSheet.show(context,
@@ -229,7 +229,7 @@ class _AddButtons extends ConsumerWidget {
         const SizedBox(width: DsSpacing.sm),
         Expanded(
           child: _FlowButton(
-            label: l.txnTypeExpense,
+            label: l.addExpense,
             icon: Icons.north_east_rounded,
             tone: c.expense,
             onTap: () => TransactionEditorSheet.show(context,

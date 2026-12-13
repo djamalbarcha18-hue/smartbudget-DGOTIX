@@ -283,12 +283,12 @@ class HomeMonthCard extends ConsumerWidget {
                 children: <Widget>[
                   Expanded(
                       child: total(
-                          l.txnTypeIncome, money(summary.income), green,
+                          l.kpiTotalIncome, money(summary.income), green,
                           icon: Icons.south_west_rounded, route: '/income')),
                   divider(),
                   Expanded(
                       child: total(
-                          l.txnTypeExpense, money(summary.expense), red,
+                          l.kpiTotalExpenses, money(summary.expense), red,
                           icon: Icons.north_east_rounded, route: '/expenses')),
                   if (!headIsNet) ...<Widget>[
                     divider(),

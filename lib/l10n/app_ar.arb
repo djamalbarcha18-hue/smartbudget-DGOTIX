@@ -2621,7 +2621,7 @@
   "catSearch": "ابحث عن فئة",
   "catMostUsed": "الأكثر استعمالاً",
   "catNew": "فئة جديدة",
-  "dashDifference": "الفرق",
+  "dashDifference": "المتبقي",
   "dashPaceOn": "إنفاقك في الإيقاع الصحيح",
   "dashSetBudget": "حدّد ميزانية لترى إيقاعك",
   "dashPaceSpent": "الإنفاق {percent}",
