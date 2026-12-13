@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:smartbudget/core/settings/optional_features.dart';
 import 'package:smartbudget/features/shell/nav_destinations.dart';
 
 void main() {
@@ -17,6 +18,10 @@ void main() {
     expect(routeOf(AppSection.settings), '/settings');
     expect(routeOf(AppSection.helpSupport), '/support');
   });
+
+  // Optional features (Settings > Features) all shown, as a user who turned
+  // them on sees them; their switches are tested in app_menu_test.
+  setUp(() => OptionalFeatures.enabled.value = OptionalFeature.values.toSet());
 
   test('every AppSection appears exactly once in the nav', () {
     for (final AppSection s in AppSection.values) {
