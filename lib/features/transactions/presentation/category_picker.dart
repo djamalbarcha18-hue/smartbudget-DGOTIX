@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/core/l10n/app_lang.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
@@ -378,9 +379,7 @@ class _CategoryHubState extends ConsumerState<CategoryHub> {
     final AppLocalizations l = AppLocalizations.of(context);
     final AppLang lang = appLangOf(context);
     if (!custom) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(l.catBuiltIn)));
+      AppNotify.info(l.catBuiltIn);
       return;
     }
     final TransactionType type = _type;
@@ -535,7 +534,7 @@ class _CategoryHubState extends ConsumerState<CategoryHub> {
           physics: const NeverScrollableScrollPhysics(),
           mainAxisSpacing: DsSpacing.sm,
           crossAxisSpacing: DsSpacing.xs,
-          childAspectRatio: 0.78,
+          childAspectRatio: 0.7,
           children: <Widget>[
             addTile,
             // One's own first, then the built-in ones.
