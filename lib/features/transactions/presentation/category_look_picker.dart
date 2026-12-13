@@ -133,27 +133,35 @@ class CategoryLookRow extends ConsumerWidget {
           margin: const EdgeInsets.symmetric(horizontal: DsSpacing.sm),
           color: c.border,
         ),
+        // As many quick icons as fit, then the button for all icons, which
+        // stays in view.
         Expanded(
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: <Widget>[
-                for (final String k in quick)
+          child: LayoutBuilder(
+            builder: (BuildContext context, BoxConstraints box) {
+              final int fit =
+                  ((box.maxWidth - _IconDot.extent) / _IconDot.extent)
+                      .floor()
+                      .clamp(1, quick.length);
+              return Row(
+                children: <Widget>[
+                  for (final String k in quick.take(fit))
+                    _IconDot(
+                      icon: pickableCategoryIcons[k]!,
+                      selected: k == look?.iconKey,
+                      color: color,
+                      onTap: () => pick(k),
+                    ),
                   _IconDot(
-                    icon: pickableCategoryIcons[k]!,
-                    selected: k == look?.iconKey,
-                    color: color,
-                    onTap: () => pick(k),
+                    key: const ValueKey<String>('allCategoryIcons'),
+                    icon: Icons.grid_view_rounded,
+                    selected: false,
+                    color: c.brand,
+                    tint: true,
+                    onTap: more,
                   ),
-                _IconDot(
-                  icon: Icons.grid_view_rounded,
-                  selected: false,
-                  color: c.brand,
-                  tint: true,
-                  onTap: more,
-                ),
-              ],
-            ),
+                ],
+              );
+            },
           ),
         ),
       ],
@@ -163,6 +171,7 @@ class CategoryLookRow extends ConsumerWidget {
 
 class _IconDot extends StatelessWidget {
   const _IconDot({
+    super.key,
     required this.icon,
     required this.selected,
     required this.color,
@@ -175,6 +184,9 @@ class _IconDot extends StatelessWidget {
   final Color color;
   final VoidCallback onTap;
   final bool tint;
+
+  /// Width of one dot with its gap.
+  static const double extent = 42;
 
   @override
   Widget build(BuildContext context) {

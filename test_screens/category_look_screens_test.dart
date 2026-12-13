@@ -122,7 +122,7 @@ void main() {
 
   testWidgets('smart icon all icons sheet', (WidgetTester tester) async {
     await open(tester, Plan.pro, 'قارورة غاز');
-    await tester.tap(find.byIcon(Icons.grid_view_rounded));
+    await tester.tap(find.byKey(const ValueKey<String>('allCategoryIcons')));
     await tester.pumpAndSettle();
     await expectLater(find.byType(MaterialApp),
         matchesGoldenFile('goldens/category_icon_3_sheet.png'));
