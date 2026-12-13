@@ -56,7 +56,7 @@ void main() {
               GridView.count(
                 crossAxisCount: 7, shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                mainAxisSpacing: 6, childAspectRatio: 0.82,
+                mainAxisSpacing: 6, childAspectRatio: 0.76,
                 children: <Widget>[for (final String k in keys) tile(k)],
               ),
             ],

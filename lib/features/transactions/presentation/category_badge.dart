@@ -188,7 +188,7 @@ const Map<String, IconData> pickableCategoryIcons = <String, IconData>{
   // Money and subscriptions
   'loan': Icons.credit_card_outlined,
   'insurance': Icons.shield_outlined,
-  'savings': Icons.savings_outlined,
+  'savings': SbIcons.moneyBox,
   'subscription': Icons.subscriptions_outlined,
   // Travel
   'hotel': Icons.hotel_outlined,
