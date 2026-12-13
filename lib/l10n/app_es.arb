@@ -2430,5 +2430,11 @@
   "dashPaceFastBy": "Por delante del mes en {amount} · frena un poco",
   "dashPaceSlightBy": "Un poco por delante del plan en {amount}",
   "dashPaceUnderBy": "Por debajo del plan en {amount}",
-  "dashPaceCategoriesOver": "{n, plural, =1{1 categoría supera su presupuesto} other{{n} categorías superan su presupuesto}}"
+  "dashPaceCategoriesOver": "{n, plural, =1{1 categoría supera su presupuesto} other{{n} categorías superan su presupuesto}}",
+  "safeFromBudget": "Según tu presupuesto",
+  "safeFromIncome": "Según tus ingresos",
+  "safeSpentToday": "{amount} gastado hoy",
+  "safeIncomeAhead": "incluye {amount} de ingresos por llegar",
+  "safeBillsAhead": "{amount} reservado para facturas",
+  "safeOverIncome": "Tus gastos superan tus ingresos en {amount}"
 }

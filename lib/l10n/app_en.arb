@@ -2830,5 +2830,15 @@
   "@dashPaceSlightBy": {"placeholders": {"amount": {"type": "String"}}},
   "@dashPaceUnderBy": {"placeholders": {"amount": {"type": "String"}}},
   "dashPaceCategoriesOver": "{n, plural, =1{1 category over its budget} other{{n} categories over their budget}}",
-  "@dashPaceCategoriesOver": {"placeholders": {"n": {"type": "int"}}}
+  "@dashPaceCategoriesOver": {"placeholders": {"n": {"type": "int"}}},
+  "safeFromBudget": "From your budget",
+  "safeFromIncome": "From your income",
+  "safeSpentToday": "{amount} spent today",
+  "safeIncomeAhead": "includes {amount} income to come",
+  "safeBillsAhead": "{amount} set aside for bills",
+  "safeOverIncome": "Spending is above your income by {amount}",
+  "@safeSpentToday": {"placeholders": {"amount": {"type": "String"}}},
+  "@safeIncomeAhead": {"placeholders": {"amount": {"type": "String"}}},
+  "@safeBillsAhead": {"placeholders": {"amount": {"type": "String"}}},
+  "@safeOverIncome": {"placeholders": {"amount": {"type": "String"}}}
 }

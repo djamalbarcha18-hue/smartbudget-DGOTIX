@@ -2430,5 +2430,11 @@
   "dashPaceFastBy": "Опережаете месяц на {amount} · притормозите",
   "dashPaceSlightBy": "Немного выше плана на {amount}",
   "dashPaceUnderBy": "Ниже плана на {amount}",
-  "dashPaceCategoriesOver": "{n, plural, =1{1 категория сверх бюджета} few{{n} категории сверх бюджета} many{{n} категорий сверх бюджета} other{{n} категории сверх бюджета}}"
+  "dashPaceCategoriesOver": "{n, plural, =1{1 категория сверх бюджета} few{{n} категории сверх бюджета} many{{n} категорий сверх бюджета} other{{n} категории сверх бюджета}}",
+  "safeFromBudget": "Из вашего бюджета",
+  "safeFromIncome": "Из ваших доходов",
+  "safeSpentToday": "Сегодня потрачено {amount}",
+  "safeIncomeAhead": "включая {amount} ожидаемого дохода",
+  "safeBillsAhead": "{amount} отложено на счета",
+  "safeOverIncome": "Расходы превышают доход на {amount}"
 }

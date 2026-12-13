@@ -2430,5 +2430,11 @@
   "dashPaceFastBy": "مہینے سے {amount} آگے · تھوڑا کم کریں",
   "dashPaceSlightBy": "منصوبے سے تھوڑا آگے {amount}",
   "dashPaceUnderBy": "منصوبے سے {amount} کم",
-  "dashPaceCategoriesOver": "{n, plural, =1{1 زمرہ بجٹ سے زیادہ} other{{n} زمرے بجٹ سے زیادہ}}"
+  "dashPaceCategoriesOver": "{n, plural, =1{1 زمرہ بجٹ سے زیادہ} other{{n} زمرے بجٹ سے زیادہ}}",
+  "safeFromBudget": "آپ کے بجٹ سے",
+  "safeFromIncome": "آپ کی آمدنی سے",
+  "safeSpentToday": "آج {amount} خرچ",
+  "safeIncomeAhead": "{amount} متوقع آمدنی شامل",
+  "safeBillsAhead": "بلوں کے لیے {amount} الگ",
+  "safeOverIncome": "خرچ آمدنی سے {amount} زیادہ"
 }

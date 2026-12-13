@@ -2430,5 +2430,11 @@
   "dashPaceFastBy": "{amount} جلوتر از ماه · کمی آهسته‌تر",
   "dashPaceSlightBy": "کمی بالاتر از برنامه به اندازه {amount}",
   "dashPaceUnderBy": "{amount} کمتر از برنامه",
-  "dashPaceCategoriesOver": "{n, plural, other{{n} دسته فراتر از بودجه}}"
+  "dashPaceCategoriesOver": "{n, plural, other{{n} دسته فراتر از بودجه}}",
+  "safeFromBudget": "از بودجه شما",
+  "safeFromIncome": "از درآمد شما",
+  "safeSpentToday": "امروز {amount} خرج شد",
+  "safeIncomeAhead": "شامل {amount} درآمد آینده",
+  "safeBillsAhead": "{amount} برای قبض‌ها کنار گذاشته شد",
+  "safeOverIncome": "خرج از درآمد {amount} بیشتر است"
 }

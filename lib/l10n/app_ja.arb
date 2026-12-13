@@ -2430,5 +2430,11 @@
   "dashPaceFastBy": "月の進みより {amount} 多い · 少し控えめに",
   "dashPaceSlightBy": "計画より少し多い {amount}",
   "dashPaceUnderBy": "計画より {amount} 少ない",
-  "dashPaceCategoriesOver": "{n, plural, other{{n} 件のカテゴリーが予算超過}}"
+  "dashPaceCategoriesOver": "{n, plural, other{{n} 件のカテゴリーが予算超過}}",
+  "safeFromBudget": "予算から",
+  "safeFromIncome": "収入から",
+  "safeSpentToday": "今日の支出 {amount}",
+  "safeIncomeAhead": "予定収入 {amount} を含む",
+  "safeBillsAhead": "請求用に {amount} を確保",
+  "safeOverIncome": "支出が収入を {amount} 上回っています"
 }

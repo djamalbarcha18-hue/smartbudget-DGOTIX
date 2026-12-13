@@ -2430,5 +2430,11 @@
   "dashPaceFastBy": "Mendahului bulan sebanyak {amount} · perlahankan sedikit",
   "dashPaceSlightBy": "Sedikit melebihi rancangan sebanyak {amount}",
   "dashPaceUnderBy": "Bawah rancangan sebanyak {amount}",
-  "dashPaceCategoriesOver": "{n, plural, other{{n} kategori melebihi bajet}}"
+  "dashPaceCategoriesOver": "{n, plural, other{{n} kategori melebihi bajet}}",
+  "safeFromBudget": "Daripada bajet anda",
+  "safeFromIncome": "Daripada pendapatan anda",
+  "safeSpentToday": "{amount} dibelanja hari ini",
+  "safeIncomeAhead": "termasuk {amount} pendapatan akan datang",
+  "safeBillsAhead": "{amount} diketepikan untuk bil",
+  "safeOverIncome": "Perbelanjaan melebihi pendapatan sebanyak {amount}"
 }

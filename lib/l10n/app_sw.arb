@@ -2430,5 +2430,11 @@
   "dashPaceFastBy": "Mbele ya mwezi kwa {amount} · punguza kidogo",
   "dashPaceSlightBy": "Juu kidogo ya mpango kwa {amount}",
   "dashPaceUnderBy": "Chini ya mpango kwa {amount}",
-  "dashPaceCategoriesOver": "{n, plural, =1{Kundi 1 limezidi bajeti} other{Makundi {n} yamezidi bajeti}}"
+  "dashPaceCategoriesOver": "{n, plural, =1{Kundi 1 limezidi bajeti} other{Makundi {n} yamezidi bajeti}}",
+  "safeFromBudget": "Kutoka bajeti yako",
+  "safeFromIncome": "Kutoka mapato yako",
+  "safeSpentToday": "{amount} zimetumika leo",
+  "safeIncomeAhead": "inajumuisha mapato {amount} yanayotarajiwa",
+  "safeBillsAhead": "{amount} zimetengwa kwa bili",
+  "safeOverIncome": "Matumizi yamezidi mapato kwa {amount}"
 }

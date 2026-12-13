@@ -2430,5 +2430,11 @@
   "dashPaceFastBy": "Ayın {amount} önündesin · biraz yavaşla",
   "dashPaceSlightBy": "Planın biraz üstünde: {amount}",
   "dashPaceUnderBy": "Planın {amount} altında",
-  "dashPaceCategoriesOver": "{n, plural, other{{n} kategori bütçesini aştı}}"
+  "dashPaceCategoriesOver": "{n, plural, other{{n} kategori bütçesini aştı}}",
+  "safeFromBudget": "Bütçenden",
+  "safeFromIncome": "Gelirinden",
+  "safeSpentToday": "Bugün {amount} harcandı",
+  "safeIncomeAhead": "{amount} beklenen gelir dahil",
+  "safeBillsAhead": "Faturalar için {amount} ayrıldı",
+  "safeOverIncome": "Harcamalar gelirini {amount} aştı"
 }
