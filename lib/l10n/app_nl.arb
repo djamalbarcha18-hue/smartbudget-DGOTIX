@@ -2498,7 +2498,7 @@
   "catDelete": "Categorie verwijderen",
   "catHubHint": "Tik op een eigen categorie (✎) om het icoon te wijzigen",
   "faqRatesQ": "Waar komen de wisselkoersen vandaan?",
-  "faqRatesA": "Uit openbare marktbronnen (zoals ExchangeRate-API voor valuta en CoinGecko voor crypto), regelmatig bijgewerkt, en waar beschikbaar van de lokale markt. Ze zijn indicatief, om te plannen, en er worden geen persoonsgegevens voor verstuurd.",
+  "faqRatesA": "Uit openbare marktbronnen, regelmatig bijgewerkt, en waar beschikbaar van de lokale markt. Ze zijn indicatief, om te plannen, en er worden geen persoonsgegevens voor verstuurd.",
   "faqAiDataQ": "Wat ziet DGOTIX AI?",
   "faqAiDataA": "Alleen je vraag en een samenvatting van je cijfers (totalen, budgetten, saldi en doelen — bedragen en datums). Nooit je notities, omschrijvingen of namen, en niets traint AI-modellen.",
   "faqDeleteQ": "Hoe verwijder ik mijn account?",

@@ -2498,7 +2498,7 @@
   "catDelete": "Hapus kategori",
   "catHubHint": "Ketuk kategorimu (✎) untuk mengubah ikonnya",
   "faqRatesQ": "Dari mana kurs berasal?",
-  "faqRatesA": "Dari sumber pasar publik (seperti ExchangeRate-API untuk mata uang dan CoinGecko untuk kripto), diperbarui berkala, serta pasar lokal bila tersedia. Kurs bersifat perkiraan untuk perencanaan, dan tidak ada data pribadi yang dikirim untuk mengambilnya.",
+  "faqRatesA": "Dari sumber pasar publik, diperbarui berkala, serta pasar lokal bila tersedia. Kurs bersifat perkiraan untuk perencanaan, dan tidak ada data pribadi yang dikirim untuk mengambilnya.",
   "faqAiDataQ": "Apa yang dilihat DGOTIX AI?",
   "faqAiDataA": "Hanya pertanyaan Anda dan ringkasan angka (total, anggaran, saldo, dan tujuan — jumlah dan tanggal). Tidak pernah catatan, deskripsi, atau nama, dan tidak ada yang dipakai melatih model AI.",
   "faqDeleteQ": "Bagaimana menghapus akun?",

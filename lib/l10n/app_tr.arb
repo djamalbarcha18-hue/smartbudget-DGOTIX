@@ -2498,7 +2498,7 @@
   "catDelete": "Kategoriyi sil",
   "catHubHint": "Simgesini değiştirmek için kendi kategorine (✎) dokun",
   "faqRatesQ": "Döviz kurları nereden geliyor?",
-  "faqRatesA": "Halka açık piyasa kaynaklarından (döviz için ExchangeRate-API, kripto için CoinGecko gibi) düzenli olarak; mümkün olduğunda yerel piyasadan da. Planlama için yaklaşıktır ve almak için hiçbir kişisel veri gönderilmez.",
+  "faqRatesA": "Halka açık piyasa kaynaklarından düzenli olarak; mümkün olduğunda yerel piyasadan da. Planlama için yaklaşıktır ve almak için hiçbir kişisel veri gönderilmez.",
   "faqAiDataQ": "DGOTIX AI neyi görür?",
   "faqAiDataA": "Yalnızca sorunuzu ve rakamlarınızın özetini (toplamlar, bütçeler, bakiyeler ve hedefler — tutarlar ve tarihler). Notlarınızı, açıklamalarınızı veya adları asla; hiçbir şey yapay zekâ eğitimi için kullanılmaz.",
   "faqDeleteQ": "Hesabımı nasıl silerim?",

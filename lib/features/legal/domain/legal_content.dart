@@ -256,8 +256,12 @@ abstract final class LegalContent {
           'DGOTIX AI is optional. When you ask a question, the question and a summary of your figures (totals by month and category, budgets, balances and goals — amounts and dates only, never your notes, descriptions or the names you give things) are sent through our server to an AI provider (Google, OpenAI or Anthropic) to write the answer. Your data is not used to train AI models and we do not keep your question. Answers are automatic: check important figures before you act on them.',
         ),
         LegalSection(
-          'Receipts and voice entry',
-          'Receipts can be read on your device. Cloud scanning sends the receipt image to an AI provider only to read it; the image is not kept. With voice entry, your device\'s speech service turns your words into text under its maker\'s policy; we receive only the text and keep no recording.',
+          'Receipts',
+          'Receipts can be read on your device. Cloud scanning sends the receipt image to an AI provider only to read it; the image is not kept.',
+        ),
+        LegalSection(
+          'Voice entry',
+          'Voice entry in ${_app} is optional. With voice entry, your device\'s speech service turns your words into text under its maker\'s policy; we receive only the text and keep no recording.',
         ),
         LegalSection(
           'Who receives your data',
@@ -312,8 +316,12 @@ abstract final class LegalContent {
           'DGOTIX AI اختياري. عندما تطرح سؤالًا يُرسَل السؤال وملخّص لأرقامك (المجاميع حسب الشهر والفئة، والميزانيات والأرصدة والأهداف — مبالغ وتواريخ فقط، دون ملاحظاتك أو أوصافك أو الأسماء التي تختارها) عبر خادمنا إلى مزوّد ذكاء اصطناعي (Google أو OpenAI أو Anthropic) لكتابة الإجابة. لا تُستخدم بياناتك لتدريب نماذج الذكاء الاصطناعي، ولا نحتفظ بسؤالك. الإجابات آلية، فتحقّق من الأرقام المهمة قبل أن تعتمد عليها.',
         ),
         LegalSection(
-          'الإيصالات والإدخال الصوتي',
-          'يمكن قراءة الإيصالات على جهازك. أما المسح السحابي فيرسل صورة الإيصال إلى مزوّد ذكاء اصطناعي لقراءتها فقط، ولا تُحفظ الصورة. وفي الإدخال الصوتي تحوّل خدمة الكلام في جهازك كلامك إلى نص وفق سياسة الشركة المصنّعة؛ ولا نستلم إلا النص، ولا نحتفظ بأي تسجيل.',
+          'الإيصالات',
+          'يمكن قراءة الإيصالات على جهازك. أما المسح السحابي فيرسل صورة الإيصال إلى مزوّد ذكاء اصطناعي لقراءتها فقط، ولا تُحفظ الصورة.',
+        ),
+        LegalSection(
+          'الإدخال الصوتي',
+          'الإدخال الصوتي في ${_app} اختياري. وفي الإدخال الصوتي تحوّل خدمة الكلام في جهازك كلامك إلى نص وفق سياسة الشركة المصنّعة؛ ولا نستلم إلا النص، ولا نحتفظ بأي تسجيل.',
         ),
         LegalSection(
           'من يستلم بياناتك',
@@ -591,8 +599,12 @@ abstract final class LegalContent {
           'DGOTIX AI est facultatif. Quand vous posez une question, la question et un résumé de vos chiffres (totaux par mois et par catégorie, budgets, soldes et objectifs — montants et dates seulement, jamais vos notes, descriptions ou les noms que vous choisissez) passent par notre serveur vers un fournisseur d\'IA (Google, OpenAI ou Anthropic) pour rédiger la réponse. Vos données ne servent pas à entraîner des modèles d\'IA et nous ne gardons pas votre question. Les réponses sont automatiques : vérifiez les chiffres importants avant d\'agir.',
         ),
         LegalSection(
-          'Tickets et saisie vocale',
-          'Les tickets peuvent être lus sur votre appareil. La lecture dans le cloud envoie l\'image du ticket à un fournisseur d\'IA uniquement pour la lire ; l\'image n\'est pas conservée. Avec la saisie vocale, le service vocal de votre appareil transforme vos paroles en texte selon la politique de son fabricant ; nous ne recevons que le texte et ne gardons aucun enregistrement.',
+          'Tickets',
+          'Les tickets peuvent être lus sur votre appareil. La lecture dans le cloud envoie l\'image du ticket à un fournisseur d\'IA uniquement pour la lire ; l\'image n\'est pas conservée.',
+        ),
+        LegalSection(
+          'Saisie vocale',
+          'La saisie vocale dans ${_app} est facultative. Avec la saisie vocale, le service vocal de votre appareil transforme vos paroles en texte selon la politique de son fabricant ; nous ne recevons que le texte et ne gardons aucun enregistrement.',
         ),
         LegalSection(
           'Qui reçoit vos données',
@@ -778,8 +790,12 @@ abstract final class LegalContent {
           'DGOTIX AI bersifat opsional. Saat Anda bertanya, pertanyaan dan ringkasan angka Anda (total per bulan dan kategori, anggaran, saldo, dan tujuan — hanya jumlah dan tanggal, tidak pernah catatan, deskripsi, atau nama yang Anda pilih) dikirim melalui server kami ke penyedia AI (Google, OpenAI, atau Anthropic) untuk menulis jawaban. Data Anda tidak dipakai untuk melatih model AI dan kami tidak menyimpan pertanyaan Anda. Jawaban bersifat otomatis: periksa angka penting sebelum bertindak.',
         ),
         LegalSection(
-          'Struk dan input suara',
-          'Struk dapat dibaca di perangkat Anda. Pemindaian cloud mengirim gambar struk ke penyedia AI hanya untuk membacanya; gambar tidak disimpan. Dengan input suara, layanan suara perangkat Anda mengubah ucapan menjadi teks sesuai kebijakan pembuatnya; kami hanya menerima teksnya dan tidak menyimpan rekaman.',
+          'Struk',
+          'Struk dapat dibaca di perangkat Anda. Pemindaian cloud mengirim gambar struk ke penyedia AI hanya untuk membacanya; gambar tidak disimpan.',
+        ),
+        LegalSection(
+          'Input suara',
+          'Input suara di ${_app} bersifat opsional. Dengan input suara, layanan suara perangkat Anda mengubah ucapan menjadi teks sesuai kebijakan pembuatnya; kami hanya menerima teksnya dan tidak menyimpan rekaman.',
         ),
         LegalSection(
           'Siapa yang menerima data Anda',
@@ -955,8 +971,12 @@ abstract final class LegalContent {
           'DGOTIX AI es opcional. Al hacer una pregunta, la pregunta y un resumen de tus cifras (totales por mes y categoría, presupuestos, saldos y metas — solo importes y fechas, nunca tus notas, descripciones ni los nombres que eliges) pasan por nuestro servidor a un proveedor de IA (Google, OpenAI o Anthropic) para redactar la respuesta. Tus datos no se usan para entrenar modelos de IA y no guardamos tu pregunta. Las respuestas son automáticas: revisa las cifras importantes antes de actuar.',
         ),
         LegalSection(
-          'Recibos y entrada por voz',
-          'Los recibos pueden leerse en tu dispositivo. El escaneo en la nube envía la imagen del recibo a un proveedor de IA solo para leerla; la imagen no se guarda. Con la entrada por voz, el servicio de voz de tu dispositivo convierte tus palabras en texto según la política de su fabricante; solo recibimos el texto y no guardamos ninguna grabación.',
+          'Recibos',
+          'Los recibos pueden leerse en tu dispositivo. El escaneo en la nube envía la imagen del recibo a un proveedor de IA solo para leerla; la imagen no se guarda.',
+        ),
+        LegalSection(
+          'Entrada por voz',
+          'La entrada por voz en ${_app} es opcional. Con la entrada por voz, el servicio de voz de tu dispositivo convierte tus palabras en texto según la política de su fabricante; solo recibimos el texto y no guardamos ninguna grabación.',
         ),
         LegalSection(
           'Quién recibe tus datos',
@@ -1132,8 +1152,12 @@ abstract final class LegalContent {
           'DGOTIX AI isteğe bağlıdır. Bir soru sorduğunuzda soru ve rakamlarınızın bir özeti (ay ve kategoriye göre toplamlar, bütçeler, bakiyeler ve hedefler — yalnızca tutarlar ve tarihler; notlarınız, açıklamalarınız veya verdiğiniz adlar asla) yanıtı yazması için sunucumuz üzerinden bir yapay zekâ sağlayıcısına (Google, OpenAI veya Anthropic) gönderilir. Verileriniz yapay zekâ modellerini eğitmek için kullanılmaz ve sorunuzu saklamayız. Yanıtlar otomatiktir: önemli rakamları harekete geçmeden kontrol edin.',
         ),
         LegalSection(
-          'Fişler ve sesle giriş',
-          'Fişler cihazınızda okunabilir. Bulutta tarama, fiş görselini yalnızca okumak için bir yapay zekâ sağlayıcısına gönderir; görsel saklanmaz. Sesle girişte cihazınızın ses hizmeti, üreticisinin politikasına göre sözlerinizi metne çevirir; biz yalnızca metni alırız ve kayıt saklamayız.',
+          'Fişler',
+          'Fişler cihazınızda okunabilir. Bulutta tarama, fiş görselini yalnızca okumak için bir yapay zekâ sağlayıcısına gönderir; görsel saklanmaz.',
+        ),
+        LegalSection(
+          'Sesle giriş',
+          '${_app} içinde sesle giriş isteğe bağlıdır. Sesle girişte cihazınızın ses hizmeti, üreticisinin politikasına göre sözlerinizi metne çevirir; biz yalnızca metni alırız ve kayıt saklamayız.',
         ),
         LegalSection(
           'Verilerinizi kimler alır',
@@ -1306,8 +1330,12 @@ abstract final class LegalContent {
           'DGOTIX AI adalah pilihan. Apabila anda bertanya, soalan dan ringkasan angka anda (jumlah mengikut bulan dan kategori, bajet, baki dan matlamat — hanya amaun dan tarikh, tidak pernah nota, keterangan atau nama yang anda pilih) dihantar melalui pelayan kami kepada penyedia AI (Google, OpenAI atau Anthropic) untuk menulis jawapan. Data anda tidak digunakan untuk melatih model AI dan kami tidak menyimpan soalan anda. Jawapan adalah automatik: semak angka penting sebelum bertindak.',
         ),
         LegalSection(
-          'Resit dan input suara',
-          'Resit boleh dibaca pada peranti anda. Imbasan awan menghantar imej resit kepada penyedia AI hanya untuk membacanya; imej tidak disimpan. Dengan input suara, perkhidmatan suara peranti anda menukar kata-kata kepada teks mengikut dasar pembuatnya; kami hanya menerima teks dan tidak menyimpan rakaman.',
+          'Resit',
+          'Resit boleh dibaca pada peranti anda. Imbasan awan menghantar imej resit kepada penyedia AI hanya untuk membacanya; imej tidak disimpan.',
+        ),
+        LegalSection(
+          'Input suara',
+          'Input suara dalam ${_app} adalah pilihan. Dengan input suara, perkhidmatan suara peranti anda menukar kata-kata kepada teks mengikut dasar pembuatnya; kami hanya menerima teks dan tidak menyimpan rakaman.',
         ),
         LegalSection(
           'Siapa yang menerima data anda',
@@ -1485,8 +1513,12 @@ abstract final class LegalContent {
           'DGOTIX AI اختیاری ہے۔ سوال پوچھنے پر سوال اور آپ کے اعداد کا خلاصہ (ماہ اور زمرے کے لحاظ سے مجموعے، بجٹ، بیلنس اور اہداف — صرف رقمیں اور تاریخیں، کبھی آپ کے نوٹس، تفصیلات یا رکھے گئے نام نہیں) ہمارے سرور کے ذریعے ایک AI فراہم کنندہ (Google، OpenAI یا Anthropic) کو جواب لکھنے کے لیے بھیجا جاتا ہے۔ آپ کا ڈیٹا AI ماڈلز کی تربیت میں استعمال نہیں ہوتا اور ہم آپ کا سوال نہیں رکھتے۔ جوابات خودکار ہیں: عمل سے پہلے اہم اعداد جانچ لیں۔',
         ),
         LegalSection(
-          'رسیدیں اور آواز سے اندراج',
-          'رسیدیں آپ کے آلے پر پڑھی جا سکتی ہیں۔ کلاؤڈ اسکیننگ رسید کی تصویر صرف پڑھنے کے لیے AI فراہم کنندہ کو بھیجتی ہے؛ تصویر محفوظ نہیں ہوتی۔ آواز سے اندراج میں آپ کے آلے کی آواز کی سروس، اپنے بنانے والے کی پالیسی کے مطابق، آپ کے الفاظ کو متن میں بدلتی ہے؛ ہمیں صرف متن ملتا ہے اور کوئی ریکارڈنگ نہیں رکھی جاتی۔',
+          'رسیدیں',
+          'رسیدیں آپ کے آلے پر پڑھی جا سکتی ہیں۔ کلاؤڈ اسکیننگ رسید کی تصویر صرف پڑھنے کے لیے AI فراہم کنندہ کو بھیجتی ہے؛ تصویر محفوظ نہیں ہوتی۔',
+        ),
+        LegalSection(
+          'آواز سے اندراج',
+          '${_app} میں آواز سے اندراج اختیاری ہے۔ آواز سے اندراج میں آپ کے آلے کی آواز کی سروس، اپنے بنانے والے کی پالیسی کے مطابق، آپ کے الفاظ کو متن میں بدلتی ہے؛ ہمیں صرف متن ملتا ہے اور کوئی ریکارڈنگ نہیں رکھی جاتی۔',
         ),
         LegalSection(
           'آپ کا ڈیٹا کسے ملتا ہے',
@@ -1657,8 +1689,12 @@ abstract final class LegalContent {
           'DGOTIX AI ist optional. Wenn Sie eine Frage stellen, werden die Frage und eine Zusammenfassung Ihrer Zahlen (Summen nach Monat und Kategorie, Budgets, Salden und Ziele — nur Beträge und Daten, nie Ihre Notizen, Beschreibungen oder selbst gewählte Namen) über unseren Server an einen KI-Anbieter (Google, OpenAI oder Anthropic) gesendet, um die Antwort zu schreiben. Ihre Daten werden nicht zum Training von KI-Modellen genutzt und wir speichern Ihre Frage nicht. Antworten sind automatisch: Prüfen Sie wichtige Zahlen, bevor Sie handeln.',
         ),
         LegalSection(
-          'Belege und Spracheingabe',
-          'Belege können auf Ihrem Gerät gelesen werden. Die Cloud-Erkennung sendet das Belegbild nur zum Auslesen an einen KI-Anbieter; das Bild wird nicht gespeichert. Bei der Spracheingabe wandelt der Sprachdienst Ihres Geräts Ihre Worte nach der Richtlinie seines Herstellers in Text um; wir erhalten nur den Text und speichern keine Aufnahme.',
+          'Belege',
+          'Belege können auf Ihrem Gerät gelesen werden. Die Cloud-Erkennung sendet das Belegbild nur zum Auslesen an einen KI-Anbieter; das Bild wird nicht gespeichert.',
+        ),
+        LegalSection(
+          'Spracheingabe',
+          'Die Spracheingabe in ${_app} ist optional. Bei der Spracheingabe wandelt der Sprachdienst Ihres Geräts Ihre Worte nach der Richtlinie seines Herstellers in Text um; wir erhalten nur den Text und speichern keine Aufnahme.',
         ),
         LegalSection(
           'Wer Ihre Daten erhält',
@@ -1837,8 +1873,12 @@ abstract final class LegalContent {
           'O DGOTIX AI é opcional. Ao fazer uma pergunta, a pergunta e um resumo dos seus números (totais por mês e categoria, orçamentos, saldos e objetivos — só valores e datas, nunca notas, descrições ou nomes que escolhe) passam pelo nosso servidor para um fornecedor de IA (Google, OpenAI ou Anthropic) para escrever a resposta. Os seus dados não treinam modelos de IA e não guardamos a pergunta. As respostas são automáticas: confirme os números importantes antes de agir.',
         ),
         LegalSection(
-          'Recibos e entrada por voz',
-          'Os recibos podem ser lidos no dispositivo. A leitura na nuvem envia a imagem do recibo a um fornecedor de IA só para a ler; a imagem não é guardada. Na entrada por voz, o serviço de voz do dispositivo transforma as suas palavras em texto segundo a política do fabricante; recebemos só o texto e não guardamos gravações.',
+          'Recibos',
+          'Os recibos podem ser lidos no dispositivo. A leitura na nuvem envia a imagem do recibo a um fornecedor de IA só para a ler; a imagem não é guardada.',
+        ),
+        LegalSection(
+          'Entrada por voz',
+          'A entrada por voz no ${_app} é opcional. Na entrada por voz, o serviço de voz do dispositivo transforma as suas palavras em texto segundo a política do fabricante; recebemos só o texto e não guardamos gravações.',
         ),
         LegalSection(
           'Quem recebe os seus dados',
@@ -2012,8 +2052,12 @@ abstract final class LegalContent {
           'DGOTIX AI è facoltativo. Quando fai una domanda, la domanda e un riepilogo delle tue cifre (totali per mese e categoria, budget, saldi e obiettivi — solo importi e date, mai note, descrizioni o nomi che scegli) passano dal nostro server a un fornitore di IA (Google, OpenAI o Anthropic) per scrivere la risposta. I tuoi dati non servono ad addestrare modelli di IA e non conserviamo la tua domanda. Le risposte sono automatiche: verifica le cifre importanti prima di agire.',
         ),
         LegalSection(
-          'Scontrini e inserimento vocale',
-          'Gli scontrini possono essere letti sul tuo dispositivo. La scansione nel cloud invia l\'immagine a un fornitore di IA solo per leggerla; l\'immagine non viene conservata. Con l\'inserimento vocale, il servizio vocale del dispositivo trasforma le tue parole in testo secondo la politica del produttore; riceviamo solo il testo e non conserviamo registrazioni.',
+          'Scontrini',
+          'Gli scontrini possono essere letti sul tuo dispositivo. La scansione nel cloud invia l\'immagine a un fornitore di IA solo per leggerla; l\'immagine non viene conservata.',
+        ),
+        LegalSection(
+          'Inserimento vocale',
+          'L\'inserimento vocale in ${_app} è facoltativo. Con l\'inserimento vocale, il servizio vocale del dispositivo trasforma le tue parole in testo secondo la politica del produttore; riceviamo solo il testo e non conserviamo registrazioni.',
         ),
         LegalSection(
           'Chi riceve i tuoi dati',
@@ -2188,8 +2232,12 @@ abstract final class LegalContent {
           'DGOTIX AI is optioneel. Als je een vraag stelt, gaan de vraag en een samenvatting van je cijfers (totalen per maand en categorie, budgetten, saldi en doelen — alleen bedragen en datums, nooit je notities, omschrijvingen of zelfgekozen namen) via onze server naar een AI-aanbieder (Google, OpenAI of Anthropic) om het antwoord te schrijven. Je gegevens worden niet gebruikt om AI-modellen te trainen en we bewaren je vraag niet. Antwoorden zijn automatisch: controleer belangrijke cijfers voor je handelt.',
         ),
         LegalSection(
-          'Bonnen en spraakinvoer',
-          'Bonnen kunnen op je apparaat worden gelezen. Scannen in de cloud stuurt de bonfoto naar een AI-aanbieder alleen om die te lezen; de foto wordt niet bewaard. Bij spraakinvoer zet de spraakdienst van je apparaat je woorden om in tekst volgens het beleid van de maker; wij krijgen alleen de tekst en bewaren geen opname.',
+          'Bonnen',
+          'Bonnen kunnen op je apparaat worden gelezen. Scannen in de cloud stuurt de bonfoto naar een AI-aanbieder alleen om die te lezen; de foto wordt niet bewaard.',
+        ),
+        LegalSection(
+          'Spraakinvoer',
+          'Spraakinvoer in ${_app} is optioneel. Bij spraakinvoer zet de spraakdienst van je apparaat je woorden om in tekst volgens het beleid van de maker; wij krijgen alleen de tekst en bewaren geen opname.',
         ),
         LegalSection(
           'Wie je gegevens ontvangt',
@@ -2369,8 +2417,12 @@ abstract final class LegalContent {
           'DGOTIX AI je opcionalan. Kad postaviš pitanje, pitanje i sažetak tvojih brojki (zbirovi po mjesecu i kategoriji, budžeti, stanja i ciljevi — samo iznosi i datumi, nikad tvoje bilješke, opisi ili nazivi koje daješ) šalju se preko našeg servera AI pružaocu (Google, OpenAI ili Anthropic) da napiše odgovor. Tvoji podaci se ne koriste za treniranje AI modela i ne čuvamo tvoje pitanje. Odgovori su automatski: provjeri važne brojke prije nego što djeluješ.',
         ),
         LegalSection(
-          'Računi i glasovni unos',
-          'Računi se mogu pročitati na tvom uređaju. Skeniranje u oblaku šalje sliku računa AI pružaocu samo radi čitanja; slika se ne čuva. Kod glasovnog unosa, govorna usluga uređaja pretvara riječi u tekst prema pravilima proizvođača; mi primamo samo tekst i ne čuvamo snimak.',
+          'Računi',
+          'Računi se mogu pročitati na tvom uređaju. Skeniranje u oblaku šalje sliku računa AI pružaocu samo radi čitanja; slika se ne čuva.',
+        ),
+        LegalSection(
+          'Glasovni unos',
+          'Glasovni unos u ${_app} je opcionalan. Kod glasovnog unosa, govorna usluga uređaja pretvara riječi u tekst prema pravilima proizvođača; mi primamo samo tekst i ne čuvamo snimak.',
         ),
         LegalSection(
           'Ko prima tvoje podatke',
@@ -2540,8 +2592,12 @@ abstract final class LegalContent {
           'DGOTIX AI është opsional. Kur bën një pyetje, pyetja dhe një përmbledhje e shifrave të tua (totale sipas muajit dhe kategorisë, buxhete, bilance dhe qëllime — vetëm shuma dhe data, kurrë shënimet, përshkrimet ose emrat që zgjedh) dërgohen përmes serverit tonë te një ofrues AI (Google, OpenAI ose Anthropic) për të shkruar përgjigjen. Të dhënat e tua nuk përdoren për të trajnuar modele AI dhe nuk e ruajmë pyetjen. Përgjigjet janë automatike: kontrollo shifrat e rëndësishme para se të veprosh.',
         ),
         LegalSection(
-          'Faturat dhe hyrja me zë',
-          'Faturat mund të lexohen në pajisjen tënde. Skanimi në re dërgon imazhin e faturës te një ofrues AI vetëm për ta lexuar; imazhi nuk ruhet. Me hyrjen me zë, shërbimi i të folurit i pajisjes i kthen fjalët në tekst sipas politikës së prodhuesit; ne marrim vetëm tekstin dhe nuk ruajmë regjistrim.',
+          'Faturat',
+          'Faturat mund të lexohen në pajisjen tënde. Skanimi në re dërgon imazhin e faturës te një ofrues AI vetëm për ta lexuar; imazhi nuk ruhet.',
+        ),
+        LegalSection(
+          'Hyrja me zë',
+          'Hyrja me zë në ${_app} është opsionale. Me hyrjen me zë, shërbimi i të folurit i pajisjes i kthen fjalët në tekst sipas politikës së prodhuesit; ne marrim vetëm tekstin dhe nuk ruajmë regjistrim.',
         ),
         LegalSection(
           'Kush i merr të dhënat e tua',
@@ -2714,8 +2770,12 @@ abstract final class LegalContent {
           'DGOTIX AI — по желанию. Когда вы задаёте вопрос, вопрос и сводка ваших цифр (итоги по месяцам и категориям, бюджеты, остатки и цели — только суммы и даты, никогда ваши заметки, описания или выбранные вами названия) передаются через наш сервер поставщику ИИ (Google, OpenAI или Anthropic) для ответа. Ваши данные не используются для обучения моделей ИИ, и мы не храним ваш вопрос. Ответы автоматические: проверяйте важные цифры, прежде чем действовать.',
         ),
         LegalSection(
-          'Чеки и голосовой ввод',
-          'Чеки можно распознавать на устройстве. Облачное сканирование отправляет изображение чека поставщику ИИ только для распознавания; изображение не хранится. При голосовом вводе речевой сервис устройства превращает слова в текст по политике своего производителя; мы получаем только текст и не храним записей.',
+          'Чеки',
+          'Чеки можно распознавать на устройстве. Облачное сканирование отправляет изображение чека поставщику ИИ только для распознавания; изображение не хранится.',
+        ),
+        LegalSection(
+          'Голосовой ввод',
+          'Голосовой ввод в ${_app} — по желанию. При голосовом вводе речевой сервис устройства превращает слова в текст по политике своего производителя; мы получаем только текст и не храним записей.',
         ),
         LegalSection(
           'Кто получает ваши данные',
@@ -2890,8 +2950,12 @@ abstract final class LegalContent {
           'DGOTIX AI ni ya hiari. Unapouliza swali, swali na muhtasari wa takwimu zako (jumla kwa mwezi na kundi, bajeti, salio na malengo — kiasi na tarehe tu, kamwe si madokezo, maelezo au majina unayochagua) hutumwa kupitia seva yetu kwa mtoa huduma wa AI (Google, OpenAI au Anthropic) ili kuandika jibu. Data yako haitumiki kufunza miundo ya AI na hatuhifadhi swali lako. Majibu ni ya kiotomatiki: kagua takwimu muhimu kabla ya kuchukua hatua.',
         ),
         LegalSection(
-          'Risiti na uingizaji wa sauti',
-          'Risiti zinaweza kusomwa kwenye kifaa chako. Uchanganuzi wa wingu hutuma picha ya risiti kwa mtoa huduma wa AI ili kuisoma tu; picha haihifadhiwi. Kwa uingizaji wa sauti, huduma ya sauti ya kifaa chako hubadilisha maneno kuwa maandishi kulingana na sera ya mtengenezaji; tunapokea maandishi tu na hatuhifadhi rekodi.',
+          'Risiti',
+          'Risiti zinaweza kusomwa kwenye kifaa chako. Uchanganuzi wa wingu hutuma picha ya risiti kwa mtoa huduma wa AI ili kuisoma tu; picha haihifadhiwi.',
+        ),
+        LegalSection(
+          'Uingizaji wa sauti',
+          'Uingizaji wa sauti katika ${_app} ni wa hiari. Kwa uingizaji wa sauti, huduma ya sauti ya kifaa chako hubadilisha maneno kuwa maandishi kulingana na sera ya mtengenezaji; tunapokea maandishi tu na hatuhifadhi rekodi.',
         ),
         LegalSection(
           'Nani hupokea data yako',
@@ -3065,8 +3129,12 @@ abstract final class LegalContent {
           'DGOTIX AI na zaɓi ne. Idan ka yi tambaya, ana aika tambayar da taƙaitaccen lambobinka (jimla bisa wata da rukuni, kasafi, ma\'auni da buri — adadi da kwanan wata kawai, ba bayanan kula ko bayani ko sunayen da ka zaɓa ba) ta sabar mu zuwa mai samar da AI (Google, OpenAI ko Anthropic) don rubuta amsa. Ba a amfani da bayananka wajen horar da samfuran AI kuma ba ma adana tambayarka. Amsoshin na atomatik ne: duba muhimman lambobi kafin ka ɗauki mataki.',
         ),
         LegalSection(
-          'Rasit da shigar da murya',
-          'Ana iya karanta rasit a na\'urarka. Duba ta girgije yana aika hoton rasit zuwa mai samar da AI don karantawa kawai; ba a adana hoton. Wajen shigar da murya, sabis ɗin magana na na\'urarka yana mayar da kalmominka rubutu bisa manufar mai yin sa; muna karɓar rubutun kawai kuma ba ma adana rikodi.',
+          'Rasit',
+          'Ana iya karanta rasit a na\'urarka. Duba ta girgije yana aika hoton rasit zuwa mai samar da AI don karantawa kawai; ba a adana hoton.',
+        ),
+        LegalSection(
+          'Shigar da murya',
+          'Shigar da murya a ${_app} na zaɓi ne. Wajen shigar da murya, sabis ɗin magana na na\'urarka yana mayar da kalmominka rubutu bisa manufar mai yin sa; muna karɓar rubutun kawai kuma ba ma adana rikodi.',
         ),
         LegalSection(
           'Wa ke karɓar bayananka',
@@ -3237,8 +3305,12 @@ abstract final class LegalContent {
           'DGOTIX AI is opsioneel. As jy ’n vraag vra, word die vraag en ’n opsomming van jou syfers (totale per maand en kategorie, begrotings, saldo’s en doelwitte — net bedrae en datums, nooit jou notas, beskrywings of name wat jy kies nie) deur ons bediener na ’n KI-verskaffer (Google, OpenAI of Anthropic) gestuur om die antwoord te skryf. Jou data word nie gebruik om KI-modelle op te lei nie en ons bewaar nie jou vraag nie. Antwoorde is outomaties: kyk belangrike syfers na voor jy optree.',
         ),
         LegalSection(
-          'Strokies en steminvoer',
-          'Strokies kan op jou toestel gelees word. Wolkskandering stuur die strokiebeeld net na ’n KI-verskaffer om dit te lees; die beeld word nie bewaar nie. Met steminvoer verander jou toestel se spraakdiens jou woorde in teks volgens sy vervaardiger se beleid; ons ontvang net die teks en bewaar geen opname nie.',
+          'Strokies',
+          'Strokies kan op jou toestel gelees word. Wolkskandering stuur die strokiebeeld net na ’n KI-verskaffer om dit te lees; die beeld word nie bewaar nie.',
+        ),
+        LegalSection(
+          'Steminvoer',
+          'Steminvoer in ${_app} is opsioneel. Met steminvoer verander jou toestel se spraakdiens jou woorde in teks volgens sy vervaardiger se beleid; ons ontvang net die teks en bewaar geen opname nie.',
         ),
         LegalSection(
           'Wie jou data ontvang',
@@ -3412,8 +3484,12 @@ abstract final class LegalContent {
           'DGOTIX AI اختیاری است. وقتی پرسشی می‌پرسید، پرسش و خلاصه‌ای از ارقام شما (مجموع‌ها بر حسب ماه و دسته، بودجه‌ها، موجودی‌ها و اهداف — فقط مبالغ و تاریخ‌ها، هرگز یادداشت‌ها، توضیحات یا نام‌هایی که می‌گذارید) از طریق سرور ما به یک ارائه‌دهندهٔ هوش مصنوعی (Google، OpenAI یا Anthropic) فرستاده می‌شود تا پاسخ نوشته شود. داده‌های شما برای آموزش مدل‌های هوش مصنوعی استفاده نمی‌شود و پرسش شما را نگه نمی‌داریم. پاسخ‌ها خودکارند: پیش از اقدام، ارقام مهم را بررسی کنید.',
         ),
         LegalSection(
-          'رسیدها و ورود صوتی',
-          'رسیدها می‌توانند روی دستگاه شما خوانده شوند. اسکن ابری تصویر رسید را فقط برای خواندن به یک ارائه‌دهندهٔ هوش مصنوعی می‌فرستد؛ تصویر نگه داشته نمی‌شود. در ورود صوتی، سرویس گفتار دستگاه شما طبق سیاست سازنده‌اش سخنانتان را به متن تبدیل می‌کند؛ ما فقط متن را دریافت می‌کنیم و هیچ ضبطی نگه نمی‌داریم.',
+          'رسیدها',
+          'رسیدها می‌توانند روی دستگاه شما خوانده شوند. اسکن ابری تصویر رسید را فقط برای خواندن به یک ارائه‌دهندهٔ هوش مصنوعی می‌فرستد؛ تصویر نگه داشته نمی‌شود.',
+        ),
+        LegalSection(
+          'ورود صوتی',
+          'ورود صوتی در ${_app} اختیاری است. در ورود صوتی، سرویس گفتار دستگاه شما طبق سیاست سازنده‌اش سخنانتان را به متن تبدیل می‌کند؛ ما فقط متن را دریافت می‌کنیم و هیچ ضبطی نگه نمی‌داریم.',
         ),
         LegalSection(
           'چه کسانی داده‌های شما را دریافت می‌کنند',
@@ -3579,8 +3655,12 @@ abstract final class LegalContent {
           'DGOTIX AI वैकल्पिक है। प्रश्न पूछने पर प्रश्न और आपके आंकड़ों का सारांश (महीने और श्रेणी के अनुसार योग, बजट, शेष राशि और लक्ष्य — केवल राशियाँ और तिथियाँ, कभी आपके नोट्स, विवरण या आपके दिए नाम नहीं) हमारे सर्वर के माध्यम से एक AI प्रदाता (Google, OpenAI या Anthropic) को उत्तर लिखने के लिए भेजा जाता है। आपका डेटा AI मॉडलों को प्रशिक्षित करने में उपयोग नहीं होता और हम आपका प्रश्न नहीं रखते। उत्तर स्वचालित हैं: कार्य करने से पहले महत्वपूर्ण आंकड़े जाँचें।',
         ),
         LegalSection(
-          'रसीदें और आवाज़ से प्रविष्टि',
-          'रसीदें आपके डिवाइस पर पढ़ी जा सकती हैं। क्लाउड स्कैनिंग रसीद की छवि केवल पढ़ने के लिए AI प्रदाता को भेजती है; छवि नहीं रखी जाती। आवाज़ से प्रविष्टि में आपके डिवाइस की वाक् सेवा अपने निर्माता की नीति के अनुसार आपके शब्दों को पाठ में बदलती है; हमें केवल पाठ मिलता है और कोई रिकॉर्डिंग नहीं रखी जाती।',
+          'रसीदें',
+          'रसीदें आपके डिवाइस पर पढ़ी जा सकती हैं। क्लाउड स्कैनिंग रसीद की छवि केवल पढ़ने के लिए AI प्रदाता को भेजती है; छवि नहीं रखी जाती।',
+        ),
+        LegalSection(
+          'आवाज़ से प्रविष्टि',
+          '${_app} में आवाज़ से प्रविष्टि वैकल्पिक है। आवाज़ से प्रविष्टि में आपके डिवाइस की वाक् सेवा अपने निर्माता की नीति के अनुसार आपके शब्दों को पाठ में बदलती है; हमें केवल पाठ मिलता है और कोई रिकॉर्डिंग नहीं रखी जाती।',
         ),
         LegalSection(
           'आपका डेटा किसे मिलता है',
@@ -3744,8 +3824,12 @@ abstract final class LegalContent {
           'DGOTIX AI 为可选功能。当你提问时，问题和你的数字摘要（按月和分类的合计、预算、余额和目标——只有金额和日期，绝不包含你的备注、描述或你起的名字）会经由我们的服务器发送给一家 AI 服务商（Google、OpenAI 或 Anthropic）来生成回答。你的数据不会用于训练 AI 模型，我们也不保存你的问题。回答为自动生成：行动前请核对重要数字。',
         ),
         LegalSection(
-          '小票与语音输入',
-          '小票可以在你的设备上识别。云端扫描只是为了识别，才把小票图片发送给 AI 服务商；图片不会保存。使用语音输入时，你设备的语音服务按其厂商的政策把话语转为文字；我们只收到文字，不保存任何录音。',
+          '小票',
+          '小票可以在你的设备上识别。云端扫描只是为了识别，才把小票图片发送给 AI 服务商；图片不会保存。',
+        ),
+        LegalSection(
+          '语音输入',
+          '${_app} 的语音输入为可选功能。使用语音输入时，你设备的语音服务按其厂商的政策把话语转为文字；我们只收到文字，不保存任何录音。',
         ),
         LegalSection(
           '谁会收到你的数据',
@@ -3897,8 +3981,12 @@ abstract final class LegalContent {
           'DGOTIX AI は任意です。質問すると、その質問と数字の要約（月別・カテゴリー別の合計、予算、残高、目標——金額と日付のみで、メモ・説明・あなたが付けた名前は含みません）が当社サーバーを通じて AI 事業者（Google、OpenAI または Anthropic）に送られ、回答が作成されます。データが AI モデルの学習に使われることはなく、質問も保存しません。回答は自動生成なので、重要な数字は行動の前に確認してください。',
         ),
         LegalSection(
-          'レシートと音声入力',
-          'レシートは端末上で読み取れます。クラウド読み取りでは、読み取りのためだけにレシート画像を AI 事業者へ送信し、画像は保存しません。音声入力では、端末の音声サービスがメーカーの方針に従って話し言葉を文字にします。当社が受け取るのは文字だけで、録音は保存しません。',
+          'レシート',
+          'レシートは端末上で読み取れます。クラウド読み取りでは、読み取りのためだけにレシート画像を AI 事業者へ送信し、画像は保存しません。',
+        ),
+        LegalSection(
+          '音声入力',
+          '${_app} の音声入力は任意です。音声入力では、端末の音声サービスがメーカーの方針に従って話し言葉を文字にします。当社が受け取るのは文字だけで、録音は保存しません。',
         ),
         LegalSection(
           'データを受け取る先',
@@ -4065,8 +4153,12 @@ abstract final class LegalContent {
           'DGOTIX AI는 선택 사항입니다. 질문하면 질문과 숫자 요약(월·카테고리별 합계, 예산, 잔액, 목표 — 금액과 날짜만, 메모·설명·직접 붙인 이름은 절대 포함하지 않음)이 당사 서버를 거쳐 AI 제공업체(Google, OpenAI 또는 Anthropic)로 보내져 답변이 작성됩니다. 데이터는 AI 모델 학습에 쓰이지 않으며 질문도 보관하지 않습니다. 답변은 자동 생성되므로 중요한 숫자는 행동 전에 확인하세요.',
         ),
         LegalSection(
-          '영수증과 음성 입력',
-          '영수증은 기기에서 읽을 수 있습니다. 클라우드 스캔은 읽기 위해서만 영수증 이미지를 AI 제공업체에 보내며 이미지는 보관하지 않습니다. 음성 입력에서는 기기의 음성 서비스가 제조사 방침에 따라 말을 텍스트로 바꾸며, 당사는 텍스트만 받고 녹음은 보관하지 않습니다.',
+          '영수증',
+          '영수증은 기기에서 읽을 수 있습니다. 클라우드 스캔은 읽기 위해서만 영수증 이미지를 AI 제공업체에 보내며 이미지는 보관하지 않습니다.',
+        ),
+        LegalSection(
+          '음성 입력',
+          '${_app}의 음성 입력은 선택 사항입니다. 음성 입력에서는 기기의 음성 서비스가 제조사 방침에 따라 말을 텍스트로 바꾸며, 당사는 텍스트만 받고 녹음은 보관하지 않습니다.',
         ),
         LegalSection(
           '데이터를 받는 곳',

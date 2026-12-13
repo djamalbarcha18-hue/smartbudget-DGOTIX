@@ -2498,7 +2498,7 @@
   "catDelete": "Eliminar categoría",
   "catHubHint": "Toca una de tus categorías (✎) para cambiar su icono",
   "faqRatesQ": "¿De dónde salen los tipos de cambio?",
-  "faqRatesA": "De fuentes públicas de mercado (como ExchangeRate-API para divisas y CoinGecko para cripto), actualizadas con frecuencia, y del mercado local cuando existe. Son orientativos, para planificar, y no se envía ningún dato personal para obtenerlos.",
+  "faqRatesA": "De fuentes públicas de mercado, actualizadas con frecuencia, y del mercado local cuando existe. Son orientativos, para planificar, y no se envía ningún dato personal para obtenerlos.",
   "faqAiDataQ": "¿Qué ve DGOTIX AI?",
   "faqAiDataA": "Solo tu pregunta y un resumen de tus cifras (totales, presupuestos, saldos y metas — importes y fechas). Nunca tus notas, descripciones ni nombres, y nada se usa para entrenar modelos de IA.",
   "faqDeleteQ": "¿Cómo elimino mi cuenta?",

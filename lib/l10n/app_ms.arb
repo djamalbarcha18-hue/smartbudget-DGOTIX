@@ -2498,7 +2498,7 @@
   "catDelete": "Padam kategori",
   "catHubHint": "Ketik kategori anda (✎) untuk menukar ikonnya",
   "faqRatesQ": "Dari mana kadar pertukaran datang?",
-  "faqRatesA": "Daripada sumber pasaran awam (seperti ExchangeRate-API untuk mata wang dan CoinGecko untuk kripto), dikemas kini kerap, serta pasaran tempatan jika ada. Ia anggaran untuk perancangan, dan tiada data peribadi dihantar untuk mendapatkannya.",
+  "faqRatesA": "Daripada sumber pasaran awam, dikemas kini kerap, serta pasaran tempatan jika ada. Ia anggaran untuk perancangan, dan tiada data peribadi dihantar untuk mendapatkannya.",
   "faqAiDataQ": "Apa yang DGOTIX AI lihat?",
   "faqAiDataA": "Hanya soalan anda dan ringkasan angka (jumlah, bajet, baki dan matlamat — amaun dan tarikh). Tidak pernah nota, keterangan atau nama, dan tiada apa digunakan untuk melatih model AI.",
   "faqDeleteQ": "Bagaimana memadam akaun?",

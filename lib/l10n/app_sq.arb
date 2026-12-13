@@ -2498,7 +2498,7 @@
   "catDelete": "Fshi kategorinë",
   "catHubHint": "Prek kategorinë tënde (✎) për të ndryshuar ikonën",
   "faqRatesQ": "Nga vijnë kurset e këmbimit?",
-  "faqRatesA": "Nga burime publike tregu (si ExchangeRate-API për monedhat dhe CoinGecko për kripton), rifreskohen rregullisht, dhe nga tregu vendor ku ka. Janë orientuese, për planifikim, dhe për t'i marrë nuk dërgohen të dhëna personale.",
+  "faqRatesA": "Nga burime publike tregu, rifreskohen rregullisht, dhe nga tregu vendor ku ka. Janë orientuese, për planifikim, dhe për t'i marrë nuk dërgohen të dhëna personale.",
   "faqAiDataQ": "Çfarë sheh DGOTIX AI?",
   "faqAiDataA": "Vetëm pyetjen dhe një përmbledhje të shifrave (totale, buxhete, bilance dhe qëllime — shuma dhe data). Kurrë shënimet, përshkrimet ose emrat, dhe asgjë nuk përdoret për trajnimin e AI.",
   "faqDeleteQ": "Si ta fshij llogarinë?",
