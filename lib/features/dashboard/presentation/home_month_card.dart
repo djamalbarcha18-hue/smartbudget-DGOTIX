@@ -668,7 +668,7 @@ class BrandMark extends StatelessWidget {
             BrandAssets.dgotixColored,
             height: 12,
             width: 12 * 708 / 189,
-            colorMapper: onDark ? const OnDarkLogoColors(Colors.white) : null,
+            colorMapper: onDark ? const _LightLetters() : null,
           ),
           Container(
             width: 0.8,
@@ -1206,4 +1206,15 @@ class _TilesCard extends StatelessWidget {
       ),
     );
   }
+}
+
+
+/// On a dark card: the logo's dark letters in white; its blue stays as is.
+class _LightLetters extends ColorMapper {
+  const _LightLetters();
+
+  @override
+  Color substitute(
+          String? id, String elementName, String attributeName, Color color) =>
+      color.computeLuminance() < 0.08 ? Colors.white : color;
 }
