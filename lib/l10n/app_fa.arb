@@ -2423,9 +2423,11 @@
   "catMostUsed": "پرکاربردترین",
   "catNew": "دستهٔ جدید",
   "dashDifference": "تفاوت",
-  "dashPaceLine": "خرج‌شده {percent} · روز {day} از {days}",
-  "dashPaceOn": "مطابق برنامه",
-  "dashPaceFast": "خرج سریع",
-  "dashPaceOver": "فراتر از بودجه",
-  "dashSetBudget": "برای دیدن روند خود بودجه تعیین کنید"
+  "dashPaceOn": "خرج شما مطابق برنامه است",
+  "dashSetBudget": "برای دیدن روند خود بودجه تعیین کنید",
+  "dashPaceSpent": "خرج {percent}",
+  "dashPaceMonth": "ماه {percent}",
+  "dashPaceFastBy": "{amount} جلوتر از ماه · کمی آهسته‌تر",
+  "dashPaceSlightBy": "کمی بالاتر از برنامه به اندازه {amount}",
+  "dashPaceUnderBy": "{amount} کمتر از برنامه"
 }

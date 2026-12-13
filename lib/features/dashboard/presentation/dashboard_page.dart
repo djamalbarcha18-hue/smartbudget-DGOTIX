@@ -14,7 +14,6 @@ import 'package:smartbudget/design_system/brand/dgotix_brand_lockup.dart';
 import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/core/l10n/month_names.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
-import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/components/monthly_bars_chart.dart';
 import 'package:smartbudget/design_system/components/ds_section_header.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
@@ -204,7 +203,9 @@ DateTime _entryDate(WidgetRef ref, DashboardScope scope) {
   return entryDateForMonth(now, y, m);
 }
 
-/// The two buttons that matter most, under the home card.
+/// The two buttons that matter most, under the home card: income in green
+/// with an arrow coming in, expense in red with an arrow going out (the same
+/// colours and arrows as everywhere else money moves in the app).
 class _AddButtons extends ConsumerWidget {
   const _AddButtons({required this.scope});
   final DashboardScope scope;
@@ -212,34 +213,89 @@ class _AddButtons extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l = AppLocalizations.of(context);
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          Expanded(
-            child: DsButton(
-              // Short ("+ Expense"): one line in every language.
-              label: l.txnTypeExpense,
-              icon: Icons.add_rounded,
-              expand: true,
-              onPressed: () => TransactionEditorSheet.show(context,
-                  type: TransactionType.expense,
-                  initialDate: _entryDate(ref, scope)),
+    final DsColors c = context.dsColors;
+    return Row(
+      children: <Widget>[
+        Expanded(
+          child: _FlowButton(
+            label: l.txnTypeIncome,
+            icon: Icons.south_west_rounded,
+            tone: c.income,
+            onTap: () => TransactionEditorSheet.show(context,
+                type: TransactionType.income,
+                initialDate: _entryDate(ref, scope)),
+          ),
+        ),
+        const SizedBox(width: DsSpacing.sm),
+        Expanded(
+          child: _FlowButton(
+            label: l.txnTypeExpense,
+            icon: Icons.north_east_rounded,
+            tone: c.expense,
+            onTap: () => TransactionEditorSheet.show(context,
+                type: TransactionType.expense,
+                initialDate: _entryDate(ref, scope)),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _FlowButton extends StatelessWidget {
+  const _FlowButton(
+      {required this.label,
+      required this.icon,
+      required this.tone,
+      required this.onTap});
+  final String label;
+  final IconData icon;
+  final Color tone;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final DsColors c = context.dsColors;
+    return Semantics(
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      child: Material(
+        color: tone.withValues(alpha: 0.08),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(color: tone.withValues(alpha: 0.45)),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+                horizontal: DsSpacing.md, vertical: 10),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: <Widget>[
+                Container(
+                  width: 32,
+                  height: 32,
+                  decoration: BoxDecoration(
+                    color: tone.withValues(alpha: 0.16),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Icon(icon, size: 19, color: tone),
+                ),
+                const SizedBox(width: DsSpacing.sm),
+                Flexible(
+                  child: Text(label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          color: c.textPrimary, fontWeight: FontWeight.w700)),
+                ),
+              ],
             ),
           ),
-          const SizedBox(width: DsSpacing.sm),
-          Expanded(
-            child: DsButton(
-              label: l.txnTypeIncome,
-              icon: Icons.add_rounded,
-              variant: DsButtonVariant.secondary,
-              expand: true,
-              onPressed: () => TransactionEditorSheet.show(context,
-                  type: TransactionType.income,
-                  initialDate: _entryDate(ref, scope)),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }

@@ -2423,9 +2423,11 @@
   "catMostUsed": "자주 사용",
   "catNew": "새 카테고리",
   "dashDifference": "차액",
-  "dashPaceLine": "지출 {percent} · {days}일 중 {day}일째",
-  "dashPaceOn": "계획대로",
-  "dashPaceFast": "빠른 지출",
-  "dashPaceOver": "예산 초과",
-  "dashSetBudget": "예산을 정하면 속도를 볼 수 있어요"
+  "dashPaceOn": "지출이 계획대로예요",
+  "dashSetBudget": "예산을 정하면 속도를 볼 수 있어요",
+  "dashPaceSpent": "지출 {percent}",
+  "dashPaceMonth": "이번 달 {percent}",
+  "dashPaceFastBy": "달보다 {amount} 앞섬 · 조금 줄이세요",
+  "dashPaceSlightBy": "계획보다 조금 많음 {amount}",
+  "dashPaceUnderBy": "계획보다 {amount} 적음"
 }

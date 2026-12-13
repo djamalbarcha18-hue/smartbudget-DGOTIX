@@ -2817,16 +2817,16 @@
   "catMostUsed": "Most used",
   "catNew": "New category",
   "dashDifference": "Difference",
-  "dashPaceLine": "Spent {percent} · day {day} of {days}",
-  "@dashPaceLine": {
-    "placeholders": {
-      "percent": {"type": "String"},
-      "day": {"type": "int"},
-      "days": {"type": "int"}
-    }
-  },
-  "dashPaceOn": "On pace",
-  "dashPaceFast": "Spending fast",
-  "dashPaceOver": "Over budget",
-  "dashSetBudget": "Set a budget to see your pace"
+  "dashPaceOn": "Your spending is on pace",
+  "dashSetBudget": "Set a budget to see your pace",
+  "dashPaceSpent": "Spent {percent}",
+  "dashPaceMonth": "Month {percent}",
+  "dashPaceFastBy": "Ahead of the month by {amount} · ease off a little",
+  "dashPaceSlightBy": "A little ahead of plan by {amount}",
+  "dashPaceUnderBy": "Under plan by {amount}",
+  "@dashPaceSpent": {"placeholders": {"percent": {"type": "String"}}},
+  "@dashPaceMonth": {"placeholders": {"percent": {"type": "String"}}},
+  "@dashPaceFastBy": {"placeholders": {"amount": {"type": "String"}}},
+  "@dashPaceSlightBy": {"placeholders": {"amount": {"type": "String"}}},
+  "@dashPaceUnderBy": {"placeholders": {"amount": {"type": "String"}}}
 }

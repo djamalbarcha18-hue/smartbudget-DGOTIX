@@ -25,15 +25,34 @@ import 'package:smartbudget/features/wallets/domain/wallet.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
 /// Where the month's spending stands against the budget and the calendar.
-enum MonthPace { onPace, fast, over }
+enum MonthPace { under, onPace, slightlyFast, fast, over }
 
-/// [spent] and [planned] in minor units; [dayShare] is how much of the month
-/// has gone (1 for a past month). Spending a little ahead of the calendar
-/// (5 points) is still on pace.
-MonthPace monthPace(int spent, int planned, double dayShare) {
-  if (spent > planned) return MonthPace.over;
-  if (spent / planned > dayShare + 0.05) return MonthPace.fast;
-  return MonthPace.onPace;
+/// The pace of a month: the share of the budget spent, the share of the
+/// month gone, and how far spending is from where the plan would be today
+/// ([gap], minor units; positive = ahead of the plan). Within 5 points of the
+/// calendar is on pace; 5 to 15 points ahead is a little fast; more is fast.
+class PaceReading {
+  const PaceReading(this.pace, this.spentShare, this.dayShare, this.gap);
+  final MonthPace pace;
+  final double spentShare;
+  final double dayShare;
+  final int gap;
+
+  static PaceReading of(int spent, int planned, double dayShare) {
+    final double share = spent / planned;
+    final int gap = (spent - planned * dayShare).round();
+    final double lead = share - dayShare;
+    final MonthPace pace = spent > planned
+        ? MonthPace.over
+        : lead > 0.15
+            ? MonthPace.fast
+            : lead > 0.05
+                ? MonthPace.slightlyFast
+                : lead < -0.05
+                    ? MonthPace.under
+                    : MonthPace.onPace;
+    return PaceReading(pace, share, dayShare, gap);
+  }
 }
 
 /// The home page's one card: a dark card in the theme's own colour, like a
@@ -119,14 +138,26 @@ class HomeMonthCard extends ConsumerWidget {
     final int daysInMonth = DateTime(year, month + 1, 0).day;
     final double dayShare =
         current ? now.day / daysInMonth : (past ? 1 : 0);
-    final MonthPace? pace =
-        budget ? monthPace(spent, planned, dayShare) : null;
-    final Color paceColor = switch (pace) {
+    final PaceReading? pace =
+        budget ? PaceReading.of(spent, planned, dayShare) : null;
+    final Color paceColor = switch (pace?.pace) {
       MonthPace.over => red,
-      MonthPace.fast => amber,
+      MonthPace.fast || MonthPace.slightlyFast => amber,
       _ => green,
     };
-    final int spentPct = budget ? (spent / planned * 100).round() : 0;
+    String pct(double v) => '${(v * 100).round()}%';
+    String gapMoney(int minor) => masked
+        ? MoneyPrivacy.mask
+        : MoneyFormatter.format(Money(minor.abs(), currency));
+    final String? paceMessage = pace == null
+        ? null
+        : switch (pace.pace) {
+            MonthPace.over => l.budgetOverBy(gapMoney(spent - planned)),
+            MonthPace.fast => l.dashPaceFastBy(gapMoney(pace.gap)),
+            MonthPace.slightlyFast => l.dashPaceSlightBy(gapMoney(pace.gap)),
+            MonthPace.under => l.dashPaceUnderBy(gapMoney(pace.gap)),
+            MonthPace.onPace => l.dashPaceOn,
+          };
 
     final String whole =
         masked ? MoneyPrivacy.mask : MoneyFormatter.format(head);
@@ -136,21 +167,34 @@ class HomeMonthCard extends ConsumerWidget {
             fontWeight: FontWeight.w300,
             letterSpacing: -1);
 
-    Widget total(String label, String value, Color color, {String? route}) {
+    Widget total(String label, String value, Color color,
+        {IconData? icon, String? route}) {
       final Widget cell = Padding(
         padding: const EdgeInsets.symmetric(vertical: 2),
         child: Column(
           children: <Widget>[
-            Text(label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: t.labelSmall?.copyWith(color: softer)),
-            const SizedBox(height: 2),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                if (icon != null) ...<Widget>[
+                  Icon(icon, size: 13, color: color),
+                  const SizedBox(width: 3),
+                ],
+                Flexible(
+                  child: Text(label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: t.labelSmall?.copyWith(color: softer)),
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
             FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(ltr(value),
                   style: DsTypography.mono(t.titleSmall ?? const TextStyle())
-                      .copyWith(color: color, fontWeight: FontWeight.w500)),
+                      .copyWith(color: color, fontWeight: FontWeight.w600)),
             ),
           ],
         ),
@@ -177,14 +221,14 @@ class HomeMonthCard extends ConsumerWidget {
                 children: <Widget>[
                   Expanded(
                     child: Text(period,
-                        style: t.labelMedium
-                            ?.copyWith(color: softer, letterSpacing: 1)),
+                        style: t.labelMedium?.copyWith(
+                            color: softer, fontWeight: FontWeight.w600)),
                   ),
                   PrivacyEyeButton.of(context, color: softer),
                 ],
               ),
               const SizedBox(height: DsSpacing.sm),
-              Text(headLabel, style: t.bodySmall?.copyWith(color: soft)),
+              Text(headLabel, style: t.bodyMedium?.copyWith(color: soft)),
               const SizedBox(height: 2),
               FittedBox(
                 fit: BoxFit.scaleDown,
@@ -197,34 +241,35 @@ class HomeMonthCard extends ConsumerWidget {
                         style: bigStyle),
               ),
               const SizedBox(height: DsSpacing.md),
-              if (budget) ...<Widget>[
+              if (pace != null) ...<Widget>[
                 _PaceLine(
-                  spentShare: (spent / planned).clamp(0.0, 1.0),
+                  spentShare: pace.spentShare.clamp(0.0, 1.0),
                   dayShare: dayShare,
                   color: paceColor,
                   track: line,
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: DsSpacing.sm),
+                // What the line shows, in words: spent share and month share.
                 Row(
                   children: <Widget>[
-                    Expanded(
-                      child: Text(
-                          l.dashPaceLine('$spentPct%',
-                              current ? now.day : daysInMonth, daysInMonth),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: t.labelSmall?.copyWith(color: softer)),
-                    ),
-                    Text(
-                        switch (pace!) {
-                          MonthPace.over => l.dashPaceOver,
-                          MonthPace.fast => l.dashPaceFast,
-                          MonthPace.onPace => l.dashPaceOn,
-                        },
-                        style: t.labelSmall?.copyWith(
-                            color: paceColor, fontWeight: FontWeight.w700)),
+                    _Legend(
+                        mark: _LegendMark.dot,
+                        color: paceColor,
+                        text: l.dashPaceSpent(pct(pace.spentShare)),
+                        style: t.labelSmall?.copyWith(color: soft)),
+                    const SizedBox(width: DsSpacing.lg),
+                    _Legend(
+                        mark: _LegendMark.tick,
+                        color: Colors.white,
+                        text: l.dashPaceMonth(pct(dayShare)),
+                        style: t.labelSmall?.copyWith(color: soft)),
                   ],
                 ),
+                const SizedBox(height: 6),
+                Text(paceMessage!,
+                    maxLines: 2,
+                    style: t.bodySmall?.copyWith(
+                        color: paceColor, fontWeight: FontWeight.w600)),
               ] else if (monthly)
                 Text(l.dashSetBudget,
                     style: t.labelSmall?.copyWith(
@@ -237,14 +282,14 @@ class HomeMonthCard extends ConsumerWidget {
               Row(
                 children: <Widget>[
                   Expanded(
-                      child: total(l.txnTypeIncome, money(summary.income),
-                          Colors.white,
-                          route: '/income')),
+                      child: total(
+                          l.txnTypeIncome, money(summary.income), green,
+                          icon: Icons.south_west_rounded, route: '/income')),
                   divider(),
                   Expanded(
-                      child: total(l.txnTypeExpense, money(summary.expense),
-                          Colors.white,
-                          route: '/expenses')),
+                      child: total(
+                          l.txnTypeExpense, money(summary.expense), red,
+                          icon: Icons.north_east_rounded, route: '/expenses')),
                   if (!headIsNet) ...<Widget>[
                     divider(),
                     Expanded(
@@ -254,7 +299,7 @@ class HomeMonthCard extends ConsumerWidget {
                                 ? MoneyPrivacy.mask
                                 : '${diff.minorUnits > 0 ? '+' : ''}'
                                     '${MoneyFormatter.format(diff)}',
-                            diff.minorUnits < 0 ? red : green)),
+                            diff.minorUnits < 0 ? red : Colors.white)),
                   ],
                 ],
               ),
@@ -283,7 +328,7 @@ class _PaceLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 12,
+      height: 14,
       child: LayoutBuilder(
         builder: (BuildContext context, BoxConstraints box) {
           final double w = box.maxWidth;
@@ -291,9 +336,9 @@ class _PaceLine extends StatelessWidget {
             alignment: AlignmentDirectional.centerStart,
             children: <Widget>[
               Container(
-                height: 4,
+                height: 6,
                 decoration: BoxDecoration(
-                    color: track, borderRadius: BorderRadius.circular(2)),
+                    color: track, borderRadius: BorderRadius.circular(3)),
               ),
               TweenAnimationBuilder<double>(
                 tween: Tween<double>(begin: 0, end: spentShare),
@@ -301,17 +346,17 @@ class _PaceLine extends StatelessWidget {
                 curve: Curves.easeOutCubic,
                 builder: (BuildContext context, double v, _) => Container(
                   width: w * v,
-                  height: 4,
+                  height: 6,
                   decoration: BoxDecoration(
-                      color: color, borderRadius: BorderRadius.circular(2)),
+                      color: color, borderRadius: BorderRadius.circular(3)),
                 ),
               ),
               if (dayShare > 0 && dayShare < 1)
                 PositionedDirectional(
                   start: (w * dayShare - 1).clamp(0.0, w - 2),
                   child: Container(
-                    width: 2,
-                    height: 12,
+                    width: 2.5,
+                    height: 14,
                     decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(1)),
@@ -321,6 +366,40 @@ class _PaceLine extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+
+enum _LegendMark { dot, tick }
+
+/// One key under the pace line: a dot (spent) or a tick (today).
+class _Legend extends StatelessWidget {
+  const _Legend(
+      {required this.mark,
+      required this.color,
+      required this.text,
+      required this.style});
+  final _LegendMark mark;
+  final Color color;
+  final String text;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        Container(
+          width: mark == _LegendMark.dot ? 8 : 2.5,
+          height: mark == _LegendMark.dot ? 8 : 12,
+          decoration: BoxDecoration(
+              color: color,
+              borderRadius: BorderRadius.circular(
+                  mark == _LegendMark.dot ? 4 : 1)),
+        ),
+        const SizedBox(width: 6),
+        Text(text, style: style),
+      ],
     );
   }
 }

@@ -2423,9 +2423,11 @@
   "catMostUsed": "Najčešće korištene",
   "catNew": "Nova kategorija",
   "dashDifference": "Razlika",
-  "dashPaceLine": "Potrošeno {percent} · dan {day} od {days}",
-  "dashPaceOn": "U planu",
-  "dashPaceFast": "Brzo trošiš",
-  "dashPaceOver": "Budžet prekoračen",
-  "dashSetBudget": "Postavi budžet da vidiš tempo"
+  "dashPaceOn": "Potrošnja je u planu",
+  "dashSetBudget": "Postavi budžet da vidiš tempo",
+  "dashPaceSpent": "Potrošeno {percent}",
+  "dashPaceMonth": "Mjesec {percent}",
+  "dashPaceFastBy": "Ispred mjeseca za {amount} · uspori malo",
+  "dashPaceSlightBy": "Malo iznad plana za {amount}",
+  "dashPaceUnderBy": "Ispod plana za {amount}"
 }

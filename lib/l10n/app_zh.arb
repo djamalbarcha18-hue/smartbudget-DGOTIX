@@ -2423,9 +2423,11 @@
   "catMostUsed": "最常用",
   "catNew": "新类别",
   "dashDifference": "差额",
-  "dashPaceLine": "已花 {percent} · 第 {day}/{days} 天",
-  "dashPaceOn": "节奏正常",
-  "dashPaceFast": "花得偏快",
-  "dashPaceOver": "超出预算",
-  "dashSetBudget": "设置预算以查看节奏"
+  "dashPaceOn": "支出节奏正常",
+  "dashSetBudget": "设置预算以查看节奏",
+  "dashPaceSpent": "已花 {percent}",
+  "dashPaceMonth": "本月 {percent}",
+  "dashPaceFastBy": "比月份进度多花 {amount} · 稍微放慢",
+  "dashPaceSlightBy": "略高于计划 {amount}",
+  "dashPaceUnderBy": "低于计划 {amount}"
 }

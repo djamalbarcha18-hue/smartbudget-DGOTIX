@@ -2423,9 +2423,11 @@
   "catMostUsed": "Zinazotumika zaidi",
   "catNew": "Kundi jipya",
   "dashDifference": "Tofauti",
-  "dashPaceLine": "Umetumia {percent} · siku {day} kati ya {days}",
-  "dashPaceOn": "Kwa mpango",
-  "dashPaceFast": "Unatumia haraka",
-  "dashPaceOver": "Bajeti imezidi",
-  "dashSetBudget": "Weka bajeti uone kasi yako"
+  "dashPaceOn": "Matumizi yako yako kwa mpango",
+  "dashSetBudget": "Weka bajeti uone kasi yako",
+  "dashPaceSpent": "Umetumia {percent}",
+  "dashPaceMonth": "Mwezi {percent}",
+  "dashPaceFastBy": "Mbele ya mwezi kwa {amount} · punguza kidogo",
+  "dashPaceSlightBy": "Juu kidogo ya mpango kwa {amount}",
+  "dashPaceUnderBy": "Chini ya mpango kwa {amount}"
 }

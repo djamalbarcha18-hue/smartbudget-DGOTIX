@@ -12,6 +12,7 @@ import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/components/ds_section_header.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
+import 'package:smartbudget/design_system/components/money_privacy.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
@@ -661,33 +662,54 @@ class HomeStatusList extends ConsumerWidget {
     final bool rtl = Directionality.of(context) == TextDirection.rtl;
 
     final List<Widget> rows = <Widget>[];
-    Widget row(IconData icon, String label, String value, Color tone,
-        VoidCallback onTap) {
+    // One row: the icon in a soft circle of its colour, the name with one
+    // line under it, the figure, and the way in.
+    Widget row(IconData icon, String label, String? sub, String value,
+        Color tone, VoidCallback onTap) {
       return InkWell(
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(
-              horizontal: DsSpacing.lg, vertical: 13),
+              horizontal: DsSpacing.lg, vertical: DsSpacing.md),
           child: Row(
             children: <Widget>[
-              Icon(icon, size: 19, color: c.textMuted),
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                    color: tone.withValues(alpha: 0.12),
+                    shape: BoxShape.circle),
+                child: Icon(icon, size: 19, color: tone),
+              ),
               const SizedBox(width: DsSpacing.md),
               Expanded(
-                child: Text(label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: t.bodyMedium?.copyWith(color: c.textMuted)),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: t.bodyMedium?.copyWith(
+                            color: c.textPrimary,
+                            fontWeight: FontWeight.w600)),
+                    if (sub != null)
+                      Text(sub,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: t.bodySmall?.copyWith(color: c.textMuted)),
+                  ],
+                ),
               ),
               const SizedBox(width: DsSpacing.sm),
-              Text(value,
-                  style: t.bodyMedium
-                      ?.copyWith(color: tone, fontWeight: FontWeight.w700)),
-              const SizedBox(width: 4),
+              Text(ltr(value),
+                  style: DsTypography.mono(t.titleSmall ?? const TextStyle())
+                      .copyWith(color: tone, fontWeight: FontWeight.w700)),
+              const SizedBox(width: 2),
               Icon(
                   rtl
                       ? Icons.chevron_left_rounded
                       : Icons.chevron_right_rounded,
-                  size: 18,
+                  size: 20,
                   color: c.textFaint),
             ],
           ),
@@ -699,7 +721,7 @@ class HomeStatusList extends ConsumerWidget {
       final HealthReport r = ref.watch(healthReportProvider);
       final (String status, Color tone) = _healthMeta(r.status, l, c);
       rows.add(row(Icons.monitor_heart_outlined, l.sectionFinancialHealth,
-          '${r.score.round()} · $status', tone,
+          status, '${r.score.round()}/100', tone,
           () => HealthDetailsDialog.show(context)));
     }
 
@@ -714,8 +736,12 @@ class HomeStatusList extends ConsumerWidget {
       target += g.target.minorUnits;
     }
     if (target > 0) {
-      rows.add(row(Icons.flag_outlined, l.sectionGoals,
-          '${(saved / target * 100).round()}%', c.textPrimary,
+      rows.add(row(
+          Icons.flag_outlined,
+          l.sectionGoals,
+          '${l.goalSaved} ${MoneyPrivacy.maybeOf(context)?.masked ?? false ? MoneyPrivacy.mask : MoneyFormatter.format(Money(saved, currency))}',
+          '${(saved / target * 100).round()}%',
+          c.brand,
           () => context.go('/goals')));
     }
 
@@ -738,8 +764,12 @@ class HomeStatusList extends ConsumerWidget {
       final String name = r.description.isNotEmpty
           ? r.description
           : Catalog.label(r.category, lang: lang);
-      rows.add(row(Icons.event_repeat_outlined, '${l.upcomingTitle} · $name',
-          ltr('${due.first.$2.day}/${due.first.$2.month}'), c.warning,
+      rows.add(row(
+          Icons.event_repeat_outlined,
+          l.upcomingTitle,
+          due.length > 1 ? '$name +${due.length - 1}' : name,
+          '${due.first.$2.day}/${due.first.$2.month}',
+          c.warning,
           () => context.go('/recurring')));
     }
 

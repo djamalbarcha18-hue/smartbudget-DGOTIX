@@ -2423,9 +2423,11 @@
   "catMostUsed": "سب سے زیادہ استعمال",
   "catNew": "نئی کیٹیگری",
   "dashDifference": "فرق",
-  "dashPaceLine": "خرچ {percent} · {days} میں سے دن {day}",
-  "dashPaceOn": "رفتار درست ہے",
-  "dashPaceFast": "تیز خرچ",
-  "dashPaceOver": "بجٹ سے زیادہ",
-  "dashSetBudget": "اپنی رفتار دیکھنے کے لیے بجٹ مقرر کریں"
+  "dashPaceOn": "آپ کا خرچ درست رفتار پر ہے",
+  "dashSetBudget": "اپنی رفتار دیکھنے کے لیے بجٹ مقرر کریں",
+  "dashPaceSpent": "خرچ {percent}",
+  "dashPaceMonth": "مہینہ {percent}",
+  "dashPaceFastBy": "مہینے سے {amount} آگے · تھوڑا کم کریں",
+  "dashPaceSlightBy": "منصوبے سے تھوڑا آگے {amount}",
+  "dashPaceUnderBy": "منصوبے سے {amount} کم"
 }

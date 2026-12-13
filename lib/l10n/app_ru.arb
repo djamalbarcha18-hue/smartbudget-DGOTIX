@@ -2423,9 +2423,11 @@
   "catMostUsed": "Часто используемые",
   "catNew": "Новая категория",
   "dashDifference": "Разница",
-  "dashPaceLine": "Потрачено {percent} · день {day} из {days}",
-  "dashPaceOn": "В графике",
-  "dashPaceFast": "Тратите быстро",
-  "dashPaceOver": "Бюджет превышен",
-  "dashSetBudget": "Задайте бюджет, чтобы видеть темп"
+  "dashPaceOn": "Траты идут по плану",
+  "dashSetBudget": "Задайте бюджет, чтобы видеть темп",
+  "dashPaceSpent": "Потрачено {percent}",
+  "dashPaceMonth": "Месяц {percent}",
+  "dashPaceFastBy": "Опережаете месяц на {amount} · притормозите",
+  "dashPaceSlightBy": "Немного выше плана на {amount}",
+  "dashPaceUnderBy": "Ниже плана на {amount}"
 }

@@ -2423,9 +2423,11 @@
   "catMostUsed": "En çok kullanılanlar",
   "catNew": "Yeni kategori",
   "dashDifference": "Fark",
-  "dashPaceLine": "Harcanan {percent} · {days} günün {day}. günü",
-  "dashPaceOn": "Planında",
-  "dashPaceFast": "Hızlı harcıyorsun",
-  "dashPaceOver": "Bütçe aşıldı",
-  "dashSetBudget": "Hızını görmek için bütçe belirle"
+  "dashPaceOn": "Harcaman planında",
+  "dashSetBudget": "Hızını görmek için bütçe belirle",
+  "dashPaceSpent": "Harcanan {percent}",
+  "dashPaceMonth": "Ay {percent}",
+  "dashPaceFastBy": "Ayın {amount} önündesin · biraz yavaşla",
+  "dashPaceSlightBy": "Planın biraz üstünde: {amount}",
+  "dashPaceUnderBy": "Planın {amount} altında"
 }

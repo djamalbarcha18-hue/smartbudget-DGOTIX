@@ -2423,9 +2423,11 @@
   "catMostUsed": "Mees gebruik",
   "catNew": "Nuwe kategorie",
   "dashDifference": "Verskil",
-  "dashPaceLine": "Bestee {percent} · dag {day} van {days}",
-  "dashPaceOn": "Op koers",
-  "dashPaceFast": "Te vinnig",
-  "dashPaceOver": "Begroting oorskry",
-  "dashSetBudget": "Stel 'n begroting om jou tempo te sien"
+  "dashPaceOn": "Jou besteding is op koers",
+  "dashSetBudget": "Stel 'n begroting om jou tempo te sien",
+  "dashPaceSpent": "Bestee {percent}",
+  "dashPaceMonth": "Maand {percent}",
+  "dashPaceFastBy": "{amount} voor die maand · rem 'n bietjie",
+  "dashPaceSlightBy": "Effens bo plan met {amount}",
+  "dashPaceUnderBy": "{amount} onder plan"
 }

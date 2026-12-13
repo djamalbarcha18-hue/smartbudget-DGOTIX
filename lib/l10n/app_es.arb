@@ -2423,9 +2423,11 @@
   "catMostUsed": "Más usadas",
   "catNew": "Nueva categoría",
   "dashDifference": "Diferencia",
-  "dashPaceLine": "Gastado {percent} · día {day} de {days}",
-  "dashPaceOn": "A buen ritmo",
-  "dashPaceFast": "Gastas rápido",
-  "dashPaceOver": "Presupuesto superado",
-  "dashSetBudget": "Fija un presupuesto para ver tu ritmo"
+  "dashPaceOn": "Tu gasto va a buen ritmo",
+  "dashSetBudget": "Fija un presupuesto para ver tu ritmo",
+  "dashPaceSpent": "Gastado {percent}",
+  "dashPaceMonth": "Mes {percent}",
+  "dashPaceFastBy": "Por delante del mes en {amount} · frena un poco",
+  "dashPaceSlightBy": "Un poco por delante del plan en {amount}",
+  "dashPaceUnderBy": "Por debajo del plan en {amount}"
 }

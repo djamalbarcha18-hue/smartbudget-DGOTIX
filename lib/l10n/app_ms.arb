@@ -2423,9 +2423,11 @@
   "catMostUsed": "Paling kerap digunakan",
   "catNew": "Kategori baharu",
   "dashDifference": "Beza",
-  "dashPaceLine": "Dibelanja {percent} · hari {day} daripada {days}",
-  "dashPaceOn": "Mengikut rancangan",
-  "dashPaceFast": "Berbelanja terlalu laju",
-  "dashPaceOver": "Melebihi bajet",
-  "dashSetBudget": "Tetapkan bajet untuk melihat rentak anda"
+  "dashPaceOn": "Perbelanjaan anda mengikut rentak",
+  "dashSetBudget": "Tetapkan bajet untuk melihat rentak anda",
+  "dashPaceSpent": "Dibelanja {percent}",
+  "dashPaceMonth": "Bulan {percent}",
+  "dashPaceFastBy": "Mendahului bulan sebanyak {amount} · perlahankan sedikit",
+  "dashPaceSlightBy": "Sedikit melebihi rancangan sebanyak {amount}",
+  "dashPaceUnderBy": "Bawah rancangan sebanyak {amount}"
 }

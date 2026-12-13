@@ -2423,9 +2423,11 @@
   "catMostUsed": "Mafi amfani",
   "catNew": "Sabon rukuni",
   "dashDifference": "Bambanci",
-  "dashPaceLine": "An kashe {percent} · rana {day} cikin {days}",
-  "dashPaceOn": "Kan tsari",
-  "dashPaceFast": "Kashewa da sauri",
-  "dashPaceOver": "An wuce kasafi",
-  "dashSetBudget": "Saita kasafi don ganin saurinka"
+  "dashPaceOn": "Kashewarka na kan tsari",
+  "dashSetBudget": "Saita kasafi don ganin saurinka",
+  "dashPaceSpent": "An kashe {percent}",
+  "dashPaceMonth": "Wata {percent}",
+  "dashPaceFastBy": "Ka riga wata da {amount} · rage kaɗan",
+  "dashPaceSlightBy": "Ka ɗan wuce tsari da {amount}",
+  "dashPaceUnderBy": "Ƙasa da tsari da {amount}"
 }

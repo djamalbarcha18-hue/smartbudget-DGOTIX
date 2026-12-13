@@ -2622,9 +2622,11 @@
   "catMostUsed": "الأكثر استعمالاً",
   "catNew": "فئة جديدة",
   "dashDifference": "الفرق",
-  "dashPaceLine": "صرفت {percent} · اليوم {day} من {days}",
-  "dashPaceOn": "في الإيقاع",
-  "dashPaceFast": "أسرع من خطتك",
-  "dashPaceOver": "تجاوزت الميزانية",
-  "dashSetBudget": "حدّد ميزانية لترى إيقاعك"
+  "dashPaceOn": "إنفاقك في الإيقاع الصحيح",
+  "dashSetBudget": "حدّد ميزانية لترى إيقاعك",
+  "dashPaceSpent": "الإنفاق {percent}",
+  "dashPaceMonth": "الشهر {percent}",
+  "dashPaceFastBy": "أسرع من الشهر بـ {amount} · خفّف قليلًا",
+  "dashPaceSlightBy": "أسرع قليلًا من خطتك بـ {amount}",
+  "dashPaceUnderBy": "أقل من خطتك بـ {amount}"
 }
