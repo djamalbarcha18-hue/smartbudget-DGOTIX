@@ -277,7 +277,8 @@ class _KpiCardState extends State<KpiCard> {
               Text(caption!,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: t.labelSmall?.copyWith(color: c.textFaint)),
+                  style: (widget.large ? t.labelMedium : t.labelSmall)
+                      ?.copyWith(color: c.textFaint)),
             ],
           ] else if (delta != null || caption != null) ...<Widget>[
             const SizedBox(height: DsSpacing.sm),
@@ -292,7 +293,8 @@ class _KpiCardState extends State<KpiCard> {
                     child: Text(caption!,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: t.labelSmall?.copyWith(color: c.textFaint)),
+                        style: (widget.large ? t.labelMedium : t.labelSmall)
+                      ?.copyWith(color: c.textFaint)),
                   ),
               ],
             ),
