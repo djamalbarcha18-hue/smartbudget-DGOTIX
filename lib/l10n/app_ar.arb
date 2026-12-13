@@ -2629,5 +2629,12 @@
   "dashPaceFastBy": "أسرع من الشهر بـ {amount} · خفّف قليلًا",
   "dashPaceSlightBy": "أسرع قليلًا من خطتك بـ {amount}",
   "dashPaceUnderBy": "أقل من خطتك بـ {amount}",
-  "dashPaceCategoriesOver": "{n, plural, =1{فئة واحدة تجاوزت ميزانيتها} =2{فئتان تجاوزتا ميزانيتهما} few{{n} فئات تجاوزت ميزانيتها} other{{n} فئة تجاوزت ميزانيتها}}"
+  "dashPaceCategoriesOver": "{n, plural, =1{فئة واحدة تجاوزت ميزانيتها} =2{فئتان تجاوزتا ميزانيتهما} few{{n} فئات تجاوزت ميزانيتها} other{{n} فئة تجاوزت ميزانيتها}}",
+  "safeFromBudget": "من ميزانيتك",
+  "safeFromIncome": "من دخلك",
+  "safeSpentToday": "صرفت اليوم {amount}",
+  "safeIncomeAhead": "يشمل {amount} دخلًا منتظرًا",
+  "safeBillsAhead": "بعد حجز {amount} لفواتير قادمة",
+  "safeOverIncome": "مصروفاتك تجاوزت دخلك بـ {amount}",
+  "safeOverToday": "تجاوزت حصة اليوم بـ {amount}"
 }

@@ -120,8 +120,10 @@ void main() {
                 ]),
             transactionsProvider.overrideWith(
                 (Ref ref) => Stream<List<Transaction>>.value(_txns())),
+            // English dark: no budget, to see the figure from the income.
             budgetsProvider.overrideWith((Ref ref) =>
                 Stream<List<BudgetTarget>>.value(<BudgetTarget>[
+                  if (!(dark && locale.languageCode == 'en'))
                   BudgetTarget(
                       id: 'b1',
                       year: now.year,

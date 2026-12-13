@@ -2430,5 +2430,12 @@
   "dashPaceFastBy": "比月份进度多花 {amount} · 稍微放慢",
   "dashPaceSlightBy": "略高于计划 {amount}",
   "dashPaceUnderBy": "低于计划 {amount}",
-  "dashPaceCategoriesOver": "{n, plural, other{{n} 个分类超出预算}}"
+  "dashPaceCategoriesOver": "{n, plural, other{{n} 个分类超出预算}}",
+  "safeFromBudget": "来自你的预算",
+  "safeFromIncome": "来自你的收入",
+  "safeSpentToday": "今天已花 {amount}",
+  "safeIncomeAhead": "含待到账收入 {amount}",
+  "safeBillsAhead": "已为账单预留 {amount}",
+  "safeOverIncome": "支出超出收入 {amount}",
+  "safeOverToday": "今日额度超出 {amount}"
 }

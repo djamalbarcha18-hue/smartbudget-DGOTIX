@@ -2430,5 +2430,12 @@
   "dashPaceFastBy": "À frente do mês em {amount} · abrande um pouco",
   "dashPaceSlightBy": "Um pouco acima do plano em {amount}",
   "dashPaceUnderBy": "Abaixo do plano em {amount}",
-  "dashPaceCategoriesOver": "{n, plural, =1{1 categoria acima do orçamento} other{{n} categorias acima do orçamento}}"
+  "dashPaceCategoriesOver": "{n, plural, =1{1 categoria acima do orçamento} other{{n} categorias acima do orçamento}}",
+  "safeFromBudget": "Do seu orçamento",
+  "safeFromIncome": "Do seu rendimento",
+  "safeSpentToday": "{amount} gastos hoje",
+  "safeIncomeAhead": "inclui {amount} de rendimento a receber",
+  "safeBillsAhead": "{amount} reservados para contas",
+  "safeOverIncome": "Os gastos excedem o rendimento em {amount}",
+  "safeOverToday": "Parte de hoje excedida em {amount}"
 }

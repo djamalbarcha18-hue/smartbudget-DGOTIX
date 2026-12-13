@@ -2430,5 +2430,12 @@
   "dashPaceFastBy": "Ispred mjeseca za {amount} · uspori malo",
   "dashPaceSlightBy": "Malo iznad plana za {amount}",
   "dashPaceUnderBy": "Ispod plana za {amount}",
-  "dashPaceCategoriesOver": "{n, plural, =1{1 kategorija preko budžeta} few{{n} kategorije preko budžeta} other{{n} kategorija preko budžeta}}"
+  "dashPaceCategoriesOver": "{n, plural, =1{1 kategorija preko budžeta} few{{n} kategorije preko budžeta} other{{n} kategorija preko budžeta}}",
+  "safeFromBudget": "Iz tvog budžeta",
+  "safeFromIncome": "Iz tvojih prihoda",
+  "safeSpentToday": "Danas potrošeno {amount}",
+  "safeIncomeAhead": "uključuje {amount} očekivanih prihoda",
+  "safeBillsAhead": "{amount} odvojeno za račune",
+  "safeOverIncome": "Troškovi su veći od prihoda za {amount}",
+  "safeOverToday": "Današnji dio prekoračen za {amount}"
 }

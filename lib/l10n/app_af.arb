@@ -2430,5 +2430,12 @@
   "dashPaceFastBy": "{amount} voor die maand · rem 'n bietjie",
   "dashPaceSlightBy": "Effens bo plan met {amount}",
   "dashPaceUnderBy": "{amount} onder plan",
-  "dashPaceCategoriesOver": "{n, plural, =1{1 kategorie oor begroting} other{{n} kategorieë oor begroting}}"
+  "dashPaceCategoriesOver": "{n, plural, =1{1 kategorie oor begroting} other{{n} kategorieë oor begroting}}",
+  "safeFromBudget": "Uit jou begroting",
+  "safeFromIncome": "Uit jou inkomste",
+  "safeSpentToday": "Vandag {amount} bestee",
+  "safeIncomeAhead": "insluitend {amount} verwagte inkomste",
+  "safeBillsAhead": "{amount} opsy gesit vir rekeninge",
+  "safeOverIncome": "Besteding is {amount} meer as inkomste",
+  "safeOverToday": "Vandag se deel met {amount} oorskry"
 }

@@ -2430,5 +2430,12 @@
   "dashPaceFastBy": "Ka riga wata da {amount} · rage kaɗan",
   "dashPaceSlightBy": "Ka ɗan wuce tsari da {amount}",
   "dashPaceUnderBy": "Ƙasa da tsari da {amount}",
-  "dashPaceCategoriesOver": "{n, plural, =1{Rukuni 1 ya wuce kasafinsa} other{Rukunai {n} sun wuce kasafinsu}}"
+  "dashPaceCategoriesOver": "{n, plural, =1{Rukuni 1 ya wuce kasafinsa} other{Rukunai {n} sun wuce kasafinsu}}",
+  "safeFromBudget": "Daga kasafinka",
+  "safeFromIncome": "Daga kuɗin shigarka",
+  "safeSpentToday": "An kashe {amount} yau",
+  "safeIncomeAhead": "ya haɗa da {amount} kuɗin shiga mai zuwa",
+  "safeBillsAhead": "An ware {amount} don kuɗaɗen biya",
+  "safeOverIncome": "Kashewa ta wuce kuɗin shiga da {amount}",
+  "safeOverToday": "An wuce rabon yau da {amount}"
 }

@@ -18,6 +18,10 @@ import 'package:smartbudget/design_system/tokens/ds_typography.dart';
 import 'package:smartbudget/features/budget/application/budget_controller.dart';
 import 'package:smartbudget/features/budget/domain/daily_allowance.dart';
 import 'package:smartbudget/features/dashboard/application/dashboard_controller.dart';
+import 'package:smartbudget/features/budget/domain/safe_to_spend.dart';
+import 'package:smartbudget/features/recurring/application/recurring_controller.dart';
+import 'package:smartbudget/features/recurring/domain/recurring_rule.dart';
+import 'package:smartbudget/features/transactions/domain/transaction.dart';
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
 import 'package:smartbudget/features/transactions/domain/finance_calculator.dart';
 import 'package:smartbudget/features/wallets/application/wallets_controller.dart';
@@ -125,14 +129,62 @@ class HomeMonthCard extends ConsumerWidget {
     final bool keepsBalance = ref.watch(hasWalletsProvider) ||
         wallets.any((Wallet w) => w.opening.minorUnits != 0);
 
+    // Safe to spend today (this month only): from the budget, or for
+    // someone without one, from the income so far. Today's entries come off
+    // today's share; bills still to come are set aside, fixed recurring
+    // income still to come is counted.
+    SafeToSpend? safe;
+    if (current) {
+      final DateTime day = DateTime(now.year, now.month, now.day);
+      final List<Transaction> todays = <Transaction>[
+        for (final Transaction x in ref.watch(monthTransactionsProvider))
+          if (DateTime(x.date.year, x.date.month, x.date.day) == day) x,
+      ];
+      final List<RecurringRule> rules =
+          ref.watch(recurringRulesProvider).valueOrNull ??
+              const <RecurringRule>[];
+      final int daysLeft = DailyAllowance.daysLeftInMonth(now);
+      if (budget) {
+        int spentToday = 0;
+        for (final CategoryTotal ct in FinanceCalculator.categoryTotals(
+            todays, TransactionType.expense, currency)) {
+          if (budgeted.contains(ct.category)) {
+            spentToday += ct.amount.minorUnits;
+          }
+        }
+        safe = SafeToSpend.of(
+          source: SafeSource.budget,
+          pool: planned - (spent - spentToday),
+          spentToday: spentToday,
+          daysLeft: daysLeft,
+          billsAhead: SafeToSpend.recurringAhead(
+              rules, TransactionType.expense, currency, now,
+              include: budgeted.contains),
+        );
+      } else if (summary.income.minorUnits > 0) {
+        final int spentToday =
+            FinanceCalculator.summarize(todays, currency).expense.minorUnits;
+        safe = SafeToSpend.of(
+          source: SafeSource.income,
+          pool: summary.income.minorUnits -
+              (summary.expense.minorUnits - spentToday),
+          spentToday: spentToday,
+          daysLeft: daysLeft,
+          billsAhead: SafeToSpend.recurringAhead(
+              rules, TransactionType.expense, currency, now),
+          incomeAhead: SafeToSpend.recurringAhead(
+              rules, TransactionType.income, currency, now),
+        );
+      }
+    }
+
     // The big figure.
     final String headLabel;
     final Money head;
     final bool headIsNet;
-    if (budget && current) {
+    if (safe != null) {
       headLabel = l.budgetDailyTitle;
-      head = DailyAllowance.perDay(
-          Money(planned, currency), Money(spent, currency), now)!;
+      head = Money(safe.today, currency);
       headIsNet = false;
     } else if (keepsBalance && (current || !monthly)) {
       headLabel = l.dashBalance;
@@ -257,6 +309,32 @@ class HomeMonthCard extends ConsumerWidget {
                         text: whole,
                         style: bigStyle),
               ),
+              if (safe != null) ...<Widget>[
+                const SizedBox(height: 2),
+                Text(
+                    <String>[
+                      if (safe.source == SafeSource.budget)
+                        l.safeFromBudget
+                      else
+                        l.safeFromIncome,
+                      // Past today's share: by how much, since 0 alone
+                      // does not say it.
+                      if (safe.spentToday > safe.perDay)
+                        l.safeOverToday(money(Money(
+                            safe.spentToday - safe.perDay, currency)))
+                      else if (safe.spentToday > 0)
+                        l.safeSpentToday(
+                            money(Money(safe.spentToday, currency))),
+                      if (safe.incomeAhead > 0)
+                        l.safeIncomeAhead(
+                            money(Money(safe.incomeAhead, currency))),
+                      if (safe.billsAhead > 0)
+                        l.safeBillsAhead(
+                            money(Money(safe.billsAhead, currency))),
+                    ].join(' · '),
+                    maxLines: 2,
+                    style: t.labelSmall?.copyWith(color: softer)),
+              ],
               const SizedBox(height: DsSpacing.md),
               if (pace != null) ...<Widget>[
                 _PaceLine(
@@ -290,6 +368,16 @@ class HomeMonthCard extends ConsumerWidget {
                     maxLines: 2,
                     style: t.bodySmall?.copyWith(
                         color: paceColor, fontWeight: FontWeight.w600)),
+              ] else if (safe != null && safe.over > 0) ...<Widget>[
+                Text(l.safeOverIncome(money(Money(safe.over, currency))),
+                    style: t.bodySmall?.copyWith(
+                        color: red, fontWeight: FontWeight.w600)),
+                const SizedBox(height: 6),
+                Text(l.dashSetBudget,
+                    style: t.labelSmall?.copyWith(
+                        color: soft,
+                        decoration: TextDecoration.underline,
+                        decorationColor: soft)),
               ] else if (monthly)
                 Text(l.dashSetBudget,
                     style: t.labelSmall?.copyWith(
