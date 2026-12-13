@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/design_system/brand/brand_assets.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';

@@ -158,10 +158,10 @@ class _HomeCardSheetState extends ConsumerState<HomeCardSheet> {
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     buildDefaultDragHandles: false,
-                    onReorder: (int from, int to) => setState(() {
+                    onReorderItem: (int from, int to) => setState(() {
                       final List<HomeRow> rows = <HomeRow>[..._draft.rows];
                       final HomeRow r = rows.removeAt(from);
-                      rows.insert(to > from ? to - 1 : to, r);
+                      rows.insert(to, r);
                       _draft = _draft.copyWith(rows: rows);
                     }),
                     children: <Widget>[
