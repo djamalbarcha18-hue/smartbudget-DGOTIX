@@ -499,7 +499,7 @@ class HomeMonthCard extends ConsumerWidget {
                 const SizedBox(height: 2),
                 Text(safeLine,
                     maxLines: 2,
-                    style: t.labelSmall?.copyWith(color: softer)),
+                    style: t.labelMedium?.copyWith(color: softer)),
               ],
               const SizedBox(height: DsSpacing.md),
               if (pace != null) ...<Widget>[
@@ -517,13 +517,13 @@ class HomeMonthCard extends ConsumerWidget {
                         mark: _LegendMark.dot,
                         color: paceColor,
                         text: l.dashPaceSpent(pct(pace.spentShare)),
-                        style: t.labelSmall?.copyWith(color: soft)),
+                        style: t.labelMedium?.copyWith(color: soft)),
                     const SizedBox(width: DsSpacing.lg),
                     _Legend(
                         mark: _LegendMark.tick,
                         color: Colors.white,
                         text: l.dashPaceMonth(pct(dayShare)),
-                        style: t.labelSmall?.copyWith(color: soft)),
+                        style: t.labelMedium?.copyWith(color: soft)),
                   ],
                 ),
                 const SizedBox(height: 6),
@@ -537,13 +537,13 @@ class HomeMonthCard extends ConsumerWidget {
                         color: red, fontWeight: FontWeight.w600)),
                 const SizedBox(height: 6),
                 Text(l.dashSetBudget,
-                    style: t.labelSmall?.copyWith(
+                    style: t.labelMedium?.copyWith(
                         color: soft,
                         decoration: TextDecoration.underline,
                         decorationColor: soft)),
               ] else if (monthly)
                 Text(l.dashSetBudget,
-                    style: t.labelSmall?.copyWith(
+                    style: t.labelMedium?.copyWith(
                         color: soft,
                         decoration: TextDecoration.underline,
                         decorationColor: soft)),
@@ -777,8 +777,8 @@ class _RingCard extends StatelessWidget {
             Row(
               children: <Widget>[
                 SizedBox(
-                  width: 136,
-                  height: 136,
+                  width: 150,
+                  height: 150,
                   child: CustomPaint(
                     painter: _RingsPainter(
                       outer: spentShare,
@@ -789,20 +789,20 @@ class _RingCard extends StatelessWidget {
                     ),
                     child: Center(
                       child: Padding(
-                        padding: const EdgeInsets.all(26),
+                        padding: const EdgeInsets.all(24),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: <Widget>[
                             Text(headLabel,
                                 maxLines: 2,
                                 textAlign: TextAlign.center,
-                                style: t.labelSmall
+                                style: t.labelMedium
                                     ?.copyWith(color: c.textMuted)),
                             FittedBox(
                               fit: BoxFit.scaleDown,
                               child: Text(ltr(head),
                                   style: DsTypography.mono(
-                                          t.titleLarge ?? const TextStyle())
+                                          t.headlineMedium ?? const TextStyle())
                                       .copyWith(
                                           color: headNegative
                                               ? c.expense
@@ -845,7 +845,7 @@ class _RingCard extends StatelessWidget {
                       ] else if (setBudget) ...<Widget>[
                         const SizedBox(height: DsSpacing.sm),
                         Text(l.dashSetBudget,
-                            style: t.labelSmall?.copyWith(
+                            style: t.labelMedium?.copyWith(
                                 color: c.brand,
                                 decoration: TextDecoration.underline,
                                 decorationColor: c.brand)),
@@ -859,7 +859,7 @@ class _RingCard extends StatelessWidget {
               const SizedBox(height: DsSpacing.sm),
               Text(safeLine!,
                   maxLines: 2,
-                  style: t.labelSmall?.copyWith(color: c.textMuted)),
+                  style: t.labelMedium?.copyWith(color: c.textMuted)),
             ],
             const SizedBox(height: DsSpacing.md),
             Divider(height: 1, color: c.border),
@@ -991,21 +991,21 @@ class _SlotsRow extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
                   if (x.icon != null && x.kind != _Kind.plain) ...<Widget>[
-                    Icon(x.icon, size: 13, color: color),
+                    Icon(x.icon, size: 15, color: color),
                     const SizedBox(width: 3),
                   ],
                   Text(x.label,
                       maxLines: 1,
-                      style: t.labelSmall?.copyWith(color: label)),
+                      style: t.bodySmall?.copyWith(color: label)),
                 ],
               ),
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: 6),
             FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(ltr(x.value),
-                  style: DsTypography.mono(t.titleSmall ?? const TextStyle())
-                      .copyWith(color: color, fontWeight: FontWeight.w600)),
+                  style: DsTypography.mono(t.titleMedium ?? const TextStyle())
+                      .copyWith(color: color, fontWeight: FontWeight.w700)),
             ),
           ],
         ),
@@ -1018,7 +1018,7 @@ class _SlotsRow extends StatelessWidget {
     return Row(
       children: <Widget>[
         for (int i = 0; i < slots.length; i++) ...<Widget>[
-          if (i > 0) Container(width: 0.6, height: 30, color: line),
+          if (i > 0) Container(width: 0.6, height: 40, color: line),
           Expanded(child: cell(slots[i])),
         ],
       ],
@@ -1142,7 +1142,7 @@ class _TilesCard extends StatelessWidget {
             if (safeLine != null)
               Text(safeLine!,
                   maxLines: 2,
-                  style: t.labelSmall?.copyWith(color: c.textMuted)),
+                  style: t.labelMedium?.copyWith(color: c.textMuted)),
             if (message != null) ...<Widget>[
               const SizedBox(height: 4),
               Text(message!,
