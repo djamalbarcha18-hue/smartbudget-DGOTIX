@@ -2437,5 +2437,19 @@
   "safeIncomeAhead": "include {amount} di entrate in arrivo",
   "safeBillsAhead": "{amount} accantonati per bollette",
   "safeOverIncome": "Le spese superano le entrate di {amount}",
-  "safeOverToday": "Quota di oggi superata di {amount}"
+  "safeOverToday": "Quota di oggi superata di {amount}",
+  "homeCustomize": "Personalizza la carta",
+  "homeStyle": "Stile",
+  "homeStylePremium": "Premium",
+  "homeStyleRing": "Anello",
+  "homeStyleTiles": "Cifre",
+  "homeColor": "Colore",
+  "homeColorTheme": "Colore dell'app",
+  "homeColorMidnight": "Mezzanotte",
+  "homeColorEmerald": "Smeraldo",
+  "homeColorAmethyst": "Ametista",
+  "homeColorGold": "Oro",
+  "homeColorBurgundy": "Bordeaux",
+  "homeRows": "Righe sotto la carta",
+  "homeReset": "Predefinito"
 }

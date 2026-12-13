@@ -2437,5 +2437,19 @@
   "safeIncomeAhead": "{amount} متوقع آمدنی شامل",
   "safeBillsAhead": "بلوں کے لیے {amount} الگ",
   "safeOverIncome": "خرچ آمدنی سے {amount} زیادہ",
-  "safeOverToday": "آج کا حصہ {amount} سے تجاوز"
+  "safeOverToday": "آج کا حصہ {amount} سے تجاوز",
+  "homeCustomize": "کارڈ حسبِ منشا بنائیں",
+  "homeStyle": "انداز",
+  "homeStylePremium": "پریمیم",
+  "homeStyleRing": "حلقہ",
+  "homeStyleTiles": "اعداد",
+  "homeColor": "رنگ",
+  "homeColorTheme": "ایپ کا رنگ",
+  "homeColorMidnight": "آدھی رات",
+  "homeColorEmerald": "زمردی",
+  "homeColorAmethyst": "جامنی",
+  "homeColorGold": "سنہرا",
+  "homeColorBurgundy": "عنابی",
+  "homeRows": "کارڈ کے نیچے سطریں",
+  "homeReset": "پہلے سے طے"
 }

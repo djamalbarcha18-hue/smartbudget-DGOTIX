@@ -19,6 +19,7 @@ import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/design_system/tokens/ds_typography.dart';
 import 'package:smartbudget/features/budget/application/budget_controller.dart';
 import 'package:smartbudget/features/budget/domain/daily_allowance.dart';
+import 'package:smartbudget/features/dashboard/application/home_card_prefs.dart';
 import 'package:smartbudget/features/financial_health/application/health_controller.dart';
 import 'package:smartbudget/features/financial_health/domain/health_engine.dart';
 import 'package:smartbudget/features/goals/application/goals_controller.dart';
@@ -661,6 +662,8 @@ class HomeStatusList extends ConsumerWidget {
     final AppLang lang = appLangOf(context);
     final bool rtl = Directionality.of(context) == TextDirection.rtl;
 
+    final HomeCardPrefs prefs = ref.watch(homeCardPrefsProvider);
+    final Map<HomeRow, Widget> byKind = <HomeRow, Widget>{};
     final List<Widget> rows = <Widget>[];
     // One row: the icon in a soft circle of its colour, the name with one
     // line under it, the figure, and the way in.
@@ -725,7 +728,8 @@ class HomeStatusList extends ConsumerWidget {
       // The score keeps its colour only when it needs attention.
       final bool weak = r.status == HealthStatus.fair ||
           r.status == HealthStatus.needsWork;
-      rows.add(row(Icons.monitor_heart_outlined, l.sectionFinancialHealth,
+      byKind[HomeRow.health] = (row(
+          Icons.monitor_heart_outlined, l.sectionFinancialHealth,
           status, '${r.score.round()}/100', tone,
           () => HealthDetailsDialog.show(context),
           valueColor: weak ? tone : null));
@@ -742,7 +746,7 @@ class HomeStatusList extends ConsumerWidget {
       target += g.target.minorUnits;
     }
     if (target > 0) {
-      rows.add(row(
+      byKind[HomeRow.goals] = (row(
           Icons.flag_outlined,
           l.sectionGoals,
           '${l.goalSaved} ${MoneyPrivacy.maybeOf(context)?.masked ?? false ? MoneyPrivacy.mask : MoneyFormatter.format(Money(saved, currency))}',
@@ -770,7 +774,7 @@ class HomeStatusList extends ConsumerWidget {
       final String name = r.description.isNotEmpty
           ? r.description
           : Catalog.label(r.category, lang: lang);
-      rows.add(row(
+      byKind[HomeRow.due] = (row(
           Icons.event_repeat_outlined,
           l.upcomingTitle,
           due.length > 1 ? '$name +${due.length - 1}' : name,
@@ -779,6 +783,12 @@ class HomeStatusList extends ConsumerWidget {
           () => context.go('/recurring')));
     }
 
+    // In the user's order, without the rows they turned off.
+    for (final HomeRow r in prefs.rows) {
+      if (!prefs.hiddenRows.contains(r) && byKind[r] != null) {
+        rows.add(byKind[r]!);
+      }
+    }
     if (rows.isEmpty) return const SizedBox.shrink();
     return GlassCard(
       padding: EdgeInsets.zero,

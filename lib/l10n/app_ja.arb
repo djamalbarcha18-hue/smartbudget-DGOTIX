@@ -2437,5 +2437,19 @@
   "safeIncomeAhead": "予定収入 {amount} を含む",
   "safeBillsAhead": "請求用に {amount} を確保",
   "safeOverIncome": "支出が収入を {amount} 上回っています",
-  "safeOverToday": "今日の枠を {amount} 超過"
+  "safeOverToday": "今日の枠を {amount} 超過",
+  "homeCustomize": "カードをカスタマイズ",
+  "homeStyle": "スタイル",
+  "homeStylePremium": "プレミアム",
+  "homeStyleRing": "リング",
+  "homeStyleTiles": "数字",
+  "homeColor": "色",
+  "homeColorTheme": "アプリの色",
+  "homeColorMidnight": "ミッドナイト",
+  "homeColorEmerald": "エメラルド",
+  "homeColorAmethyst": "アメジスト",
+  "homeColorGold": "ゴールド",
+  "homeColorBurgundy": "バーガンディ",
+  "homeRows": "カードの下の行",
+  "homeReset": "デフォルト"
 }

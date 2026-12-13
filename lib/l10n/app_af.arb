@@ -2437,5 +2437,19 @@
   "safeIncomeAhead": "insluitend {amount} verwagte inkomste",
   "safeBillsAhead": "{amount} opsy gesit vir rekeninge",
   "safeOverIncome": "Besteding is {amount} meer as inkomste",
-  "safeOverToday": "Vandag se deel met {amount} oorskry"
+  "safeOverToday": "Vandag se deel met {amount} oorskry",
+  "homeCustomize": "Pas die kaart aan",
+  "homeStyle": "Styl",
+  "homeStylePremium": "Premium",
+  "homeStyleRing": "Ring",
+  "homeStyleTiles": "Syfers",
+  "homeColor": "Kleur",
+  "homeColorTheme": "Toepassingkleur",
+  "homeColorMidnight": "Middernag",
+  "homeColorEmerald": "Smarag",
+  "homeColorAmethyst": "Ametis",
+  "homeColorGold": "Goud",
+  "homeColorBurgundy": "Bordeaux",
+  "homeRows": "Rye onder die kaart",
+  "homeReset": "Verstek"
 }

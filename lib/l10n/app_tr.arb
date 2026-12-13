@@ -2437,5 +2437,19 @@
   "safeIncomeAhead": "{amount} beklenen gelir dahil",
   "safeBillsAhead": "Faturalar için {amount} ayrıldı",
   "safeOverIncome": "Harcamalar gelirini {amount} aştı",
-  "safeOverToday": "Bugünkü pay {amount} aşıldı"
+  "safeOverToday": "Bugünkü pay {amount} aşıldı",
+  "homeCustomize": "Kartı özelleştir",
+  "homeStyle": "Stil",
+  "homeStylePremium": "Premium",
+  "homeStyleRing": "Halka",
+  "homeStyleTiles": "Rakamlar",
+  "homeColor": "Renk",
+  "homeColorTheme": "Uygulama rengi",
+  "homeColorMidnight": "Gece yarısı",
+  "homeColorEmerald": "Zümrüt",
+  "homeColorAmethyst": "Ametist",
+  "homeColorGold": "Altın",
+  "homeColorBurgundy": "Bordo",
+  "homeRows": "Kartın altındaki satırlar",
+  "homeReset": "Varsayılan"
 }
