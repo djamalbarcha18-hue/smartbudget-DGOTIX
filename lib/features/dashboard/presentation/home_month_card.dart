@@ -991,21 +991,21 @@ class _SlotsRow extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
                   if (x.icon != null && x.kind != _Kind.plain) ...<Widget>[
-                    Icon(x.icon, size: 13, color: color),
+                    Icon(x.icon, size: 15, color: color),
                     const SizedBox(width: 3),
                   ],
                   Text(x.label,
                       maxLines: 1,
-                      style: t.labelSmall?.copyWith(color: label)),
+                      style: t.bodySmall?.copyWith(color: label)),
                 ],
               ),
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: 6),
             FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(ltr(x.value),
-                  style: DsTypography.mono(t.titleSmall ?? const TextStyle())
-                      .copyWith(color: color, fontWeight: FontWeight.w600)),
+                  style: DsTypography.mono(t.titleLarge ?? const TextStyle())
+                      .copyWith(color: color, fontWeight: FontWeight.w700)),
             ),
           ],
         ),
@@ -1018,7 +1018,7 @@ class _SlotsRow extends StatelessWidget {
     return Row(
       children: <Widget>[
         for (int i = 0; i < slots.length; i++) ...<Widget>[
-          if (i > 0) Container(width: 0.6, height: 30, color: line),
+          if (i > 0) Container(width: 0.6, height: 40, color: line),
           Expanded(child: cell(slots[i])),
         ],
       ],
