@@ -1289,6 +1289,8 @@ class _SplitSection extends StatelessWidget {
                 Expanded(
                   flex: 3,
                   child: _CategoryDropdown(
+                    // A split is always an expense: its lines show their badges.
+                    badgeType: TransactionType.expense,
                     hint: l.selectCategory,
                     value: line.category,
                     items: categories,
