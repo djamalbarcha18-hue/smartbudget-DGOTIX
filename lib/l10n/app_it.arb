@@ -2488,5 +2488,7 @@
   "setSecuritySub": "Blocco app, nascondere importi",
   "setDataSub": "Backup, sincronizzazione, esporta",
   "setAccountSub": "Piano, inviti, elimina account",
-  "setHelpSub": "Tour guidato, informazioni"
+  "setHelpSub": "Tour guidato, informazioni",
+  "setSearchHint": "Cerca nelle impostazioni",
+  "setSearchNone": "Nessuna impostazione con questo nome"
 }

@@ -2488,5 +2488,7 @@
   "setSecuritySub": "App-Sperre, Beträge verbergen",
   "setDataSub": "Sicherung, Sync, Export",
   "setAccountSub": "Plan, Einladungen, Konto löschen",
-  "setHelpSub": "Rundgang, über die App"
+  "setHelpSub": "Rundgang, über die App",
+  "setSearchHint": "Einstellungen durchsuchen",
+  "setSearchNone": "Keine Einstellung mit diesem Namen"
 }

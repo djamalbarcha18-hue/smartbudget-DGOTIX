@@ -2488,5 +2488,7 @@
   "setSecuritySub": "Uygulama kilidi, tutarları gizle",
   "setDataSub": "Yedek, eşitleme, dışa aktar",
   "setAccountSub": "Plan, davetler, hesabı sil",
-  "setHelpSub": "Rehberli tur, hakkında"
+  "setHelpSub": "Rehberli tur, hakkında",
+  "setSearchHint": "Ayarlarda ara",
+  "setSearchNone": "Bu adla bir ayar yok"
 }

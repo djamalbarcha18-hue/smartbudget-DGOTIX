@@ -2488,5 +2488,7 @@
   "setSecuritySub": "Kufunga programu, kuficha kiasi",
   "setDataSub": "Hifadhi, usawazishaji, kuhamisha",
   "setAccountSub": "Mpango, mialiko, futa akaunti",
-  "setHelpSub": "Ziara ya mwongozo, kuhusu programu"
+  "setHelpSub": "Ziara ya mwongozo, kuhusu programu",
+  "setSearchHint": "Tafuta mipangilio",
+  "setSearchNone": "Hakuna mpangilio wa jina hilo"
 }

@@ -2488,5 +2488,7 @@
   "setSecuritySub": "Zaključavanje, skrivanje iznosa",
   "setDataSub": "Sigurnosna kopija, sinhronizacija, izvoz",
   "setAccountSub": "Paket, pozivnice, brisanje računa",
-  "setHelpSub": "Vodič, o aplikaciji"
+  "setHelpSub": "Vodič, o aplikaciji",
+  "setSearchHint": "Pretraži postavke",
+  "setSearchNone": "Nema postavke s tim imenom"
 }

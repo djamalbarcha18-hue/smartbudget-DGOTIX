@@ -2488,5 +2488,7 @@
   "setSecuritySub": "Toepassingslot, bedrae versteek",
   "setDataSub": "Rugsteun, sinkronisering, uitvoer",
   "setAccountSub": "Plan, uitnodigings, skrap rekening",
-  "setHelpSub": "Gidstoer, oor die toepassing"
+  "setHelpSub": "Gidstoer, oor die toepassing",
+  "setSearchHint": "Soek in instellings",
+  "setSearchNone": "Geen instelling met daardie naam nie"
 }

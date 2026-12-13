@@ -2488,5 +2488,7 @@
   "setSecuritySub": "应用锁、隐藏金额",
   "setDataSub": "备份、同步、导出",
   "setAccountSub": "方案、邀请、删除账户",
-  "setHelpSub": "引导、关于应用"
+  "setHelpSub": "引导、关于应用",
+  "setSearchHint": "搜索设置",
+  "setSearchNone": "没有这个名称的设置"
 }

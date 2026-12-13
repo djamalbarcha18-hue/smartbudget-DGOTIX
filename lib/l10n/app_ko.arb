@@ -2488,5 +2488,7 @@
   "setSecuritySub": "앱 잠금, 금액 숨기기",
   "setDataSub": "백업, 동기화, 내보내기",
   "setAccountSub": "요금제, 초대, 계정 삭제",
-  "setHelpSub": "가이드 투어, 앱 정보"
+  "setHelpSub": "가이드 투어, 앱 정보",
+  "setSearchHint": "설정 검색",
+  "setSearchNone": "이 이름의 설정이 없어요"
 }

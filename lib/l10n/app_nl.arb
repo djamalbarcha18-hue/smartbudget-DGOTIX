@@ -2488,5 +2488,7 @@
   "setSecuritySub": "App-vergrendeling, bedragen verbergen",
   "setDataSub": "Back-up, sync, export",
   "setAccountSub": "Abonnement, uitnodigingen, account verwijderen",
-  "setHelpSub": "Rondleiding, over de app"
+  "setHelpSub": "Rondleiding, over de app",
+  "setSearchHint": "Instellingen doorzoeken",
+  "setSearchNone": "Geen instelling met die naam"
 }
