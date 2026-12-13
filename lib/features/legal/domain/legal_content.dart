@@ -240,120 +240,72 @@ abstract final class LegalContent {
   // ---- Privacy (English) ----
   static List<LegalSection> get _privacyEn => <LegalSection>[
         LegalSection(
-          'Overview',
-          'This policy explains, in short, what ${_app} by ${_brand} keeps and the choices you have. Your financial data is yours: it is saved on your device first, and we never sell it, show you ads or track you. A few optional features send specific data only when you use them, as described below.',
-        ),
-        LegalSection(
-          'What we collect',
-          'What you enter: income, expenses, budgets, goals, debts, wallets, categories and your preferences. With an account, also your email address, your plan and how much of DGOTIX AI and receipt scanning you have used, so your plan\'s limits apply. We do not keep your questions to DGOTIX AI or your receipt images; if you report an AI answer, we keep that answer and your note to review it.',
-        ),
-        LegalSection(
-          'Where your data is stored',
-          'On your device first, so the app works without an account or a connection. If you sign in, a copy syncs to our secure cloud so you find your data on your other devices; it is linked to your account and only you can access it. You can turn sync off in Settings and keep your data on this device only.',
+          'Your data',
+          'Your data is saved on your device, and synced to your account if you sign in. We never sell it or show ads.',
         ),
         LegalSection(
           'DGOTIX AI',
-          'DGOTIX AI is optional. When you ask a question, the question and a summary of your figures (totals by month and category, budgets, balances and goals — amounts and dates only, never your notes, descriptions or the names you give things) are sent through our server to an AI provider (Google, OpenAI or Anthropic) to write the answer. Your data is not used to train AI models and we do not keep your question. Answers are automatic: check important figures before you act on them.',
-        ),
-        LegalSection(
-          'Receipts',
-          'Receipts can be read on your device. Cloud scanning sends the receipt image to an AI provider only to read it; the image is not kept.',
+          'Only your question and a summary of your figures go to an AI provider (Google, OpenAI or Anthropic). Nothing is kept or used for training.',
         ),
         LegalSection(
           'Voice entry',
-          'Voice entry in ${_app} is optional. With voice entry, your device\'s speech service turns your words into text under its maker\'s policy; we receive only the text and keep no recording.',
+          'Voice entry in ${_app} is optional. Your device turns your speech into text; we receive only the text and keep no recording of your voice.',
         ),
         LegalSection(
           'Who receives your data',
-          'Only what a feature needs, and only when you use it: our cloud hosting and email providers (accounts, sync and sign-in emails); a bot-protection check at sign-in; the AI providers above (DGOTIX AI and cloud receipt scanning); and Whop or PayPal if you buy a plan — they collect your billing details under their own privacy policies, and we never see your card. Live rates and prices are fetched without any of your personal data.',
+          'Only the service providers the app needs to work, and Whop or PayPal when you pay. We never see your card.',
         ),
         LegalSection(
           'Security',
-          'Connections are encrypted, each account\'s data is kept separate so that only its owner can read it, and you can lock the app with a PIN or your fingerprint.',
+          'Encrypted connections, and you can lock the app with a PIN or your fingerprint.',
         ),
         LegalSection(
-          'What we never do',
-          'We do not sell or rent your data, show advertising, or track your financial activity for analytics.',
-        ),
-        LegalSection(
-          'How long we keep data',
-          'Data on your device stays until you delete it or remove the app. Your account and synced data are kept while your account exists, and erased when you delete it. Payment providers keep the billing records the law requires.',
-        ),
-        LegalSection(
-          'Your rights',
-          'You can see, correct and export your data in the app at any time, turn sync off and delete your account. For any other request about your personal data (access, correction, deletion or objection), contact us ${_reachEn}; we answer promptly.',
-        ),
-        LegalSection(
-          'Deleting your account',
-          'Settings → Security and privacy → Delete my account. This erases your account and everything stored for it on our servers, and the data on that device. Cancel any paid plan first, and export a backup if you may want your data later: deletion cannot be undone.',
+          'Keeping and deleting',
+          'Your data stays while your account exists. To delete it: Settings → Security and privacy → Delete my account.',
         ),
         LegalSection(
           'Age',
-          '${_app} is for people aged 16 and over. If you believe a child has created an account, contact us ${_reachEn} and we will delete it.',
+          'For people aged 16 and over.',
         ),
         LegalSection(
-          'Changes and contact',
-          'We may update this policy; the date above shows the latest version. For any privacy question, contact us ${_reachEn}.',
+          'Contact',
+          'For any question or request about your data, contact us ${_reachEn}.',
         ),
       ];
 
   // ---- Privacy (Arabic) ----
   static List<LegalSection> get _privacyAr => <LegalSection>[
         LegalSection(
-          'نظرة عامة',
-          'توضّح هذه السياسة باختصار ما يحتفظ به ${_app} من ${_brand} والخيارات المتاحة لك. بياناتك المالية ملكك: تُحفظ على جهازك أولًا، ولا نبيعها ولا نعرض لك إعلانات ولا نتتبّعك. بعض الميزات الاختيارية ترسل بيانات محددة فقط عندما تستخدمها، كما هو موضّح أدناه.',
-        ),
-        LegalSection(
-          'ما الذي نجمعه',
-          'ما تُدخله أنت: المداخيل والمصروفات والميزانيات والأهداف والديون والمحافظ والفئات وتفضيلاتك. وعند إنشاء حساب: بريدك الإلكتروني وخطتك ومقدار استخدامك لـ DGOTIX AI ومسح الإيصالات، لتطبيق حدود خطتك. لا نحتفظ بأسئلتك إلى DGOTIX AI ولا بصور إيصالاتك؛ وإذا أبلغت عن إجابة، نحتفظ بها وبملاحظتك لمراجعتها.',
-        ),
-        LegalSection(
-          'أين تُحفظ بياناتك',
-          'على جهازك أولًا، فيعمل التطبيق دون حساب ودون اتصال. وعند تسجيل الدخول تُزامَن نسخة في سحابتنا الآمنة لتجد بياناتك على أجهزتك الأخرى؛ وهي مرتبطة بحسابك ولا يصل إليها غيرك. يمكنك إيقاف المزامنة من الإعدادات وإبقاء بياناتك على هذا الجهاز فقط.',
+          'بياناتك',
+          'تُحفظ بياناتك على جهازك، وتُزامَن مع حسابك إن سجّلت الدخول. لا نبيعها ولا نعرض إعلانات.',
         ),
         LegalSection(
           'DGOTIX AI',
-          'DGOTIX AI اختياري. عندما تطرح سؤالًا يُرسَل السؤال وملخّص لأرقامك (المجاميع حسب الشهر والفئة، والميزانيات والأرصدة والأهداف — مبالغ وتواريخ فقط، دون ملاحظاتك أو أوصافك أو الأسماء التي تختارها) عبر خادمنا إلى مزوّد ذكاء اصطناعي (Google أو OpenAI أو Anthropic) لكتابة الإجابة. لا تُستخدم بياناتك لتدريب نماذج الذكاء الاصطناعي، ولا نحتفظ بسؤالك. الإجابات آلية، فتحقّق من الأرقام المهمة قبل أن تعتمد عليها.',
-        ),
-        LegalSection(
-          'الإيصالات',
-          'يمكن قراءة الإيصالات على جهازك. أما المسح السحابي فيرسل صورة الإيصال إلى مزوّد ذكاء اصطناعي لقراءتها فقط، ولا تُحفظ الصورة.',
+          'يُرسَل سؤالك وملخّص لأرقامك فقط إلى مزوّد ذكاء اصطناعي (Google أو OpenAI أو Anthropic)، ولا يُحفظ شيء ولا يُستخدم للتدريب.',
         ),
         LegalSection(
           'الإدخال الصوتي',
-          'الإدخال الصوتي في ${_app} اختياري. وفي الإدخال الصوتي تحوّل خدمة الكلام في جهازك كلامك إلى نص وفق سياسة الشركة المصنّعة؛ ولا نستلم إلا النص، ولا نحتفظ بأي تسجيل.',
+          'الإدخال الصوتي في ${_app} اختياري. يحوّل جهازك كلامك إلى نص؛ نستلم النص فقط ولا نحتفظ بأي تسجيل لصوتك. ويمكنك سحب إذن الميكروفون من إعدادات جهازك متى شئت.',
         ),
         LegalSection(
           'من يستلم بياناتك',
-          'ما تحتاجه الميزة فقط، وعند استخدامها فقط: مزوّدو الاستضافة السحابية والبريد (الحسابات والمزامنة ورسائل الدخول)؛ وفحص الحماية من الروبوتات عند الدخول؛ ومزوّدو الذكاء الاصطناعي المذكورون أعلاه (DGOTIX AI والمسح السحابي)؛ وWhop أو PayPal إن اشتركت في خطة — فهما يجمعان بيانات الدفع وفق سياستهما، ولا نرى بطاقتك أبدًا. أما الأسعار المباشرة فتُجلب دون أي بيانات شخصية عنك.',
+          'مزوّدو الخدمة الضروريون لعمل التطبيق فقط، وWhop أو PayPal عند الدفع. لا نرى بطاقتك أبدًا.',
         ),
         LegalSection(
           'الأمان',
-          'الاتصالات مشفّرة، وبيانات كل حساب منفصلة فلا يقرؤها إلا صاحبها، ويمكنك قفل التطبيق برمز أو ببصمتك.',
+          'اتصال مشفّر، ويمكنك قفل التطبيق برمز أو ببصمتك.',
         ),
         LegalSection(
-          'ما لا نفعله أبدًا',
-          'لا نبيع بياناتك ولا نؤجّرها، ولا نعرض إعلانات، ولا نتتبّع نشاطك المالي لأغراض التحليل.',
-        ),
-        LegalSection(
-          'مدة الاحتفاظ بالبيانات',
-          'تبقى البيانات على جهازك حتى تحذفها أو تزيل التطبيق. ويُحتفظ بحسابك وبياناتك المُزامَنة ما دام الحساب قائمًا، وتُمحى عند حذفه. ويحتفظ مزوّدو الدفع بسجلات الفواتير التي يفرضها القانون.',
-        ),
-        LegalSection(
-          'حقوقك',
-          'يمكنك في أي وقت عرض بياناتك وتصحيحها وتصديرها من التطبيق، وإيقاف المزامنة، وحذف حسابك. ولأي طلب آخر بشأن بياناتك الشخصية (الاطلاع أو التصحيح أو الحذف أو الاعتراض)، تواصل معنا ${_reachAr} وسنردّ سريعًا.',
-        ),
-        LegalSection(
-          'حذف حسابك',
-          'الإعدادات ← الأمان والخصوصية ← حذف حسابي. يمحو ذلك حسابك وكل ما خُزّن له على خوادمنا، والبيانات على ذلك الجهاز. ألغِ أي خطة مدفوعة أولًا، وصدّر نسخة احتياطية إن كنت قد تحتاج بياناتك لاحقًا: الحذف لا يمكن التراجع عنه.',
+          'الاحتفاظ والحذف',
+          'تبقى بياناتك ما دام حسابك قائمًا. للحذف: الإعدادات ← الأمان والخصوصية ← حذف حسابي.',
         ),
         LegalSection(
           'العمر',
-          '${_app} مخصّص لمن هم في سن 16 عامًا فأكثر. إن اعتقدت أن طفلًا أنشأ حسابًا، تواصل معنا ${_reachAr} وسنحذفه.',
+          'مخصّص لمن هم في سن 16 عامًا فأكثر.',
         ),
         LegalSection(
-          'التغييرات والتواصل',
-          'قد نحدّث هذه السياسة؛ ويُظهر التاريخ أعلاه آخر نسخة. لأي سؤال عن الخصوصية، تواصل معنا ${_reachAr}.',
+          'التواصل',
+          'لأي سؤال أو طلب بخصوص بياناتك، تواصل معنا ${_reachAr}.',
         ),
       ];
 
@@ -583,60 +535,36 @@ abstract final class LegalContent {
   // ---- Privacy (French) ----
   static List<LegalSection> get _privacyFr => <LegalSection>[
         LegalSection(
-          'Présentation',
-          'Cette politique explique, en bref, ce que ${_app} de ${_brand} conserve et les choix dont vous disposez. Vos données financières vous appartiennent : elles sont d\'abord enregistrées sur votre appareil, et nous ne les vendons jamais, n\'affichons aucune publicité et ne vous pistons pas. Quelques fonctions facultatives envoient des données précises uniquement lorsque vous les utilisez, comme décrit ci-dessous.',
-        ),
-        LegalSection(
-          'Ce que nous collectons',
-          'Ce que vous saisissez : revenus, dépenses, budgets, objectifs, dettes, portefeuilles, catégories et préférences. Avec un compte, aussi votre adresse e-mail, votre abonnement et votre utilisation de DGOTIX AI et de la lecture de tickets, pour appliquer les limites de votre formule. Nous ne conservons ni vos questions à DGOTIX AI ni les images de vos tickets ; si vous signalez une réponse, nous la gardons avec votre note pour l\'examiner.',
-        ),
-        LegalSection(
-          'Où sont vos données',
-          'D\'abord sur votre appareil : l\'application fonctionne sans compte ni connexion. Si vous vous connectez, une copie est synchronisée dans notre cloud sécurisé pour retrouver vos données sur vos autres appareils ; elle est liée à votre compte et vous seul y avez accès. Vous pouvez désactiver la synchronisation dans les Paramètres et garder vos données sur cet appareil seulement.',
+          'Vos données',
+          'Vos données sont enregistrées sur votre appareil, et synchronisées avec votre compte si vous vous connectez. Nous ne les vendons jamais et n\'affichons aucune publicité.',
         ),
         LegalSection(
           'DGOTIX AI',
-          'DGOTIX AI est facultatif. Quand vous posez une question, la question et un résumé de vos chiffres (totaux par mois et par catégorie, budgets, soldes et objectifs — montants et dates seulement, jamais vos notes, descriptions ou les noms que vous choisissez) passent par notre serveur vers un fournisseur d\'IA (Google, OpenAI ou Anthropic) pour rédiger la réponse. Vos données ne servent pas à entraîner des modèles d\'IA et nous ne gardons pas votre question. Les réponses sont automatiques : vérifiez les chiffres importants avant d\'agir.',
-        ),
-        LegalSection(
-          'Tickets',
-          'Les tickets peuvent être lus sur votre appareil. La lecture dans le cloud envoie l\'image du ticket à un fournisseur d\'IA uniquement pour la lire ; l\'image n\'est pas conservée.',
+          'Seuls votre question et un résumé de vos chiffres sont envoyés à un fournisseur d\'IA (Google, OpenAI ou Anthropic). Rien n\'est conservé ni utilisé pour l\'entraînement.',
         ),
         LegalSection(
           'Saisie vocale',
-          'La saisie vocale dans ${_app} est facultative. Avec la saisie vocale, le service vocal de votre appareil transforme vos paroles en texte selon la politique de son fabricant ; nous ne recevons que le texte et ne gardons aucun enregistrement.',
+          'La saisie vocale dans ${_app} est facultative. Votre appareil transforme votre voix en texte ; nous ne recevons que le texte et ne gardons aucun enregistrement.',
         ),
         LegalSection(
           'Qui reçoit vos données',
-          'Seulement ce dont une fonction a besoin, et seulement quand vous l\'utilisez : nos prestataires d\'hébergement cloud et d\'e-mail (comptes, synchronisation, e-mails de connexion) ; une vérification anti-robots à la connexion ; les fournisseurs d\'IA ci-dessus (DGOTIX AI et lecture de tickets dans le cloud) ; et Whop ou PayPal si vous achetez une formule — ils collectent vos données de paiement selon leurs propres politiques, et nous ne voyons jamais votre carte. Les cours en direct sont récupérés sans aucune donnée personnelle.',
+          'Seulement les prestataires nécessaires au fonctionnement de l\'application, et Whop ou PayPal lors d\'un paiement. Nous ne voyons jamais votre carte.',
         ),
         LegalSection(
           'Sécurité',
-          'Les connexions sont chiffrées, les données de chaque compte sont séparées pour que seul leur titulaire puisse les lire, et vous pouvez verrouiller l\'application avec un code ou votre empreinte.',
+          'Connexions chiffrées, et vous pouvez verrouiller l\'application avec un code ou votre empreinte.',
         ),
         LegalSection(
-          'Ce que nous ne faisons jamais',
-          'Nous ne vendons ni ne louons vos données, n\'affichons pas de publicité et ne suivons pas votre activité financière à des fins d\'analyse.',
-        ),
-        LegalSection(
-          'Durée de conservation',
-          'Les données de votre appareil y restent jusqu\'à ce que vous les supprimiez ou désinstalliez l\'application. Votre compte et vos données synchronisées sont conservés tant que le compte existe, puis effacés à sa suppression. Les prestataires de paiement conservent les factures exigées par la loi.',
-        ),
-        LegalSection(
-          'Vos droits',
-          'Vous pouvez à tout moment consulter, corriger et exporter vos données dans l\'application, désactiver la synchronisation et supprimer votre compte. Pour toute autre demande sur vos données personnelles (accès, rectification, effacement ou opposition), contactez-nous ${_reachFr} ; nous répondons rapidement.',
-        ),
-        LegalSection(
-          'Supprimer votre compte',
-          'Paramètres → Sécurité et confidentialité → Supprimer mon compte. Cela efface votre compte, tout ce qui est stocké pour lui sur nos serveurs et les données de cet appareil. Résiliez d\'abord toute formule payante et exportez une sauvegarde si vous pourriez vouloir vos données plus tard : la suppression est définitive.',
+          'Conservation et suppression',
+          'Vos données sont conservées tant que votre compte existe. Pour le supprimer : Paramètres → Sécurité et confidentialité → Supprimer mon compte.',
         ),
         LegalSection(
           'Âge',
-          '${_app} s\'adresse aux personnes de 16 ans et plus. Si vous pensez qu\'un enfant a créé un compte, contactez-nous ${_reachFr} et nous le supprimerons.',
+          'Réservé aux personnes de 16 ans et plus.',
         ),
         LegalSection(
-          'Modifications et contact',
-          'Nous pouvons mettre à jour cette politique ; la date ci-dessus indique la dernière version. Pour toute question sur la confidentialité, contactez-nous ${_reachFr}.',
+          'Contact',
+          'Pour toute question ou demande sur vos données, contactez-nous ${_reachFr}.',
         ),
       ];
 
@@ -774,60 +702,36 @@ abstract final class LegalContent {
   // ---- Privacy (Indonesian) ----
   static List<LegalSection> get _privacyId => <LegalSection>[
         LegalSection(
-          'Ringkasan',
-          'Kebijakan ini menjelaskan secara singkat apa yang disimpan ${_app} dari ${_brand} dan pilihan yang Anda miliki. Data keuangan Anda milik Anda: disimpan di perangkat Anda terlebih dulu, dan kami tidak pernah menjualnya, menampilkan iklan, atau melacak Anda. Beberapa fitur opsional mengirim data tertentu hanya saat Anda memakainya, seperti dijelaskan di bawah.',
-        ),
-        LegalSection(
-          'Apa yang kami kumpulkan',
-          'Yang Anda masukkan: pemasukan, pengeluaran, anggaran, tujuan, utang, dompet, kategori, dan preferensi Anda. Dengan akun, juga email Anda, paket Anda, dan seberapa banyak Anda memakai DGOTIX AI dan pemindaian struk, agar batas paket berlaku. Kami tidak menyimpan pertanyaan Anda ke DGOTIX AI atau gambar struk; jika Anda melaporkan jawaban, kami menyimpannya bersama catatan Anda untuk ditinjau.',
-        ),
-        LegalSection(
-          'Di mana data Anda',
-          'Di perangkat Anda terlebih dulu, sehingga aplikasi bekerja tanpa akun atau koneksi. Jika Anda masuk, salinan disinkronkan ke cloud kami yang aman agar data ada di perangkat Anda yang lain; salinan itu terkait akun Anda dan hanya Anda yang dapat mengaksesnya. Anda dapat mematikan sinkronisasi di Pengaturan dan menyimpan data hanya di perangkat ini.',
+          'Data Anda',
+          'Data Anda disimpan di perangkat, dan disinkronkan ke akun jika Anda masuk. Kami tidak pernah menjualnya atau menampilkan iklan.',
         ),
         LegalSection(
           'DGOTIX AI',
-          'DGOTIX AI bersifat opsional. Saat Anda bertanya, pertanyaan dan ringkasan angka Anda (total per bulan dan kategori, anggaran, saldo, dan tujuan — hanya jumlah dan tanggal, tidak pernah catatan, deskripsi, atau nama yang Anda pilih) dikirim melalui server kami ke penyedia AI (Google, OpenAI, atau Anthropic) untuk menulis jawaban. Data Anda tidak dipakai untuk melatih model AI dan kami tidak menyimpan pertanyaan Anda. Jawaban bersifat otomatis: periksa angka penting sebelum bertindak.',
-        ),
-        LegalSection(
-          'Struk',
-          'Struk dapat dibaca di perangkat Anda. Pemindaian cloud mengirim gambar struk ke penyedia AI hanya untuk membacanya; gambar tidak disimpan.',
+          'Hanya pertanyaan dan ringkasan angka Anda yang dikirim ke penyedia AI (Google, OpenAI, atau Anthropic). Tidak ada yang disimpan atau dipakai untuk pelatihan.',
         ),
         LegalSection(
           'Input suara',
-          'Input suara di ${_app} bersifat opsional. Dengan input suara, layanan suara perangkat Anda mengubah ucapan menjadi teks sesuai kebijakan pembuatnya; kami hanya menerima teksnya dan tidak menyimpan rekaman.',
+          'Input suara di ${_app} bersifat opsional. Perangkat Anda mengubah suara menjadi teks; kami hanya menerima teksnya dan tidak menyimpan rekaman.',
         ),
         LegalSection(
           'Siapa yang menerima data Anda',
-          'Hanya yang dibutuhkan fitur, dan hanya saat Anda memakainya: penyedia hosting cloud dan email kami (akun, sinkronisasi, dan email masuk); pemeriksaan anti-bot saat masuk; penyedia AI di atas (DGOTIX AI dan pemindaian cloud); serta Whop atau PayPal jika Anda membeli paket — mereka mengumpulkan data pembayaran sesuai kebijakan mereka, dan kami tidak pernah melihat kartu Anda. Kurs langsung diambil tanpa data pribadi Anda.',
+          'Hanya penyedia layanan yang dibutuhkan aplikasi, serta Whop atau PayPal saat Anda membayar. Kami tidak pernah melihat kartu Anda.',
         ),
         LegalSection(
           'Keamanan',
-          'Koneksi dienkripsi, data setiap akun dipisahkan agar hanya pemiliknya yang dapat membacanya, dan Anda dapat mengunci aplikasi dengan PIN atau sidik jari.',
+          'Koneksi terenkripsi, dan Anda dapat mengunci aplikasi dengan PIN atau sidik jari.',
         ),
         LegalSection(
-          'Yang tidak pernah kami lakukan',
-          'Kami tidak menjual atau menyewakan data Anda, tidak menampilkan iklan, dan tidak melacak aktivitas keuangan Anda untuk analitik.',
-        ),
-        LegalSection(
-          'Berapa lama data disimpan',
-          'Data di perangkat tetap ada sampai Anda menghapusnya atau menghapus aplikasi. Akun dan data tersinkron disimpan selama akun ada dan dihapus saat Anda menghapusnya. Penyedia pembayaran menyimpan catatan tagihan yang diwajibkan hukum.',
-        ),
-        LegalSection(
-          'Hak Anda',
-          'Anda dapat melihat, memperbaiki, dan mengekspor data di aplikasi kapan saja, mematikan sinkronisasi, dan menghapus akun. Untuk permintaan lain tentang data pribadi Anda (akses, perbaikan, penghapusan, atau keberatan), hubungi kami ${_reachId}; kami menjawab dengan cepat.',
-        ),
-        LegalSection(
-          'Menghapus akun',
-          'Pengaturan → Keamanan dan privasi → Hapus akun saya. Ini menghapus akun Anda, semua yang tersimpan untuknya di server kami, dan data di perangkat itu. Batalkan dulu paket berbayar dan ekspor cadangan jika mungkin butuh data nanti: penghapusan tidak dapat dibatalkan.',
+          'Penyimpanan dan penghapusan',
+          'Data Anda disimpan selama akun ada. Untuk menghapusnya: Pengaturan → Keamanan dan privasi → Hapus akun saya.',
         ),
         LegalSection(
           'Usia',
-          '${_app} ditujukan untuk usia 16 tahun ke atas. Jika Anda yakin seorang anak membuat akun, hubungi kami ${_reachId} dan kami akan menghapusnya.',
+          'Untuk usia 16 tahun ke atas.',
         ),
         LegalSection(
-          'Perubahan dan kontak',
-          'Kami dapat memperbarui kebijakan ini; tanggal di atas menunjukkan versi terbaru. Untuk pertanyaan privasi, hubungi kami ${_reachId}.',
+          'Kontak',
+          'Untuk pertanyaan atau permintaan tentang data Anda, hubungi kami ${_reachId}.',
         ),
       ];
 
@@ -955,60 +859,36 @@ abstract final class LegalContent {
   // ---- Privacy (Spanish) ----
   static List<LegalSection> get _privacyEs => <LegalSection>[
         LegalSection(
-          'Resumen',
-          'Esta política explica, en breve, qué guarda ${_app} de ${_brand} y qué opciones tienes. Tus datos financieros son tuyos: se guardan primero en tu dispositivo, y nunca los vendemos, no mostramos anuncios ni te rastreamos. Algunas funciones opcionales envían datos concretos solo cuando las usas, como se describe abajo.',
-        ),
-        LegalSection(
-          'Qué recopilamos',
-          'Lo que introduces: ingresos, gastos, presupuestos, metas, deudas, carteras, categorías y tus preferencias. Con una cuenta, también tu correo, tu plan y cuánto has usado DGOTIX AI y el escaneo de recibos, para aplicar los límites de tu plan. No guardamos tus preguntas a DGOTIX AI ni las imágenes de tus recibos; si reportas una respuesta, la guardamos con tu nota para revisarla.',
-        ),
-        LegalSection(
-          'Dónde se guardan tus datos',
-          'Primero en tu dispositivo, así la app funciona sin cuenta ni conexión. Si inicias sesión, una copia se sincroniza en nuestra nube segura para que veas tus datos en tus otros dispositivos; está vinculada a tu cuenta y solo tú puedes acceder. Puedes desactivar la sincronización en Ajustes y mantener tus datos solo en este dispositivo.',
+          'Tus datos',
+          'Tus datos se guardan en tu dispositivo y se sincronizan con tu cuenta si inicias sesión. Nunca los vendemos ni mostramos anuncios.',
         ),
         LegalSection(
           'DGOTIX AI',
-          'DGOTIX AI es opcional. Al hacer una pregunta, la pregunta y un resumen de tus cifras (totales por mes y categoría, presupuestos, saldos y metas — solo importes y fechas, nunca tus notas, descripciones ni los nombres que eliges) pasan por nuestro servidor a un proveedor de IA (Google, OpenAI o Anthropic) para redactar la respuesta. Tus datos no se usan para entrenar modelos de IA y no guardamos tu pregunta. Las respuestas son automáticas: revisa las cifras importantes antes de actuar.',
-        ),
-        LegalSection(
-          'Recibos',
-          'Los recibos pueden leerse en tu dispositivo. El escaneo en la nube envía la imagen del recibo a un proveedor de IA solo para leerla; la imagen no se guarda.',
+          'Solo tu pregunta y un resumen de tus cifras van a un proveedor de IA (Google, OpenAI o Anthropic). No se guarda nada ni se usa para entrenar.',
         ),
         LegalSection(
           'Entrada por voz',
-          'La entrada por voz en ${_app} es opcional. Con la entrada por voz, el servicio de voz de tu dispositivo convierte tus palabras en texto según la política de su fabricante; solo recibimos el texto y no guardamos ninguna grabación.',
+          'La entrada por voz en ${_app} es opcional. Tu dispositivo convierte tu voz en texto; solo recibimos el texto y no guardamos ninguna grabación.',
         ),
         LegalSection(
           'Quién recibe tus datos',
-          'Solo lo que una función necesita, y solo cuando la usas: nuestros proveedores de alojamiento en la nube y de correo (cuentas, sincronización y correos de acceso); una comprobación antibots al iniciar sesión; los proveedores de IA anteriores (DGOTIX AI y escaneo en la nube); y Whop o PayPal si compras un plan — recogen tus datos de pago según sus propias políticas, y nunca vemos tu tarjeta. Las cotizaciones en vivo se obtienen sin ningún dato personal tuyo.',
+          'Solo los proveedores que la app necesita para funcionar, y Whop o PayPal al pagar. Nunca vemos tu tarjeta.',
         ),
         LegalSection(
           'Seguridad',
-          'Las conexiones están cifradas, los datos de cada cuenta están separados para que solo su titular pueda leerlos, y puedes bloquear la app con un PIN o tu huella.',
+          'Conexiones cifradas, y puedes bloquear la app con un PIN o tu huella.',
         ),
         LegalSection(
-          'Lo que nunca hacemos',
-          'No vendemos ni alquilamos tus datos, no mostramos publicidad ni seguimos tu actividad financiera para análisis.',
-        ),
-        LegalSection(
-          'Cuánto tiempo guardamos los datos',
-          'Los datos de tu dispositivo permanecen hasta que los borres o desinstales la app. Tu cuenta y tus datos sincronizados se guardan mientras exista la cuenta y se borran al eliminarla. Los proveedores de pago conservan los registros de facturación que exige la ley.',
-        ),
-        LegalSection(
-          'Tus derechos',
-          'Puedes ver, corregir y exportar tus datos en la app en cualquier momento, desactivar la sincronización y eliminar tu cuenta. Para cualquier otra solicitud sobre tus datos personales (acceso, rectificación, supresión u oposición), contáctanos ${_reachEs}; respondemos pronto.',
-        ),
-        LegalSection(
-          'Eliminar tu cuenta',
-          'Ajustes → Seguridad y privacidad → Eliminar mi cuenta. Esto borra tu cuenta y todo lo guardado para ella en nuestros servidores, y los datos de ese dispositivo. Cancela antes cualquier plan de pago y exporta una copia si puedes necesitar tus datos: la eliminación no se puede deshacer.',
+          'Conservación y eliminación',
+          'Tus datos se guardan mientras exista tu cuenta. Para eliminarla: Ajustes → Seguridad y privacidad → Eliminar mi cuenta.',
         ),
         LegalSection(
           'Edad',
-          '${_app} es para personas de 16 años o más. Si crees que un menor ha creado una cuenta, contáctanos ${_reachEs} y la eliminaremos.',
+          'Para personas de 16 años o más.',
         ),
         LegalSection(
-          'Cambios y contacto',
-          'Podemos actualizar esta política; la fecha de arriba indica la última versión. Para cualquier duda sobre privacidad, contáctanos ${_reachEs}.',
+          'Contacto',
+          'Para cualquier duda o solicitud sobre tus datos, contáctanos ${_reachEs}.',
         ),
       ];
 
@@ -1136,60 +1016,36 @@ abstract final class LegalContent {
   // ---- Privacy (Turkish) ----
   static List<LegalSection> get _privacyTr => <LegalSection>[
         LegalSection(
-          'Genel bakış',
-          'Bu politika, ${_brand} tarafından sunulan ${_app} uygulamasının neyi sakladığını ve seçeneklerinizi kısaca açıklar. Finansal verileriniz sizindir: önce cihazınıza kaydedilir; onları asla satmayız, reklam göstermeyiz ve sizi izlemeyiz. Bazı isteğe bağlı özellikler, aşağıda açıklandığı gibi, yalnızca kullandığınızda belirli verileri gönderir.',
-        ),
-        LegalSection(
-          'Ne topluyoruz',
-          'Girdikleriniz: gelirler, giderler, bütçeler, hedefler, borçlar, cüzdanlar, kategoriler ve tercihleriniz. Hesapla ayrıca e-posta adresiniz, planınız ve DGOTIX AI ile fiş taramayı ne kadar kullandığınız, planınızın sınırları uygulansın diye. DGOTIX AI\'a sorularınızı ve fiş görsellerinizi saklamayız; bir yanıtı bildirirseniz, incelemek için onu notunuzla birlikte saklarız.',
-        ),
-        LegalSection(
-          'Verileriniz nerede',
-          'Önce cihazınızda; böylece uygulama hesap ve bağlantı olmadan çalışır. Giriş yaparsanız bir kopya güvenli bulutumuzla eşitlenir ve verilerinizi diğer cihazlarınızda bulursunuz; hesabınıza bağlıdır ve yalnızca siz erişebilirsiniz. Eşitlemeyi Ayarlar\'dan kapatıp verilerinizi yalnızca bu cihazda tutabilirsiniz.',
+          'Verileriniz',
+          'Verileriniz cihazınızda saklanır, giriş yaparsanız hesabınızla eşitlenir. Onları asla satmayız ve reklam göstermeyiz.',
         ),
         LegalSection(
           'DGOTIX AI',
-          'DGOTIX AI isteğe bağlıdır. Bir soru sorduğunuzda soru ve rakamlarınızın bir özeti (ay ve kategoriye göre toplamlar, bütçeler, bakiyeler ve hedefler — yalnızca tutarlar ve tarihler; notlarınız, açıklamalarınız veya verdiğiniz adlar asla) yanıtı yazması için sunucumuz üzerinden bir yapay zekâ sağlayıcısına (Google, OpenAI veya Anthropic) gönderilir. Verileriniz yapay zekâ modellerini eğitmek için kullanılmaz ve sorunuzu saklamayız. Yanıtlar otomatiktir: önemli rakamları harekete geçmeden kontrol edin.',
-        ),
-        LegalSection(
-          'Fişler',
-          'Fişler cihazınızda okunabilir. Bulutta tarama, fiş görselini yalnızca okumak için bir yapay zekâ sağlayıcısına gönderir; görsel saklanmaz.',
+          'Yalnızca sorunuz ve rakamlarınızın bir özeti bir yapay zekâ sağlayıcısına (Google, OpenAI veya Anthropic) gider. Hiçbir şey saklanmaz veya eğitimde kullanılmaz.',
         ),
         LegalSection(
           'Sesle giriş',
-          '${_app} içinde sesle giriş isteğe bağlıdır. Sesle girişte cihazınızın ses hizmeti, üreticisinin politikasına göre sözlerinizi metne çevirir; biz yalnızca metni alırız ve kayıt saklamayız.',
+          '${_app} içinde sesle giriş isteğe bağlıdır. Cihazınız sesinizi metne çevirir; biz yalnızca metni alırız ve hiçbir kayıt saklamayız.',
         ),
         LegalSection(
           'Verilerinizi kimler alır',
-          'Yalnızca bir özelliğin ihtiyacı olanı ve yalnızca kullandığınızda: bulut barındırma ve e-posta sağlayıcılarımız (hesaplar, eşitleme ve giriş e-postaları); girişte bot koruma kontrolü; yukarıdaki yapay zekâ sağlayıcıları (DGOTIX AI ve bulutta fiş tarama); ve plan satın alırsanız Whop veya PayPal — ödeme bilgilerinizi kendi politikalarına göre toplarlar, kartınızı asla görmeyiz. Canlı kurlar hiçbir kişisel veriniz olmadan alınır.',
+          'Yalnızca uygulamanın çalışması için gereken hizmet sağlayıcılar ve ödeme yaptığınızda Whop veya PayPal. Kartınızı asla görmeyiz.',
         ),
         LegalSection(
           'Güvenlik',
-          'Bağlantılar şifrelidir, her hesabın verileri ayrı tutulur ve yalnızca sahibi okuyabilir; uygulamayı PIN veya parmak izinizle kilitleyebilirsiniz.',
+          'Şifreli bağlantılar; uygulamayı PIN veya parmak izinizle kilitleyebilirsiniz.',
         ),
         LegalSection(
-          'Asla yapmadıklarımız',
-          'Verilerinizi satmayız veya kiralamayız, reklam göstermeyiz ve finansal etkinliğinizi analiz için izlemeyiz.',
-        ),
-        LegalSection(
-          'Verileri ne kadar saklarız',
-          'Cihazınızdaki veriler, siz silene veya uygulamayı kaldırana kadar kalır. Hesabınız ve eşitlenmiş verileriniz hesap var olduğu sürece saklanır ve hesabı sildiğinizde silinir. Ödeme sağlayıcıları yasanın gerektirdiği fatura kayıtlarını tutar.',
-        ),
-        LegalSection(
-          'Haklarınız',
-          'Verilerinizi uygulamada istediğiniz zaman görebilir, düzeltebilir ve dışa aktarabilir, eşitlemeyi kapatabilir ve hesabınızı silebilirsiniz. Kişisel verilerinizle ilgili başka her talep (erişim, düzeltme, silme veya itiraz) için bize ${_reachTr} ulaşın; hızla yanıt veririz.',
-        ),
-        LegalSection(
-          'Hesabınızı silmek',
-          'Ayarlar → Güvenlik ve gizlilik → Hesabımı sil. Bu işlem hesabınızı, onun için sunucularımızda saklanan her şeyi ve o cihazdaki verileri siler. Önce ücretli planınızı iptal edin ve verilerinize daha sonra ihtiyaç duyabilirseniz bir yedek alın: silme geri alınamaz.',
+          'Saklama ve silme',
+          'Verileriniz hesabınız var olduğu sürece saklanır. Silmek için: Ayarlar → Güvenlik ve gizlilik → Hesabımı sil.',
         ),
         LegalSection(
           'Yaş',
-          '${_app} 16 yaş ve üzeri içindir. Bir çocuğun hesap oluşturduğunu düşünüyorsanız bize ${_reachTr} ulaşın, hesabı sileriz.',
+          '16 yaş ve üzeri içindir.',
         ),
         LegalSection(
-          'Değişiklikler ve iletişim',
-          'Bu politikayı güncelleyebiliriz; yukarıdaki tarih en son sürümü gösterir. Gizlilikle ilgili her soru için bize ${_reachTr} ulaşın.',
+          'İletişim',
+          'Verilerinizle ilgili her soru veya talep için bize ${_reachTr} ulaşın.',
         ),
       ];
 
@@ -1314,60 +1170,36 @@ abstract final class LegalContent {
   // ---- Privacy (Malay) ----
   static List<LegalSection> get _privacyMs => <LegalSection>[
         LegalSection(
-          'Gambaran keseluruhan',
-          'Dasar ini menerangkan secara ringkas apa yang disimpan ${_app} daripada ${_brand} dan pilihan yang anda ada. Data kewangan anda milik anda: disimpan dahulu pada peranti anda, dan kami tidak pernah menjualnya, memaparkan iklan atau menjejak anda. Beberapa ciri pilihan menghantar data tertentu hanya apabila anda menggunakannya, seperti diterangkan di bawah.',
-        ),
-        LegalSection(
-          'Apa yang kami kumpul',
-          'Apa yang anda masukkan: pendapatan, perbelanjaan, bajet, matlamat, hutang, dompet, kategori dan pilihan anda. Dengan akaun, juga e-mel anda, pelan anda dan berapa banyak anda menggunakan DGOTIX AI dan imbasan resit, supaya had pelan dikenakan. Kami tidak menyimpan soalan anda kepada DGOTIX AI atau imej resit; jika anda melaporkan jawapan, kami menyimpannya bersama nota anda untuk disemak.',
-        ),
-        LegalSection(
-          'Di mana data anda',
-          'Dahulu pada peranti anda, jadi aplikasi berfungsi tanpa akaun atau sambungan. Jika anda log masuk, salinan disegerakkan ke awan kami yang selamat supaya data ada pada peranti anda yang lain; ia dipautkan kepada akaun anda dan hanya anda boleh mengaksesnya. Anda boleh mematikan penyegerakan di Tetapan dan menyimpan data pada peranti ini sahaja.',
+          'Data anda',
+          'Data anda disimpan pada peranti dan disegerakkan dengan akaun jika anda log masuk. Kami tidak pernah menjualnya atau memaparkan iklan.',
         ),
         LegalSection(
           'DGOTIX AI',
-          'DGOTIX AI adalah pilihan. Apabila anda bertanya, soalan dan ringkasan angka anda (jumlah mengikut bulan dan kategori, bajet, baki dan matlamat — hanya amaun dan tarikh, tidak pernah nota, keterangan atau nama yang anda pilih) dihantar melalui pelayan kami kepada penyedia AI (Google, OpenAI atau Anthropic) untuk menulis jawapan. Data anda tidak digunakan untuk melatih model AI dan kami tidak menyimpan soalan anda. Jawapan adalah automatik: semak angka penting sebelum bertindak.',
-        ),
-        LegalSection(
-          'Resit',
-          'Resit boleh dibaca pada peranti anda. Imbasan awan menghantar imej resit kepada penyedia AI hanya untuk membacanya; imej tidak disimpan.',
+          'Hanya soalan dan ringkasan angka anda dihantar kepada penyedia AI (Google, OpenAI atau Anthropic). Tiada apa disimpan atau digunakan untuk latihan.',
         ),
         LegalSection(
           'Input suara',
-          'Input suara dalam ${_app} adalah pilihan. Dengan input suara, perkhidmatan suara peranti anda menukar kata-kata kepada teks mengikut dasar pembuatnya; kami hanya menerima teks dan tidak menyimpan rakaman.',
+          'Input suara dalam ${_app} adalah pilihan. Peranti anda menukar suara kepada teks; kami hanya menerima teks dan tidak menyimpan rakaman.',
         ),
         LegalSection(
           'Siapa yang menerima data anda',
-          'Hanya apa yang diperlukan sesuatu ciri, dan hanya apabila anda menggunakannya: penyedia pengehosan awan dan e-mel kami (akaun, penyegerakan dan e-mel log masuk); semakan anti-bot semasa log masuk; penyedia AI di atas (DGOTIX AI dan imbasan awan); dan Whop atau PayPal jika anda membeli pelan — mereka mengumpul butiran pembayaran mengikut dasar mereka, dan kami tidak pernah melihat kad anda. Kadar langsung diambil tanpa sebarang data peribadi anda.',
+          'Hanya penyedia perkhidmatan yang diperlukan aplikasi, serta Whop atau PayPal semasa membayar. Kami tidak pernah melihat kad anda.',
         ),
         LegalSection(
           'Keselamatan',
-          'Sambungan disulitkan, data setiap akaun diasingkan supaya hanya pemiliknya boleh membacanya, dan anda boleh mengunci aplikasi dengan PIN atau cap jari.',
+          'Sambungan disulitkan, dan anda boleh mengunci aplikasi dengan PIN atau cap jari.',
         ),
         LegalSection(
-          'Apa yang kami tidak pernah lakukan',
-          'Kami tidak menjual atau menyewakan data anda, tidak memaparkan iklan dan tidak menjejak aktiviti kewangan anda untuk analitik.',
-        ),
-        LegalSection(
-          'Berapa lama data disimpan',
-          'Data pada peranti kekal sehingga anda memadamnya atau membuang aplikasi. Akaun dan data disegerakkan disimpan selagi akaun wujud dan dipadam apabila anda memadamnya. Penyedia pembayaran menyimpan rekod bil yang diwajibkan undang-undang.',
-        ),
-        LegalSection(
-          'Hak anda',
-          'Anda boleh melihat, membetulkan dan mengeksport data dalam aplikasi pada bila-bila masa, mematikan penyegerakan dan memadam akaun. Untuk sebarang permintaan lain tentang data peribadi anda (akses, pembetulan, pemadaman atau bantahan), hubungi kami ${_reachMs}; kami menjawab dengan segera.',
-        ),
-        LegalSection(
-          'Memadam akaun',
-          'Tetapan → Keselamatan dan privasi → Padam akaun saya. Ini memadam akaun anda, semua yang disimpan untuknya di pelayan kami dan data pada peranti itu. Batalkan dahulu pelan berbayar dan eksport sandaran jika anda mungkin perlukan data kemudian: pemadaman tidak boleh dibuat asal.',
+          'Penyimpanan dan pemadaman',
+          'Data anda disimpan selagi akaun wujud. Untuk memadamnya: Tetapan → Keselamatan dan privasi → Padam akaun saya.',
         ),
         LegalSection(
           'Umur',
-          '${_app} untuk mereka berumur 16 tahun ke atas. Jika anda percaya seorang kanak-kanak telah mencipta akaun, hubungi kami ${_reachMs} dan kami akan memadamnya.',
+          'Untuk mereka berumur 16 tahun ke atas.',
         ),
         LegalSection(
-          'Perubahan dan hubungan',
-          'Kami mungkin mengemas kini dasar ini; tarikh di atas menunjukkan versi terkini. Untuk soalan privasi, hubungi kami ${_reachMs}.',
+          'Hubungi',
+          'Untuk sebarang soalan atau permintaan tentang data anda, hubungi kami ${_reachMs}.',
         ),
       ];
 
@@ -1497,60 +1329,36 @@ abstract final class LegalContent {
   // ---- Privacy (Urdu) ----
   static List<LegalSection> get _privacyUr => <LegalSection>[
         LegalSection(
-          'جائزہ',
-          'یہ پالیسی مختصراً بتاتی ہے کہ ${_brand} کی ${_app} کیا محفوظ رکھتی ہے اور آپ کے پاس کیا اختیارات ہیں۔ آپ کا مالی ڈیٹا آپ کا ہے: یہ پہلے آپ کے آلے پر محفوظ ہوتا ہے، اور ہم اسے کبھی نہیں بیچتے، اشتہار نہیں دکھاتے اور آپ کو ٹریک نہیں کرتے۔ کچھ اختیاری خصوصیات صرف استعمال کرنے پر مخصوص ڈیٹا بھیجتی ہیں، جیسا کہ نیچے بیان ہے۔',
-        ),
-        LegalSection(
-          'ہم کیا جمع کرتے ہیں',
-          'جو آپ درج کرتے ہیں: آمدنی، اخراجات، بجٹ، اہداف، قرض، بٹوے، زمرے اور آپ کی ترجیحات۔ اکاؤنٹ کے ساتھ آپ کا ای میل، آپ کا پلان اور DGOTIX AI و رسید اسکیننگ کا استعمال بھی، تاکہ پلان کی حدیں لاگو ہوں۔ ہم DGOTIX AI سے آپ کے سوالات اور رسیدوں کی تصاویر نہیں رکھتے؛ اگر آپ کسی جواب کی شکایت کریں تو جائزے کے لیے اسے آپ کے نوٹ کے ساتھ رکھتے ہیں۔',
-        ),
-        LegalSection(
-          'آپ کا ڈیٹا کہاں ہے',
-          'پہلے آپ کے آلے پر، اس لیے ایپ اکاؤنٹ اور کنکشن کے بغیر کام کرتی ہے۔ سائن ان کرنے پر ایک نقل ہمارے محفوظ کلاؤڈ میں ہم آہنگ ہوتی ہے تاکہ ڈیٹا دوسرے آلات پر ملے؛ یہ آپ کے اکاؤنٹ سے منسلک ہے اور صرف آپ اس تک پہنچ سکتے ہیں۔ آپ ترتیبات میں ہم آہنگی بند کر کے ڈیٹا صرف اسی آلے پر رکھ سکتے ہیں۔',
+          'آپ کا ڈیٹا',
+          'آپ کا ڈیٹا آپ کے آلے پر محفوظ ہوتا ہے، اور سائن ان کرنے پر آپ کے اکاؤنٹ سے ہم آہنگ ہوتا ہے۔ ہم اسے کبھی نہیں بیچتے اور اشتہار نہیں دکھاتے۔',
         ),
         LegalSection(
           'DGOTIX AI',
-          'DGOTIX AI اختیاری ہے۔ سوال پوچھنے پر سوال اور آپ کے اعداد کا خلاصہ (ماہ اور زمرے کے لحاظ سے مجموعے، بجٹ، بیلنس اور اہداف — صرف رقمیں اور تاریخیں، کبھی آپ کے نوٹس، تفصیلات یا رکھے گئے نام نہیں) ہمارے سرور کے ذریعے ایک AI فراہم کنندہ (Google، OpenAI یا Anthropic) کو جواب لکھنے کے لیے بھیجا جاتا ہے۔ آپ کا ڈیٹا AI ماڈلز کی تربیت میں استعمال نہیں ہوتا اور ہم آپ کا سوال نہیں رکھتے۔ جوابات خودکار ہیں: عمل سے پہلے اہم اعداد جانچ لیں۔',
-        ),
-        LegalSection(
-          'رسیدیں',
-          'رسیدیں آپ کے آلے پر پڑھی جا سکتی ہیں۔ کلاؤڈ اسکیننگ رسید کی تصویر صرف پڑھنے کے لیے AI فراہم کنندہ کو بھیجتی ہے؛ تصویر محفوظ نہیں ہوتی۔',
+          'صرف آپ کا سوال اور اعداد کا خلاصہ ایک AI فراہم کنندہ (Google، OpenAI یا Anthropic) کو جاتا ہے۔ کچھ محفوظ نہیں ہوتا اور نہ تربیت میں استعمال ہوتا ہے۔',
         ),
         LegalSection(
           'آواز سے اندراج',
-          '${_app} میں آواز سے اندراج اختیاری ہے۔ آواز سے اندراج میں آپ کے آلے کی آواز کی سروس، اپنے بنانے والے کی پالیسی کے مطابق، آپ کے الفاظ کو متن میں بدلتی ہے؛ ہمیں صرف متن ملتا ہے اور کوئی ریکارڈنگ نہیں رکھی جاتی۔',
+          '${_app} میں آواز سے اندراج اختیاری ہے۔ آپ کا آلہ آواز کو متن میں بدلتا ہے؛ ہمیں صرف متن ملتا ہے اور کوئی ریکارڈنگ نہیں رکھی جاتی۔',
         ),
         LegalSection(
           'آپ کا ڈیٹا کسے ملتا ہے',
-          'صرف وہ جو کسی خصوصیت کو درکار ہو، اور صرف استعمال کے وقت: ہمارے کلاؤڈ ہوسٹنگ اور ای میل فراہم کنندگان (اکاؤنٹس، ہم آہنگی اور سائن ان ای میلز)؛ سائن ان پر بوٹ سے حفاظت کی جانچ؛ اوپر بیان کردہ AI فراہم کنندگان (DGOTIX AI اور کلاؤڈ اسکیننگ)؛ اور پلان خریدنے پر Whop یا PayPal — وہ ادائیگی کی تفصیلات اپنی پالیسیوں کے تحت جمع کرتے ہیں، ہم آپ کا کارڈ کبھی نہیں دیکھتے۔ براہ راست شرحیں آپ کے کسی ذاتی ڈیٹا کے بغیر حاصل ہوتی ہیں۔',
+          'صرف وہ خدمت فراہم کنندگان جن کی ایپ کو ضرورت ہے، اور ادائیگی پر Whop یا PayPal۔ ہم آپ کا کارڈ کبھی نہیں دیکھتے۔',
         ),
         LegalSection(
           'سیکیورٹی',
-          'کنکشن خفیہ کاری شدہ ہیں، ہر اکاؤنٹ کا ڈیٹا الگ ہے تاکہ صرف مالک پڑھ سکے، اور آپ ایپ کو PIN یا فنگر پرنٹ سے لاک کر سکتے ہیں۔',
+          'خفیہ کاری شدہ کنکشن، اور آپ ایپ کو PIN یا فنگر پرنٹ سے لاک کر سکتے ہیں۔',
         ),
         LegalSection(
-          'ہم کبھی کیا نہیں کرتے',
-          'ہم آپ کا ڈیٹا نہیں بیچتے یا کرائے پر نہیں دیتے، اشتہار نہیں دکھاتے اور تجزیے کے لیے آپ کی مالی سرگرمی ٹریک نہیں کرتے۔',
-        ),
-        LegalSection(
-          'ڈیٹا کتنی دیر رکھا جاتا ہے',
-          'آلے پر ڈیٹا تب تک رہتا ہے جب تک آپ اسے حذف نہ کریں یا ایپ نہ ہٹائیں۔ آپ کا اکاؤنٹ اور ہم آہنگ ڈیٹا اکاؤنٹ کے رہنے تک رکھا جاتا ہے اور حذف کرنے پر مٹا دیا جاتا ہے۔ ادائیگی فراہم کنندگان قانون کے مطابق بلنگ ریکارڈ رکھتے ہیں۔',
-        ),
-        LegalSection(
-          'آپ کے حقوق',
-          'آپ ایپ میں کسی بھی وقت اپنا ڈیٹا دیکھ، درست اور برآمد کر سکتے ہیں، ہم آہنگی بند کر سکتے ہیں اور اکاؤنٹ حذف کر سکتے ہیں۔ اپنے ذاتی ڈیٹا کے بارے میں کسی اور درخواست (رسائی، درستی، حذف یا اعتراض) کے لیے ہم سے ${_reachUr} رابطہ کریں؛ ہم جلد جواب دیتے ہیں۔',
-        ),
-        LegalSection(
-          'اکاؤنٹ حذف کرنا',
-          'سیٹنگز ← سیکیورٹی اور رازداری ← میرا اکاؤنٹ حذف کریں۔ اس سے آپ کا اکاؤنٹ، ہمارے سرورز پر اس کے لیے محفوظ سب کچھ اور اس آلے کا ڈیٹا مٹ جاتا ہے۔ پہلے کوئی بھی ادا شدہ پلان منسوخ کریں اور اگر بعد میں ڈیٹا چاہیے ہو تو بیک اپ برآمد کریں: حذف واپس نہیں ہوتا۔',
+          'ڈیٹا رکھنا اور حذف کرنا',
+          'آپ کا ڈیٹا اکاؤنٹ رہنے تک رکھا جاتا ہے۔ حذف کرنے کے لیے: سیٹنگز ← سیکیورٹی اور رازداری ← میرا اکاؤنٹ حذف کریں۔',
         ),
         LegalSection(
           'عمر',
-          '${_app} سولہ سال اور اس سے زائد عمر کے لیے ہے۔ اگر آپ کو لگے کہ کسی بچے نے اکاؤنٹ بنایا ہے تو ہم سے ${_reachUr} رابطہ کریں، ہم اسے حذف کر دیں گے۔',
+          'سولہ سال اور اس سے زائد عمر کے لیے۔',
         ),
         LegalSection(
-          'تبدیلیاں اور رابطہ',
-          'ہم یہ پالیسی اپ ڈیٹ کر سکتے ہیں؛ اوپر کی تاریخ تازہ ترین ورژن دکھاتی ہے۔ رازداری کے کسی سوال کے لیے ہم سے ${_reachUr} رابطہ کریں۔',
+          'رابطہ',
+          'اپنے ڈیٹا سے متعلق کسی سوال یا درخواست کے لیے ہم سے ${_reachUr} رابطہ کریں۔',
         ),
       ];
 
@@ -1673,60 +1481,36 @@ abstract final class LegalContent {
   // ---- Privacy (German) ----
   static List<LegalSection> get _privacyDe => <LegalSection>[
         LegalSection(
-          'Überblick',
-          'Diese Erklärung zeigt kurz, was ${_app} von ${_brand} speichert und welche Wahl Sie haben. Ihre Finanzdaten gehören Ihnen: Sie werden zuerst auf Ihrem Gerät gespeichert, und wir verkaufen sie nie, zeigen keine Werbung und verfolgen Sie nicht. Einige optionale Funktionen senden bestimmte Daten nur, wenn Sie sie nutzen, wie unten beschrieben.',
-        ),
-        LegalSection(
-          'Was wir erfassen',
-          'Was Sie eingeben: Einnahmen, Ausgaben, Budgets, Ziele, Schulden, Konten, Kategorien und Ihre Einstellungen. Mit einem Konto außerdem Ihre E-Mail-Adresse, Ihren Plan und Ihre Nutzung von DGOTIX AI und der Belegerkennung, damit die Grenzen Ihres Plans gelten. Ihre Fragen an DGOTIX AI und Ihre Belegbilder speichern wir nicht; melden Sie eine Antwort, behalten wir sie mit Ihrer Notiz zur Prüfung.',
-        ),
-        LegalSection(
-          'Wo Ihre Daten liegen',
-          'Zuerst auf Ihrem Gerät, sodass die App ohne Konto und ohne Verbindung funktioniert. Wenn Sie sich anmelden, wird eine Kopie in unserer sicheren Cloud synchronisiert, damit Sie Ihre Daten auf anderen Geräten finden; sie gehört zu Ihrem Konto und nur Sie haben Zugriff. Sie können die Synchronisierung in den Einstellungen ausschalten und Ihre Daten nur auf diesem Gerät behalten.',
+          'Ihre Daten',
+          'Ihre Daten werden auf Ihrem Gerät gespeichert und bei Anmeldung mit Ihrem Konto synchronisiert. Wir verkaufen sie nie und zeigen keine Werbung.',
         ),
         LegalSection(
           'DGOTIX AI',
-          'DGOTIX AI ist optional. Wenn Sie eine Frage stellen, werden die Frage und eine Zusammenfassung Ihrer Zahlen (Summen nach Monat und Kategorie, Budgets, Salden und Ziele — nur Beträge und Daten, nie Ihre Notizen, Beschreibungen oder selbst gewählte Namen) über unseren Server an einen KI-Anbieter (Google, OpenAI oder Anthropic) gesendet, um die Antwort zu schreiben. Ihre Daten werden nicht zum Training von KI-Modellen genutzt und wir speichern Ihre Frage nicht. Antworten sind automatisch: Prüfen Sie wichtige Zahlen, bevor Sie handeln.',
-        ),
-        LegalSection(
-          'Belege',
-          'Belege können auf Ihrem Gerät gelesen werden. Die Cloud-Erkennung sendet das Belegbild nur zum Auslesen an einen KI-Anbieter; das Bild wird nicht gespeichert.',
+          'Nur Ihre Frage und eine Zusammenfassung Ihrer Zahlen gehen an einen KI-Anbieter (Google, OpenAI oder Anthropic). Nichts wird gespeichert oder zum Training genutzt.',
         ),
         LegalSection(
           'Spracheingabe',
-          'Die Spracheingabe in ${_app} ist optional. Bei der Spracheingabe wandelt der Sprachdienst Ihres Geräts Ihre Worte nach der Richtlinie seines Herstellers in Text um; wir erhalten nur den Text und speichern keine Aufnahme.',
+          'Die Spracheingabe in ${_app} ist optional. Ihr Gerät wandelt Ihre Sprache in Text um; wir erhalten nur den Text und speichern keine Aufnahme.',
         ),
         LegalSection(
           'Wer Ihre Daten erhält',
-          'Nur was eine Funktion braucht, und nur wenn Sie sie nutzen: unsere Cloud-Hosting- und E-Mail-Dienstleister (Konten, Synchronisierung, Anmelde-E-Mails); eine Bot-Schutzprüfung bei der Anmeldung; die oben genannten KI-Anbieter (DGOTIX AI und Cloud-Belegerkennung); und Whop oder PayPal, wenn Sie einen Plan kaufen — sie erheben Ihre Zahlungsdaten nach eigenen Richtlinien, und wir sehen Ihre Karte nie. Live-Kurse werden ohne jegliche personenbezogenen Daten abgerufen.',
+          'Nur die Dienstleister, die die App zum Funktionieren braucht, und Whop oder PayPal beim Bezahlen. Ihre Karte sehen wir nie.',
         ),
         LegalSection(
           'Sicherheit',
-          'Verbindungen sind verschlüsselt, die Daten jedes Kontos sind getrennt, sodass nur der Inhaber sie lesen kann, und Sie können die App mit PIN oder Fingerabdruck sperren.',
+          'Verschlüsselte Verbindungen, und Sie können die App mit PIN oder Fingerabdruck sperren.',
         ),
         LegalSection(
-          'Was wir nie tun',
-          'Wir verkaufen oder vermieten Ihre Daten nicht, zeigen keine Werbung und verfolgen Ihre Finanzaktivität nicht zu Analysezwecken.',
-        ),
-        LegalSection(
-          'Speicherdauer',
-          'Daten auf Ihrem Gerät bleiben, bis Sie sie löschen oder die App entfernen. Ihr Konto und Ihre synchronisierten Daten bleiben, solange das Konto besteht, und werden beim Löschen entfernt. Zahlungsanbieter bewahren die gesetzlich vorgeschriebenen Abrechnungsunterlagen auf.',
-        ),
-        LegalSection(
-          'Ihre Rechte',
-          'Sie können Ihre Daten jederzeit in der App einsehen, berichtigen und exportieren, die Synchronisierung ausschalten und Ihr Konto löschen. Für jede andere Anfrage zu Ihren personenbezogenen Daten (Auskunft, Berichtigung, Löschung oder Widerspruch) kontaktieren Sie uns ${_reachDe}; wir antworten zügig.',
-        ),
-        LegalSection(
-          'Ihr Konto löschen',
-          'Einstellungen → Sicherheit und Datenschutz → Mein Konto löschen. Dies löscht Ihr Konto, alles, was dafür auf unseren Servern gespeichert ist, und die Daten auf diesem Gerät. Kündigen Sie zuerst einen bezahlten Plan und exportieren Sie eine Sicherung, falls Sie Ihre Daten später brauchen: Das Löschen ist endgültig.',
+          'Aufbewahrung und Löschung',
+          'Ihre Daten bleiben, solange Ihr Konto besteht. Zum Löschen: Einstellungen → Sicherheit und Datenschutz → Mein Konto löschen.',
         ),
         LegalSection(
           'Alter',
-          '${_app} ist für Personen ab 16 Jahren. Wenn Sie glauben, dass ein Kind ein Konto erstellt hat, kontaktieren Sie uns ${_reachDe}; wir löschen es.',
+          'Für Personen ab 16 Jahren.',
         ),
         LegalSection(
-          'Änderungen und Kontakt',
-          'Wir können diese Erklärung aktualisieren; das Datum oben zeigt die neueste Fassung. Bei Fragen zum Datenschutz kontaktieren Sie uns ${_reachDe}.',
+          'Kontakt',
+          'Bei Fragen oder Anliegen zu Ihren Daten kontaktieren Sie uns ${_reachDe}.',
         ),
       ];
 
@@ -1857,60 +1641,36 @@ abstract final class LegalContent {
   // ---- Privacy (Portuguese) ----
   static List<LegalSection> get _privacyPt => <LegalSection>[
         LegalSection(
-          'Visão geral',
-          'Esta política explica, em resumo, o que ${_app} da ${_brand} guarda e as escolhas que tem. Os seus dados financeiros são seus: ficam primeiro no seu dispositivo, e nunca os vendemos, não mostramos anúncios nem o seguimos. Algumas funções opcionais enviam dados específicos só quando as usa, como descrito abaixo.',
-        ),
-        LegalSection(
-          'O que recolhemos',
-          'O que introduz: rendimentos, gastos, orçamentos, objetivos, dívidas, carteiras, categorias e preferências. Com uma conta, também o seu e-mail, o seu plano e o uso do DGOTIX AI e da leitura de recibos, para aplicar os limites do plano. Não guardamos as suas perguntas ao DGOTIX AI nem as imagens dos recibos; se reportar uma resposta, guardamo-la com a sua nota para a rever.',
-        ),
-        LegalSection(
-          'Onde ficam os seus dados',
-          'Primeiro no seu dispositivo, para a app funcionar sem conta nem ligação. Se iniciar sessão, uma cópia é sincronizada na nossa nuvem segura para encontrar os dados nos outros dispositivos; está ligada à sua conta e só o utilizador tem acesso. Pode desligar a sincronização nas Definições e manter os dados só neste dispositivo.',
+          'Os seus dados',
+          'Os seus dados ficam no seu dispositivo e são sincronizados com a sua conta se iniciar sessão. Nunca os vendemos nem mostramos anúncios.',
         ),
         LegalSection(
           'DGOTIX AI',
-          'O DGOTIX AI é opcional. Ao fazer uma pergunta, a pergunta e um resumo dos seus números (totais por mês e categoria, orçamentos, saldos e objetivos — só valores e datas, nunca notas, descrições ou nomes que escolhe) passam pelo nosso servidor para um fornecedor de IA (Google, OpenAI ou Anthropic) para escrever a resposta. Os seus dados não treinam modelos de IA e não guardamos a pergunta. As respostas são automáticas: confirme os números importantes antes de agir.',
-        ),
-        LegalSection(
-          'Recibos',
-          'Os recibos podem ser lidos no dispositivo. A leitura na nuvem envia a imagem do recibo a um fornecedor de IA só para a ler; a imagem não é guardada.',
+          'Só a sua pergunta e um resumo dos seus números vão para um fornecedor de IA (Google, OpenAI ou Anthropic). Nada é guardado nem usado para treino.',
         ),
         LegalSection(
           'Entrada por voz',
-          'A entrada por voz no ${_app} é opcional. Na entrada por voz, o serviço de voz do dispositivo transforma as suas palavras em texto segundo a política do fabricante; recebemos só o texto e não guardamos gravações.',
+          'A entrada por voz no ${_app} é opcional. O seu dispositivo transforma a voz em texto; recebemos só o texto e não guardamos gravações.',
         ),
         LegalSection(
           'Quem recebe os seus dados',
-          'Só o que uma função precisa, e só quando a usa: os nossos fornecedores de alojamento na nuvem e de e-mail (contas, sincronização e e-mails de acesso); uma verificação anti-robôs no início de sessão; os fornecedores de IA acima (DGOTIX AI e leitura na nuvem); e a Whop ou o PayPal se comprar um plano — recolhem os dados de pagamento segundo as suas políticas, e nunca vemos o seu cartão. As cotações em direto são obtidas sem qualquer dado pessoal.',
+          'Só os fornecedores de que a app precisa para funcionar, e a Whop ou o PayPal quando paga. Nunca vemos o seu cartão.',
         ),
         LegalSection(
           'Segurança',
-          'As ligações são cifradas, os dados de cada conta estão separados para que só o titular os leia, e pode bloquear a app com um PIN ou a impressão digital.',
+          'Ligações cifradas, e pode bloquear a app com um PIN ou a impressão digital.',
         ),
         LegalSection(
-          'O que nunca fazemos',
-          'Não vendemos nem alugamos os seus dados, não mostramos publicidade e não seguimos a sua atividade financeira para análise.',
-        ),
-        LegalSection(
-          'Quanto tempo guardamos os dados',
-          'Os dados no dispositivo ficam até os apagar ou remover a app. A sua conta e os dados sincronizados ficam enquanto a conta existir e são apagados quando a eliminar. Os fornecedores de pagamento guardam os registos de faturação exigidos por lei.',
-        ),
-        LegalSection(
-          'Os seus direitos',
-          'Pode ver, corrigir e exportar os seus dados na app a qualquer momento, desligar a sincronização e eliminar a conta. Para qualquer outro pedido sobre os seus dados pessoais (acesso, retificação, apagamento ou oposição), contacte-nos ${_reachPt}; respondemos rapidamente.',
-        ),
-        LegalSection(
-          'Eliminar a conta',
-          'Configurações → Segurança e privacidade → Excluir minha conta. Isto apaga a sua conta, tudo o que está guardado para ela nos nossos servidores e os dados desse dispositivo. Cancele antes qualquer plano pago e exporte uma cópia se puder precisar dos dados: a eliminação não pode ser desfeita.',
+          'Conservação e eliminação',
+          'Os seus dados ficam enquanto a conta existir. Para a eliminar: Configurações → Segurança e privacidade → Excluir minha conta.',
         ),
         LegalSection(
           'Idade',
-          '${_app} destina-se a pessoas com 16 anos ou mais. Se achar que uma criança criou uma conta, contacte-nos ${_reachPt} e eliminá-la-emos.',
+          'Para pessoas com 16 anos ou mais.',
         ),
         LegalSection(
-          'Alterações e contacto',
-          'Podemos atualizar esta política; a data acima indica a versão mais recente. Para questões de privacidade, contacte-nos ${_reachPt}.',
+          'Contacto',
+          'Para qualquer questão ou pedido sobre os seus dados, contacte-nos ${_reachPt}.',
         ),
       ];
 
@@ -2036,60 +1796,36 @@ abstract final class LegalContent {
   // ---- Privacy (Italian) ----
   static List<LegalSection> get _privacyIt => <LegalSection>[
         LegalSection(
-          'Panoramica',
-          'Questa informativa spiega, in breve, cosa conserva ${_app} di ${_brand} e quali scelte hai. I tuoi dati finanziari sono tuoi: vengono salvati prima sul tuo dispositivo, e non li vendiamo mai, non mostriamo pubblicità né ti tracciamo. Alcune funzioni facoltative inviano dati specifici solo quando le usi, come descritto sotto.',
-        ),
-        LegalSection(
-          'Cosa raccogliamo',
-          'Ciò che inserisci: entrate, spese, budget, obiettivi, debiti, portafogli, categorie e preferenze. Con un account, anche la tua email, il tuo piano e quanto hai usato DGOTIX AI e la scansione degli scontrini, per applicare i limiti del piano. Non conserviamo le tue domande a DGOTIX AI né le immagini degli scontrini; se segnali una risposta, la conserviamo con la tua nota per esaminarla.',
-        ),
-        LegalSection(
-          'Dove sono i tuoi dati',
-          'Prima sul tuo dispositivo, così l\'app funziona senza account né connessione. Se accedi, una copia si sincronizza nel nostro cloud sicuro per ritrovare i dati sugli altri dispositivi; è legata al tuo account e solo tu puoi accedervi. Puoi disattivare la sincronizzazione nelle Impostazioni e tenere i dati solo su questo dispositivo.',
+          'I tuoi dati',
+          'I tuoi dati sono salvati sul dispositivo e sincronizzati con il tuo account se accedi. Non li vendiamo mai e non mostriamo pubblicità.',
         ),
         LegalSection(
           'DGOTIX AI',
-          'DGOTIX AI è facoltativo. Quando fai una domanda, la domanda e un riepilogo delle tue cifre (totali per mese e categoria, budget, saldi e obiettivi — solo importi e date, mai note, descrizioni o nomi che scegli) passano dal nostro server a un fornitore di IA (Google, OpenAI o Anthropic) per scrivere la risposta. I tuoi dati non servono ad addestrare modelli di IA e non conserviamo la tua domanda. Le risposte sono automatiche: verifica le cifre importanti prima di agire.',
-        ),
-        LegalSection(
-          'Scontrini',
-          'Gli scontrini possono essere letti sul tuo dispositivo. La scansione nel cloud invia l\'immagine a un fornitore di IA solo per leggerla; l\'immagine non viene conservata.',
+          'Solo la tua domanda e un riepilogo delle tue cifre vanno a un fornitore di IA (Google, OpenAI o Anthropic). Nulla viene conservato o usato per l\'addestramento.',
         ),
         LegalSection(
           'Inserimento vocale',
-          'L\'inserimento vocale in ${_app} è facoltativo. Con l\'inserimento vocale, il servizio vocale del dispositivo trasforma le tue parole in testo secondo la politica del produttore; riceviamo solo il testo e non conserviamo registrazioni.',
+          'L\'inserimento vocale in ${_app} è facoltativo. Il dispositivo trasforma la tua voce in testo; riceviamo solo il testo e non conserviamo registrazioni.',
         ),
         LegalSection(
           'Chi riceve i tuoi dati',
-          'Solo ciò che serve a una funzione, e solo quando la usi: i nostri fornitori di hosting cloud ed email (account, sincronizzazione, email di accesso); un controllo anti-bot all\'accesso; i fornitori di IA sopra indicati (DGOTIX AI e scansione nel cloud); e Whop o PayPal se acquisti un piano — raccolgono i dati di pagamento secondo le proprie politiche, e non vediamo mai la tua carta. I cambi in tempo reale si ottengono senza alcun dato personale.',
+          'Solo i fornitori necessari al funzionamento dell\'app, e Whop o PayPal quando paghi. Non vediamo mai la tua carta.',
         ),
         LegalSection(
           'Sicurezza',
-          'Le connessioni sono cifrate, i dati di ogni account sono separati così che solo il titolare possa leggerli, e puoi bloccare l\'app con un PIN o l\'impronta.',
+          'Connessioni cifrate, e puoi bloccare l\'app con un PIN o l\'impronta.',
         ),
         LegalSection(
-          'Cosa non facciamo mai',
-          'Non vendiamo né affittiamo i tuoi dati, non mostriamo pubblicità e non tracciamo la tua attività finanziaria per analisi.',
-        ),
-        LegalSection(
-          'Per quanto conserviamo i dati',
-          'I dati sul dispositivo restano finché non li elimini o disinstalli l\'app. Il tuo account e i dati sincronizzati restano finché l\'account esiste e vengono cancellati quando lo elimini. I fornitori di pagamento conservano i dati di fatturazione richiesti dalla legge.',
-        ),
-        LegalSection(
-          'I tuoi diritti',
-          'Puoi vedere, correggere ed esportare i tuoi dati nell\'app in qualsiasi momento, disattivare la sincronizzazione ed eliminare l\'account. Per ogni altra richiesta sui tuoi dati personali (accesso, rettifica, cancellazione od opposizione), contattaci ${_reachIt}; rispondiamo rapidamente.',
-        ),
-        LegalSection(
-          'Eliminare l\'account',
-          'Impostazioni → Sicurezza e privacy → Elimina il mio account. Così cancelli l\'account, tutto ciò che è salvato per esso sui nostri server e i dati su quel dispositivo. Annulla prima un eventuale piano a pagamento ed esporta un backup se potresti volere i dati in seguito: l\'eliminazione è definitiva.',
+          'Conservazione ed eliminazione',
+          'I tuoi dati restano finché esiste il tuo account. Per eliminarlo: Impostazioni → Sicurezza e privacy → Elimina il mio account.',
         ),
         LegalSection(
           'Età',
-          '${_app} è per persone dai 16 anni in su. Se pensi che un minore abbia creato un account, contattaci ${_reachIt} e lo elimineremo.',
+          'Per persone dai 16 anni in su.',
         ),
         LegalSection(
-          'Modifiche e contatti',
-          'Possiamo aggiornare questa informativa; la data in alto indica l\'ultima versione. Per domande sulla privacy, contattaci ${_reachIt}.',
+          'Contatti',
+          'Per domande o richieste sui tuoi dati, contattaci ${_reachIt}.',
         ),
       ];
 
@@ -2216,60 +1952,36 @@ abstract final class LegalContent {
   // ---- Privacy (Dutch) ----
   static List<LegalSection> get _privacyNl => <LegalSection>[
         LegalSection(
-          'Overzicht',
-          'Dit beleid legt kort uit wat ${_app} van ${_brand} bewaart en welke keuzes je hebt. Je financiële gegevens zijn van jou: ze worden eerst op je apparaat opgeslagen, en we verkopen ze nooit, tonen geen advertenties en volgen je niet. Enkele optionele functies sturen bepaalde gegevens alleen als je ze gebruikt, zoals hieronder beschreven.',
-        ),
-        LegalSection(
-          'Wat we verzamelen',
-          'Wat je invoert: inkomsten, uitgaven, budgetten, doelen, schulden, portemonnees, categorieën en voorkeuren. Met een account ook je e-mailadres, je abonnement en hoeveel je DGOTIX AI en het scannen van bonnen hebt gebruikt, zodat de limieten van je abonnement gelden. We bewaren je vragen aan DGOTIX AI en je bonfoto\'s niet; meld je een antwoord, dan bewaren we het met je notitie om het te bekijken.',
-        ),
-        LegalSection(
-          'Waar je gegevens staan',
-          'Eerst op je apparaat, zodat de app werkt zonder account of verbinding. Als je inlogt, wordt een kopie gesynchroniseerd in onze beveiligde cloud zodat je je gegevens op je andere apparaten vindt; die hoort bij je account en alleen jij hebt toegang. Je kunt synchronisatie uitzetten in Instellingen en je gegevens alleen op dit apparaat houden.',
+          'Je gegevens',
+          'Je gegevens worden op je apparaat opgeslagen en met je account gesynchroniseerd als je inlogt. We verkopen ze nooit en tonen geen advertenties.',
         ),
         LegalSection(
           'DGOTIX AI',
-          'DGOTIX AI is optioneel. Als je een vraag stelt, gaan de vraag en een samenvatting van je cijfers (totalen per maand en categorie, budgetten, saldi en doelen — alleen bedragen en datums, nooit je notities, omschrijvingen of zelfgekozen namen) via onze server naar een AI-aanbieder (Google, OpenAI of Anthropic) om het antwoord te schrijven. Je gegevens worden niet gebruikt om AI-modellen te trainen en we bewaren je vraag niet. Antwoorden zijn automatisch: controleer belangrijke cijfers voor je handelt.',
-        ),
-        LegalSection(
-          'Bonnen',
-          'Bonnen kunnen op je apparaat worden gelezen. Scannen in de cloud stuurt de bonfoto naar een AI-aanbieder alleen om die te lezen; de foto wordt niet bewaard.',
+          'Alleen je vraag en een samenvatting van je cijfers gaan naar een AI-aanbieder (Google, OpenAI of Anthropic). Niets wordt bewaard of gebruikt voor training.',
         ),
         LegalSection(
           'Spraakinvoer',
-          'Spraakinvoer in ${_app} is optioneel. Bij spraakinvoer zet de spraakdienst van je apparaat je woorden om in tekst volgens het beleid van de maker; wij krijgen alleen de tekst en bewaren geen opname.',
+          'Spraakinvoer in ${_app} is optioneel. Je apparaat zet je stem om in tekst; wij krijgen alleen de tekst en bewaren geen opname.',
         ),
         LegalSection(
           'Wie je gegevens ontvangt',
-          'Alleen wat een functie nodig heeft, en alleen als je die gebruikt: onze cloudhosting- en e-mailaanbieders (accounts, synchronisatie en inlogmails); een botcontrole bij het inloggen; de AI-aanbieders hierboven (DGOTIX AI en scannen in de cloud); en Whop of PayPal als je een abonnement koopt — zij verzamelen je betaalgegevens volgens hun eigen beleid, en wij zien je kaart nooit. Actuele koersen worden opgehaald zonder persoonsgegevens.',
+          'Alleen de dienstverleners die de app nodig heeft, en Whop of PayPal als je betaalt. We zien je kaart nooit.',
         ),
         LegalSection(
           'Beveiliging',
-          'Verbindingen zijn versleuteld, de gegevens van elk account zijn gescheiden zodat alleen de eigenaar ze kan lezen, en je kunt de app vergrendelen met een pincode of vingerafdruk.',
+          'Versleutelde verbindingen, en je kunt de app vergrendelen met een pincode of vingerafdruk.',
         ),
         LegalSection(
-          'Wat we nooit doen',
-          'We verkopen of verhuren je gegevens niet, tonen geen advertenties en volgen je financiële activiteit niet voor analyse.',
-        ),
-        LegalSection(
-          'Hoe lang we gegevens bewaren',
-          'Gegevens op je apparaat blijven tot je ze verwijdert of de app verwijdert. Je account en gesynchroniseerde gegevens blijven zolang het account bestaat en worden gewist als je het verwijdert. Betaalaanbieders bewaren de wettelijk verplichte factuurgegevens.',
-        ),
-        LegalSection(
-          'Je rechten',
-          'Je kunt je gegevens altijd in de app bekijken, corrigeren en exporteren, synchronisatie uitzetten en je account verwijderen. Voor elk ander verzoek over je persoonsgegevens (inzage, correctie, verwijdering of bezwaar) neem je contact met ons op ${_reachNl}; we antwoorden snel.',
-        ),
-        LegalSection(
-          'Je account verwijderen',
-          'Instellingen → Beveiliging en privacy → Mijn account verwijderen. Dit wist je account, alles wat ervoor op onze servers staat en de gegevens op dat apparaat. Zeg eerst een betaald abonnement op en exporteer een back-up als je je gegevens later wilt: verwijderen is definitief.',
+          'Bewaren en verwijderen',
+          'Je gegevens blijven zolang je account bestaat. Verwijderen: Instellingen → Beveiliging en privacy → Mijn account verwijderen.',
         ),
         LegalSection(
           'Leeftijd',
-          '${_app} is voor mensen van 16 jaar en ouder. Denk je dat een kind een account heeft aangemaakt, neem dan contact op ${_reachNl} en we verwijderen het.',
+          'Voor mensen van 16 jaar en ouder.',
         ),
         LegalSection(
-          'Wijzigingen en contact',
-          'We kunnen dit beleid bijwerken; de datum hierboven toont de nieuwste versie. Voor privacyvragen neem je contact met ons op ${_reachNl}.',
+          'Contact',
+          'Voor vragen of verzoeken over je gegevens neem je contact met ons op ${_reachNl}.',
         ),
       ];
 
@@ -2401,60 +2113,36 @@ abstract final class LegalContent {
   // ---- Privacy (Bosnian) ----
   static List<LegalSection> get _privacyBs => <LegalSection>[
         LegalSection(
-          'Pregled',
-          'Ova politika ukratko objašnjava šta ${_app} kompanije ${_brand} čuva i koje izbore imaš. Tvoji finansijski podaci su tvoji: prvo se čuvaju na tvom uređaju, i nikad ih ne prodajemo, ne prikazujemo reklame niti te pratimo. Neke opcionalne funkcije šalju određene podatke samo kad ih koristiš, kako je opisano ispod.',
-        ),
-        LegalSection(
-          'Šta prikupljamo',
-          'Ono što uneseš: prihode, troškove, budžete, ciljeve, dugove, novčanike, kategorije i postavke. Uz račun, i tvoj e-mail, paket i koliko si koristio DGOTIX AI i skeniranje računa, da bi važila ograničenja paketa. Ne čuvamo tvoja pitanja DGOTIX AI-ju ni slike računa; ako prijaviš odgovor, čuvamo ga s tvojom bilješkom radi provjere.',
-        ),
-        LegalSection(
-          'Gdje su tvoji podaci',
-          'Prvo na tvom uređaju, pa aplikacija radi bez računa i veze. Ako se prijaviš, kopija se sinhronizuje u naš sigurni oblak da bi podatke imao na drugim uređajima; vezana je za tvoj račun i samo ti joj pristupaš. Sinhronizaciju možeš isključiti u Postavkama i držati podatke samo na ovom uređaju.',
+          'Tvoji podaci',
+          'Tvoji podaci se čuvaju na uređaju i sinhronizuju s računom ako se prijaviš. Nikad ih ne prodajemo niti prikazujemo reklame.',
         ),
         LegalSection(
           'DGOTIX AI',
-          'DGOTIX AI je opcionalan. Kad postaviš pitanje, pitanje i sažetak tvojih brojki (zbirovi po mjesecu i kategoriji, budžeti, stanja i ciljevi — samo iznosi i datumi, nikad tvoje bilješke, opisi ili nazivi koje daješ) šalju se preko našeg servera AI pružaocu (Google, OpenAI ili Anthropic) da napiše odgovor. Tvoji podaci se ne koriste za treniranje AI modela i ne čuvamo tvoje pitanje. Odgovori su automatski: provjeri važne brojke prije nego što djeluješ.',
-        ),
-        LegalSection(
-          'Računi',
-          'Računi se mogu pročitati na tvom uređaju. Skeniranje u oblaku šalje sliku računa AI pružaocu samo radi čitanja; slika se ne čuva.',
+          'Samo tvoje pitanje i sažetak brojki idu AI pružaocu (Google, OpenAI ili Anthropic). Ništa se ne čuva niti koristi za treniranje.',
         ),
         LegalSection(
           'Glasovni unos',
-          'Glasovni unos u ${_app} je opcionalan. Kod glasovnog unosa, govorna usluga uređaja pretvara riječi u tekst prema pravilima proizvođača; mi primamo samo tekst i ne čuvamo snimak.',
+          'Glasovni unos u ${_app} je opcionalan. Uređaj pretvara tvoj glas u tekst; mi primamo samo tekst i ne čuvamo nikakav snimak.',
         ),
         LegalSection(
           'Ko prima tvoje podatke',
-          'Samo ono što funkciji treba, i samo kad je koristiš: naši pružaoci cloud hostinga i e-maila (računi, sinhronizacija i e-mailovi za prijavu); provjera protiv botova pri prijavi; gore navedeni AI pružaoci (DGOTIX AI i skeniranje u oblaku); i Whop ili PayPal ako kupiš paket — oni prikupljaju podatke o plaćanju po svojim pravilima, a mi nikad ne vidimo tvoju karticu. Kursevi uživo se preuzimaju bez ikakvih tvojih ličnih podataka.',
+          'Samo pružaoci usluga potrebni za rad aplikacije, i Whop ili PayPal pri plaćanju. Tvoju karticu nikad ne vidimo.',
         ),
         LegalSection(
           'Sigurnost',
-          'Veze su šifrovane, podaci svakog računa su odvojeni pa ih može čitati samo vlasnik, a aplikaciju možeš zaključati PIN-om ili otiskom prsta.',
+          'Šifrovane veze, a aplikaciju možeš zaključati PIN-om ili otiskom prsta.',
         ),
         LegalSection(
-          'Šta nikad ne radimo',
-          'Ne prodajemo niti iznajmljujemo tvoje podatke, ne prikazujemo reklame i ne pratimo tvoju finansijsku aktivnost radi analitike.',
-        ),
-        LegalSection(
-          'Koliko čuvamo podatke',
-          'Podaci na uređaju ostaju dok ih ne obrišeš ili ne ukloniš aplikaciju. Račun i sinhronizovani podaci čuvaju se dok račun postoji i brišu se kad ga izbrišeš. Pružaoci plaćanja čuvaju zakonski obavezne zapise o naplati.',
-        ),
-        LegalSection(
-          'Tvoja prava',
-          'U aplikaciji u svakom trenutku možeš vidjeti, ispraviti i izvesti podatke, isključiti sinhronizaciju i izbrisati račun. Za svaki drugi zahtjev o ličnim podacima (pristup, ispravka, brisanje ili prigovor) javi nam se ${_reachBs}; odgovaramo brzo.',
-        ),
-        LegalSection(
-          'Brisanje računa',
-          'Postavke → Sigurnost i privatnost → Obriši moj račun. Time se briše tvoj račun, sve što je za njega sačuvano na našim serverima i podaci na tom uređaju. Prvo otkaži plaćeni paket i izvezi sigurnosnu kopiju ako bi ti podaci kasnije mogli trebati: brisanje je nepovratno.',
+          'Čuvanje i brisanje',
+          'Podaci se čuvaju dok račun postoji. Za brisanje: Postavke → Sigurnost i privatnost → Obriši moj račun.',
         ),
         LegalSection(
           'Dob',
-          '${_app} je za osobe od 16 i više godina. Ako misliš da je dijete napravilo račun, javi nam se ${_reachBs} i izbrisaćemo ga.',
+          'Za osobe od 16 i više godina.',
         ),
         LegalSection(
-          'Izmjene i kontakt',
-          'Ovu politiku možemo ažurirati; datum iznad pokazuje najnoviju verziju. Za pitanja o privatnosti javi nam se ${_reachBs}.',
+          'Kontakt',
+          'Za svako pitanje ili zahtjev o tvojim podacima javi nam se ${_reachBs}.',
         ),
       ];
 
@@ -2576,60 +2264,36 @@ abstract final class LegalContent {
   // ---- Privacy (Albanian) ----
   static List<LegalSection> get _privacySq => <LegalSection>[
         LegalSection(
-          'Përmbledhje',
-          'Kjo politikë shpjegon shkurt çfarë ruan ${_app} e ${_brand} dhe cilat zgjedhje ke. Të dhënat e tua financiare janë të tuat: ruhen fillimisht në pajisjen tënde, dhe ne nuk i shesim kurrë, nuk shfaqim reklama dhe nuk të gjurmojmë. Disa veçori opsionale dërgojnë të dhëna të caktuara vetëm kur i përdor, siç përshkruhet më poshtë.',
-        ),
-        LegalSection(
-          'Çfarë mbledhim',
-          'Atë që fut ti: të ardhura, shpenzime, buxhete, qëllime, borxhe, portofola, kategori dhe preferencat. Me llogari, edhe emailin, planin dhe sa ke përdorur DGOTIX AI dhe skanimin e faturave, që të zbatohen kufijtë e planit. Nuk ruajmë pyetjet e tua për DGOTIX AI as imazhet e faturave; nëse raporton një përgjigje, e ruajmë me shënimin tënd për ta shqyrtuar.',
-        ),
-        LegalSection(
-          'Ku janë të dhënat e tua',
-          'Fillimisht në pajisjen tënde, ndaj aplikacioni punon pa llogari dhe pa lidhje. Nëse hyn, një kopje sinkronizohet në renë tonë të sigurt që t\'i gjesh të dhënat në pajisjet e tjera; është e lidhur me llogarinë tënde dhe vetëm ti ke qasje. Sinkronizimin mund ta fikësh te Cilësimet dhe t\'i mbash të dhënat vetëm në këtë pajisje.',
+          'Të dhënat e tua',
+          'Të dhënat ruhen në pajisjen tënde dhe sinkronizohen me llogarinë nëse hyn. Nuk i shesim kurrë dhe nuk shfaqim reklama.',
         ),
         LegalSection(
           'DGOTIX AI',
-          'DGOTIX AI është opsional. Kur bën një pyetje, pyetja dhe një përmbledhje e shifrave të tua (totale sipas muajit dhe kategorisë, buxhete, bilance dhe qëllime — vetëm shuma dhe data, kurrë shënimet, përshkrimet ose emrat që zgjedh) dërgohen përmes serverit tonë te një ofrues AI (Google, OpenAI ose Anthropic) për të shkruar përgjigjen. Të dhënat e tua nuk përdoren për të trajnuar modele AI dhe nuk e ruajmë pyetjen. Përgjigjet janë automatike: kontrollo shifrat e rëndësishme para se të veprosh.',
-        ),
-        LegalSection(
-          'Faturat',
-          'Faturat mund të lexohen në pajisjen tënde. Skanimi në re dërgon imazhin e faturës te një ofrues AI vetëm për ta lexuar; imazhi nuk ruhet.',
+          'Vetëm pyetja dhe një përmbledhje e shifrave të tua shkojnë te një ofrues AI (Google, OpenAI ose Anthropic). Asgjë nuk ruhet as përdoret për trajnim.',
         ),
         LegalSection(
           'Hyrja me zë',
-          'Hyrja me zë në ${_app} është opsionale. Me hyrjen me zë, shërbimi i të folurit i pajisjes i kthen fjalët në tekst sipas politikës së prodhuesit; ne marrim vetëm tekstin dhe nuk ruajmë regjistrim.',
+          'Hyrja me zë në ${_app} është opsionale. Pajisja e kthen zërin në tekst; ne marrim vetëm tekstin dhe nuk ruajmë asnjë regjistrim.',
         ),
         LegalSection(
           'Kush i merr të dhënat e tua',
-          'Vetëm atë që i duhet një veçorie, dhe vetëm kur e përdor: ofruesit tanë të strehimit në re dhe të emailit (llogari, sinkronizim dhe emaile hyrjeje); një kontroll kundër robotëve gjatë hyrjes; ofruesit AI më sipër (DGOTIX AI dhe skanimi në re); dhe Whop ose PayPal nëse blen një plan — ata mbledhin të dhënat e pagesës sipas politikave të tyre, dhe ne nuk e shohim kurrë kartën tënde. Kurset e drejtpërdrejta merren pa asnjë të dhënë personale.',
+          'Vetëm ofruesit e shërbimeve që i duhen aplikacionit, dhe Whop ose PayPal kur paguan. Kartën tënde nuk e shohim kurrë.',
         ),
         LegalSection(
           'Siguria',
-          'Lidhjet janë të koduara, të dhënat e çdo llogarie mbahen të ndara që t\'i lexojë vetëm pronari, dhe aplikacionin mund ta kyçësh me PIN ose gjurmë gishti.',
+          'Lidhje të koduara, dhe aplikacionin mund ta kyçësh me PIN ose gjurmë gishti.',
         ),
         LegalSection(
-          'Çfarë nuk bëjmë kurrë',
-          'Nuk i shesim apo japim me qira të dhënat e tua, nuk shfaqim reklama dhe nuk ndjekim aktivitetin tënd financiar për analiza.',
-        ),
-        LegalSection(
-          'Sa kohë i ruajmë të dhënat',
-          'Të dhënat në pajisje mbeten derisa t\'i fshish ose të heqësh aplikacionin. Llogaria dhe të dhënat e sinkronizuara ruhen sa ekziston llogaria dhe fshihen kur e fshin. Ofruesit e pagesave ruajnë regjistrat e faturimit që kërkon ligji.',
-        ),
-        LegalSection(
-          'Të drejtat e tua',
-          'Në aplikacion mund t\'i shohësh, korrigjosh dhe eksportosh të dhënat në çdo kohë, të fikësh sinkronizimin dhe të fshish llogarinë. Për çdo kërkesë tjetër për të dhënat personale (qasje, korrigjim, fshirje ose kundërshtim), na kontakto ${_reachSq}; përgjigjemi shpejt.',
-        ),
-        LegalSection(
-          'Fshirja e llogarisë',
-          'Cilësimet → Siguria dhe privatësia → Fshi llogarinë time. Kjo fshin llogarinë, gjithçka të ruajtur për të në serverët tanë dhe të dhënat në atë pajisje. Anulo fillimisht planin me pagesë dhe eksporto një kopje rezervë nëse mund të të duhen të dhënat më vonë: fshirja nuk kthehet.',
+          'Ruajtja dhe fshirja',
+          'Të dhënat ruhen sa ekziston llogaria. Për ta fshirë: Cilësimet → Siguria dhe privatësia → Fshi llogarinë time.',
         ),
         LegalSection(
           'Mosha',
-          '${_app} është për persona 16 vjeç e lart. Nëse mendon se një fëmijë ka krijuar llogari, na kontakto ${_reachSq} dhe do ta fshijmë.',
+          'Për persona 16 vjeç e lart.',
         ),
         LegalSection(
-          'Ndryshimet dhe kontakti',
-          'Mund ta përditësojmë këtë politikë; data më sipër tregon versionin e fundit. Për pyetje mbi privatësinë, na kontakto ${_reachSq}.',
+          'Kontakti',
+          'Për çdo pyetje ose kërkesë për të dhënat e tua, na kontakto ${_reachSq}.',
         ),
       ];
 
@@ -2754,60 +2418,36 @@ abstract final class LegalContent {
   // ---- Privacy (Russian) ----
   static List<LegalSection> get _privacyRu => <LegalSection>[
         LegalSection(
-          'Обзор',
-          'Эта политика кратко объясняет, что хранит ${_app} от ${_brand} и какой у вас выбор. Ваши финансовые данные принадлежат вам: сначала они сохраняются на вашем устройстве, и мы никогда их не продаём, не показываем рекламу и не отслеживаем вас. Некоторые дополнительные функции отправляют определённые данные только при их использовании, как описано ниже.',
-        ),
-        LegalSection(
-          'Что мы собираем',
-          'То, что вы вводите: доходы, расходы, бюджеты, цели, долги, кошельки, категории и настройки. С аккаунтом — также ваш e-mail, тариф и объём использования DGOTIX AI и сканирования чеков, чтобы действовали лимиты тарифа. Мы не храним ваши вопросы к DGOTIX AI и изображения чеков; если вы пожалуетесь на ответ, мы сохраним его с вашей заметкой для проверки.',
-        ),
-        LegalSection(
-          'Где ваши данные',
-          'Сначала на вашем устройстве, поэтому приложение работает без аккаунта и связи. Если вы войдёте, копия синхронизируется с нашим защищённым облаком, чтобы данные были на других устройствах; она привязана к вашему аккаунту, и доступ есть только у вас. Синхронизацию можно отключить в Настройках и хранить данные только на этом устройстве.',
+          'Ваши данные',
+          'Ваши данные хранятся на устройстве и синхронизируются с аккаунтом, если вы вошли. Мы никогда их не продаём и не показываем рекламу.',
         ),
         LegalSection(
           'DGOTIX AI',
-          'DGOTIX AI — по желанию. Когда вы задаёте вопрос, вопрос и сводка ваших цифр (итоги по месяцам и категориям, бюджеты, остатки и цели — только суммы и даты, никогда ваши заметки, описания или выбранные вами названия) передаются через наш сервер поставщику ИИ (Google, OpenAI или Anthropic) для ответа. Ваши данные не используются для обучения моделей ИИ, и мы не храним ваш вопрос. Ответы автоматические: проверяйте важные цифры, прежде чем действовать.',
-        ),
-        LegalSection(
-          'Чеки',
-          'Чеки можно распознавать на устройстве. Облачное сканирование отправляет изображение чека поставщику ИИ только для распознавания; изображение не хранится.',
+          'Поставщику ИИ (Google, OpenAI или Anthropic) передаются только ваш вопрос и сводка цифр. Ничего не хранится и не используется для обучения.',
         ),
         LegalSection(
           'Голосовой ввод',
-          'Голосовой ввод в ${_app} — по желанию. При голосовом вводе речевой сервис устройства превращает слова в текст по политике своего производителя; мы получаем только текст и не храним записей.',
+          'Голосовой ввод в ${_app} — по желанию. Устройство превращает речь в текст; мы получаем только текст и не храним никаких записей.',
         ),
         LegalSection(
           'Кто получает ваши данные',
-          'Только то, что нужно функции, и только когда вы ею пользуетесь: наши поставщики облачного хостинга и почты (аккаунты, синхронизация, письма для входа); проверка от ботов при входе; указанные выше поставщики ИИ (DGOTIX AI и облачное сканирование); и Whop или PayPal при покупке тарифа — они собирают платёжные данные по своим политикам, а мы никогда не видим вашу карту. Курсы в реальном времени запрашиваются без ваших персональных данных.',
+          'Только поставщики услуг, нужные для работы приложения, и Whop или PayPal при оплате. Мы никогда не видим вашу карту.',
         ),
         LegalSection(
           'Безопасность',
-          'Соединения зашифрованы, данные каждого аккаунта разделены, чтобы прочесть их мог только владелец, а приложение можно заблокировать PIN-кодом или отпечатком.',
+          'Зашифрованные соединения; приложение можно заблокировать PIN-кодом или отпечатком.',
         ),
         LegalSection(
-          'Чего мы никогда не делаем',
-          'Мы не продаём и не сдаём ваши данные, не показываем рекламу и не отслеживаем вашу финансовую активность для аналитики.',
-        ),
-        LegalSection(
-          'Сколько мы храним данные',
-          'Данные на устройстве хранятся, пока вы их не удалите или не удалите приложение. Аккаунт и синхронизированные данные хранятся, пока существует аккаунт, и стираются при его удалении. Платёжные поставщики хранят счета, требуемые законом.',
-        ),
-        LegalSection(
-          'Ваши права',
-          'Вы можете в любой момент просматривать, исправлять и экспортировать данные в приложении, отключать синхронизацию и удалять аккаунт. По любому другому запросу о ваших персональных данных (доступ, исправление, удаление или возражение) свяжитесь с нами ${_reachRu}; мы ответим быстро.',
-        ),
-        LegalSection(
-          'Удаление аккаунта',
-          'Настройки → Безопасность и конфиденциальность → Удалить мой аккаунт. Это стирает ваш аккаунт, всё, что хранится для него на наших серверах, и данные на этом устройстве. Сначала отмените платный тариф и экспортируйте резервную копию, если данные могут понадобиться: удаление необратимо.',
+          'Хранение и удаление',
+          'Данные хранятся, пока существует аккаунт. Удалить: Настройки → Безопасность и конфиденциальность → Удалить мой аккаунт.',
         ),
         LegalSection(
           'Возраст',
-          '${_app} предназначен для лиц от 16 лет. Если вы считаете, что аккаунт создал ребёнок, свяжитесь с нами ${_reachRu}, и мы его удалим.',
+          'Для лиц от 16 лет.',
         ),
         LegalSection(
-          'Изменения и контакты',
-          'Мы можем обновлять эту политику; дата выше показывает последнюю версию. По любым вопросам конфиденциальности свяжитесь с нами ${_reachRu}.',
+          'Контакты',
+          'По любому вопросу или запросу о ваших данных свяжитесь с нами ${_reachRu}.',
         ),
       ];
 
@@ -2934,60 +2574,36 @@ abstract final class LegalContent {
   // ---- Privacy (Swahili) ----
   static List<LegalSection> get _privacySw => <LegalSection>[
         LegalSection(
-          'Muhtasari',
-          'Sera hii inaeleza kwa ufupi kile ${_app} ya ${_brand} huhifadhi na chaguo ulizonazo. Data yako ya fedha ni yako: huhifadhiwa kwanza kwenye kifaa chako, na hatuiuzi kamwe, hatuonyeshi matangazo wala hatukufuatilii. Baadhi ya vipengele vya hiari hutuma data mahususi tu unapovitumia, kama ilivyoelezwa hapa chini.',
-        ),
-        LegalSection(
-          'Tunachokusanya',
-          'Unachoingiza: mapato, matumizi, bajeti, malengo, madeni, pochi, makundi na mapendeleo yako. Ukiwa na akaunti, pia barua pepe yako, mpango wako na kiasi ulichotumia DGOTIX AI na uchanganuzi wa risiti, ili mipaka ya mpango itumike. Hatuhifadhi maswali yako kwa DGOTIX AI wala picha za risiti; ukiripoti jibu, tunalihifadhi pamoja na dokezo lako ili kulikagua.',
-        ),
-        LegalSection(
-          'Data yako iko wapi',
-          'Kwanza kwenye kifaa chako, hivyo programu hufanya kazi bila akaunti wala mtandao. Ukiingia, nakala husawazishwa kwenye wingu letu salama ili upate data kwenye vifaa vingine; imeunganishwa na akaunti yako na ni wewe tu unayeweza kuifikia. Unaweza kuzima usawazishaji kwenye Mipangilio na kuweka data kwenye kifaa hiki tu.',
+          'Data yako',
+          'Data yako huhifadhiwa kwenye kifaa chako na kusawazishwa na akaunti ukiingia. Hatuiuzi kamwe wala hatuonyeshi matangazo.',
         ),
         LegalSection(
           'DGOTIX AI',
-          'DGOTIX AI ni ya hiari. Unapouliza swali, swali na muhtasari wa takwimu zako (jumla kwa mwezi na kundi, bajeti, salio na malengo — kiasi na tarehe tu, kamwe si madokezo, maelezo au majina unayochagua) hutumwa kupitia seva yetu kwa mtoa huduma wa AI (Google, OpenAI au Anthropic) ili kuandika jibu. Data yako haitumiki kufunza miundo ya AI na hatuhifadhi swali lako. Majibu ni ya kiotomatiki: kagua takwimu muhimu kabla ya kuchukua hatua.',
-        ),
-        LegalSection(
-          'Risiti',
-          'Risiti zinaweza kusomwa kwenye kifaa chako. Uchanganuzi wa wingu hutuma picha ya risiti kwa mtoa huduma wa AI ili kuisoma tu; picha haihifadhiwi.',
+          'Swali lako na muhtasari wa takwimu zako tu hutumwa kwa mtoa huduma wa AI (Google, OpenAI au Anthropic). Hakuna kinachohifadhiwa wala kutumika kufunza.',
         ),
         LegalSection(
           'Uingizaji wa sauti',
-          'Uingizaji wa sauti katika ${_app} ni wa hiari. Kwa uingizaji wa sauti, huduma ya sauti ya kifaa chako hubadilisha maneno kuwa maandishi kulingana na sera ya mtengenezaji; tunapokea maandishi tu na hatuhifadhi rekodi.',
+          'Uingizaji wa sauti katika ${_app} ni wa hiari. Kifaa chako hubadilisha sauti kuwa maandishi; tunapokea maandishi tu na hatuhifadhi rekodi yoyote.',
         ),
         LegalSection(
           'Nani hupokea data yako',
-          'Kile kipengele kinachohitaji tu, na unapokitumia tu: watoa huduma wetu wa kuhifadhi wingu na barua pepe (akaunti, usawazishaji na barua pepe za kuingia); ukaguzi wa kuzuia roboti unapoingia; watoa huduma wa AI walio juu (DGOTIX AI na uchanganuzi wa wingu); na Whop au PayPal ukinunua mpango — hukusanya maelezo ya malipo kwa sera zao, na hatuoni kadi yako kamwe. Viwango vya moja kwa moja hupatikana bila data yako yoyote binafsi.',
+          'Watoa huduma ambao programu inahitaji tu, na Whop au PayPal unapolipa. Hatuoni kadi yako kamwe.',
         ),
         LegalSection(
           'Usalama',
-          'Miunganisho imesimbwa, data ya kila akaunti imetenganishwa ili mwenyewe tu aweze kuisoma, na unaweza kufunga programu kwa PIN au alama ya kidole.',
+          'Miunganisho iliyosimbwa, na unaweza kufunga programu kwa PIN au alama ya kidole.',
         ),
         LegalSection(
-          'Tusichofanya kamwe',
-          'Hatuuzi wala kukodisha data yako, hatuonyeshi matangazo na hatufuatilii shughuli zako za fedha kwa uchambuzi.',
-        ),
-        LegalSection(
-          'Muda wa kuhifadhi data',
-          'Data kwenye kifaa hubaki hadi uifute au uondoe programu. Akaunti na data iliyosawazishwa huhifadhiwa wakati akaunti ipo na hufutwa unapoifuta. Watoa huduma wa malipo huhifadhi rekodi za bili zinazotakiwa na sheria.',
-        ),
-        LegalSection(
-          'Haki zako',
-          'Unaweza kuona, kusahihisha na kuhamisha data yako kwenye programu wakati wowote, kuzima usawazishaji na kufuta akaunti. Kwa ombi lingine lolote kuhusu data yako binafsi (kufikia, kusahihisha, kufuta au kupinga), wasiliana nasi ${_reachSw}; tunajibu haraka.',
-        ),
-        LegalSection(
-          'Kufuta akaunti',
-          'Mipangilio → Usalama na faragha → Futa akaunti yangu. Hii hufuta akaunti yako, kila kitu kilichohifadhiwa kwa ajili yake kwenye seva zetu na data kwenye kifaa hicho. Ghairi kwanza mpango wa kulipia na hamisha nakala rudufu ikiwa huenda ukahitaji data baadaye: kufuta hakurudishwi.',
+          'Kuhifadhi na kufuta',
+          'Data yako huhifadhiwa wakati akaunti ipo. Kuifuta: Mipangilio → Usalama na faragha → Futa akaunti yangu.',
         ),
         LegalSection(
           'Umri',
-          '${_app} ni kwa watu wenye umri wa miaka 16 na zaidi. Ukiamini mtoto ameunda akaunti, wasiliana nasi ${_reachSw} nasi tutaifuta.',
+          'Kwa watu wenye miaka 16 na zaidi.',
         ),
         LegalSection(
-          'Mabadiliko na mawasiliano',
-          'Tunaweza kusasisha sera hii; tarehe iliyo juu inaonyesha toleo jipya zaidi. Kwa swali lolote la faragha, wasiliana nasi ${_reachSw}.',
+          'Mawasiliano',
+          'Kwa swali au ombi lolote kuhusu data yako, wasiliana nasi ${_reachSw}.',
         ),
       ];
 
@@ -3113,60 +2729,36 @@ abstract final class LegalContent {
   // ---- Privacy (Hausa) ----
   static List<LegalSection> get _privacyHa => <LegalSection>[
         LegalSection(
-          'Taƙaitawa',
-          'Wannan manufar ta bayyana a taƙaice abin da ${_app} na ${_brand} ke adanawa da zaɓuɓɓukan da kake da su. Bayananka na kuɗi naka ne: ana fara adana su a na\'urarka, kuma ba za mu taɓa sayar da su ba, ba ma nuna talla, kuma ba ma bin diddiginka. Wasu fasaloli na zaɓi suna aika takamaiman bayanai ne kawai idan ka yi amfani da su, kamar yadda aka bayyana a ƙasa.',
-        ),
-        LegalSection(
-          'Abin da muke tattarawa',
-          'Abin da ka shigar: kuɗin shiga, kashe-kashe, kasafi, buri, basussuka, walat, rukunai da abubuwan da ka fi so. Tare da asusu, har da imel ɗinka, tsarinka da yawan amfani da DGOTIX AI da duba rasit, don iyakokin tsarin su yi aiki. Ba ma adana tambayoyinka ga DGOTIX AI ko hotunan rasit; idan ka kai rahoton amsa, muna adana ta tare da bayaninka don dubawa.',
-        ),
-        LegalSection(
-          'Ina bayananka suke',
-          'Da farko a na\'urarka, don haka manhajar tana aiki ba tare da asusu ko haɗin intanet ba. Idan ka shiga, ana daidaita kwafi a cikin girgijen mu mai tsaro don ka samu bayananka a sauran na\'urori; an haɗa shi da asusunka kuma kai kaɗai ke iya shiga. Za ka iya kashe daidaitawa a Saituna ka bar bayananka a wannan na\'urar kaɗai.',
+          'Bayananka',
+          'Ana adana bayananka a na\'urarka, kuma ana daidaita su da asusunka idan ka shiga. Ba za mu taɓa sayar da su ba, ba ma nuna talla.',
         ),
         LegalSection(
           'DGOTIX AI',
-          'DGOTIX AI na zaɓi ne. Idan ka yi tambaya, ana aika tambayar da taƙaitaccen lambobinka (jimla bisa wata da rukuni, kasafi, ma\'auni da buri — adadi da kwanan wata kawai, ba bayanan kula ko bayani ko sunayen da ka zaɓa ba) ta sabar mu zuwa mai samar da AI (Google, OpenAI ko Anthropic) don rubuta amsa. Ba a amfani da bayananka wajen horar da samfuran AI kuma ba ma adana tambayarka. Amsoshin na atomatik ne: duba muhimman lambobi kafin ka ɗauki mataki.',
-        ),
-        LegalSection(
-          'Rasit',
-          'Ana iya karanta rasit a na\'urarka. Duba ta girgije yana aika hoton rasit zuwa mai samar da AI don karantawa kawai; ba a adana hoton.',
+          'Tambayarka da taƙaitaccen lambobinka kawai ake aikawa ga mai samar da AI (Google, OpenAI ko Anthropic). Ba a adana komai ko amfani da shi wajen horo.',
         ),
         LegalSection(
           'Shigar da murya',
-          'Shigar da murya a ${_app} na zaɓi ne. Wajen shigar da murya, sabis ɗin magana na na\'urarka yana mayar da kalmominka rubutu bisa manufar mai yin sa; muna karɓar rubutun kawai kuma ba ma adana rikodi.',
+          'Shigar da murya a ${_app} na zaɓi ne. Na\'urarka tana mayar da muryarka rubutu; muna karɓar rubutun kawai kuma ba ma adana wani rikodi.',
         ),
         LegalSection(
           'Wa ke karɓar bayananka',
-          'Abin da fasali ke buƙata kawai, kuma lokacin da ka yi amfani da shi kawai: masu samar mana da ajiyar girgije da imel (asusu, daidaitawa da imel na shiga); binciken hana na\'urar bot a lokacin shiga; masu samar da AI da aka ambata a sama (DGOTIX AI da duba ta girgije); da Whop ko PayPal idan ka sayi tsari — suna tattara bayanan biyan kuɗi bisa manufofinsu, kuma ba za mu taɓa ganin katinka ba. Ana samun farashin kai tsaye ba tare da wani bayaninka na sirri ba.',
+          'Masu samar da sabis da manhajar ke buƙata kawai, da Whop ko PayPal lokacin biya. Ba za mu taɓa ganin katinka ba.',
         ),
         LegalSection(
           'Tsaro',
-          'Haɗin suna rufe da ɓoyayyiyar lamba, bayanan kowane asusu an raba su domin mai shi kaɗai ya karanta, kuma za ka iya kulle manhajar da PIN ko zanen yatsa.',
+          'Haɗi mai ɓoyayyiyar lamba, kuma za ka iya kulle manhajar da PIN ko zanen yatsa.',
         ),
         LegalSection(
-          'Abin da ba za mu taɓa yi ba',
-          'Ba ma sayar ko ba da hayar bayananka, ba ma nuna talla, kuma ba ma bin ayyukanka na kuɗi don nazari.',
-        ),
-        LegalSection(
-          'Tsawon lokacin adana bayanai',
-          'Bayanai a na\'urarka suna nan har sai ka goge su ko ka cire manhajar. Ana adana asusunka da bayanan da aka daidaita muddin asusun yana nan, kuma ana goge su idan ka share shi. Masu biyan kuɗi suna adana bayanan biya da doka ta buƙata.',
-        ),
-        LegalSection(
-          'Haƙƙoƙinka',
-          'Za ka iya gani, gyara da fitar da bayananka a manhajar kowane lokaci, kashe daidaitawa da share asusunka. Don duk wani buƙata game da bayananka na sirri (samun dama, gyara, gogewa ko ƙin yarda), tuntuɓe mu ${_reachHa}; muna amsawa da sauri.',
-        ),
-        LegalSection(
-          'Share asusunka',
-          'Saituna → Tsaro da sirri → Share asusuna. Wannan yana goge asusunka, duk abin da aka adana masa a sabar mu da bayanan da ke wannan na\'urar. Soke duk wani tsari na biya da farko, ka fitar da ajiya idan za ka iya buƙatar bayananka nan gaba: share ba ya dawowa.',
+          'Adanawa da gogewa',
+          'Ana adana bayananka muddin asusunka yana nan. Don share shi: Saituna → Tsaro da sirri → Share asusuna.',
         ),
         LegalSection(
           'Shekaru',
-          '${_app} na mutane masu shekaru 16 zuwa sama ne. Idan kana ganin yaro ya ƙirƙiri asusu, tuntuɓe mu ${_reachHa} za mu share shi.',
+          'Na mutane masu shekaru 16 zuwa sama.',
         ),
         LegalSection(
-          'Canje-canje da tuntuɓa',
-          'Muna iya sabunta wannan manufar; kwanan watan da ke sama yana nuna sabon sigar. Don kowace tambaya game da sirri, tuntuɓe mu ${_reachHa}.',
+          'Tuntuɓa',
+          'Don kowace tambaya ko buƙata game da bayananka, tuntuɓe mu ${_reachHa}.',
         ),
       ];
 
@@ -3289,60 +2881,36 @@ abstract final class LegalContent {
   // ---- Privacy (Afrikaans) ----
   static List<LegalSection> get _privacyAf => <LegalSection>[
         LegalSection(
-          'Oorsig',
-          'Hierdie beleid verduidelik kortliks wat ${_app} van ${_brand} bewaar en watter keuses jy het. Jou finansiële data is joune: dit word eers op jou toestel gestoor, en ons verkoop dit nooit, wys geen advertensies nie en volg jou nie. ’n Paar opsionele kenmerke stuur bepaalde data net wanneer jy hulle gebruik, soos hieronder beskryf.',
-        ),
-        LegalSection(
-          'Wat ons insamel',
-          'Wat jy invoer: inkomste, uitgawes, begrotings, doelwitte, skuld, beursies, kategorieë en jou voorkeure. Met ’n rekening ook jou e-posadres, jou plan en hoeveel jy DGOTIX AI en strokieskandering gebruik het, sodat jou plan se limiete geld. Ons bewaar nie jou vrae aan DGOTIX AI of jou strokiebeelde nie; as jy ’n antwoord rapporteer, bewaar ons dit met jou nota om dit na te gaan.',
-        ),
-        LegalSection(
-          'Waar jou data is',
-          'Eers op jou toestel, sodat die app sonder rekening of verbinding werk. As jy aanmeld, word ’n kopie na ons veilige wolk gesinkroniseer sodat jy jou data op ander toestelle kry; dit is aan jou rekening gekoppel en net jy het toegang. Jy kan sinkronisering in Instellings afskakel en jou data net op hierdie toestel hou.',
+          'Jou data',
+          'Jou data word op jou toestel gestoor en met jou rekening gesinkroniseer as jy aanmeld. Ons verkoop dit nooit en wys geen advertensies nie.',
         ),
         LegalSection(
           'DGOTIX AI',
-          'DGOTIX AI is opsioneel. As jy ’n vraag vra, word die vraag en ’n opsomming van jou syfers (totale per maand en kategorie, begrotings, saldo’s en doelwitte — net bedrae en datums, nooit jou notas, beskrywings of name wat jy kies nie) deur ons bediener na ’n KI-verskaffer (Google, OpenAI of Anthropic) gestuur om die antwoord te skryf. Jou data word nie gebruik om KI-modelle op te lei nie en ons bewaar nie jou vraag nie. Antwoorde is outomaties: kyk belangrike syfers na voor jy optree.',
-        ),
-        LegalSection(
-          'Strokies',
-          'Strokies kan op jou toestel gelees word. Wolkskandering stuur die strokiebeeld net na ’n KI-verskaffer om dit te lees; die beeld word nie bewaar nie.',
+          'Net jou vraag en ’n opsomming van jou syfers gaan na ’n KI-verskaffer (Google, OpenAI of Anthropic). Niks word bewaar of vir opleiding gebruik nie.',
         ),
         LegalSection(
           'Steminvoer',
-          'Steminvoer in ${_app} is opsioneel. Met steminvoer verander jou toestel se spraakdiens jou woorde in teks volgens sy vervaardiger se beleid; ons ontvang net die teks en bewaar geen opname nie.',
+          'Steminvoer in ${_app} is opsioneel. Jou toestel verander jou stem in teks; ons ontvang net die teks en bewaar geen opname nie.',
         ),
         LegalSection(
           'Wie jou data ontvang',
-          'Net wat ’n kenmerk nodig het, en net wanneer jy dit gebruik: ons wolkgasheer- en e-posverskaffers (rekeninge, sinkronisering en aanmeld-e-posse); ’n bot-beskermingstoets by aanmelding; die KI-verskaffers hierbo (DGOTIX AI en wolkskandering); en Whop of PayPal as jy ’n plan koop — hulle samel jou betaalbesonderhede volgens hul eie beleide in, en ons sien nooit jou kaart nie. Lewendige koerse word sonder enige persoonlike data van jou gehaal.',
+          'Net die diensverskaffers wat die app nodig het, en Whop of PayPal wanneer jy betaal. Ons sien nooit jou kaart nie.',
         ),
         LegalSection(
           'Sekuriteit',
-          'Verbindings is geënkripteer, elke rekening se data word apart gehou sodat net die eienaar dit kan lees, en jy kan die app met ’n PIN of vingerafdruk sluit.',
+          'Geënkripteerde verbindings, en jy kan die app met ’n PIN of vingerafdruk sluit.',
         ),
         LegalSection(
-          'Wat ons nooit doen nie',
-          'Ons verkoop of verhuur nie jou data nie, wys nie advertensies nie en volg nie jou finansiële aktiwiteit vir ontleding nie.',
-        ),
-        LegalSection(
-          'Hoe lank ons data bewaar',
-          'Data op jou toestel bly tot jy dit uitvee of die app verwyder. Jou rekening en gesinkroniseerde data word bewaar solank die rekening bestaan en uitgevee wanneer jy dit skrap. Betaalverskaffers bewaar die faktuurrekords wat die wet vereis.',
-        ),
-        LegalSection(
-          'Jou regte',
-          'Jy kan jou data enige tyd in die app sien, regstel en uitvoer, sinkronisering afskakel en jou rekening skrap. Vir enige ander versoek oor jou persoonlike data (toegang, regstelling, uitvee of beswaar), kontak ons ${_reachAf}; ons antwoord vinnig.',
-        ),
-        LegalSection(
-          'Jou rekening skrap',
-          'Instellings → Sekuriteit en privaatheid → Skrap my rekening. Dit vee jou rekening uit, alles wat daarvoor op ons bedieners gestoor is, en die data op daardie toestel. Kanselleer eers ’n betaalde plan en voer ’n rugsteun uit as jy jou data later dalk wil hê: skrap kan nie ongedaan gemaak word nie.',
+          'Bewaar en skrap',
+          'Jou data word bewaar solank jou rekening bestaan. Om dit te skrap: Instellings → Sekuriteit en privaatheid → Skrap my rekening.',
         ),
         LegalSection(
           'Ouderdom',
-          '${_app} is vir mense van 16 jaar en ouer. As jy glo ’n kind het ’n rekening geskep, kontak ons ${_reachAf} en ons skrap dit.',
+          'Vir mense van 16 jaar en ouer.',
         ),
         LegalSection(
-          'Veranderinge en kontak',
-          'Ons kan hierdie beleid bywerk; die datum hierbo toon die nuutste weergawe. Vir enige privaatheidsvraag, kontak ons ${_reachAf}.',
+          'Kontak',
+          'Vir enige vraag of versoek oor jou data, kontak ons ${_reachAf}.',
         ),
       ];
 
@@ -3468,60 +3036,36 @@ abstract final class LegalContent {
   // ---- Privacy (Persian) ----
   static List<LegalSection> get _privacyFa => <LegalSection>[
         LegalSection(
-          'نمای کلی',
-          'این سیاست به‌طور خلاصه توضیح می‌دهد ${_app} از ${_brand} چه چیزی نگه می‌دارد و چه اختیاراتی دارید. داده‌های مالی شما متعلق به شماست: ابتدا روی دستگاهتان ذخیره می‌شود و ما هرگز آن را نمی‌فروشیم، تبلیغ نشان نمی‌دهیم و شما را ردیابی نمی‌کنیم. برخی ویژگی‌های اختیاری فقط هنگام استفاده داده‌های مشخصی می‌فرستند، چنان‌که در ادامه آمده است.',
-        ),
-        LegalSection(
-          'چه چیزی جمع‌آوری می‌کنیم',
-          'آنچه وارد می‌کنید: درآمدها، هزینه‌ها، بودجه‌ها، اهداف، بدهی‌ها، کیف‌پول‌ها، دسته‌ها و ترجیحات شما. با حساب کاربری، همچنین ایمیل، اشتراک و میزان استفاده از DGOTIX AI و اسکن رسید، تا محدودیت‌های اشتراک اعمال شود. پرسش‌های شما از DGOTIX AI و تصاویر رسیدها را نگه نمی‌داریم؛ اگر پاسخی را گزارش کنید، آن را با یادداشتتان برای بررسی نگه می‌داریم.',
-        ),
-        LegalSection(
-          'داده‌های شما کجاست',
-          'ابتدا روی دستگاه شما، پس برنامه بدون حساب و اتصال کار می‌کند. اگر وارد شوید، یک نسخه در ابر امن ما همگام می‌شود تا داده‌ها را در دستگاه‌های دیگر داشته باشید؛ به حساب شما وابسته است و فقط شما به آن دسترسی دارید. می‌توانید همگام‌سازی را در تنظیمات خاموش کنید و داده‌ها را فقط روی این دستگاه نگه دارید.',
+          'داده‌های شما',
+          'داده‌های شما روی دستگاهتان ذخیره می‌شود و اگر وارد شوید با حسابتان همگام می‌شود. هرگز آن را نمی‌فروشیم و تبلیغ نشان نمی‌دهیم.',
         ),
         LegalSection(
           'DGOTIX AI',
-          'DGOTIX AI اختیاری است. وقتی پرسشی می‌پرسید، پرسش و خلاصه‌ای از ارقام شما (مجموع‌ها بر حسب ماه و دسته، بودجه‌ها، موجودی‌ها و اهداف — فقط مبالغ و تاریخ‌ها، هرگز یادداشت‌ها، توضیحات یا نام‌هایی که می‌گذارید) از طریق سرور ما به یک ارائه‌دهندهٔ هوش مصنوعی (Google، OpenAI یا Anthropic) فرستاده می‌شود تا پاسخ نوشته شود. داده‌های شما برای آموزش مدل‌های هوش مصنوعی استفاده نمی‌شود و پرسش شما را نگه نمی‌داریم. پاسخ‌ها خودکارند: پیش از اقدام، ارقام مهم را بررسی کنید.',
-        ),
-        LegalSection(
-          'رسیدها',
-          'رسیدها می‌توانند روی دستگاه شما خوانده شوند. اسکن ابری تصویر رسید را فقط برای خواندن به یک ارائه‌دهندهٔ هوش مصنوعی می‌فرستد؛ تصویر نگه داشته نمی‌شود.',
+          'فقط پرسش شما و خلاصه‌ای از ارقامتان به یک ارائه‌دهندهٔ هوش مصنوعی (Google، OpenAI یا Anthropic) فرستاده می‌شود. چیزی نگه داشته نمی‌شود و برای آموزش استفاده نمی‌شود.',
         ),
         LegalSection(
           'ورود صوتی',
-          'ورود صوتی در ${_app} اختیاری است. در ورود صوتی، سرویس گفتار دستگاه شما طبق سیاست سازنده‌اش سخنانتان را به متن تبدیل می‌کند؛ ما فقط متن را دریافت می‌کنیم و هیچ ضبطی نگه نمی‌داریم.',
+          'ورود صوتی در ${_app} اختیاری است. دستگاه شما صدایتان را به متن تبدیل می‌کند؛ ما فقط متن را دریافت می‌کنیم و هیچ ضبطی نگه نمی‌داریم.',
         ),
         LegalSection(
           'چه کسانی داده‌های شما را دریافت می‌کنند',
-          'فقط آنچه یک ویژگی نیاز دارد و فقط هنگام استفاده: ارائه‌دهندگان میزبانی ابری و ایمیل ما (حساب‌ها، همگام‌سازی و ایمیل‌های ورود)؛ بررسی ضدربات هنگام ورود؛ ارائه‌دهندگان هوش مصنوعی بالا (DGOTIX AI و اسکن ابری)؛ و Whop یا PayPal اگر اشتراک بخرید — آن‌ها اطلاعات پرداخت را طبق سیاست خود جمع می‌کنند و ما هرگز کارت شما را نمی‌بینیم. نرخ‌های زنده بدون هیچ دادهٔ شخصی دریافت می‌شوند.',
+          'فقط ارائه‌دهندگان خدماتی که برنامه برای کار لازم دارد، و Whop یا PayPal هنگام پرداخت. ما هرگز کارت شما را نمی‌بینیم.',
         ),
         LegalSection(
           'امنیت',
-          'اتصال‌ها رمزگذاری شده‌اند، دادهٔ هر حساب جداست تا فقط صاحبش بتواند بخواند، و می‌توانید برنامه را با رمز یا اثر انگشت قفل کنید.',
+          'اتصال‌های رمزگذاری‌شده، و می‌توانید برنامه را با رمز یا اثر انگشت قفل کنید.',
         ),
         LegalSection(
-          'کارهایی که هرگز نمی‌کنیم',
-          'داده‌های شما را نمی‌فروشیم یا اجاره نمی‌دهیم، تبلیغ نشان نمی‌دهیم و فعالیت مالی شما را برای تحلیل ردیابی نمی‌کنیم.',
-        ),
-        LegalSection(
-          'مدت نگهداری داده‌ها',
-          'داده‌های روی دستگاه تا زمانی که آن‌ها را حذف کنید یا برنامه را پاک کنید باقی می‌مانند. حساب و داده‌های همگام‌شده تا وقتی حساب وجود دارد نگه داشته و با حذف آن پاک می‌شوند. ارائه‌دهندگان پرداخت سوابق صورت‌حسابی را که قانون لازم می‌داند نگه می‌دارند.',
-        ),
-        LegalSection(
-          'حقوق شما',
-          'می‌توانید هر زمان داده‌هایتان را در برنامه ببینید، اصلاح و صادر کنید، همگام‌سازی را خاموش کنید و حسابتان را حذف کنید. برای هر درخواست دیگری دربارهٔ داده‌های شخصی‌تان (دسترسی، اصلاح، حذف یا اعتراض) با ما ${_reachFa} تماس بگیرید؛ به‌سرعت پاسخ می‌دهیم.',
-        ),
-        LegalSection(
-          'حذف حساب',
-          'تنظیمات ← امنیت و حریم خصوصی ← حذف حساب من. این کار حساب شما، هرچه برای آن روی سرورهای ما ذخیره شده و داده‌های آن دستگاه را پاک می‌کند. ابتدا اشتراک پولی را لغو کنید و اگر ممکن است بعداً داده‌ها را بخواهید پشتیبان بگیرید: حذف بازگشت‌ناپذیر است.',
+          'نگهداری و حذف',
+          'داده‌های شما تا وقتی حساب وجود دارد نگه داشته می‌شود. برای حذف: تنظیمات ← امنیت و حریم خصوصی ← حذف حساب من.',
         ),
         LegalSection(
           'سن',
-          '${_app} برای افراد ۱۶ سال به بالاست. اگر فکر می‌کنید کودکی حساب ساخته است، با ما ${_reachFa} تماس بگیرید تا آن را حذف کنیم.',
+          'برای افراد ۱۶ سال به بالا.',
         ),
         LegalSection(
-          'تغییرات و تماس',
-          'ممکن است این سیاست را به‌روز کنیم؛ تاریخ بالا آخرین نسخه را نشان می‌دهد. برای هر پرسش دربارهٔ حریم خصوصی، با ما ${_reachFa} تماس بگیرید.',
+          'تماس',
+          'برای هر پرسش یا درخواست دربارهٔ داده‌هایتان، با ما ${_reachFa} تماس بگیرید.',
         ),
       ];
 
@@ -3639,60 +3183,36 @@ abstract final class LegalContent {
   // ---- Privacy (Hindi) ----
   static List<LegalSection> get _privacyHi => <LegalSection>[
         LegalSection(
-          'अवलोकन',
-          'यह नीति संक्षेप में बताती है कि ${_brand} का ${_app} क्या रखता है और आपके पास क्या विकल्प हैं। आपका वित्तीय डेटा आपका है: यह पहले आपके डिवाइस पर सहेजा जाता है, और हम इसे कभी नहीं बेचते, विज्ञापन नहीं दिखाते और आपको ट्रैक नहीं करते। कुछ वैकल्पिक सुविधाएँ केवल उपयोग करने पर ही विशिष्ट डेटा भेजती हैं, जैसा नीचे बताया गया है।',
-        ),
-        LegalSection(
-          'हम क्या एकत्र करते हैं',
-          'जो आप दर्ज करते हैं: आय, खर्च, बजट, लक्ष्य, कर्ज़, वॉलेट, श्रेणियाँ और आपकी पसंद। खाते के साथ आपका ईमेल, आपका प्लान और DGOTIX AI व रसीद स्कैनिंग का उपयोग भी, ताकि प्लान की सीमाएँ लागू हों। हम DGOTIX AI से आपके प्रश्न और रसीदों की छवियाँ नहीं रखते; यदि आप किसी उत्तर की रिपोर्ट करें, तो समीक्षा के लिए उसे आपकी टिप्पणी के साथ रखते हैं।',
-        ),
-        LegalSection(
-          'आपका डेटा कहाँ है',
-          'पहले आपके डिवाइस पर, इसलिए ऐप बिना खाते और कनेक्शन के काम करता है। साइन इन करने पर एक प्रति हमारे सुरक्षित क्लाउड में सिंक होती है ताकि डेटा आपके अन्य डिवाइसों पर मिले; यह आपके खाते से जुड़ी है और केवल आप ही इसे देख सकते हैं। आप सेटिंग्स में सिंक बंद करके डेटा केवल इसी डिवाइस पर रख सकते हैं।',
+          'आपका डेटा',
+          'आपका डेटा आपके डिवाइस पर सहेजा जाता है, और साइन इन करने पर आपके खाते से सिंक होता है। हम इसे कभी नहीं बेचते और विज्ञापन नहीं दिखाते।',
         ),
         LegalSection(
           'DGOTIX AI',
-          'DGOTIX AI वैकल्पिक है। प्रश्न पूछने पर प्रश्न और आपके आंकड़ों का सारांश (महीने और श्रेणी के अनुसार योग, बजट, शेष राशि और लक्ष्य — केवल राशियाँ और तिथियाँ, कभी आपके नोट्स, विवरण या आपके दिए नाम नहीं) हमारे सर्वर के माध्यम से एक AI प्रदाता (Google, OpenAI या Anthropic) को उत्तर लिखने के लिए भेजा जाता है। आपका डेटा AI मॉडलों को प्रशिक्षित करने में उपयोग नहीं होता और हम आपका प्रश्न नहीं रखते। उत्तर स्वचालित हैं: कार्य करने से पहले महत्वपूर्ण आंकड़े जाँचें।',
-        ),
-        LegalSection(
-          'रसीदें',
-          'रसीदें आपके डिवाइस पर पढ़ी जा सकती हैं। क्लाउड स्कैनिंग रसीद की छवि केवल पढ़ने के लिए AI प्रदाता को भेजती है; छवि नहीं रखी जाती।',
+          'केवल आपका प्रश्न और आंकड़ों का सारांश एक AI प्रदाता (Google, OpenAI या Anthropic) को जाता है। कुछ भी रखा नहीं जाता और न प्रशिक्षण में उपयोग होता है।',
         ),
         LegalSection(
           'आवाज़ से प्रविष्टि',
-          '${_app} में आवाज़ से प्रविष्टि वैकल्पिक है। आवाज़ से प्रविष्टि में आपके डिवाइस की वाक् सेवा अपने निर्माता की नीति के अनुसार आपके शब्दों को पाठ में बदलती है; हमें केवल पाठ मिलता है और कोई रिकॉर्डिंग नहीं रखी जाती।',
+          '${_app} में आवाज़ से प्रविष्टि वैकल्पिक है। आपका डिवाइस आवाज़ को पाठ में बदलता है; हमें केवल पाठ मिलता है और कोई रिकॉर्डिंग नहीं रखी जाती।',
         ),
         LegalSection(
           'आपका डेटा किसे मिलता है',
-          'केवल वही जो किसी सुविधा को चाहिए, और केवल उपयोग करने पर: हमारे क्लाउड होस्टिंग और ईमेल प्रदाता (खाते, सिंक और साइन-इन ईमेल); साइन-इन पर बॉट-सुरक्षा जाँच; ऊपर बताए AI प्रदाता (DGOTIX AI और क्लाउड स्कैनिंग); और प्लान खरीदने पर Whop या PayPal — वे अपनी नीतियों के तहत भुगतान विवरण लेते हैं, हम आपका कार्ड कभी नहीं देखते। लाइव दरें आपके किसी व्यक्तिगत डेटा के बिना ली जाती हैं।',
+          'केवल वे सेवा प्रदाता जिनकी ऐप को ज़रूरत है, और भुगतान पर Whop या PayPal। हम आपका कार्ड कभी नहीं देखते।',
         ),
         LegalSection(
           'सुरक्षा',
-          'कनेक्शन एन्क्रिप्टेड हैं, हर खाते का डेटा अलग रखा जाता है ताकि केवल उसका मालिक पढ़ सके, और आप ऐप को PIN या फ़िंगरप्रिंट से लॉक कर सकते हैं।',
+          'एन्क्रिप्टेड कनेक्शन, और आप ऐप को PIN या फ़िंगरप्रिंट से लॉक कर सकते हैं।',
         ),
         LegalSection(
-          'जो हम कभी नहीं करते',
-          'हम आपका डेटा नहीं बेचते या किराये पर नहीं देते, विज्ञापन नहीं दिखाते और विश्लेषण के लिए आपकी वित्तीय गतिविधि ट्रैक नहीं करते।',
-        ),
-        LegalSection(
-          'डेटा कितने समय रखा जाता है',
-          'डिवाइस पर डेटा तब तक रहता है जब तक आप उसे हटाएँ या ऐप न निकालें। आपका खाता और सिंक डेटा खाता रहने तक रखा जाता है और खाता हटाने पर मिटा दिया जाता है। भुगतान प्रदाता कानून द्वारा आवश्यक बिलिंग रिकॉर्ड रखते हैं।',
-        ),
-        LegalSection(
-          'आपके अधिकार',
-          'आप ऐप में कभी भी अपना डेटा देख, सुधार और निर्यात कर सकते हैं, सिंक बंद कर सकते हैं और खाता हटा सकते हैं। अपने व्यक्तिगत डेटा के बारे में किसी अन्य अनुरोध (पहुँच, सुधार, हटाना या आपत्ति) के लिए हमसे ${_reachHi} संपर्क करें; हम जल्दी उत्तर देते हैं।',
-        ),
-        LegalSection(
-          'खाता हटाना',
-          'सेटिंग्स → सुरक्षा और गोपनीयता → मेरा खाता हटाएँ। इससे आपका खाता, हमारे सर्वरों पर उसके लिए सहेजा सब कुछ और उस डिवाइस का डेटा मिट जाता है। पहले कोई भी सशुल्क प्लान रद्द करें और यदि बाद में डेटा चाहिए हो तो बैकअप निर्यात करें: हटाना वापस नहीं होता।',
+          'रखना और हटाना',
+          'आपका डेटा खाता रहने तक रखा जाता है। हटाने के लिए: सेटिंग्स → सुरक्षा और गोपनीयता → मेरा खाता हटाएँ।',
         ),
         LegalSection(
           'आयु',
-          '${_app} 16 वर्ष और उससे अधिक आयु के लोगों के लिए है। यदि आपको लगे कि किसी बच्चे ने खाता बनाया है, तो हमसे ${_reachHi} संपर्क करें, हम उसे हटा देंगे।',
+          '16 वर्ष और उससे अधिक आयु के लिए।',
         ),
         LegalSection(
-          'बदलाव और संपर्क',
-          'हम यह नीति अपडेट कर सकते हैं; ऊपर की तिथि नवीनतम संस्करण दिखाती है। गोपनीयता के किसी प्रश्न के लिए हमसे ${_reachHi} संपर्क करें।',
+          'संपर्क',
+          'अपने डेटा से जुड़े किसी प्रश्न या अनुरोध के लिए हमसे ${_reachHi} संपर्क करें।',
         ),
       ];
 
@@ -3808,60 +3328,36 @@ abstract final class LegalContent {
   // ---- Privacy (Chinese) ----
   static List<LegalSection> get _privacyZh => <LegalSection>[
         LegalSection(
-          '概述',
-          '本政策简要说明 ${_brand} 的 ${_app} 会保存什么，以及你有哪些选择。你的财务数据属于你：它们首先保存在你的设备上，我们从不出售、不展示广告、也不追踪你。少数可选功能只在你使用时才发送特定数据，详见下文。',
-        ),
-        LegalSection(
-          '我们收集什么',
-          '你输入的内容：收入、支出、预算、目标、债务、钱包、分类和偏好设置。若创建账户，还包括你的邮箱、你的方案，以及 DGOTIX AI 和小票扫描的使用量，以便执行方案的限额。我们不保存你向 DGOTIX AI 提出的问题，也不保存小票图片；若你举报某个回答，我们会连同你的备注保存该回答以便审核。',
-        ),
-        LegalSection(
-          '你的数据存放在哪里',
-          '首先在你的设备上，因此无需账户或网络也能使用。登录后，一份副本会同步到我们安全的云端，让你在其他设备上找到数据；它与你的账户绑定，只有你能访问。你可以在设置中关闭同步，只把数据留在本设备上。',
+          '你的数据',
+          '你的数据保存在你的设备上，登录后会同步到你的账户。我们从不出售，也不展示广告。',
         ),
         LegalSection(
           'DGOTIX AI',
-          'DGOTIX AI 为可选功能。当你提问时，问题和你的数字摘要（按月和分类的合计、预算、余额和目标——只有金额和日期，绝不包含你的备注、描述或你起的名字）会经由我们的服务器发送给一家 AI 服务商（Google、OpenAI 或 Anthropic）来生成回答。你的数据不会用于训练 AI 模型，我们也不保存你的问题。回答为自动生成：行动前请核对重要数字。',
-        ),
-        LegalSection(
-          '小票',
-          '小票可以在你的设备上识别。云端扫描只是为了识别，才把小票图片发送给 AI 服务商；图片不会保存。',
+          '只有你的问题和数字摘要会发送给 AI 服务商（Google、OpenAI 或 Anthropic）。不会保存，也不会用于训练。',
         ),
         LegalSection(
           '语音输入',
-          '${_app} 的语音输入为可选功能。使用语音输入时，你设备的语音服务按其厂商的政策把话语转为文字；我们只收到文字，不保存任何录音。你随时可以不用麦克风，改为手动输入；在系统设置中也可以随时收回麦克风权限。只有在你点按麦克风按钮之后，应用才会开始听写；再次点按或说完后即停止。',
+          '${_app} 的语音输入为可选功能。你的设备会把语音转为文字；我们只收到文字，不保存任何录音。你也可以不用麦克风，改为手动输入；麦克风权限可随时在系统设置中收回。只有在你点按麦克风按钮之后才会开始听写，再次点按或说完后即停止，全程不会在后台录音。',
         ),
         LegalSection(
           '谁会收到你的数据',
-          '只有功能所需的内容，并且只在你使用时：我们的云托管和邮件服务商（账户、同步和登录邮件）；登录时的防机器人验证；上述 AI 服务商（DGOTIX AI 和云端扫描）；以及你购买方案时的 Whop 或 PayPal——它们依各自政策收集付款信息，我们从不会看到你的银行卡。实时汇率和价格的获取不含任何个人数据。',
+          '只有应用运行所必需的服务商，以及付款时的 Whop 或 PayPal。我们从不会看到你的银行卡。',
         ),
         LegalSection(
           '安全',
-          '连接经过加密，每个账户的数据彼此隔离，只有本人能读取；你还可以用 PIN 或指纹锁定应用。',
+          '连接经过加密，你还可以用 PIN 或指纹锁定应用。',
         ),
         LegalSection(
-          '我们绝不做的事',
-          '我们不出售或出租你的数据，不展示广告，也不为分析而追踪你的财务活动。',
-        ),
-        LegalSection(
-          '数据保留多久',
-          '设备上的数据会一直保留，直到你删除它或卸载应用。你的账户和同步数据在账户存在期间保留，删除账户时一并清除。支付服务商会保留法律要求的账单记录。',
-        ),
-        LegalSection(
-          '你的权利',
-          '你随时可以在应用中查看、更正和导出数据，关闭同步并删除账户。关于个人数据的其他任何请求（访问、更正、删除或反对），请通过 ${_reachZh} 联系我们；我们会尽快回复。',
-        ),
-        LegalSection(
-          '删除你的账户',
-          '设置 → 安全和隐私 → 删除我的账户。这会清除你的账户、我们服务器上为它保存的一切，以及该设备上的数据。请先取消付费方案；如果以后可能还需要数据，请先导出备份：删除无法撤销。',
+          '保留与删除',
+          '账户存在期间保留你的数据。删除方法：设置 → 安全和隐私 → 删除我的账户。',
         ),
         LegalSection(
           '年龄',
-          '${_app} 面向 16 岁及以上的用户。若你认为有儿童创建了账户，请通过 ${_reachZh} 联系我们，我们会将其删除。',
+          '面向 16 岁及以上的用户。',
         ),
         LegalSection(
-          '变更与联系',
-          '我们可能会更新本政策；上方日期为最新版本。如有任何隐私问题，请通过 ${_reachZh} 联系我们。',
+          '联系',
+          '关于你的数据的任何问题或请求，请通过 ${_reachZh} 联系我们。',
         ),
       ];
 
@@ -3965,60 +3461,36 @@ abstract final class LegalContent {
   // ---- Privacy (Japanese) ----
   static List<LegalSection> get _privacyJa => <LegalSection>[
         LegalSection(
-          '概要',
-          '本ポリシーは、${_brand} の ${_app} が何を保存し、どんな選択肢があるかを簡潔に説明します。あなたの家計データはあなたのものです。まず端末に保存され、販売・広告表示・追跡は一切しません。一部の任意機能は、使ったときだけ特定のデータを送信します（下記参照）。',
-        ),
-        LegalSection(
-          '収集する情報',
-          '入力した内容：収入、支出、予算、目標、借入、財布、カテゴリー、設定。アカウントを作成した場合は、メールアドレス、プラン、DGOTIX AI とレシート読み取りの利用量も、プランの上限を適用するために保存します。DGOTIX AI への質問やレシート画像は保存しません。回答を報告された場合は、確認のためその回答とメモを保存します。',
-        ),
-        LegalSection(
-          'データの保存場所',
-          'まず端末に保存されるため、アカウントや通信がなくても使えます。ログインすると、ほかの端末でも見られるよう、安全なクラウドにコピーが同期されます。コピーはあなたのアカウントに紐づき、あなただけがアクセスできます。設定で同期をオフにすれば、この端末だけに保存できます。',
+          'あなたのデータ',
+          'データは端末に保存され、ログインするとアカウントと同期されます。販売や広告表示は一切しません。',
         ),
         LegalSection(
           'DGOTIX AI',
-          'DGOTIX AI は任意です。質問すると、その質問と数字の要約（月別・カテゴリー別の合計、予算、残高、目標——金額と日付のみで、メモ・説明・あなたが付けた名前は含みません）が当社サーバーを通じて AI 事業者（Google、OpenAI または Anthropic）に送られ、回答が作成されます。データが AI モデルの学習に使われることはなく、質問も保存しません。回答は自動生成なので、重要な数字は行動の前に確認してください。',
-        ),
-        LegalSection(
-          'レシート',
-          'レシートは端末上で読み取れます。クラウド読み取りでは、読み取りのためだけにレシート画像を AI 事業者へ送信し、画像は保存しません。',
+          '質問と数字の要約だけが AI 事業者（Google、OpenAI または Anthropic）に送られます。保存も学習への利用もしません。',
         ),
         LegalSection(
           '音声入力',
-          '${_app} の音声入力は任意です。音声入力では、端末の音声サービスがメーカーの方針に従って話し言葉を文字にします。当社が受け取るのは文字だけで、録音は保存しません。マイクを使わずに手入力することもでき、マイクの許可は端末の設定でいつでも取り消せます。',
+          '${_app} の音声入力は任意です。端末が音声を文字にし、当社が受け取るのは文字だけで、録音は保存しません。マイクを使わずに手入力することもでき、マイクの許可は端末の設定でいつでも取り消せます。マイクボタンを押したときだけ聞き取りを始めます。',
         ),
         LegalSection(
           'データを受け取る先',
-          '機能に必要なものだけを、使ったときだけ：クラウドのホスティングとメールの事業者（アカウント、同期、ログインメール）、ログイン時のボット対策チェック、上記の AI 事業者（DGOTIX AI とクラウド読み取り）、プラン購入時の Whop または PayPal——支払い情報は各社の方針で収集され、当社がカード情報を見ることはありません。リアルタイムのレートは個人データなしで取得します。',
+          'アプリの動作に必要なサービス事業者と、支払い時の Whop または PayPal だけです。カード情報を当社が見ることはありません。',
         ),
         LegalSection(
           'セキュリティ',
-          '通信は暗号化され、各アカウントのデータは分離されて本人だけが読めます。アプリは PIN や指紋でロックできます。',
+          '通信は暗号化され、アプリは PIN や指紋でロックできます。',
         ),
         LegalSection(
-          '当社が決してしないこと',
-          'データの販売や貸与、広告表示、分析目的での家計活動の追跡は行いません。',
-        ),
-        LegalSection(
-          'データの保存期間',
-          '端末のデータは、削除するかアプリを削除するまで残ります。アカウントと同期データはアカウントがある間保存され、削除時に消去されます。決済事業者は法律で求められる請求記録を保管します。',
-        ),
-        LegalSection(
-          'あなたの権利',
-          'アプリでいつでもデータの確認・修正・書き出し、同期のオフ、アカウントの削除ができます。個人データに関するその他のご依頼（開示、訂正、削除、異議）は ${_reachJa} までご連絡ください。速やかに対応します。',
-        ),
-        LegalSection(
-          'アカウントの削除',
-          '設定 → セキュリティとプライバシー → アカウントを削除。これにより、アカウント、当社サーバーに保存されたすべての情報、その端末のデータが消去されます。先に有料プランを解約し、後でデータが必要になりそうならバックアップを書き出してください。削除は取り消せません。',
+          '保存と削除',
+          'データはアカウントがある間保存されます。削除するには：設定 → セキュリティとプライバシー → アカウントを削除。',
         ),
         LegalSection(
           '年齢',
-          '${_app} は 16 歳以上の方を対象としています。子どもがアカウントを作成したと思われる場合は ${_reachJa} までご連絡ください。削除します。',
+          '16 歳以上の方が対象です。',
         ),
         LegalSection(
-          '変更と連絡先',
-          '本ポリシーは更新されることがあります。上の日付が最新版です。プライバシーに関するご質問は ${_reachJa} までご連絡ください。',
+          'お問い合わせ',
+          'データに関するご質問やご依頼は ${_reachJa} までご連絡ください。',
         ),
       ];
 
@@ -4137,60 +3609,36 @@ abstract final class LegalContent {
   // ---- Privacy (Korean) ----
   static List<LegalSection> get _privacyKo => <LegalSection>[
         LegalSection(
-          '개요',
-          '이 방침은 ${_brand}의 ${_app}이 무엇을 보관하고 어떤 선택권이 있는지 간단히 설명합니다. 재무 데이터는 당신의 것입니다. 먼저 기기에 저장되며, 판매·광고·추적은 절대 하지 않습니다. 일부 선택 기능은 사용할 때만 특정 데이터를 보냅니다(아래 참고).',
-        ),
-        LegalSection(
-          '수집하는 정보',
-          '직접 입력한 내용: 수입, 지출, 예산, 목표, 부채, 지갑, 카테고리, 환경설정. 계정을 만들면 이메일, 요금제, DGOTIX AI와 영수증 스캔 사용량도 요금제 한도를 적용하기 위해 보관합니다. DGOTIX AI에 한 질문과 영수증 이미지는 보관하지 않으며, 답변을 신고하면 검토를 위해 그 답변과 메모를 보관합니다.',
-        ),
-        LegalSection(
-          '데이터 보관 위치',
-          '먼저 기기에 저장되므로 계정이나 연결 없이도 앱이 작동합니다. 로그인하면 다른 기기에서도 볼 수 있도록 안전한 클라우드에 사본이 동기화되며, 계정에 연결되어 본인만 접근할 수 있습니다. 설정에서 동기화를 끄고 이 기기에만 보관할 수 있습니다.',
+          '내 데이터',
+          '데이터는 기기에 저장되며, 로그인하면 계정과 동기화됩니다. 판매하거나 광고를 보여 주지 않습니다.',
         ),
         LegalSection(
           'DGOTIX AI',
-          'DGOTIX AI는 선택 사항입니다. 질문하면 질문과 숫자 요약(월·카테고리별 합계, 예산, 잔액, 목표 — 금액과 날짜만, 메모·설명·직접 붙인 이름은 절대 포함하지 않음)이 당사 서버를 거쳐 AI 제공업체(Google, OpenAI 또는 Anthropic)로 보내져 답변이 작성됩니다. 데이터는 AI 모델 학습에 쓰이지 않으며 질문도 보관하지 않습니다. 답변은 자동 생성되므로 중요한 숫자는 행동 전에 확인하세요.',
-        ),
-        LegalSection(
-          '영수증',
-          '영수증은 기기에서 읽을 수 있습니다. 클라우드 스캔은 읽기 위해서만 영수증 이미지를 AI 제공업체에 보내며 이미지는 보관하지 않습니다.',
+          '질문과 숫자 요약만 AI 제공업체(Google, OpenAI 또는 Anthropic)로 전송됩니다. 보관하거나 학습에 쓰지 않습니다.',
         ),
         LegalSection(
           '음성 입력',
-          '${_app}의 음성 입력은 선택 사항입니다. 음성 입력에서는 기기의 음성 서비스가 제조사 방침에 따라 말을 텍스트로 바꾸며, 당사는 텍스트만 받고 녹음은 보관하지 않습니다. 마이크 없이 직접 입력할 수도 있으며, 마이크 권한은 기기 설정에서 언제든지 철회할 수 있습니다.',
+          '${_app}의 음성 입력은 선택 사항입니다. 기기가 음성을 텍스트로 바꾸며, 당사는 텍스트만 받고 녹음은 보관하지 않습니다. 마이크 없이 직접 입력할 수도 있으며, 마이크 권한은 기기 설정에서 언제든지 철회할 수 있습니다.',
         ),
         LegalSection(
           '데이터를 받는 곳',
-          '기능에 필요한 것만, 사용할 때만: 클라우드 호스팅·이메일 제공업체(계정, 동기화, 로그인 메일), 로그인 시 봇 방지 확인, 위의 AI 제공업체(DGOTIX AI와 클라우드 스캔), 요금제 구매 시 Whop 또는 PayPal — 결제 정보는 각사의 방침에 따라 수집되며 당사는 카드 정보를 보지 않습니다. 실시간 환율과 시세는 개인 데이터 없이 가져옵니다.',
+          '앱 작동에 필요한 서비스 제공업체와 결제 시 Whop 또는 PayPal뿐입니다. 카드 정보는 보지 않습니다.',
         ),
         LegalSection(
           '보안',
-          '연결은 암호화되고, 각 계정의 데이터는 분리되어 본인만 읽을 수 있으며, PIN이나 지문으로 앱을 잠글 수 있습니다.',
+          '연결은 암호화되며, PIN이나 지문으로 앱을 잠글 수 있습니다.',
         ),
         LegalSection(
-          '절대 하지 않는 일',
-          '데이터를 판매하거나 대여하지 않고, 광고를 보여 주지 않으며, 분석을 위해 재무 활동을 추적하지 않습니다.',
-        ),
-        LegalSection(
-          '데이터 보관 기간',
-          '기기의 데이터는 직접 삭제하거나 앱을 지울 때까지 남습니다. 계정과 동기화된 데이터는 계정이 있는 동안 보관되고 삭제 시 지워집니다. 결제 제공업체는 법에서 요구하는 청구 기록을 보관합니다.',
-        ),
-        LegalSection(
-          '사용자의 권리',
-          '앱에서 언제든지 데이터를 보고, 수정하고, 내보내고, 동기화를 끄고, 계정을 삭제할 수 있습니다. 개인 데이터에 관한 그 밖의 요청(열람, 정정, 삭제, 이의 제기)은 ${_reachKo} 연락해 주세요. 신속히 답변합니다.',
-        ),
-        LegalSection(
-          '계정 삭제',
-          '설정 → 보안 및 개인정보 → 계정 삭제. 계정과 당사 서버에 저장된 모든 정보, 그 기기의 데이터가 지워집니다. 먼저 유료 요금제를 해지하고, 나중에 데이터가 필요할 수 있다면 백업을 내보내세요. 삭제는 되돌릴 수 없습니다.',
+          '보관 및 삭제',
+          '데이터는 계정이 있는 동안 보관됩니다. 삭제하려면: 설정 → 보안 및 개인정보 → 계정 삭제.',
         ),
         LegalSection(
           '연령',
-          '${_app}은 16세 이상을 위한 앱입니다. 어린이가 계정을 만들었다고 생각되면 ${_reachKo} 연락해 주세요. 삭제하겠습니다.',
+          '16세 이상을 위한 앱입니다.',
         ),
         LegalSection(
-          '변경 및 연락처',
-          '이 방침은 업데이트될 수 있으며, 위 날짜가 최신 버전입니다. 개인정보 관련 문의는 ${_reachKo} 연락해 주세요.',
+          '연락처',
+          '데이터에 관한 문의나 요청은 ${_reachKo} 연락해 주세요.',
         ),
       ];
 
