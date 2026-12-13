@@ -2488,5 +2488,7 @@
   "setSecuritySub": "Kulle manhaja, ɓoye adadi",
   "setDataSub": "Ajiya, daidaitawa, fitarwa",
   "setAccountSub": "Tsari, gayyata, share asusu",
-  "setHelpSub": "Rangadin jagora, game da manhaja"
+  "setHelpSub": "Rangadin jagora, game da manhaja",
+  "setSearchHint": "Nemi saituna",
+  "setSearchNone": "Babu saitin da ke da wannan suna"
 }

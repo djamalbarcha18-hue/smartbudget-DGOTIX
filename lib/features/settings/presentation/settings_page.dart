@@ -14,6 +14,7 @@ import 'package:smartbudget/core/l10n/app_lang_context.dart';
 import 'package:smartbudget/features/auth/domain/auth_user.dart';
 import 'package:smartbudget/features/dashboard/application/dashboard_controller.dart';
 import 'package:smartbudget/features/dashboard/presentation/home_card_sheet.dart';
+import 'package:smartbudget/features/transactions/domain/category_icon_suggest.dart';
 import 'package:smartbudget/core/money/currency.dart';
 import 'package:smartbudget/core/money/number_style.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
@@ -429,11 +430,93 @@ class SettingsPage extends ConsumerWidget {
 }
 
 /// The list of areas: who you are at the top, then one row per area.
-class _SettingsHome extends ConsumerWidget {
+class _SettingsHome extends ConsumerStatefulWidget {
   const _SettingsHome();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_SettingsHome> createState() => _SettingsHomeState();
+}
+
+class _SettingsHomeState extends ConsumerState<_SettingsHome> {
+  /// Null: not searching; otherwise what is typed.
+  String? _query;
+  final TextEditingController _search = TextEditingController();
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  /// Every setting by its name, with the area it lives in. Names come from
+  /// the app's own words, so search works in every language.
+  List<(String, SettingsArea)> _index(AppLocalizations l) =>
+      <(String, SettingsArea)>[
+        for (final String w in <String>[
+          l.settingsAppearance,
+          l.themeDark,
+          l.themeLight,
+          l.themeSystem,
+          l.homeCustomize,
+          if (AppEnv.proThemes) ...<String>[
+            l.themeClassic,
+            l.themeBeige,
+            l.themeSage,
+            l.themePomegranate,
+            l.themeBlack,
+          ],
+        ])
+          (w, SettingsArea.appearance),
+        for (final String w in <String>[
+          l.settingsLanguage,
+          l.settingsRegion,
+          l.baseCurrency,
+          l.numberStyleTitle,
+          l.settingsTime,
+        ])
+          (w, SettingsArea.region),
+        for (final String w in <String>[
+          l.settingsCategories,
+          l.customIncomeCategories,
+          l.customExpenseCategories,
+          l.categoryIconsPlain,
+        ])
+          (w, SettingsArea.categories),
+        for (final String w in <String>[
+          l.settingsFeatures,
+          l.islamicFeaturesSection,
+        ])
+          (w, SettingsArea.features),
+        if (ReminderNotifications.supported)
+          (l.reminderTitle, SettingsArea.reminders),
+        for (final String w in <String>[l.settingsLock, l.settingsPrivacy])
+          (w, SettingsArea.security),
+        for (final String w in <String>[
+          l.settingsData,
+          if (AppEnv.hasSupabase) l.syncTitle,
+          l.backupNow,
+          l.exportJson,
+          l.importJson,
+          l.exportCsv,
+        ])
+          (w, SettingsArea.data),
+        for (final String w in <String>[
+          l.settingsAccount,
+          l.inviteTitle,
+          l.deleteAccount,
+        ])
+          (w, SettingsArea.account),
+        for (final String w in <String>[
+          l.sgTourSettingsTitle,
+          if (kIsWeb) l.installSettingsTitle,
+          l.settingsAbout,
+          l.aboutVersion,
+        ])
+          (w, SettingsArea.help),
+      ];
+
+  @override
+  Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context);
     final DsColors c = context.dsColors;
     final TextTheme t = Theme.of(context).textTheme;
@@ -483,8 +566,62 @@ class _SettingsHome extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              Text(l.pageSettings, style: t.headlineSmall),
+              // The title and the search, as WhatsApp does: the magnifier
+              // turns the title into a search field.
+              if (_query == null)
+                Row(
+                  children: <Widget>[
+                    Expanded(
+                        child: Text(l.pageSettings, style: t.headlineSmall)),
+                    IconButton(
+                      key: const ValueKey<String>('settings-search'),
+                      tooltip: l.setSearchHint,
+                      icon: const Icon(Icons.search_rounded),
+                      onPressed: () => setState(() => _query = ''),
+                    ),
+                  ],
+                )
+              else
+                TextField(
+                  controller: _search,
+                  autofocus: true,
+                  onChanged: (String v) => setState(() => _query = v),
+                  decoration: InputDecoration(
+                    hintText: l.setSearchHint,
+                    prefixIcon: const Icon(Icons.search_rounded),
+                    suffixIcon: IconButton(
+                      tooltip: MaterialLocalizations.of(context)
+                          .closeButtonTooltip,
+                      icon: const Icon(Icons.close_rounded),
+                      onPressed: () => setState(() {
+                        _search.clear();
+                        _query = null;
+                      }),
+                    ),
+                    filled: true,
+                    fillColor: c.surfaceMuted,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: BorderSide.none,
+                    ),
+                  ),
+                ),
               const SizedBox(height: DsSpacing.lg),
+              if ((_query ?? '').trim().isNotEmpty)
+                _SearchResults(
+                  query: _query!,
+                  index: <(String, SettingsArea)>[
+                    // The areas themselves, by name and by what they hold.
+                    for (final (SettingsArea, IconData, String) r in rows)
+                      (SettingsPage.titleOf(l, r.$1), r.$1),
+                    ..._index(l),
+                  ],
+                  icons: <SettingsArea, IconData>{
+                    for (final (SettingsArea, IconData, String) r in rows)
+                      r.$1: r.$2,
+                  },
+                )
+              else ...<Widget>[
               // Who you are, and your plan: opens the account.
               if (user != null)
                 Material(
@@ -577,9 +714,64 @@ class _SettingsHome extends ConsumerWidget {
                   ],
                 ),
               ),
+              ],
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// What matches the search: each setting with the area it is in; a tap
+/// opens that area. Accents, Arabic letter forms and case do not matter.
+class _SearchResults extends StatelessWidget {
+  const _SearchResults(
+      {required this.query, required this.index, required this.icons});
+  final String query;
+  final List<(String, SettingsArea)> index;
+  final Map<SettingsArea, IconData> icons;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
+    final String q = normalizeCategoryWord(query);
+    final Set<String> seen = <String>{};
+    final List<(String, SettingsArea)> hits = <(String, SettingsArea)>[
+      for (final (String, SettingsArea) e in index)
+        if (normalizeCategoryWord(e.$1).contains(q) &&
+            icons.containsKey(e.$2) &&
+            seen.add('${e.$1}|${e.$2.name}'))
+          e,
+    ];
+    if (hits.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: DsSpacing.xl),
+        child: Text(l.setSearchNone,
+            textAlign: TextAlign.center,
+            style: t.bodyMedium?.copyWith(color: c.textMuted)),
+      );
+    }
+    return Material(
+      color: c.surface,
+      borderRadius: BorderRadius.circular(18),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        children: <Widget>[
+          for (int i = 0; i < hits.length; i++) ...<Widget>[
+            if (i > 0) Divider(height: 1, color: c.border),
+            ListTile(
+              leading: Icon(icons[hits[i].$2], color: c.textMuted),
+              title: Text(hits[i].$1,
+                  style: t.bodyLarge?.copyWith(fontWeight: FontWeight.w600)),
+              subtitle: Text(SettingsPage.titleOf(l, hits[i].$2),
+                  style: t.bodySmall?.copyWith(color: c.textMuted)),
+              onTap: () => context.go('/settings/${hits[i].$2.name}'),
+            ),
+          ],
+        ],
       ),
     );
   }

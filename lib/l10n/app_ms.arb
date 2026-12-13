@@ -2488,5 +2488,7 @@
   "setSecuritySub": "Kunci aplikasi, sembunyi jumlah",
   "setDataSub": "Sandaran, penyegerakan, eksport",
   "setAccountSub": "Pelan, jemputan, padam akaun",
-  "setHelpSub": "Lawatan berpandu, perihal"
+  "setHelpSub": "Lawatan berpandu, perihal",
+  "setSearchHint": "Cari tetapan",
+  "setSearchNone": "Tiada tetapan dengan nama itu"
 }

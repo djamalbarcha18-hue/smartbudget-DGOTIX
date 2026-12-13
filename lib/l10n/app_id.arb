@@ -2488,5 +2488,7 @@
   "setSecuritySub": "Kunci aplikasi, sembunyikan jumlah",
   "setDataSub": "Cadangan, sinkronisasi, ekspor",
   "setAccountSub": "Paket, undangan, hapus akun",
-  "setHelpSub": "Tur panduan, tentang aplikasi"
+  "setHelpSub": "Tur panduan, tentang aplikasi",
+  "setSearchHint": "Cari pengaturan",
+  "setSearchNone": "Tidak ada pengaturan dengan nama itu"
 }

@@ -2488,5 +2488,7 @@
   "setSecuritySub": "Bloqueo, ocultar importes",
   "setDataSub": "Copia, sincronización, exportar",
   "setAccountSub": "Plan, invitaciones, eliminar cuenta",
-  "setHelpSub": "Visita guiada, acerca de"
+  "setHelpSub": "Visita guiada, acerca de",
+  "setSearchHint": "Buscar en ajustes",
+  "setSearchNone": "Ningún ajuste con ese nombre"
 }

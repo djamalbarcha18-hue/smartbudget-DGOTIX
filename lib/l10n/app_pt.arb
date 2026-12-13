@@ -2488,5 +2488,7 @@
   "setSecuritySub": "Bloqueio, ocultar valores",
   "setDataSub": "Cópia, sincronização, exportar",
   "setAccountSub": "Plano, convites, eliminar conta",
-  "setHelpSub": "Visita guiada, sobre a app"
+  "setHelpSub": "Visita guiada, sobre a app",
+  "setSearchHint": "Pesquisar definições",
+  "setSearchNone": "Nenhuma definição com esse nome"
 }

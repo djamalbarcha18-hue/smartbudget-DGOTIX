@@ -2488,5 +2488,7 @@
   "setSecuritySub": "アプリロック、金額を隠す",
   "setDataSub": "バックアップ、同期、書き出し",
   "setAccountSub": "プラン、招待、アカウント削除",
-  "setHelpSub": "ガイドツアー、アプリについて"
+  "setHelpSub": "ガイドツアー、アプリについて",
+  "setSearchHint": "設定を検索",
+  "setSearchNone": "その名前の設定はありません"
 }

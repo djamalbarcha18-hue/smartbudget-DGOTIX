@@ -2488,5 +2488,7 @@
   "setSecuritySub": "Verrouillage, masquer les montants",
   "setDataSub": "Sauvegarde, synchronisation, export",
   "setAccountSub": "Abonnement, invitations, supprimer le compte",
-  "setHelpSub": "Visite guidée, à propos"
+  "setHelpSub": "Visite guidée, à propos",
+  "setSearchHint": "Rechercher dans les paramètres",
+  "setSearchNone": "Aucun paramètre de ce nom"
 }

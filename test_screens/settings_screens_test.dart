@@ -79,4 +79,44 @@ void main() {
           find.byType(MaterialApp), matchesGoldenFile('goldens/$name.png'));
     });
   }
+
+  testWidgets('settings_search_ar', (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1080, 2000);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues(
+        <String, Object>{'sb_base_currency': 'EUR'});
+    await tester.pumpWidget(ProviderScope(
+      overrides: <Override>[
+        currentAccountIdProvider.overrideWithValue('preview'),
+        effectivePlanProvider.overrideWithValue(Plan.free),
+      ],
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        locale: const Locale('ar'),
+        localizationsDelegates: const <LocalizationsDelegate<Object>>[
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        theme: DsTheme.light(lang: AppLang.ar).copyWith(
+            textTheme: DsTheme.light(lang: AppLang.ar).textTheme.apply(
+                fontFamily: 'SbTajawal',
+                fontFamilyFallback: <String>['SbInter'])),
+        home: const Scaffold(body: SettingsPage()),
+      ),
+    ));
+    await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 200)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey<String>('settings-search')));
+    await tester.pumpAndSettle();
+    // "نسخة": backup, export and import, all in data and sync.
+    await tester.enterText(find.byType(TextField), 'نسخة');
+    await tester.pumpAndSettle();
+    await expectLater(find.byType(MaterialApp),
+        matchesGoldenFile('goldens/settings_search_ar.png'));
+  });
 }
