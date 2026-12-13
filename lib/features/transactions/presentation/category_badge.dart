@@ -154,43 +154,53 @@ const Map<String, IconData> pickableCategoryIcons = <String, IconData>{
   'tools': Icons.build_outlined,
   'work': Icons.work_outline_rounded,
   'star': Icons.star_border_rounded,
-  // 32 added Dec 2026 (owner's picks; drawn in the app's outline style, so a
-  // category looks like the built-in ones). Keys are stored: never rename.
-  // Road and vehicle
+  // 37 added Dec 2026, chosen for budget categories (expense and income);
+  // drawn in the app's outline style. Keys are stored: never rename.
+  // Transport and car
   'fuel': Icons.local_gas_station_outlined,
-  'tire': Icons.tire_repair_outlined,
-  'oil': Icons.oil_barrel_outlined,
-  'traffic': Icons.traffic_outlined,
-  'roadworks': Icons.construction_outlined,
-  'emergency': Icons.emergency_outlined,
-  'lifebuoy': Icons.support_outlined,
-  'anchor': Icons.anchor_outlined,
-  'boat': Icons.sailing_outlined,
-  'accessible': Icons.accessible_outlined,
-  // Food and drink
+  'carRepair': Icons.tire_repair_outlined,
+  'parking': Icons.local_parking_outlined,
+  'taxi': Icons.local_taxi_outlined,
+  // Food
   'vegetables': Icons.eco_outlined,
-  'fruit': Icons.yard_outlined,
   'bread': Icons.bakery_dining_outlined,
-  'eggs': Icons.egg_outlined,
   'fish': Icons.set_meal_outlined,
   'snacks': Icons.fastfood_outlined,
-  'milk': Icons.breakfast_dining_outlined,
-  'juice': Icons.local_drink_outlined,
-  'tea': Icons.emoji_food_beverage_outlined,
-  'tap': Icons.water_outlined,
-  'ice': Icons.ac_unit_outlined,
-  'icecream': Icons.icecream_outlined,
-  'cake': Icons.cake_outlined,
-  'drinks': Icons.wine_bar_outlined,
-  'bar': Icons.local_bar_outlined,
-  // Nature, animals and home
-  'flowers': Icons.local_florist_outlined,
-  'lotus': Icons.spa_outlined,
-  'garden': Icons.park_outlined,
-  'bird': Icons.flutter_dash,
-  'bee': Icons.emoji_nature_outlined,
-  'bugs': Icons.bug_report_outlined,
+  'sweets': Icons.cake_outlined,
+  // Home
+  'gasBottle': Icons.propane_tank_outlined,
+  'furniture': Icons.chair_outlined,
+  'renovation': Icons.construction_outlined,
   'cleaning': Icons.soap_outlined,
+  'laundry': Icons.local_laundry_service_outlined,
+  'garden': Icons.yard_outlined,
+  // Care and health
+  'pharmacy': Icons.local_pharmacy_outlined,
+  'barber': Icons.content_cut_rounded,
+  'beauty': Icons.spa_outlined,
+  'sports': Icons.sports_soccer_outlined,
+  'emergency': Icons.emergency_outlined,
+  // Occasions and giving
+  'celebration': Icons.celebration_outlined,
+  'flowers': Icons.local_florist_outlined,
+  'mosque': Icons.mosque_outlined,
+  'charity': Icons.volunteer_activism_outlined,
+  // Money and subscriptions
+  'loan': Icons.credit_card_outlined,
+  'insurance': Icons.shield_outlined,
+  'savings': Icons.savings_outlined,
+  'subscription': Icons.subscriptions_outlined,
+  // Travel
+  'hotel': Icons.hotel_outlined,
+  'luggage': Icons.luggage_outlined,
+  // Income
+  'salary': Icons.payments_outlined,
+  'business': Icons.storefront_outlined,
+  'freelance': Icons.laptop_mac_outlined,
+  'rent': Icons.apartment_outlined,
+  'invest': Icons.trending_up_rounded,
+  'bonus': Icons.emoji_events_outlined,
+  'sell': Icons.sell_outlined,
 };
 
 /// The colour families a user may pick for an expense category.

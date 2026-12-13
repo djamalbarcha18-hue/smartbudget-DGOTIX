@@ -60,9 +60,9 @@ void main() {
   });
 
   test('every pickable icon key is unique and families exclude income', () {
-    // 24 first, then 32 more (Dec 2026); keys are stored, so the first 24
+    // 24 first, then 37 more (Dec 2026); keys are stored, so the first 24
     // must stay as they were.
-    expect(pickableCategoryIcons.length, 56);
+    expect(pickableCategoryIcons.length, 61);
     expect(pickableCategoryIcons.keys.take(3), <String>['cart', 'food', 'coffee']);
     expect(pickableCategoryIcons.values.toSet().length,
         pickableCategoryIcons.length);

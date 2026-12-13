@@ -20,7 +20,7 @@ Future<void> _loadFonts() async {
 }
 
 
-const Map<String, String> _ar = <String, String>{'fuel':'وقود','tire':'إطار','oil':'زيت','traffic':'مرور','roadworks':'أشغال','emergency':'طوارئ','lifebuoy':'طوق نجاة','anchor':'مرساة','boat':'قارب','accessible':'كرسي متحرك','vegetables':'خضر','fruit':'فواكه','bread':'خبز','eggs':'بيض','fish':'سمك','snacks':'وجبات خفيفة','milk':'حليب','juice':'عصير','tea':'شاي','tap':'ماء','ice':'ثلج','icecream':'مثلجات','cake':'كعك','drinks':'مشروبات','bar':'كأس','flowers':'زهور','lotus':'لوتس','garden':'حديقة','bird':'طيور','bee':'نحل','bugs':'حشرات','cleaning':'تنظيف'};
+const Map<String, String> _ar = <String, String>{'cart':'تسوق','food':'مطعم','coffee':'قهوة','home':'سكن','car':'سيارة','bus':'حافلة','health':'صحة','school':'تعليم','child':'أطفال','gift':'هدية','shirt':'ملابس','phone':'هاتف','wifi':'إنترنت','bolt':'كهرباء','water':'ماء','fitness':'لياقة','movie':'ترفيه','game':'ألعاب','book':'كتب','pets':'حيوانات','plane':'سفر','tools':'صيانة','work':'عمل','star':'أخرى','fuel':'وقود','carRepair':'إصلاح السيارة','parking':'موقف','taxi':'تاكسي','vegetables':'خضر وفواكه','bread':'خبز','fish':'سمك','snacks':'وجبات خفيفة','sweets':'حلويات','gasBottle':'قارورة غاز','furniture':'أثاث','renovation':'ترميم','cleaning':'تنظيف','laundry':'غسيل','garden':'حديقة','pharmacy':'صيدلية','barber':'حلاق','beauty':'تجميل','sports':'رياضة','emergency':'طوارئ','celebration':'مناسبات','flowers':'زهور','mosque':'مسجد','charity':'صدقة','loan':'قرض','insurance':'تأمين','savings':'ادخار','subscription':'اشتراك','hotel':'فندق','luggage':'أمتعة','salary':'راتب','business':'تجارة','freelance':'عمل حر','rent':'إيجار','invest':'استثمار','bonus':'مكافأة','sell':'بيع'};
 
 void main() {
   setUpAll(() async { await _loadFonts(); });
@@ -34,35 +34,34 @@ void main() {
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Container(
-              width: 46, height: 46,
+              width: 40, height: 40,
               decoration: BoxDecoration(
                   color: blue.withValues(alpha: 0.10),
                   borderRadius: BorderRadius.circular(14)),
-              child: Icon(pickableCategoryIcons[k], color: blue, size: 24),
+              child: Icon(pickableCategoryIcons[k], color: blue, size: 21),
             ),
             const SizedBox(height: 4),
             Text(_ar[k]!, maxLines: 1, overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 10.5, color: Color(0xFF334155))),
+                style: const TextStyle(fontSize: 9.5, color: Color(0xFF334155))),
           ],
         );
     Widget section(String title, List<String> keys) => Padding(
-          padding: const EdgeInsets.only(top: 10),
+          padding: const EdgeInsets.only(top: 6),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Text(title, style: const TextStyle(fontSize: 13,
                   fontWeight: FontWeight.w700, color: Color(0xFF0F172A))),
-              const SizedBox(height: 8),
+              const SizedBox(height: 4),
               GridView.count(
-                crossAxisCount: 5, shrinkWrap: true,
+                crossAxisCount: 7, shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                mainAxisSpacing: 6, childAspectRatio: 0.92,
+                mainAxisSpacing: 6, childAspectRatio: 0.82,
                 children: <Widget>[for (final String k in keys) tile(k)],
               ),
             ],
           ),
         );
-    final List<String> keys = _ar.keys.toList();
     await tester.pumpWidget(MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: ThemeData(fontFamily: 'SbTajawal'),
@@ -76,12 +75,17 @@ void main() {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  const SizedBox(height: 6),
-                  const Text('أيقونات جديدة للفئات (32)', style: TextStyle(
+                                    const Text('أيقونات جديدة للفئات (37)', style: TextStyle(
                       fontSize: 17, fontWeight: FontWeight.w800)),
-                  section('الطريق والسيارة', keys.sublist(0, 10)),
-                  section('الأكل والشرب', keys.sublist(10, 25)),
-                  section('الطبيعة والمنزل', keys.sublist(25)),
+                  section('الموجودة حاليا (24)', <String>['cart', 'food', 'coffee', 'home', 'car', 'bus', 'health', 'school', 'child', 'gift', 'shirt', 'phone', 'wifi', 'bolt', 'water', 'fitness', 'movie', 'game', 'book', 'pets', 'plane', 'tools', 'work', 'star']),
+                  section('النقل والسيارة', <String>['fuel', 'carRepair', 'parking', 'taxi']),
+                  section('الأكل', <String>['vegetables', 'bread', 'fish', 'snacks', 'sweets']),
+                  section('المنزل', <String>['gasBottle', 'furniture', 'renovation', 'cleaning', 'laundry', 'garden']),
+                  section('العناية والصحة', <String>['pharmacy', 'barber', 'beauty', 'sports', 'emergency']),
+                  section('المناسبات والعطاء', <String>['celebration', 'flowers', 'mosque', 'charity']),
+                  section('المال والاشتراكات', <String>['loan', 'insurance', 'savings', 'subscription']),
+                  section('السفر', <String>['hotel', 'luggage']),
+                  section('الدخل', <String>['salary', 'business', 'freelance', 'rent', 'invest', 'bonus', 'sell']),
                 ],
               ),
             ),
