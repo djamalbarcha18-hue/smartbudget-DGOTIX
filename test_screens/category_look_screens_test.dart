@@ -97,6 +97,8 @@ void main() {
     await tester.pump();
     await tester.tap(find.byKey(const Key('open')));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byIcon(Icons.add_rounded));
+    await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.add_rounded));
     await tester.pumpAndSettle();
     await tester.enterText(
