@@ -1055,7 +1055,7 @@ class _TilesCard extends StatelessWidget {
 
     // Each figure is its own card, as the first home page had it: a big
     // figure, an icon chip and a border in the figure's colour (green for
-    // income, red for expenses, blue for the rest), with its own eye.
+    // income, red for expenses, blue for the rest). One eye, at the top.
     Widget tile(_Slot x) {
       final double? ch = x.change;
       final String chText = ch == null
@@ -1086,6 +1086,7 @@ class _TilesCard extends StatelessWidget {
         delta: delta,
         caption: ch == null ? null : l.vsPreviousMonth,
         large: true,
+        showEye: false,
       );
       if (x.route == null) return card;
       return GestureDetector(
@@ -1107,6 +1108,7 @@ class _TilesCard extends StatelessWidget {
                             Theme.of(context).brightness == Brightness.dark),
                   ),
                 ),
+                PrivacyEyeButton.of(context),
                 _CustomiseButton(color: c.textMuted, onTap: onCustomise),
               ],
             ),
