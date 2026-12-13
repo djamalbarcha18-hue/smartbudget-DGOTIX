@@ -2496,5 +2496,13 @@
   "catBuiltIn": "Osnovna kategorija: ikona i boja su fiksne",
   "catChangeIcon": "Promijeni ikonu",
   "catDelete": "Izbriši kategoriju",
-  "catHubHint": "Dodirni svoju kategoriju (✎) da promijeniš ikonu"
+  "catHubHint": "Dodirni svoju kategoriju (✎) da promijeniš ikonu",
+  "faqRatesQ": "Odakle dolaze kursevi?",
+  "faqRatesA": "Iz javnih tržišnih izvora (npr. ExchangeRate-API za valute i CoinGecko za kripto), redovno se osvježavaju, a gdje postoji i s lokalnog tržišta. Okvirni su, za planiranje, i za njih se ne šalju lični podaci.",
+  "faqAiDataQ": "Šta vidi DGOTIX AI?",
+  "faqAiDataA": "Samo tvoje pitanje i sažetak brojki (zbirovi, budžeti, stanja i ciljevi — iznosi i datumi). Nikad bilješke, opise ili nazive, i ništa se ne koristi za treniranje AI modela.",
+  "faqDeleteQ": "Kako da izbrišem račun?",
+  "faqDeleteA": "Postavke → Sigurnost i privatnost → Izbriši moj račun. Trajno briše račun i podatke na serveru: prvo otkaži plaćeni paket i izvezi kopiju.",
+  "faqRefundQ": "Mogu li dobiti povrat novca?",
+  "faqRefundA": "Da, u roku od 7 dana od bilo koje naplate, iz bilo kojeg razloga: piši nam. Detalji su u Uslovima korištenja."
 }

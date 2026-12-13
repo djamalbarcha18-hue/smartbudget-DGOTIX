@@ -2496,5 +2496,13 @@
   "catBuiltIn": "Categoría básica: su icono y color son fijos",
   "catChangeIcon": "Cambiar icono",
   "catDelete": "Eliminar categoría",
-  "catHubHint": "Toca una de tus categorías (✎) para cambiar su icono"
+  "catHubHint": "Toca una de tus categorías (✎) para cambiar su icono",
+  "faqRatesQ": "¿De dónde salen los tipos de cambio?",
+  "faqRatesA": "De fuentes públicas de mercado (como ExchangeRate-API para divisas y CoinGecko para cripto), actualizadas con frecuencia, y del mercado local cuando existe. Son orientativos, para planificar, y no se envía ningún dato personal para obtenerlos.",
+  "faqAiDataQ": "¿Qué ve DGOTIX AI?",
+  "faqAiDataA": "Solo tu pregunta y un resumen de tus cifras (totales, presupuestos, saldos y metas — importes y fechas). Nunca tus notas, descripciones ni nombres, y nada se usa para entrenar modelos de IA.",
+  "faqDeleteQ": "¿Cómo elimino mi cuenta?",
+  "faqDeleteA": "Ajustes → Seguridad y privacidad → Eliminar mi cuenta. Borra tu cuenta y tus datos del servidor para siempre: cancela antes cualquier plan de pago y exporta una copia.",
+  "faqRefundQ": "¿Puedo pedir un reembolso?",
+  "faqRefundA": "Sí, en los 7 días siguientes a cualquier cobro y por cualquier motivo: escríbenos. Los detalles están en las Condiciones de uso."
 }

@@ -2496,5 +2496,13 @@
   "catBuiltIn": "Kategori bazë: ikona dhe ngjyra janë fikse",
   "catChangeIcon": "Ndrysho ikonën",
   "catDelete": "Fshi kategorinë",
-  "catHubHint": "Prek kategorinë tënde (✎) për të ndryshuar ikonën"
+  "catHubHint": "Prek kategorinë tënde (✎) për të ndryshuar ikonën",
+  "faqRatesQ": "Nga vijnë kurset e këmbimit?",
+  "faqRatesA": "Nga burime publike tregu (si ExchangeRate-API për monedhat dhe CoinGecko për kripton), rifreskohen rregullisht, dhe nga tregu vendor ku ka. Janë orientuese, për planifikim, dhe për t'i marrë nuk dërgohen të dhëna personale.",
+  "faqAiDataQ": "Çfarë sheh DGOTIX AI?",
+  "faqAiDataA": "Vetëm pyetjen dhe një përmbledhje të shifrave (totale, buxhete, bilance dhe qëllime — shuma dhe data). Kurrë shënimet, përshkrimet ose emrat, dhe asgjë nuk përdoret për trajnimin e AI.",
+  "faqDeleteQ": "Si ta fshij llogarinë?",
+  "faqDeleteA": "Cilësimet → Siguria dhe privatësia → Fshi llogarinë time. Fshin përgjithmonë llogarinë dhe të dhënat në server: anulo fillimisht planin me pagesë dhe eksporto një kopje.",
+  "faqRefundQ": "A mund të marr rimbursim?",
+  "faqRefundA": "Po, brenda 7 ditëve nga çdo pagesë, për çdo arsye: na shkruaj. Detajet janë te Kushtet e përdorimit."
 }

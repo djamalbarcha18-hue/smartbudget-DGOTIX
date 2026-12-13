@@ -235,11 +235,15 @@ class SupportPage extends StatelessWidget {
                     const SizedBox(height: DsSpacing.sm),
                     for (final (String, String) qa in <(String, String)>[
                       (l.faqPrivacyQ, l.faqPrivacyA),
+                      (l.faqAiDataQ, l.faqAiDataA),
                       (l.faqCurrencyQ, l.faqCurrencyA),
+                      (l.faqRatesQ, l.faqRatesA),
                       (l.faqBudgetQ, l.faqBudgetA),
                       (l.faqZakatQ, l.faqZakatA),
                       (l.faqBackupQ, l.faqBackupA),
                       (l.faqReceiptQ, l.faqReceiptA),
+                      (l.faqDeleteQ, l.faqDeleteA),
+                      (l.faqRefundQ, l.faqRefundA),
                     ])
                       _FaqItem(question: qa.$1, answer: qa.$2),
                   ],

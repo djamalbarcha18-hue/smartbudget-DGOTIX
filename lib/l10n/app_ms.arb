@@ -2496,5 +2496,13 @@
   "catBuiltIn": "Kategori asas: ikon dan warnanya tetap",
   "catChangeIcon": "Tukar ikon",
   "catDelete": "Padam kategori",
-  "catHubHint": "Ketik kategori anda (✎) untuk menukar ikonnya"
+  "catHubHint": "Ketik kategori anda (✎) untuk menukar ikonnya",
+  "faqRatesQ": "Dari mana kadar pertukaran datang?",
+  "faqRatesA": "Daripada sumber pasaran awam (seperti ExchangeRate-API untuk mata wang dan CoinGecko untuk kripto), dikemas kini kerap, serta pasaran tempatan jika ada. Ia anggaran untuk perancangan, dan tiada data peribadi dihantar untuk mendapatkannya.",
+  "faqAiDataQ": "Apa yang DGOTIX AI lihat?",
+  "faqAiDataA": "Hanya soalan anda dan ringkasan angka (jumlah, bajet, baki dan matlamat — amaun dan tarikh). Tidak pernah nota, keterangan atau nama, dan tiada apa digunakan untuk melatih model AI.",
+  "faqDeleteQ": "Bagaimana memadam akaun?",
+  "faqDeleteA": "Tetapan → Keselamatan dan privasi → Padam akaun saya. Ini memadam akaun dan data pelayan secara kekal: batalkan dahulu pelan berbayar dan eksport sandaran.",
+  "faqRefundQ": "Bolehkah saya mendapat bayaran balik?",
+  "faqRefundA": "Ya, dalam 7 hari selepas sebarang caj, atas apa-apa sebab: tulis kepada kami. Butirannya dalam Terma penggunaan."
 }
