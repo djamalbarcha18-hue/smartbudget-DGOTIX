@@ -61,7 +61,12 @@ class KpiCard extends StatefulWidget {
     this.sparkline,
     this.loading = false,
     this.count,
+    this.large = false,
   });
+
+  /// Keeps the big figure and icon even when two cards sit side by side
+  /// (the home card's "figures" style); the layout still tightens.
+  final bool large;
 
   final String label;
   final String? value;
@@ -153,7 +158,7 @@ class _KpiCardState extends State<KpiCard> {
                     icon: icon,
                     iconChild: iconChild,
                     color: accentColor,
-                    size: compact ? 32 : 40),
+                    size: compact && !widget.large ? 32 : 40),
                 SizedBox(width: compact ? DsSpacing.sm : DsSpacing.md),
               ],
               // The whole label, always: on a narrow tile it shrinks a little
@@ -168,7 +173,7 @@ class _KpiCardState extends State<KpiCard> {
                     style: t.titleSmall?.copyWith(
                         color: c.textMuted,
                         fontWeight: FontWeight.w700,
-                        fontSize: compact ? 12.5 : null),
+                        fontSize: compact && !widget.large ? 12.5 : null),
                     maxLines: 1,
                     softWrap: false,
                   ),
@@ -197,7 +202,7 @@ class _KpiCardState extends State<KpiCard> {
                       style: DsTypography.mono(
                         t.headlineMedium ?? const TextStyle(),
                       ).copyWith(
-                          fontSize: compact ? 22 : 28,
+                          fontSize: compact && !widget.large ? 22 : 28,
                           fontWeight: FontWeight.w800)),
                 ),
                 DsBone(width: compact ? 88 : 120, height: compact ? 18 : 22),
@@ -219,7 +224,7 @@ class _KpiCardState extends State<KpiCard> {
                       style: DsTypography.mono(
                         t.headlineMedium ?? const TextStyle(),
                       ).copyWith(
-                        fontSize: compact ? 22 : 28,
+                        fontSize: compact && !widget.large ? 22 : 28,
                         fontWeight: FontWeight.w800,
                         color: c.textPrimary,
                       ),
@@ -249,7 +254,7 @@ class _KpiCardState extends State<KpiCard> {
                   style: DsTypography.mono(
                     t.headlineMedium ?? const TextStyle(),
                   ).copyWith(
-                    fontSize: compact ? 22 : 28,
+                    fontSize: compact && !widget.large ? 22 : 28,
                     fontWeight: FontWeight.w800,
                     color:
                         value == null || masked ? c.textFaint : c.textPrimary,

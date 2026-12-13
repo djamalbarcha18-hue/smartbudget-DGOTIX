@@ -1053,87 +1053,46 @@ class _TilesCard extends StatelessWidget {
     final TextTheme t = Theme.of(context).textTheme;
     final AppLocalizations l = AppLocalizations.of(context);
 
+    // Each figure is its own card, as the first home page had it: a big
+    // figure, an icon chip and a border in the figure's colour (green for
+    // income, red for expenses, blue for the rest), with its own eye.
     Widget tile(_Slot x) {
       final double? ch = x.change;
-      final bool good = ch != null && (ch == 0 || (ch > 0) == x.upIsGood);
-      final Color chColor = good ? c.income : c.expense;
-      final Color tone = switch (x.kind) {
-        _Kind.income => c.income,
-        _Kind.expense => c.expense,
-        _Kind.plain => c.brand,
-      };
       final String chText = ch == null
           ? ''
           : x.points
               ? '${ch > 0 ? '+' : ''}${(ch * 100).toStringAsFixed(1)}'
               : '${ch > 0 ? '+' : ''}${(ch * 100).toStringAsFixed(1)}%';
-      final Widget box = Container(
-        padding: const EdgeInsets.all(DsSpacing.md),
-        decoration: BoxDecoration(
-          color: c.surfaceMuted,
-          borderRadius: BorderRadius.circular(14),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Row(
-              children: <Widget>[
-                Icon(x.icon ?? Icons.circle_outlined, size: 15, color: tone),
-                const SizedBox(width: 6),
-                Expanded(
-                  child: Text(x.label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: t.labelSmall?.copyWith(color: c.textMuted)),
-                ),
-              ],
-            ),
-            const SizedBox(height: 6),
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: AlignmentDirectional.centerStart,
-              child: Text(ltr(x.value),
-                  style: DsTypography.mono(t.titleMedium ?? const TextStyle())
-                      .copyWith(
-                          color: c.textPrimary, fontWeight: FontWeight.w700)),
-            ),
-            const SizedBox(height: 6),
-            if (ch != null)
-              Row(
-                children: <Widget>[
-                  Icon(
-                      ch >= 0
-                          ? Icons.trending_up_rounded
-                          : Icons.trending_down_rounded,
-                      size: 14,
-                      color: chColor),
-                  const SizedBox(width: 3),
-                  Text(ltr(chText),
-                      style: t.labelSmall?.copyWith(
-                          color: chColor, fontWeight: FontWeight.w700)),
-                  const SizedBox(width: 4),
-                  Flexible(
-                    child: Text(l.vsPreviousMonth,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: t.labelSmall?.copyWith(color: c.textFaint)),
-                  ),
-                ],
-              )
-            else
-              const SizedBox(height: 16),
-          ],
-        ),
+      final KpiDelta? delta = ch == null
+          ? null
+          : KpiDelta(
+              label: ltr(chText),
+              trend: ch > 0
+                  ? KpiTrend.up
+                  : (ch < 0 ? KpiTrend.down : KpiTrend.flat),
+              tone: ch == 0
+                  ? KpiTone.neutral
+                  : ((ch > 0) == x.upIsGood ? KpiTone.good : KpiTone.bad),
+            );
+      final Widget card = KpiCard(
+        label: x.label,
+        value: ltr(x.value),
+        icon: x.icon,
+        accent: switch (x.kind) {
+          _Kind.income => c.income,
+          _Kind.expense => c.expense,
+          _Kind.plain => null,
+        },
+        delta: delta,
+        caption: ch == null ? null : l.vsPreviousMonth,
+        large: true,
       );
-      if (x.route == null) return box;
-      return InkWell(
-          borderRadius: BorderRadius.circular(14),
-          onTap: () => context.go(x.route!),
-          child: box);
+      if (x.route == null) return card;
+      return GestureDetector(
+          onTap: () => context.go(x.route!), child: card);
     }
 
-    return GlassCard(
-      child: GestureDetector(
+    return GestureDetector(
         onLongPress: onCustomise,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1148,7 +1107,6 @@ class _TilesCard extends StatelessWidget {
                             Theme.of(context).brightness == Brightness.dark),
                   ),
                 ),
-                PrivacyEyeButton.of(context),
                 _CustomiseButton(color: c.textMuted, onTap: onCustomise),
               ],
             ),
@@ -1169,7 +1127,7 @@ class _TilesCard extends StatelessWidget {
                         alignment: AlignmentDirectional.centerStart,
                         child: Text(ltr(head!),
                             style: DsTypography.mono(
-                                    t.titleLarge ?? const TextStyle())
+                                    t.headlineSmall ?? const TextStyle())
                                 .copyWith(
                                     color: c.textPrimary,
                                     fontWeight: FontWeight.w800)),
@@ -1207,7 +1165,6 @@ class _TilesCard extends StatelessWidget {
             ],
           ],
         ),
-      ),
     );
   }
 }
