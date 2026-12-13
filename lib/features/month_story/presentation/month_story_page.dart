@@ -340,7 +340,7 @@ class _Cover extends StatelessWidget {
         Text(l.storyCoverLine, style: _st(18, w: FontWeight.w400, a: 0.9)),
         if (first.isNotEmpty) ...<Widget>[
           const SizedBox(height: 24),
-          Text('⁨$first⁩', style: _st(22, a: 0.9)),
+          Text('\u2068$first\u2069', style: _st(22, a: 0.9)),
         ],
       ],
     );
