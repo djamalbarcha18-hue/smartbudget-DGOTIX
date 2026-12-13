@@ -19,6 +19,9 @@ import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/design_system/tokens/ds_typography.dart';
+import 'package:smartbudget/features/assistant/application/assistant_controller.dart';
+import 'package:smartbudget/features/assistant/domain/insight_engine.dart';
+import 'package:smartbudget/features/assistant/presentation/insight_view.dart';
 import 'package:smartbudget/features/billing/application/feature_gate_provider.dart';
 import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
 import 'package:smartbudget/features/dashboard/presentation/dashboard_page.dart';
@@ -345,6 +348,9 @@ class PerformanceTab extends ConsumerWidget {
           builder: (BuildContext context, bool large) =>
               _SpendingCalendar(large: large),
         ),
+        // Plain-language notes about the year's figures (rule-based, on the
+        // device; not AI, so not on the DGOTIX AI page).
+        const _NotesCard(),
         const SizedBox(height: DsSpacing.lg),
         // The story of the month picked in the top bar (enough entries only).
         MonthStoryButton(
@@ -973,6 +979,53 @@ class _SpendingCalendar extends ConsumerWidget {
           ],
         ),
       ],
+    );
+  }
+}
+
+/// "Notes": short sentences about the year so far (largest category, health,
+/// goals, debts, zakat when shown…), each from a rule in [InsightEngine].
+/// Nothing at all when there is nothing to say.
+class _NotesCard extends ConsumerWidget {
+  const _NotesCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final List<Insight> notes = ref.watch(insightsProvider);
+    if (notes.isEmpty) return const SizedBox.shrink();
+    final AppLocalizations l = AppLocalizations.of(context);
+    final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.only(top: DsSpacing.gridGap),
+      child: GlassCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            DsSectionHeader(
+                title: l.perfNotes, icon: Icons.lightbulb_outline_rounded),
+            const SizedBox(height: DsSpacing.sm),
+            for (final Insight n in notes)
+              Builder(builder: (BuildContext context) {
+                final InsightView v = describeInsight(context, n);
+                return Padding(
+                  padding: const EdgeInsets.symmetric(vertical: DsSpacing.xs),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Icon(v.icon, size: 18, color: v.color),
+                      const SizedBox(width: DsSpacing.sm),
+                      Expanded(child: Text(v.message, style: t.bodyMedium)),
+                    ],
+                  ),
+                );
+              }),
+            const SizedBox(height: DsSpacing.xs),
+            Text(l.assistantDisclaimer,
+                style: t.labelSmall?.copyWith(color: c.textFaint)),
+          ],
+        ),
+      ),
     );
   }
 }

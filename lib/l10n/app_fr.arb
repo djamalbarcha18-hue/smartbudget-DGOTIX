@@ -2416,5 +2416,7 @@
   "storyOpenMonth": "Histoire de {month}",
   "settingsFeatures": "Fonctionnalités",
   "settingsFeaturesHint": "Affichez seulement ce que vous utilisez. Masquer une fonctionnalité conserve ses données.",
-  "featWeeklyDigest": "Résumé hebdomadaire dans les notifications"
+  "featWeeklyDigest": "Résumé hebdomadaire dans les notifications",
+  "perfNotes": "Remarques",
+  "aiPrivacyNote": "Quand vous interrogez DGOTIX AI, un court résumé chiffré de vos finances (sans noms ni descriptions) est envoyé pour vous répondre."
 }

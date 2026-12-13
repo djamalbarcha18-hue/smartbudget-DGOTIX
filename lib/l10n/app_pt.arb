@@ -2416,5 +2416,7 @@
   "storyOpenMonth": "História de {month}",
   "settingsFeatures": "Recursos",
   "settingsFeaturesHint": "Mostre só o que você usa. Ocultar um recurso mantém os dados.",
-  "featWeeklyDigest": "Resumo semanal nas notificações"
+  "featWeeklyDigest": "Resumo semanal nas notificações",
+  "perfNotes": "Notas",
+  "aiPrivacyNote": "Ao perguntar ao DGOTIX AI, um breve resumo numérico das suas finanças (sem nomes nem descrições) é enviado para responder."
 }

@@ -2416,5 +2416,7 @@
   "storyOpenMonth": "{month} hikâyesi",
   "settingsFeatures": "Özellikler",
   "settingsFeaturesHint": "Yalnızca kullandıklarını göster. Gizlemek verileri silmez.",
-  "featWeeklyDigest": "Bildirimlerde haftalık özet"
+  "featWeeklyDigest": "Bildirimlerde haftalık özet",
+  "perfNotes": "Notlar",
+  "aiPrivacyNote": "DGOTIX AI'ya sorduğunda, yanıt için mali durumunun kısa sayısal özeti (isim ve açıklama olmadan) gönderilir."
 }

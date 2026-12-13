@@ -2416,5 +2416,7 @@
   "storyOpenMonth": "Labarin {month}",
   "settingsFeatures": "Fasaloli",
   "settingsFeaturesHint": "Nuna abin da kake amfani da shi kawai. Ɓoyewa ba ta goge bayanai.",
-  "featWeeklyDigest": "Taƙaitaccen mako a sanarwa"
+  "featWeeklyDigest": "Taƙaitaccen mako a sanarwa",
+  "perfNotes": "Bayanai",
+  "aiPrivacyNote": "Idan ka tambayi DGOTIX AI, ana aika gajeren taƙaitaccen lambobin kuɗinka (ba sunaye ko bayanai) don amsawa."
 }

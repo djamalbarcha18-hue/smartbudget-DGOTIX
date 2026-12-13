@@ -2615,5 +2615,7 @@
   "storyOpenMonth": "قصة {month}",
   "settingsFeatures": "الميزات",
   "settingsFeaturesHint": "أظهر ما تستعمله فقط. إخفاء ميزة لا يحذف بياناتها.",
-  "featWeeklyDigest": "الملخص الأسبوعي في الإشعارات"
+  "featWeeklyDigest": "الملخص الأسبوعي في الإشعارات",
+  "perfNotes": "ملاحظات",
+  "aiPrivacyNote": "عند سؤال DGOTIX AI يُرسَل ملخّص رقمي مختصر لماليتك (بلا أسماء ولا أوصاف) ليُجيبك."
 }
