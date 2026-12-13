@@ -2421,5 +2421,13 @@
   "aiPrivacyNote": "Ao perguntar ao DGOTIX AI, um breve resumo numérico das suas finanças (sem nomes nem descrições) é enviado para responder.",
   "catSearch": "Buscar categoria",
   "catMostUsed": "Mais usadas",
-  "catNew": "Nova categoria"
+  "catNew": "Nova categoria",
+  "dashDifference": "Líquido",
+  "dashPaceOn": "Os seus gastos estão no ritmo",
+  "dashSetBudget": "Defina um orçamento para ver o seu ritmo",
+  "dashPaceSpent": "Gasto {percent}",
+  "dashPaceMonth": "Mês {percent}",
+  "dashPaceFastBy": "À frente do mês em {amount} · abrande um pouco",
+  "dashPaceSlightBy": "Um pouco acima do plano em {amount}",
+  "dashPaceUnderBy": "Abaixo do plano em {amount}"
 }

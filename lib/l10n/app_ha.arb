@@ -2421,5 +2421,13 @@
   "aiPrivacyNote": "Idan ka tambayi DGOTIX AI, ana aika gajeren taƙaitaccen lambobin kuɗinka (ba sunaye ko bayanai) don amsawa.",
   "catSearch": "Nemi rukuni",
   "catMostUsed": "Mafi amfani",
-  "catNew": "Sabon rukuni"
+  "catNew": "Sabon rukuni",
+  "dashDifference": "Ragowa",
+  "dashPaceOn": "Kashewarka na kan tsari",
+  "dashSetBudget": "Saita kasafi don ganin saurinka",
+  "dashPaceSpent": "An kashe {percent}",
+  "dashPaceMonth": "Wata {percent}",
+  "dashPaceFastBy": "Ka riga wata da {amount} · rage kaɗan",
+  "dashPaceSlightBy": "Ka ɗan wuce tsari da {amount}",
+  "dashPaceUnderBy": "Ƙasa da tsari da {amount}"
 }

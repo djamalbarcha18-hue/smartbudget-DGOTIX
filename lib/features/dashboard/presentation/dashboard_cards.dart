@@ -12,6 +12,7 @@ import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/components/ds_section_header.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
+import 'package:smartbudget/design_system/components/money_privacy.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
@@ -30,6 +31,7 @@ import 'package:smartbudget/features/transactions/domain/categories.dart';
 import 'package:smartbudget/features/transactions/domain/finance_calculator.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
+import 'package:smartbudget/core/text/ltr.dart';
 
 // ---------------------------------------------------------------------------
 // "Month pulse" — three equal cards answering: am I within budget, how healthy
@@ -641,6 +643,147 @@ class GoalsPulseCard extends ConsumerWidget {
           ? l.emptyGoalsTitle
           : '${goals.length} · ${l.goalSaved}',
       onTap: () => context.go('/goals'),
+    );
+  }
+}
+
+/// Under the home card: health, goals and what is due soon, as quiet rows
+/// that each open their page. A row with nothing to say is left out, and
+/// with no row at all nothing is shown.
+class HomeStatusList extends ConsumerWidget {
+  const HomeStatusList({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
+    final AppLang lang = appLangOf(context);
+    final bool rtl = Directionality.of(context) == TextDirection.rtl;
+
+    final List<Widget> rows = <Widget>[];
+    // One row: the icon in a soft circle of its colour, the name with one
+    // line under it, the figure, and the way in.
+    Widget row(IconData icon, String label, String? sub, String value,
+        Color tone, VoidCallback onTap) {
+      return InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+              horizontal: DsSpacing.lg, vertical: DsSpacing.md),
+          child: Row(
+            children: <Widget>[
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                    color: tone.withValues(alpha: 0.12),
+                    shape: BoxShape.circle),
+                child: Icon(icon, size: 19, color: tone),
+              ),
+              const SizedBox(width: DsSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: t.bodyMedium?.copyWith(
+                            color: c.textPrimary,
+                            fontWeight: FontWeight.w600)),
+                    if (sub != null)
+                      Text(sub,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: t.bodySmall?.copyWith(color: c.textMuted)),
+                  ],
+                ),
+              ),
+              const SizedBox(width: DsSpacing.sm),
+              Text(ltr(value),
+                  style: DsTypography.mono(t.titleSmall ?? const TextStyle())
+                      .copyWith(color: tone, fontWeight: FontWeight.w700)),
+              const SizedBox(width: 2),
+              Icon(
+                  rtl
+                      ? Icons.chevron_left_rounded
+                      : Icons.chevron_right_rounded,
+                  size: 20,
+                  color: c.textFaint),
+            ],
+          ),
+        ),
+      );
+    }
+
+    if (ref.watch(healthHasDataProvider)) {
+      final HealthReport r = ref.watch(healthReportProvider);
+      final (String status, Color tone) = _healthMeta(r.status, l, c);
+      rows.add(row(Icons.monitor_heart_outlined, l.sectionFinancialHealth,
+          status, '${r.score.round()}/100', tone,
+          () => HealthDetailsDialog.show(context)));
+    }
+
+    final List<Goal> goals =
+        ref.watch(goalsProvider).valueOrNull ?? const <Goal>[];
+    final String currency = ref.watch(baseCurrencyProvider);
+    int saved = 0;
+    int target = 0;
+    for (final Goal g in goals) {
+      if (g.target.currencyCode != currency) continue;
+      saved += g.saved.minorUnits;
+      target += g.target.minorUnits;
+    }
+    if (target > 0) {
+      rows.add(row(
+          Icons.flag_outlined,
+          l.sectionGoals,
+          '${l.goalSaved} ${MoneyPrivacy.maybeOf(context)?.masked ?? false ? MoneyPrivacy.mask : MoneyFormatter.format(Money(saved, currency))}',
+          '${(saved / target * 100).round()}%',
+          c.brand,
+          () => context.go('/goals')));
+    }
+
+    final List<RecurringRule> rules =
+        ref.watch(recurringRulesProvider).valueOrNull ?? const <RecurringRule>[];
+    final DateTime today = RecurrenceEngine.dateOnly(AppClock.now());
+    final DateTime limit = DateTime(
+        today.year, today.month, today.day + UpcomingPulseCard.days);
+    final List<(RecurringRule, DateTime)> due = <(RecurringRule, DateTime)>[
+      for (final RecurringRule r in rules)
+        if (r.active) (r, RecurrenceEngine.nextOccurrence(r)),
+    ]
+        .where(((RecurringRule, DateTime) e) =>
+            !e.$2.isBefore(today) && !e.$2.isAfter(limit))
+        .toList()
+      ..sort(((RecurringRule, DateTime) a, (RecurringRule, DateTime) b) =>
+          a.$2.compareTo(b.$2));
+    if (due.isNotEmpty) {
+      final RecurringRule r = due.first.$1;
+      final String name = r.description.isNotEmpty
+          ? r.description
+          : Catalog.label(r.category, lang: lang);
+      rows.add(row(
+          Icons.event_repeat_outlined,
+          l.upcomingTitle,
+          due.length > 1 ? '$name +${due.length - 1}' : name,
+          '${due.first.$2.day}/${due.first.$2.month}',
+          c.warning,
+          () => context.go('/recurring')));
+    }
+
+    if (rows.isEmpty) return const SizedBox.shrink();
+    return GlassCard(
+      padding: EdgeInsets.zero,
+      child: Column(
+        children: <Widget>[
+          for (int i = 0; i < rows.length; i++) ...<Widget>[
+            if (i > 0) Divider(height: 1, color: c.border),
+            rows[i],
+          ],
+        ],
+      ),
     );
   }
 }

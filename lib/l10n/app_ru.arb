@@ -2421,5 +2421,13 @@
   "aiPrivacyNote": "Когда вы спрашиваете DGOTIX AI, для ответа отправляется краткая числовая сводка ваших финансов (без имён и описаний).",
   "catSearch": "Поиск категории",
   "catMostUsed": "Часто используемые",
-  "catNew": "Новая категория"
+  "catNew": "Новая категория",
+  "dashDifference": "Итог",
+  "dashPaceOn": "Траты идут по плану",
+  "dashSetBudget": "Задайте бюджет, чтобы видеть темп",
+  "dashPaceSpent": "Потрачено {percent}",
+  "dashPaceMonth": "Месяц {percent}",
+  "dashPaceFastBy": "Опережаете месяц на {amount} · притормозите",
+  "dashPaceSlightBy": "Немного выше плана на {amount}",
+  "dashPaceUnderBy": "Ниже плана на {amount}"
 }

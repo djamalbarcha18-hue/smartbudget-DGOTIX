@@ -2421,5 +2421,13 @@
   "aiPrivacyNote": "当你询问 DGOTIX AI 时，会发送一份简短的财务数字摘要（不含名称或描述）用于回答。",
   "catSearch": "搜索类别",
   "catMostUsed": "最常用",
-  "catNew": "新类别"
+  "catNew": "新类别",
+  "dashDifference": "净额",
+  "dashPaceOn": "支出节奏正常",
+  "dashSetBudget": "设置预算以查看节奏",
+  "dashPaceSpent": "已花 {percent}",
+  "dashPaceMonth": "本月 {percent}",
+  "dashPaceFastBy": "比月份进度多花 {amount} · 稍微放慢",
+  "dashPaceSlightBy": "略高于计划 {amount}",
+  "dashPaceUnderBy": "低于计划 {amount}"
 }
