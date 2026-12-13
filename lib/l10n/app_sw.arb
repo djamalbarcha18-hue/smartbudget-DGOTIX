@@ -2413,5 +2413,8 @@
   "storyTooFew": "Bado hakuna miamala ya kutosha kwa hadithi.",
   "storyReady": "Hadithi ya {month} iko tayari",
   "storyReadySub": "Mwezi wako kwa dakika moja",
-  "storyOpenMonth": "Hadithi ya {month}"
+  "storyOpenMonth": "Hadithi ya {month}",
+  "settingsFeatures": "Vipengele",
+  "settingsFeaturesHint": "Onyesha unachotumia tu. Kuficha hakufuti data.",
+  "featWeeklyDigest": "Muhtasari wa wiki kwenye arifa"
 }

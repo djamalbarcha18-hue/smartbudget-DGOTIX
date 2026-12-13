@@ -2413,5 +2413,8 @@
   "storyTooFew": "Bu ay hikâye için henüz yeterli işlem yok.",
   "storyReady": "{month} hikâyen hazır",
   "storyReadySub": "Ayın bir dakikada",
-  "storyOpenMonth": "{month} hikâyesi"
+  "storyOpenMonth": "{month} hikâyesi",
+  "settingsFeatures": "Özellikler",
+  "settingsFeaturesHint": "Yalnızca kullandıklarını göster. Gizlemek verileri silmez.",
+  "featWeeklyDigest": "Bildirimlerde haftalık özet"
 }

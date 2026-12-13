@@ -2413,5 +2413,8 @@
   "storyTooFew": "아직 이야기를 만들 만큼 내역이 없어요.",
   "storyReady": "{month} 이야기가 준비됐어요",
   "storyReadySub": "1분으로 보는 한 달",
-  "storyOpenMonth": "{month} 이야기"
+  "storyOpenMonth": "{month} 이야기",
+  "settingsFeatures": "기능",
+  "settingsFeaturesHint": "사용하는 기능만 표시하세요. 숨겨도 데이터는 유지돼요.",
+  "featWeeklyDigest": "알림에 주간 요약"
 }

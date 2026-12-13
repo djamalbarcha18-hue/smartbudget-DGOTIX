@@ -1,8 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:smartbudget/core/settings/optional_features.dart';
 import 'package:smartbudget/features/shell/nav_destinations.dart';
 
 void main() {
+  setUp(() => SharedPreferences.setMockInitialValues(<String, Object>{}));
   test('every page is in the menu once, or reached from one that is', () {
     final List<AppSection> shown = <AppSection>[
       ...AppMenu.main,
@@ -44,17 +47,25 @@ void main() {
     expect(AppMenu.foldOf(AppSection.dashboard), isNull);
   });
 
-  test('"new" only on the Islamic features (and SmartTrip, later)', () {
+  test('"new" only on SmartTrip, for its launch', () {
     expect(
         <AppSection>{
           for (final NavDestination d in AppNav.all)
             if (d.isNew) d.section,
         },
-        <AppSection>{
-          AppSection.seasons,
-          AppSection.zakat,
-          AppSection.sadaqah,
-          AppSection.trips,
-        });
+        <AppSection>{AppSection.trips});
+  });
+
+  test('optional features follow their switch', () async {
+    expect(AppNav.optionalOf(AppSection.daret), OptionalFeature.daret);
+    expect(AppNav.optionalOf(AppSection.transactions), isNull);
+    await OptionalFeatures.set(OptionalFeature.daret, false);
+    expect(AppNav.destinations.any((NavDestination d) =>
+        d.section == AppSection.daret), isFalse);
+    await OptionalFeatures.set(OptionalFeature.daret, true);
+    expect(AppNav.destinations.any((NavDestination d) =>
+        d.section == AppSection.daret), isTrue);
+    expect(AppMenu.selectedFor('/health'), AppSection.dashboard);
+    expect(AppMenu.selectedFor('/exchange-rates'), AppSection.markets);
   });
 }

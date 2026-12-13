@@ -2413,5 +2413,8 @@
   "storyTooFew": "Babu isassun bayanai don labarin wannan wata tukuna.",
   "storyReady": "Labarin {month} ya shirya",
   "storyReadySub": "Watanka cikin minti ɗaya",
-  "storyOpenMonth": "Labarin {month}"
+  "storyOpenMonth": "Labarin {month}",
+  "settingsFeatures": "Fasaloli",
+  "settingsFeaturesHint": "Nuna abin da kake amfani da shi kawai. Ɓoyewa ba ta goge bayanai.",
+  "featWeeklyDigest": "Taƙaitaccen mako a sanarwa"
 }

@@ -2413,5 +2413,8 @@
   "storyTooFew": "Još nema dovoljno transakcija za priču.",
   "storyReady": "Priča za {month} je spremna",
   "storyReadySub": "Vaš mjesec za minut",
-  "storyOpenMonth": "Priča: {month}"
+  "storyOpenMonth": "Priča: {month}",
+  "settingsFeatures": "Funkcije",
+  "settingsFeaturesHint": "Prikažite samo ono što koristite. Skrivanje čuva podatke.",
+  "featWeeklyDigest": "Sedmični sažetak u obavještenjima"
 }

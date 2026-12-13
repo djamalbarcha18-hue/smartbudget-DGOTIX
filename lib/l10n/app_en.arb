@@ -2807,5 +2807,8 @@
   "@storyReady": {"placeholders": {"month": {"type": "String"}}},
   "storyReadySub": "Your month's money, in a minute",
   "storyOpenMonth": "{month} story",
-  "@storyOpenMonth": {"placeholders": {"month": {"type": "String"}}}
+  "@storyOpenMonth": {"placeholders": {"month": {"type": "String"}}},
+  "settingsFeatures": "Features",
+  "settingsFeaturesHint": "Show only what you use. Hiding a feature keeps its data.",
+  "featWeeklyDigest": "Weekly summary in notifications"
 }

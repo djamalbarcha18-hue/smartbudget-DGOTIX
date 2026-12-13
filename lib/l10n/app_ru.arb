@@ -2413,5 +2413,8 @@
   "storyTooFew": "Пока мало операций для истории этого месяца.",
   "storyReady": "История за {month} готова",
   "storyReadySub": "Ваш месяц за минуту",
-  "storyOpenMonth": "История: {month}"
+  "storyOpenMonth": "История: {month}",
+  "settingsFeatures": "Функции",
+  "settingsFeaturesHint": "Показывайте только нужное. Скрытие функции сохраняет её данные.",
+  "featWeeklyDigest": "Еженедельная сводка в уведомлениях"
 }

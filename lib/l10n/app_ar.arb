@@ -2612,5 +2612,8 @@
   "storyTooFew": "لا توجد معاملات كافية لقصة هذا الشهر بعد.",
   "storyReady": "قصة {month} جاهزة",
   "storyReadySub": "شهرك المالي في دقيقة",
-  "storyOpenMonth": "قصة {month}"
+  "storyOpenMonth": "قصة {month}",
+  "settingsFeatures": "الميزات",
+  "settingsFeaturesHint": "أظهر ما تستعمله فقط. إخفاء ميزة لا يحذف بياناتها.",
+  "featWeeklyDigest": "الملخص الأسبوعي في الإشعارات"
 }

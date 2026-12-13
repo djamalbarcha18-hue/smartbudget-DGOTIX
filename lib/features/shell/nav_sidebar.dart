@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:smartbudget/core/settings/optional_features.dart';
 import 'package:smartbudget/features/billing/domain/plan.dart';
 import 'package:smartbudget/features/billing/application/entitlement_controller.dart';
 import 'package:smartbudget/core/settings/islamic_features.dart';
@@ -68,9 +69,12 @@ class NavSidebar extends StatelessWidget {
         Divider(height: 1, color: c.border),
         Expanded(
           // Rebuilt at once when "Show Islamic features" changes.
-          child: ValueListenableBuilder<bool>(
-            valueListenable: IslamicFeatures.enabled,
-            builder: (BuildContext context, bool _, Widget? __) => ListView(
+          child: ListenableBuilder(
+            listenable: Listenable.merge(<Listenable>[
+              IslamicFeatures.enabled,
+              OptionalFeatures.enabled,
+            ]),
+            builder: (BuildContext context, Widget? __) => ListView(
               padding: const EdgeInsets.symmetric(
                 horizontal: DsSpacing.md,
                 vertical: DsSpacing.md,

@@ -2413,5 +2413,8 @@
   "storyTooFew": "Nog nie genoeg inskrywings vir 'n storie nie.",
   "storyReady": "Jou {month}-storie is gereed",
   "storyReadySub": "Jou maand in 'n minuut",
-  "storyOpenMonth": "{month}-storie"
+  "storyOpenMonth": "{month}-storie",
+  "settingsFeatures": "Kenmerke",
+  "settingsFeaturesHint": "Wys net wat jy gebruik. Versteek hou die data.",
+  "featWeeklyDigest": "Weeklikse opsomming in kennisgewings"
 }

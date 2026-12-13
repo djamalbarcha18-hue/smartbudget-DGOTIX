@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:smartbudget/features/settings/presentation/optional_features_section.dart';
 import 'package:smartbudget/features/settings/presentation/islamic_features_section.dart';
 import 'package:smartbudget/features/billing/presentation/upgrade_popup.dart';
 import 'package:smartbudget/core/time/clock_sync_controller.dart';
@@ -50,7 +51,6 @@ import 'package:smartbudget/features/offers/application/offers_controller.dart';
 import 'package:smartbudget/features/offers/presentation/partner_offer_card.dart';
 import 'package:smartbudget/features/settings/presentation/base_currency_change.dart';
 import 'package:smartbudget/features/settings/presentation/clock_section.dart';
-import 'package:smartbudget/features/referrals/presentation/invite_rewards_card.dart';
 import 'package:smartbudget/features/share/presentation/share_app_sheet.dart';
 import 'package:smartbudget/features/transactions/application/category_icon_style.dart';
 import 'package:smartbudget/features/transactions/application/category_styles_controller.dart';
@@ -192,6 +192,14 @@ class SettingsPage extends ConsumerWidget {
               ),
               const SizedBox(height: DsSpacing.lg),
 
+              // Optional features: shown only when the user wants them.
+              _SettingsSection(
+                icon: Icons.tune_rounded,
+                title: l.settingsFeatures,
+                child: const OptionalFeaturesSection(),
+              ),
+              const SizedBox(height: DsSpacing.lg),
+
               // The daily reminder to record spending (Android app only).
               if (ReminderNotifications.supported) ...<Widget>[
                 _SettingsSection(
@@ -314,11 +322,6 @@ class SettingsPage extends ConsumerWidget {
                 const SizedBox(height: DsSpacing.lg),
               ],
 
-              // Invite friends and unlock what three of them earn. Its own
-              // card, above sharing: the two are related but one is a reward
-              // and the other is just a link.
-              const InviteRewardsCard(),
-              const SizedBox(height: DsSpacing.lg),
 
               // Share the platform (social channels, progress card, QR code).
               _SettingsSection(

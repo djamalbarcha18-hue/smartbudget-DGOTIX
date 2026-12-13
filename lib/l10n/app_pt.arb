@@ -2413,5 +2413,8 @@
   "storyTooFew": "Ainda não há transações suficientes para uma história.",
   "storyReady": "A história de {month} está pronta",
   "storyReadySub": "Seu mês em um minuto",
-  "storyOpenMonth": "História de {month}"
+  "storyOpenMonth": "História de {month}",
+  "settingsFeatures": "Recursos",
+  "settingsFeaturesHint": "Mostre só o que você usa. Ocultar um recurso mantém os dados.",
+  "featWeeklyDigest": "Resumo semanal nas notificações"
 }
