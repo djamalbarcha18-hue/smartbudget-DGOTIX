@@ -268,9 +268,24 @@ Color readableOn(Color color, Color background) {
 
 /// One page: the donut on the start side, the categories beside it. Keeps
 /// its chosen category and "view all" while the other page is shown.
-class _BreakdownPage extends ConsumerStatefulWidget {
-  const _BreakdownPage({required this.type});
+/// One type's categories as a donut with its list beside it, for [totals]
+/// (any period). Needs a bounded height, like [IncomeExpenseCard.pageHeight].
+class CategoryBreakdown extends StatelessWidget {
+  const CategoryBreakdown({super.key, required this.type, required this.totals});
   final TransactionType type;
+  final List<CategoryTotal> totals;
+
+  @override
+  Widget build(BuildContext context) =>
+      _BreakdownPage(type: type, totals: totals);
+}
+
+class _BreakdownPage extends ConsumerStatefulWidget {
+  const _BreakdownPage({required this.type, this.totals});
+  final TransactionType type;
+
+  /// The totals to show; null: the dashboard's period (month or year).
+  final List<CategoryTotal>? totals;
 
   @override
   ConsumerState<_BreakdownPage> createState() => _BreakdownPageState();
@@ -302,9 +317,10 @@ class _BreakdownPageState extends ConsumerState<_BreakdownPage>
     final AppLocalizations l = AppLocalizations.of(context);
     final DsColors c = context.dsColors;
     final AppLang lang = appLangOf(context);
-    final List<CategoryTotal> totals = ref.watch(_income
-        ? scopedIncomeCategoryTotalsProvider
-        : scopedExpenseCategoryTotalsProvider);
+    final List<CategoryTotal> totals = widget.totals ??
+        ref.watch(_income
+            ? scopedIncomeCategoryTotalsProvider
+            : scopedExpenseCategoryTotalsProvider);
 
     if (totals.isEmpty) {
       return Center(

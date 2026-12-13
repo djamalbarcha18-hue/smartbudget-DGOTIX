@@ -15,25 +15,19 @@ import 'package:smartbudget/core/l10n/month_names.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/components/monthly_bars_chart.dart';
-import 'package:smartbudget/design_system/icons/sb_icons.dart';
 import 'package:smartbudget/design_system/components/ds_section_header.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
 import 'package:smartbudget/design_system/motion/ds_counting_text.dart';
-import 'package:smartbudget/design_system/components/kpi_card.dart';
-import 'package:smartbudget/design_system/components/kpi_grid.dart';
 import 'package:smartbudget/design_system/tokens/ds_breakpoints.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/design_system/tokens/ds_typography.dart';
-import 'package:smartbudget/features/analytics/domain/kpi_math.dart';
 import 'package:smartbudget/features/auth/application/auth_controller.dart';
 import 'package:smartbudget/features/backup/presentation/backup_reminder_card.dart';
 import 'package:smartbudget/features/dashboard/application/dashboard_controller.dart';
 import 'package:smartbudget/features/dashboard/presentation/dashboard_cards.dart';
-import 'package:smartbudget/features/dashboard/presentation/dgotix_insights_section.dart';
-import 'package:smartbudget/features/dashboard/presentation/income_expense_card.dart';
-import 'package:smartbudget/features/dashboard/presentation/global_markets_section.dart';
+import 'package:smartbudget/features/dashboard/presentation/performance_tab.dart';
 import 'package:smartbudget/features/onboarding/presentation/welcome_card.dart';
 import 'package:smartbudget/features/recurring/domain/recurrence_engine.dart';
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
@@ -41,8 +35,6 @@ import 'package:smartbudget/features/transactions/domain/categories.dart';
 import 'package:smartbudget/features/transactions/domain/finance_calculator.dart';
 import 'package:smartbudget/features/transactions/domain/transaction.dart';
 import 'package:smartbudget/features/install/presentation/install_widgets.dart';
-import 'package:smartbudget/features/metals/presentation/metals_home_card.dart';
-import 'package:smartbudget/features/crypto_wallet/presentation/crypto_home_card.dart';
 import 'package:smartbudget/features/quick_entry/presentation/quick_entry_sheet.dart';
 import 'package:smartbudget/features/transactions/presentation/transaction_editor_sheet.dart';
 import 'package:smartbudget/features/trips/presentation/trip_home_card.dart';
@@ -57,6 +49,7 @@ import 'package:smartbudget/features/smart_guide/presentation/smart_guide_target
 import 'package:smartbudget/core/text/ltr.dart';
 import 'package:smartbudget/core/l10n/date_text.dart';
 import 'package:smartbudget/design_system/components/money_privacy.dart';
+import 'package:smartbudget/design_system/components/kpi_card.dart';
 import 'package:smartbudget/features/transactions/presentation/category_badge.dart';
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
@@ -86,31 +79,11 @@ class DashboardPage extends ConsumerWidget {
         ref.watch(authControllerProvider).user?.displayName;
     final DashboardScope scope = ref.watch(dashboardScopeProvider);
     final FinanceSummary summary = ref.watch(scopedSummaryProvider);
-    final bool hasData = summary.count > 0;
     // Nothing on the device yet but it is on its way (the device's copy being
     // read, or a new device waiting for the cloud copy): the figures and
     // panels show their skeletons instead of empty states.
     final bool waiting = awaitingData(ref.watch(transactionsProvider),
         cloudPending: ref.watch(firstCloudCopyPendingProvider));
-
-    // Period-over-period comparison (previous month, or previous year).
-    final FinanceSummary prev = ref.watch(scopedPreviousSummaryProvider);
-    final bool hasPrev = prev.count > 0;
-    final KpiChange incomeChange = KpiChange.of(
-        current: summary.income.minorUnits,
-        previous: prev.income.minorUnits,
-        hasPrevious: hasPrev);
-    final KpiChange expenseChange = KpiChange.of(
-        current: summary.expense.minorUnits,
-        previous: prev.expense.minorUnits,
-        hasPrevious: hasPrev);
-    final KpiChange netChange = KpiChange.of(
-        current: summary.net.minorUnits,
-        previous: prev.net.minorUnits,
-        hasPrevious: hasPrev);
-    final String? vsPrev = hasPrev
-        ? (scope == DashboardScope.month ? l.vsPreviousMonth : l.vsPreviousYear)
-        : null;
 
     // Nothing recorded yet (and nothing on its way): only what helps to
     // start, not a page of empty charts.
@@ -122,58 +95,6 @@ class DashboardPage extends ConsumerWidget {
     // "welcome back" every time.
     final String hello =
         nothingYet ? l.welcomeFirst : greetingFor(l, AppClock.now());
-
-    // KPI cards: income and expenses side by side first, then what's left
-    // (net) and the savings rate under them (two pairs on a phone).
-    final List<Widget> kpis = <Widget>[
-      KpiCard(
-        label: l.kpiTotalIncome,
-        value: hasData ? MoneyFormatter.format(summary.income) : null,
-        count: hasData ? DsCount.money(summary.income) : null,
-        icon: Icons.south_west_outlined,
-        accent: c.income,
-        delta: hasData
-            ? _pctDelta(context, incomeChange, positiveWhenUp: true)
-            : null,
-        caption: hasData ? vsPrev : null,
-        loading: waiting,
-      ),
-      KpiCard(
-        label: l.kpiTotalExpenses,
-        value: hasData ? MoneyFormatter.format(summary.expense) : null,
-        count: hasData ? DsCount.money(summary.expense) : null,
-        icon: Icons.north_east_outlined,
-        accent: c.expense,
-        delta: hasData
-            ? _pctDelta(context, expenseChange, positiveWhenUp: false)
-            : null,
-        caption: hasData ? vsPrev : null,
-        loading: waiting,
-      ),
-      KpiCard(
-        label: l.kpiNetProfit,
-        value: hasData ? MoneyFormatter.format(summary.net) : null,
-        count: hasData ? DsCount.money(summary.net) : null,
-        iconChild: const Icon(SbIcons.moneyBox),
-        delta: hasData
-            ? _pctDelta(context, netChange, positiveWhenUp: true)
-            : null,
-        caption: hasData ? vsPrev : null,
-        loading: waiting,
-      ),
-      KpiCard(
-        label: l.kpiSavingsRate,
-        value: hasData ? MoneyFormatter.percent(summary.savingsRate) : null,
-        count: hasData ? DsCount.percent(summary.savingsRate) : null,
-        iconChild: const Icon(SbIcons.moneyBox),
-        delta: hasData
-            ? _pointsDelta(
-                context, summary.savingsRate, prev.savingsRate, hasPrev)
-            : null,
-        caption: hasData ? vsPrev : null,
-        loading: waiting,
-      ),
-    ];
 
     const double gap = DsSpacing.gridGap;
     final Widget page = SingleChildScrollView(
@@ -191,7 +112,15 @@ class DashboardPage extends ConsumerWidget {
                 scope: scope,
                 quiet: nothingYet),
           ),
-          const SizedBox(height: DsSpacing.xl),
+          const SizedBox(height: DsSpacing.lg),
+          // Home and Performance, once there is something to show.
+          if (!waiting && !nothingYet) ...<Widget>[
+            const _Tabs(),
+            const SizedBox(height: DsSpacing.lg),
+          ],
+          if (!waiting && !nothingYet && ref.watch(dashboardTabProvider) == 1)
+            const PerformanceTab()
+          else ...<Widget>[
           const WelcomeCard(),
           const SadaqahHomeCard(),
           const BackupReminderCard(),
@@ -227,11 +156,7 @@ class DashboardPage extends ConsumerWidget {
             // ⑤ The features used most, one tap away (everything else is in
             //    the menu).
             const _Shortcuts(),
-            const SizedBox(height: gap),
-            // ⑥ Everything the dashboard showed before, folded: comparisons,
-            //    breakdowns, charts, plans, metals, crypto and markets. Built
-            //    only once opened, so nothing there loads or fetches before.
-            _MoreDetails(kpis: kpis, scope: scope),
+          ],
           ],
         ],
       ),
@@ -655,71 +580,6 @@ class _Shortcuts extends StatelessWidget {
   }
 }
 
-/// ⑥ The rest of what the dashboard used to show, folded until asked for:
-/// month-over-month figures, where the money came from and went, the
-/// 12-month chart, alerts, plans (goals, debts, zakat), metals, crypto,
-/// insights and live markets. Nothing is removed; it is simply not built
-/// (nor fetched) until opened.
-class _MoreDetails extends StatefulWidget {
-  const _MoreDetails({required this.kpis, required this.scope});
-  final List<Widget> kpis;
-  final DashboardScope scope;
-
-  @override
-  State<_MoreDetails> createState() => _MoreDetailsState();
-}
-
-class _MoreDetailsState extends State<_MoreDetails> {
-  bool _open = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l = AppLocalizations.of(context);
-    final DsColors c = context.dsColors;
-    const double gap = DsSpacing.gridGap;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        Center(
-          child: TextButton.icon(
-            style: TextButton.styleFrom(foregroundColor: c.brand),
-            onPressed: () => setState(() => _open = !_open),
-            icon: Icon(_open
-                ? Icons.keyboard_arrow_up_rounded
-                : Icons.keyboard_arrow_down_rounded),
-            label: Text(_open ? l.dashLess : l.dashMore),
-          ),
-        ),
-        if (_open) ...<Widget>[
-          const SizedBox(height: DsSpacing.sm),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: _ScopeToggle(scope: widget.scope),
-          ),
-          const SizedBox(height: DsSpacing.md),
-          KpiGrid(children: widget.kpis),
-          const SizedBox(height: gap),
-          const IncomeExpenseCard(),
-          const SizedBox(height: gap),
-          const _PanelRow(
-            height: 380,
-            main: _MonthlyComparisonCard(),
-            side: AlertsPanel(),
-            sideNarrowHeight: 300,
-          ),
-          const SizedBox(height: gap),
-          const SizedBox(height: 300, child: PlansCard()),
-          const SizedBox(height: gap),
-          const MetalsHomeCard(),
-          const CryptoHomeCard(),
-          const DgotixInsightsSection(),
-          const SizedBox(height: gap),
-          const GlobalMarketsSection(),
-        ],
-      ],
-    );
-  }
-}
 
 /// Compact month/year period switcher for the dashboard overview.
 /// ②–④ while the data is on its way: each panel row at its real height,
@@ -770,102 +630,6 @@ class _LoadingPanels extends StatelessWidget {
     );
   }
 }
-
-class _ScopeToggle extends ConsumerWidget {
-  const _ScopeToggle({required this.scope});
-  final DashboardScope scope;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final AppLocalizations l = AppLocalizations.of(context);
-    final DsColors c = context.dsColors;
-
-    Widget seg(String label, DashboardScope value) {
-      final bool sel = scope == value;
-      return GestureDetector(
-        onTap: () =>
-            ref.read(dashboardScopeProvider.notifier).state = value,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          padding: const EdgeInsets.symmetric(
-              horizontal: DsSpacing.md, vertical: 6),
-          decoration: BoxDecoration(
-            color: sel ? c.brand : Colors.transparent,
-            borderRadius: DsRadius.brPill,
-          ),
-          child: Text(
-            label,
-            style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                  color: sel ? c.onBrand : c.textMuted,
-                  fontWeight: FontWeight.w600,
-                ),
-          ),
-        ),
-      );
-    }
-
-    return Container(
-      padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(
-        color: c.surfaceMuted,
-        borderRadius: DsRadius.brPill,
-        border: Border.all(color: c.border),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          seg(l.scopeMonth, DashboardScope.month),
-          seg(l.scopeYear, DashboardScope.year),
-        ],
-      ),
-    );
-  }
-}
-
-/// Formats a [KpiChange] as a semantic delta pill for a KPI card. Color comes
-/// from the metric's meaning (positiveWhenUp), not the arrow.
-KpiDelta _pctDelta(BuildContext context, KpiChange ch,
-    {required bool positiveWhenUp}) {
-  if (!ch.comparable) {
-    return KpiDelta.noComparison(AppLocalizations.of(context).noComparison);
-  }
-  return KpiDelta(
-    label: _signedPct(ch.percentage! * 100),
-    trend: _trendOf(ch.direction),
-    tone: _toneOf(ch.sentiment(positiveWhenUp: positiveWhenUp)),
-  );
-}
-
-/// Savings-rate style delta: the change is in percentage POINTS (up is good).
-KpiDelta _pointsDelta(
-    BuildContext context, double current, double previous, bool hasPrev) {
-  if (!hasPrev) {
-    return KpiDelta.noComparison(AppLocalizations.of(context).noComparison);
-  }
-  final double pts = (current - previous) * 100;
-  return KpiDelta(
-    label: _signedPct(pts),
-    trend: pts > 0 ? KpiTrend.up : (pts < 0 ? KpiTrend.down : KpiTrend.flat),
-    tone: pts > 0 ? KpiTone.good : (pts < 0 ? KpiTone.bad : KpiTone.neutral),
-  );
-}
-
-String _signedPct(double v) {
-  final String sign = v > 0 ? '+' : (v < 0 ? '−' : '');
-  return '$sign${v.abs().toStringAsFixed(1)}%';
-}
-
-KpiTrend _trendOf(KpiDirection d) => switch (d) {
-      KpiDirection.up => KpiTrend.up,
-      KpiDirection.down => KpiTrend.down,
-      KpiDirection.flat => KpiTrend.flat,
-    };
-
-KpiTone _toneOf(KpiSentiment s) => switch (s) {
-      KpiSentiment.good => KpiTone.good,
-      KpiSentiment.bad => KpiTone.bad,
-      KpiSentiment.neutral => KpiTone.neutral,
-    };
 
 /// The greeting for [now]: morning (5:00-11:59), afternoon (12:00-17:59),
 /// evening (18:00-4:59).
@@ -992,8 +756,8 @@ class _Header extends ConsumerWidget {
 }
 
 /// Monthly income vs expense bars with a savings (net) line overlay.
-class _MonthlyComparisonCard extends ConsumerWidget {
-  const _MonthlyComparisonCard();
+class MonthlyComparisonCard extends ConsumerWidget {
+  const MonthlyComparisonCard({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -1446,6 +1210,55 @@ class _RecentRow extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Which dashboard tab is open: 0 Home, 1 Performance (per session).
+final dashboardTabProvider = StateProvider<int>((ref) => 0);
+
+/// Home | Performance, underlined like the tabs people know.
+class _Tabs extends ConsumerWidget {
+  const _Tabs();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final DsColors c = context.dsColors;
+    final int tab = ref.watch(dashboardTabProvider);
+    Widget item(int i, String label) => Expanded(
+          child: InkWell(
+            onTap: () => ref.read(dashboardTabProvider.notifier).state = i,
+            child: Column(
+              children: <Widget>[
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: DsSpacing.sm),
+                  child: Text(label,
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: tab == i ? c.brand : c.textMuted)),
+                ),
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 180),
+                  height: 3,
+                  decoration: BoxDecoration(
+                    color: tab == i ? c.brand : Colors.transparent,
+                    borderRadius: DsRadius.brPill,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+    return DecoratedBox(
+      decoration: BoxDecoration(
+          border: Border(bottom: BorderSide(color: c.border))),
+      child: Row(
+        children: <Widget>[
+          item(0, l.navDashboard),
+          item(1, l.dashTabPerformance),
+        ],
       ),
     );
   }

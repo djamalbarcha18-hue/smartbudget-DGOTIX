@@ -81,12 +81,13 @@ void main() {
     await _loadFonts();
   });
 
+  for (final int tab in const <int>[0, 1])
   for (final Locale locale in const <Locale>[Locale('ar'), Locale('en')]) {
     for (final bool dark in const <bool>[false, true]) {
-      final String name =
-          'dashboard_${locale.languageCode}_${dark ? 'dark' : 'light'}';
+      final String name = '${tab == 0 ? 'dashboard' : 'performance'}'
+          '_${locale.languageCode}_${dark ? 'dark' : 'light'}';
       testWidgets(name, (WidgetTester tester) async {
-        tester.view.physicalSize = const Size(1080, 4200);
+        tester.view.physicalSize = Size(1080, tab == 0 ? 4200 : 6600);
         tester.view.devicePixelRatio = 3;
         addTearDown(tester.view.reset);
         SharedPreferences.setMockInitialValues(
@@ -96,6 +97,7 @@ void main() {
           overrides: <Override>[
             currentAccountIdProvider.overrideWithValue('preview'),
             firstCloudCopyPendingProvider.overrideWithValue(false),
+            dashboardTabProvider.overrideWith((Ref ref) => tab),
             transactionsProvider.overrideWith(
                 (Ref ref) => Stream<List<Transaction>>.value(_txns())),
             budgetsProvider.overrideWith((Ref ref) =>
