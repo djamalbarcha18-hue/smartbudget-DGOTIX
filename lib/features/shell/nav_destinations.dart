@@ -115,12 +115,15 @@ abstract final class AppNav {
 
   /// In every build (SmartTrip and the Digital Store are still in testing).
   static bool isLaunched(NavDestination d) =>
-      d.section != AppSection.trips && d.section != AppSection.digitalStore;
+      d.section != AppSection.trips &&
+      d.section != AppSection.digitalStore &&
+      d.section != AppSection.challenges;
 
   /// Not launched, but turned on in this build for testing.
   static bool _inTesting(NavDestination d) => switch (d.section) {
         AppSection.trips => AppEnv.smartTrip,
         AppSection.digitalStore => AppEnv.digitalStore,
+        AppSection.challenges => AppEnv.challenges,
         _ => false,
       };
 
@@ -352,7 +355,6 @@ abstract final class AppMenu {
     AppSection.debts,
     AppSection.reports,
     AppSection.financialHealth,
-    AppSection.challenges,
     // Weekly or monthly giving commitments.
     AppSection.sadaqah,
   ];
@@ -368,6 +370,8 @@ abstract final class AppMenu {
     ],
     NavFold.tools: <AppSection>[
       AppSection.calculator,
+      // Hidden until a later update (AppEnv.challenges).
+      AppSection.challenges,
       AppSection.daret,
       AppSection.digitalStore,
     ],

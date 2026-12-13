@@ -129,6 +129,14 @@ abstract final class AppEnv {
   static const bool digitalStore = !storeBuild &&
       (kDebugMode || bool.fromEnvironment('DIGITAL_STORE', defaultValue: false));
 
+  /// Challenges (no-side-spending runs), put aside for a later update: not
+  /// every user wants behaviour challenges, so they are hidden in every
+  /// published build. Shown in debug builds and with
+  /// `--dart-define=CHALLENGES=true` (the owner preview). Saved challenges
+  /// are kept, synced and backed up as before.
+  static const bool challenges =
+      kDebugMode || bool.fromEnvironment('CHALLENGES', defaultValue: false);
+
   /// Partner offers in SmartTrip (eSIM, hotels, airlines…), not launched:
   /// shown in debug builds and with `--dart-define=PARTNER_OFFERS=true`.
   static const bool partnerOffers =

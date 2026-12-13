@@ -162,11 +162,13 @@ GoRouter buildRouter(Ref ref) {
             pageBuilder: (BuildContext context, GoRouterState state) =>
                 const DsPage<void>(child: WalletsPage()),
           ),
-          GoRoute(
-            path: '/challenges',
-            pageBuilder: (BuildContext context, GoRouterState state) =>
-                const DsPage<void>(child: ChallengesPage()),
-          ),
+          // Challenges: put aside for a later update (AppEnv.challenges).
+          if (AppEnv.challenges)
+            GoRoute(
+              path: '/challenges',
+              pageBuilder: (BuildContext context, GoRouterState state) =>
+                  const DsPage<void>(child: ChallengesPage()),
+            ),
           GoRoute(
             path: '/seasons',
             pageBuilder: (BuildContext context, GoRouterState state) =>
