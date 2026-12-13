@@ -41,7 +41,9 @@ void main() {
   for (final SettingsArea? area in <SettingsArea?>[
     null,
     SettingsArea.appearance,
-    SettingsArea.data,
+    SettingsArea.categories,
+    SettingsArea.security,
+    SettingsArea.account,
   ]) {
     final String name = 'settings_${area?.name ?? 'list'}_ar';
     testWidgets(name, (WidgetTester tester) async {

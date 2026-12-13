@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -11,6 +13,8 @@ import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 import 'package:smartbudget/design_system/notifications/app_notify.dart';
+import 'package:smartbudget/features/install/presentation/install_widgets.dart';
+import 'package:smartbudget/features/smart_guide/application/smart_guide_controller.dart';
 
 /// Help & Support — contact channel, legal resources, and an FAQ.
 ///
@@ -187,6 +191,18 @@ class SupportPage extends StatelessWidget {
                         icon: Icons.explore_outlined,
                         label: l.guideTitle,
                         route: '/guide'),
+                    // The guided tour of the app, again (it was in Settings:
+                    // help is in one place now).
+                    Consumer(
+                      builder: (BuildContext context, WidgetRef ref, _) =>
+                          _ResourceRow(
+                        key: const ValueKey<String>('smart-guide-replay'),
+                        icon: Icons.play_circle_outline_rounded,
+                        label: l.sgTourReplay,
+                        onTap: () =>
+                            ref.read(smartGuideProvider.notifier).start(),
+                      ),
+                    ),
                     _ResourceRow(
                         icon: Icons.privacy_tip_outlined,
                         label: l.footerPrivacy,
@@ -226,6 +242,32 @@ class SupportPage extends StatelessWidget {
                       (l.faqReceiptQ, l.faqReceiptA),
                     ])
                       _FaqItem(question: qa.$1, answer: qa.$2),
+                  ],
+                ),
+              ),
+              // Install on the home screen (the web app only).
+              if (kIsWeb) ...<Widget>[
+                const SizedBox(height: DsSpacing.lg),
+                const GlassCard(child: InstallSection()),
+              ],
+              const SizedBox(height: DsSpacing.lg),
+              // About: the app and its version.
+              GlassCard(
+                child: Row(
+                  children: <Widget>[
+                    Icon(Icons.info_outline_rounded,
+                        size: 18, color: c.brand),
+                    const SizedBox(width: DsSpacing.sm),
+                    Expanded(
+                      child: Text(
+                          '${AppConfig.parentBrand} · ${AppConfig.appName}',
+                          style: Theme.of(context).textTheme.titleSmall),
+                    ),
+                    Text('${l.aboutVersion} ${AppConfig.version}',
+                        style: Theme.of(context)
+                            .textTheme
+                            .bodySmall
+                            ?.copyWith(color: c.textMuted)),
                   ],
                 ),
               ),
@@ -272,20 +314,23 @@ class _FaqItem extends StatelessWidget {
 
 class _ResourceRow extends StatelessWidget {
   const _ResourceRow({
+    super.key,
     required this.icon,
     required this.label,
-    required this.route,
+    this.route,
+    this.onTap,
   });
   final IconData icon;
   final String label;
-  final String route;
+  final String? route;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final DsColors c = context.dsColors;
     return InkWell(
       borderRadius: DsRadius.brMd,
-      onTap: () => context.go(route),
+      onTap: onTap ?? () => context.go(route!),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: DsSpacing.md),
         child: Row(
