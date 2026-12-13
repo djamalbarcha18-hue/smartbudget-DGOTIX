@@ -2496,13 +2496,5 @@
   "catBuiltIn": "Temel kategori: simgesi ve rengi sabit",
   "catChangeIcon": "Simgeyi değiştir",
   "catDelete": "Kategoriyi sil",
-  "catHubHint": "Simgesini değiştirmek için kendi kategorine (✎) dokun",
-  "faqRatesQ": "Döviz kurları nereden geliyor?",
-  "faqRatesA": "Halka açık piyasa kaynaklarından düzenli olarak; mümkün olduğunda yerel piyasadan da. Planlama için yaklaşıktır ve almak için hiçbir kişisel veri gönderilmez.",
-  "faqAiDataQ": "DGOTIX AI neyi görür?",
-  "faqAiDataA": "Yalnızca sorunuzu ve rakamlarınızın özetini (toplamlar, bütçeler, bakiyeler ve hedefler — tutarlar ve tarihler). Notlarınızı, açıklamalarınızı veya adları asla; hiçbir şey yapay zekâ eğitimi için kullanılmaz.",
-  "faqDeleteQ": "Hesabımı nasıl silerim?",
-  "faqDeleteA": "Ayarlar → Güvenlik ve gizlilik → Hesabımı sil. Hesabınızı ve sunucu verilerinizi kalıcı olarak siler: önce ücretli planı iptal edip yedek alın.",
-  "faqRefundQ": "Para iadesi alabilir miyim?",
-  "faqRefundA": "Evet, her ödemeden sonraki 7 gün içinde, herhangi bir nedenle: bize yazın. Ayrıntılar Kullanım koşullarında."
+  "catHubHint": "Simgesini değiştirmek için kendi kategorine (✎) dokun"
 }

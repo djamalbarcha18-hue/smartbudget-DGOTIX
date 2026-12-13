@@ -2901,13 +2901,5 @@
   "catBuiltIn": "A built-in category: its icon and colour stay as they are",
   "catChangeIcon": "Change icon",
   "catDelete": "Delete category",
-  "catHubHint": "Tap one of your categories (✎) to change its icon",
-  "faqRatesQ": "Where do exchange rates come from?",
-  "faqRatesA": "From public market sources, refreshed regularly; where available, local market rates too. They are indicative, for planning, and no personal data is sent to fetch them.",
-  "faqAiDataQ": "What does DGOTIX AI see?",
-  "faqAiDataA": "Only your question and a summary of your figures (totals, budgets, balances and goals — amounts and dates). Never your notes, descriptions or names, and nothing is used to train AI models.",
-  "faqDeleteQ": "How do I delete my account?",
-  "faqDeleteA": "Settings → Security and privacy → Delete my account. It erases your account and server data for good, so cancel any paid plan and export a backup first.",
-  "faqRefundQ": "Can I get a refund?",
-  "faqRefundA": "Yes, within 7 days of any charge, for any reason: write to us. The details are in the Terms of use."
+  "catHubHint": "Tap one of your categories (✎) to change its icon"
 }

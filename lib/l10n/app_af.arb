@@ -2496,13 +2496,5 @@
   "catBuiltIn": "Basiese kategorie: ikoon en kleur bly vas",
   "catChangeIcon": "Verander ikoon",
   "catDelete": "Skrap kategorie",
-  "catHubHint": "Tik jou eie kategorie (✎) om die ikoon te verander",
-  "faqRatesQ": "Waar kom wisselkoerse vandaan?",
-  "faqRatesA": "Uit openbare markbronne, gereeld bygewerk, en waar beskikbaar van die plaaslike mark. Hulle is aanduidend, vir beplanning, en geen persoonlike data word gestuur om hulle te kry nie.",
-  "faqAiDataQ": "Wat sien DGOTIX AI?",
-  "faqAiDataA": "Net jou vraag en ’n opsomming van jou syfers (totale, begrotings, saldo’s en doelwitte — bedrae en datums). Nooit notas, beskrywings of name nie, en niks lei KI-modelle op nie.",
-  "faqDeleteQ": "Hoe skrap ek my rekening?",
-  "faqDeleteA": "Instellings → Sekuriteit en privaatheid → Skrap my rekening. Dit vee jou rekening en bedienerdata permanent uit: kanselleer eers ’n betaalde plan en voer ’n rugsteun uit.",
-  "faqRefundQ": "Kan ek my geld terugkry?",
-  "faqRefundA": "Ja, binne 7 dae ná enige betaling, om enige rede: skryf aan ons. Die besonderhede is in die Gebruiksvoorwaardes."
+  "catHubHint": "Tik jou eie kategorie (✎) om die ikoon te verander"
 }

@@ -2496,13 +2496,5 @@
   "catBuiltIn": "Grundkategorie: Symbol und Farbe bleiben fest",
   "catChangeIcon": "Symbol ändern",
   "catDelete": "Kategorie löschen",
-  "catHubHint": "Tippe eine deiner Kategorien (✎), um das Symbol zu ändern",
-  "faqRatesQ": "Woher kommen die Wechselkurse?",
-  "faqRatesA": "Aus öffentlichen Marktquellen, regelmäßig aktualisiert, und wo vorhanden vom lokalen Markt. Sie dienen der Orientierung, und zum Abruf werden keine persönlichen Daten gesendet.",
-  "faqAiDataQ": "Was sieht DGOTIX AI?",
-  "faqAiDataA": "Nur Ihre Frage und eine Zusammenfassung Ihrer Zahlen (Summen, Budgets, Salden und Ziele — Beträge und Daten). Nie Ihre Notizen, Beschreibungen oder Namen, und nichts wird zum Training von KI-Modellen genutzt.",
-  "faqDeleteQ": "Wie lösche ich mein Konto?",
-  "faqDeleteA": "Einstellungen → Sicherheit und Datenschutz → Mein Konto löschen. Das löscht Ihr Konto und Ihre Serverdaten endgültig: Kündigen Sie zuerst einen bezahlten Plan und exportieren Sie eine Sicherung.",
-  "faqRefundQ": "Bekomme ich eine Erstattung?",
-  "faqRefundA": "Ja, innerhalb von 7 Tagen nach jeder Zahlung, aus jedem Grund: Schreiben Sie uns. Die Einzelheiten stehen in den Nutzungsbedingungen."
+  "catHubHint": "Tippe eine deiner Kategorien (✎), um das Symbol zu ändern"
 }

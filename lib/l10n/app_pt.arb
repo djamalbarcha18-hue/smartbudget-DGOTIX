@@ -2496,13 +2496,5 @@
   "catBuiltIn": "Categoria base: ícone e cor fixos",
   "catChangeIcon": "Alterar ícone",
   "catDelete": "Eliminar categoria",
-  "catHubHint": "Toque numa das suas categorias (✎) para mudar o ícone",
-  "faqRatesQ": "De onde vêm as taxas de câmbio?",
-  "faqRatesA": "De fontes públicas de mercado, atualizadas com frequência, e do mercado local quando existe. São indicativas, para planear, e nenhum dado pessoal é enviado para as obter.",
-  "faqAiDataQ": "O que vê o DGOTIX AI?",
-  "faqAiDataA": "Só a sua pergunta e um resumo dos seus números (totais, orçamentos, saldos e objetivos — valores e datas). Nunca notas, descrições ou nomes, e nada treina modelos de IA.",
-  "faqDeleteQ": "Como elimino a conta?",
-  "faqDeleteA": "Definições → Segurança e privacidade → Eliminar a minha conta. Apaga a conta e os dados do servidor para sempre: cancele antes qualquer plano pago e exporte uma cópia.",
-  "faqRefundQ": "Posso pedir reembolso?",
-  "faqRefundA": "Sim, nos 7 dias seguintes a qualquer cobrança e por qualquer motivo: escreva-nos. Os detalhes estão nos Termos de utilização."
+  "catHubHint": "Toque numa das suas categorias (✎) para mudar o ícone"
 }

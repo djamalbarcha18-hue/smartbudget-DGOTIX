@@ -2496,13 +2496,5 @@
   "catBuiltIn": "Rukunin asali: alamarsa da launinsa ba sa canzawa",
   "catChangeIcon": "Canza alama",
   "catDelete": "Share rukuni",
-  "catHubHint": "Taɓa rukuninka (✎) don canza alamarsa",
-  "faqRatesQ": "Daga ina farashin canjin kuɗi ke fitowa?",
-  "faqRatesA": "Daga majiyoyin kasuwa na jama'a, ana sabunta su akai-akai, da kasuwar gida inda akwai. Kimanin farashi ne don tsari, kuma ba a aika wani bayanin sirri don samo su ba.",
-  "faqAiDataQ": "Me DGOTIX AI ke gani?",
-  "faqAiDataA": "Tambayarka da taƙaitaccen lambobinka kawai (jimla, kasafi, ma'auni da buri — adadi da kwanan wata). Ba bayanan kula, bayani ko sunaye ba, kuma ba a amfani da komai wajen horar da AI.",
-  "faqDeleteQ": "Ta yaya zan share asusuna?",
-  "faqDeleteA": "Saituna → Tsaro da sirri → Share asusuna. Yana goge asusunka da bayanan sabar har abada: soke tsarin biya da farko ka fitar da ajiya.",
-  "faqRefundQ": "Zan iya samun maida kuɗi?",
-  "faqRefundA": "Eh, cikin kwanaki 7 bayan kowane biya, saboda kowane dalili: rubuto mana. Cikakken bayani yana cikin Sharuɗɗan amfani."
+  "catHubHint": "Taɓa rukuninka (✎) don canza alamarsa"
 }

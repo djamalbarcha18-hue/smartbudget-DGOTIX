@@ -2496,13 +2496,5 @@
   "catBuiltIn": "Kategori dasar: ikon dan warnanya tetap",
   "catChangeIcon": "Ubah ikon",
   "catDelete": "Hapus kategori",
-  "catHubHint": "Ketuk kategorimu (✎) untuk mengubah ikonnya",
-  "faqRatesQ": "Dari mana kurs berasal?",
-  "faqRatesA": "Dari sumber pasar publik, diperbarui berkala, serta pasar lokal bila tersedia. Kurs bersifat perkiraan untuk perencanaan, dan tidak ada data pribadi yang dikirim untuk mengambilnya.",
-  "faqAiDataQ": "Apa yang dilihat DGOTIX AI?",
-  "faqAiDataA": "Hanya pertanyaan Anda dan ringkasan angka (total, anggaran, saldo, dan tujuan — jumlah dan tanggal). Tidak pernah catatan, deskripsi, atau nama, dan tidak ada yang dipakai melatih model AI.",
-  "faqDeleteQ": "Bagaimana menghapus akun?",
-  "faqDeleteA": "Pengaturan → Keamanan dan privasi → Hapus akun saya. Ini menghapus akun dan data server secara permanen: batalkan dulu paket berbayar dan ekspor cadangan.",
-  "faqRefundQ": "Bisakah saya mendapat pengembalian dana?",
-  "faqRefundA": "Ya, dalam 7 hari setelah pembayaran apa pun, dengan alasan apa pun: kirimi kami pesan. Detailnya ada di Ketentuan penggunaan."
+  "catHubHint": "Ketuk kategorimu (✎) untuk mengubah ikonnya"
 }

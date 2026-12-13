@@ -2496,13 +2496,5 @@
   "catBuiltIn": "Catégorie de base : son icône et sa couleur restent fixes",
   "catChangeIcon": "Changer l'icône",
   "catDelete": "Supprimer la catégorie",
-  "catHubHint": "Touchez une de vos catégories (✎) pour changer son icône",
-  "faqRatesQ": "D'où viennent les taux de change ?",
-  "faqRatesA": "De sources de marché publiques, actualisées régulièrement, et des cours locaux quand ils existent. Ils sont indicatifs, pour planifier, et aucune donnée personnelle n'est envoyée pour les obtenir.",
-  "faqAiDataQ": "Que voit DGOTIX AI ?",
-  "faqAiDataA": "Seulement votre question et un résumé de vos chiffres (totaux, budgets, soldes et objectifs — montants et dates). Jamais vos notes, descriptions ou noms, et rien ne sert à entraîner des modèles d'IA.",
-  "faqDeleteQ": "Comment supprimer mon compte ?",
-  "faqDeleteA": "Paramètres → Sécurité et confidentialité → Supprimer mon compte. Cela efface définitivement votre compte et vos données serveur : résiliez d'abord toute formule payante et exportez une sauvegarde.",
-  "faqRefundQ": "Puis-je être remboursé ?",
-  "faqRefundA": "Oui, dans les 7 jours suivant tout paiement, pour n'importe quelle raison : écrivez-nous. Les détails sont dans les Conditions d'utilisation."
+  "catHubHint": "Touchez une de vos catégories (✎) pour changer son icône"
 }
