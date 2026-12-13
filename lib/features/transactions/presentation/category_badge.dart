@@ -154,6 +154,43 @@ const Map<String, IconData> pickableCategoryIcons = <String, IconData>{
   'tools': Icons.build_outlined,
   'work': Icons.work_outline_rounded,
   'star': Icons.star_border_rounded,
+  // Added Dec 2026 (owner's picks; drawn in the app's outline style, so a
+  // category looks like the built-in ones). Keys are stored: never rename.
+  // Road and vehicle
+  'fuel': Icons.local_gas_station_outlined,
+  'tire': Icons.tire_repair_outlined,
+  'oil': Icons.oil_barrel_outlined,
+  'traffic': Icons.traffic_outlined,
+  'roadworks': Icons.construction_outlined,
+  'emergency': Icons.emergency_outlined,
+  'lifebuoy': Icons.support_outlined,
+  'anchor': Icons.anchor_outlined,
+  'boat': Icons.sailing_outlined,
+  'accessible': Icons.accessible_outlined,
+  // Food and drink
+  'vegetables': Icons.eco_outlined,
+  'fruit': Icons.yard_outlined,
+  'bread': Icons.bakery_dining_outlined,
+  'eggs': Icons.egg_outlined,
+  'fish': Icons.set_meal_outlined,
+  'snacks': Icons.fastfood_outlined,
+  'milk': Icons.breakfast_dining_outlined,
+  'juice': Icons.local_drink_outlined,
+  'tea': Icons.emoji_food_beverage_outlined,
+  'tap': Icons.water_outlined,
+  'ice': Icons.ac_unit_outlined,
+  'icecream': Icons.icecream_outlined,
+  'cake': Icons.cake_outlined,
+  'drinks': Icons.wine_bar_outlined,
+  'bar': Icons.local_bar_outlined,
+  // Nature, animals and home
+  'flowers': Icons.local_florist_outlined,
+  'lotus': Icons.spa_outlined,
+  'garden': Icons.park_outlined,
+  'bird': Icons.flutter_dash,
+  'bee': Icons.emoji_nature_outlined,
+  'bugs': Icons.bug_report_outlined,
+  'cleaning': Icons.soap_outlined,
 };
 
 /// The colour families a user may pick for an expense category.
