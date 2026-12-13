@@ -2429,5 +2429,6 @@
   "dashPaceMonth": "महीना {percent}",
   "dashPaceFastBy": "महीने से {amount} आगे · थोड़ा धीमा करें",
   "dashPaceSlightBy": "योजना से थोड़ा आगे {amount}",
-  "dashPaceUnderBy": "योजना से {amount} कम"
+  "dashPaceUnderBy": "योजना से {amount} कम",
+  "dashPaceCategoriesOver": "{n, plural, =1{1 श्रेणी बजट से ज़्यादा} other{{n} श्रेणियाँ बजट से ज़्यादा}}"
 }

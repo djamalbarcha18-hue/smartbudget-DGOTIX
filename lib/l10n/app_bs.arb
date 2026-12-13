@@ -2429,5 +2429,6 @@
   "dashPaceMonth": "Mjesec {percent}",
   "dashPaceFastBy": "Ispred mjeseca za {amount} · uspori malo",
   "dashPaceSlightBy": "Malo iznad plana za {amount}",
-  "dashPaceUnderBy": "Ispod plana za {amount}"
+  "dashPaceUnderBy": "Ispod plana za {amount}",
+  "dashPaceCategoriesOver": "{n, plural, =1{1 kategorija preko budžeta} few{{n} kategorije preko budžeta} other{{n} kategorija preko budžeta}}"
 }

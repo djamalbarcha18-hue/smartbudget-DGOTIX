@@ -2429,5 +2429,6 @@
   "dashPaceMonth": "이번 달 {percent}",
   "dashPaceFastBy": "달보다 {amount} 앞섬 · 조금 줄이세요",
   "dashPaceSlightBy": "계획보다 조금 많음 {amount}",
-  "dashPaceUnderBy": "계획보다 {amount} 적음"
+  "dashPaceUnderBy": "계획보다 {amount} 적음",
+  "dashPaceCategoriesOver": "{n, plural, other{카테고리 {n}개가 예산 초과}}"
 }

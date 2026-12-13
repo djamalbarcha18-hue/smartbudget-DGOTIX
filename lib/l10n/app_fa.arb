@@ -2429,5 +2429,6 @@
   "dashPaceMonth": "ماه {percent}",
   "dashPaceFastBy": "{amount} جلوتر از ماه · کمی آهسته‌تر",
   "dashPaceSlightBy": "کمی بالاتر از برنامه به اندازه {amount}",
-  "dashPaceUnderBy": "{amount} کمتر از برنامه"
+  "dashPaceUnderBy": "{amount} کمتر از برنامه",
+  "dashPaceCategoriesOver": "{n, plural, other{{n} دسته فراتر از بودجه}}"
 }

@@ -17,11 +17,14 @@ import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/design_system/theme/ds_theme.dart';
 import 'package:smartbudget/features/auth/application/auth_controller.dart';
+import 'package:smartbudget/features/analytics/domain/alerts.dart';
 import 'package:smartbudget/features/budget/application/budget_controller.dart';
 import 'package:smartbudget/features/budget/domain/budget_target.dart';
 import 'package:smartbudget/features/dashboard/presentation/dashboard_page.dart';
 import 'package:smartbudget/features/goals/application/goals_controller.dart';
 import 'package:smartbudget/features/goals/domain/goal.dart';
+import 'package:smartbudget/features/notifications/application/notifications_controller.dart';
+import 'package:smartbudget/features/notifications/domain/notification_feed.dart';
 import 'package:smartbudget/features/sync/application/data_loading.dart';
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
 import 'package:smartbudget/features/transactions/domain/transaction.dart';
@@ -98,6 +101,23 @@ void main() {
             currentAccountIdProvider.overrideWithValue('preview'),
             firstCloudCopyPendingProvider.overrideWithValue(false),
             dashboardTabProvider.overrideWith((Ref ref) => tab),
+            // One alert, to see how the Smart Focus line looks.
+            // A high alert in light mode, a medium one in dark mode.
+            notificationsProvider.overrideWith((Ref ref) => <FeedItem>[
+                  FeedItem(
+                      id: 'budget:preview',
+                      alert: AppAlert(
+                          kind: dark
+                              ? AlertKind.budgetNear
+                              : AlertKind.budgetOver,
+                          severity: dark
+                              ? AlertSeverity.medium
+                              : AlertSeverity.high,
+                          subject: 'الصحة',
+                          amount: const Money(20518, 'EUR'),
+                          ratio: 0.9,
+                          route: '/budget')),
+                ]),
             transactionsProvider.overrideWith(
                 (Ref ref) => Stream<List<Transaction>>.value(_txns())),
             budgetsProvider.overrideWith((Ref ref) =>

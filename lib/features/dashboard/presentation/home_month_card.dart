@@ -104,10 +104,20 @@ class HomeMonthCard extends ConsumerWidget {
       planned += e.value.minorUnits;
       budgeted.add(e.key);
     }
+    final Map<String, Money> plannedBy =
+        ref.watch(monthPlannedByCategoryProvider);
     int spent = 0;
+    // Categories past their own budget, so the card never says "on pace"
+    // without a word while an alert under it says a budget is exceeded.
+    int categoriesOver = 0;
     for (final CategoryTotal ct
         in ref.watch(monthExpenseCategoryTotalsProvider)) {
-      if (budgeted.contains(ct.category)) spent += ct.amount.minorUnits;
+      if (!budgeted.contains(ct.category)) continue;
+      spent += ct.amount.minorUnits;
+      final Money? cap = plannedBy[ct.category];
+      if (cap != null && ct.amount.minorUnits > cap.minorUnits) {
+        categoriesOver++;
+      }
     }
     final bool budget = monthly && planned > 0;
 
@@ -140,10 +150,15 @@ class HomeMonthCard extends ConsumerWidget {
         current ? now.day / daysInMonth : (past ? 1 : 0);
     final PaceReading? pace =
         budget ? PaceReading.of(spent, planned, dayShare) : null;
+    // On pace (or under) overall, but some category is past its budget:
+    // say both, in amber.
+    final bool mixed = pace != null &&
+        categoriesOver > 0 &&
+        (pace.pace == MonthPace.onPace || pace.pace == MonthPace.under);
     final Color paceColor = switch (pace?.pace) {
       MonthPace.over => red,
       MonthPace.fast || MonthPace.slightlyFast => amber,
-      _ => green,
+      _ => mixed ? amber : green,
     };
     String pct(double v) => ltr('${(v * 100).round()}%');
     String gapMoney(int minor) => masked
@@ -158,6 +173,8 @@ class HomeMonthCard extends ConsumerWidget {
             MonthPace.under => l.dashPaceUnderBy(gapMoney(pace.gap)),
             MonthPace.onPace => l.dashPaceOn,
           };
+    final String? paceNote =
+        mixed ? l.dashPaceCategoriesOver(categoriesOver) : null;
 
     final String whole =
         masked ? MoneyPrivacy.mask : MoneyFormatter.format(head);
@@ -266,7 +283,10 @@ class HomeMonthCard extends ConsumerWidget {
                   ],
                 ),
                 const SizedBox(height: 6),
-                Text(paceMessage!,
+                Text(
+                    paceNote == null
+                        ? paceMessage!
+                        : '${paceMessage!} · $paceNote',
                     maxLines: 2,
                     style: t.bodySmall?.copyWith(
                         color: paceColor, fontWeight: FontWeight.w600)),

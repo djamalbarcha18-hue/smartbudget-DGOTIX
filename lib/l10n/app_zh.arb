@@ -2429,5 +2429,6 @@
   "dashPaceMonth": "本月 {percent}",
   "dashPaceFastBy": "比月份进度多花 {amount} · 稍微放慢",
   "dashPaceSlightBy": "略高于计划 {amount}",
-  "dashPaceUnderBy": "低于计划 {amount}"
+  "dashPaceUnderBy": "低于计划 {amount}",
+  "dashPaceCategoriesOver": "{n, plural, other{{n} 个分类超出预算}}"
 }

@@ -2828,5 +2828,7 @@
   "@dashPaceMonth": {"placeholders": {"percent": {"type": "String"}}},
   "@dashPaceFastBy": {"placeholders": {"amount": {"type": "String"}}},
   "@dashPaceSlightBy": {"placeholders": {"amount": {"type": "String"}}},
-  "@dashPaceUnderBy": {"placeholders": {"amount": {"type": "String"}}}
+  "@dashPaceUnderBy": {"placeholders": {"amount": {"type": "String"}}},
+  "dashPaceCategoriesOver": "{n, plural, =1{1 category over its budget} other{{n} categories over their budget}}",
+  "@dashPaceCategoriesOver": {"placeholders": {"n": {"type": "int"}}}
 }

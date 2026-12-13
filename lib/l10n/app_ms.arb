@@ -2429,5 +2429,6 @@
   "dashPaceMonth": "Bulan {percent}",
   "dashPaceFastBy": "Mendahului bulan sebanyak {amount} · perlahankan sedikit",
   "dashPaceSlightBy": "Sedikit melebihi rancangan sebanyak {amount}",
-  "dashPaceUnderBy": "Bawah rancangan sebanyak {amount}"
+  "dashPaceUnderBy": "Bawah rancangan sebanyak {amount}",
+  "dashPaceCategoriesOver": "{n, plural, other{{n} kategori melebihi bajet}}"
 }

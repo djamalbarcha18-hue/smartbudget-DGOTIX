@@ -665,7 +665,7 @@ class HomeStatusList extends ConsumerWidget {
     // One row: the icon in a soft circle of its colour, the name with one
     // line under it, the figure, and the way in.
     Widget row(IconData icon, String label, String? sub, String value,
-        Color tone, VoidCallback onTap) {
+        Color tone, VoidCallback onTap, {Color? valueColor}) {
       return InkWell(
         onTap: onTap,
         child: Padding(
@@ -703,7 +703,9 @@ class HomeStatusList extends ConsumerWidget {
               const SizedBox(width: DsSpacing.sm),
               Text(ltr(value),
                   style: DsTypography.mono(t.titleSmall ?? const TextStyle())
-                      .copyWith(color: tone, fontWeight: FontWeight.w700)),
+                      .copyWith(
+                          color: valueColor ?? c.textPrimary,
+                          fontWeight: FontWeight.w700)),
               const SizedBox(width: 2),
               Icon(
                   rtl
@@ -720,9 +722,13 @@ class HomeStatusList extends ConsumerWidget {
     if (ref.watch(healthHasDataProvider)) {
       final HealthReport r = ref.watch(healthReportProvider);
       final (String status, Color tone) = _healthMeta(r.status, l, c);
+      // The score keeps its colour only when it needs attention.
+      final bool weak = r.status == HealthStatus.fair ||
+          r.status == HealthStatus.needsWork;
       rows.add(row(Icons.monitor_heart_outlined, l.sectionFinancialHealth,
           status, '${r.score.round()}/100', tone,
-          () => HealthDetailsDialog.show(context)));
+          () => HealthDetailsDialog.show(context),
+          valueColor: weak ? tone : null));
     }
 
     final List<Goal> goals =
