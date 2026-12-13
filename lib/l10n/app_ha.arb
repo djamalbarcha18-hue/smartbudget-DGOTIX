@@ -2476,5 +2476,17 @@
   "homeFigTopCategoryDesc": "Ina mafi yawan kuɗi suka tafi",
   "homeFigGoalsDesc": "Inda burikanka suka kai",
   "homeFigBalanceDesc": "Kuɗin da ke cikin walat ɗinka yanzu",
-  "homeFigBudgetLeftDesc": "Abin da ya rage na kasafi"
+  "homeFigBudgetLeftDesc": "Abin da ya rage na kasafi",
+  "setRegionTitle": "Harshe da yanki",
+  "setRemindersTitle": "Tunatarwa",
+  "setSecurityTitle": "Tsaro da sirri",
+  "setDataTitle": "Bayanai da daidaitawa",
+  "setAccountTitle": "Asusu da tsari",
+  "setHelpTitle": "Taimako da bayani",
+  "setCategoriesSub": "Rukunin kuɗin shiga da kashewa, alamomi",
+  "setFeaturesSub": "Fasaloli na zaɓi da na Musulunci",
+  "setSecuritySub": "Kulle manhaja, ɓoye adadi",
+  "setDataSub": "Ajiya, daidaitawa, fitarwa",
+  "setAccountSub": "Tsari, gayyata, share asusu",
+  "setHelpSub": "Rangadin jagora, game da manhaja"
 }

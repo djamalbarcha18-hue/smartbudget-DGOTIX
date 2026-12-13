@@ -187,7 +187,7 @@ void main() {
             DsColors.light,
             DsGlass.light,
           ]),
-          home: const Scaffold(body: SettingsPage()),
+          home: const Scaffold(body: SettingsPage(area: SettingsArea.appearance)),
         ),
       ));
       await tester.pumpAndSettle();

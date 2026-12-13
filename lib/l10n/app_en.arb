@@ -2881,5 +2881,17 @@
   "homeFigTopCategoryDesc": "Where most of your money went",
   "homeFigGoalsDesc": "How far your goals are",
   "homeFigBalanceDesc": "The money in your wallets now",
-  "homeFigBudgetLeftDesc": "What is left of the budgets"
+  "homeFigBudgetLeftDesc": "What is left of the budgets",
+  "setRegionTitle": "Language and region",
+  "setRemindersTitle": "Reminders",
+  "setSecurityTitle": "Security and privacy",
+  "setDataTitle": "Data and sync",
+  "setAccountTitle": "Account and plan",
+  "setHelpTitle": "Help and about",
+  "setCategoriesSub": "Income and expense categories, icons",
+  "setFeaturesSub": "Optional and Islamic features",
+  "setSecuritySub": "App lock, hiding amounts",
+  "setDataSub": "Backup, sync, export",
+  "setAccountSub": "Plan, invitations, delete account",
+  "setHelpSub": "Guided tour, about the app"
 }

@@ -2476,5 +2476,17 @@
   "homeFigTopCategoryDesc": "Gdje je otišlo najviše novca",
   "homeFigGoalsDesc": "Koliko su ciljevi napredovali",
   "homeFigBalanceDesc": "Novac u tvojim novčanicima sada",
-  "homeFigBudgetLeftDesc": "Ostatak budžeta"
+  "homeFigBudgetLeftDesc": "Ostatak budžeta",
+  "setRegionTitle": "Jezik i regija",
+  "setRemindersTitle": "Podsjetnici",
+  "setSecurityTitle": "Sigurnost i privatnost",
+  "setDataTitle": "Podaci i sinhronizacija",
+  "setAccountTitle": "Račun i paket",
+  "setHelpTitle": "Pomoć i o aplikaciji",
+  "setCategoriesSub": "Kategorije prihoda i troškova, ikone",
+  "setFeaturesSub": "Opcionalne i islamske funkcije",
+  "setSecuritySub": "Zaključavanje, skrivanje iznosa",
+  "setDataSub": "Sigurnosna kopija, sinhronizacija, izvoz",
+  "setAccountSub": "Paket, pozivnice, brisanje računa",
+  "setHelpSub": "Vodič, o aplikaciji"
 }

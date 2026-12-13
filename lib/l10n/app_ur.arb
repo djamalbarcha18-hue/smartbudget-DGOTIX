@@ -2476,5 +2476,17 @@
   "homeFigTopCategoryDesc": "زیادہ رقم کہاں گئی",
   "homeFigGoalsDesc": "آپ کے اہداف کہاں تک",
   "homeFigBalanceDesc": "ابھی آپ کے بٹوؤں میں رقم",
-  "homeFigBudgetLeftDesc": "بجٹ میں سے باقی"
+  "homeFigBudgetLeftDesc": "بجٹ میں سے باقی",
+  "setRegionTitle": "زبان اور علاقہ",
+  "setRemindersTitle": "یاد دہانیاں",
+  "setSecurityTitle": "سیکیورٹی اور رازداری",
+  "setDataTitle": "ڈیٹا اور ہم آہنگی",
+  "setAccountTitle": "اکاؤنٹ اور پلان",
+  "setHelpTitle": "مدد اور تعارف",
+  "setCategoriesSub": "آمدنی اور خرچ کے زمرے، آئیکن",
+  "setFeaturesSub": "اختیاری اور اسلامی خصوصیات",
+  "setSecuritySub": "ایپ لاک، رقم چھپانا",
+  "setDataSub": "بیک اپ، ہم آہنگی، برآمد",
+  "setAccountSub": "پلان، دعوتیں، اکاؤنٹ حذف کریں",
+  "setHelpSub": "رہنما دورہ، ایپ کے بارے میں"
 }

@@ -2476,5 +2476,17 @@
   "homeFigTopCategoryDesc": "Pesa nyingi zilikwenda wapi",
   "homeFigGoalsDesc": "Malengo yako yamefika wapi",
   "homeFigBalanceDesc": "Pesa kwenye pochi zako sasa",
-  "homeFigBudgetLeftDesc": "Kilichobaki kwenye bajeti"
+  "homeFigBudgetLeftDesc": "Kilichobaki kwenye bajeti",
+  "setRegionTitle": "Lugha na eneo",
+  "setRemindersTitle": "Vikumbusho",
+  "setSecurityTitle": "Usalama na faragha",
+  "setDataTitle": "Data na usawazishaji",
+  "setAccountTitle": "Akaunti na mpango",
+  "setHelpTitle": "Msaada na kuhusu",
+  "setCategoriesSub": "Makundi ya mapato na matumizi, aikoni",
+  "setFeaturesSub": "Vipengele vya hiari na vya Kiislamu",
+  "setSecuritySub": "Kufunga programu, kuficha kiasi",
+  "setDataSub": "Hifadhi, usawazishaji, kuhamisha",
+  "setAccountSub": "Mpango, mialiko, futa akaunti",
+  "setHelpSub": "Ziara ya mwongozo, kuhusu programu"
 }

@@ -2476,5 +2476,17 @@
   "homeFigTopCategoryDesc": "Où est allé le plus d'argent",
   "homeFigGoalsDesc": "L'avancée de vos objectifs",
   "homeFigBalanceDesc": "L'argent dans vos portefeuilles",
-  "homeFigBudgetLeftDesc": "Ce qui reste des budgets"
+  "homeFigBudgetLeftDesc": "Ce qui reste des budgets",
+  "setRegionTitle": "Langue et région",
+  "setRemindersTitle": "Rappels",
+  "setSecurityTitle": "Sécurité et confidentialité",
+  "setDataTitle": "Données et synchronisation",
+  "setAccountTitle": "Compte et abonnement",
+  "setHelpTitle": "Aide et à propos",
+  "setCategoriesSub": "Catégories de revenus et de dépenses, icônes",
+  "setFeaturesSub": "Fonctions optionnelles et islamiques",
+  "setSecuritySub": "Verrouillage, masquer les montants",
+  "setDataSub": "Sauvegarde, synchronisation, export",
+  "setAccountSub": "Abonnement, invitations, supprimer le compte",
+  "setHelpSub": "Visite guidée, à propos"
 }

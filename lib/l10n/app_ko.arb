@@ -2476,5 +2476,17 @@
   "homeFigTopCategoryDesc": "돈이 가장 많이 간 곳",
   "homeFigGoalsDesc": "목표 진행 정도",
   "homeFigBalanceDesc": "지금 지갑에 있는 돈",
-  "homeFigBudgetLeftDesc": "예산 잔액"
+  "homeFigBudgetLeftDesc": "예산 잔액",
+  "setRegionTitle": "언어 및 지역",
+  "setRemindersTitle": "알림",
+  "setSecurityTitle": "보안 및 개인정보",
+  "setDataTitle": "데이터 및 동기화",
+  "setAccountTitle": "계정 및 요금제",
+  "setHelpTitle": "도움말 및 정보",
+  "setCategoriesSub": "수입 및 지출 카테고리, 아이콘",
+  "setFeaturesSub": "선택 기능 및 이슬람 기능",
+  "setSecuritySub": "앱 잠금, 금액 숨기기",
+  "setDataSub": "백업, 동기화, 내보내기",
+  "setAccountSub": "요금제, 초대, 계정 삭제",
+  "setHelpSub": "가이드 투어, 앱 정보"
 }

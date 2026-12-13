@@ -243,7 +243,7 @@ class _ReferralCelebrationState extends ConsumerState<ReferralCelebration> {
                     if (_noteOpensShare) {
                       _openShare();
                     } else {
-                      widget.router.go('/settings');
+                      widget.router.go('/settings/account');
                     }
                   },
                   child: Container(

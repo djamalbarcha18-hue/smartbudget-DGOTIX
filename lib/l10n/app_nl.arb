@@ -2476,5 +2476,17 @@
   "homeFigTopCategoryDesc": "Waar het meeste geld heen ging",
   "homeFigGoalsDesc": "Hoe ver je doelen zijn",
   "homeFigBalanceDesc": "Het geld in je portemonnees nu",
-  "homeFigBudgetLeftDesc": "Wat er over is van de budgetten"
+  "homeFigBudgetLeftDesc": "Wat er over is van de budgetten",
+  "setRegionTitle": "Taal en regio",
+  "setRemindersTitle": "Herinneringen",
+  "setSecurityTitle": "Beveiliging en privacy",
+  "setDataTitle": "Gegevens en sync",
+  "setAccountTitle": "Account en abonnement",
+  "setHelpTitle": "Hulp en info",
+  "setCategoriesSub": "Inkomsten- en uitgavencategorieën, iconen",
+  "setFeaturesSub": "Optionele en islamitische functies",
+  "setSecuritySub": "App-vergrendeling, bedragen verbergen",
+  "setDataSub": "Back-up, sync, export",
+  "setAccountSub": "Abonnement, uitnodigingen, account verwijderen",
+  "setHelpSub": "Rondleiding, over de app"
 }

@@ -2476,5 +2476,17 @@
   "homeFigTopCategoryDesc": "Куда ушло больше всего",
   "homeFigGoalsDesc": "Как продвигаются цели",
   "homeFigBalanceDesc": "Деньги в ваших кошельках сейчас",
-  "homeFigBudgetLeftDesc": "Остаток бюджетов"
+  "homeFigBudgetLeftDesc": "Остаток бюджетов",
+  "setRegionTitle": "Язык и регион",
+  "setRemindersTitle": "Напоминания",
+  "setSecurityTitle": "Безопасность и конфиденциальность",
+  "setDataTitle": "Данные и синхронизация",
+  "setAccountTitle": "Аккаунт и тариф",
+  "setHelpTitle": "Помощь и о приложении",
+  "setCategoriesSub": "Категории доходов и расходов, значки",
+  "setFeaturesSub": "Дополнительные и исламские функции",
+  "setSecuritySub": "Блокировка, скрытие сумм",
+  "setDataSub": "Резервная копия, синхронизация, экспорт",
+  "setAccountSub": "Тариф, приглашения, удалить аккаунт",
+  "setHelpSub": "Обзор, о приложении"
 }

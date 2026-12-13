@@ -2476,5 +2476,17 @@
   "homeFigTopCategoryDesc": "सबसे ज़्यादा पैसा कहाँ गया",
   "homeFigGoalsDesc": "आपके लक्ष्य कहाँ तक",
   "homeFigBalanceDesc": "अभी आपके वॉलेट में पैसा",
-  "homeFigBudgetLeftDesc": "बजट में बाकी"
+  "homeFigBudgetLeftDesc": "बजट में बाकी",
+  "setRegionTitle": "भाषा और क्षेत्र",
+  "setRemindersTitle": "रिमाइंडर",
+  "setSecurityTitle": "सुरक्षा और गोपनीयता",
+  "setDataTitle": "डेटा और सिंक",
+  "setAccountTitle": "खाता और प्लान",
+  "setHelpTitle": "सहायता और परिचय",
+  "setCategoriesSub": "आय और खर्च की श्रेणियाँ, आइकन",
+  "setFeaturesSub": "वैकल्पिक और इस्लामी सुविधाएँ",
+  "setSecuritySub": "ऐप लॉक, राशि छिपाना",
+  "setDataSub": "बैकअप, सिंक, निर्यात",
+  "setAccountSub": "प्लान, आमंत्रण, खाता हटाएँ",
+  "setHelpSub": "गाइडेड टूर, ऐप के बारे में"
 }

@@ -10,6 +10,10 @@ import 'package:smartbudget/features/billing/presentation/upgrade_popup.dart';
 import 'package:smartbudget/core/time/clock_sync_controller.dart';
 import 'package:smartbudget/core/config/app_config.dart';
 import 'package:smartbudget/core/env/app_env.dart';
+import 'package:smartbudget/core/l10n/app_lang_context.dart';
+import 'package:smartbudget/features/auth/domain/auth_user.dart';
+import 'package:smartbudget/features/dashboard/application/dashboard_controller.dart';
+import 'package:smartbudget/features/dashboard/presentation/home_card_sheet.dart';
 import 'package:smartbudget/core/money/currency.dart';
 import 'package:smartbudget/core/money/number_style.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
@@ -67,33 +71,57 @@ import 'package:smartbudget/features/privacy/presentation/privacy_section.dart';
 import 'package:smartbudget/design_system/notifications/app_notify.dart';
 import 'package:smartbudget/features/smart_guide/application/smart_guide_controller.dart';
 
-/// Settings — appearance (theme), language, base currency, and About.
-///
-/// This screen only wires existing per-viewer preference controllers; it holds
-/// NO financial logic. Changing the base currency is a display/settings choice
-/// (single base currency per user — cross-currency conversion is a later phase).
+/// Settings, as WhatsApp does it: a short list of areas, each with one line
+/// saying what it holds (or its current value), and each opening its own
+/// page (`/settings/<area>`). The sections themselves are unchanged; they
+/// only live on the page of their area. This screen holds NO financial
+/// logic: it wires the per-viewer preference controllers.
+enum SettingsArea {
+  appearance,
+  region,
+  categories,
+  features,
+  reminders,
+  security,
+  data,
+  account,
+  help;
+
+  static SettingsArea? byName(String? name) {
+    for (final SettingsArea a in values) {
+      if (a.name == name) return a;
+    }
+    return null;
+  }
+}
+
 class SettingsPage extends ConsumerWidget {
-  const SettingsPage({super.key});
+  const SettingsPage({super.key, this.area});
+
+  /// The area's page; null = the list of areas.
+  final SettingsArea? area;
+
+  static String titleOf(AppLocalizations l, SettingsArea a) => switch (a) {
+        SettingsArea.appearance => l.settingsAppearance,
+        SettingsArea.region => l.setRegionTitle,
+        SettingsArea.categories => l.settingsCategories,
+        SettingsArea.features => l.settingsFeatures,
+        SettingsArea.reminders => l.setRemindersTitle,
+        SettingsArea.security => l.setSecurityTitle,
+        SettingsArea.data => l.setDataTitle,
+        SettingsArea.account => l.setAccountTitle,
+        SettingsArea.help => l.setHelpTitle,
+      };
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l = AppLocalizations.of(context);
+    final SettingsArea? a = area;
+    if (a == null) return const _SettingsHome();
     final ThemeMode mode = ref.watch(themeModeProvider);
     final String base = ref.watch(baseCurrencyProvider);
-
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(DsSpacing.pageGutter),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 720),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              Text(l.pageSettings,
-                  style: Theme.of(context).textTheme.headlineSmall),
-              const SizedBox(height: DsSpacing.xl),
-
-              // Appearance — theme.
+    final List<Widget> sections = switch (a) {
+      SettingsArea.appearance => <Widget>[
               _SettingsSection(
                 icon: Icons.palette_outlined,
                 title: l.settingsAppearance,
@@ -134,16 +162,30 @@ class SettingsPage extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: DsSpacing.lg),
-
-              // Language.
+              _SettingsSection(
+                icon: Icons.dashboard_customize_outlined,
+                title: l.homeCustomize,
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: DsButton(
+                    label: l.homeCustomize,
+                    icon: Icons.tune_rounded,
+                    variant: DsButtonVariant.secondary,
+                    onPressed: () => HomeCardSheet.show(
+                        context,
+                        ref.read(dashboardScopeProvider),
+                        ref.read(scopedSummaryProvider)),
+                  ),
+                ),
+              ),
+            ],
+      SettingsArea.region => <Widget>[
               _SettingsSection(
                 icon: Icons.translate_outlined,
                 title: l.settingsLanguage,
                 child: const LanguagePickerField(),
               ),
               const SizedBox(height: DsSpacing.lg),
-
-              // Region & currency.
               _SettingsSection(
                 icon: Icons.attach_money_outlined,
                 title: l.settingsRegion,
@@ -176,73 +218,6 @@ class SettingsPage extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: DsSpacing.lg),
-
-              // Privacy: hide the figures on KPI cards.
-              _SettingsSection(
-                icon: Icons.visibility_off_outlined,
-                title: l.settingsPrivacy,
-                child: const PrivacySection(),
-              ),
-              const SizedBox(height: DsSpacing.lg),
-
-              // Show Islamic features (zakat, sadaqah, Ramadan and Eid).
-              _SettingsSection(
-                icon: Icons.nightlight_round,
-                title: l.islamicFeaturesSection,
-                child: const IslamicFeaturesSection(),
-              ),
-              const SizedBox(height: DsSpacing.lg),
-
-              // Optional features: shown only when the user wants them.
-              _SettingsSection(
-                icon: Icons.tune_rounded,
-                title: l.settingsFeatures,
-                child: const OptionalFeaturesSection(),
-              ),
-              const SizedBox(height: DsSpacing.lg),
-
-              // The daily reminder to record spending (Android app only).
-              if (ReminderNotifications.supported) ...<Widget>[
-                _SettingsSection(
-                  icon: Icons.notifications_active_outlined,
-                  title: l.reminderTitle,
-                  child: const ReminderSection(),
-                ),
-                const SizedBox(height: DsSpacing.lg),
-              ],
-
-              // Pro: partners' booking suggestions for trips (no ads).
-              if (AppEnv.smartTrip &&
-                  AppEnv.partnerOffers &&
-                  ref.watch(paidProProvider)) ...<Widget>[
-                _SettingsSection(
-                  icon: Icons.workspace_premium_outlined,
-                  title: l.proSuggestionsTitle,
-                  child: const ProSuggestionsSetting(),
-                ),
-                const SizedBox(height: DsSpacing.lg),
-              ],
-
-              // App lock (PIN / device).
-              _SettingsSection(
-                icon: Icons.lock_outline_rounded,
-                title: l.settingsLock,
-                child: const AppLockSection(),
-              ),
-              const SizedBox(height: DsSpacing.lg),
-
-              // Install on the home screen (PWA) — the web app only.
-              if (kIsWeb) ...<Widget>[
-                _SettingsSection(
-                  icon: Icons.install_mobile_rounded,
-                  title: l.installSettingsTitle,
-                  child: const InstallSection(),
-                ),
-                const SizedBox(height: DsSpacing.lg),
-              ],
-
-              // World time sync + time zone: only when the device's clock
-              // is off, the one time it matters to the user.
               Consumer(
                 builder: (BuildContext context, WidgetRef ref, _) {
                   final ClockStatus s = ref.watch(clockSyncProvider);
@@ -261,7 +236,8 @@ class SettingsPage extends ConsumerWidget {
                 },
               ),
 
-              // Custom categories.
+            ],
+      SettingsArea.categories => <Widget>[
               _SettingsSection(
                 icon: Icons.category_outlined,
                 title: l.settingsCategories,
@@ -292,17 +268,62 @@ class SettingsPage extends ConsumerWidget {
                   ],
                 ),
               ),
+            ],
+      SettingsArea.features => <Widget>[
+              _SettingsSection(
+                icon: Icons.nightlight_round,
+                title: l.islamicFeaturesSection,
+                child: const IslamicFeaturesSection(),
+              ),
               const SizedBox(height: DsSpacing.lg),
+              _SettingsSection(
+                icon: Icons.tune_rounded,
+                title: l.settingsFeatures,
+                child: const OptionalFeaturesSection(),
+              ),
+              const SizedBox(height: DsSpacing.lg),
+              if (AppEnv.smartTrip &&
+                  AppEnv.partnerOffers &&
+                  ref.watch(paidProProvider)) ...<Widget>[
+                _SettingsSection(
+                  icon: Icons.workspace_premium_outlined,
+                  title: l.proSuggestionsTitle,
+                  child: const ProSuggestionsSetting(),
+                ),
+                const SizedBox(height: DsSpacing.lg),
+              ],
 
-              // Data — backup & restore.
+            ],
+      SettingsArea.reminders => <Widget>[
+              if (ReminderNotifications.supported) ...<Widget>[
+                _SettingsSection(
+                  icon: Icons.notifications_active_outlined,
+                  title: l.reminderTitle,
+                  child: const ReminderSection(),
+                ),
+                const SizedBox(height: DsSpacing.lg),
+              ],
+            ],
+      SettingsArea.security => <Widget>[
+              _SettingsSection(
+                icon: Icons.lock_outline_rounded,
+                title: l.settingsLock,
+                child: const AppLockSection(),
+              ),
+              const SizedBox(height: DsSpacing.lg),
+              _SettingsSection(
+                icon: Icons.visibility_off_outlined,
+                title: l.settingsPrivacy,
+                child: const PrivacySection(),
+              ),
+            ],
+      SettingsArea.data => <Widget>[
               _SettingsSection(
                 icon: Icons.backup_outlined,
                 title: l.settingsData,
                 child: const _BackupSection(),
               ),
               const SizedBox(height: DsSpacing.lg),
-
-              // Sync across devices — only with a real backend.
               if (AppEnv.hasSupabase) ...<Widget>[
                 _SettingsSection(
                   icon: Icons.cloud_sync_outlined,
@@ -312,8 +333,6 @@ class SettingsPage extends ConsumerWidget {
                 const SizedBox(height: DsSpacing.lg),
               ],
 
-              // Developer — sample data for demos and testing: only in debug
-              // builds or with ?dev=1 on the web (never in the store app).
               if (AppEnv.devToolsEnabled) ...<Widget>[
                 _SettingsSection(
                   icon: Icons.science_outlined,
@@ -322,23 +341,17 @@ class SettingsPage extends ConsumerWidget {
                 ),
                 const SizedBox(height: DsSpacing.lg),
               ],
-
-
-              // Invite friends and the rewards journey. Sharing the app
-              // (social channels, progress card, QR code) is one tap away in
-              // it and in the account menu, so it is not a second card here.
+            ],
+      SettingsArea.account => <Widget>[
               const InviteRewardsCard(),
               const SizedBox(height: DsSpacing.lg),
-
-              // Account — delete it and its data (store requirement).
               _SettingsSection(
                 icon: Icons.manage_accounts_outlined,
                 title: l.settingsAccount,
                 child: const DeleteAccountSection(),
               ),
-              const SizedBox(height: DsSpacing.lg),
-
-              // The guided tour (SmartGuide): run it again at any time.
+            ],
+      SettingsArea.help => <Widget>[
               _SettingsSection(
                 icon: Icons.explore_outlined,
                 title: l.sgTourSettingsTitle,
@@ -357,8 +370,15 @@ class SettingsPage extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: DsSpacing.lg),
+              if (kIsWeb) ...<Widget>[
+                _SettingsSection(
+                  icon: Icons.install_mobile_rounded,
+                  title: l.installSettingsTitle,
+                  child: const InstallSection(),
+                ),
+                const SizedBox(height: DsSpacing.lg),
+              ],
 
-              // About.
               _SettingsSection(
                 icon: Icons.info_outline_rounded,
                 title: l.settingsAbout,
@@ -369,6 +389,191 @@ class SettingsPage extends ConsumerWidget {
                       value: '${AppConfig.parentBrand} · ${AppConfig.appName}',
                     ),
                     _AboutRow(label: l.aboutVersion, value: AppConfig.version),
+                  ],
+                ),
+              ),
+            ],
+    };
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(DsSpacing.pageGutter),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 720),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              // Back to the list, then the area's name.
+              Row(
+                children: <Widget>[
+                  IconButton(
+                    tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                    icon: const BackButtonIcon(),
+                    onPressed: () => context.go('/settings'),
+                  ),
+                  const SizedBox(width: DsSpacing.xs),
+                  Expanded(
+                    child: Text(titleOf(l, a),
+                        style: Theme.of(context).textTheme.headlineSmall),
+                  ),
+                ],
+              ),
+              const SizedBox(height: DsSpacing.lg),
+              ...sections,
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The list of areas: who you are at the top, then one row per area.
+class _SettingsHome extends ConsumerWidget {
+  const _SettingsHome();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
+    final ThemeMode mode = ref.watch(themeModeProvider);
+    final String base = ref.watch(baseCurrencyProvider);
+    final AuthUser? user = ref.watch(authControllerProvider).user;
+    final Plan plan = ref.watch(effectivePlanProvider);
+
+    // The current value where it says more than a description.
+    final String modeName = switch (mode) {
+      ThemeMode.dark => l.themeDark,
+      ThemeMode.light => l.themeLight,
+      ThemeMode.system => l.themeSystem,
+    };
+    final String appearanceSub = AppEnv.proThemes
+        ? '$modeName · ${_ThemeStylePicker._label(l, ref.watch(themeStyleProvider))}'
+        : modeName;
+
+    final List<(SettingsArea, IconData, String)> rows =
+        <(SettingsArea, IconData, String)>[
+      (SettingsArea.appearance, Icons.palette_outlined, appearanceSub),
+      (
+        SettingsArea.region,
+        Icons.language_rounded,
+        '${appLangOf(context).nativeName} · $base'
+      ),
+      (SettingsArea.categories, Icons.category_outlined, l.setCategoriesSub),
+      (SettingsArea.features, Icons.auto_awesome_outlined, l.setFeaturesSub),
+      if (ReminderNotifications.supported)
+        (
+          SettingsArea.reminders,
+          Icons.notifications_none_rounded,
+          l.reminderTitle
+        ),
+      (SettingsArea.security, Icons.lock_outline_rounded, l.setSecuritySub),
+      (SettingsArea.data, Icons.cloud_outlined, l.setDataSub),
+      (SettingsArea.account, Icons.person_outline_rounded, l.setAccountSub),
+      (SettingsArea.help, Icons.help_outline_rounded, l.setHelpSub),
+    ];
+
+    final String? name = user?.displayName;
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(DsSpacing.pageGutter),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 720),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Text(l.pageSettings, style: t.headlineSmall),
+              const SizedBox(height: DsSpacing.lg),
+              // Who you are, and your plan: opens the account.
+              if (user != null)
+                Material(
+                  color: c.surface,
+                  borderRadius: BorderRadius.circular(18),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(18),
+                    onTap: () => context.go('/settings/account'),
+                    child: Padding(
+                      padding: const EdgeInsets.all(DsSpacing.lg),
+                      child: Row(
+                        children: <Widget>[
+                          CircleAvatar(
+                            radius: 26,
+                            backgroundColor: c.brand.withValues(alpha: 0.12),
+                            child: Text(
+                                ((name ?? user.email).trim().isEmpty
+                                        ? '?'
+                                        : (name ?? user.email).trim()[0])
+                                    .toUpperCase(),
+                                style: t.titleLarge?.copyWith(
+                                    color: c.brand,
+                                    fontWeight: FontWeight.w800)),
+                          ),
+                          const SizedBox(width: DsSpacing.md),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: <Widget>[
+                                Text(name ?? user.email,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: t.titleMedium?.copyWith(
+                                        fontWeight: FontWeight.w700)),
+                                if (name != null)
+                                  Text(user.email,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: t.bodySmall
+                                          ?.copyWith(color: c.textMuted)),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 3),
+                            decoration: BoxDecoration(
+                              color: c.brand.withValues(alpha: 0.12),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Text(planName(l, plan),
+                                style: t.labelSmall?.copyWith(
+                                    color: c.brand,
+                                    fontWeight: FontWeight.w800)),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              const SizedBox(height: DsSpacing.lg),
+              Material(
+                color: c.surface,
+                borderRadius: BorderRadius.circular(18),
+                clipBehavior: Clip.antiAlias,
+                child: Column(
+                  children: <Widget>[
+                    for (int i = 0; i < rows.length; i++) ...<Widget>[
+                      if (i > 0)
+                        Divider(
+                            height: 1,
+                            indent: 64,
+                            color: c.border),
+                      ListTile(
+                        key: ValueKey<String>('settings-${rows[i].$1.name}'),
+                        contentPadding: const EdgeInsets.symmetric(
+                            horizontal: DsSpacing.lg, vertical: 4),
+                        leading: Icon(rows[i].$2, color: c.textMuted),
+                        title: Text(SettingsPage.titleOf(l, rows[i].$1),
+                            style: t.bodyLarge
+                                ?.copyWith(fontWeight: FontWeight.w600)),
+                        subtitle: Text(rows[i].$3,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: t.bodySmall?.copyWith(color: c.textMuted)),
+                        onTap: () =>
+                            context.go('/settings/${rows[i].$1.name}'),
+                      ),
+                    ],
                   ],
                 ),
               ),
@@ -574,10 +779,13 @@ class _ThemeOptionState extends State<_ThemeOption> {
                                       color: dot, shape: BoxShape.circle),
                                 ),
                               ),
-                              const SizedBox(width: 3),
+                              const SizedBox(width: 2),
                             ],
                             const Spacer(),
-                            Container(width: 14, height: 4, color: p.textMuted),
+                            // Gives way first on a narrow phone.
+                            Flexible(
+                                child: Container(
+                                    width: 14, height: 4, color: p.textMuted)),
                           ],
                         ),
                       ),

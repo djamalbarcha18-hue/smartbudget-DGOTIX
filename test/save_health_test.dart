@@ -229,7 +229,7 @@ void main() {
       ]);
       await tester.pumpWidget(UncontrolledProviderScope(
         container: c,
-        child: app(const Scaffold(body: SettingsPage())),
+        child: app(const Scaffold(body: SettingsPage(area: SettingsArea.data))),
       ));
       await tester.pumpAndSettle();
       return c;

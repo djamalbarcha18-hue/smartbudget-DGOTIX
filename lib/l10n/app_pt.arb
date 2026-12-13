@@ -2476,5 +2476,17 @@
   "homeFigTopCategoryDesc": "Para onde foi a maior parte",
   "homeFigGoalsDesc": "Como vão os seus objetivos",
   "homeFigBalanceDesc": "O dinheiro nas suas carteiras agora",
-  "homeFigBudgetLeftDesc": "O que resta dos orçamentos"
+  "homeFigBudgetLeftDesc": "O que resta dos orçamentos",
+  "setRegionTitle": "Idioma e região",
+  "setRemindersTitle": "Lembretes",
+  "setSecurityTitle": "Segurança e privacidade",
+  "setDataTitle": "Dados e sincronização",
+  "setAccountTitle": "Conta e plano",
+  "setHelpTitle": "Ajuda e sobre",
+  "setCategoriesSub": "Categorias de rendimento e gastos, ícones",
+  "setFeaturesSub": "Funções opcionais e islâmicas",
+  "setSecuritySub": "Bloqueio, ocultar valores",
+  "setDataSub": "Cópia, sincronização, exportar",
+  "setAccountSub": "Plano, convites, eliminar conta",
+  "setHelpSub": "Visita guiada, sobre a app"
 }

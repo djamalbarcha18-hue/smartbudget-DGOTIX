@@ -239,7 +239,7 @@ abstract final class NotificationFeed {
         severity: AlertSeverity.info,
         subject: '',
         amount: Money.zero(currency),
-        route: '/settings',
+        route: '/settings/data',
       );
 
   /// Merges every source into one list, most urgent first, without

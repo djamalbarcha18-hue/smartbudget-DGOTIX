@@ -2476,5 +2476,17 @@
   "homeFigTopCategoryDesc": "Ke mana wang paling banyak",
   "homeFigGoalsDesc": "Kemajuan matlamat anda",
   "homeFigBalanceDesc": "Wang dalam dompet anda sekarang",
-  "homeFigBudgetLeftDesc": "Baki bajet"
+  "homeFigBudgetLeftDesc": "Baki bajet",
+  "setRegionTitle": "Bahasa dan wilayah",
+  "setRemindersTitle": "Peringatan",
+  "setSecurityTitle": "Keselamatan dan privasi",
+  "setDataTitle": "Data dan penyegerakan",
+  "setAccountTitle": "Akaun dan pelan",
+  "setHelpTitle": "Bantuan dan perihal",
+  "setCategoriesSub": "Kategori pendapatan dan perbelanjaan, ikon",
+  "setFeaturesSub": "Ciri pilihan dan Islam",
+  "setSecuritySub": "Kunci aplikasi, sembunyi jumlah",
+  "setDataSub": "Sandaran, penyegerakan, eksport",
+  "setAccountSub": "Pelan, jemputan, padam akaun",
+  "setHelpSub": "Lawatan berpandu, perihal"
 }
