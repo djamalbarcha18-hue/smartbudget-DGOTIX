@@ -56,6 +56,7 @@ import 'package:smartbudget/features/transactions/application/category_icon_styl
 import 'package:smartbudget/features/transactions/application/category_styles_controller.dart';
 import 'package:smartbudget/features/transactions/application/custom_categories_controller.dart';
 import 'package:smartbudget/features/transactions/presentation/category_badge.dart';
+import 'package:smartbudget/features/transactions/presentation/category_look_picker.dart';
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
 import 'package:smartbudget/features/transactions/domain/transaction.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
@@ -1225,13 +1226,27 @@ class _CategoryManager extends ConsumerStatefulWidget {
 
 class _CategoryManagerState extends ConsumerState<_CategoryManager> {
   final TextEditingController _ctrl = TextEditingController();
-  String _iconKey = pickableCategoryIcons.keys.first;
-  late CategoryFamily _family = widget.type == TransactionType.income
-      ? CategoryFamily.income
-      : CategoryFamily.basics;
+
+  /// The look the new category gets: picked from its name while typing,
+  /// until the user picks one by hand.
+  CustomCategoryLook? _look;
+  bool _picked = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _ctrl.addListener(_onName);
+  }
+
+  void _onName() {
+    setState(() {
+      if (!_picked) _look = autoCategoryLook(_ctrl.text, widget.type);
+    });
+  }
 
   @override
   void dispose() {
+    _ctrl.removeListener(_onName);
     _ctrl.dispose();
     super.dispose();
   }
@@ -1241,108 +1256,21 @@ class _CategoryManagerState extends ConsumerState<_CategoryManager> {
     if (name.isEmpty) return;
     ref.read(customCategoriesProvider.notifier).add(widget.type, name);
     // The look is a PRO extra; a free category keeps the neutral tag.
-    if (AppEnv.categoryIconPicker &&
-        ref.read(featureGateProvider(Feature.categoryIcons)).allowed) {
-      ref
-          .read(categoryStylesProvider.notifier)
-          .set(widget.type, name, CustomCategoryLook(_iconKey, _family.name));
-    }
+    saveCategoryLook(ref, widget.type, name, _look);
+    _picked = false;
     _ctrl.clear();
   }
 
-  /// Icon + colour choice for the category being added; the badge on the
-  /// left is the live preview. No words: it is all icons and colour dots.
-  Widget _picker(DsColors c) {
-    final bool income = widget.type == TransactionType.income;
-    final bool pro =
-        ref.watch(featureGateProvider(Feature.categoryIcons)).allowed;
-    // A tap on a choice opens the upgrade sheet for free plans.
-    void choose(VoidCallback pick) {
-      if (!PlanLimits.allow(context, Feature.categoryIcons)) return;
-      setState(pick);
-    }
-
-    final Brightness b = Theme.of(context).brightness;
-    final Color chosen = familyColor(_family, c, b);
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Container(
-          width: 40,
-          height: 40,
-          decoration: BoxDecoration(
-              shape: BoxShape.circle, color: chosen.withValues(alpha: 0.14)),
-          child: Icon(
-              pro
-                  ? pickableCategoryIcons[_iconKey]
-                  : Icons.lock_outline_rounded,
-              color: chosen,
-              size: 20),
-        ),
-        const SizedBox(width: DsSpacing.md),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Wrap(
-                spacing: 6,
-                runSpacing: 6,
-                children: <Widget>[
-                  for (final MapEntry<String, IconData> e
-                      in pickableCategoryIcons.entries)
-                    InkResponse(
-                      onTap: () => choose(() => _iconKey = e.key),
-                      child: Container(
-                        width: 34,
-                        height: 34,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: e.key == _iconKey
-                              ? chosen.withValues(alpha: 0.18)
-                              : Colors.transparent,
-                          border: Border.all(
-                              color: e.key == _iconKey ? chosen : c.border),
-                        ),
-                        child: Icon(e.value,
-                            size: 18,
-                            color: e.key == _iconKey ? chosen : c.textMuted),
-                      ),
-                    ),
-                ],
-              ),
-              ...<Widget>[
-                const SizedBox(height: DsSpacing.sm),
-                Row(
-                  children: <Widget>[
-                    for (final CategoryFamily f
-                        in income ? pickableIncomeFamilies : pickableFamilies)
-                      Padding(
-                        padding: const EdgeInsetsDirectional.only(end: 10),
-                        child: InkResponse(
-                          onTap: () => choose(() => _family = f),
-                          child: Container(
-                            width: 26,
-                            height: 26,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: familyColor(f, c, b),
-                              border: Border.all(
-                                  color: f == _family
-                                      ? c.textPrimary
-                                      : Colors.transparent,
-                                  width: 2),
-                            ),
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-              ],
-            ],
-          ),
-        ),
-      ],
-    );
+  /// A tap on one's own category changes its icon and colour (PRO).
+  Future<void> _edit(String name) async {
+    if (!PlanLimits.allow(context, Feature.categoryIcons)) return;
+    final CustomCategoryLook? look = await CategoryLookSheet.show(context,
+        type: widget.type,
+        look: ref.read(categoryStylesProvider)[
+                categoryLookKey(widget.type, name)] ??
+            autoCategoryLook(name, widget.type));
+    if (look == null || !mounted) return;
+    ref.read(categoryStylesProvider.notifier).set(widget.type, name, look);
   }
 
   @override
@@ -1404,10 +1332,25 @@ class _CategoryManagerState extends ConsumerState<_CategoryManager> {
           ],
         ),
         const SizedBox(height: DsSpacing.md),
-        if (AppEnv.categoryIconPicker) ...<Widget>[
-          _picker(c),
-          const SizedBox(height: DsSpacing.md),
-        ],
+        // Shown once a name is typed: the icon follows the name.
+        AnimatedSize(
+          duration: const Duration(milliseconds: 200),
+          alignment: AlignmentDirectional.topStart,
+          child: AppEnv.categoryIconPicker && _ctrl.text.trim().isNotEmpty
+              ? Padding(
+                  padding: const EdgeInsets.only(bottom: DsSpacing.md),
+                  child: CategoryLookRow(
+                    type: widget.type,
+                    name: _ctrl.text,
+                    look: _look,
+                    onPicked: (CustomCategoryLook l) => setState(() {
+                      _look = l;
+                      _picked = true;
+                    }),
+                  ),
+                )
+              : const SizedBox(width: double.infinity),
+        ),
         if (items.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: DsSpacing.xs),
@@ -1423,7 +1366,10 @@ class _CategoryManagerState extends ConsumerState<_CategoryManager> {
             runSpacing: DsSpacing.sm,
             children: <Widget>[
               for (final String name in items)
-                Chip(
+                InputChip(
+                  onPressed: AppEnv.categoryIconPicker
+                      ? () => _edit(name)
+                      : null,
                   avatar: CategoryBadge(
                       category: name, type: widget.type, size: 24),
                   label: Text(name),

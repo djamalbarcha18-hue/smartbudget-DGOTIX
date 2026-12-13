@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/core/l10n/app_lang.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
+import 'package:smartbudget/features/transactions/application/category_styles_controller.dart';
 import 'package:smartbudget/features/transactions/application/custom_categories_controller.dart';
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
 import 'package:smartbudget/features/transactions/domain/categories.dart';
 import 'package:smartbudget/features/transactions/domain/transaction.dart';
 import 'package:smartbudget/features/transactions/presentation/category_badge.dart';
+import 'package:smartbudget/features/transactions/presentation/category_look_picker.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
 /// The user's most used categories of [type], most used first (from the
@@ -130,32 +133,15 @@ class _CategoryPickerSheetState extends ConsumerState<CategoryPickerSheet> {
   String _query = '';
 
   Future<void> _addNew(AppLocalizations l) async {
-    final TextEditingController name = TextEditingController();
-    final String? n = await showDialog<String>(
+    final (String, CustomCategoryLook?)? r =
+        await showDialog<(String, CustomCategoryLook?)>(
       context: context,
-      builder: (BuildContext ctx) => AlertDialog(
-        title: Text(l.catNew),
-        content: TextField(
-          controller: name,
-          autofocus: true,
-          textInputAction: TextInputAction.done,
-          decoration: InputDecoration(hintText: l.addCategoryHint),
-          onSubmitted: (String v) => Navigator.of(ctx).pop(v),
-        ),
-        actions: <Widget>[
-          TextButton(
-              onPressed: () => Navigator.of(ctx).pop(),
-              child: Text(l.cancel)),
-          FilledButton(
-              onPressed: () => Navigator.of(ctx).pop(name.text),
-              child: Text(l.addCategory)),
-        ],
-      ),
+      builder: (BuildContext ctx) => _NewCategoryDialog(type: widget.type),
     );
-    name.dispose();
-    final String v = (n ?? '').trim();
+    final String v = (r?.$1 ?? '').trim();
     if (v.isEmpty || !mounted) return;
     await ref.read(customCategoriesProvider.notifier).add(widget.type, v);
+    saveCategoryLook(ref, widget.type, v, r!.$2);
     if (mounted) Navigator.of(context).pop(v);
   }
 
@@ -284,6 +270,79 @@ class _CategoryPickerSheetState extends ConsumerState<CategoryPickerSheet> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Name of a new category; once a name is typed, the icon that fits it is
+/// already picked (and can be changed with one tap, PRO).
+class _NewCategoryDialog extends StatefulWidget {
+  const _NewCategoryDialog({required this.type});
+  final TransactionType type;
+
+  @override
+  State<_NewCategoryDialog> createState() => _NewCategoryDialogState();
+}
+
+class _NewCategoryDialogState extends State<_NewCategoryDialog> {
+  final TextEditingController _name = TextEditingController();
+  CustomCategoryLook? _look;
+  bool _picked = false;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  void _done() => Navigator.of(context).pop((_name.text, _look));
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final bool typed = _name.text.trim().isNotEmpty;
+    return AlertDialog(
+      title: Text(l.catNew),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          TextField(
+            controller: _name,
+            autofocus: true,
+            textInputAction: TextInputAction.done,
+            decoration: InputDecoration(hintText: l.addCategoryHint),
+            onChanged: (String v) => setState(() {
+              if (!_picked) _look = autoCategoryLook(v, widget.type);
+            }),
+            onSubmitted: (_) => _done(),
+          ),
+          AnimatedSize(
+            duration: const Duration(milliseconds: 200),
+            alignment: AlignmentDirectional.topStart,
+            child: AppEnv.categoryIconPicker && typed
+                ? Padding(
+                    padding: const EdgeInsets.only(top: DsSpacing.md),
+                    child: CategoryLookRow(
+                      type: widget.type,
+                      name: _name.text,
+                      look: _look,
+                      onPicked: (CustomCategoryLook v) => setState(() {
+                        _look = v;
+                        _picked = true;
+                      }),
+                    ),
+                  )
+                : const SizedBox(width: double.infinity),
+          ),
+        ],
+      ),
+      actions: <Widget>[
+        TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(l.cancel)),
+        FilledButton(onPressed: _done, child: Text(l.addCategory)),
+      ],
     );
   }
 }

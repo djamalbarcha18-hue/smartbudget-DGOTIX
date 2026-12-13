@@ -102,11 +102,11 @@ abstract final class AppEnv {
       String.fromEnvironment('GOOGLE_WEB_CLIENT_ID', defaultValue: '');
 
   /// Choosing an icon and colour for one's own categories (a Pro extra):
-  /// hidden in every build until built with
-  /// `--dart-define=CATEGORY_ICON_PICKER=true`. The built-in category badges
-  /// are always shown.
+  /// shown in every build since Dec 2026 (the icon is picked from the name;
+  /// `--dart-define=CATEGORY_ICON_PICKER=false` hides it again). The
+  /// built-in category badges are always shown.
   static const bool categoryIconPicker =
-      bool.fromEnvironment('CATEGORY_ICON_PICKER', defaultValue: false);
+      bool.fromEnvironment('CATEGORY_ICON_PICKER', defaultValue: true);
 
   /// The device database (IndexedDB) for the user's records on the web,
   /// instead of one localStorage text per list: off in every build until
