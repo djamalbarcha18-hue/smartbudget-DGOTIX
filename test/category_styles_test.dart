@@ -60,7 +60,12 @@ void main() {
   });
 
   test('every pickable icon key is unique and families exclude income', () {
-    expect(pickableCategoryIcons.length, 24);
+    // 24 first, then 33 more (Dec 2026); keys are stored, so the first 24
+    // must stay as they were.
+    expect(pickableCategoryIcons.length, 57);
+    expect(pickableCategoryIcons.keys.take(3), <String>['cart', 'food', 'coffee']);
+    expect(pickableCategoryIcons.values.toSet().length,
+        pickableCategoryIcons.length);
     expect(pickableFamilies.any((CategoryFamily f) => f.isIncome), isFalse);
     expect(
         pickableIncomeFamilies.every((CategoryFamily f) => f.isIncome), isTrue);
