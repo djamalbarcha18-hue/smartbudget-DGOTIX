@@ -26,7 +26,7 @@ void main() {
   setUpAll(() async { await _loadFonts(); });
 
   testWidgets('new category icons', (WidgetTester tester) async {
-    tester.view.physicalSize = const Size(1080, 3000);
+    tester.view.physicalSize = const Size(1080, 3300);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
     const Color blue = Color(0xFF2563EB);
