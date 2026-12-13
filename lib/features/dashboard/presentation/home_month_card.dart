@@ -170,24 +170,24 @@ class HomeMonthCard extends ConsumerWidget {
     Widget total(String label, String value, Color color,
         {IconData? icon, String? route}) {
       final Widget cell = Padding(
-        padding: const EdgeInsets.symmetric(vertical: 2),
+        padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
         child: Column(
           children: <Widget>[
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                if (icon != null) ...<Widget>[
-                  Icon(icon, size: 13, color: color),
-                  const SizedBox(width: 3),
-                ],
-                Flexible(
-                  child: Text(label,
+            // The whole label, made smaller when the column is narrow.
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  if (icon != null) ...<Widget>[
+                    Icon(icon, size: 13, color: color),
+                    const SizedBox(width: 3),
+                  ],
+                  Text(label,
                       maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
                       style: t.labelSmall?.copyWith(color: softer)),
-                ),
-              ],
+                ],
+              ),
             ),
             const SizedBox(height: 4),
             FittedBox(
