@@ -260,11 +260,12 @@ class _FlowButton extends StatelessWidget {
       button: true,
       label: label,
       excludeSemantics: true,
+      // A quiet surface like the other cards; the colour is in the arrow.
       child: Material(
-        color: tone.withValues(alpha: 0.08),
+        color: c.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: tone.withValues(alpha: 0.45)),
+          side: BorderSide(color: c.border),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -279,7 +280,7 @@ class _FlowButton extends StatelessWidget {
                   width: 32,
                   height: 32,
                   decoration: BoxDecoration(
-                    color: tone.withValues(alpha: 0.16),
+                    color: tone.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Icon(icon, size: 19, color: tone),
@@ -333,11 +334,13 @@ class _SmartFocus extends ConsumerWidget {
     final AlertView v = describeAlert(context, top.alert);
     return Padding(
       padding: const EdgeInsets.only(bottom: DsSpacing.gridGap),
+      // A calm surface: the colour is in the icon only, so the alert is
+      // clear without being louder than the home card.
       child: Material(
-        color: v.color.withValues(alpha: 0.10),
+        color: c.surface,
         shape: RoundedRectangleBorder(
           borderRadius: DsRadius.brLg,
-          side: BorderSide(color: v.color.withValues(alpha: 0.35)),
+          side: BorderSide(color: c.border),
         ),
         child: InkWell(
           borderRadius: DsRadius.brLg,
@@ -347,7 +350,14 @@ class _SmartFocus extends ConsumerWidget {
                 DsSpacing.md, DsSpacing.md, DsSpacing.xs, DsSpacing.md),
             child: Row(
               children: <Widget>[
-                Icon(v.icon, color: v.color, size: 26),
+                Container(
+                  width: 38,
+                  height: 38,
+                  decoration: BoxDecoration(
+                      color: v.color.withValues(alpha: 0.12),
+                      shape: BoxShape.circle),
+                  child: Icon(v.icon, color: v.color, size: 20),
+                ),
                 const SizedBox(width: DsSpacing.md),
                 Expanded(
                   child: Column(
@@ -370,12 +380,12 @@ class _SmartFocus extends ConsumerWidget {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                     decoration: BoxDecoration(
-                      color: v.color,
+                      color: c.surfaceMuted,
                       borderRadius: DsRadius.brPill,
                     ),
                     child: Text(ltr('+${feed.length - 1}'),
                         style: t.labelSmall?.copyWith(
-                            color: Colors.white, fontWeight: FontWeight.w700)),
+                            color: c.textMuted, fontWeight: FontWeight.w700)),
                   ),
                 ],
                 // Hide this one here: the next event (if any) takes its

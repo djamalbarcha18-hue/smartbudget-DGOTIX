@@ -2429,5 +2429,6 @@
   "dashPaceMonth": "Ay {percent}",
   "dashPaceFastBy": "Ayın {amount} önündesin · biraz yavaşla",
   "dashPaceSlightBy": "Planın biraz üstünde: {amount}",
-  "dashPaceUnderBy": "Planın {amount} altında"
+  "dashPaceUnderBy": "Planın {amount} altında",
+  "dashPaceCategoriesOver": "{n, plural, other{{n} kategori bütçesini aştı}}"
 }

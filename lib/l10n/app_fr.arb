@@ -2429,5 +2429,6 @@
   "dashPaceMonth": "Mois {percent}",
   "dashPaceFastBy": "En avance sur le mois de {amount} · ralentissez un peu",
   "dashPaceSlightBy": "Un peu en avance sur le plan de {amount}",
-  "dashPaceUnderBy": "Sous le plan de {amount}"
+  "dashPaceUnderBy": "Sous le plan de {amount}",
+  "dashPaceCategoriesOver": "{n, plural, =1{1 catégorie dépasse son budget} other{{n} catégories dépassent leur budget}}"
 }

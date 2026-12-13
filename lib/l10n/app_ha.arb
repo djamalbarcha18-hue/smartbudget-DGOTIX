@@ -2429,5 +2429,6 @@
   "dashPaceMonth": "Wata {percent}",
   "dashPaceFastBy": "Ka riga wata da {amount} · rage kaɗan",
   "dashPaceSlightBy": "Ka ɗan wuce tsari da {amount}",
-  "dashPaceUnderBy": "Ƙasa da tsari da {amount}"
+  "dashPaceUnderBy": "Ƙasa da tsari da {amount}",
+  "dashPaceCategoriesOver": "{n, plural, =1{Rukuni 1 ya wuce kasafinsa} other{Rukunai {n} sun wuce kasafinsu}}"
 }

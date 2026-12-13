@@ -2429,5 +2429,6 @@
   "dashPaceMonth": "Месяц {percent}",
   "dashPaceFastBy": "Опережаете месяц на {amount} · притормозите",
   "dashPaceSlightBy": "Немного выше плана на {amount}",
-  "dashPaceUnderBy": "Ниже плана на {amount}"
+  "dashPaceUnderBy": "Ниже плана на {amount}",
+  "dashPaceCategoriesOver": "{n, plural, =1{1 категория сверх бюджета} few{{n} категории сверх бюджета} many{{n} категорий сверх бюджета} other{{n} категории сверх бюджета}}"
 }

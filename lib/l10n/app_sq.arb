@@ -2429,5 +2429,6 @@
   "dashPaceMonth": "Muaji {percent}",
   "dashPaceFastBy": "Para muajit me {amount} · ngadalëso pak",
   "dashPaceSlightBy": "Pak mbi planin me {amount}",
-  "dashPaceUnderBy": "Nën planin me {amount}"
+  "dashPaceUnderBy": "Nën planin me {amount}",
+  "dashPaceCategoriesOver": "{n, plural, =1{1 kategori mbi buxhet} other{{n} kategori mbi buxhet}}"
 }

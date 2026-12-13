@@ -2429,5 +2429,6 @@
   "dashPaceMonth": "Maand {percent}",
   "dashPaceFastBy": "{amount} voor op de maand · rem wat af",
   "dashPaceSlightBy": "Iets boven plan met {amount}",
-  "dashPaceUnderBy": "{amount} onder plan"
+  "dashPaceUnderBy": "{amount} onder plan",
+  "dashPaceCategoriesOver": "{n, plural, =1{1 categorie boven budget} other{{n} categorieën boven budget}}"
 }

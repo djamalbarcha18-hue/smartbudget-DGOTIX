@@ -2628,5 +2628,6 @@
   "dashPaceMonth": "الشهر {percent}",
   "dashPaceFastBy": "أسرع من الشهر بـ {amount} · خفّف قليلًا",
   "dashPaceSlightBy": "أسرع قليلًا من خطتك بـ {amount}",
-  "dashPaceUnderBy": "أقل من خطتك بـ {amount}"
+  "dashPaceUnderBy": "أقل من خطتك بـ {amount}",
+  "dashPaceCategoriesOver": "{n, plural, =1{فئة واحدة تجاوزت ميزانيتها} =2{فئتان تجاوزتا ميزانيتهما} few{{n} فئات تجاوزت ميزانيتها} other{{n} فئة تجاوزت ميزانيتها}}"
 }
