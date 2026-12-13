@@ -1408,7 +1408,7 @@
   "tripLevelLuxury": "Luks",
   "tripDaysLabel": "Ditë: {days}",
   "featProThemes": "Tema Pro",
-  "featCategoryIcons": "Ikona dhe ngjyra tuaja për kategoritë",
+  "featCategoryIcons": "Ngjyra tuaja për kategoritë",
   "categoryIconsPlain": "Ikona të thjeshta, pa ngjyra",
   "categoryIconsPlainHint": "Ikona gri që dallohen nga forma. Grafikët i mbajnë ngjyrat.",
   "errorReportsTitle": "Dërgo raporte anonime gabimesh",

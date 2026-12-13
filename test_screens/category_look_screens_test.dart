@@ -133,4 +133,12 @@ void main() {
     await expectLater(find.byType(MaterialApp),
         matchesGoldenFile('goldens/category_icon_4_free.png'));
   });
+
+  testWidgets('smart icon free sheet', (WidgetTester tester) async {
+    await open(tester, Plan.free, 'الصيدلية');
+    await tester.tap(find.byKey(const ValueKey<String>('allCategoryIcons')));
+    await tester.pumpAndSettle();
+    await expectLater(find.byType(MaterialApp),
+        matchesGoldenFile('goldens/category_icon_5_free_sheet.png'));
+  });
 }

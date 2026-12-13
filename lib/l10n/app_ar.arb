@@ -1607,7 +1607,7 @@
   "tripLevelLuxury": "فاخر",
   "tripDaysLabel": "عدد الأيام: {days}",
   "featProThemes": "ثيمات Pro",
-  "featCategoryIcons": "أيقونات وألوان خاصة بفئاتك",
+  "featCategoryIcons": "ألوان خاصة بفئاتك",
   "categoryIconsPlain": "أيقونات بسيطة بلا ألوان",
   "categoryIconsPlainHint": "أيقونات رمادية تعرف الفئة من شكلها. تبقى الرسوم البيانية بألوانها.",
   "errorReportsTitle": "إرسال تقارير أخطاء مجهولة",

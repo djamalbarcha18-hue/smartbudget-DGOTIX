@@ -1408,7 +1408,7 @@
   "tripLevelLuxury": "豪华",
   "tripDaysLabel": "天数：{days}",
   "featProThemes": "Pro 主题",
-  "featCategoryIcons": "为你的分类自选图标和颜色",
+  "featCategoryIcons": "为你的分类自选颜色",
   "categoryIconsPlain": "无颜色的简洁图标",
   "categoryIconsPlainHint": "灰色图标，靠形状区分。图表仍保留颜色。",
   "errorReportsTitle": "发送匿名错误报告",

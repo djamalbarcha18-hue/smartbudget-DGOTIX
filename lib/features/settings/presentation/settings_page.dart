@@ -1261,16 +1261,15 @@ class _CategoryManagerState extends ConsumerState<_CategoryManager> {
     _ctrl.clear();
   }
 
-  /// A tap on one's own category changes its icon and colour (PRO).
+  /// A tap on one's own category changes its icon (and, PRO, its colour).
   Future<void> _edit(String name) async {
-    if (!PlanLimits.allow(context, Feature.categoryIcons)) return;
     final CustomCategoryLook? look = await CategoryLookSheet.show(context,
         type: widget.type,
         look: ref.read(categoryStylesProvider)[
                 categoryLookKey(widget.type, name)] ??
             autoCategoryLook(name, widget.type));
     if (look == null || !mounted) return;
-    ref.read(categoryStylesProvider.notifier).set(widget.type, name, look);
+    saveCategoryLook(ref, widget.type, name, look);
   }
 
   @override

@@ -1408,7 +1408,7 @@
   "tripLevelLuxury": "Люкс",
   "tripDaysLabel": "Дней: {days}",
   "featProThemes": "Темы Pro",
-  "featCategoryIcons": "Свои значки и цвета для ваших категорий",
+  "featCategoryIcons": "Свои цвета для ваших категорий",
   "categoryIconsPlain": "Простые значки без цвета",
   "categoryIconsPlainHint": "Серые значки, которые различают по форме. Диаграммы сохраняют цвета.",
   "errorReportsTitle": "Отправлять анонимные отчёты об ошибках",

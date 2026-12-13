@@ -21,13 +21,20 @@ CustomCategoryLook? autoCategoryLook(String name, TransactionType type) {
   return CustomCategoryLook(s.first, familyForIcon(s.first, type));
 }
 
-/// Saves [look] for a category just made, when the plan allows it. A free
-/// category keeps the neutral tag, as before.
+/// Saves [look] for a category just made. The icon is free for everyone;
+/// the colour is a PRO extra, so a free category takes the colour that goes
+/// with its icon.
 void saveCategoryLook(WidgetRef ref, TransactionType type, String name,
     CustomCategoryLook? look) {
   if (look == null || !AppEnv.categoryIconPicker) return;
-  if (!ref.read(featureGateProvider(Feature.categoryIcons)).allowed) return;
-  ref.read(categoryStylesProvider.notifier).set(type, name, look);
+  final bool pro =
+      ref.read(featureGateProvider(Feature.categoryIcons)).allowed;
+  ref.read(categoryStylesProvider.notifier).set(
+      type,
+      name,
+      pro
+          ? look
+          : CustomCategoryLook(look.iconKey, familyForIcon(look.iconKey, type)));
 }
 
 CategoryFamily _familyOf(CustomCategoryLook? look, TransactionType type) {
@@ -43,7 +50,7 @@ CategoryFamily _familyOf(CustomCategoryLook? look, TransactionType type) {
 /// that fit the name (picked while typing), and a button for all icons.
 /// [look] is what the category will get; [picked] says the user chose it
 /// (then typing no longer changes it).
-class CategoryLookRow extends ConsumerWidget {
+class CategoryLookRow extends StatelessWidget {
   const CategoryLookRow({
     super.key,
     required this.type,
@@ -58,11 +65,9 @@ class CategoryLookRow extends ConsumerWidget {
   final ValueChanged<CustomCategoryLook> onPicked;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final DsColors c = context.dsColors;
     final Brightness b = Theme.of(context).brightness;
-    final bool pro =
-        ref.watch(featureGateProvider(Feature.categoryIcons)).allowed;
     final CategoryFamily fam = _familyOf(look, type);
     final Color color = familyColor(fam, c, b);
     final List<String> quick = <String>{
@@ -72,12 +77,10 @@ class CategoryLookRow extends ConsumerWidget {
     }.take(5).toList();
 
     void pick(String key) {
-      if (!PlanLimits.allow(context, Feature.categoryIcons)) return;
       onPicked(CustomCategoryLook(key, familyForIcon(key, type)));
     }
 
     Future<void> more() async {
-      if (!PlanLimits.allow(context, Feature.categoryIcons)) return;
       final CustomCategoryLook? l =
           await CategoryLookSheet.show(context, type: type, look: look);
       if (l != null) onPicked(l);
@@ -85,46 +88,24 @@ class CategoryLookRow extends ConsumerWidget {
 
     return Row(
       children: <Widget>[
-        // The badge as it will look; free plans see a small lock on it.
-        SizedBox(
+        // The badge as it will look.
+        AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
           width: 44,
           height: 44,
-          child: Stack(
-            clipBehavior: Clip.none,
-            children: <Widget>[
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: color.withValues(alpha: 0.14)),
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 200),
-                  child: Icon(
-                    pickableCategoryIcons[look?.iconKey] ??
-                        (type == TransactionType.income
-                            ? Icons.more_horiz_rounded
-                            : Icons.label_outline_rounded),
-                    key: ValueKey<String?>(look?.iconKey),
-                    color: color,
-                    size: 22,
-                  ),
-                ),
-              ),
-              if (!pro)
-                PositionedDirectional(
-                  end: -2,
-                  bottom: -2,
-                  child: Container(
-                    padding: const EdgeInsets.all(2),
-                    decoration: BoxDecoration(
-                        color: c.surface, shape: BoxShape.circle),
-                    child: Icon(Icons.lock_rounded,
-                        size: 12, color: c.textMuted),
-                  ),
-                ),
-            ],
+          decoration: BoxDecoration(
+              shape: BoxShape.circle, color: color.withValues(alpha: 0.14)),
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 200),
+            child: Icon(
+              pickableCategoryIcons[look?.iconKey] ??
+                  (type == TransactionType.income
+                      ? Icons.more_horiz_rounded
+                      : Icons.label_outline_rounded),
+              key: ValueKey<String?>(look?.iconKey),
+              color: color,
+              size: 22,
+            ),
           ),
         ),
         Container(
@@ -218,7 +199,7 @@ class _IconDot extends StatelessWidget {
 
 /// All icons in groups, with the colours on top and the badge as it will
 /// look. Returns the new look, or null when closed without saving.
-class CategoryLookSheet extends StatefulWidget {
+class CategoryLookSheet extends ConsumerStatefulWidget {
   const CategoryLookSheet({super.key, required this.type, this.look});
 
   final TransactionType type;
@@ -234,10 +215,10 @@ class CategoryLookSheet extends StatefulWidget {
       );
 
   @override
-  State<CategoryLookSheet> createState() => _CategoryLookSheetState();
+  ConsumerState<CategoryLookSheet> createState() => _CategoryLookSheetState();
 }
 
-class _CategoryLookSheetState extends State<CategoryLookSheet> {
+class _CategoryLookSheetState extends ConsumerState<CategoryLookSheet> {
   late String? _key = widget.look?.iconKey;
   late CategoryFamily _family = _familyOf(widget.look, widget.type);
 
@@ -254,6 +235,9 @@ class _CategoryLookSheetState extends State<CategoryLookSheet> {
     final bool income = widget.type == TransactionType.income;
     final Color color = familyColor(_family, c, b);
     final List<List<String>> groups = categoryIconGroupsFor(widget.type);
+    // Icons are free; picking the colour by hand is a PRO extra.
+    final bool pro =
+        ref.watch(featureGateProvider(Feature.categoryIcons)).allowed;
 
     return SafeArea(
       child: SizedBox(
@@ -283,15 +267,25 @@ class _CategoryLookSheetState extends State<CategoryLookSheet> {
                     child: Wrap(
                       spacing: 10,
                       runSpacing: 8,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: <Widget>[
+                        if (!pro)
+                          Icon(Icons.lock_rounded,
+                              size: 16, color: c.textMuted),
                         for (final CategoryFamily f in income
                             ? pickableIncomeFamilies
                             : pickableFamilies)
                           InkResponse(
-                            onTap: () => setState(() {
-                              _family = f;
-                              _colourByHand = true;
-                            }),
+                            onTap: () {
+                              if (!PlanLimits.allow(
+                                  context, Feature.categoryIcons)) {
+                                return;
+                              }
+                              setState(() {
+                                _family = f;
+                                _colourByHand = true;
+                              });
+                            },
                             child: Container(
                               width: 28,
                               height: 28,
