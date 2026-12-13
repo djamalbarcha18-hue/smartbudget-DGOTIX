@@ -254,9 +254,6 @@ class SettingsPage extends ConsumerWidget {
                 child: const CategoryHub(),
               ),
             ],
-                ),
-              ),
-            ],
       SettingsArea.features => <Widget>[
               _SettingsSection(
                 icon: Icons.nightlight_round,
