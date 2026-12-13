@@ -173,7 +173,7 @@ const Map<String, IconData> pickableCategoryIcons = <String, IconData>{
   'renovation': Icons.construction_outlined,
   'cleaning': Icons.soap_outlined,
   'laundry': Icons.local_laundry_service_outlined,
-  'garden': Icons.yard_outlined,
+  'garden': Icons.park_outlined,
   // Care and health
   'pharmacy': Icons.local_pharmacy_outlined,
   'barber': Icons.content_cut_rounded,
