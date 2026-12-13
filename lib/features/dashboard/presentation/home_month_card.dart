@@ -145,7 +145,7 @@ class HomeMonthCard extends ConsumerWidget {
       MonthPace.fast || MonthPace.slightlyFast => amber,
       _ => green,
     };
-    String pct(double v) => '${(v * 100).round()}%';
+    String pct(double v) => ltr('${(v * 100).round()}%');
     String gapMoney(int minor) => masked
         ? MoneyPrivacy.mask
         : MoneyFormatter.format(Money(minor.abs(), currency));
