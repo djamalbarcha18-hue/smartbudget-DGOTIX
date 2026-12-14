@@ -141,8 +141,6 @@ class DashboardPage extends ConsumerWidget {
               anchor: GuideAnchor.dashboardKpis,
               child: HomeMonthCard(scope: scope, summary: summary),
             ),
-            const SizedBox(height: DsSpacing.md),
-            _AddButtons(scope: scope),
             const SizedBox(height: gap),
             // A subscription charge waiting for "was it charged?" (only then).
             const SubscriptionDueBanner(),
@@ -183,7 +181,8 @@ class DashboardPage extends ConsumerWidget {
             tooltip: l.quickTitle,
             backgroundColor: c.brand,
             foregroundColor: c.onBrand,
-            onPressed: () => QuickEntrySheet.show(context),
+            onPressed: () => QuickEntrySheet.show(context,
+                date: _entryDate(ref, scope)),
             child: const Icon(Icons.add_rounded, size: 30),
           ),
         ),
@@ -206,101 +205,6 @@ DateTime _entryDate(WidgetRef ref, DashboardScope scope) {
 /// The two buttons that matter most, under the home card: income in green
 /// with an arrow coming in, expense in red with an arrow going out (the same
 /// colours and arrows as everywhere else money moves in the app).
-class _AddButtons extends ConsumerWidget {
-  const _AddButtons({required this.scope});
-  final DashboardScope scope;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final AppLocalizations l = AppLocalizations.of(context);
-    final DsColors c = context.dsColors;
-    return Row(
-      children: <Widget>[
-        Expanded(
-          child: _FlowButton(
-            label: l.addIncome,
-            icon: Icons.south_west_rounded,
-            tone: c.income,
-            onTap: () => TransactionEditorSheet.show(context,
-                type: TransactionType.income,
-                initialDate: _entryDate(ref, scope)),
-          ),
-        ),
-        const SizedBox(width: DsSpacing.sm),
-        Expanded(
-          child: _FlowButton(
-            label: l.addExpense,
-            icon: Icons.north_east_rounded,
-            tone: c.expense,
-            onTap: () => TransactionEditorSheet.show(context,
-                type: TransactionType.expense,
-                initialDate: _entryDate(ref, scope)),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _FlowButton extends StatelessWidget {
-  const _FlowButton(
-      {required this.label,
-      required this.icon,
-      required this.tone,
-      required this.onTap});
-  final String label;
-  final IconData icon;
-  final Color tone;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final DsColors c = context.dsColors;
-    return Semantics(
-      button: true,
-      label: label,
-      excludeSemantics: true,
-      // A quiet surface like the other cards; the colour is in the arrow.
-      child: Material(
-        color: c.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: c.border),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-                horizontal: DsSpacing.md, vertical: 10),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[
-                Container(
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                    color: tone.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Icon(icon, size: 19, color: tone),
-                ),
-                const SizedBox(width: DsSpacing.sm),
-                Flexible(
-                  child: Text(label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                          color: c.textPrimary, fontWeight: FontWeight.w700)),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
 
 /// ② Smart Focus: the most important current financial event (high, then
 /// medium), taken from the bell's own feed so the two never disagree; "+N"

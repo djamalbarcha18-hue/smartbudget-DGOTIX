@@ -32,9 +32,13 @@ import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 /// "Quick entry": type "قهوة 200" (or several, separated by «،») and save.
 class QuickEntrySheet extends ConsumerStatefulWidget {
-  const QuickEntrySheet({super.key});
+  const QuickEntrySheet({super.key, this.date});
 
-  static Future<void> show(BuildContext context) {
+  /// The day the full income / expense forms start on (the month the home
+  /// page shows); null is today.
+  final DateTime? date;
+
+  static Future<void> show(BuildContext context, {DateTime? date}) {
     // Figures on the screen behind stay hidden while the entry is open.
     return PrivacyController.whileEntering(
       context,
@@ -45,7 +49,7 @@ class QuickEntrySheet extends ConsumerStatefulWidget {
         builder: (_) => Padding(
           padding:
               EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
-          child: const QuickEntrySheet(),
+          child: QuickEntrySheet(date: date),
         ),
       ),
     );
@@ -185,6 +189,14 @@ class _QuickEntrySheetState extends ConsumerState<QuickEntrySheet> {
     }
   }
 
+  /// Closes the quick entry and opens the full form of [type].
+  void _openForm(TransactionType type) {
+    final NavigatorState nav = Navigator.of(context);
+    nav.pop();
+    TransactionEditorSheet.show(nav.context,
+        type: type, initialDate: widget.date);
+  }
+
   void _details() {
     final QuickEntry e = _entries.single;
     final NavigatorState nav = Navigator.of(context);
@@ -260,6 +272,30 @@ class _QuickEntrySheetState extends ConsumerState<QuickEntrySheet> {
                   ),
                 ],
               ),
+              // The floating + is the one way to add: the full forms are
+              // here too, for an entry with every detail.
+              Row(
+                children: <Widget>[
+                  Expanded(
+                    child: _FormButton(
+                      label: l.addExpense,
+                      icon: Icons.north_east_rounded,
+                      tone: c.expense,
+                      onTap: () => _openForm(TransactionType.expense),
+                    ),
+                  ),
+                  const SizedBox(width: DsSpacing.sm),
+                  Expanded(
+                    child: _FormButton(
+                      label: l.addIncome,
+                      icon: Icons.south_west_rounded,
+                      tone: c.income,
+                      onTap: () => _openForm(TransactionType.income),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: DsSpacing.md),
               Text(l.quickHint,
                   style: t.bodySmall?.copyWith(color: c.textMuted)),
               // Sharing a bank message is the Android app's share sheet.
@@ -407,6 +443,58 @@ class _QuickEntrySheetState extends ConsumerState<QuickEntrySheet> {
                     ),
                   ],
                 ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// One of the two full-form buttons at the top of the quick entry.
+class _FormButton extends StatelessWidget {
+  const _FormButton({
+    required this.label,
+    required this.icon,
+    required this.tone,
+    required this.onTap,
+  });
+
+  final String label;
+  final IconData icon;
+  final Color tone;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final DsColors c = context.dsColors;
+    return Material(
+      color: tone.withValues(alpha: 0.10),
+      shape: RoundedRectangleBorder(
+        borderRadius: DsRadius.brMd,
+        side: BorderSide(color: tone.withValues(alpha: 0.45)),
+      ),
+      child: InkWell(
+        customBorder:
+            const RoundedRectangleBorder(borderRadius: DsRadius.brMd),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+              horizontal: DsSpacing.sm, vertical: 12),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              Icon(icon, size: 18, color: tone),
+              const SizedBox(width: DsSpacing.xs + 2),
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      color: c.textPrimary, fontWeight: FontWeight.w700),
+                ),
               ),
             ],
           ),

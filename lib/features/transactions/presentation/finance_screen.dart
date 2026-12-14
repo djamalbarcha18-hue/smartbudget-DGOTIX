@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/tokens/ds_breakpoints.dart';
+import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/features/receipts/application/receipt_scan_controller.dart';
 import 'package:smartbudget/features/receipts/presentation/receipt_scan_button.dart';
@@ -14,8 +15,8 @@ import 'package:smartbudget/l10n/gen/app_localizations.dart';
 import 'package:smartbudget/features/smart_guide/domain/smart_guide.dart';
 import 'package:smartbudget/features/smart_guide/presentation/smart_guide_target.dart';
 
-/// Shared screen for Transactions / Income / Expenses: a title, quick-add
-/// action(s) appropriate to [type], and the searchable list below.
+/// Shared screen for Transactions / Income / Expenses: a title, the add
+/// action(s) and the searchable list below.
 class FinanceScreen extends StatelessWidget {
   const FinanceScreen({super.key, required this.title, this.type});
 
@@ -26,6 +27,54 @@ class FinanceScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context);
     final bool isMobile = context.isMobile;
+
+    // All transactions: a page to look through and search. Adding has one
+    // door in the app, the floating + (quick entry, which also opens the
+    // full income and expense forms and the receipt scan), here and on the
+    // home page alike.
+    if (type == null) {
+      final DsColors c = context.dsColors;
+      return Stack(
+        children: <Widget>[
+          Positioned.fill(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(DsSpacing.pageGutter,
+                  DsSpacing.pageGutter, DsSpacing.pageGutter, 0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  Text(title,
+                      style: Theme.of(context).textTheme.headlineSmall),
+                  const SizedBox(height: DsSpacing.md),
+                  const Expanded(
+                      child: TransactionsListView(bottomRoom: 96)),
+                ],
+              ),
+            ),
+          ),
+          PositionedDirectional(
+            end: DsSpacing.lg,
+            bottom: DsSpacing.lg,
+            child: SmartGuideTarget(
+              anchor: GuideAnchor.addIncome,
+              child: SmartGuideTarget(
+                anchor: GuideAnchor.addExpense,
+                child: FloatingActionButton(
+                  heroTag: 'transactions-quick-entry',
+                  elevation: 2,
+                  shape: const CircleBorder(),
+                  tooltip: l.quickTitle,
+                  backgroundColor: c.brand,
+                  foregroundColor: c.onBrand,
+                  onPressed: () => QuickEntrySheet.show(context),
+                  child: const Icon(Icons.add_rounded, size: 30),
+                ),
+              ),
+            ),
+          ),
+        ],
+      );
+    }
 
     final List<Widget> addButtons = <Widget>[
       if (type == null)
