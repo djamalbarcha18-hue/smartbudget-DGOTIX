@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:smartbudget/design_system/brand/brand_assets.dart';
 
 import 'package:smartbudget/design_system/motion/ds_motion.dart';
 import 'package:smartbudget/core/money/money.dart';
@@ -241,9 +242,19 @@ class TripJourneyIntro extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           if (!compact) ...<Widget>[
-            Text(l.tripJourneyTitle,
-                style: t.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
-            const SizedBox(height: DsSpacing.md),
+            Row(
+              children: <Widget>[
+                Expanded(
+                  child: Text(l.tripJourneyTitle,
+                      style: t.titleSmall
+                          ?.copyWith(fontWeight: FontWeight.w700)),
+                ),
+                // Jo the traveller goes with the user through the trip.
+                Image.asset(BrandAssets.owlTravel,
+                    height: 56, fit: BoxFit.contain),
+              ],
+            ),
+            const SizedBox(height: DsSpacing.sm),
           ],
           for (final TripStep s in TripStep.values)
             Padding(

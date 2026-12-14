@@ -39,12 +39,16 @@ class DsEmpty extends StatelessWidget {
     this.message,
     this.icon = Icons.inbox_outlined,
     this.action,
+    this.art,
   });
 
   final String title;
   final String? message;
   final IconData icon;
   final Widget? action;
+
+  /// A picture in place of [icon] (e.g. the DGOTIX owl).
+  final Widget? art;
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +60,7 @@ class DsEmpty extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Icon(icon, size: 40, color: c.brand.withValues(alpha: 0.6)),
+            art ?? Icon(icon, size: 40, color: c.brand.withValues(alpha: 0.6)),
             const SizedBox(height: DsSpacing.md),
             Text(title, style: t.titleMedium, textAlign: TextAlign.center),
             if (message != null) ...<Widget>[
