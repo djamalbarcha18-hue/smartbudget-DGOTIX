@@ -24,13 +24,17 @@ import 'package:smartbudget/l10n/gen/app_localizations.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
 import 'package:smartbudget/features/transactions/presentation/first_entry_buttons.dart';
 import 'package:smartbudget/core/text/ltr.dart';
+import 'package:smartbudget/core/time/app_clock.dart';
 
 /// A searchable, filterable list of transactions. When [type] is null it shows
 /// income + expense with filter chips; otherwise it is locked to one kind.
 class TransactionsListView extends ConsumerStatefulWidget {
-  const TransactionsListView({super.key, this.type});
+  const TransactionsListView({super.key, this.type, this.bottomRoom = 0});
 
   final TransactionType? type;
+
+  /// Space under the last row (for a floating button over the list).
+  final double bottomRoom;
 
   @override
   ConsumerState<TransactionsListView> createState() =>
@@ -107,13 +111,8 @@ class _TransactionsListViewState extends ConsumerState<TransactionsListView> {
                   // Nothing yet: start right here.
                   action: all.isEmpty ? const FirstEntryButtons() : null,
                 )
-              : ListView.separated(
-                  itemCount: items.length,
-                  separatorBuilder: (_, __) =>
-                      const SizedBox(height: DsSpacing.sm),
-                  itemBuilder: (BuildContext context, int i) =>
-                      TransactionTile(txn: items[i]),
-                ),
+              : _DayGroupedList(
+                  items: items, bottomRoom: widget.bottomRoom),
         ),
       ],
     );
@@ -163,39 +162,126 @@ class _FilterChips extends StatelessWidget {
     final AppLocalizations l = AppLocalizations.of(context);
     final DsColors c = context.dsColors;
 
-    Widget chip(String label, TransactionType? v, Color color) {
+    // One control the width of the page, in three equal parts.
+    Widget part(String label, TransactionType? v, Color color) {
       final bool selected = value == v;
-      return Padding(
-        padding: const EdgeInsetsDirectional.only(end: DsSpacing.sm),
-        child: ChoiceChip(
-          label: Text(label),
+      return Expanded(
+        child: Semantics(
+          button: true,
           selected: selected,
-          onSelected: (_) => onChanged(v),
-          showCheckmark: false,
-          backgroundColor: c.surfaceMuted,
-          selectedColor: color.withValues(alpha: 0.18),
-          side: BorderSide(color: selected ? color : c.border),
-          labelStyle: Theme.of(context).textTheme.labelMedium?.copyWith(
-                color: selected ? color : c.textMuted,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => onChanged(v),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 180),
+              curve: Curves.easeOut,
+              alignment: Alignment.center,
+              padding: const EdgeInsets.symmetric(vertical: 10),
+              decoration: BoxDecoration(
+                color: selected
+                    ? color.withValues(alpha: 0.16)
+                    : Colors.transparent,
+                borderRadius: DsRadius.brSm,
+                border: Border.all(
+                    color: selected ? color : Colors.transparent),
               ),
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      color: selected ? color : c.textMuted,
+                      fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+                    ),
+              ),
+            ),
+          ),
         ),
       );
     }
 
-    return Row(
-      children: <Widget>[
-        chip(l.filterAll, null, c.brand),
-        chip(l.filterIncome, TransactionType.income, c.income),
-        chip(l.filterExpense, TransactionType.expense, c.expense),
-      ],
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: c.surfaceMuted,
+        borderRadius: DsRadius.brMd,
+        border: Border.all(color: c.border),
+      ),
+      child: Row(
+        children: <Widget>[
+          part(l.filterAll, null, c.brand),
+          part(l.filterIncome, TransactionType.income, c.income),
+          part(l.filterExpense, TransactionType.expense, c.expense),
+        ],
+      ),
+    );
+  }
+}
+
+/// The records under a heading per day ("Today", "Yesterday", then the
+/// date), newest first.
+class _DayGroupedList extends StatelessWidget {
+  const _DayGroupedList({required this.items, required this.bottomRoom});
+  final List<Transaction> items;
+  final double bottomRoom;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final DsColors c = context.dsColors;
+    final Locale locale = Localizations.localeOf(context);
+    final DateTime now = AppClock.now();
+    final DateTime today = DateTime(now.year, now.month, now.day);
+
+    final List<Transaction> sorted = List<Transaction>.of(items)
+      ..sort((Transaction a, Transaction b) => b.date.compareTo(a.date));
+
+    String heading(DateTime day) {
+      final int diff = today.difference(day).inDays;
+      if (diff == 0) return l.quickToday;
+      if (diff == 1) return l.quickYesterday;
+      return dayText(locale, day);
+    }
+
+    final List<Widget> rows = <Widget>[];
+    DateTime? current;
+    for (final Transaction t in sorted) {
+      final DateTime day = DateTime(t.date.year, t.date.month, t.date.day);
+      if (current == null || day != current) {
+        current = day;
+        rows.add(Padding(
+          padding: EdgeInsetsDirectional.only(
+              top: rows.isEmpty ? 0 : DsSpacing.md,
+              bottom: DsSpacing.sm,
+              start: DsSpacing.xs),
+          child: Text(
+            heading(day),
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                  color: c.textMuted,
+                  fontWeight: FontWeight.w700,
+                ),
+          ),
+        ));
+      } else {
+        rows.add(const SizedBox(height: DsSpacing.sm));
+      }
+      rows.add(TransactionTile(txn: t, showDate: false));
+    }
+
+    return ListView(
+      padding: EdgeInsets.only(bottom: DsSpacing.md + bottomRoom),
+      children: rows,
     );
   }
 }
 
 /// A single transaction row (tap to edit, menu to delete).
 class TransactionTile extends ConsumerWidget {
-  const TransactionTile({super.key, required this.txn});
+  const TransactionTile({super.key, required this.txn, this.showDate = true});
   final Transaction txn;
+
+  /// Off under a day heading, which already says the date.
+  final bool showDate;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -229,7 +315,8 @@ class TransactionTile extends ConsumerWidget {
                   children: <Widget>[
                     Text(
                       txn.description.isEmpty ? category : txn.description,
-                      style: Theme.of(context).textTheme.titleSmall,
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          color: c.textPrimary, fontWeight: FontWeight.w700),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -255,8 +342,12 @@ class TransactionTile extends ConsumerWidget {
                         Flexible(
                           child: Text(
                             <String>[
-                              category,
-                              isoDate(txn.date),
+                              // The title is the category when there is no
+                              // description: not twice.
+                              if (txn.description.isNotEmpty &&
+                                  txn.description.trim() != category.trim())
+                                category,
+                              if (showDate) isoDate(txn.date),
                               if (wallets.length > 1)
                                 walletName(
                                     l,
@@ -268,7 +359,7 @@ class TransactionTile extends ConsumerWidget {
                                             }),
                                         orElse: () => wallets.first)),
                             ].join(' · '),
-                            style: Theme.of(context).textTheme.labelSmall,
+                            style: Theme.of(context).textTheme.labelMedium,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -281,7 +372,7 @@ class TransactionTile extends ConsumerWidget {
               const SizedBox(width: DsSpacing.sm),
               Text(
                 ltr('$sign ${MoneyFormatter.format(txn.amount)}'),
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       color: accent,
                       fontWeight: FontWeight.w700,
                     ),
