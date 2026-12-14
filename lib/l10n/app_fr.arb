@@ -2496,5 +2496,7 @@
   "catBuiltIn": "Catégorie de base : son icône et sa couleur restent fixes",
   "catChangeIcon": "Changer l'icône",
   "catDelete": "Supprimer la catégorie",
-  "catHubHint": "Touchez une de vos catégories (✎) pour changer son icône"
+  "catHubHint": "Touchez une de vos catégories (✎) pour changer son icône",
+  "stkKindOwls": "Expressions du hibou",
+  "stkOwlLogo": "Logo DGOTIX sur le hibou"
 }

@@ -2496,5 +2496,7 @@
   "catBuiltIn": "Temel kategori: simgesi ve rengi sabit",
   "catChangeIcon": "Simgeyi değiştir",
   "catDelete": "Kategoriyi sil",
-  "catHubHint": "Simgesini değiştirmek için kendi kategorine (✎) dokun"
+  "catHubHint": "Simgesini değiştirmek için kendi kategorine (✎) dokun",
+  "stkKindOwls": "Baykuş ifadeleri",
+  "stkOwlLogo": "Baykuşta DGOTIX logosu"
 }

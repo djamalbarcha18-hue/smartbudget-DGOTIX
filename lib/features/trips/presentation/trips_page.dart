@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:smartbudget/design_system/brand/brand_assets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -98,6 +99,9 @@ class TripsPage extends ConsumerWidget {
           if (trips.isEmpty)
             DsEmpty(
               icon: Icons.flight_takeoff_outlined,
+              // Jo, ready to travel: the brand's face on SmartTrip.
+              art: Image.asset(BrandAssets.owlTravel,
+                  height: 150, fit: BoxFit.contain),
               title: l.tripsEmptyTitle,
               message: l.tripsEmptyBody,
             ),

@@ -2496,5 +2496,7 @@
   "catBuiltIn": "Basiscategorie: icoon en kleur blijven vast",
   "catChangeIcon": "Icoon wijzigen",
   "catDelete": "Categorie verwijderen",
-  "catHubHint": "Tik op een eigen categorie (✎) om het icoon te wijzigen"
+  "catHubHint": "Tik op een eigen categorie (✎) om het icoon te wijzigen",
+  "stkKindOwls": "Uilen-uitdrukkingen",
+  "stkOwlLogo": "DGOTIX-logo op de uil"
 }

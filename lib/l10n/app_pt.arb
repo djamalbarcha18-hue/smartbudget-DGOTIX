@@ -2496,5 +2496,7 @@
   "catBuiltIn": "Categoria base: ícone e cor fixos",
   "catChangeIcon": "Alterar ícone",
   "catDelete": "Eliminar categoria",
-  "catHubHint": "Toque numa das suas categorias (✎) para mudar o ícone"
+  "catHubHint": "Toque numa das suas categorias (✎) para mudar o ícone",
+  "stkKindOwls": "Expressões da coruja",
+  "stkOwlLogo": "Logótipo DGOTIX na coruja"
 }

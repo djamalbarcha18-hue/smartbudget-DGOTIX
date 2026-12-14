@@ -18,7 +18,32 @@ int printStrong(JarTheme t) {
 enum PrintFormat { stickers, labels, bookmarks, mug, phone }
 
 /// The groups a sticker sheet can hold.
-enum StickerKind { brand, goals, envelopes, motivation, milestones }
+enum StickerKind { owls, brand, goals, envelopes, motivation, milestones }
+
+/// The owl's expressions (the DGOTIX mascot sticker set).
+enum OwlPose {
+  hello,
+  thinking,
+  cool,
+  phone,
+  thumbsUp,
+  idea,
+  cheer,
+  travel,
+  happy,
+  reading,
+  sad,
+  sleep,
+  love,
+  laptop,
+  angry,
+  sign;
+
+  /// The bundled picture: Jo as drawn, with no mark on the belly. The
+  /// DGOTIX logo is only ever the official one, drawn from its own file
+  /// (the brand stickers, the sheet's footer), never painted into the art.
+  String get asset => 'assets/brand/owl-pose-$name-plain.png';
+}
 
 /// The categories of the cash-envelope labels.
 enum Envelope {
@@ -121,6 +146,11 @@ class PrintDesign {
   /// Umrah, hajj and Eid al-Adha among the goal stickers (the app's
   /// Islamic features setting).
   final bool islamic;
+
+  /// The owl expressions this design prints.
+  List<OwlPose> get poses => <OwlPose>[
+        for (final OwlPose p in OwlPose.values) p,
+      ];
 
   static const List<int> stickerSizes = <int>[30, 40, 50];
 

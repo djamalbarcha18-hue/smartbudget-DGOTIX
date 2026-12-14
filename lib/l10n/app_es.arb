@@ -2496,5 +2496,7 @@
   "catBuiltIn": "Categoría básica: su icono y color son fijos",
   "catChangeIcon": "Cambiar icono",
   "catDelete": "Eliminar categoría",
-  "catHubHint": "Toca una de tus categorías (✎) para cambiar su icono"
+  "catHubHint": "Toca una de tus categorías (✎) para cambiar su icono",
+  "stkKindOwls": "Expresiones del búho",
+  "stkOwlLogo": "Logo DGOTIX en el búho"
 }

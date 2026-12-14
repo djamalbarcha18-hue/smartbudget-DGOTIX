@@ -2496,5 +2496,7 @@
   "catBuiltIn": "기본 카테고리: 아이콘과 색상은 고정이에요",
   "catChangeIcon": "아이콘 변경",
   "catDelete": "카테고리 삭제",
-  "catHubHint": "내 카테고리(✎)를 눌러 아이콘을 바꾸세요"
+  "catHubHint": "내 카테고리(✎)를 눌러 아이콘을 바꾸세요",
+  "stkKindOwls": "부엉이 표정",
+  "stkOwlLogo": "부엉이에 DGOTIX 로고"
 }

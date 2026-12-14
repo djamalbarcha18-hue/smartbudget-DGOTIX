@@ -2496,5 +2496,7 @@
   "catBuiltIn": "基本カテゴリー：アイコンと色は固定です",
   "catChangeIcon": "アイコンを変更",
   "catDelete": "カテゴリーを削除",
-  "catHubHint": "自分のカテゴリー（✎）をタップしてアイコンを変更"
+  "catHubHint": "自分のカテゴリー（✎）をタップしてアイコンを変更",
+  "stkKindOwls": "フクロウの表情",
+  "stkOwlLogo": "フクロウにDGOTIXロゴ"
 }

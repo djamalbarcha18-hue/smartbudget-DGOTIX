@@ -2496,5 +2496,7 @@
   "catBuiltIn": "Categoria di base: icona e colore restano fissi",
   "catChangeIcon": "Cambia icona",
   "catDelete": "Elimina categoria",
-  "catHubHint": "Tocca una tua categoria (✎) per cambiarne l'icona"
+  "catHubHint": "Tocca una tua categoria (✎) per cambiarne l'icona",
+  "stkKindOwls": "Espressioni del gufo",
+  "stkOwlLogo": "Logo DGOTIX sul gufo"
 }
