@@ -29,8 +29,8 @@ abstract final class BrandAssets {
   /// the store's prints.
   static const String owlHero = '$_base/dgotix-owl-hero.png';
 
-  /// Jo the traveller (hat, backpack, map) with the DGOTIX mark: SmartTrip.
-  static const String owlTravel = '$_base/owl-pose-travel.png';
+  /// Jo the traveller (hat, backpack, map): SmartTrip.
+  static const String owlTravel = '$_base/owl-pose-travel-plain.png';
 
   /// Returns the correct logo for the active brightness so it swaps
   /// automatically on theme change (no reload).

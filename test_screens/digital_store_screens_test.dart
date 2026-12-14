@@ -224,7 +224,7 @@ Future<Uint8List> _printPdf(PrintDesign d, AppLang lang) async {
       qrSvg: ShareQr.svg('https://smartbudget.dgotix.com/'),
       poses: <OwlPose, Uint8List>{
         for (final OwlPose p in d.poses)
-          p: File(p.asset(logo: d.owlLogo)).readAsBytesSync(),
+          p: File(p.asset).readAsBytesSync(),
       },
     ),
     sheetNote: printSheetNote(d, lang),
@@ -431,7 +431,7 @@ void main() {
     const PrintDesign d = PrintDesign(islamic: true);
     final Map<OwlPose, Uint8List> poses = <OwlPose, Uint8List>{
       for (final OwlPose p in d.poses)
-        p: File(p.asset(logo: true)).readAsBytesSync(),
+        p: File(p.asset).readAsBytesSync(),
     };
     await tester.runAsync(() async {
       for (final (String theme, AppLang lang) in <(String, AppLang)>[
@@ -457,7 +457,6 @@ void main() {
             'owl-hello',
             'owl-love',
             'owl-travel',
-            'owl-megaphone',
             'brand-brandOwl',
             'brand-brandQr',
             'brand-brandWide',

@@ -128,9 +128,8 @@ class _PrintsStudioPageState extends State<PrintsStudioPage> {
   bool _allColours = false;
   Uint8List? _owl;
 
-  /// The owl expressions, with and without the logo on the belly.
-  Map<OwlPose, Uint8List> _posesLogo = const <OwlPose, Uint8List>{};
-  Map<OwlPose, Uint8List> _posesPlain = const <OwlPose, Uint8List>{};
+  /// The owl expressions.
+  Map<OwlPose, Uint8List> _poses = const <OwlPose, Uint8List>{};
 
   @override
   void initState() {
@@ -139,16 +138,11 @@ class _PrintsStudioPageState extends State<PrintsStudioPage> {
       if (mounted) setState(() => _owl = b);
     });
     PrintExport.poses(const PrintDesign()).then((Map<OwlPose, Uint8List> m) {
-      if (mounted) setState(() => _posesLogo = m);
-    });
-    PrintExport.poses(const PrintDesign(owlLogo: false))
-        .then((Map<OwlPose, Uint8List> m) {
-      if (mounted) setState(() => _posesPlain = m);
+      if (mounted) setState(() => _poses = m);
     });
   }
 
-  Map<OwlPose, Uint8List> _posesOf(PrintDesign d) =>
-      d.owlLogo ? _posesLogo : _posesPlain;
+  Map<OwlPose, Uint8List> _posesOf(PrintDesign d) => _poses;
 
   @override
   void dispose() {
@@ -285,13 +279,6 @@ class _PrintsStudioPageState extends State<PrintsStudioPage> {
               ),
           ],
         ),
-        if (d.kinds.contains(StickerKind.owls))
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(l.stkOwlLogo),
-            value: d.owlLogo,
-            onChanged: (bool v) => _set(_design.copyWith(owlLogo: v)),
-          ),
         heading(l.stkSize),
         Wrap(
           spacing: DsSpacing.sm,
@@ -476,7 +463,7 @@ class _PrintsStudioPageState extends State<PrintsStudioPage> {
               _StickerPreview(
                 signature: '${d.kinds.map((StickerKind k) => k.name).join(',')}'
                     '|${d.stickerMm}|${d.themeId}|${d.islamic}|${lang.code}'
-                    '|${_owl != null}|${d.owlLogo}|${_posesOf(d).length}',
+                    '|${_owl != null}|${_posesOf(d).length}',
                 design: d,
                 svg: StickerSvg(
                   texts: printTextsOf(lang),

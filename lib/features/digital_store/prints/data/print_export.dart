@@ -69,7 +69,7 @@ abstract final class PrintExport {
     final Map<OwlPose, Uint8List> out = <OwlPose, Uint8List>{};
     for (final OwlPose p in d.poses) {
       try {
-        out[p] = (await rootBundle.load(p.asset(logo: d.owlLogo)))
+        out[p] = (await rootBundle.load(p.asset))
             .buffer
             .asUint8List();
       } catch (_) {/* skipped */}

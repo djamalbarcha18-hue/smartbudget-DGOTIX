@@ -87,16 +87,14 @@ void main() {
   });
 
   group('owl expressions', () {
-    test('every pose is bundled, with and without the logo', () {
+    test('every pose is bundled, as drawn (no painted logo)', () {
       for (final OwlPose p in OwlPose.values) {
-        expect(File(p.asset(logo: true)).existsSync(), isTrue, reason: p.name);
-        expect(File(p.asset(logo: false)).existsSync(), isTrue, reason: p.name);
+        expect(File(p.asset).existsSync(), isTrue, reason: p.name);
       }
       expect(File('assets/brand/dgotix-owl-hero.png').existsSync(), isTrue);
     });
-    test('the DGOTIX sign poses only come with the logo', () {
+    test('the owl sheet holds every pose', () {
       expect(const PrintDesign().poses, hasLength(OwlPose.values.length));
-      expect(const PrintDesign(owlLogo: false).poses, hasLength(16));
       expect(
           PrintPdf.stickers(const PrintDesign(
                   kinds: <StickerKind>{StickerKind.owls}))
@@ -169,7 +167,7 @@ void main() {
           owlPng: File('assets/brand/dgotix-owl-hero.png').readAsBytesSync(),
           poses: <OwlPose, Uint8List>{
             for (final OwlPose p in d.poses)
-              p: File(p.asset(logo: d.owlLogo)).readAsBytesSync(),
+              p: File(p.asset).readAsBytesSync(),
           },
           qrSvg: ShareQr.svg('https://smartbudget.dgotix.com/'),
         ),
