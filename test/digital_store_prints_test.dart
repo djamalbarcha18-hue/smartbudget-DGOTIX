@@ -238,7 +238,11 @@ void main() {
           expect(s, startsWith('<svg'), reason: name);
           expect(s, endsWith('</svg>'), reason: name);
           expect(s, contains('mm"'), reason: name);
-          expect(s, isNot(contains('NaN')), reason: name);
+          // Embedded pictures are base64 and may spell "NaN" by chance:
+          // only the drawn numbers are checked.
+          expect(s.replaceAll(RegExp(r'data:image/[a-z]+;base64,[A-Za-z0-9+/=]+'), ''),
+              isNot(contains('NaN')),
+              reason: name);
           // Pink theme colours are in the file, so they can be edited.
           expect(s, contains('#'), reason: name);
           expect('<text'.allMatches(s).length,
