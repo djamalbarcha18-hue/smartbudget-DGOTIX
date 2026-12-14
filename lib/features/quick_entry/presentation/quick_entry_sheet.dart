@@ -453,7 +453,11 @@ class _QuickEntrySheetState extends ConsumerState<QuickEntrySheet> {
 }
 
 /// One of the two full-form buttons at the top of the quick entry.
-class _FormButton extends StatelessWidget {
+///
+/// At rest it is neutral and only the arrow carries the colour (red for an
+/// expense, green for income). Pressed, the whole button fills with that
+/// colour at once, then opens its form.
+class _FormButton extends StatefulWidget {
   const _FormButton({
     required this.label,
     required this.icon,
@@ -467,36 +471,99 @@ class _FormButton extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
+  State<_FormButton> createState() => _FormButtonState();
+}
+
+class _FormButtonState extends State<_FormButton> {
+  bool _down = false;
+  bool _fired = false;
+
+  static const Duration _fill = Duration(milliseconds: 140);
+
+  Future<void> _fire() async {
+    if (_fired) return;
+    setState(() {
+      _down = true;
+      _fired = true;
+    });
+    // Let the colour land before the sheet closes and the form opens.
+    await Future<void>.delayed(const Duration(milliseconds: 170));
+    if (!mounted) return;
+    widget.onTap();
+    if (mounted) {
+      setState(() {
+        _down = false;
+        _fired = false;
+      });
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final DsColors c = context.dsColors;
-    return Material(
-      color: tone.withValues(alpha: 0.10),
-      shape: RoundedRectangleBorder(
-        borderRadius: DsRadius.brMd,
-        side: BorderSide(color: tone.withValues(alpha: 0.45)),
-      ),
-      child: InkWell(
-        customBorder:
-            const RoundedRectangleBorder(borderRadius: DsRadius.brMd),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-              horizontal: DsSpacing.sm, vertical: 12),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              Icon(icon, size: 18, color: tone),
-              const SizedBox(width: DsSpacing.xs + 2),
-              Flexible(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                      color: c.textPrimary, fontWeight: FontWeight.w700),
+    final Color tone = widget.tone;
+    final bool on = _down;
+    final Color fg = on ? Colors.white : c.textPrimary;
+
+    return Semantics(
+      button: true,
+      label: widget.label,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTapDown: (_) => setState(() => _down = true),
+        onTapCancel: () {
+          if (!_fired) setState(() => _down = false);
+        },
+        onTap: _fire,
+        child: AnimatedScale(
+          scale: on ? 0.97 : 1,
+          duration: _fill,
+          curve: Curves.easeOut,
+          child: AnimatedContainer(
+            duration: _fill,
+            curve: Curves.easeOut,
+            padding: const EdgeInsets.symmetric(
+                horizontal: DsSpacing.sm, vertical: 12),
+            decoration: BoxDecoration(
+              color: on ? tone : c.surface,
+              borderRadius: DsRadius.brMd,
+              border: Border.all(color: on ? tone : c.border),
+              boxShadow: on
+                  ? <BoxShadow>[
+                      BoxShadow(
+                        color: tone.withValues(alpha: 0.35),
+                        blurRadius: 14,
+                        offset: const Offset(0, 4),
+                      ),
+                    ]
+                  : const <BoxShadow>[],
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: <Widget>[
+                AnimatedSwitcher(
+                  duration: _fill,
+                  child: Icon(widget.icon,
+                      key: ValueKey<bool>(on),
+                      size: 20,
+                      color: on ? Colors.white : tone),
                 ),
-              ),
-            ],
+                const SizedBox(width: DsSpacing.xs + 2),
+                Flexible(
+                  child: AnimatedDefaultTextStyle(
+                    duration: _fill,
+                    style: (Theme.of(context).textTheme.labelLarge ??
+                            const TextStyle())
+                        .copyWith(color: fg, fontWeight: FontWeight.w700),
+                    child: Text(
+                      widget.label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
