@@ -2516,5 +2516,10 @@
   "perfPrevious": "Önceki dönem",
   "reportColVsYearAgo": "{period} karşısında",
   "reportLargestTitle": "En büyük harcamalar",
-  "reportIncomeSources": "Gelir {count} kaynaktan; en büyüğü {share}."
+  "reportIncomeSources": "Gelir {count} kaynaktan; en büyüğü {share}.",
+  "storyCoverName": "{name} için para hikâyesi",
+  "storyThrough": "{date} itibarıyla",
+  "storyCoverTeaser": "Gelirinizin {percent} kadarını tuttunuz",
+  "storyWinCalmDays": "Harcamasız günler: {count}",
+  "storyEndPartial": "Ayın geri kalanı sizin"
 }

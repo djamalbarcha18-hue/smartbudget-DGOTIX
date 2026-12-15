@@ -2933,5 +2933,14 @@
   "@reportColVsYearAgo": {"placeholders": {"period": {"type": "String"}}},
   "reportLargestTitle": "Largest expenses",
   "reportIncomeSources": "Income from {count} sources; the largest is {share} of it.",
-  "@reportIncomeSources": {"placeholders": {"count": {"type": "String"}, "share": {"type": "String"}}}
+  "@reportIncomeSources": {"placeholders": {"count": {"type": "String"}, "share": {"type": "String"}}},
+  "storyCoverName": "{name}'s money story",
+  "@storyCoverName": {"placeholders": {"name": {"type": "String"}}},
+  "storyThrough": "Through {date}",
+  "@storyThrough": {"placeholders": {"date": {"type": "String"}}},
+  "storyCoverTeaser": "You kept {percent} of your income",
+  "@storyCoverTeaser": {"placeholders": {"percent": {"type": "String"}}},
+  "storyWinCalmDays": "Days without spending: {count}",
+  "@storyWinCalmDays": {"placeholders": {"count": {"type": "String"}}},
+  "storyEndPartial": "The rest of the month is yours"
 }

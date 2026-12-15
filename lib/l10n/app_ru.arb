@@ -2516,5 +2516,10 @@
   "perfPrevious": "Прошлый период",
   "reportColVsYearAgo": "к {period}",
   "reportLargestTitle": "Крупнейшие расходы",
-  "reportIncomeSources": "Доход из источников: {count}; крупнейший — {share}."
+  "reportIncomeSources": "Доход из источников: {count}; крупнейший — {share}.",
+  "storyCoverName": "Финансовая история: {name}",
+  "storyThrough": "По {date}",
+  "storyCoverTeaser": "Вы сохранили {percent} дохода",
+  "storyWinCalmDays": "Дней без трат: {count}",
+  "storyEndPartial": "Остаток месяца — ваш"
 }

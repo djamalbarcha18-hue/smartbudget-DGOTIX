@@ -32,7 +32,14 @@ class MonthStory {
     required this.budgetsKept,
     required this.budgetsTotal,
     required this.goalWins,
+    this.throughDay,
   });
+
+  /// The month is still running: its story goes up to this day (today);
+  /// null for a month that is over.
+  final int? throughDay;
+
+  bool get partial => throughDay != null;
 
   final int year;
   final int month;
@@ -79,7 +86,18 @@ class MonthStory {
   bool get hasHighlights =>
       biggestDay != null || noSpendDays > 0 || (streak ?? 0) > 1;
 
-  bool get hasWins => budgetsKept > 0 || goalWins.isNotEmpty;
+  /// Days without spending worth celebrating as a win.
+  static const int calmDaysWin = 3;
+
+  /// Each thing worth celebrating: budgets kept, goals reached or halfway,
+  /// calm days, a savings rate that rose.
+  int get winCount =>
+      (budgetsKept > 0 ? 1 : 0) +
+      goalWins.length +
+      (noSpendDays >= calmDaysWin ? 1 : 0) +
+      ((ratePoints ?? 0) > 0 && !deficit ? 1 : 0);
+
+  bool get hasWins => winCount > 0;
 
   static MonthStory? build({
     required List<Transaction> all,
@@ -195,6 +213,7 @@ class MonthStory {
       budgetsKept: kept,
       budgetsTotal: planned.length,
       goalWins: wins,
+      throughDay: current && now.day < days ? now.day : null,
     );
   }
 }

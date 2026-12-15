@@ -2516,5 +2516,10 @@
   "perfPrevious": "上一期",
   "reportColVsYearAgo": "对比{period}",
   "reportLargestTitle": "最大支出",
-  "reportIncomeSources": "收入来自{count}个来源，最大来源占{share}。"
+  "reportIncomeSources": "收入来自{count}个来源，最大来源占{share}。",
+  "storyCoverName": "{name}的财务故事",
+  "storyThrough": "截至{date}",
+  "storyCoverTeaser": "你留住了收入的{percent}",
+  "storyWinCalmDays": "无支出天数：{count}",
+  "storyEndPartial": "本月剩下的日子由你掌握"
 }

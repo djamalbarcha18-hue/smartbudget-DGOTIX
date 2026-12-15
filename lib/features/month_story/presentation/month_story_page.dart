@@ -109,13 +109,19 @@ class _MonthStoryPageState extends ConsumerState<MonthStoryPage> {
         body: Center(child: Text(l.storyTooFew)),
       );
     }
-    final List<Widget> pages = <Widget>[
-      _Cover(story: s, name: name),
-      if (s.hasIncome) _Saved(story: s),
-      if (s.top.isNotEmpty) _Where(story: s, amounts: _amounts),
-      if (s.hasHighlights) _Highlights(story: s, amounts: _amounts),
-      if (s.hasWins) _Wins(story: s),
-      _End(story: s),
+    // Each page its own colour and its own Jo, like a story should: the
+    // eye sees the page change. The brand card stays the same on all.
+    final List<_Look> pages = <_Look>[
+      _Look(_Tone.blue, 'hello', _Cover(story: s, name: name)),
+      if (s.hasIncome)
+        _Look(_Tone.green, s.deficit ? 'thinking' : 'happy', _Saved(story: s)),
+      if (s.top.isNotEmpty)
+        _Look(_Tone.orange, 'thinking', _Where(story: s, amounts: _amounts)),
+      if (s.hasHighlights)
+        _Look(_Tone.purple, 'idea',
+            _Highlights(story: s, amounts: _amounts)),
+      if (s.hasWins) _Look(_Tone.gold, 'cheer', _Wins(story: s)),
+      _Look(_Tone.blue, 'thumbsUp', _End(story: s)),
     ];
     while (_keys.length < pages.length) {
       _keys.add(GlobalKey());
@@ -176,7 +182,10 @@ class _MonthStoryPageState extends ConsumerState<MonthStoryPage> {
                               key: _keys[i],
                               child: SizedBox.fromSize(
                                 size: _canvas,
-                                child: _Canvas(child: pages[i]),
+                                child: _Canvas(
+                                    tone: pages[i].tone,
+                                    pose: pages[i].pose,
+                                    child: pages[i].page),
                               ),
                             ),
                           ),
@@ -233,32 +242,82 @@ TextStyle _st(double size, {FontWeight w = FontWeight.w700, double a = 1}) =>
 String _monthYear(BuildContext context, MonthStory s) =>
     '${MonthNames.full(lang: appLangOf(context))[s.month - 1]} ${s.year}';
 
-/// The frame every page shares: night-blue background, the page in the
-/// middle, the brand at the bottom (logo and SmartBudget in the logo's own
-/// blue on white, Jo the owl, dgotix.com and the QR code).
+/// A page's colour: deep, with the brand's white text readable on it.
+enum _Tone {
+  blue(<Color>[_navy2, _navy]),
+  green(<Color>[Color(0xFF0E6B52), Color(0xFF062A24)]),
+  orange(<Color>[Color(0xFFA9431A), Color(0xFF2B130A)]),
+  purple(<Color>[Color(0xFF5B2DB0), Color(0xFF1C0D3D)]),
+  gold(<Color>[Color(0xFF9C6A0E), Color(0xFF2C1B05)]);
+
+  const _Tone(this.colors);
+  final List<Color> colors;
+}
+
+/// A page of the story with its colour and Jo's pose.
+class _Look {
+  const _Look(this.tone, this.pose, this.page);
+  final _Tone tone;
+  final String pose;
+  final Widget page;
+}
+
+/// The frame every page shares: its colour with two soft lights, Jo at the
+/// top in the page's pose, the page, and the brand card at the bottom (the
+/// logo and SmartBudget in the logo's own blue on white, dgotix.com and the
+/// QR code).
 class _Canvas extends StatelessWidget {
-  const _Canvas({required this.child});
+  const _Canvas({required this.tone, required this.pose, required this.child});
+  final _Tone tone;
+  final String pose;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
+    Widget glow(double size, double alpha) => Container(
+          width: size,
+          height: size,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: RadialGradient(colors: <Color>[
+              Colors.white.withValues(alpha: alpha),
+              Colors.white.withValues(alpha: 0),
+            ]),
+          ),
+        );
     return DecoratedBox(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: <Color>[_navy2, _navy],
+          colors: tone.colors,
         ),
       ),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(24, 28, 24, 18),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            Expanded(child: child),
-            const _BrandFooter(),
-          ],
-        ),
+      child: Stack(
+        children: <Widget>[
+          PositionedDirectional(
+              top: -60, end: -70, child: glow(260, 0.16)),
+          PositionedDirectional(
+              bottom: 90, start: -90, child: glow(220, 0.08)),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 18, 24, 18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                // Jo, the face of the brand, in the page's mood.
+                SizedBox(
+                  height: 150,
+                  child: Image.asset(BrandAssets.owlPose(pose),
+                      fit: BoxFit.contain,
+                      errorBuilder: (_, __, ___) =>
+                          Image.asset(BrandAssets.owlSaver)),
+                ),
+                Expanded(child: child),
+                const _BrandFooter(),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -309,12 +368,6 @@ class _BrandFooter extends StatelessWidget {
             ),
           ),
         ),
-        // Jo, peeking over the footer.
-        PositionedDirectional(
-          end: 64,
-          top: -46,
-          child: Image.asset(BrandAssets.owlSaver, height: 56),
-        ),
       ],
     );
   }
@@ -328,20 +381,40 @@ class _Cover extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context);
+    final AppLang lang = appLangOf(context);
     final String first = (name ?? '').trim().split(RegExp(r'\s+')).first;
+    final int pct = (story.summary.savingsRate * 100).round();
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Text(l.storyTitle, style: _st(18, a: 0.75)),
-        const SizedBox(height: 8),
+        Text(
+            first.isEmpty
+                ? l.storyTitle
+                : l.storyCoverName('\u2068$first\u2069'),
+            style: _st(18, a: 0.8)),
+        const SizedBox(height: 6),
         Text(_monthYear(context, story), style: _st(44, w: FontWeight.w800)),
-        const SizedBox(height: 12),
-        Text(l.storyCoverLine, style: _st(18, w: FontWeight.w400, a: 0.9)),
-        if (first.isNotEmpty) ...<Widget>[
-          const SizedBox(height: 24),
-          Text('\u2068$first\u2069', style: _st(22, a: 0.9)),
-        ],
+        // A month still running says how far it goes.
+        if (story.partial)
+          Text(
+              l.storyThrough(
+                  '${story.throughDay} ${MonthNames.full(lang: lang)[story.month - 1]}'),
+              style: _st(16, w: FontWeight.w600, a: 0.85)),
+        const SizedBox(height: 16),
+        // One figure to make the viewer want the next page (a share: no
+        // amount in it).
+        if (story.hasIncome && !story.deficit && pct > 0)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.14),
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Text(l.storyCoverTeaser(ltr('$pct%')), style: _st(16)),
+          )
+        else
+          Text(l.storyCoverLine, style: _st(18, w: FontWeight.w400, a: 0.9)),
       ],
     );
   }
@@ -508,28 +581,60 @@ class _Wins extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context);
-    Widget win(IconData icon, String text) => Padding(
-          padding: const EdgeInsets.only(bottom: 16),
-          child: Row(
-            children: <Widget>[
-              Icon(icon, color: const Color(0xFF34D399), size: 30),
-              const SizedBox(width: 12),
-              Expanded(child: Text(text, style: _st(18))),
-            ],
-          ),
-        );
+    final List<(IconData, String)> wins = <(IconData, String)>[
+      if (story.budgetsKept > 0)
+        (
+          Icons.verified_rounded,
+          l.storyBudgetsKept(story.budgetsKept, story.budgetsTotal)
+        ),
+      for (final StoryGoalWin g in story.goalWins)
+        (
+          Icons.flag_rounded,
+          g.reached >= 100 ? l.alertGoalReached(g.name) : l.alertGoalHalf(g.name)
+        ),
+      if (story.noSpendDays >= MonthStory.calmDaysWin)
+        (Icons.spa_rounded, l.storyWinCalmDays(ltr('${story.noSpendDays}'))),
+      if ((story.ratePoints ?? 0) > 0 && !story.deficit)
+        (Icons.trending_up_rounded, l.storyBetter(story.ratePoints!)),
+    ];
+    // A single win gets the page to itself, large.
+    if (wins.length == 1) {
+      return Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Text(l.storyWinsTitle, style: _st(20, a: 0.8)),
+          const SizedBox(height: 18),
+          Icon(wins.first.$1, color: const Color(0xFF34D399), size: 54),
+          const SizedBox(height: 12),
+          Text(wins.first.$2, style: _st(28, w: FontWeight.w800)),
+        ],
+      );
+    }
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         Text(l.storyWinsTitle, style: _st(26, w: FontWeight.w800)),
-        const SizedBox(height: 24),
-        if (story.budgetsKept > 0)
-          win(Icons.verified_rounded,
-              l.storyBudgetsKept(story.budgetsKept, story.budgetsTotal)),
-        for (final StoryGoalWin g in story.goalWins)
-          win(Icons.flag_rounded,
-              g.reached >= 100 ? l.alertGoalReached(g.name) : l.alertGoalHalf(g.name)),
+        const SizedBox(height: 20),
+        for (final (IconData icon, String text) in wins)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.10),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Row(
+                children: <Widget>[
+                  Icon(icon, color: const Color(0xFF34D399), size: 28),
+                  const SizedBox(width: 12),
+                  Expanded(child: Text(text, style: _st(17))),
+                ],
+              ),
+            ),
+          ),
       ],
     );
   }
@@ -551,7 +656,6 @@ class _End extends StatelessWidget {
           l.storyTopCategory,
           Catalog.label(story.top.first.category, lang: lang)
         ),
-      if (story.noSpendDays > 0) (l.storyNoSpend, ltr('${story.noSpendDays}')),
     ];
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -559,7 +663,9 @@ class _End extends StatelessWidget {
       children: <Widget>[
         Text(_monthYear(context, story), style: _st(18, a: 0.75)),
         const SizedBox(height: 8),
-        Text(l.storyEndTitle, style: _st(30, w: FontWeight.w800)),
+        // A month still running: the rest of it is ahead, not a new one.
+        Text(story.partial ? l.storyEndPartial : l.storyEndTitle,
+            style: _st(30, w: FontWeight.w800)),
         const SizedBox(height: 24),
         for (final (String k, String v) in rows)
           Padding(

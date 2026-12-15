@@ -2516,5 +2516,10 @@
   "perfPrevious": "前の期間",
   "reportColVsYearAgo": "{period}比",
   "reportLargestTitle": "大きな支出",
-  "reportIncomeSources": "収入源は{count}つ。最大の収入源が{share}を占めます。"
+  "reportIncomeSources": "収入源は{count}つ。最大の収入源が{share}を占めます。",
+  "storyCoverName": "{name}のお金のストーリー",
+  "storyThrough": "{date}まで",
+  "storyCoverTeaser": "収入の{percent}を残しました",
+  "storyWinCalmDays": "支出のない日：{count}",
+  "storyEndPartial": "残りの今月はあなた次第"
 }

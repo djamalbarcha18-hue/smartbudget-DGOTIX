@@ -93,4 +93,29 @@ void main() {
     expect(s.goalWins.single.reached, 50);
     expect(s.streak, isNotNull);
   });
+
+  test('a month still running goes up to today; one over has no end day',
+      () {
+    final MonthStory over = MonthStory.build(
+        all: nov, year: 2026, month: 11, currency: 'EUR', now: now)!;
+    expect(over.partial, isFalse);
+    final MonthStory running = MonthStory.build(
+        all: nov,
+        year: 2026,
+        month: 11,
+        currency: 'EUR',
+        now: DateTime(2026, 11, 26))!;
+    expect(running.throughDay, 26);
+    expect(running.partial, isTrue);
+  });
+
+  test('calm days and a better savings rate count as wins', () {
+    final MonthStory s = MonthStory.build(
+        all: nov, year: 2026, month: 11, currency: 'EUR', now: now)!;
+    // 30 days, spending on 9 of them: 21 calm days; 55% against 20% before.
+    expect(s.noSpendDays, greaterThanOrEqualTo(MonthStory.calmDaysWin));
+    expect(s.ratePoints, greaterThan(0));
+    expect(s.winCount, 2);
+    expect(s.hasWins, isTrue);
+  });
 }

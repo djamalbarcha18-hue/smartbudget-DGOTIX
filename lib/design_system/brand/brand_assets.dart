@@ -32,6 +32,10 @@ abstract final class BrandAssets {
   /// Jo the traveller (hat, backpack, map): SmartTrip.
   static const String owlTravel = '$_base/owl-pose-travel-plain.png';
 
+  /// One of Jo's poses as drawn (hello, happy, cheer, thinking, idea,
+  /// thumbsUp, …): see OwlPose.
+  static String owlPose(String name) => '$_base/owl-pose-$name-plain.png';
+
   /// Returns the correct logo for the active brightness so it swaps
   /// automatically on theme change (no reload).
   static String dgotixFor(Brightness brightness) =>

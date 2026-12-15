@@ -2516,5 +2516,10 @@
   "perfPrevious": "Período anterior",
   "reportColVsYearAgo": "vs. {period}",
   "reportLargestTitle": "Maiores despesas",
-  "reportIncomeSources": "Renda de {count} fontes; a maior representa {share}."
+  "reportIncomeSources": "Renda de {count} fontes; a maior representa {share}.",
+  "storyCoverName": "A história financeira de {name}",
+  "storyThrough": "Até {date}",
+  "storyCoverTeaser": "Guardou {percent} da sua renda",
+  "storyWinCalmDays": "Dias sem gastos: {count}",
+  "storyEndPartial": "O resto do mês é seu"
 }
