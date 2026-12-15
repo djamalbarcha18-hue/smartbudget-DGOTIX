@@ -2512,5 +2512,6 @@
   "perfNoPrevious": "没有可比较的上一期",
   "perfNoData": "此期间暂无记录。",
   "perfUnconverted": "{count} 笔其他货币的记录没有汇率，未计入。",
-  "chartToDate": "截至今天"
+  "chartToDate": "截至今天",
+  "perfPrevious": "上一期"
 }

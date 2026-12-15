@@ -2512,5 +2512,6 @@
   "perfNoPrevious": "دوره قبلی برای مقایسه وجود ندارد",
   "perfNoData": "هنوز تراکنشی در این دوره نیست.",
   "perfUnconverted": "{count} تراکنش با ارزهای دیگر نرخ تبدیل ندارند و محاسبه نمی‌شوند.",
-  "chartToDate": "تا امروز"
+  "chartToDate": "تا امروز",
+  "perfPrevious": "دوره قبل"
 }

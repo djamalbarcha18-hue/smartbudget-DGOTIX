@@ -107,4 +107,22 @@ void main() {
     expect(d.summary.expense.minorUnits, 1000);
     expect(d.unconverted, 1);
   });
+
+  test('the same days before, as a curve beside this month', () {
+    final PerfData d = PerfData.build(<Transaction>[
+      _t(DateTime(2026, 12, 2), TransactionType.expense, 1000),
+      _t(DateTime(2026, 11, 1), TransactionType.expense, 200),
+      _t(DateTime(2026, 11, 3), TransactionType.expense, 300),
+      _t(DateTime(2026, 11, 20), TransactionType.expense, 9999), // after
+    ], PerfPeriod.month, 'EUR', now);
+    final List<int> before = d.previousSeries(PerfMetric.expense)!;
+    expect(before.length, d.series(PerfMetric.expense).length);
+    expect(before.first, 200);
+    expect(before[2], 500);
+    expect(before.last, 500);
+    expect(
+        PerfData.build(const <Transaction>[], PerfPeriod.months6, 'EUR', now)
+            .previousSeries(PerfMetric.expense),
+        isNull);
+  });
 }
