@@ -2512,5 +2512,6 @@
   "perfNoPrevious": "Geen vorige tydperk om mee te vergelyk nie",
   "perfNoData": "Nog geen inskrywings in hierdie tydperk nie.",
   "perfUnconverted": "{count} inskrywings in ander geldeenhede het geen wisselkoers nie en word nie getel nie.",
-  "chartToDate": "tot op datum"
+  "chartToDate": "tot op datum",
+  "perfPrevious": "Vorige tydperk"
 }

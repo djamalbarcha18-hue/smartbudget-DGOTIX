@@ -2512,5 +2512,6 @@
   "perfNoPrevious": "Babu lokacin da ya gabata don kwatanta",
   "perfNoData": "Babu shigarwa a wannan lokacin tukuna.",
   "perfUnconverted": "Shigarwa {count} a wasu kuɗaɗe ba su da farashin canji, ba a ƙidaya su ba.",
-  "chartToDate": "zuwa yau"
+  "chartToDate": "zuwa yau",
+  "perfPrevious": "Lokacin da ya gabata"
 }

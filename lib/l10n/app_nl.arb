@@ -2512,5 +2512,6 @@
   "perfNoPrevious": "Geen eerdere periode om mee te vergelijken",
   "perfNoData": "Nog geen boekingen in deze periode.",
   "perfUnconverted": "{count} boekingen in andere valuta hebben geen wisselkoers en tellen niet mee.",
-  "chartToDate": "tot nu toe"
+  "chartToDate": "tot nu toe",
+  "perfPrevious": "Vorige periode"
 }

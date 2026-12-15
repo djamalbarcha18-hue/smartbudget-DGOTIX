@@ -2512,5 +2512,6 @@
   "perfNoPrevious": "Nema prethodnog perioda za poređenje",
   "perfNoData": "Još nema unosa u ovom periodu.",
   "perfUnconverted": "{count} unosa u drugim valutama nema kurs i ne računaju se.",
-  "chartToDate": "do danas"
+  "chartToDate": "do danas",
+  "perfPrevious": "Prethodni period"
 }

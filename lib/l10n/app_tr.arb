@@ -2512,5 +2512,6 @@
   "perfNoPrevious": "Karşılaştırılacak önceki dönem yok",
   "perfNoData": "Bu dönemde henüz kayıt yok.",
   "perfUnconverted": "Diğer para birimlerindeki {count} kaydın döviz kuru yok ve sayılmadı.",
-  "chartToDate": "bugüne kadar"
+  "chartToDate": "bugüne kadar",
+  "perfPrevious": "Önceki dönem"
 }

@@ -2512,5 +2512,6 @@
   "perfNoPrevious": "比較できる前の期間はありません",
   "perfNoData": "この期間の記録はまだありません。",
   "perfUnconverted": "為替レートのない他通貨の記録{count}件は集計に含まれていません。",
-  "chartToDate": "本日まで"
+  "chartToDate": "本日まで",
+  "perfPrevious": "前の期間"
 }

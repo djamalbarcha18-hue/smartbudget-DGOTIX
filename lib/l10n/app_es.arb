@@ -2512,5 +2512,6 @@
   "perfNoPrevious": "No hay periodo anterior para comparar",
   "perfNoData": "Aún no hay movimientos en este periodo.",
   "perfUnconverted": "{count} movimientos en otras monedas no tienen tipo de cambio y no se cuentan.",
-  "chartToDate": "hasta hoy"
+  "chartToDate": "hasta hoy",
+  "perfPrevious": "Periodo anterior"
 }

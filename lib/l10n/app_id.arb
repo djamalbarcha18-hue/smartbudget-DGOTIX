@@ -2512,5 +2512,6 @@
   "perfNoPrevious": "Tidak ada periode sebelumnya untuk dibandingkan",
   "perfNoData": "Belum ada catatan pada periode ini.",
   "perfUnconverted": "{count} catatan dalam mata uang lain tidak punya kurs dan tidak dihitung.",
-  "chartToDate": "sampai hari ini"
+  "chartToDate": "sampai hari ini",
+  "perfPrevious": "Periode sebelumnya"
 }

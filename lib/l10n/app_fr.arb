@@ -2512,5 +2512,6 @@
   "perfNoPrevious": "Aucune période précédente à comparer",
   "perfNoData": "Aucune opération sur cette période pour l'instant.",
   "perfUnconverted": "{count} opérations dans d'autres devises sans taux de change ne sont pas comptées.",
-  "chartToDate": "à ce jour"
+  "chartToDate": "à ce jour",
+  "perfPrevious": "Période précédente"
 }

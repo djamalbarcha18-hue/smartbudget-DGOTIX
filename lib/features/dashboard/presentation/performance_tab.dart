@@ -220,6 +220,8 @@ class PerfData {
     this.unconverted = 0,
     required this.currency,
     required this.todayIndex,
+    this.prevIncome = const <int>[],
+    this.prevExpense = const <int>[],
   });
 
   final PerfWindow window;
@@ -227,6 +229,11 @@ class PerfData {
   final FinanceSummary previous;
   final List<int> income;
   final List<int> expense;
+
+  /// The period before, day by day from its first day (this week and this
+  /// month only: the same days, so the two curves line up).
+  final List<int> prevIncome;
+  final List<int> prevExpense;
   final List<CategoryTotal> expenseByCategory;
   final List<CategoryTotal> incomeByCategory;
 
@@ -240,6 +247,23 @@ class PerfData {
 
   /// The bucket holding today (the curve stops there).
   final int todayIndex;
+
+  /// The period before as a curve beside [series] (same days, summed up),
+  /// for this week and this month; null for the other periods.
+  List<int>? previousSeries(PerfMetric m) {
+    if (!window.cumulative || prevExpense.isEmpty) return null;
+    int run = 0;
+    final List<int> out = <int>[];
+    for (int i = 0; i <= todayIndex && i < prevExpense.length; i++) {
+      run += switch (m) {
+        PerfMetric.expense => prevExpense[i],
+        PerfMetric.income => prevIncome[i],
+        PerfMetric.net => prevIncome[i] - prevExpense[i],
+      };
+      out.add(run);
+    }
+    return out;
+  }
 
   List<int> series(PerfMetric m) {
     final List<int> raw = switch (m) {
@@ -262,6 +286,8 @@ class PerfData {
     final PerfWindow w =
         PerfWindow.of(p, now, range: range, weekStart: weekStart);
     int unconverted = 0;
+    final List<int> pInc = List<int>.filled(w.bucketStarts.length, 0);
+    final List<int> pExp = List<int>.filled(w.bucketStarts.length, 0);
     final DateTime tomorrow = DateTime(now.year, now.month, now.day + 1);
     final List<Transaction> inWindow = <Transaction>[];
     final List<Transaction> inPrev = <Transaction>[];
@@ -284,6 +310,15 @@ class PerfData {
         }
       } else if (!d.isBefore(w.prevStart) && d.isBefore(w.prevEnd)) {
         inPrev.add(t);
+        final int k = d.difference(w.prevStart).inDays;
+        final Transaction? b = t.inCurrency(currency);
+        if (w.cumulative && b != null && k >= 0 && k < pInc.length) {
+          if (b.isIncome) {
+            pInc[k] += b.amount.minorUnits;
+          } else {
+            pExp[k] += b.amount.minorUnits;
+          }
+        }
       }
     }
     final DateTime today = DateTime(now.year, now.month, now.day);
@@ -302,6 +337,8 @@ class PerfData {
       unconverted: unconverted,
       currency: currency,
       // The curve stops at today (or at the end of a past period).
+      prevIncome: w.cumulative ? pInc : const <int>[],
+      prevExpense: w.cumulative ? pExp : const <int>[],
       todayIndex: w.bucketOf(
           today.isBefore(w.end) ? today : w.end.subtract(const Duration(days: 1))),
     );
@@ -734,6 +771,11 @@ class _TrendChartState extends ConsumerState<_TrendChart> {
     final PerfWindow w = data.window;
     final int buckets = w.bucketStarts.length;
     final bool masked = MoneyPrivacy.maybeOf(context)?.masked ?? false;
+    // The same days of the period before, as a grey dashed curve (only when
+    // there was something then).
+    final List<int>? before0 = data.previousSeries(m);
+    final List<int>? before =
+        before0 != null && before0.any((int v) => v != 0) ? before0 : null;
     final AppLang lang = appLangOf(context);
     final Locale locale = Localizations.localeOf(context);
 
@@ -781,8 +823,8 @@ class _TrendChartState extends ConsumerState<_TrendChart> {
     Widget chart() => LayoutBuilder(
           builder: (BuildContext context, BoxConstraints box) {
             final Size size = Size(box.maxWidth, widget.height);
-            final _TrendGeometry g = _TrendGeometry.of(
-                size, s, buckets, forecast, _axisW);
+            final _TrendGeometry g = _TrendGeometry.of(size,
+                <int>[...s, ...?before], buckets, forecast, _axisW);
             void pick(Offset p) {
               final int i = g.indexAt(p.dx);
               if (i != _at) setState(() => _at = i);
@@ -810,6 +852,8 @@ class _TrendChartState extends ConsumerState<_TrendChart> {
                     painter: _TrendPainter(
                       geometry: g,
                       values: s,
+                      before: before,
+                      ghost: c.textMuted,
                       forecast: forecast,
                       currency: data.currency,
                       partial: partial,
@@ -823,6 +867,9 @@ class _TrendChartState extends ConsumerState<_TrendChart> {
                   ),
                   if (at != null)
                     _PointTooltip(
+                      before: before != null && at < before.length
+                          ? '${l.perfPrevious}: ${ltr(masked ? MoneyPrivacy.mask : MoneyFormatter.format(Money(before[at], data.currency)))}'
+                          : null,
                       title: pointLabel(at),
                       value: ltr(masked
                           ? MoneyPrivacy.mask
@@ -872,6 +919,22 @@ class _TrendChartState extends ConsumerState<_TrendChart> {
             ),
           ),
         ),
+        if (before != null && !empty) ...<Widget>[
+          const SizedBox(height: DsSpacing.sm),
+          Wrap(
+            spacing: DsSpacing.lg,
+            runSpacing: DsSpacing.xs,
+            children: <Widget>[
+              _LineKey(
+                  color: line,
+                  dashed: false,
+                  label: w.period == PerfPeriod.week
+                      ? l.perfPeriodWeek
+                      : l.perfPeriodMonth),
+              _LineKey(color: c.textMuted, dashed: true, label: l.perfPrevious),
+            ],
+          ),
+        ],
         if (partial && !empty) ...<Widget>[
           const SizedBox(height: DsSpacing.sm),
           Row(
@@ -985,6 +1048,8 @@ class _TrendPainter extends CustomPainter {
   _TrendPainter({
     required this.geometry,
     required this.values,
+    required this.before,
+    required this.ghost,
     required this.forecast,
     required this.currency,
     required this.partial,
@@ -998,6 +1063,10 @@ class _TrendPainter extends CustomPainter {
 
   final _TrendGeometry geometry;
   final List<int> values;
+
+  /// The same days of the period before (grey, dashed), or null.
+  final List<int>? before;
+  final Color ghost;
 
   /// The month's end at today's pace (PRO), carried on as a dashed line.
   final int? forecast;
@@ -1047,6 +1116,21 @@ class _TrendPainter extends CustomPainter {
       _label(canvas, chartAxisLabel(v, currency), y);
     }
     if (values.isEmpty) return;
+
+    // The period before first, under everything: grey and dashed.
+    final List<int>? b = before;
+    if (b != null && b.length >= 2) {
+      final Paint gp = Paint()
+        ..color = ghost.withValues(alpha: 0.75)
+        ..strokeWidth = 2
+        ..strokeCap = StrokeCap.round;
+      for (int i = 1; i < b.length; i++) {
+        _dashed(canvas, Offset(g.x(i - 1), g.y(b[i - 1])),
+            Offset(g.x(i), g.y(b[i])), gp);
+      }
+      canvas.drawCircle(Offset(g.x(b.length - 1), g.y(b.last)), 3.5,
+          Paint()..color = ghost.withValues(alpha: 0.85));
+    }
 
     final int n = values.length;
     // The finished part is solid; a last point still running is reached
@@ -1137,6 +1221,7 @@ class _TrendPainter extends CustomPainter {
   @override
   bool shouldRepaint(_TrendPainter old) =>
       old.values != values ||
+      old.before != before ||
       old.forecast != forecast ||
       old.geometry.size != geometry.size ||
       old.geometry.top != geometry.top ||
@@ -1149,6 +1234,7 @@ class _TrendPainter extends CustomPainter {
 /// The figure of the point touched, above the curve, kept inside it.
 class _PointTooltip extends StatelessWidget {
   const _PointTooltip({
+    this.before,
     required this.title,
     required this.value,
     required this.color,
@@ -1158,6 +1244,9 @@ class _PointTooltip extends StatelessWidget {
 
   final String title;
   final String value;
+
+  /// The same day of the period before ("Previous period: …"), or null.
+  final String? before;
   final Color color;
   final double x;
   final double width;
@@ -1166,7 +1255,7 @@ class _PointTooltip extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     final TextStyle base = theme.textTheme.labelSmall ?? const TextStyle();
-    const double w = 150;
+    final double w = before == null ? 150 : 190;
     final double left =
         (x - w / 2).clamp(0.0, (width - w).clamp(0.0, width));
     return Positioned(
@@ -1201,6 +1290,14 @@ class _PointTooltip extends StatelessWidget {
                             theme.textTheme.titleSmall ?? const TextStyle())
                         .copyWith(color: color, fontWeight: FontWeight.w800)),
               ),
+              if (before != null) ...<Widget>[
+                const SizedBox(height: 2),
+                Text(before!,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: base.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant)),
+              ],
             ],
           ),
         ),
@@ -1465,4 +1562,59 @@ class _NotesCard extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// One line of the curve's key: solid for now, dashed for the period before.
+class _LineKey extends StatelessWidget {
+  const _LineKey(
+      {required this.color, required this.dashed, required this.label});
+  final Color color;
+  final bool dashed;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        SizedBox(
+          width: 22,
+          height: 10,
+          child: CustomPaint(painter: _KeyPainter(color, dashed)),
+        ),
+        const SizedBox(width: 6),
+        Text(label,
+            style: Theme.of(context)
+                .textTheme
+                .labelSmall
+                ?.copyWith(color: context.dsColors.textMuted)),
+      ],
+    );
+  }
+}
+
+class _KeyPainter extends CustomPainter {
+  _KeyPainter(this.color, this.dashed);
+  final Color color;
+  final bool dashed;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Paint p = Paint()
+      ..color = color
+      ..strokeWidth = dashed ? 2 : 3
+      ..strokeCap = StrokeCap.round;
+    final double y = size.height / 2;
+    if (!dashed) {
+      canvas.drawLine(Offset(1, y), Offset(size.width - 1, y), p);
+      return;
+    }
+    for (double x = 1; x < size.width; x += 8) {
+      canvas.drawLine(Offset(x, y), Offset(math.min(x + 4, size.width - 1), y), p);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_KeyPainter old) =>
+      old.color != color || old.dashed != dashed;
 }
