@@ -164,9 +164,14 @@ abstract final class ReportDocument {
       incomeTitle: l.reportIncomeByCategory,
       // A year lists every source; shorter reports the largest few and the
       // rest summed, so a long list does not push the page over.
-      income: yearly
-          ? _rows(figures.income, lang)
-          : _rowsCapped(figures.income, lang, l, figures.currency),
+      // Each source with its share of the income and its move against the
+      // period before: where the money comes from, and what is growing.
+      income: _incomeRows(figures, lang, l, all: yearly),
+      incomeNote: assessed && figures.income.length >= 2
+          ? l.reportIncomeSources(
+              '${figures.income.length}',
+              '${(figures.income.first.amount.minorUnits * 100 / figures.summary.income.minorUnits).round()}%')
+          : null,
       expenseTitle: l.reportExpenseByCategory,
       expenses: _rows(figures.expenses, lang),
       // The year's breakdown is every category: in the bars, and in the
@@ -621,18 +626,48 @@ abstract final class ReportDocument {
 
   /// The largest [keep] lines and, when there are more, one line with the
   /// rest summed — so the total still adds up.
-  static List<ReportRow> _rowsCapped(List<CategoryTotal> totals, AppLang lang,
-      AppLocalizations l, String currency,
-      {int keep = 3}) {
-    if (totals.length <= keep + 1) return _rows(totals, lang);
-    final int rest = totals
-        .skip(keep)
-        .fold<int>(0, (int a, CategoryTotal t) => a + t.amount.minorUnits);
-    return <ReportRow>[
-      ..._rows(totals.take(keep).toList(), lang),
-      ReportRow(l.reportOtherCategories,
-          MoneyFormatter.format(Money(rest, currency))),
+  static List<ReportRow> _incomeRows(
+      ReportFigures f, AppLang lang, AppLocalizations l,
+      {required bool all}) {
+    final int total = f.summary.income.minorUnits;
+    if (total <= 0) return _rows(f.income, lang);
+    final Map<String, int> before = <String, int>{
+      for (final CategoryTotal t in f.previousIncome)
+        t.category: t.amount.minorUnits,
+    };
+    String share(int v) => '${(v * 100 / total).round()}%';
+    ReportRow row(String label, int v, int? was) {
+      String? change;
+      bool? up;
+      if (f.hasComparison && was != null && was > 0) {
+        final double r = (v - was) / was * 100;
+        if (_roundsToZero(r)) {
+          change = '0.0%';
+        } else {
+          change = '${r >= 0 ? '+' : ''}${r.toStringAsFixed(1)}%';
+          up = r > 0;
+        }
+      }
+      return ReportRow(label, MoneyFormatter.format(Money(v, f.currency)),
+          share: share(v), change: change, changeUp: up);
+    }
+
+    const int keep = 3;
+    final List<CategoryTotal> shown = all || f.income.length <= keep + 1
+        ? f.income
+        : f.income.take(keep).toList();
+    final List<ReportRow> rows = <ReportRow>[
+      for (final CategoryTotal t in shown)
+        row(Catalog.label(t.category, lang: lang), t.amount.minorUnits,
+            before[t.category]),
     ];
+    if (shown.length < f.income.length) {
+      final int rest = f.income
+          .skip(keep)
+          .fold<int>(0, (int a, CategoryTotal t) => a + t.amount.minorUnits);
+      rows.add(row(l.reportOtherCategories, rest, null));
+    }
+    return rows;
   }
 
   static List<ReportRow> _rows(List<CategoryTotal> totals, AppLang lang) =>

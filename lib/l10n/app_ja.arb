@@ -2515,5 +2515,6 @@
   "chartToDate": "本日まで",
   "perfPrevious": "前の期間",
   "reportColVsYearAgo": "{period}比",
-  "reportLargestTitle": "大きな支出"
+  "reportLargestTitle": "大きな支出",
+  "reportIncomeSources": "収入源は{count}つ。最大の収入源が{share}を占めます。"
 }

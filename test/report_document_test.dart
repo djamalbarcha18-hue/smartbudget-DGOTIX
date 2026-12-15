@@ -738,6 +738,27 @@ void main() {
       expect(_doc(AppLang.en).comparison.first.yearAgo, isNull);
     });
 
+    test('each income source with its share and its move', () {
+      final ReportPdfData d = _doc(AppLang.en,
+          figures: _figures(transactions: <Transaction>[
+            ..._txns,
+            _t(2025, 12, 10000, TransactionType.income, 'عمل حر'),
+          ]));
+      // January: salary 70,000 and freelance 15,000 of 85,000.
+      expect(d.income.first.share, '82%');
+      expect(d.income[1].share, '18%');
+      // Freelance 15,000 against 10,000 in December: +50.0%.
+      expect(d.income[1].change, '+50.0%');
+      expect(d.income[1].changeUp, isTrue);
+    });
+
+    test('a half-year says how many sources and the largest share', () {
+      final ReportPdfData d = _doc(AppLang.en,
+          figures: _figures(period: ReportPeriod.halfYearly));
+      expect(d.incomeNote, contains('2 sources'));
+      expect(d.incomeNote, contains('82%'));
+    });
+
     test('the largest expenses, largest first', () {
       final ReportPdfData d = _doc(AppLang.en);
       expect(d.hasLargest, isTrue);

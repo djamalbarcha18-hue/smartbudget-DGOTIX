@@ -2515,5 +2515,6 @@
   "chartToDate": "bis heute",
   "perfPrevious": "Vorzeitraum",
   "reportColVsYearAgo": "vs. {period}",
-  "reportLargestTitle": "Größte Ausgaben"
+  "reportLargestTitle": "Größte Ausgaben",
+  "reportIncomeSources": "Einkommen aus {count} Quellen; die größte macht {share} aus."
 }

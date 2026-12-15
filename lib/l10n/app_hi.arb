@@ -2515,5 +2515,6 @@
   "chartToDate": "आज तक",
   "perfPrevious": "पिछली अवधि",
   "reportColVsYearAgo": "{period} की तुलना में",
-  "reportLargestTitle": "सबसे बड़े खर्च"
+  "reportLargestTitle": "सबसे बड़े खर्च",
+  "reportIncomeSources": "आय {count} स्रोतों से; सबसे बड़ा स्रोत {share} है।"
 }

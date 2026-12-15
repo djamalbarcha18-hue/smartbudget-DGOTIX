@@ -2515,5 +2515,6 @@
   "chartToDate": "на сегодня",
   "perfPrevious": "Прошлый период",
   "reportColVsYearAgo": "к {period}",
-  "reportLargestTitle": "Крупнейшие расходы"
+  "reportLargestTitle": "Крупнейшие расходы",
+  "reportIncomeSources": "Доход из источников: {count}; крупнейший — {share}."
 }

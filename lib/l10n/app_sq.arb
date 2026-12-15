@@ -2515,5 +2515,6 @@
   "chartToDate": "deri sot",
   "perfPrevious": "Periudha e mëparshme",
   "reportColVsYearAgo": "kundrejt {period}",
-  "reportLargestTitle": "Shpenzimet më të mëdha"
+  "reportLargestTitle": "Shpenzimet më të mëdha",
+  "reportIncomeSources": "Të ardhura nga {count} burime; më i madhi përbën {share}."
 }

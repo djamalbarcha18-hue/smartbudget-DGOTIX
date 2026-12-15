@@ -2515,5 +2515,6 @@
   "chartToDate": "آج تک",
   "perfPrevious": "پچھلی مدت",
   "reportColVsYearAgo": "{period} کے مقابلے میں",
-  "reportLargestTitle": "سب سے بڑے اخراجات"
+  "reportLargestTitle": "سب سے بڑے اخراجات",
+  "reportIncomeSources": "آمدنی {count} ذرائع سے؛ سب سے بڑا ذریعہ {share} ہے۔"
 }

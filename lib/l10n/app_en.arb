@@ -2931,5 +2931,7 @@
   "perfPrevious": "Previous period",
   "reportColVsYearAgo": "vs. {period}",
   "@reportColVsYearAgo": {"placeholders": {"period": {"type": "String"}}},
-  "reportLargestTitle": "Largest expenses"
+  "reportLargestTitle": "Largest expenses",
+  "reportIncomeSources": "Income from {count} sources; the largest is {share} of it.",
+  "@reportIncomeSources": {"placeholders": {"count": {"type": "String"}, "share": {"type": "String"}}}
 }

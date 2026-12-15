@@ -2515,5 +2515,6 @@
   "chartToDate": "tot op datum",
   "perfPrevious": "Vorige tydperk",
   "reportColVsYearAgo": "teenoor {period}",
-  "reportLargestTitle": "Grootste uitgawes"
+  "reportLargestTitle": "Grootste uitgawes",
+  "reportIncomeSources": "Inkomste uit {count} bronne; die grootste is {share} daarvan."
 }

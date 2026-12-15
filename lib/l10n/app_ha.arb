@@ -2515,5 +2515,6 @@
   "chartToDate": "zuwa yau",
   "perfPrevious": "Lokacin da ya gabata",
   "reportColVsYearAgo": "idan aka kwatanta da {period}",
-  "reportLargestTitle": "Kuɗaɗe mafi girma"
+  "reportLargestTitle": "Kuɗaɗe mafi girma",
+  "reportIncomeSources": "Kuɗin shiga daga hanyoyi {count}; mafi girma shine {share}."
 }

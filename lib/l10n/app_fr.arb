@@ -2515,5 +2515,6 @@
   "chartToDate": "à ce jour",
   "perfPrevious": "Période précédente",
   "reportColVsYearAgo": "vs {period}",
-  "reportLargestTitle": "Plus grosses dépenses"
+  "reportLargestTitle": "Plus grosses dépenses",
+  "reportIncomeSources": "Revenus de {count} sources ; la plus grande en représente {share}."
 }

@@ -2515,5 +2515,6 @@
   "chartToDate": "do danas",
   "perfPrevious": "Prethodni period",
   "reportColVsYearAgo": "vs. {period}",
-  "reportLargestTitle": "Najveći troškovi"
+  "reportLargestTitle": "Najveći troškovi",
+  "reportIncomeSources": "Prihod iz {count} izvora; najveći čini {share}."
 }

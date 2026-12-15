@@ -2515,5 +2515,6 @@
   "chartToDate": "hadi leo",
   "perfPrevious": "Kipindi kilichopita",
   "reportColVsYearAgo": "dhidi ya {period}",
-  "reportLargestTitle": "Matumizi makubwa zaidi"
+  "reportLargestTitle": "Matumizi makubwa zaidi",
+  "reportIncomeSources": "Mapato kutoka vyanzo {count}; kikubwa zaidi ni {share}."
 }

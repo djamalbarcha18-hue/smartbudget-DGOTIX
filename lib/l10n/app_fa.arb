@@ -2515,5 +2515,6 @@
   "chartToDate": "تا امروز",
   "perfPrevious": "دوره قبل",
   "reportColVsYearAgo": "در برابر {period}",
-  "reportLargestTitle": "بیشترین هزینه‌ها"
+  "reportLargestTitle": "بیشترین هزینه‌ها",
+  "reportIncomeSources": "درآمد از {count} منبع؛ بزرگ‌ترین آن {share} است."
 }

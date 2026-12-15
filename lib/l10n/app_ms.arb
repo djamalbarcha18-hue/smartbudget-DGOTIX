@@ -2515,5 +2515,6 @@
   "chartToDate": "setakat hari ini",
   "perfPrevious": "Tempoh sebelumnya",
   "reportColVsYearAgo": "berbanding {period}",
-  "reportLargestTitle": "Perbelanjaan terbesar"
+  "reportLargestTitle": "Perbelanjaan terbesar",
+  "reportIncomeSources": "Pendapatan daripada {count} sumber; yang terbesar {share}."
 }

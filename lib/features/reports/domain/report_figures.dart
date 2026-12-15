@@ -121,6 +121,7 @@ class ReportFigures {
     this.previous,
     this.lastYear,
     this.largest = const <Transaction>[],
+    this.previousIncome = const <CategoryTotal>[],
     this.debts,
     this.healthScore,
     this.excludedCount = 0,
@@ -194,6 +195,9 @@ class ReportFigures {
 
   /// The period's largest expenses, in the report's currency, largest first.
   final List<Transaction> largest;
+
+  /// The period before's income by source (each source's change).
+  final List<CategoryTotal> previousIncome;
 
   bool get hasComparison => previous != null;
 
@@ -286,6 +290,8 @@ class ReportFigures {
           ? null
           : FinanceCalculator.summarize(inYearAgo, currency),
       largest: spent.take(5).toList(growable: false),
+      previousIncome: FinanceCalculator.categoryTotals(
+          inBefore, TransactionType.income, currency),
       debts: debts,
       healthScore: healthScore,
       excludedCount: excluded,

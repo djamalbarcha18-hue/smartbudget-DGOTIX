@@ -2714,5 +2714,6 @@
   "chartToDate": "حتى اليوم",
   "perfPrevious": "الفترة السابقة",
   "reportColVsYearAgo": "مقابل {period}",
-  "reportLargestTitle": "أكبر المصاريف"
+  "reportLargestTitle": "أكبر المصاريف",
+  "reportIncomeSources": "دخلك من {count} مصادر، وأكبرها يمثّل {share} منه."
 }

@@ -2515,5 +2515,6 @@
   "chartToDate": "截至今天",
   "perfPrevious": "上一期",
   "reportColVsYearAgo": "对比{period}",
-  "reportLargestTitle": "最大支出"
+  "reportLargestTitle": "最大支出",
+  "reportIncomeSources": "收入来自{count}个来源，最大来源占{share}。"
 }

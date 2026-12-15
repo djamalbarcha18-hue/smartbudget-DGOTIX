@@ -2515,5 +2515,6 @@
   "chartToDate": "tot nu toe",
   "perfPrevious": "Vorige periode",
   "reportColVsYearAgo": "vs. {period}",
-  "reportLargestTitle": "Grootste uitgaven"
+  "reportLargestTitle": "Grootste uitgaven",
+  "reportIncomeSources": "Inkomen uit {count} bronnen; de grootste is {share} ervan."
 }

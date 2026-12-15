@@ -2515,5 +2515,6 @@
   "chartToDate": "bugüne kadar",
   "perfPrevious": "Önceki dönem",
   "reportColVsYearAgo": "{period} karşısında",
-  "reportLargestTitle": "En büyük harcamalar"
+  "reportLargestTitle": "En büyük harcamalar",
+  "reportIncomeSources": "Gelir {count} kaynaktan; en büyüğü {share}."
 }
