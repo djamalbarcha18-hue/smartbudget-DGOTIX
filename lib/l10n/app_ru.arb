@@ -2498,5 +2498,14 @@
   "catDelete": "Удалить категорию",
   "catHubHint": "Нажмите свою категорию (✎), чтобы сменить значок",
   "stkKindOwls": "Эмоции совы",
-  "stkOwlLogo": "Логотип DGOTIX на сове"
+  "stkOwlLogo": "Логотип DGOTIX на сове",
+  "perfNoteSpendDown": "Вы потратили на {percent} меньше, чем в прошлом периоде ({amount}).",
+  "perfNoteSpendUp": "Вы потратили на {percent} больше, чем в прошлом периоде ({amount}).",
+  "perfNoteCategoryUp": "Расходы на «{category}» выросли на {percent} (на {amount} больше).",
+  "perfNoteCategoryDown": "Расходы на «{category}» снизились на {percent} (на {amount} меньше).",
+  "perfNoteOverspent": "Ваши расходы превысили доходы на {amount}.",
+  "perfNoteSaved": "Вы сохранили {percent} дохода.",
+  "perfNoteTopShare": "На «{category}» пришлось {percent} расходов.",
+  "perfNoteNoSpendDays": "Дней без трат: {count}.",
+  "perfNoteBiggestDay": "День с наибольшими тратами: {date} ({amount})."
 }

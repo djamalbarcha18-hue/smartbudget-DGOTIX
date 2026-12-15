@@ -2498,5 +2498,14 @@
   "catDelete": "Futa kundi",
   "catHubHint": "Gusa kundi lako (✎) kubadilisha aikoni",
   "stkKindOwls": "Hisia za bundi",
-  "stkOwlLogo": "Nembo ya DGOTIX kwenye bundi"
+  "stkOwlLogo": "Nembo ya DGOTIX kwenye bundi",
+  "perfNoteSpendDown": "Ulitumia {percent} chini ya kipindi kilichopita ({amount}).",
+  "perfNoteSpendUp": "Ulitumia {percent} zaidi ya kipindi kilichopita ({amount}).",
+  "perfNoteCategoryUp": "Matumizi ya {category} yalipanda kwa {percent} ({amount} zaidi).",
+  "perfNoteCategoryDown": "Matumizi ya {category} yalishuka kwa {percent} ({amount} chini).",
+  "perfNoteOverspent": "Matumizi yako yalizidi mapato kwa {amount}.",
+  "perfNoteSaved": "Ulibaki na {percent} ya mapato yako.",
+  "perfNoteTopShare": "{category} ilichukua {percent} ya matumizi yako.",
+  "perfNoteNoSpendDays": "Siku bila matumizi: {count}.",
+  "perfNoteBiggestDay": "Siku uliyotumia zaidi: {date} ({amount})."
 }

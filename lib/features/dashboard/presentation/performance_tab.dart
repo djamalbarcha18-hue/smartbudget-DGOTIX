@@ -19,17 +19,16 @@ import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/design_system/tokens/ds_typography.dart';
-import 'package:smartbudget/features/assistant/application/assistant_controller.dart';
-import 'package:smartbudget/features/assistant/domain/insight_engine.dart';
-import 'package:smartbudget/features/assistant/presentation/insight_view.dart';
 import 'package:smartbudget/features/billing/application/feature_gate_provider.dart';
 import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
 import 'package:smartbudget/features/dashboard/presentation/dashboard_page.dart';
 import 'package:smartbudget/features/dashboard/presentation/income_expense_card.dart';
+import 'package:smartbudget/features/dashboard/presentation/perf_notes.dart';
 import 'package:smartbudget/features/month_story/presentation/month_story_page.dart';
 import 'package:smartbudget/features/reports/application/reports_controller.dart';
 import 'package:smartbudget/features/reports/domain/report_period.dart';
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
+import 'package:smartbudget/features/transactions/domain/categories.dart';
 import 'package:smartbudget/features/transactions/domain/finance_calculator.dart';
 import 'package:smartbudget/features/transactions/domain/transaction.dart';
 import 'package:smartbudget/features/transactions/presentation/transactions_list.dart';
@@ -181,6 +180,7 @@ class PerfData {
     required this.expense,
     required this.expenseByCategory,
     required this.incomeByCategory,
+    this.previousExpenseByCategory = const <CategoryTotal>[],
     required this.currency,
     required this.todayIndex,
   });
@@ -192,6 +192,9 @@ class PerfData {
   final List<int> expense;
   final List<CategoryTotal> expenseByCategory;
   final List<CategoryTotal> incomeByCategory;
+
+  /// The period before's spending by category (for the notes).
+  final List<CategoryTotal> previousExpenseByCategory;
   final String currency;
 
   /// The bucket holding today (the curve stops there).
@@ -248,6 +251,8 @@ class PerfData {
           inWindow, TransactionType.expense, currency),
       incomeByCategory: FinanceCalculator.categoryTotals(
           inWindow, TransactionType.income, currency),
+      previousExpenseByCategory: FinanceCalculator.categoryTotals(
+          inPrev, TransactionType.expense, currency),
       currency: currency,
       // The curve stops at today (or at the end of a past period).
       todayIndex: w.bucketOf(
@@ -348,7 +353,7 @@ class PerformanceTab extends ConsumerWidget {
           builder: (BuildContext context, bool large) =>
               _SpendingCalendar(large: large),
         ),
-        // Plain-language notes about the year's figures (rule-based, on the
+        // Plain-language notes about the period shown (rule-based, on the
         // device; not AI, so not on the DGOTIX AI page).
         const _NotesCard(),
         const SizedBox(height: DsSpacing.lg),
@@ -983,19 +988,54 @@ class _SpendingCalendar extends ConsumerWidget {
   }
 }
 
-/// "Notes": short sentences about the year so far (largest category, health,
-/// goals, debts, zakat when shown…), each from a rule in [InsightEngine].
-/// Nothing at all when there is nothing to say.
+/// "Notes": up to three short sentences about the period shown, against
+/// the period before (spending, the category that moved, income kept, where
+/// most of it went, days without spending, the biggest day). They change
+/// with the period chosen and with every new entry; nothing at all when the
+/// records have nothing worth saying.
 class _NotesCard extends ConsumerWidget {
   const _NotesCard();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final List<Insight> notes = ref.watch(insightsProvider);
+    final List<PerfNote> notes = PerfNotes.of(ref.watch(perfDataProvider));
     if (notes.isEmpty) return const SizedBox.shrink();
     final AppLocalizations l = AppLocalizations.of(context);
     final DsColors c = context.dsColors;
     final TextTheme t = Theme.of(context).textTheme;
+    final bool masked = MoneyPrivacy.maybeOf(context)?.masked ?? false;
+    final AppLang lang = appLangOf(context);
+    final Locale locale = Localizations.localeOf(context);
+
+    String money(Money? m) => ltr(
+        masked || m == null ? MoneyPrivacy.mask : MoneyFormatter.format(m));
+    String pct(double? p) => ltr('${((p ?? 0) * 100).round()}%');
+    String cat(String? k) => k == null ? '' : Catalog.label(k, lang: lang);
+
+    String say(PerfNote n) => switch (n.kind) {
+          PerfNoteKind.spendDown =>
+            l.perfNoteSpendDown(pct(n.percent), money(n.amount)),
+          PerfNoteKind.spendUp =>
+            l.perfNoteSpendUp(pct(n.percent), money(n.amount)),
+          PerfNoteKind.categoryUp => l.perfNoteCategoryUp(
+              cat(n.category), pct(n.percent), money(n.amount)),
+          PerfNoteKind.categoryDown => l.perfNoteCategoryDown(
+              cat(n.category), pct(n.percent), money(n.amount)),
+          PerfNoteKind.overspent => l.perfNoteOverspent(money(n.amount)),
+          PerfNoteKind.saved => l.perfNoteSaved(pct(n.percent)),
+          PerfNoteKind.topShare =>
+            l.perfNoteTopShare(cat(n.category), pct(n.percent)),
+          PerfNoteKind.noSpendDays => l.perfNoteNoSpendDays('${n.count ?? 0}'),
+          PerfNoteKind.biggestDay => l.perfNoteBiggestDay(
+              shortDayText(locale, n.date!), money(n.amount)),
+        };
+
+    (IconData, Color) look(PerfNote n) => switch (n.tone) {
+          PerfNoteTone.positive => (Icons.check_circle_outline_rounded, c.income),
+          PerfNoteTone.warning => (Icons.error_outline_rounded, c.warning),
+          PerfNoteTone.info => (Icons.lightbulb_outline_rounded, c.brand),
+        };
+
     return Padding(
       padding: const EdgeInsets.only(top: DsSpacing.gridGap),
       child: GlassCard(
@@ -1005,21 +1045,32 @@ class _NotesCard extends ConsumerWidget {
             DsSectionHeader(
                 title: l.perfNotes, icon: Icons.lightbulb_outline_rounded),
             const SizedBox(height: DsSpacing.sm),
-            for (final Insight n in notes)
-              Builder(builder: (BuildContext context) {
-                final InsightView v = describeInsight(context, n);
-                return Padding(
-                  padding: const EdgeInsets.symmetric(vertical: DsSpacing.xs),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Icon(v.icon, size: 18, color: v.color),
-                      const SizedBox(width: DsSpacing.sm),
-                      Expanded(child: Text(v.message, style: t.bodyMedium)),
-                    ],
-                  ),
-                );
-              }),
+            for (final PerfNote n in notes)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: DsSpacing.xs + 2),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Container(
+                      width: 30,
+                      height: 30,
+                      decoration: BoxDecoration(
+                        color: look(n).$2.withValues(alpha: 0.14),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(look(n).$1, size: 17, color: look(n).$2),
+                    ),
+                    const SizedBox(width: DsSpacing.sm + 2),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text(say(n),
+                            style: t.bodyMedium?.copyWith(height: 1.4)),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             const SizedBox(height: DsSpacing.xs),
             Text(l.assistantDisclaimer,
                 style: t.labelSmall?.copyWith(color: c.textFaint)),

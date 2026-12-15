@@ -2498,5 +2498,14 @@
   "catDelete": "Padam kategori",
   "catHubHint": "Ketik kategori anda (✎) untuk menukar ikonnya",
   "stkKindOwls": "Ekspresi burung hantu",
-  "stkOwlLogo": "Logo DGOTIX pada burung hantu"
+  "stkOwlLogo": "Logo DGOTIX pada burung hantu",
+  "perfNoteSpendDown": "Anda berbelanja {percent} kurang daripada tempoh sebelumnya ({amount}).",
+  "perfNoteSpendUp": "Anda berbelanja {percent} lebih daripada tempoh sebelumnya ({amount}).",
+  "perfNoteCategoryUp": "Perbelanjaan untuk {category} naik {percent} ({amount} lebih).",
+  "perfNoteCategoryDown": "Perbelanjaan untuk {category} turun {percent} ({amount} kurang).",
+  "perfNoteOverspent": "Perbelanjaan anda melebihi pendapatan sebanyak {amount}.",
+  "perfNoteSaved": "Anda menyimpan {percent} daripada pendapatan anda.",
+  "perfNoteTopShare": "{category} mengambil {percent} daripada perbelanjaan anda.",
+  "perfNoteNoSpendDays": "Hari tanpa perbelanjaan: {count}.",
+  "perfNoteBiggestDay": "Hari perbelanjaan terbesar anda: {date} ({amount})."
 }

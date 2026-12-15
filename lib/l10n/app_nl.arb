@@ -2498,5 +2498,14 @@
   "catDelete": "Categorie verwijderen",
   "catHubHint": "Tik op een eigen categorie (✎) om het icoon te wijzigen",
   "stkKindOwls": "Uilen-uitdrukkingen",
-  "stkOwlLogo": "DGOTIX-logo op de uil"
+  "stkOwlLogo": "DGOTIX-logo op de uil",
+  "perfNoteSpendDown": "Je gaf {percent} minder uit dan in de vorige periode ({amount}).",
+  "perfNoteSpendUp": "Je gaf {percent} meer uit dan in de vorige periode ({amount}).",
+  "perfNoteCategoryUp": "De uitgaven aan {category} stegen met {percent} ({amount} meer).",
+  "perfNoteCategoryDown": "De uitgaven aan {category} daalden met {percent} ({amount} minder).",
+  "perfNoteOverspent": "Je uitgaven waren {amount} hoger dan je inkomen.",
+  "perfNoteSaved": "Je hield {percent} van je inkomen over.",
+  "perfNoteTopShare": "{category} was goed voor {percent} van je uitgaven.",
+  "perfNoteNoSpendDays": "Dagen zonder uitgaven: {count}.",
+  "perfNoteBiggestDay": "Je dag met de hoogste uitgaven: {date} ({amount})."
 }

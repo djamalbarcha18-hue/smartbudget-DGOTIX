@@ -2498,5 +2498,14 @@
   "catDelete": "زمرہ حذف کریں",
   "catHubHint": "آئیکن بدلنے کے لیے اپنا زمرہ (✎) چھوئیں",
   "stkKindOwls": "اُلو کے تاثرات",
-  "stkOwlLogo": "اُلو پر DGOTIX لوگو"
+  "stkOwlLogo": "اُلو پر DGOTIX لوگو",
+  "perfNoteSpendDown": "آپ نے پچھلی مدت سے {percent} کم خرچ کیا ({amount})۔",
+  "perfNoteSpendUp": "آپ نے پچھلی مدت سے {percent} زیادہ خرچ کیا ({amount})۔",
+  "perfNoteCategoryUp": "{category} پر خرچ {percent} بڑھا ({amount} زیادہ)۔",
+  "perfNoteCategoryDown": "{category} پر خرچ {percent} کم ہوا ({amount} کم)۔",
+  "perfNoteOverspent": "آپ کے اخراجات آپ کی آمدنی سے {amount} زیادہ رہے۔",
+  "perfNoteSaved": "آپ نے اپنی آمدنی کا {percent} بچایا۔",
+  "perfNoteTopShare": "آپ کے اخراجات کا {percent} {category} پر گیا۔",
+  "perfNoteNoSpendDays": "بغیر خرچ کے دن: {count}۔",
+  "perfNoteBiggestDay": "سب سے زیادہ خرچ والا دن: {date} ({amount})۔"
 }

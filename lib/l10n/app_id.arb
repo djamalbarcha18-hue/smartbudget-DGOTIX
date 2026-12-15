@@ -2498,5 +2498,14 @@
   "catDelete": "Hapus kategori",
   "catHubHint": "Ketuk kategorimu (✎) untuk mengubah ikonnya",
   "stkKindOwls": "Ekspresi burung hantu",
-  "stkOwlLogo": "Logo DGOTIX di burung hantu"
+  "stkOwlLogo": "Logo DGOTIX di burung hantu",
+  "perfNoteSpendDown": "Pengeluaran Anda {percent} lebih sedikit dari periode sebelumnya ({amount}).",
+  "perfNoteSpendUp": "Pengeluaran Anda {percent} lebih banyak dari periode sebelumnya ({amount}).",
+  "perfNoteCategoryUp": "Pengeluaran untuk {category} naik {percent} ({amount} lebih banyak).",
+  "perfNoteCategoryDown": "Pengeluaran untuk {category} turun {percent} ({amount} lebih sedikit).",
+  "perfNoteOverspent": "Pengeluaran Anda {amount} lebih besar dari pemasukan.",
+  "perfNoteSaved": "Anda menyimpan {percent} dari pemasukan.",
+  "perfNoteTopShare": "{category} mengambil {percent} dari pengeluaran Anda.",
+  "perfNoteNoSpendDays": "Hari tanpa pengeluaran: {count}.",
+  "perfNoteBiggestDay": "Hari pengeluaran terbesar Anda: {date} ({amount})."
 }

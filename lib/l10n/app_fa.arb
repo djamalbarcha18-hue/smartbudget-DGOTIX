@@ -2498,5 +2498,14 @@
   "catDelete": "حذف دسته",
   "catHubHint": "برای تغییر نماد، دستهٔ خودتان (✎) را لمس کنید",
   "stkKindOwls": "حالت‌های جغد",
-  "stkOwlLogo": "لوگوی DGOTIX روی جغد"
+  "stkOwlLogo": "لوگوی DGOTIX روی جغد",
+  "perfNoteSpendDown": "{percent} کمتر از دوره قبل خرج کردید ({amount}).",
+  "perfNoteSpendUp": "{percent} بیشتر از دوره قبل خرج کردید ({amount}).",
+  "perfNoteCategoryUp": "هزینه {category} {percent} افزایش یافت ({amount} بیشتر).",
+  "perfNoteCategoryDown": "هزینه {category} {percent} کاهش یافت ({amount} کمتر).",
+  "perfNoteOverspent": "هزینه‌های شما {amount} بیشتر از درآمدتان بود.",
+  "perfNoteSaved": "{percent} از درآمدتان را نگه داشتید.",
+  "perfNoteTopShare": "{category} {percent} از هزینه‌های شما بود.",
+  "perfNoteNoSpendDays": "روزهای بدون هزینه: {count}.",
+  "perfNoteBiggestDay": "پرخرج‌ترین روز شما: {date} ({amount})."
 }
