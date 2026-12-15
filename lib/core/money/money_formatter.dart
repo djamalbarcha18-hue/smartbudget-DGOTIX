@@ -26,15 +26,18 @@ abstract final class MoneyFormatter {
     final String number = style.apply(f.format(money.asDouble));
     // Symbol BEFORE the number (e.g. "$ 1,234.00"). The leading LRM keeps the
     // whole money string left-to-right so the symbol stays in front even inside
-    // an Arabic (RTL) layout, while digits remain Latin.
-    return withSymbol ? '‎${c.symbol} $number' : number;
+    // an Arabic (RTL) layout, while digits remain Latin. A second LRM after the
+    // symbol: after an Arabic symbol ("د.ج") the digits would otherwise be
+    // read as Arabic numbers and a minus would jump to their far side
+    // ("336,467.92-" instead of "-336,467.92").
+    return withSymbol ? '‎${c.symbol}‎ $number' : number;
   }
 
   /// Compact form for tight KPI tiles (e.g. 1.2K, 3.4M) with the symbol in front.
   static String compact(Money money) {
     final Currency c = money.currency;
     final NumberFormat f = NumberFormat.compact(locale: 'en');
-    return '‎${c.symbol} ${style.apply(f.format(money.asDouble))}';
+    return '‎${c.symbol}‎ ${style.apply(f.format(money.asDouble))}';
   }
 
   /// Formats a ratio (0..1) as a Latin-digit percentage, e.g. 0.158 -> "15.8%".
