@@ -84,28 +84,6 @@ class _CalculatorPageState extends State<CalculatorPage> {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context);
-    final DsColors c = context.dsColors;
-
-    // The keypad is laid out like most calculators in every language (the
-    // operators on the right); labels and announcements follow the app's
-    // language.
-    final List<_Key> keys = <_Key>[
-      _Key.accent('AC', l.calcClear, Calculator.clear, id: 'clear'),
-      _Key.icon(Icons.backspace_outlined, l.calcBackspace, Calculator.backspace,
-          id: 'backspace'),
-      _Key.accent('%', l.calcPercent, Calculator.percent, id: 'percent'),
-      _Key.op('÷', l.calcDivide, CalcOp.divide),
-      _Key.digit(7), _Key.digit(8), _Key.digit(9),
-      _Key.op('×', l.calcMultiply, CalcOp.multiply),
-      _Key.digit(4), _Key.digit(5), _Key.digit(6),
-      _Key.op('−', l.calcSubtract, CalcOp.subtract),
-      _Key.digit(1), _Key.digit(2), _Key.digit(3),
-      _Key.op('+', l.calcAdd, CalcOp.add),
-      _Key.fn('±', l.calcToggleSign, Calculator.toggleSign, id: 'sign'),
-      _Key.digit(0),
-      _Key.decimal(l.calcDecimal),
-      _Key.equals(l.calcEquals),
-    ];
 
     return Focus(
       focusNode: _focus,
@@ -130,29 +108,9 @@ class _CalculatorPageState extends State<CalculatorPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: <Widget>[
-                          _Display(state: _state),
+                          CalcDisplay(state: _state),
                           const Divider(height: DsSpacing.xl),
-                          // Like most calculators, whatever the language: 7 8 9
-                          // from the left, the operators down the right.
-                          Directionality(
-                            textDirection: TextDirection.ltr,
-                            child: GridView.count(
-                            crossAxisCount: 4,
-                            shrinkWrap: true,
-                            physics: const NeverScrollableScrollPhysics(),
-                            mainAxisSpacing: DsSpacing.md,
-                            crossAxisSpacing: DsSpacing.md,
-                            childAspectRatio: 1.25,
-                            children: <Widget>[
-                              for (final _Key k in keys)
-                                _KeyButton(
-                                  keyDef: k,
-                                  colors: c,
-                                  onPressed: () => _press(k.action),
-                                ),
-                            ],
-                          ),
-                          ),
+                          CalcKeypad(onPress: _press),
                         ],
                       ),
                     ),
@@ -175,8 +133,8 @@ class _CalculatorPageState extends State<CalculatorPage> {
 
 /// The sum being worked out ("1,250 + 850") and its result under it, the
 /// only part rebuilt on each key.
-class _Display extends ConsumerWidget {
-  const _Display({required this.state});
+class CalcDisplay extends ConsumerWidget {
+  const CalcDisplay({super.key, required this.state});
   final ValueNotifier<CalcState> state;
 
   static String _opSign(CalcOp op) => switch (op) {
@@ -278,6 +236,63 @@ class _Display extends ConsumerWidget {
           ],
         );
       },
+    );
+  }
+}
+
+/// The keys (7 8 9 from the left, the operators down the right, in every
+/// language). [onPress] gets each key's step.
+class CalcKeypad extends StatelessWidget {
+  const CalcKeypad({super.key, required this.onPress, this.keyRatio = 1.25});
+
+  final void Function(CalcState Function(CalcState) key) onPress;
+
+  /// Width over height of a key.
+  final double keyRatio;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final DsColors c = context.dsColors;
+    // The keypad is laid out like most calculators in every language (the
+    // operators on the right); labels and announcements follow the app's
+    // language.
+    final List<_Key> keys = <_Key>[
+      _Key.accent('AC', l.calcClear, Calculator.clear, id: 'clear'),
+      _Key.icon(Icons.backspace_outlined, l.calcBackspace, Calculator.backspace,
+          id: 'backspace'),
+      _Key.accent('%', l.calcPercent, Calculator.percent, id: 'percent'),
+      _Key.op('÷', l.calcDivide, CalcOp.divide),
+      _Key.digit(7), _Key.digit(8), _Key.digit(9),
+      _Key.op('×', l.calcMultiply, CalcOp.multiply),
+      _Key.digit(4), _Key.digit(5), _Key.digit(6),
+      _Key.op('−', l.calcSubtract, CalcOp.subtract),
+      _Key.digit(1), _Key.digit(2), _Key.digit(3),
+      _Key.op('+', l.calcAdd, CalcOp.add),
+      _Key.fn('±', l.calcToggleSign, Calculator.toggleSign, id: 'sign'),
+      _Key.digit(0),
+      _Key.decimal(l.calcDecimal),
+      _Key.equals(l.calcEquals),
+    ];
+
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: GridView.count(
+        crossAxisCount: 4,
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        mainAxisSpacing: DsSpacing.md,
+        crossAxisSpacing: DsSpacing.md,
+        childAspectRatio: keyRatio,
+        children: <Widget>[
+          for (final _Key k in keys)
+            _KeyButton(
+              keyDef: k,
+              colors: c,
+              onPressed: () => onPress(k.action),
+            ),
+        ],
+      ),
     );
   }
 }

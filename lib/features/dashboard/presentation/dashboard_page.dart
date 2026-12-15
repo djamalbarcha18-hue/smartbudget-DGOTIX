@@ -380,17 +380,31 @@ class _Shortcuts extends StatelessWidget {
     final DsColors c = context.dsColors;
     final TextTheme t = Theme.of(context).textTheme;
     final List<(IconData, String, String)> items = <(IconData, String, String)>[
+      // What people open day to day or week to week; everything else is one
+      // tap away under "View all" (the menu). Performance (charts) is a
+      // swipe away, so it is not repeated here.
       (Icons.calendar_month_outlined, l.navMonthlyBudget, '/budget'),
       (Icons.flag_outlined, l.navGoals, '/goals'),
-      (Icons.insights_outlined, l.navReports, '/reports'),
-      (Icons.auto_awesome_outlined, l.navAiAssistant, '/assistant'),
+      (Icons.currency_exchange_rounded, l.navMarkets, '/markets'),
+      // The assistant under its brand name, in every language.
+      (Icons.auto_awesome_outlined, 'DGOTIX AI', '/assistant'),
     ];
+    final ScaffoldState? shell = Scaffold.maybeOf(context);
     return GlassCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           DsSectionHeader(
-              title: l.dashShortcuts, icon: Icons.bolt_rounded),
+            title: l.dashShortcuts,
+            icon: Icons.bolt_rounded,
+            // Every feature: the menu (on a phone, where it is a drawer).
+            trailing: shell != null && shell.hasDrawer
+                ? TextButton(
+                    onPressed: shell.openDrawer,
+                    child: Text(l.viewAll),
+                  )
+                : null,
+          ),
           const SizedBox(height: DsSpacing.md),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
