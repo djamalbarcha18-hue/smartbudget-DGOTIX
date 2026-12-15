@@ -298,7 +298,7 @@ class _MonthlyBarsChartState extends State<MonthlyBarsChart>
           }
 
           return MouseRegion(
-            onHover: (PointerHoverEvent e) {
+            onHover: (e) {
               int? m = layout.monthAt(e.localPosition.dx);
               if (m != null && m > _last) m = null;
               if (m != _hover) setState(() => _hover = m);
