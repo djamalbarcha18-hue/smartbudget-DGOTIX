@@ -2513,5 +2513,7 @@
   "perfNoData": "此期间暂无记录。",
   "perfUnconverted": "{count} 笔其他货币的记录没有汇率，未计入。",
   "chartToDate": "截至今天",
-  "perfPrevious": "上一期"
+  "perfPrevious": "上一期",
+  "reportColVsYearAgo": "对比{period}",
+  "reportLargestTitle": "最大支出"
 }

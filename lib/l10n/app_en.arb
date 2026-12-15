@@ -2928,5 +2928,8 @@
   "perfUnconverted": "{count} entries in other currencies have no exchange rate and aren't counted.",
   "@perfUnconverted": {"placeholders": {"count": {"type": "String"}}},
   "chartToDate": "to date",
-  "perfPrevious": "Previous period"
+  "perfPrevious": "Previous period",
+  "reportColVsYearAgo": "vs. {period}",
+  "@reportColVsYearAgo": {"placeholders": {"period": {"type": "String"}}},
+  "reportLargestTitle": "Largest expenses"
 }

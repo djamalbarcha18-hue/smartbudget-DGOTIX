@@ -45,7 +45,7 @@ class ReportRow {
 /// A line of the comparison table: this period against the one before it.
 class ReportComparisonRow {
   const ReportComparisonRow(this.label, this.now, this.before, this.change,
-      {this.up});
+      {this.up, this.yearAgo, this.yearAgoUp});
 
   final String label;
   final String now;
@@ -58,6 +58,11 @@ class ReportComparisonRow {
   /// Colour is never the only carrier: the sign is in [change] too, for a
   /// reader printing in black and white.
   final bool? up;
+
+  /// The change against the same period a year earlier ("+8.0%"), or null
+  /// when there is no such period; [yearAgoUp] colours it like [up].
+  final String? yearAgo;
+  final bool? yearAgoUp;
 }
 
 /// A small titled panel: the budget, the debts, the health score.
@@ -194,7 +199,15 @@ class ReportPdfData {
     this.renewals = const <ReportRow>[],
     this.givingTitle,
     this.giving = const <ReportRow>[],
+    this.largestTitle,
+    this.largest = const <ReportRow>[],
   });
+
+  /// The period's largest expenses (date · category · note, amount).
+  final String? largestTitle;
+  final List<ReportRow> largest;
+
+  bool get hasLargest => largestTitle != null && largest.isNotEmpty;
 
   final String title; // functional report title
   final String subtitle; // period · year
@@ -427,6 +440,10 @@ abstract final class ReportPdfBuilder {
             _top(data),
             pw.SizedBox(height: 14),
           ],
+          if (data.hasLargest) ...<pw.Widget>[
+            _table(data.largestTitle!, data.largest, ''),
+            pw.SizedBox(height: 13),
+          ],
           if (data.hasRisks) ...<pw.Widget>[
             _risks(data),
             pw.SizedBox(height: 13),
@@ -570,8 +587,14 @@ abstract final class ReportPdfBuilder {
           if (d.comparisonHeaders.length == 3)
             _headerRow(<String>['', ...d.comparisonHeaders],
                 flex: const <int>[4, 3, 3, 2]),
+          // With the same period a year earlier: a fifth column.
+          if (d.comparisonHeaders.length == 4)
+            _headerRow(<String>['', ...d.comparisonHeaders],
+                flex: const <int>[4, 3, 3, 2, 2]),
           for (int i = 0; i < d.comparison.length; i++)
-            _comparisonRow(d.comparison[i], last: i == d.comparison.length - 1),
+            _comparisonRow(d.comparison[i],
+                last: i == d.comparison.length - 1,
+                yearAgo: d.comparisonHeaders.length == 4),
         ],
       ),
     );
@@ -708,8 +731,11 @@ abstract final class ReportPdfBuilder {
     ]);
   }
 
-  static pw.Widget _comparisonRow(ReportComparisonRow r, {required bool last}) {
+  static pw.Widget _comparisonRow(ReportComparisonRow r,
+      {required bool last, bool yearAgo = false}) {
     final PdfColor tone = r.up == null ? _muted : (r.up! ? _up : _down);
+    final PdfColor yaTone =
+        r.yearAgoUp == null ? _muted : (r.yearAgoUp! ? _up : _down);
     return pw.Container(
       padding: const pw.EdgeInsets.symmetric(vertical: 4),
       decoration: last
@@ -742,6 +768,15 @@ abstract final class ReportPdfBuilder {
                 style: pw.TextStyle(
                     color: tone, fontWeight: pw.FontWeight.bold, fontSize: 9)),
           ),
+          if (yearAgo)
+            pw.Expanded(
+              flex: 2,
+              child: pw.Text(pdfSafe(r.yearAgo ?? '—'),
+                  style: pw.TextStyle(
+                      color: yaTone,
+                      fontWeight: pw.FontWeight.bold,
+                      fontSize: 9)),
+            ),
         ],
       ),
     );

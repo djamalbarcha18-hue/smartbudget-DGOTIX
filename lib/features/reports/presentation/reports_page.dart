@@ -1,35 +1,42 @@
+import 'dart:async';
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:smartbudget/design_system/motion/ds_motion.dart';
+import 'package:smartbudget/core/l10n/app_lang_context.dart';
+import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
+import 'package:smartbudget/core/text/ltr.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/design_system/brand/branded_title.dart';
 import 'package:smartbudget/design_system/components/ds_states.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
-import 'package:smartbudget/design_system/motion/ds_counting_text.dart';
-import 'package:smartbudget/design_system/components/kpi_card.dart';
-import 'package:smartbudget/design_system/components/kpi_grid.dart';
-import 'package:smartbudget/design_system/icons/sb_icons.dart';
+import 'package:smartbudget/design_system/components/money_privacy.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
-import 'package:smartbudget/features/reports/application/reports_controller.dart';
-import 'package:smartbudget/features/reports/domain/report_period.dart';
-import 'package:smartbudget/features/reports/presentation/export_pdf_button.dart';
-import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
-import 'package:smartbudget/features/transactions/domain/categories.dart';
-import 'package:smartbudget/features/transactions/domain/finance_calculator.dart';
-import 'package:smartbudget/features/transactions/presentation/first_entry_buttons.dart';
-import 'package:smartbudget/l10n/gen/app_localizations.dart';
-import 'package:smartbudget/features/billing/application/feature_gate_provider.dart';
 import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
 import 'package:smartbudget/features/billing/presentation/upgrade_prompt.dart';
-import 'package:smartbudget/core/l10n/app_lang_context.dart';
-import 'package:smartbudget/core/l10n/month_names.dart';
+import 'package:smartbudget/features/reports/application/reports_controller.dart';
+import 'package:smartbudget/features/reports/data/pdf_pages/pdf_pages.dart';
+import 'package:smartbudget/features/reports/data/report_document.dart';
+import 'package:smartbudget/features/reports/domain/report_figures.dart';
+import 'package:smartbudget/features/reports/domain/report_period.dart';
+import 'package:smartbudget/features/reports/domain/report_range.dart';
+import 'package:smartbudget/features/reports/presentation/export_pdf_button.dart';
+import 'package:smartbudget/features/reports/presentation/report_pdf_maker.dart';
+import 'package:smartbudget/features/reports/presentation/report_pdf_preview_page.dart';
 import 'package:smartbudget/features/smart_guide/domain/smart_guide.dart';
 import 'package:smartbudget/features/smart_guide/presentation/smart_guide_target.dart';
+import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
+import 'package:smartbudget/features/transactions/presentation/first_entry_buttons.dart';
+import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
+/// Reports: pick the report (its length, then step through the periods),
+/// see it exactly as it will be exported, export or share it. The day-to-day
+/// figures and charts live on the dashboard (Home and Performance); this
+/// page is for the document.
 class ReportsPage extends ConsumerWidget {
   const ReportsPage({super.key});
 
@@ -37,17 +44,7 @@ class ReportsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l = AppLocalizations.of(context);
     final DsColors c = context.dsColors;
-    final ReportPeriod period = ref.watch(effectiveReportPeriodProvider);
-    final int sub = ref.watch(effectiveReportSubProvider);
-    final int year = ref.watch(selectedYearProvider);
-    // Without full reports: monthly only, this month and the one before.
     final bool full = ref.watch(reportsFullProvider);
-    final DateTime now = AppClock.now();
-    final List<int> freeMonths = freeReportMonths(now);
-    bool open(ReportPeriod p, int s) =>
-        full || (p == ReportPeriod.monthly && freeMonths.contains(s));
-    final ReportResult report = ref.watch(reportResultProvider);
-    final bool hasData = report.summary.count > 0;
     final bool nothingYet =
         ref.watch(transactionsProvider).valueOrNull?.isEmpty ?? false;
 
@@ -57,469 +54,477 @@ class ReportsPage extends ConsumerWidget {
       child: SmartGuideTarget(
         anchor: GuideAnchor.reportsBody,
         child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          // Named as in the menu, so the page is recognised.
-          BrandedTitle(l.navReports,
-              style: Theme.of(context).textTheme.headlineSmall),
-          const SizedBox(height: DsSpacing.lg),
-          // Nothing recorded yet: one way to start, not a page of empty cards.
-          if (nothingYet)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: DsSpacing.x5l),
-              child: DsEmpty(
-                title: l.emptyTransactionsTitle,
-                message: l.emptyTransactionsMessage,
-                icon: Icons.insights_outlined,
-                action: const FirstEntryButtons(),
-              ),
-            )
-          else ...<Widget>[
-
-          // Controls.
-          Wrap(
-            spacing: DsSpacing.sm,
-            runSpacing: DsSpacing.sm,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: <Widget>[
-              _Box(
-                child: DropdownButton<ReportPeriod>(
-                  value: period,
-                  underline: const SizedBox.shrink(),
-                  dropdownColor: c.bgElevated,
-                  items: <DropdownMenuItem<ReportPeriod>>[
-                    for (final ReportPeriod p in ReportPeriod.values)
-                      DropdownMenuItem<ReportPeriod>(
-                          value: p,
-                          child: _Lockable(
-                              locked: !full && p != ReportPeriod.monthly,
-                              child: Text(_periodLabel(p, l)))),
-                  ],
-                  onChanged: (ReportPeriod? p) {
-                    if (p == null) return;
-                    if (!full && p != ReportPeriod.monthly) {
-                      PlanLimits.allow(context, Feature.advancedReports);
-                      return;
-                    }
-                    ref.read(selectedReportPeriodProvider.notifier).state = p;
-                    ref.read(selectedReportSubProvider.notifier).state =
-                        ReportPeriods.defaultSub(p, AppClock.now());
-                  },
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            // Named as in the menu, so the page is recognised.
+            BrandedTitle(l.navReports,
+                style: Theme.of(context).textTheme.headlineSmall),
+            const SizedBox(height: DsSpacing.lg),
+            if (nothingYet)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: DsSpacing.x5l),
+                child: DsEmpty(
+                  title: l.emptyTransactionsTitle,
+                  message: l.emptyTransactionsMessage,
+                  icon: Icons.insights_outlined,
+                  action: const FirstEntryButtons(),
                 ),
-              ),
-              if (period != ReportPeriod.yearly)
-                _Box(
-                  child: DropdownButton<int>(
-                    value: sub,
-                    underline: const SizedBox.shrink(),
-                    dropdownColor: c.bgElevated,
-                    items: <DropdownMenuItem<int>>[
-                      for (int s = 1; s <= ReportPeriods.subCount(period); s++)
-                        DropdownMenuItem<int>(
-                            value: s,
-                            child: _Lockable(
-                                locked: !open(period, s),
-                                child: Text(_subLabel(context, period, s, l)))),
-                    ],
-                    onChanged: (int? s) {
-                      if (s == null) return;
-                      if (!open(period, s)) {
-                        PlanLimits.allow(context, Feature.advancedReports);
-                        return;
-                      }
-                      ref.read(selectedReportSubProvider.notifier).state = s;
-                    },
-                  ),
-                ),
-              _Box(
-                child: DropdownButton<int>(
-                  value: year,
-                  underline: const SizedBox.shrink(),
-                  dropdownColor: c.bgElevated,
-                  items: <DropdownMenuItem<int>>[
-                    // Back to the oldest year with data, and nine ahead.
-                    for (final int y in ref.watch(selectableYearsProvider))
-                      DropdownMenuItem<int>(
-                          value: y,
-                          child: _Lockable(
-                              locked: !full && y != now.year,
-                              child: Text('$y'))),
-                  ],
-                  onChanged: (int? y) {
-                    if (y == null) return;
-                    if (!full && y != now.year) {
-                      PlanLimits.allow(context, Feature.advancedReports);
-                      return;
-                    }
-                    ref.read(selectedYearProvider.notifier).state = y;
-                  },
-                ),
-              ),
+              )
+            else ...<Widget>[
+              const _LengthChips(),
+              const SizedBox(height: DsSpacing.md),
+              const _PeriodStepper(),
+              if (!full) ...<Widget>[
+                const SizedBox(height: DsSpacing.sm),
+                Text(l.reportsFreeHint,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodySmall
+                        ?.copyWith(color: c.textMuted)),
+              ],
+              const SizedBox(height: DsSpacing.lg),
+              const _SummaryStrip(),
+              const SizedBox(height: DsSpacing.lg),
+              const _ReportPreview(),
+              const SizedBox(height: DsSpacing.lg),
               const ExportPdfButton(),
             ],
-          ),
-          if (!full) ...<Widget>[
-            const SizedBox(height: DsSpacing.sm),
-            Text(l.reportsFreeHint,
-                style: Theme.of(context)
-                    .textTheme
-                    .bodySmall
-                    ?.copyWith(color: c.textMuted)),
           ],
-          const SizedBox(height: DsSpacing.xl),
-
-          KpiGrid(
-            children: <Widget>[
-              _kpi(l.kpiTotalIncome, hasData ? MoneyFormatter.format(report.summary.income) : null, c.income, Icons.south_west_outlined, count: hasData ? DsCount.money(report.summary.income) : null),
-              _kpi(l.kpiTotalExpenses, hasData ? MoneyFormatter.format(report.summary.expense) : null, c.expense, Icons.north_east_outlined, count: hasData ? DsCount.money(report.summary.expense) : null),
-              _kpi(l.kpiNetProfit, hasData ? MoneyFormatter.format(report.summary.net) : null, c.net, null, iconChild: const Icon(SbIcons.moneyBox), count: hasData ? DsCount.money(report.summary.net) : null),
-              _kpi(l.kpiSavingsRate, hasData ? MoneyFormatter.percent(report.summary.savingsRate) : null, c.saving, null, iconChild: const Icon(SbIcons.moneyBox), count: hasData ? DsCount.percent(report.summary.savingsRate) : null),
-            ],
-          ),
-          const SizedBox(height: DsSpacing.xxl),
-
-          if (ref.watch(featureGateProvider(Feature.reportTrends)).allowed)
-            _MonthlyTrendCard(points: ref.watch(reportMonthlyTrendProvider))
-          else
-            const LockedFeatureCard(feature: Feature.reportTrends),
-          const SizedBox(height: DsSpacing.lg),
-
-          _CategoryCard(
-            title: l.reportIncomeByCategory,
-            totals: report.incomeCategories,
-            color: c.income,
-          ),
-          const SizedBox(height: DsSpacing.lg),
-          _CategoryCard(
-            title: l.reportExpenseByCategory,
-            totals: report.expenseCategories,
-            color: c.expense,
-          ),
-          ],
-        ],
-      ),
+        ),
       ),
     );
   }
-
-  Widget _kpi(String label, String? value, Color accent, IconData? icon,
-          {Widget? iconChild, DsCount? count}) =>
-      KpiCard(
-          label: label,
-          count: count,
-          value: value,
-          accent: accent,
-          icon: icon,
-          iconChild: iconChild);
-
-  String _periodLabel(ReportPeriod p, AppLocalizations l) => switch (p) {
-        ReportPeriod.monthly => l.periodMonthly,
-        ReportPeriod.quarterly => l.periodQuarterly,
-        ReportPeriod.halfYearly => l.periodHalfYearly,
-        ReportPeriod.yearly => l.periodYearly,
-      };
-
-  String _subLabel(
-      BuildContext context, ReportPeriod p, int s, AppLocalizations l) {
-    final AppLang lang = appLangOf(context);
-    switch (p) {
-      case ReportPeriod.monthly:
-        return MonthNames.full(lang: lang)[s - 1];
-      case ReportPeriod.quarterly:
-        return lang.pick('الربع $s', 'Q$s',
-            fr: 'T$s', id: 'K$s', es: 'T$s', tr: '$s. Çeyrek', ms: 'Suku $s', ur: 'سہ ماہی $s',
-            de: 'Q$s', pt: '$sº tri',
-            it: 'T$s', nl: 'K$s', bs: 'K$s', sq: 'T$s', ru: '$s кв.', sw: 'Robo $s', ha: 'Kwata $s',
-            af: 'K$s', fa: 'فصل $s', hi: 'तिमाही $s', zh: '第$s季度', ja: '第$s四半期', ko: '$s분기');
-      case ReportPeriod.halfYearly:
-        return s == 2 ? l.half2 : l.half1;
-      case ReportPeriod.yearly:
-        return '';
-    }
-  }
 }
 
-class _CategoryCard extends StatelessWidget {
-  const _CategoryCard({
-    required this.title,
-    required this.totals,
-    required this.color,
-  });
+String _lengthLabel(ReportPeriod p, AppLocalizations l) => switch (p) {
+      ReportPeriod.monthly => l.periodMonthly,
+      ReportPeriod.quarterly => l.periodQuarterly,
+      ReportPeriod.halfYearly => l.periodHalfYearly,
+      ReportPeriod.yearly => l.periodYearly,
+    };
 
-  final String title;
-  final List<CategoryTotal> totals;
-  final Color color;
+/// Month · quarter · half-year · year, one tap each; the longer reports
+/// carry a small lock on a plan without them.
+class _LengthChips extends ConsumerWidget {
+  const _LengthChips();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l = AppLocalizations.of(context);
     final DsColors c = context.dsColors;
-    final int max = totals.isEmpty ? 0 : totals.first.amount.minorUnits;
+    final ReportPeriod period = ref.watch(effectiveReportPeriodProvider);
+    final bool full = ref.watch(reportsFullProvider);
 
-    return GlassCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Text(title, style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: DsSpacing.lg),
-          if (totals.isEmpty)
-            Text(l.emptyTransactionsMessage,
-                style: Theme.of(context).textTheme.bodySmall)
-          else
-            for (final CategoryTotal t in totals)
-              Padding(
-                padding: const EdgeInsets.only(bottom: DsSpacing.md),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Row(
-                      children: <Widget>[
-                        Expanded(
-                          child: Text(
-                              Catalog.label(t.category,
-                                  lang: appLangOf(context)),
-                              style: Theme.of(context).textTheme.bodySmall,
-                              overflow: TextOverflow.ellipsis),
-                        ),
-                        Text(MoneyFormatter.format(t.amount),
-                            style: Theme.of(context)
-                                .textTheme
-                                .labelMedium
-                                ?.copyWith(color: c.textPrimary)),
-                      ],
+    Widget chip(ReportPeriod p) {
+      final bool on = p == period;
+      final bool locked = !full && p != ReportPeriod.monthly;
+      return Expanded(
+        child: Semantics(
+          button: true,
+          selected: on,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () {
+              if (locked) {
+                PlanLimits.allow(context, Feature.advancedReports);
+                return;
+              }
+              if (on) return;
+              final DateTime now = AppClock.now();
+              ref.read(selectedReportPeriodProvider.notifier).state = p;
+              ref.read(selectedReportSubProvider.notifier).state =
+                  ReportPeriods.defaultSub(p, now);
+              ref.read(selectedYearProvider.notifier).state = now.year;
+            },
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 180),
+              curve: Curves.easeOut,
+              padding: const EdgeInsets.symmetric(vertical: 10),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: on ? c.brand.withValues(alpha: 0.16) : Colors.transparent,
+                borderRadius: DsRadius.brSm,
+                border: Border.all(color: on ? c.brand : Colors.transparent),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Flexible(
+                    child: Text(
+                      _lengthLabel(p, l),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          color: on ? c.brand : c.textMuted,
+                          fontWeight: on ? FontWeight.w800 : FontWeight.w600),
                     ),
-                    const SizedBox(height: 5),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(999),
-                      child: DsEased(
-                        // Fills smoothly to where it stands (once on screen, then from
-                        // the last value); the bar always ends on the real figure.
-                        value: max == 0
-                            ? 0
-                            : (t.amount.minorUnits / max).clamp(0.02, 1.0),
-                        builder: (_, double v) => LinearProgressIndicator(
-                          value: v,
-                          minHeight: 7,
-                          backgroundColor: c.surfaceMuted,
-                          valueColor: AlwaysStoppedAnimation<Color>(color),
-                        ),
-                      ),
-                    ),
+                  ),
+                  if (locked) ...<Widget>[
+                    const SizedBox(width: 3),
+                    Icon(Icons.lock_outline_rounded,
+                        size: 13, color: c.textFaint),
                   ],
-                ),
-              ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Grouped income-vs-expense bars across the 12 months of the selected year.
-class _MonthlyTrendCard extends StatelessWidget {
-  const _MonthlyTrendCard({required this.points});
-
-  final List<MonthPoint> points;
-
-  @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l = AppLocalizations.of(context);
-    final DsColors c = context.dsColors;
-    final int maxMinor = points.fold<int>(0, (int m, MonthPoint p) {
-      final int hi = p.income.minorUnits > p.expense.minorUnits
-          ? p.income.minorUnits
-          : p.expense.minorUnits;
-      return hi > m ? hi : m;
-    });
-
-    return GlassCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Row(
-            children: <Widget>[
-              Expanded(
-                child: Text(l.reportMonthlyTrend,
-                    style: Theme.of(context).textTheme.titleMedium),
-              ),
-              _LegendDot(color: c.income, label: l.legendIncome),
-              const SizedBox(width: DsSpacing.md),
-              _LegendDot(color: c.expense, label: l.legendExpenses),
-            ],
-          ),
-          const SizedBox(height: DsSpacing.lg),
-          if (maxMinor == 0)
-            Text(l.emptyTransactionsMessage,
-                style: Theme.of(context).textTheme.bodySmall)
-          else
-            SizedBox(
-              height: 180,
-              child: CustomPaint(
-                size: Size.infinite,
-                painter: _TrendPainter(
-                  points: points,
-                  maxMinor: maxMinor,
-                  income: c.income,
-                  expense: c.expense,
-                  axis: c.textFaint,
-                  grid: c.border,
-                ),
+                ],
               ),
             ),
-        ],
-      ),
-    );
-  }
-}
-
-class _LegendDot extends StatelessWidget {
-  const _LegendDot({required this.color, required this.label});
-  final Color color;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        Container(
-          width: 10,
-          height: 10,
-          decoration:
-              BoxDecoration(color: color, borderRadius: BorderRadius.circular(3)),
-        ),
-        const SizedBox(width: 6),
-        Text(label, style: Theme.of(context).textTheme.labelSmall),
-      ],
-    );
-  }
-}
-
-class _TrendPainter extends CustomPainter {
-  _TrendPainter({
-    required this.points,
-    required this.maxMinor,
-    required this.income,
-    required this.expense,
-    required this.axis,
-    required this.grid,
-  });
-
-  final List<MonthPoint> points;
-  final int maxMinor;
-  final Color income;
-  final Color expense;
-  final Color axis;
-  final Color grid;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    const double labelBand = 18; // room for month numbers under the baseline
-    final double chartH = size.height - labelBand;
-    final double baseY = chartH;
-    final double groupW = size.width / points.length;
-    final double barW = (groupW * 0.30).clamp(3.0, 14.0);
-    const double gap = 2;
-
-    // Baseline.
-    final Paint base = Paint()
-      ..color = grid
-      ..strokeWidth = 1;
-    canvas.drawLine(Offset(0, baseY), Offset(size.width, baseY), base);
-
-    final Paint incPaint = Paint()..color = income;
-    final Paint expPaint = Paint()..color = expense;
-
-    for (int i = 0; i < points.length; i++) {
-      final MonthPoint p = points[i];
-      final double centre = groupW * i + groupW / 2;
-      final double incH =
-          maxMinor == 0 ? 0 : (p.income.minorUnits / maxMinor) * (chartH - 4);
-      final double expH =
-          maxMinor == 0 ? 0 : (p.expense.minorUnits / maxMinor) * (chartH - 4);
-
-      final double incLeft = centre - barW - gap / 2;
-      final double expLeft = centre + gap / 2;
-      const Radius r = Radius.circular(2);
-
-      if (incH > 0) {
-        canvas.drawRRect(
-          RRect.fromRectAndCorners(
-            Rect.fromLTWH(incLeft, baseY - incH, barW, incH),
-            topLeft: r,
-            topRight: r,
           ),
-          incPaint,
-        );
-      }
-      if (expH > 0) {
-        canvas.drawRRect(
-          RRect.fromRectAndCorners(
-            Rect.fromLTWH(expLeft, baseY - expH, barW, expH),
-            topLeft: r,
-            topRight: r,
-          ),
-          expPaint,
-        );
-      }
-
-      // Month number label.
-      final TextPainter tp = TextPainter(
-        text: TextSpan(
-          text: '${i + 1}',
-          style: TextStyle(color: axis, fontSize: 10),
         ),
-        textDirection: TextDirection.ltr,
-      )..layout();
-      tp.paint(
-        canvas,
-        Offset(centre - tp.width / 2, baseY + 4),
       );
     }
-  }
 
-  @override
-  bool shouldRepaint(_TrendPainter old) =>
-      old.points != points ||
-      old.maxMinor != maxMinor ||
-      old.income != income ||
-      old.expense != expense;
-}
-
-class _Box extends StatelessWidget {
-  const _Box({required this.child});
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final DsColors c = context.dsColors;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: DsSpacing.md),
+      padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         color: c.surfaceMuted,
         borderRadius: DsRadius.brMd,
         border: Border.all(color: c.border),
       ),
-      child: child,
+      child: Row(
+        children: <Widget>[
+          for (final ReportPeriod p in ReportPeriod.values) chip(p),
+        ],
+      ),
     );
   }
 }
 
-/// A dropdown entry with a small lock when the plan doesn't include it.
-class _Lockable extends StatelessWidget {
-  const _Lockable({required this.locked, required this.child});
-  final bool locked;
-  final Widget child;
+/// ‹ December 2026 ›: the period before or after, one tap each. Never past
+/// today's period; on a plan without full reports, only this month and the
+/// one before.
+class _PeriodStepper extends ConsumerWidget {
+  const _PeriodStepper();
+
+  static ReportRange _next(ReportRange r) {
+    final int count = ReportPeriods.subCount(r.period);
+    return r.sub < count
+        ? ReportRange(period: r.period, year: r.year, sub: r.sub + 1)
+        : ReportRange(period: r.period, year: r.year + 1, sub: 1);
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final DsColors c = context.dsColors;
+    final ReportRange range = ref.watch(reportRangeProvider);
+    final ReportFigures f = ref.watch(reportFiguresProvider);
+    final bool full = ref.watch(reportsFullProvider);
+    final DateTime now = AppClock.now();
+    final ReportRange current = ReportRange(
+        period: range.period,
+        year: now.year,
+        sub: ReportPeriods.defaultSub(range.period, now));
+
+    bool open(ReportRange r) {
+      if (r.year > now.year ||
+          (r.year == current.year && r.sub > current.sub)) {
+        return false; // still to come
+      }
+      if (full) return r.year >= 2000;
+      return r.period == ReportPeriod.monthly &&
+          r.year == now.year &&
+          freeReportMonths(now).contains(r.sub);
+    }
+
+    void go(ReportRange r) {
+      ref.read(selectedReportSubProvider.notifier).state = r.sub;
+      ref.read(selectedYearProvider.notifier).state = r.year;
+    }
+
+    final ReportRange before = range.previous;
+    final ReportRange after = _next(range);
+    final bool canBack = open(before);
+    final bool canForward = open(after);
+    // "December 2026", "Q4 2026", "2026": the period itself, without the
+    // report's length (the chips say that).
+    final String label = range.period == ReportPeriod.yearly
+        ? '${range.year}'
+        : ReportDocument.periodText(f, l, appLangOf(context))
+            .split(' — ')
+            .last
+            .replaceAll(' · ', ' ');
+
+    Widget arrow(IconData icon, bool enabled, VoidCallback onTap,
+            {required bool lockedByPlan}) =>
+        IconButton.filledTonal(
+          onPressed: enabled
+              ? onTap
+              : (lockedByPlan
+                  ? () => PlanLimits.allow(context, Feature.advancedReports)
+                  : null),
+          icon: Icon(icon),
+          style: IconButton.styleFrom(
+            backgroundColor: c.surfaceMuted,
+            foregroundColor: enabled ? c.textPrimary : c.textFaint,
+          ),
+        );
+
+    final bool rtl = Directionality.of(context) == TextDirection.rtl;
+    // Earlier is on the reading-start side in every language.
+    return Row(
+      children: <Widget>[
+        arrow(rtl ? Icons.chevron_right_rounded : Icons.chevron_left_rounded,
+            canBack, () => go(before),
+            lockedByPlan: !full && !canBack),
+        Expanded(
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 180),
+            child: Text(
+              label,
+              key: ValueKey<String>(label),
+              textAlign: TextAlign.center,
+              style: Theme.of(context)
+                  .textTheme
+                  .titleLarge
+                  ?.copyWith(fontWeight: FontWeight.w800),
+            ),
+          ),
+        ),
+        arrow(rtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
+            canForward, () => go(after),
+            lockedByPlan: false),
+      ],
+    );
+  }
+}
+
+/// The period at a glance, above the report: income, expenses, net.
+class _SummaryStrip extends ConsumerWidget {
+  const _SummaryStrip();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
+    final ReportFigures f = ref.watch(reportFiguresProvider);
+    final bool masked = MoneyPrivacy.maybeOf(context)?.masked ?? false;
+
+    Widget cell(String label, Money m, Color color) => Expanded(
+          child: Column(
+            children: <Widget>[
+              Text(label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: t.bodySmall?.copyWith(color: c.textMuted)),
+              const SizedBox(height: 4),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                    ltr(masked ? MoneyPrivacy.mask : MoneyFormatter.format(m)),
+                    style: t.titleMedium?.copyWith(
+                        color: color, fontWeight: FontWeight.w800)),
+              ),
+            ],
+          ),
+        );
+
+    return GlassCard(
+      child: Row(
+        children: <Widget>[
+          cell(l.kpiTotalIncome, f.summary.income, c.income),
+          Container(width: 1, height: 36, color: c.border),
+          cell(l.kpiTotalExpenses, f.summary.expense, c.expense),
+          Container(width: 1, height: 36, color: c.border),
+          cell(l.kpiNetProfit, f.summary.net,
+              f.summary.net.minorUnits < 0 ? c.expense : c.brand),
+        ],
+      ),
+    );
+  }
+}
+
+/// The report itself, page by page, exactly as it will be exported (the
+/// same layout path). Redrawn a moment after the period settles; a tap on a
+/// page opens it full size, with download and share.
+class _ReportPreview extends ConsumerStatefulWidget {
+  const _ReportPreview();
+
+  @override
+  ConsumerState<_ReportPreview> createState() => _ReportPreviewState();
+}
+
+class _ReportPreviewState extends ConsumerState<_ReportPreview> {
+  final List<Uint8List> _pages = <Uint8List>[];
+  Uint8List? _pdf;
+  String? _shown;
+  bool _busy = false;
+  bool _failed = false;
+  int _run = 0;
+  Timer? _settle;
+  StreamSubscription<Uint8List>? _sub;
+
+  @override
+  void dispose() {
+    _settle?.cancel();
+    _sub?.cancel();
+    super.dispose();
+  }
+
+  /// What the preview depends on: the period and its figures, and the
+  /// language the report is set in.
+  String _keyOf(ReportFigures f, Locale locale) =>
+      '${f.range}|${f.summary.income.minorUnits}|${f.summary.expense.minorUnits}'
+      '|${f.summary.count}|$locale';
+
+  void _schedule(ReportFigures f) {
+    _settle?.cancel();
+    // Stepping through periods quickly draws only where it stops.
+    _settle = Timer(const Duration(milliseconds: 350), () => _draw(f));
+  }
+
+  Future<void> _draw(ReportFigures f) async {
+    final int run = ++_run;
+    final AppLang ui = appLangOf(context);
+    // Some scripts can't be set in the PDF: those reports are in English,
+    // as the export makes them.
+    final AppLang lang = ui.pdfInEnglish ? AppLang.en : ui;
+    final AppLocalizations l = lang == ui
+        ? AppLocalizations.of(context)
+        : lookupAppLocalizations(const Locale('en'));
+    setState(() {
+      _busy = true;
+      _failed = false;
+    });
+    try {
+      final Uint8List pdf =
+          await ReportPdfMaker.bytes(figures: f, l: l, lang: lang);
+      if (!mounted || run != _run) return;
+      final List<Uint8List> pages = <Uint8List>[];
+      await _sub?.cancel();
+      final Completer<void> done = Completer<void>();
+      _sub = pdfPagesPng(pdf, scale: 1.6).listen(
+        (Uint8List png) => pages.add(png),
+        onError: (Object _) {
+          if (!done.isCompleted) done.completeError('render');
+        },
+        onDone: () {
+          if (!done.isCompleted) done.complete();
+        },
+        cancelOnError: true,
+      );
+      await done.future.timeout(const Duration(seconds: 25));
+      if (!mounted || run != _run) return;
+      setState(() {
+        _pdf = pdf;
+        _pages
+          ..clear()
+          ..addAll(pages);
+        _busy = false;
+        _failed = pages.isEmpty;
+      });
+    } catch (_) {
+      if (!mounted || run != _run) return;
+      setState(() {
+        _busy = false;
+        _failed = true;
+      });
+    }
+  }
+
+  void _open() {
+    final Uint8List? pdf = _pdf;
+    if (pdf == null) return;
+    final int year = ref.read(reportFiguresProvider).range.year;
+    ReportPdfPreviewPage.open(context,
+        bytes: pdf, fileName: 'DGOTIX-Analytics-$year.pdf');
+  }
 
   @override
   Widget build(BuildContext context) {
-    if (!locked) return child;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
+    final AppLocalizations l = AppLocalizations.of(context);
+    final DsColors c = context.dsColors;
+    final ReportFigures f = ref.watch(reportFiguresProvider);
+    final String key = _keyOf(f, Localizations.localeOf(context));
+    if (key != _shown) {
+      _shown = key;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _schedule(f);
+      });
+    }
+
+    final Widget body;
+    if (_pages.isEmpty) {
+      body = SizedBox(
+        height: 360,
+        child: Center(
+          child: _failed
+              ? Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Icon(Icons.picture_as_pdf_outlined,
+                        size: 48, color: c.textFaint),
+                    const SizedBox(height: DsSpacing.sm),
+                    Text(l.reportPreviewTitle,
+                        style: Theme.of(context)
+                            .textTheme
+                            .bodySmall
+                            ?.copyWith(color: c.textMuted)),
+                  ],
+                )
+              : const CircularProgressIndicator(),
+        ),
+      );
+    } else {
+      body = Column(
+        children: <Widget>[
+          for (int i = 0; i < _pages.length; i++) ...<Widget>[
+            if (i > 0) const SizedBox(height: DsSpacing.md),
+            // A sheet of paper: white, a soft shadow, A4 proportions.
+            GestureDetector(
+              onTap: _open,
+              child: Container(
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(6),
+                  boxShadow: <BoxShadow>[
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.18),
+                      blurRadius: 14,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: Image.memory(_pages[i],
+                    fit: BoxFit.fitWidth, gaplessPlayback: true),
+              ),
+            ),
+          ],
+        ],
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        Opacity(opacity: 0.55, child: child),
-        const SizedBox(width: 6),
-        Icon(Icons.lock_outline_rounded,
-            size: 14, color: context.dsColors.textMuted),
+        Row(
+          children: <Widget>[
+            Icon(Icons.description_outlined, size: 18, color: c.textMuted),
+            const SizedBox(width: DsSpacing.xs),
+            Expanded(
+              child: Text(l.reportPreviewTitle,
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleSmall
+                      ?.copyWith(fontWeight: FontWeight.w700)),
+            ),
+            if (_busy && _pages.isNotEmpty) ...<Widget>[
+              const SizedBox(width: DsSpacing.sm),
+              const SizedBox(
+                  width: 14,
+                  height: 14,
+                  child: CircularProgressIndicator(strokeWidth: 2)),
+            ],
+          ],
+        ),
+        const SizedBox(height: DsSpacing.sm),
+        // While a new period is drawn, the old pages fade a little.
+        AnimatedOpacity(
+          duration: const Duration(milliseconds: 200),
+          opacity: _busy && _pages.isNotEmpty ? 0.45 : 1,
+          child: body,
+        ),
       ],
     );
   }

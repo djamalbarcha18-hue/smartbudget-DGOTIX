@@ -2513,5 +2513,7 @@
   "perfNoData": "Noch keine Einträge in diesem Zeitraum.",
   "perfUnconverted": "{count} Einträge in anderen Währungen haben keinen Wechselkurs und werden nicht gezählt.",
   "chartToDate": "bis heute",
-  "perfPrevious": "Vorzeitraum"
+  "perfPrevious": "Vorzeitraum",
+  "reportColVsYearAgo": "vs. {period}",
+  "reportLargestTitle": "Größte Ausgaben"
 }

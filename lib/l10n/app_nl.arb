@@ -2513,5 +2513,7 @@
   "perfNoData": "Nog geen boekingen in deze periode.",
   "perfUnconverted": "{count} boekingen in andere valuta hebben geen wisselkoers en tellen niet mee.",
   "chartToDate": "tot nu toe",
-  "perfPrevious": "Vorige periode"
+  "perfPrevious": "Vorige periode",
+  "reportColVsYearAgo": "vs. {period}",
+  "reportLargestTitle": "Grootste uitgaven"
 }

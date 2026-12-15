@@ -2513,5 +2513,7 @@
   "perfNoData": "Bado hakuna maingizo katika kipindi hiki.",
   "perfUnconverted": "Maingizo {count} kwa sarafu nyingine hayana kiwango cha kubadilisha, hayajahesabiwa.",
   "chartToDate": "hadi leo",
-  "perfPrevious": "Kipindi kilichopita"
+  "perfPrevious": "Kipindi kilichopita",
+  "reportColVsYearAgo": "dhidi ya {period}",
+  "reportLargestTitle": "Matumizi makubwa zaidi"
 }

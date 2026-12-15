@@ -37,11 +37,12 @@ class ReportResult {
   final List<CategoryTotal> expenseCategories;
 }
 
+/// The reports page opens on this month: the report most people want.
 final selectedReportPeriodProvider =
-    StateProvider<ReportPeriod>((ref) => ReportPeriod.yearly);
+    StateProvider<ReportPeriod>((ref) => ReportPeriod.monthly);
 
 final selectedReportSubProvider = StateProvider<int>(
-    (ref) => ReportPeriods.defaultSub(ReportPeriod.yearly, AppClock.now()));
+    (ref) => ReportPeriods.defaultSub(ReportPeriod.monthly, AppClock.now()));
 
 /// Whether every report period (and the PDF export) is open on this plan.
 final reportsFullProvider = Provider<bool>(

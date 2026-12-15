@@ -2513,5 +2513,7 @@
   "perfNoData": "この期間の記録はまだありません。",
   "perfUnconverted": "為替レートのない他通貨の記録{count}件は集計に含まれていません。",
   "chartToDate": "本日まで",
-  "perfPrevious": "前の期間"
+  "perfPrevious": "前の期間",
+  "reportColVsYearAgo": "{period}比",
+  "reportLargestTitle": "大きな支出"
 }

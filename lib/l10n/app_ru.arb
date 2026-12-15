@@ -2513,5 +2513,7 @@
   "perfNoData": "В этом периоде пока нет записей.",
   "perfUnconverted": "Записи в других валютах без курса ({count}) не учитываются.",
   "chartToDate": "на сегодня",
-  "perfPrevious": "Прошлый период"
+  "perfPrevious": "Прошлый период",
+  "reportColVsYearAgo": "к {period}",
+  "reportLargestTitle": "Крупнейшие расходы"
 }

@@ -2513,5 +2513,7 @@
   "perfNoData": "Ancora nessun movimento in questo periodo.",
   "perfUnconverted": "{count} movimenti in altre valute non hanno un tasso di cambio e non sono conteggiati.",
   "chartToDate": "a oggi",
-  "perfPrevious": "Periodo precedente"
+  "perfPrevious": "Periodo precedente",
+  "reportColVsYearAgo": "vs {period}",
+  "reportLargestTitle": "Spese più alte"
 }

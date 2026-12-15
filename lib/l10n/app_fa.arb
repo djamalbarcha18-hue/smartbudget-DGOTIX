@@ -2513,5 +2513,7 @@
   "perfNoData": "هنوز تراکنشی در این دوره نیست.",
   "perfUnconverted": "{count} تراکنش با ارزهای دیگر نرخ تبدیل ندارند و محاسبه نمی‌شوند.",
   "chartToDate": "تا امروز",
-  "perfPrevious": "دوره قبل"
+  "perfPrevious": "دوره قبل",
+  "reportColVsYearAgo": "در برابر {period}",
+  "reportLargestTitle": "بیشترین هزینه‌ها"
 }

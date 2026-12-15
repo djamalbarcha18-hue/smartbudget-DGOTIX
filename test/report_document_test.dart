@@ -717,4 +717,33 @@ void main() {
     expect(d.hasTrend, isFalse, reason: 'no bars worth drawing');
     expect(d.emptyLabel, isNotEmpty);
   });
+
+  group('a stronger report', () {
+    test('the same period a year earlier gets its own column', () {
+      final ReportPdfData d = _doc(AppLang.en,
+          figures: _figures(transactions: <Transaction>[
+            ..._txns,
+            _t(2025, 1, 50000, TransactionType.income, 'راتب أساسي'),
+            _t(2025, 1, 40000, TransactionType.expense, 'الطعام'),
+          ]));
+      expect(d.comparisonHeaders.length, 4);
+      expect(d.comparisonHeaders.last, contains('January 2025'));
+      // Income 85,000 against 50,000 a year before: +70.0%.
+      expect(d.comparison.first.yearAgo, '+70.0%');
+      expect(d.comparison.first.yearAgoUp, isTrue);
+    });
+
+    test('no year-ago column without a year-ago period', () {
+      expect(_doc(AppLang.en).comparisonHeaders.length, 3);
+      expect(_doc(AppLang.en).comparison.first.yearAgo, isNull);
+    });
+
+    test('the largest expenses, largest first', () {
+      final ReportPdfData d = _doc(AppLang.en);
+      expect(d.hasLargest, isTrue);
+      expect(d.largest.length, 3);
+      expect(d.largest.first.value, contains('25,000'));
+      expect(d.largest.first.label, contains('12 Jan'));
+    });
+  });
 }

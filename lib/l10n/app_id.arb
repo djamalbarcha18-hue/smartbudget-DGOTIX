@@ -2513,5 +2513,7 @@
   "perfNoData": "Belum ada catatan pada periode ini.",
   "perfUnconverted": "{count} catatan dalam mata uang lain tidak punya kurs dan tidak dihitung.",
   "chartToDate": "sampai hari ini",
-  "perfPrevious": "Periode sebelumnya"
+  "perfPrevious": "Periode sebelumnya",
+  "reportColVsYearAgo": "vs. {period}",
+  "reportLargestTitle": "Pengeluaran terbesar"
 }
