@@ -60,11 +60,27 @@ import 'package:smartbudget/features/dashboard/application/focus_hidden.dart';
 /// Live dashboard: KPIs and breakdowns computed from the user's transactions
 /// via [FinanceCalculator] (the SmartBudget rules). With no data, tiles show a
 /// neutral empty state ("—") — never a fabricated number.
-class DashboardPage extends ConsumerWidget {
+class DashboardPage extends ConsumerStatefulWidget {
   const DashboardPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<DashboardPage> createState() => _DashboardPageState();
+}
+
+class _DashboardPageState extends ConsumerState<DashboardPage> {
+  /// Home and Performance side by side: a swipe moves between them (the
+  /// direction follows the language), a tap on a tab slides there.
+  late final PageController _pages =
+      PageController(initialPage: ref.read(dashboardTabProvider));
+
+  @override
+  void dispose() {
+    _pages.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context);
     final DsColors c = context.dsColors;
     // A real name only (typed at sign-up or from Google): never the part of
@@ -92,17 +108,63 @@ class DashboardPage extends ConsumerWidget {
         nothingYet ? l.welcomeFirst : greetingFor(l, AppClock.now());
 
     const double gap = DsSpacing.gridGap;
-    final Widget page = SingleChildScrollView(
-      // Room under the last card for the floating add button.
-      padding: const EdgeInsets.fromLTRB(DsSpacing.pageGutter,
-          DsSpacing.pageGutter, DsSpacing.pageGutter, 96),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          // The greeting only before anything is recorded: afterwards the
-          // top bar already has the logo and the month, and the home card
-          // says the rest.
-          if (waiting || nothingYet) ...<Widget>[
+    const EdgeInsets pad = EdgeInsets.fromLTRB(DsSpacing.pageGutter,
+        DsSpacing.pageGutter, DsSpacing.pageGutter, 96);
+
+    // Home: everything under the tabs (or the whole page before anything
+    // is recorded).
+    final List<Widget> home = <Widget>[
+      const WelcomeCard(),
+      if (ref.watch(optionalFeaturesProvider).contains(OptionalFeature.giving))
+        const SadaqahHomeCard(),
+      const BackupReminderCard(),
+      const InstallBanner(),
+      if (waiting) ...<Widget>[
+        const PageSkeleton(child: _LoadingPanels()),
+      ] else if (!nothingYet) ...<Widget>[
+        // Last month's story, the first week of the month.
+        const MonthStoryHomeCard(),
+        // ① The home card: what can be spent today, the pace of the
+        //    month, and income, expenses and the difference.
+        SmartGuideTarget(
+          anchor: GuideAnchor.dashboardKpis,
+          child: HomeMonthCard(scope: scope, summary: summary),
+        ),
+        const SizedBox(height: gap),
+        // A subscription charge waiting for "was it charged?" (only then).
+        const SubscriptionDueBanner(),
+        // ② Smart Focus: the one financial event that matters now, from
+        //    the same alerts as the bell; nothing at all when there is
+        //    none.
+        const _SmartFocus(),
+        // ③ Health, goals and what is due soon, in quiet rows.
+        const HomeStatusList(),
+        const SizedBox(height: gap),
+        // SmartTrip (hidden until it launches): the trip closest in time.
+        if (AppEnv.smartTrip) ...const <Widget>[
+          TripHomeCard(),
+          SizedBox(height: gap),
+        ],
+        // ④ The last few entries, and the way to all of them.
+        const _RecentTransactionsCard(),
+        const SizedBox(height: gap),
+        // ⑤ The features used most, one tap away (everything else is in
+        //    the menu).
+        const _Shortcuts(),
+      ],
+    ];
+
+    final Widget page;
+    if (waiting || nothingYet) {
+      // The greeting only before anything is recorded: afterwards the top
+      // bar already has the logo and the month, and the home card says the
+      // rest.
+      page = SingleChildScrollView(
+        // Room under the last card for the floating add button.
+        padding: pad,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
             SmartGuideTarget(
               anchor: GuideAnchor.dashboardHeader,
               child: _Header(
@@ -112,61 +174,51 @@ class DashboardPage extends ConsumerWidget {
                   quiet: nothingYet),
             ),
             const SizedBox(height: DsSpacing.lg),
+            ...home,
           ],
-          // Home and Performance, once there is something to show.
-          if (!waiting && !nothingYet) ...<Widget>[
-            const SmartGuideTarget(
-                anchor: GuideAnchor.dashboardHeader, child: _Tabs()),
-            const SizedBox(height: DsSpacing.md),
-          ],
-          if (!waiting && !nothingYet && ref.watch(dashboardTabProvider) == 1)
-            const PerformanceTab()
-          else ...<Widget>[
-          const WelcomeCard(),
-          if (ref
-              .watch(optionalFeaturesProvider)
-              .contains(OptionalFeature.giving))
-            const SadaqahHomeCard(),
-          const BackupReminderCard(),
-          const InstallBanner(),
-
-          if (waiting) ...<Widget>[
-            const PageSkeleton(child: _LoadingPanels()),
-          ] else if (!nothingYet) ...<Widget>[
-            // Last month's story, the first week of the month.
-            const MonthStoryHomeCard(),
-            // ① The home card: what can be spent today, the pace of the
-            //    month, and income, expenses and the difference.
-            SmartGuideTarget(
-              anchor: GuideAnchor.dashboardKpis,
-              child: HomeMonthCard(scope: scope, summary: summary),
+        ),
+      );
+    } else {
+      // Home and Performance: the tabs stay at the top, the two pages slide
+      // under them with the finger. Each page keeps its own scroll place,
+      // and Performance is only built the first time it is opened.
+      page = Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(DsSpacing.pageGutter,
+                DsSpacing.pageGutter, DsSpacing.pageGutter, 0),
+            child: SmartGuideTarget(
+                anchor: GuideAnchor.dashboardHeader,
+                child: _Tabs(pages: _pages)),
+          ),
+          Expanded(
+            child: PageView(
+              controller: _pages,
+              onPageChanged: (int i) =>
+                  ref.read(dashboardTabProvider.notifier).state = i,
+              children: <Widget>[
+                _KeepAlive(
+                  child: SingleChildScrollView(
+                    padding: pad.copyWith(top: DsSpacing.md),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: home,
+                    ),
+                  ),
+                ),
+                _KeepAlive(
+                  child: SingleChildScrollView(
+                    padding: pad.copyWith(top: DsSpacing.md),
+                    child: const PerformanceTab(),
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: gap),
-            // A subscription charge waiting for "was it charged?" (only then).
-            const SubscriptionDueBanner(),
-            // ② Smart Focus: the one financial event that matters now, from
-            //    the same alerts as the bell; nothing at all when there is
-            //    none.
-            const _SmartFocus(),
-            // ③ Health, goals and what is due soon, in quiet rows.
-            const HomeStatusList(),
-            const SizedBox(height: gap),
-            // SmartTrip (hidden until it launches): the trip closest in time.
-            if (AppEnv.smartTrip) ...const <Widget>[
-              TripHomeCard(),
-              SizedBox(height: gap),
-            ],
-            // ④ The last few entries, and the way to all of them.
-            const _RecentTransactionsCard(),
-            const SizedBox(height: gap),
-            // ⑤ The features used most, one tap away (everything else is in
-            //    the menu).
-            const _Shortcuts(),
-          ],
-          ],
+          ),
         ],
-      ),
-    );
+      );
+    }
     return Stack(
       children: <Widget>[
         Positioned.fill(child: page),
@@ -1014,48 +1066,105 @@ class _RecentRow extends StatelessWidget {
 /// Which dashboard tab is open: 0 Home, 1 Performance (per session).
 final dashboardTabProvider = StateProvider<int>((ref) => 0);
 
-/// Home | Performance, underlined like the tabs people know.
+/// Home | Performance, underlined like the tabs people know. The line
+/// slides with the finger while the pages are swiped.
 class _Tabs extends ConsumerWidget {
-  const _Tabs();
+  const _Tabs({required this.pages});
+
+  final PageController pages;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l = AppLocalizations.of(context);
     final DsColors c = context.dsColors;
     final int tab = ref.watch(dashboardTabProvider);
+
+    void go(int i) {
+      ref.read(dashboardTabProvider.notifier).state = i;
+      if (pages.hasClients) {
+        pages.animateToPage(i,
+            duration: const Duration(milliseconds: 280),
+            curve: Curves.easeOutCubic);
+      }
+    }
+
     Widget item(int i, String label) => Expanded(
           child: InkWell(
-            onTap: () => ref.read(dashboardTabProvider.notifier).state = i,
-            child: Column(
-              children: <Widget>[
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: DsSpacing.sm),
-                  child: Text(label,
-                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: tab == i ? c.brand : c.textMuted)),
-                ),
-                AnimatedContainer(
+            onTap: () => go(i),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: DsSpacing.sm),
+              child: Center(
+                child: AnimatedDefaultTextStyle(
                   duration: const Duration(milliseconds: 180),
-                  height: 3,
-                  decoration: BoxDecoration(
-                    color: tab == i ? c.brand : Colors.transparent,
-                    borderRadius: DsRadius.brPill,
-                  ),
+                  style: (Theme.of(context).textTheme.titleSmall ??
+                          const TextStyle())
+                      .copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: tab == i ? c.brand : c.textMuted),
+                  child: Text(label),
                 ),
-              ],
+              ),
             ),
           ),
         );
+
     return DecoratedBox(
       decoration: BoxDecoration(
           border: Border(bottom: BorderSide(color: c.border))),
-      child: Row(
+      child: Column(
         children: <Widget>[
-          item(0, l.navDashboard),
-          item(1, l.dashTabPerformance),
+          Row(
+            children: <Widget>[
+              item(0, l.navDashboard),
+              item(1, l.dashTabPerformance),
+            ],
+          ),
+          // The line, where the pages are (between the two while swiping).
+          AnimatedBuilder(
+            animation: pages,
+            builder: (BuildContext context, _) {
+              final double at = pages.hasClients &&
+                      pages.position.hasContentDimensions
+                  ? (pages.page ?? tab.toDouble()).clamp(0.0, 1.0)
+                  : tab.toDouble();
+              return Align(
+                alignment: AlignmentDirectional(at * 2 - 1, 0),
+                child: FractionallySizedBox(
+                  widthFactor: 0.5,
+                  child: Container(
+                    height: 3,
+                    decoration: BoxDecoration(
+                      color: c.brand,
+                      borderRadius: DsRadius.brPill,
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
         ],
       ),
     );
+  }
+}
+
+/// Keeps a swiped-away page (and its scroll place) alive.
+class _KeepAlive extends StatefulWidget {
+  const _KeepAlive({required this.child});
+  final Widget child;
+
+  @override
+  State<_KeepAlive> createState() => _KeepAliveState();
+}
+
+class _KeepAliveState extends State<_KeepAlive>
+    with AutomaticKeepAliveClientMixin<_KeepAlive> {
+  @override
+  bool get wantKeepAlive => true;
+
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
+    return widget.child;
   }
 }
