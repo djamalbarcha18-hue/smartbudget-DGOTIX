@@ -466,7 +466,8 @@ abstract final class ReportPdfBuilder {
             pw.SizedBox(height: 13),
           ],
           if (data.hasTop) ...<pw.Widget>[
-            _top(data),
+            // Kept on one page: the ranking split in two reads as two lists.
+            pw.Inseparable(child: _top(data)),
             pw.SizedBox(height: 14),
           ],
           if (data.hasLargest) ...<pw.Widget>[

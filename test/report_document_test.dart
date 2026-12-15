@@ -371,7 +371,7 @@ void main() {
       );
       expect(d.panels.length, 2);
       expect(d.panels[0].title, 'Debts & Loans');
-      expect(d.panels[1].rows.first.value, '72');
+      expect(d.panels[1].rows.first.value, '72/100');
       expect(d.panels[1].meter, closeTo(0.724, 1e-9));
     });
 
@@ -757,6 +757,25 @@ void main() {
           figures: _figures(period: ReportPeriod.halfYearly));
       expect(d.incomeNote, contains('2 sources'));
       expect(d.incomeNote, contains('82%'));
+    });
+
+    test('a change from nothing is a dash, a huge one a multiple', () {
+      final ReportPdfData d = _doc(AppLang.en,
+          figures: _figures(transactions: <Transaction>[
+            _t(2025, 12, 5000, TransactionType.income, 'راتب أساسي'),
+            _t(2026, 1, 70000, TransactionType.income, 'راتب أساسي'),
+            _t(2026, 1, 20000, TransactionType.expense, 'الطعام'),
+          ]));
+      // Income 70,000 against 5,000: fourteen times.
+      expect(d.comparison[0].change, '×14.0');
+      // No spending in December: nothing to measure the change against.
+      expect(d.comparison[1].change, '—');
+    });
+
+    test('an empty month reads as a dash', () {
+      final ReportPdfData d = _doc(AppLang.en,
+          figures: _figures(period: ReportPeriod.quarterly));
+      expect(d.months[1].income, '—');
     });
 
     test('the largest expenses, largest first', () {

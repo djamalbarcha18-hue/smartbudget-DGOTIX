@@ -359,11 +359,13 @@ abstract final class ReportDocument {
     final List<ReportMonthRow> out = <ReportMonthRow>[];
     for (final MonthPoint m in months) {
       soFar += m.net.minorUnits;
+      // A month with nothing recorded says so, not "0.00" three times over.
+      final bool empty = m.income.minorUnits == 0 && m.expense.minorUnits == 0;
       out.add(ReportMonthRow(
         names[m.monthIndex],
-        money(m.income),
-        money(m.expense),
-        money(m.net),
+        empty ? '—' : money(m.income),
+        empty ? '—' : money(m.expense),
+        empty ? '—' : money(m.net),
         savedSoFar:
             running ? money(Money(soFar, m.net.currencyCode)) : null,
         deficit: m.net.minorUnits < 0,
@@ -451,7 +453,12 @@ abstract final class ReportDocument {
 
     String pct(PeriodChange c) {
       final double? r = c.ratio;
-      if (r == null) return money(c.delta);
+      // Nothing the period before: a change from nothing is not a rate (a
+      // first month of income is not "+2,658,744.30"); a dash says it.
+      if (r == null) return '—';
+      // Beyond ten times, a percentage stops reading ("+1291.2%"): the
+      // multiple says the same plainly ("×13.9").
+      if (r >= 9) return '×${(r + 1).toStringAsFixed(1)}';
       if (_roundsToZero(r * 100)) return '0.0%';
       final String sign = r >= 0 ? '+' : '';
       return '$sign${(r * 100).toStringAsFixed(1)}%';
@@ -583,7 +590,7 @@ abstract final class ReportDocument {
       out.add(ReportPanel(
         title: l.sectionFinancialHealth,
         rows: <ReportRow>[
-          ReportRow(l.healthScore, score.toStringAsFixed(0)),
+          ReportRow(l.healthScore, '${score.toStringAsFixed(0)}/100'),
         ],
         meter: (score / 100).clamp(0.0, 1.0),
       ));
