@@ -2507,5 +2507,10 @@
   "perfNoteSaved": "Anda menyimpan {percent} daripada pendapatan anda.",
   "perfNoteTopShare": "{category} mengambil {percent} daripada perbelanjaan anda.",
   "perfNoteNoSpendDays": "Hari tanpa perbelanjaan: {count}.",
-  "perfNoteBiggestDay": "Hari perbelanjaan terbesar anda: {date} ({amount})."
+  "perfNoteBiggestDay": "Hari perbelanjaan terbesar anda: {date} ({amount}).",
+  "perfPeriodWeek": "Minggu ini",
+  "perfNoPrevious": "Tiada tempoh sebelumnya untuk dibandingkan",
+  "perfNoData": "Belum ada catatan dalam tempoh ini.",
+  "perfUnconverted": "{count} catatan dalam mata wang lain tiada kadar tukaran dan tidak dikira.",
+  "chartToDate": "setakat hari ini"
 }

@@ -2507,5 +2507,10 @@
   "perfNoteSaved": "Jy het {percent} van jou inkomste behou.",
   "perfNoteTopShare": "{category} was {percent} van jou uitgawes.",
   "perfNoteNoSpendDays": "Dae sonder uitgawes: {count}.",
-  "perfNoteBiggestDay": "Jou grootste bestedingsdag: {date} ({amount})."
+  "perfNoteBiggestDay": "Jou grootste bestedingsdag: {date} ({amount}).",
+  "perfPeriodWeek": "Hierdie week",
+  "perfNoPrevious": "Geen vorige tydperk om mee te vergelyk nie",
+  "perfNoData": "Nog geen inskrywings in hierdie tydperk nie.",
+  "perfUnconverted": "{count} inskrywings in ander geldeenhede het geen wisselkoers nie en word nie getel nie.",
+  "chartToDate": "tot op datum"
 }

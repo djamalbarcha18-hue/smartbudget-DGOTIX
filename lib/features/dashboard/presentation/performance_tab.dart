@@ -15,6 +15,7 @@ import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/design_system/components/ds_section_header.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
 import 'package:smartbudget/design_system/components/money_privacy.dart';
+import 'package:smartbudget/design_system/components/monthly_bars_chart.dart' show chartAxisLabel, chartNiceStep;
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
@@ -25,6 +26,7 @@ import 'package:smartbudget/features/dashboard/presentation/dashboard_page.dart'
 import 'package:smartbudget/features/dashboard/presentation/income_expense_card.dart';
 import 'package:smartbudget/features/dashboard/presentation/perf_notes.dart';
 import 'package:smartbudget/features/month_story/presentation/month_story_page.dart';
+import 'package:smartbudget/features/offers/application/offers_controller.dart';
 import 'package:smartbudget/features/reports/application/reports_controller.dart';
 import 'package:smartbudget/features/reports/domain/report_period.dart';
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
@@ -36,7 +38,28 @@ import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
 /// The period the Performance tab looks at. Its own choice, apart from the
 /// month picked in the top bar: "this month" or a rolling window to today.
-enum PerfPeriod { month, days30, months3, months6, months12, custom }
+enum PerfPeriod { week, month, days30, months3, months6, months12, custom }
+
+/// The day the user's week starts ([DateTime.weekday]: 1 Monday … 7
+/// Sunday), as people count it where they live (from their main currency's
+/// country): Sunday across most of the Arab world (Fri–Sat weekend), the
+/// Americas and East Asia; Saturday in Iran and Afghanistan; Monday
+/// elsewhere (Europe, the Maghreb but Algeria, Türkiye, the UAE).
+final weekStartProvider = Provider<int>((ref) =>
+    weekStartFor(ref.watch(homeCountryProvider)));
+
+int weekStartFor(String? country) {
+  const Set<String> sunday = <String>{
+    'DZ', 'SA', 'QA', 'KW', 'BH', 'OM', 'JO', 'IQ', 'YE', 'EG', 'LY', 'SD',
+    'SY', 'IL', 'US', 'CA', 'MX', 'BR', 'JP', 'KR', 'PH', 'IN', 'HK', 'TW',
+    'ZA',
+  };
+  const Set<String> saturday = <String>{'IR', 'AF'};
+  if (country == null) return DateTime.monday;
+  if (sunday.contains(country)) return DateTime.sunday;
+  if (saturday.contains(country)) return DateTime.saturday;
+  return DateTime.monday;
+}
 
 /// The figure the curve follows.
 enum PerfMetric { expense, income, net }
@@ -70,9 +93,10 @@ class PerfWindow {
   /// Days in "this month" are summed up (a curve that climbs), so the pace
   /// to the month's end can be read off it; the other periods show each
   /// bucket's own amount.
-  bool get cumulative => period == PerfPeriod.month;
+  bool get cumulative => period == PerfPeriod.month || period == PerfPeriod.week;
 
-  static PerfWindow of(PerfPeriod p, DateTime now, {DateTimeRange? range}) {
+  static PerfWindow of(PerfPeriod p, DateTime now,
+      {DateTimeRange? range, int weekStart = DateTime.monday}) {
     final DateTime today = DateTime(now.year, now.month, now.day);
     if (p == PerfPeriod.custom && range != null) {
       final DateTime s =
@@ -102,6 +126,18 @@ class PerfWindow {
       return PerfWindow._(p, s, e, months, ps, s, monthly: true);
     }
     switch (p) {
+      case PerfPeriod.week:
+        // This week, from the day the user's week starts; compared with the
+        // same days of the week before, up to today's.
+        final DateTime s = DateTime(today.year, today.month,
+            today.day - (today.weekday - weekStart + 7) % 7);
+        return PerfWindow._(
+            p,
+            s,
+            DateTime(s.year, s.month, s.day + 7),
+            <DateTime>[for (int i = 0; i < 7; i++) DateTime(s.year, s.month, s.day + i)],
+            DateTime(s.year, s.month, s.day - 7),
+            DateTime(today.year, today.month, today.day - 6));
       case PerfPeriod.custom:
       case PerfPeriod.month:
       // (custom without dates: this month)
@@ -181,6 +217,7 @@ class PerfData {
     required this.expenseByCategory,
     required this.incomeByCategory,
     this.previousExpenseByCategory = const <CategoryTotal>[],
+    this.unconverted = 0,
     required this.currency,
     required this.todayIndex,
   });
@@ -195,6 +232,10 @@ class PerfData {
 
   /// The period before's spending by category (for the notes).
   final List<CategoryTotal> previousExpenseByCategory;
+
+  /// Entries of the period in another currency with no rate to the main
+  /// one: left out of every figure, and said so under the curve.
+  final int unconverted;
   final String currency;
 
   /// The bucket holding today (the curve stops there).
@@ -217,8 +258,10 @@ class PerfData {
 
   static PerfData build(
       List<Transaction> all, PerfPeriod p, String currency, DateTime now,
-      {DateTimeRange? range}) {
-    final PerfWindow w = PerfWindow.of(p, now, range: range);
+      {DateTimeRange? range, int weekStart = DateTime.monday}) {
+    final PerfWindow w =
+        PerfWindow.of(p, now, range: range, weekStart: weekStart);
+    int unconverted = 0;
     final DateTime tomorrow = DateTime(now.year, now.month, now.day + 1);
     final List<Transaction> inWindow = <Transaction>[];
     final List<Transaction> inPrev = <Transaction>[];
@@ -229,7 +272,10 @@ class PerfData {
       if (w.contains(d) && d.isBefore(tomorrow)) {
         inWindow.add(t);
         final Transaction? b = t.inCurrency(currency);
-        if (b == null) continue;
+        if (b == null) {
+          unconverted++;
+          continue;
+        }
         final int i = w.bucketOf(d);
         if (b.isIncome) {
           inc[i] += b.amount.minorUnits;
@@ -253,6 +299,7 @@ class PerfData {
           inWindow, TransactionType.income, currency),
       previousExpenseByCategory: FinanceCalculator.categoryTotals(
           inPrev, TransactionType.expense, currency),
+      unconverted: unconverted,
       currency: currency,
       // The curve stops at today (or at the end of a past period).
       todayIndex: w.bucketOf(
@@ -268,6 +315,7 @@ final perfDataProvider = Provider<PerfData>((ref) {
     ref.watch(baseCurrencyProvider),
     AppClock.now(),
     range: ref.watch(perfRangeProvider),
+    weekStart: ref.watch(weekStartProvider),
   );
 });
 
@@ -409,6 +457,7 @@ class _PeriodPicker extends ConsumerWidget {
     final DateTimeRange? range = ref.watch(perfRangeProvider);
     final Locale locale = Localizations.localeOf(context);
     String label(PerfPeriod x) => switch (x) {
+          PerfPeriod.week => l.perfPeriodWeek,
           PerfPeriod.month => l.perfPeriodMonth,
           PerfPeriod.days30 => l.perfPeriod30,
           PerfPeriod.months3 => l.perfPeriod3m,
@@ -527,7 +576,7 @@ class _MetricCards extends ConsumerWidget {
                 const SizedBox(height: 2),
                 Text(
                     change == null
-                        ? '—'
+                        ? l.perfNoPrevious
                         : '${ltr(change)} ${l.perfVsPrevious}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -642,16 +691,41 @@ class _ChartCard extends StatelessWidget {
   }
 }
 
-/// The chosen figure over the period as a line (tap to open it larger). For
-/// "this month" the curve climbs day by day, and on PRO a dashed line carries
-/// the expenses' pace on to the month's end.
-class _TrendChart extends ConsumerWidget {
+/// The chosen figure over the period as a line. For "this week" and "this
+/// month" the curve climbs day by day (on PRO a dashed line carries the
+/// month's expenses on to its end at today's pace); the other periods show
+/// each day's, week's or month's own amount, the last one marked "to date"
+/// while it runs. A round value axis, a zero line (a net under it in red),
+/// and a finger on the curve shows the exact figure of that point.
+class _TrendChart extends ConsumerStatefulWidget {
   const _TrendChart({required this.data, required this.height});
   final PerfData data;
   final double height;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_TrendChart> createState() => _TrendChartState();
+}
+
+class _TrendChartState extends ConsumerState<_TrendChart> {
+  /// The point under the finger (null: none shown).
+  int? _at;
+
+  /// Room for the value-axis labels.
+  static const double _axisW = 44;
+
+  @override
+  void didUpdateWidget(_TrendChart old) {
+    super.didUpdateWidget(old);
+    // Another period: the point touched may not exist any more.
+    if (old.data.window.period != widget.data.window.period ||
+        old.data.window.start != widget.data.window.start) {
+      _at = null;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final PerfData data = widget.data;
     final AppLocalizations l = AppLocalizations.of(context);
     final DsColors c = context.dsColors;
     final TextTheme t = Theme.of(context).textTheme;
@@ -659,10 +733,13 @@ class _TrendChart extends ConsumerWidget {
     final List<int> s = data.series(m);
     final PerfWindow w = data.window;
     final int buckets = w.bucketStarts.length;
+    final bool masked = MoneyPrivacy.maybeOf(context)?.masked ?? false;
+    final AppLang lang = appLangOf(context);
+    final Locale locale = Localizations.localeOf(context);
 
     // The month's end at today's pace (expenses, this month, PRO).
     int? forecast;
-    if (w.cumulative &&
+    if (w.period == PerfPeriod.month &&
         m == PerfMetric.expense &&
         s.isNotEmpty &&
         s.last > 0 &&
@@ -670,45 +747,158 @@ class _TrendChart extends ConsumerWidget {
       forecast = (s.last * buckets / (data.todayIndex + 1)).round();
     }
 
-    final Locale locale = Localizations.localeOf(context);
+    // The last point drawn is a bucket still running (a week or a month,
+    // not a day): its figure is not final.
+    final DateTime now = AppClock.now();
+    final DateTime today = DateTime(now.year, now.month, now.day);
+    final int lastI = s.length - 1;
+    final DateTime lastEnd = lastI + 1 < buckets
+        ? w.bucketStarts[lastI + 1]
+        : w.end;
+    final bool partial = !w.cumulative &&
+        lastI >= 0 &&
+        lastEnd.difference(w.bucketStarts[lastI]).inDays > 1 &&
+        today.isBefore(lastEnd.subtract(const Duration(days: 1)));
+
     String axis(DateTime d) => w.monthly
-        ? MonthNames.short(lang: appLangOf(context))[d.month - 1]
+        ? MonthNames.short(lang: lang)[d.month - 1]
         : shortDayText(locale, d);
-    final DateTime last = w.period == PerfPeriod.month ||
+    String pointLabel(int i) {
+      final DateTime d = w.bucketStarts[i];
+      final String base = w.monthly
+          ? '${MonthNames.full(lang: lang)[d.month - 1]} ${d.year}'
+          : shortDayText(locale, d);
+      return i == lastI && partial ? '$base · ${l.chartToDate}' : base;
+    }
+
+    final DateTime last = w.cumulative ||
             (w.period == PerfPeriod.custom && !w.monthly)
         ? DateTime(w.end.year, w.end.month, w.end.day - 1)
         : w.bucketStarts.last;
+    final Color line = m == PerfMetric.income ? c.income : c.brand;
+    final bool empty = s.every((int v) => v == 0) && forecast == null;
+
+    Widget chart() => LayoutBuilder(
+          builder: (BuildContext context, BoxConstraints box) {
+            final Size size = Size(box.maxWidth, widget.height);
+            final _TrendGeometry g = _TrendGeometry.of(
+                size, s, buckets, forecast, _axisW);
+            void pick(Offset p) {
+              final int i = g.indexAt(p.dx);
+              if (i != _at) setState(() => _at = i);
+            }
+
+            final int? at = _at != null && _at! < s.length ? _at : null;
+            return GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              // A tap shows the point; a tap on the same point hides it.
+              onTapDown: (TapDownDetails d) {
+                final int i = g.indexAt(d.localPosition.dx);
+                setState(() => _at = _at == i ? null : i);
+              },
+              // Sliding along the curve moves the point with the finger
+              // (inside the chart, so the tabs don't swipe).
+              onHorizontalDragStart: (DragStartDetails d) =>
+                  pick(d.localPosition),
+              onHorizontalDragUpdate: (DragUpdateDetails d) =>
+                  pick(d.localPosition),
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: <Widget>[
+                  CustomPaint(
+                    size: size,
+                    painter: _TrendPainter(
+                      geometry: g,
+                      values: s,
+                      forecast: forecast,
+                      currency: data.currency,
+                      partial: partial,
+                      selected: at,
+                      line: line,
+                      loss: c.expense,
+                      grid: c.border,
+                      axis: c.textFaint,
+                      labelStyle: t.labelSmall ?? const TextStyle(),
+                    ),
+                  ),
+                  if (at != null)
+                    _PointTooltip(
+                      title: pointLabel(at),
+                      value: ltr(masked
+                          ? MoneyPrivacy.mask
+                          : MoneyFormatter.format(
+                              Money(s[at], data.currency))),
+                      color: m == PerfMetric.net && s[at] < 0
+                          ? c.expense
+                          : line,
+                      x: g.x(at),
+                      width: size.width,
+                    ),
+                ],
+              ),
+            );
+          },
+        );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         SizedBox(
-          height: height,
-          child: CustomPaint(
-            painter: _TrendPainter(
-              values: s,
-              buckets: buckets,
-              forecast: forecast,
-              line: m == PerfMetric.income ? c.income : c.brand,
-              grid: c.border,
-              zero: c.textFaint,
+          height: widget.height,
+          child: empty
+              ? Center(
+                  child: Text(l.perfNoData,
+                      textAlign: TextAlign.center,
+                      style: t.bodyMedium?.copyWith(color: c.textMuted)),
+                )
+              : chart(),
+        ),
+        const SizedBox(height: DsSpacing.xs),
+        // Dates under the plot (time runs left to right in every language).
+        Padding(
+          padding: const EdgeInsets.only(left: _axisW),
+          child: Directionality(
+            textDirection: TextDirection.ltr,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: <Widget>[
+                Text(axis(w.bucketStarts.first),
+                    style: t.labelSmall?.copyWith(color: c.textMuted)),
+                Text(axis(w.bucketStarts[buckets ~/ 2]),
+                    style: t.labelSmall?.copyWith(color: c.textMuted)),
+                Text(axis(last),
+                    style: t.labelSmall?.copyWith(color: c.textMuted)),
+              ],
             ),
           ),
         ),
-        const SizedBox(height: DsSpacing.xs),
-        Directionality(
-          textDirection: TextDirection.ltr,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        if (partial && !empty) ...<Widget>[
+          const SizedBox(height: DsSpacing.sm),
+          Row(
             children: <Widget>[
-              Text(axis(w.bucketStarts.first),
-                  style: t.labelSmall?.copyWith(color: c.textMuted)),
-              Text(axis(w.bucketStarts[buckets ~/ 2]),
-                  style: t.labelSmall?.copyWith(color: c.textMuted)),
-              Text(axis(last), style: t.labelSmall?.copyWith(color: c.textMuted)),
+              Icon(Icons.more_horiz_rounded, size: 16, color: c.textMuted),
+              const SizedBox(width: DsSpacing.xs),
+              Expanded(
+                child: Text('${axis(w.bucketStarts[lastI])} · ${l.chartToDate}',
+                    style: t.bodySmall?.copyWith(color: c.textMuted)),
+              ),
             ],
           ),
-        ),
+        ],
+        if (data.unconverted > 0) ...<Widget>[
+          const SizedBox(height: DsSpacing.sm),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Icon(Icons.info_outline_rounded, size: 16, color: c.warning),
+              const SizedBox(width: DsSpacing.xs),
+              Expanded(
+                child: Text(l.perfUnconverted('${data.unconverted}'),
+                    style: t.bodySmall?.copyWith(color: c.textMuted)),
+              ),
+            ],
+          ),
+        ],
         if (forecast != null) ...<Widget>[
           const SizedBox(height: DsSpacing.sm),
           Row(
@@ -726,8 +916,10 @@ class _TrendChart extends ConsumerWidget {
               const SizedBox(width: DsSpacing.sm),
               Expanded(
                 child: Text(
-                    l.perfForecast(MoneyFormatter.format(
-                        Money(forecast, data.currency))),
+                    l.perfForecast(ltr(masked
+                        ? MoneyPrivacy.mask
+                        : MoneyFormatter.format(
+                            Money(forecast, data.currency)))),
                     style: t.bodySmall?.copyWith(color: c.textMuted)),
               ),
             ],
@@ -738,80 +930,207 @@ class _TrendChart extends ConsumerWidget {
   }
 }
 
+/// Where everything sits on the curve, shared by the painter (to draw) and
+/// the widget (to find the point under a finger), so both agree.
+class _TrendGeometry {
+  _TrendGeometry._(this.size, this.left, this.buckets, this.top, this.bottom,
+      this.step);
+
+  static const double pad = 8;
+
+  final Size size;
+  final double left;
+  final int buckets;
+
+  /// Round scale ends and step (minor units); [bottom] is 0 or below.
+  final int top;
+  final int bottom;
+  final int step;
+
+  static _TrendGeometry of(
+      Size size, List<int> values, int buckets, int? forecast, double left) {
+    int hi = math.max(forecast ?? 0, 0);
+    int lo = 0;
+    for (final int v in values) {
+      if (v > hi) hi = v;
+      if (v < lo) lo = v;
+    }
+    if (hi == 0 && lo == 0) hi = 1;
+    // Three bands, on round numbers.
+    final int step = chartNiceStep(((hi - lo) / 3).ceil());
+    final int top = hi <= 0 ? 0 : step * (hi / step).ceil();
+    final int bottom = lo >= 0 ? 0 : -step * (-lo / step).ceil();
+    return _TrendGeometry._(size, left, buckets, top, bottom, step);
+  }
+
+  double get plotW => size.width - left;
+
+  double x(int i) =>
+      left + (buckets <= 1 ? plotW / 2 : plotW * i / (buckets - 1));
+
+  double y(num v) =>
+      pad + (size.height - 2 * pad) * (top - v) / (top - bottom);
+
+  List<int> get gridValues =>
+      <int>[for (int v = bottom; v <= top; v += step) v];
+
+  int indexAt(double dx) {
+    if (buckets <= 1) return 0;
+    final double r = ((dx - left) / plotW).clamp(0.0, 1.0);
+    return (r * (buckets - 1)).round();
+  }
+}
+
 class _TrendPainter extends CustomPainter {
   _TrendPainter({
+    required this.geometry,
     required this.values,
-    required this.buckets,
     required this.forecast,
+    required this.currency,
+    required this.partial,
+    required this.selected,
     required this.line,
+    required this.loss,
     required this.grid,
-    required this.zero,
+    required this.axis,
+    required this.labelStyle,
   });
 
+  final _TrendGeometry geometry;
   final List<int> values;
-  final int buckets;
+
+  /// The month's end at today's pace (PRO), carried on as a dashed line.
   final int? forecast;
+  final String currency;
+  final bool partial;
+  final int? selected;
   final Color line;
+  final Color loss;
   final Color grid;
-  final Color zero;
+  final Color axis;
+  final TextStyle labelStyle;
+
+  void _label(Canvas canvas, String text, double y) {
+    final TextPainter tp = TextPainter(
+      text: TextSpan(
+          text: text,
+          style: labelStyle.copyWith(
+              color: axis, fontSize: 10.5, fontWeight: FontWeight.w600)),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    tp.paint(canvas,
+        Offset(geometry.left - 8 - tp.width, y - tp.height / 2));
+  }
+
+  void _dashed(Canvas canvas, Offset a, Offset b, Paint p) {
+    final double len = (b - a).distance;
+    if (len == 0) return;
+    final Offset dir = (b - a) / len;
+    for (double d = 0; d < len; d += 9) {
+      canvas.drawLine(a + dir * d, a + dir * math.min(d + 5, len), p);
+    }
+  }
 
   @override
   void paint(Canvas canvas, Size size) {
-    final Paint g = Paint()
-      ..color = grid
-      ..strokeWidth = 1;
-    for (int i = 0; i < 3; i++) {
-      final double y = 6 + (size.height - 12) * i / 2;
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), g);
+    final _TrendGeometry g = geometry;
+
+    // Round gridlines with their values; zero stronger.
+    for (final int v in g.gridValues) {
+      final double y = g.y(v);
+      canvas.drawLine(
+          Offset(g.left, y),
+          Offset(size.width, y),
+          Paint()
+            ..color = v == 0 ? axis.withValues(alpha: 0.55) : grid
+            ..strokeWidth = v == 0 ? 1.4 : 1);
+      _label(canvas, chartAxisLabel(v, currency), y);
     }
     if (values.isEmpty) return;
-    final int hi = math.max(
-        values.fold<int>(0, math.max), math.max(forecast ?? 0, 1));
-    final int lo = math.min(values.fold<int>(0, math.min), 0);
-    final double span = (hi - lo).toDouble();
-    double x(int i) =>
-        buckets <= 1 ? size.width / 2 : size.width * i / (buckets - 1);
-    double y(num v) => 6 + (size.height - 12) * (1 - (v - lo) / span);
 
-    if (lo < 0) {
-      canvas.drawLine(Offset(0, y(0)), Offset(size.width, y(0)),
-          Paint()
-            ..color = zero
-            ..strokeWidth = 1);
+    final int n = values.length;
+    // The finished part is solid; a last point still running is reached
+    // by a dashed segment.
+    final int solidTo = partial && n >= 2 ? n - 2 : n - 1;
+    final Path p = Path()..moveTo(g.x(0), g.y(values[0]));
+    for (int i = 1; i <= solidTo; i++) {
+      p.lineTo(g.x(i), g.y(values[i]));
     }
-
-    final Path p = Path()..moveTo(x(0), y(values[0]));
-    for (int i = 1; i < values.length; i++) {
-      p.lineTo(x(i), y(values[i]));
+    final Path area = Path()..moveTo(g.x(0), g.y(0));
+    for (int i = 0; i < n; i++) {
+      area.lineTo(g.x(i), g.y(values[i]));
     }
-    final Path area = Path.from(p)
-      ..lineTo(x(values.length - 1), y(lo))
-      ..lineTo(x(0), y(lo))
+    area
+      ..lineTo(g.x(n - 1), g.y(0))
       ..close();
+    final double zeroY = g.y(0);
+    // Above zero in the line's colour, below it (a loss) in red.
+    canvas.save();
+    canvas.clipRect(Rect.fromLTRB(g.left, 0, size.width, zeroY));
     canvas.drawPath(area, Paint()..color = line.withValues(alpha: 0.12));
-    canvas.drawPath(
-        p,
-        Paint()
-          ..color = line
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 3
-          ..strokeJoin = StrokeJoin.round
-          ..strokeCap = StrokeCap.round);
-    final Offset end = Offset(x(values.length - 1), y(values.last));
-    canvas.drawCircle(end, 5, Paint()..color = line);
+    canvas.restore();
+    canvas.save();
+    canvas.clipRect(Rect.fromLTRB(g.left, zeroY, size.width, size.height));
+    canvas.drawPath(area, Paint()..color = loss.withValues(alpha: 0.14));
+    canvas.restore();
+
+    Paint stroke(Color c) => Paint()
+      ..color = c
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3
+      ..strokeJoin = StrokeJoin.round
+      ..strokeCap = StrokeCap.round;
+    canvas.save();
+    canvas.clipRect(Rect.fromLTRB(0, 0, size.width, zeroY + 1.5));
+    canvas.drawPath(p, stroke(line));
+    canvas.restore();
+    canvas.save();
+    canvas.clipRect(Rect.fromLTRB(0, zeroY - 1.5, size.width, size.height));
+    canvas.drawPath(p, stroke(loss));
+    canvas.restore();
+
+    if (partial && n >= 2) {
+      _dashed(
+          canvas,
+          Offset(g.x(n - 2), g.y(values[n - 2])),
+          Offset(g.x(n - 1), g.y(values[n - 1])),
+          Paint()
+            ..color = (values[n - 1] < 0 ? loss : line).withValues(alpha: 0.8)
+            ..strokeWidth = 2.5
+            ..strokeCap = StrokeCap.round);
+    }
 
     final int? f = forecast;
-    if (f != null && values.length < buckets) {
-      final Offset to = Offset(x(buckets - 1), y(f));
-      final Paint dash = Paint()
-        ..color = line.withValues(alpha: 0.7)
-        ..strokeWidth = 2.5
-        ..strokeCap = StrokeCap.round;
-      final double len = (to - end).distance;
-      final Offset dir = (to - end) / len;
-      for (double d = 8; d < len; d += 12) {
-        canvas.drawLine(end + dir * d, end + dir * math.min(d + 6, len), dash);
-      }
+    if (f != null && n < g.buckets) {
+      _dashed(
+          canvas,
+          Offset(g.x(n - 1), g.y(values.last)),
+          Offset(g.x(g.buckets - 1), g.y(f)),
+          Paint()
+            ..color = line.withValues(alpha: 0.7)
+            ..strokeWidth = 2.5
+            ..strokeCap = StrokeCap.round);
+    }
+
+    // The end point: open while it is still running.
+    final Offset end = Offset(g.x(n - 1), g.y(values.last));
+    final Color endC = values.last < 0 ? loss : line;
+    canvas.drawCircle(end, 5, Paint()..color = endC);
+    if (partial) canvas.drawCircle(end, 2.4, Paint()..color = Colors.white);
+
+    // The point touched: a thin guide down to the axis and a ring.
+    final int? at = selected;
+    if (at != null && at < n) {
+      final Offset pt = Offset(g.x(at), g.y(values[at]));
+      final Color pc = values[at] < 0 ? loss : line;
+      canvas.drawLine(
+          Offset(pt.dx, 0),
+          Offset(pt.dx, size.height),
+          Paint()
+            ..color = axis.withValues(alpha: 0.45)
+            ..strokeWidth = 1);
+      canvas.drawCircle(pt, 7, Paint()..color = Colors.white);
+      canvas.drawCircle(pt, 5, Paint()..color = pc);
     }
   }
 
@@ -819,8 +1138,75 @@ class _TrendPainter extends CustomPainter {
   bool shouldRepaint(_TrendPainter old) =>
       old.values != values ||
       old.forecast != forecast ||
+      old.geometry.size != geometry.size ||
+      old.geometry.top != geometry.top ||
+      old.partial != partial ||
+      old.selected != selected ||
       old.line != line ||
       old.grid != grid;
+}
+
+/// The figure of the point touched, above the curve, kept inside it.
+class _PointTooltip extends StatelessWidget {
+  const _PointTooltip({
+    required this.title,
+    required this.value,
+    required this.color,
+    required this.x,
+    required this.width,
+  });
+
+  final String title;
+  final String value;
+  final Color color;
+  final double x;
+  final double width;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final TextStyle base = theme.textTheme.labelSmall ?? const TextStyle();
+    const double w = 150;
+    final double left =
+        (x - w / 2).clamp(0.0, (width - w).clamp(0.0, width));
+    return Positioned(
+      left: left,
+      top: -6,
+      child: IgnorePointer(
+        child: Container(
+          width: w,
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+          decoration: BoxDecoration(
+            color: theme.colorScheme.surface,
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: color.withValues(alpha: 0.55)),
+            boxShadow: <BoxShadow>[
+              BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.14), blurRadius: 10),
+            ],
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Text(title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: base.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant)),
+              const SizedBox(height: 2),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(value,
+                    style: DsTypography.mono(
+                            theme.textTheme.titleSmall ?? const TextStyle())
+                        .copyWith(color: color, fontWeight: FontWeight.w800)),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 /// The month picked in the top bar as a calendar, each day coloured by what

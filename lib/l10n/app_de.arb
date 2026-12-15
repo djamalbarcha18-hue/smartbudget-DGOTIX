@@ -2507,5 +2507,10 @@
   "perfNoteSaved": "Du hast {percent} deines Einkommens behalten.",
   "perfNoteTopShare": "{category} machte {percent} deiner Ausgaben aus.",
   "perfNoteNoSpendDays": "Tage ohne Ausgaben: {count}.",
-  "perfNoteBiggestDay": "Dein ausgabenstärkster Tag: {date} ({amount})."
+  "perfNoteBiggestDay": "Dein ausgabenstärkster Tag: {date} ({amount}).",
+  "perfPeriodWeek": "Diese Woche",
+  "perfNoPrevious": "Kein früherer Zeitraum zum Vergleich",
+  "perfNoData": "Noch keine Einträge in diesem Zeitraum.",
+  "perfUnconverted": "{count} Einträge in anderen Währungen haben keinen Wechselkurs und werden nicht gezählt.",
+  "chartToDate": "bis heute"
 }

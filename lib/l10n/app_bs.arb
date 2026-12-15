@@ -2507,5 +2507,10 @@
   "perfNoteSaved": "Sačuvali ste {percent} svojih prihoda.",
   "perfNoteTopShare": "{category} čini {percent} vaših troškova.",
   "perfNoteNoSpendDays": "Dani bez troškova: {count}.",
-  "perfNoteBiggestDay": "Dan s najvećom potrošnjom: {date} ({amount})."
+  "perfNoteBiggestDay": "Dan s najvećom potrošnjom: {date} ({amount}).",
+  "perfPeriodWeek": "Ove sedmice",
+  "perfNoPrevious": "Nema prethodnog perioda za poređenje",
+  "perfNoData": "Još nema unosa u ovom periodu.",
+  "perfUnconverted": "{count} unosa u drugim valutama nema kurs i ne računaju se.",
+  "chartToDate": "do danas"
 }

@@ -2706,5 +2706,10 @@
   "perfNoteSaved": "احتفظتَ بـ {percent} من دخلك.",
   "perfNoteTopShare": "أخذت {category} {percent} من مصاريفك.",
   "perfNoteNoSpendDays": "أيام بلا مصاريف: {count}.",
-  "perfNoteBiggestDay": "أكبر يوم إنفاق: {date} ({amount})."
+  "perfNoteBiggestDay": "أكبر يوم إنفاق: {date} ({amount}).",
+  "perfPeriodWeek": "هذا الأسبوع",
+  "perfNoPrevious": "لا فترة سابقة للمقارنة",
+  "perfNoData": "لا معاملات في هذه الفترة بعد.",
+  "perfUnconverted": "{count} معاملات بعملات أخرى بلا سعر صرف، غير محسوبة.",
+  "chartToDate": "حتى اليوم"
 }

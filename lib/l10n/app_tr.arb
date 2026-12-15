@@ -2507,5 +2507,10 @@
   "perfNoteSaved": "Gelirinizin {percent} kadarını tuttunuz.",
   "perfNoteTopShare": "Harcamalarınızın {percent} kadarı {category} oldu.",
   "perfNoteNoSpendDays": "Harcamasız günler: {count}.",
-  "perfNoteBiggestDay": "En çok harcama yaptığınız gün: {date} ({amount})."
+  "perfNoteBiggestDay": "En çok harcama yaptığınız gün: {date} ({amount}).",
+  "perfPeriodWeek": "Bu hafta",
+  "perfNoPrevious": "Karşılaştırılacak önceki dönem yok",
+  "perfNoData": "Bu dönemde henüz kayıt yok.",
+  "perfUnconverted": "Diğer para birimlerindeki {count} kaydın döviz kuru yok ve sayılmadı.",
+  "chartToDate": "bugüne kadar"
 }

@@ -2507,5 +2507,10 @@
   "perfNoteSaved": "Guardou {percent} da sua renda.",
   "perfNoteTopShare": "{category} representou {percent} das suas despesas.",
   "perfNoteNoSpendDays": "Dias sem gastos: {count}.",
-  "perfNoteBiggestDay": "O seu dia de maior gasto: {date} ({amount})."
+  "perfNoteBiggestDay": "O seu dia de maior gasto: {date} ({amount}).",
+  "perfPeriodWeek": "Esta semana",
+  "perfNoPrevious": "Sem período anterior para comparar",
+  "perfNoData": "Ainda não há registos neste período.",
+  "perfUnconverted": "{count} registos noutras moedas não têm taxa de câmbio e não são contados.",
+  "chartToDate": "até hoje"
 }

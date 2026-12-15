@@ -68,4 +68,43 @@ void main() {
     expect(w.bucketStarts.length, 6);
     expect(w.prevStart, DateTime(2026, 1));
   });
+
+  test('this week starts where the user counts it, compared day for day', () {
+    // Tuesday 15 December 2026.
+    final DateTime tue = DateTime(2026, 12, 15, 9);
+    PerfWindow w =
+        PerfWindow.of(PerfPeriod.week, tue, weekStart: DateTime.sunday);
+    expect(w.start, DateTime(2026, 12, 13));
+    expect(w.bucketStarts.length, 7);
+    expect(w.prevStart, DateTime(2026, 12, 6));
+    expect(w.prevEnd, DateTime(2026, 12, 9)); // Sun–Tue of the week before
+    expect(w.cumulative, isTrue);
+    w = PerfWindow.of(PerfPeriod.week, tue, weekStart: DateTime.monday);
+    expect(w.start, DateTime(2026, 12, 14));
+    w = PerfWindow.of(PerfPeriod.week, tue, weekStart: DateTime.saturday);
+    expect(w.start, DateTime(2026, 12, 12));
+  });
+
+  test('the week starts on Sunday in Algeria, Monday in France', () {
+    expect(weekStartFor('DZ'), DateTime.sunday);
+    expect(weekStartFor('FR'), DateTime.monday);
+    expect(weekStartFor('IR'), DateTime.saturday);
+    expect(weekStartFor(null), DateTime.monday);
+  });
+
+  test('entries with no rate to the main currency are counted apart', () {
+    final PerfData d = PerfData.build(<Transaction>[
+      _t(DateTime(2026, 12, 2), TransactionType.expense, 1000),
+      Transaction(
+        id: 'usd',
+        date: DateTime(2026, 12, 3),
+        type: TransactionType.expense,
+        category: 'الطعام',
+        amount: const Money(500, 'USD'),
+        createdAt: DateTime(2026, 12, 3),
+      ),
+    ], PerfPeriod.month, 'EUR', now);
+    expect(d.summary.expense.minorUnits, 1000);
+    expect(d.unconverted, 1);
+  });
 }

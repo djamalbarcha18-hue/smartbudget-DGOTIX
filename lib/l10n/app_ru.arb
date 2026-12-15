@@ -2507,5 +2507,10 @@
   "perfNoteSaved": "Вы сохранили {percent} дохода.",
   "perfNoteTopShare": "На «{category}» пришлось {percent} расходов.",
   "perfNoteNoSpendDays": "Дней без трат: {count}.",
-  "perfNoteBiggestDay": "День с наибольшими тратами: {date} ({amount})."
+  "perfNoteBiggestDay": "День с наибольшими тратами: {date} ({amount}).",
+  "perfPeriodWeek": "Эта неделя",
+  "perfNoPrevious": "Нет прошлого периода для сравнения",
+  "perfNoData": "В этом периоде пока нет записей.",
+  "perfUnconverted": "Записи в других валютах без курса ({count}) не учитываются.",
+  "chartToDate": "на сегодня"
 }

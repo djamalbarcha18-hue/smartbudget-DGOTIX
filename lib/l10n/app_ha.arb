@@ -2507,5 +2507,10 @@
   "perfNoteSaved": "Kun ajiye {percent} na kuɗin shigarku.",
   "perfNoteTopShare": "{category} ya ɗauki {percent} na kuɗin da kuka kashe.",
   "perfNoteNoSpendDays": "Kwanaki ba tare da kashe kuɗi ba: {count}.",
-  "perfNoteBiggestDay": "Ranar da kuka fi kashe kuɗi: {date} ({amount})."
+  "perfNoteBiggestDay": "Ranar da kuka fi kashe kuɗi: {date} ({amount}).",
+  "perfPeriodWeek": "Wannan makon",
+  "perfNoPrevious": "Babu lokacin da ya gabata don kwatanta",
+  "perfNoData": "Babu shigarwa a wannan lokacin tukuna.",
+  "perfUnconverted": "Shigarwa {count} a wasu kuɗaɗe ba su da farashin canji, ba a ƙidaya su ba.",
+  "chartToDate": "zuwa yau"
 }

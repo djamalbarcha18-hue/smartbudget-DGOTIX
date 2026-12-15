@@ -2507,5 +2507,10 @@
   "perfNoteSaved": "Je hield {percent} van je inkomen over.",
   "perfNoteTopShare": "{category} was goed voor {percent} van je uitgaven.",
   "perfNoteNoSpendDays": "Dagen zonder uitgaven: {count}.",
-  "perfNoteBiggestDay": "Je dag met de hoogste uitgaven: {date} ({amount})."
+  "perfNoteBiggestDay": "Je dag met de hoogste uitgaven: {date} ({amount}).",
+  "perfPeriodWeek": "Deze week",
+  "perfNoPrevious": "Geen eerdere periode om mee te vergelijken",
+  "perfNoData": "Nog geen boekingen in deze periode.",
+  "perfUnconverted": "{count} boekingen in andere valuta hebben geen wisselkoers en tellen niet mee.",
+  "chartToDate": "tot nu toe"
 }
