@@ -2507,5 +2507,10 @@
   "perfNoteSaved": "Ulibaki na {percent} ya mapato yako.",
   "perfNoteTopShare": "{category} ilichukua {percent} ya matumizi yako.",
   "perfNoteNoSpendDays": "Siku bila matumizi: {count}.",
-  "perfNoteBiggestDay": "Siku uliyotumia zaidi: {date} ({amount})."
+  "perfNoteBiggestDay": "Siku uliyotumia zaidi: {date} ({amount}).",
+  "perfPeriodWeek": "Wiki hii",
+  "perfNoPrevious": "Hakuna kipindi kilichopita cha kulinganisha",
+  "perfNoData": "Bado hakuna maingizo katika kipindi hiki.",
+  "perfUnconverted": "Maingizo {count} kwa sarafu nyingine hayana kiwango cha kubadilisha, hayajahesabiwa.",
+  "chartToDate": "hadi leo"
 }

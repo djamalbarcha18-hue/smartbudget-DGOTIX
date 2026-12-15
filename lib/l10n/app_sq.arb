@@ -2507,5 +2507,10 @@
   "perfNoteSaved": "Ruajtët {percent} të të ardhurave tuaja.",
   "perfNoteTopShare": "{category} zuri {percent} të shpenzimeve tuaja.",
   "perfNoteNoSpendDays": "Ditë pa shpenzime: {count}.",
-  "perfNoteBiggestDay": "Dita juaj me shpenzimet më të mëdha: {date} ({amount})."
+  "perfNoteBiggestDay": "Dita juaj me shpenzimet më të mëdha: {date} ({amount}).",
+  "perfPeriodWeek": "Këtë javë",
+  "perfNoPrevious": "Nuk ka periudhë të mëparshme për krahasim",
+  "perfNoData": "Ende pa regjistrime në këtë periudhë.",
+  "perfUnconverted": "{count} regjistrime në monedha të tjera nuk kanë kurs këmbimi dhe nuk llogariten.",
+  "chartToDate": "deri sot"
 }

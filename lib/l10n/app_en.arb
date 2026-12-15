@@ -2921,5 +2921,11 @@
   "perfNoteNoSpendDays": "Days without spending: {count}.",
   "@perfNoteNoSpendDays": {"placeholders": {"count": {"type": "String"}}},
   "perfNoteBiggestDay": "Your biggest spending day: {date} ({amount}).",
-  "@perfNoteBiggestDay": {"placeholders": {"date": {"type": "String"}, "amount": {"type": "String"}}}
+  "@perfNoteBiggestDay": {"placeholders": {"date": {"type": "String"}, "amount": {"type": "String"}}},
+  "perfPeriodWeek": "This week",
+  "perfNoPrevious": "No earlier period to compare",
+  "perfNoData": "No entries in this period yet.",
+  "perfUnconverted": "{count} entries in other currencies have no exchange rate and aren't counted.",
+  "@perfUnconverted": {"placeholders": {"count": {"type": "String"}}},
+  "chartToDate": "to date"
 }

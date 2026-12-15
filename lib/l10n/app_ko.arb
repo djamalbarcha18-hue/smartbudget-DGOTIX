@@ -2507,5 +2507,10 @@
   "perfNoteSaved": "수입의 {percent}를 남겼어요.",
   "perfNoteTopShare": "지출의 {percent}가 {category}였어요.",
   "perfNoteNoSpendDays": "지출 없는 날: {count}일.",
-  "perfNoteBiggestDay": "가장 많이 쓴 날: {date} ({amount})."
+  "perfNoteBiggestDay": "가장 많이 쓴 날: {date} ({amount}).",
+  "perfPeriodWeek": "이번 주",
+  "perfNoPrevious": "비교할 이전 기간이 없어요",
+  "perfNoData": "이 기간에 아직 기록이 없어요.",
+  "perfUnconverted": "환율이 없는 다른 통화 기록 {count}건은 계산에서 빠졌어요.",
+  "chartToDate": "오늘까지"
 }

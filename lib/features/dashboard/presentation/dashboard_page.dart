@@ -589,6 +589,12 @@ class MonthlyComparisonCard extends ConsumerWidget {
         p.income.minorUnits > 0 || p.expense.minorUnits > 0);
 
     final AppLang lang = appLangOf(context);
+    final DateTime now = AppClock.now();
+    final int year = ref.watch(selectedYearProvider);
+    final int? running = year == now.year ? now.month - 1 : null;
+    final int last = year < now.year
+        ? 11
+        : (year == now.year ? now.month - 1 : -1);
     final Widget legend = Wrap(
       spacing: DsSpacing.lg,
       runSpacing: DsSpacing.xs,
@@ -636,10 +642,23 @@ class MonthlyComparisonCard extends ConsumerWidget {
                       income: c.income,
                       expense: c.expense,
                       net: c.brand,
+                      loss: c.expense,
                       axis: c.textFaint,
                       grid: c.border,
                       height: cons.maxHeight,
                       monthLabels: MonthNames.short(lang: lang),
+                      monthNames: MonthNames.full(lang: lang),
+                      seriesLabels: <String>[
+                        l.legendIncome,
+                        l.legendExpenses,
+                        l.legendNet,
+                      ],
+                      // This year: the month still running is "to date",
+                      // the months after it have no figures yet.
+                      partialIndex: running,
+                      lastIndex: last,
+                      toDateLabel: l.chartToDate,
+                      masked: MoneyPrivacy.maybeOf(context)?.masked ?? false,
                     ),
                   ),
           ),

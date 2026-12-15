@@ -2507,5 +2507,10 @@
   "perfNoteSaved": "آپ نے اپنی آمدنی کا {percent} بچایا۔",
   "perfNoteTopShare": "آپ کے اخراجات کا {percent} {category} پر گیا۔",
   "perfNoteNoSpendDays": "بغیر خرچ کے دن: {count}۔",
-  "perfNoteBiggestDay": "سب سے زیادہ خرچ والا دن: {date} ({amount})۔"
+  "perfNoteBiggestDay": "سب سے زیادہ خرچ والا دن: {date} ({amount})۔",
+  "perfPeriodWeek": "اس ہفتے",
+  "perfNoPrevious": "موازنے کے لیے کوئی پچھلی مدت نہیں",
+  "perfNoData": "اس مدت میں ابھی کوئی اندراج نہیں۔",
+  "perfUnconverted": "دوسری کرنسیوں کے {count} اندراجات کی شرحِ تبادلہ نہیں، وہ شمار نہیں ہوئے۔",
+  "chartToDate": "آج تک"
 }
