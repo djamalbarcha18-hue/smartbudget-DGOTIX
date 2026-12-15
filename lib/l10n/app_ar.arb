@@ -2697,5 +2697,14 @@
   "catDelete": "حذف الفئة",
   "catHubHint": "المس فئة من فئاتك (✎) لتغيير أيقونتها",
   "stkKindOwls": "تعابير البومة",
-  "stkOwlLogo": "شعار DGOTIX على البومة"
+  "stkOwlLogo": "شعار DGOTIX على البومة",
+  "perfNoteSpendDown": "أنفقتَ أقل بـ {percent} من الفترة السابقة ({amount}).",
+  "perfNoteSpendUp": "أنفقتَ أكثر بـ {percent} من الفترة السابقة ({amount}).",
+  "perfNoteCategoryUp": "ارتفع الإنفاق على {category} بـ {percent} ({amount} أكثر).",
+  "perfNoteCategoryDown": "انخفض الإنفاق على {category} بـ {percent} ({amount} أقل).",
+  "perfNoteOverspent": "تجاوزت مصاريفك دخلك بـ {amount}.",
+  "perfNoteSaved": "احتفظتَ بـ {percent} من دخلك.",
+  "perfNoteTopShare": "أخذت {category} {percent} من مصاريفك.",
+  "perfNoteNoSpendDays": "أيام بلا مصاريف: {count}.",
+  "perfNoteBiggestDay": "أكبر يوم إنفاق: {date} ({amount})."
 }

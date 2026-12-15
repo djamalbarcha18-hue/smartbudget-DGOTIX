@@ -2498,5 +2498,14 @@
   "catDelete": "Share rukuni",
   "catHubHint": "Taɓa rukuninka (✎) don canza alamarsa",
   "stkKindOwls": "Fuskokin mujiya",
-  "stkOwlLogo": "Tambarin DGOTIX a kan mujiya"
+  "stkOwlLogo": "Tambarin DGOTIX a kan mujiya",
+  "perfNoteSpendDown": "Kun kashe {percent} ƙasa da lokacin da ya gabata ({amount}).",
+  "perfNoteSpendUp": "Kun kashe {percent} fiye da lokacin da ya gabata ({amount}).",
+  "perfNoteCategoryUp": "Kashe kuɗi akan {category} ya ƙaru da {percent} ({amount} fiye).",
+  "perfNoteCategoryDown": "Kashe kuɗi akan {category} ya ragu da {percent} ({amount} ƙasa).",
+  "perfNoteOverspent": "Kuɗin da kuka kashe ya wuce kuɗin shigarku da {amount}.",
+  "perfNoteSaved": "Kun ajiye {percent} na kuɗin shigarku.",
+  "perfNoteTopShare": "{category} ya ɗauki {percent} na kuɗin da kuka kashe.",
+  "perfNoteNoSpendDays": "Kwanaki ba tare da kashe kuɗi ba: {count}.",
+  "perfNoteBiggestDay": "Ranar da kuka fi kashe kuɗi: {date} ({amount})."
 }

@@ -2498,5 +2498,14 @@
   "catDelete": "カテゴリーを削除",
   "catHubHint": "自分のカテゴリー（✎）をタップしてアイコンを変更",
   "stkKindOwls": "フクロウの表情",
-  "stkOwlLogo": "フクロウにDGOTIXロゴ"
+  "stkOwlLogo": "フクロウにDGOTIXロゴ",
+  "perfNoteSpendDown": "前の期間より{percent}少なく使いました（{amount}）。",
+  "perfNoteSpendUp": "前の期間より{percent}多く使いました（{amount}）。",
+  "perfNoteCategoryUp": "{category}への支出が{percent}増えました（{amount}増）。",
+  "perfNoteCategoryDown": "{category}への支出が{percent}減りました（{amount}減）。",
+  "perfNoteOverspent": "支出が収入を{amount}上回りました。",
+  "perfNoteSaved": "収入の{percent}を残しました。",
+  "perfNoteTopShare": "支出の{percent}が{category}でした。",
+  "perfNoteNoSpendDays": "支出のない日：{count}日。",
+  "perfNoteBiggestDay": "最も支出の多かった日：{date}（{amount}）。"
 }

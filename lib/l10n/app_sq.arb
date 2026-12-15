@@ -2498,5 +2498,14 @@
   "catDelete": "Fshi kategorinë",
   "catHubHint": "Prek kategorinë tënde (✎) për të ndryshuar ikonën",
   "stkKindOwls": "Shprehjet e bufit",
-  "stkOwlLogo": "Logoja DGOTIX mbi buf"
+  "stkOwlLogo": "Logoja DGOTIX mbi buf",
+  "perfNoteSpendDown": "Shpenzuat {percent} më pak se në periudhën e mëparshme ({amount}).",
+  "perfNoteSpendUp": "Shpenzuat {percent} më shumë se në periudhën e mëparshme ({amount}).",
+  "perfNoteCategoryUp": "Shpenzimet për {category} u rritën me {percent} ({amount} më shumë).",
+  "perfNoteCategoryDown": "Shpenzimet për {category} ranë me {percent} ({amount} më pak).",
+  "perfNoteOverspent": "Shpenzimet tuaja i kaluan të ardhurat me {amount}.",
+  "perfNoteSaved": "Ruajtët {percent} të të ardhurave tuaja.",
+  "perfNoteTopShare": "{category} zuri {percent} të shpenzimeve tuaja.",
+  "perfNoteNoSpendDays": "Ditë pa shpenzime: {count}.",
+  "perfNoteBiggestDay": "Dita juaj me shpenzimet më të mëdha: {date} ({amount})."
 }

@@ -187,9 +187,11 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
       page = Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
+          // Close under the top bar: the tabs are a thin strip, not a
+          // section of their own.
           Padding(
             padding: const EdgeInsets.fromLTRB(DsSpacing.pageGutter,
-                DsSpacing.pageGutter, DsSpacing.pageGutter, 0),
+                DsSpacing.xs, DsSpacing.pageGutter, 0),
             child: SmartGuideTarget(
                 anchor: GuideAnchor.dashboardHeader,
                 child: _Tabs(pages: _pages, enabled: !waiting)),
@@ -975,7 +977,7 @@ class _Tabs extends ConsumerWidget {
           child: InkWell(
             onTap: enabled ? () => go(i) : null,
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: DsSpacing.sm),
+              padding: const EdgeInsets.symmetric(vertical: 6),
               child: Center(
                 child: AnimatedDefaultTextStyle(
                   duration: const Duration(milliseconds: 180),

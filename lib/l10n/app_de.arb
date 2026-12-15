@@ -2498,5 +2498,14 @@
   "catDelete": "Kategorie löschen",
   "catHubHint": "Tippe eine deiner Kategorien (✎), um das Symbol zu ändern",
   "stkKindOwls": "Eulen-Ausdrücke",
-  "stkOwlLogo": "DGOTIX-Logo auf der Eule"
+  "stkOwlLogo": "DGOTIX-Logo auf der Eule",
+  "perfNoteSpendDown": "Du hast {percent} weniger ausgegeben als im Vorzeitraum ({amount}).",
+  "perfNoteSpendUp": "Du hast {percent} mehr ausgegeben als im Vorzeitraum ({amount}).",
+  "perfNoteCategoryUp": "Die Ausgaben für {category} stiegen um {percent} ({amount} mehr).",
+  "perfNoteCategoryDown": "Die Ausgaben für {category} sanken um {percent} ({amount} weniger).",
+  "perfNoteOverspent": "Deine Ausgaben lagen {amount} über deinem Einkommen.",
+  "perfNoteSaved": "Du hast {percent} deines Einkommens behalten.",
+  "perfNoteTopShare": "{category} machte {percent} deiner Ausgaben aus.",
+  "perfNoteNoSpendDays": "Tage ohne Ausgaben: {count}.",
+  "perfNoteBiggestDay": "Dein ausgabenstärkster Tag: {date} ({amount})."
 }

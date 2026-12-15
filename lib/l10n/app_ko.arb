@@ -2498,5 +2498,14 @@
   "catDelete": "카테고리 삭제",
   "catHubHint": "내 카테고리(✎)를 눌러 아이콘을 바꾸세요",
   "stkKindOwls": "부엉이 표정",
-  "stkOwlLogo": "부엉이에 DGOTIX 로고"
+  "stkOwlLogo": "부엉이에 DGOTIX 로고",
+  "perfNoteSpendDown": "이전 기간보다 {percent} 적게 썼어요 ({amount}).",
+  "perfNoteSpendUp": "이전 기간보다 {percent} 많이 썼어요 ({amount}).",
+  "perfNoteCategoryUp": "{category} 지출이 {percent} 늘었어요 ({amount} 증가).",
+  "perfNoteCategoryDown": "{category} 지출이 {percent} 줄었어요 ({amount} 감소).",
+  "perfNoteOverspent": "지출이 수입보다 {amount} 많았어요.",
+  "perfNoteSaved": "수입의 {percent}를 남겼어요.",
+  "perfNoteTopShare": "지출의 {percent}가 {category}였어요.",
+  "perfNoteNoSpendDays": "지출 없는 날: {count}일.",
+  "perfNoteBiggestDay": "가장 많이 쓴 날: {date} ({amount})."
 }

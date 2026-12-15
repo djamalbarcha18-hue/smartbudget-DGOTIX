@@ -2498,5 +2498,14 @@
   "catDelete": "श्रेणी हटाएँ",
   "catHubHint": "आइकन बदलने के लिए अपनी श्रेणी (✎) छुएँ",
   "stkKindOwls": "उल्लू के भाव",
-  "stkOwlLogo": "उल्लू पर DGOTIX लोगो"
+  "stkOwlLogo": "उल्लू पर DGOTIX लोगो",
+  "perfNoteSpendDown": "आपने पिछली अवधि से {percent} कम खर्च किया ({amount})।",
+  "perfNoteSpendUp": "आपने पिछली अवधि से {percent} ज़्यादा खर्च किया ({amount})।",
+  "perfNoteCategoryUp": "{category} पर खर्च {percent} बढ़ा ({amount} ज़्यादा)।",
+  "perfNoteCategoryDown": "{category} पर खर्च {percent} घटा ({amount} कम)।",
+  "perfNoteOverspent": "आपका खर्च आपकी आय से {amount} ज़्यादा रहा।",
+  "perfNoteSaved": "आपने अपनी आय का {percent} बचाया।",
+  "perfNoteTopShare": "आपके खर्च का {percent} {category} पर गया।",
+  "perfNoteNoSpendDays": "बिना खर्च वाले दिन: {count}।",
+  "perfNoteBiggestDay": "सबसे ज़्यादा खर्च वाला दिन: {date} ({amount})।"
 }

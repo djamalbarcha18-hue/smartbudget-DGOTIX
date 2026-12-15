@@ -2498,5 +2498,14 @@
   "catDelete": "Eliminar categoría",
   "catHubHint": "Toca una de tus categorías (✎) para cambiar su icono",
   "stkKindOwls": "Expresiones del búho",
-  "stkOwlLogo": "Logo DGOTIX en el búho"
+  "stkOwlLogo": "Logo DGOTIX en el búho",
+  "perfNoteSpendDown": "Gastaste un {percent} menos que en el periodo anterior ({amount}).",
+  "perfNoteSpendUp": "Gastaste un {percent} más que en el periodo anterior ({amount}).",
+  "perfNoteCategoryUp": "El gasto en {category} subió un {percent} ({amount} más).",
+  "perfNoteCategoryDown": "El gasto en {category} bajó un {percent} ({amount} menos).",
+  "perfNoteOverspent": "Tus gastos superaron tus ingresos en {amount}.",
+  "perfNoteSaved": "Conservaste el {percent} de tus ingresos.",
+  "perfNoteTopShare": "{category} supuso el {percent} de tus gastos.",
+  "perfNoteNoSpendDays": "Días sin gastos: {count}.",
+  "perfNoteBiggestDay": "Tu día de mayor gasto: {date} ({amount})."
 }

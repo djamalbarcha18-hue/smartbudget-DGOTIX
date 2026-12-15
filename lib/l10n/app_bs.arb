@@ -2498,5 +2498,14 @@
   "catDelete": "Izbriši kategoriju",
   "catHubHint": "Dodirni svoju kategoriju (✎) da promijeniš ikonu",
   "stkKindOwls": "Izrazi sove",
-  "stkOwlLogo": "DGOTIX logo na sovi"
+  "stkOwlLogo": "DGOTIX logo na sovi",
+  "perfNoteSpendDown": "Potrošili ste {percent} manje nego u prethodnom periodu ({amount}).",
+  "perfNoteSpendUp": "Potrošili ste {percent} više nego u prethodnom periodu ({amount}).",
+  "perfNoteCategoryUp": "Potrošnja na {category} porasla je za {percent} ({amount} više).",
+  "perfNoteCategoryDown": "Potrošnja na {category} pala je za {percent} ({amount} manje).",
+  "perfNoteOverspent": "Vaši troškovi bili su {amount} veći od prihoda.",
+  "perfNoteSaved": "Sačuvali ste {percent} svojih prihoda.",
+  "perfNoteTopShare": "{category} čini {percent} vaših troškova.",
+  "perfNoteNoSpendDays": "Dani bez troškova: {count}.",
+  "perfNoteBiggestDay": "Dan s najvećom potrošnjom: {date} ({amount})."
 }

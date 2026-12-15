@@ -2498,5 +2498,14 @@
   "catDelete": "删除分类",
   "catHubHint": "点你自己的分类（✎）更换图标",
   "stkKindOwls": "猫头鹰表情",
-  "stkOwlLogo": "猫头鹰上的 DGOTIX 标志"
+  "stkOwlLogo": "猫头鹰上的 DGOTIX 标志",
+  "perfNoteSpendDown": "比上一期少花了{percent}（{amount}）。",
+  "perfNoteSpendUp": "比上一期多花了{percent}（{amount}）。",
+  "perfNoteCategoryUp": "{category}支出增加了{percent}（多{amount}）。",
+  "perfNoteCategoryDown": "{category}支出减少了{percent}（少{amount}）。",
+  "perfNoteOverspent": "你的支出比收入多{amount}。",
+  "perfNoteSaved": "你留住了收入的{percent}。",
+  "perfNoteTopShare": "{category}占你支出的{percent}。",
+  "perfNoteNoSpendDays": "无支出天数：{count}。",
+  "perfNoteBiggestDay": "支出最多的一天：{date}（{amount}）。"
 }

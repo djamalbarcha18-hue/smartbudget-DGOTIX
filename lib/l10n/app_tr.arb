@@ -2498,5 +2498,14 @@
   "catDelete": "Kategoriyi sil",
   "catHubHint": "Simgesini değiştirmek için kendi kategorine (✎) dokun",
   "stkKindOwls": "Baykuş ifadeleri",
-  "stkOwlLogo": "Baykuşta DGOTIX logosu"
+  "stkOwlLogo": "Baykuşta DGOTIX logosu",
+  "perfNoteSpendDown": "Önceki döneme göre {percent} daha az harcadınız ({amount}).",
+  "perfNoteSpendUp": "Önceki döneme göre {percent} daha fazla harcadınız ({amount}).",
+  "perfNoteCategoryUp": "{category} harcaması {percent} arttı ({amount} fazla).",
+  "perfNoteCategoryDown": "{category} harcaması {percent} azaldı ({amount} az).",
+  "perfNoteOverspent": "Harcamalarınız gelirinizi {amount} aştı.",
+  "perfNoteSaved": "Gelirinizin {percent} kadarını tuttunuz.",
+  "perfNoteTopShare": "Harcamalarınızın {percent} kadarı {category} oldu.",
+  "perfNoteNoSpendDays": "Harcamasız günler: {count}.",
+  "perfNoteBiggestDay": "En çok harcama yaptığınız gün: {date} ({amount})."
 }
