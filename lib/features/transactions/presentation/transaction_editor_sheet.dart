@@ -622,11 +622,9 @@ class _TransactionEditorSheetState
                       // discount) and drop the result in the field.
                       Padding(
                         padding: const EdgeInsets.only(top: 22),
-                        child: IconButton.filledTonal(
-                          key: const Key('amount-calculator'),
+                        child: _CalcFieldButton(
                           tooltip: l.navCalculator,
-                          icon: const Icon(Icons.calculate_outlined),
-                          onPressed: () async {
+                          onTap: () async {
                             FocusScope.of(context).unfocus();
                             final double? v = await AmountCalculatorSheet.show(
                                 context,
@@ -1377,6 +1375,41 @@ class _SplitSection extends StatelessWidget {
           ],
         ),
       ],
+    );
+  }
+}
+
+/// The calculator button beside the amount: the field's height, a light
+/// brand tint and a brand icon, clear in light and dark alike.
+class _CalcFieldButton extends StatelessWidget {
+  const _CalcFieldButton({required this.tooltip, required this.onTap});
+
+  final String tooltip;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final DsColors c = context.dsColors;
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        key: const Key('amount-calculator'),
+        color: c.brand.withValues(alpha: 0.14),
+        shape: RoundedRectangleBorder(
+          borderRadius: DsRadius.brMd,
+          side: BorderSide(color: c.brand.withValues(alpha: 0.45)),
+        ),
+        child: InkWell(
+          customBorder:
+              const RoundedRectangleBorder(borderRadius: DsRadius.brMd),
+          onTap: onTap,
+          child: SizedBox(
+            width: 52,
+            height: 52,
+            child: Icon(Icons.calculate_rounded, size: 26, color: c.brand),
+          ),
+        ),
+      ),
     );
   }
 }
