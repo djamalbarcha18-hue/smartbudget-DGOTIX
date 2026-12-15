@@ -120,7 +120,7 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
       const BackupReminderCard(),
       const InstallBanner(),
       if (waiting) ...<Widget>[
-        const PageSkeleton(child: _LoadingPanels()),
+        const PageSkeleton(child: _HomeSkeleton()),
       ] else if (!nothingYet) ...<Widget>[
         // Last month's story, the first week of the month.
         const MonthStoryHomeCard(),
@@ -155,10 +155,12 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
     ];
 
     final Widget page;
-    if (waiting || nothingYet) {
+    if (nothingYet) {
       // The greeting only before anything is recorded: afterwards the top
       // bar already has the logo and the month, and the home card says the
-      // rest.
+      // rest. While the records load, the page already has its final shape
+      // (tabs, then grey cards where the figures will be): nothing jumps
+      // when they arrive.
       page = SingleChildScrollView(
         // Room under the last card for the floating add button.
         padding: pad,
@@ -190,11 +192,15 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
                 DsSpacing.pageGutter, DsSpacing.pageGutter, 0),
             child: SmartGuideTarget(
                 anchor: GuideAnchor.dashboardHeader,
-                child: _Tabs(pages: _pages)),
+                child: _Tabs(pages: _pages, enabled: !waiting)),
           ),
           Expanded(
             child: PageView(
               controller: _pages,
+              // Nothing to compare yet while the records load.
+              physics: waiting
+                  ? const NeverScrollableScrollPhysics()
+                  : const PageScrollPhysics(),
               onPageChanged: (int i) =>
                   ref.read(dashboardTabProvider.notifier).state = i,
               children: <Widget>[
@@ -429,55 +435,6 @@ class _Shortcuts extends StatelessWidget {
 }
 
 
-/// Compact month/year period switcher for the dashboard overview.
-/// ②–④ while the data is on its way: each panel row at its real height,
-/// with skeleton cards.
-class _LoadingPanels extends StatelessWidget {
-  const _LoadingPanels();
-
-  @override
-  Widget build(BuildContext context) {
-    const double gap = DsSpacing.gridGap;
-    return const Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        _EqualRow(
-          height: 150,
-          children: <Widget>[
-            DsSkeletonCard(lines: 2),
-            DsSkeletonCard(lines: 2),
-            DsSkeletonCard(lines: 2),
-          ],
-        ),
-        SizedBox(height: gap),
-        _EqualRow(
-          height: 360,
-          narrowHeight: 420,
-          minRowWidth: 880,
-          children: <Widget>[
-            DsSkeletonChart(height: 360, bars: 6),
-            DsSkeletonChart(height: 360, bars: 6),
-          ],
-        ),
-        SizedBox(height: gap),
-        _PanelRow(
-          height: 380,
-          main: DsSkeletonChart(height: 380, bars: 12),
-          side: DsSkeletonCard(lines: 4),
-          sideNarrowHeight: 300,
-        ),
-        SizedBox(height: gap),
-        _PanelRow(
-          height: 392,
-          main: GlassCard(hoverable: false, child: DsSkeletonList(count: 5)),
-          side: DsSkeletonCard(lines: 4, progress: true),
-          sideNarrowHeight: 300,
-        ),
-        SizedBox(height: gap),
-      ],
-    );
-  }
-}
 
 /// The greeting for [now]: morning (5:00-11:59), afternoon (12:00-17:59),
 /// evening (18:00-4:59).
@@ -917,98 +874,7 @@ class _TableRow extends StatelessWidget {
   }
 }
 
-/// A row of equal cards at a fixed height (wide screens); stacked below
-/// [minRowWidth], each card [narrowHeight] tall (default: [height]).
-class _EqualRow extends StatelessWidget {
-  const _EqualRow({
-    required this.children,
-    required this.height,
-    this.narrowHeight,
-    this.minRowWidth = 700,
-  });
-  final List<Widget> children;
-  final double height;
-  final double? narrowHeight;
-  final double minRowWidth;
 
-  @override
-  Widget build(BuildContext context) {
-    const double gap = DsSpacing.gridGap;
-    return LayoutBuilder(
-      builder: (BuildContext context, BoxConstraints cons) {
-        if (cons.maxWidth < minRowWidth) {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              for (int i = 0; i < children.length; i++) ...<Widget>[
-                if (i > 0) const SizedBox(height: gap),
-                SizedBox(height: narrowHeight ?? height, child: children[i]),
-              ],
-            ],
-          );
-        }
-        return SizedBox(
-          height: height,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              for (int i = 0; i < children.length; i++) ...<Widget>[
-                if (i > 0) const SizedBox(width: gap),
-                Expanded(child: children[i]),
-              ],
-            ],
-          ),
-        );
-      },
-    );
-  }
-}
-
-/// The dashboard's analysis row: a main panel (8/12) beside a companion
-/// (4/12) at one shared height on wide screens; stacked full-width below.
-class _PanelRow extends StatelessWidget {
-  const _PanelRow({
-    required this.main,
-    required this.side,
-    required this.height,
-    this.sideNarrowHeight,
-  });
-
-  final Widget main;
-  final Widget side;
-  final double height;
-  final double? sideNarrowHeight;
-
-  @override
-  Widget build(BuildContext context) {
-    const double gap = DsSpacing.gridGap;
-    return LayoutBuilder(
-      builder: (BuildContext context, BoxConstraints cons) {
-        if (cons.maxWidth >= 1000) {
-          return SizedBox(
-            height: height,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                Expanded(flex: 8, child: main),
-                const SizedBox(width: gap),
-                Expanded(flex: 4, child: side),
-              ],
-            ),
-          );
-        }
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            SizedBox(height: height, child: main),
-            const SizedBox(height: gap),
-            SizedBox(height: sideNarrowHeight ?? height, child: side),
-          ],
-        );
-      },
-    );
-  }
-}
 
 /// One recent entry on a phone: its category badge, name and date, and the
 /// amount. A tap opens it, as everywhere else entries appear (the full
@@ -1069,9 +935,12 @@ final dashboardTabProvider = StateProvider<int>((ref) => 0);
 /// Home | Performance, underlined like the tabs people know. The line
 /// slides with the finger while the pages are swiped.
 class _Tabs extends ConsumerWidget {
-  const _Tabs({required this.pages});
+  const _Tabs({required this.pages, this.enabled = true});
 
   final PageController pages;
+
+  /// Off while the records load.
+  final bool enabled;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -1090,7 +959,7 @@ class _Tabs extends ConsumerWidget {
 
     Widget item(int i, String label) => Expanded(
           child: InkWell(
-            onTap: () => go(i),
+            onTap: enabled ? () => go(i) : null,
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: DsSpacing.sm),
               child: Center(
@@ -1166,5 +1035,26 @@ class _KeepAliveState extends State<_KeepAlive>
   Widget build(BuildContext context) {
     super.build(context);
     return widget.child;
+  }
+}
+
+/// The home page while the records load, in the shape it will have: the
+/// home card, the status rows, the last entries.
+class _HomeSkeleton extends StatelessWidget {
+  const _HomeSkeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    const double gap = DsSpacing.gridGap;
+    return const Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        SizedBox(height: 260, child: DsSkeletonCard(lines: 3)),
+        SizedBox(height: gap),
+        SizedBox(height: 150, child: DsSkeletonCard(lines: 3)),
+        SizedBox(height: gap),
+        GlassCard(hoverable: false, child: DsSkeletonList(count: 4)),
+      ],
+    );
   }
 }
