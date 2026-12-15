@@ -32,8 +32,24 @@ String pdfSafe(String s) {
       s.replaceAll(RegExp('[\u200E\u200F\u202A-\u202E\u2066-\u2069]'), '');
   if (!_arabicScript.hasMatch(clean)) return clean;
   // Only single spaces, so running it twice changes nothing.
-  return clean.replaceAll(RegExp('(?<! ) (?! )'), '  ');
+  return _figuresRtl(clean.replaceAll(RegExp('(?<! ) (?! )'), '  '));
 }
+
+/// In an Arabic-script line the PDF library sets a figure's "%" and its
+/// leading sign on the wrong side of the digits ("%89", "7.6+"): they are
+/// written on the other side here so they print where they belong ("89%",
+/// "+7.6"). Its own output is left alone, so running it twice changes
+/// nothing; a date's or a range's dash (a digit before it) is not a sign.
+String _figuresRtl(String s) => s
+    .replaceAllMapped(
+        RegExp(r'(?<![\d\p{L}%])([+\-−])(\d[\d,]*(?:\.\d+)?)%', unicode: true),
+        (Match m) => '%${m[2]}${m[1]}')
+    .replaceAllMapped(RegExp(r'(?<![\d%])(\d[\d,]*(?:\.\d+)?)%(?![\d+\-−])'),
+        (Match m) => '%${m[1]}')
+    .replaceAllMapped(
+        RegExp(r'(?<![\d\p{L}%])([+\-−])(\d[\d,]*(?:\.\d+)?)(?![\d%+\-−])',
+            unicode: true),
+        (Match m) => '${m[2]}${m[1]}');
 
 /// A single label/value line in the report.
 class ReportRow {
@@ -450,7 +466,8 @@ abstract final class ReportPdfBuilder {
             pw.SizedBox(height: 13),
           ],
           if (data.hasTop) ...<pw.Widget>[
-            _top(data),
+            // Kept on one page: the ranking split in two reads as two lists.
+            pw.Inseparable(child: _top(data)),
             pw.SizedBox(height: 14),
           ],
           if (data.hasLargest) ...<pw.Widget>[
@@ -1154,7 +1171,9 @@ abstract final class ReportPdfBuilder {
         children: <pw.Widget>[
           pw.Text(pdfSafe(d.footer),
               style: const pw.TextStyle(color: _muted, fontSize: 8)),
+          // Left to right in every language ("1 / 3", not "1/ 3").
           pw.Text('${ctx.pageNumber} / ${ctx.pagesCount}',
+              textDirection: pw.TextDirection.ltr,
               style: const pw.TextStyle(color: _muted, fontSize: 8)),
         ],
       ),
