@@ -2516,5 +2516,10 @@
   "perfPrevious": "이전 기간",
   "reportColVsYearAgo": "{period} 대비",
   "reportLargestTitle": "가장 큰 지출",
-  "reportIncomeSources": "수입원 {count}곳, 가장 큰 수입원이 {share}를 차지해요."
+  "reportIncomeSources": "수입원 {count}곳, 가장 큰 수입원이 {share}를 차지해요.",
+  "storyCoverName": "{name}의 머니 스토리",
+  "storyThrough": "{date}까지",
+  "storyCoverTeaser": "수입의 {percent}를 남겼어요",
+  "storyWinCalmDays": "지출 없는 날: {count}",
+  "storyEndPartial": "남은 한 달은 당신의 것"
 }

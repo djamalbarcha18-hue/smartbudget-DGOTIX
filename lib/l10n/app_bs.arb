@@ -2516,5 +2516,10 @@
   "perfPrevious": "Prethodni period",
   "reportColVsYearAgo": "vs. {period}",
   "reportLargestTitle": "Najveći troškovi",
-  "reportIncomeSources": "Prihod iz {count} izvora; najveći čini {share}."
+  "reportIncomeSources": "Prihod iz {count} izvora; najveći čini {share}.",
+  "storyCoverName": "Finansijska priča: {name}",
+  "storyThrough": "Do {date}",
+  "storyCoverTeaser": "Sačuvali ste {percent} prihoda",
+  "storyWinCalmDays": "Dani bez troškova: {count}",
+  "storyEndPartial": "Ostatak mjeseca je vaš"
 }

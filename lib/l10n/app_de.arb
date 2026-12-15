@@ -2516,5 +2516,10 @@
   "perfPrevious": "Vorzeitraum",
   "reportColVsYearAgo": "vs. {period}",
   "reportLargestTitle": "Größte Ausgaben",
-  "reportIncomeSources": "Einkommen aus {count} Quellen; die größte macht {share} aus."
+  "reportIncomeSources": "Einkommen aus {count} Quellen; die größte macht {share} aus.",
+  "storyCoverName": "{name}s Geldgeschichte",
+  "storyThrough": "Bis {date}",
+  "storyCoverTeaser": "Du hast {percent} deines Einkommens behalten",
+  "storyWinCalmDays": "Tage ohne Ausgaben: {count}",
+  "storyEndPartial": "Der Rest des Monats gehört dir"
 }

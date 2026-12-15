@@ -2516,5 +2516,10 @@
   "perfPrevious": "पिछली अवधि",
   "reportColVsYearAgo": "{period} की तुलना में",
   "reportLargestTitle": "सबसे बड़े खर्च",
-  "reportIncomeSources": "आय {count} स्रोतों से; सबसे बड़ा स्रोत {share} है।"
+  "reportIncomeSources": "आय {count} स्रोतों से; सबसे बड़ा स्रोत {share} है।",
+  "storyCoverName": "{name} की पैसों की कहानी",
+  "storyThrough": "{date} तक",
+  "storyCoverTeaser": "आपने अपनी आय का {percent} बचाया",
+  "storyWinCalmDays": "बिना खर्च वाले दिन: {count}",
+  "storyEndPartial": "बाकी महीना आपके हाथ में है"
 }

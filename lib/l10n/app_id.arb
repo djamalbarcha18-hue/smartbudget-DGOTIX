@@ -2516,5 +2516,10 @@
   "perfPrevious": "Periode sebelumnya",
   "reportColVsYearAgo": "vs. {period}",
   "reportLargestTitle": "Pengeluaran terbesar",
-  "reportIncomeSources": "Pemasukan dari {count} sumber; yang terbesar {share}."
+  "reportIncomeSources": "Pemasukan dari {count} sumber; yang terbesar {share}.",
+  "storyCoverName": "Kisah keuangan {name}",
+  "storyThrough": "Hingga {date}",
+  "storyCoverTeaser": "Anda menyimpan {percent} dari pemasukan",
+  "storyWinCalmDays": "Hari tanpa pengeluaran: {count}",
+  "storyEndPartial": "Sisa bulan ini milik Anda"
 }

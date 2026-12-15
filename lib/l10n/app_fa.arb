@@ -2516,5 +2516,10 @@
   "perfPrevious": "دوره قبل",
   "reportColVsYearAgo": "در برابر {period}",
   "reportLargestTitle": "بیشترین هزینه‌ها",
-  "reportIncomeSources": "درآمد از {count} منبع؛ بزرگ‌ترین آن {share} است."
+  "reportIncomeSources": "درآمد از {count} منبع؛ بزرگ‌ترین آن {share} است.",
+  "storyCoverName": "داستان مالی {name}",
+  "storyThrough": "تا {date}",
+  "storyCoverTeaser": "{percent} از درآمدتان را نگه داشتید",
+  "storyWinCalmDays": "روزهای بدون هزینه: {count}",
+  "storyEndPartial": "بقیه ماه در دست شماست"
 }

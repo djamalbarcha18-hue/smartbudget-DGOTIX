@@ -2516,5 +2516,10 @@
   "perfPrevious": "Lokacin da ya gabata",
   "reportColVsYearAgo": "idan aka kwatanta da {period}",
   "reportLargestTitle": "Kuɗaɗe mafi girma",
-  "reportIncomeSources": "Kuɗin shiga daga hanyoyi {count}; mafi girma shine {share}."
+  "reportIncomeSources": "Kuɗin shiga daga hanyoyi {count}; mafi girma shine {share}.",
+  "storyCoverName": "Labarin kuɗin {name}",
+  "storyThrough": "Zuwa {date}",
+  "storyCoverTeaser": "Kun ajiye {percent} na kuɗin shigarku",
+  "storyWinCalmDays": "Kwanaki ba tare da kashe kuɗi ba: {count}",
+  "storyEndPartial": "Sauran watan naku ne"
 }

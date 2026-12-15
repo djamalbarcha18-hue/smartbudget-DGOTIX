@@ -2516,5 +2516,10 @@
   "perfPrevious": "Kipindi kilichopita",
   "reportColVsYearAgo": "dhidi ya {period}",
   "reportLargestTitle": "Matumizi makubwa zaidi",
-  "reportIncomeSources": "Mapato kutoka vyanzo {count}; kikubwa zaidi ni {share}."
+  "reportIncomeSources": "Mapato kutoka vyanzo {count}; kikubwa zaidi ni {share}.",
+  "storyCoverName": "Hadithi ya pesa ya {name}",
+  "storyThrough": "Hadi {date}",
+  "storyCoverTeaser": "Ulibaki na {percent} ya mapato yako",
+  "storyWinCalmDays": "Siku bila matumizi: {count}",
+  "storyEndPartial": "Muda uliobaki wa mwezi ni wako"
 }

@@ -2516,5 +2516,10 @@
   "perfPrevious": "Periudha e mëparshme",
   "reportColVsYearAgo": "kundrejt {period}",
   "reportLargestTitle": "Shpenzimet më të mëdha",
-  "reportIncomeSources": "Të ardhura nga {count} burime; më i madhi përbën {share}."
+  "reportIncomeSources": "Të ardhura nga {count} burime; më i madhi përbën {share}.",
+  "storyCoverName": "Historia financiare e {name}",
+  "storyThrough": "Deri më {date}",
+  "storyCoverTeaser": "Ruajtët {percent} të të ardhurave",
+  "storyWinCalmDays": "Ditë pa shpenzime: {count}",
+  "storyEndPartial": "Pjesa tjetër e muajit është e juaja"
 }

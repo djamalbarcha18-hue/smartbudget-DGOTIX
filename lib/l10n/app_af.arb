@@ -2516,5 +2516,10 @@
   "perfPrevious": "Vorige tydperk",
   "reportColVsYearAgo": "teenoor {period}",
   "reportLargestTitle": "Grootste uitgawes",
-  "reportIncomeSources": "Inkomste uit {count} bronne; die grootste is {share} daarvan."
+  "reportIncomeSources": "Inkomste uit {count} bronne; die grootste is {share} daarvan.",
+  "storyCoverName": "{name} se geldstorie",
+  "storyThrough": "Tot {date}",
+  "storyCoverTeaser": "Jy het {percent} van jou inkomste behou",
+  "storyWinCalmDays": "Dae sonder uitgawes: {count}",
+  "storyEndPartial": "Die res van die maand is joune"
 }

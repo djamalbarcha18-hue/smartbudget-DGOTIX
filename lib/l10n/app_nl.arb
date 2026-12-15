@@ -2516,5 +2516,10 @@
   "perfPrevious": "Vorige periode",
   "reportColVsYearAgo": "vs. {period}",
   "reportLargestTitle": "Grootste uitgaven",
-  "reportIncomeSources": "Inkomen uit {count} bronnen; de grootste is {share} ervan."
+  "reportIncomeSources": "Inkomen uit {count} bronnen; de grootste is {share} ervan.",
+  "storyCoverName": "Het geldverhaal van {name}",
+  "storyThrough": "Tot {date}",
+  "storyCoverTeaser": "Je hield {percent} van je inkomen over",
+  "storyWinCalmDays": "Dagen zonder uitgaven: {count}",
+  "storyEndPartial": "De rest van de maand is van jou"
 }

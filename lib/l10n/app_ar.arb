@@ -2715,5 +2715,10 @@
   "perfPrevious": "الفترة السابقة",
   "reportColVsYearAgo": "مقابل {period}",
   "reportLargestTitle": "أكبر المصاريف",
-  "reportIncomeSources": "دخلك من {count} مصادر، وأكبرها يمثّل {share} منه."
+  "reportIncomeSources": "دخلك من {count} مصادر، وأكبرها يمثّل {share} منه.",
+  "storyCoverName": "قصة {name} المالية",
+  "storyThrough": "حتى {date}",
+  "storyCoverTeaser": "ادّخرتَ {percent} من دخلك",
+  "storyWinCalmDays": "أيام بلا مصاريف: {count}",
+  "storyEndPartial": "بقية الشهر بين يديك"
 }
