@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/core/l10n/date_text.dart';
 import 'package:smartbudget/core/money/amount_input.dart';
+import 'package:smartbudget/features/calculator/presentation/amount_calculator_sheet.dart';
 import 'package:smartbudget/core/money/currency.dart';
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
@@ -594,22 +595,50 @@ class _TransactionEditorSheetState
                       ),
                     );
                   }),
-                  DsTextField(
-                    label: l.fieldAmount,
-                    suffixText: cur.code,
-                    controller: _amount,
-                    // A new entry starts with the amount.
-                    autofocus:
-                        widget.existing == null && widget.prefill == null,
-                    prefixIcon: Icons.payments_outlined,
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
-                    ),
-                    validator: (String? v) {
-                      final double n = AmountInput.parse((v ?? '')) ??
-                          0;
-                      return n > 0 ? null : l.valAmountInvalid;
-                    },
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Expanded(
+                        child: DsTextField(
+                          label: l.fieldAmount,
+                          suffixText: cur.code,
+                          controller: _amount,
+                          // A new entry starts with the amount.
+                          autofocus: widget.existing == null &&
+                              widget.prefill == null,
+                          prefixIcon: Icons.payments_outlined,
+                          keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true,
+                          ),
+                          validator: (String? v) {
+                            final double n =
+                                AmountInput.parse((v ?? '')) ?? 0;
+                            return n > 0 ? null : l.valAmountInvalid;
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: DsSpacing.sm),
+                      // Work the amount out (prices added, a bill split, a
+                      // discount) and drop the result in the field.
+                      Padding(
+                        padding: const EdgeInsets.only(top: 22),
+                        child: IconButton.filledTonal(
+                          key: const Key('amount-calculator'),
+                          tooltip: l.navCalculator,
+                          icon: const Icon(Icons.calculate_outlined),
+                          onPressed: () async {
+                            FocusScope.of(context).unfocus();
+                            final double? v = await AmountCalculatorSheet.show(
+                                context,
+                                start: AmountInput.parse(_amount.text));
+                            if (v != null && mounted) {
+                              _amount.text = AmountInput.text(
+                                  double.parse(v.toStringAsFixed(2)));
+                            }
+                          },
+                        ),
+                      ),
+                    ],
                   ),
                   if (cur.code != base) ...<Widget>[
                     const SizedBox(height: DsSpacing.xs),
