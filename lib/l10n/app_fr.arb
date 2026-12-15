@@ -2513,5 +2513,8 @@
   "perfNoData": "Aucune opération sur cette période pour l'instant.",
   "perfUnconverted": "{count} opérations dans d'autres devises sans taux de change ne sont pas comptées.",
   "chartToDate": "à ce jour",
-  "perfPrevious": "Période précédente"
+  "perfPrevious": "Période précédente",
+  "reportColVsYearAgo": "vs {period}",
+  "reportLargestTitle": "Plus grosses dépenses",
+  "reportIncomeSources": "Revenus de {count} sources ; la plus grande en représente {share}."
 }

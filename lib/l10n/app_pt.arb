@@ -2513,5 +2513,8 @@
   "perfNoData": "Ainda não há registos neste período.",
   "perfUnconverted": "{count} registos noutras moedas não têm taxa de câmbio e não são contados.",
   "chartToDate": "até hoje",
-  "perfPrevious": "Período anterior"
+  "perfPrevious": "Período anterior",
+  "reportColVsYearAgo": "vs. {period}",
+  "reportLargestTitle": "Maiores despesas",
+  "reportIncomeSources": "Renda de {count} fontes; a maior representa {share}."
 }

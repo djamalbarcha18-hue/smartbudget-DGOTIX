@@ -2513,5 +2513,8 @@
   "perfNoData": "Bu dönemde henüz kayıt yok.",
   "perfUnconverted": "Diğer para birimlerindeki {count} kaydın döviz kuru yok ve sayılmadı.",
   "chartToDate": "bugüne kadar",
-  "perfPrevious": "Önceki dönem"
+  "perfPrevious": "Önceki dönem",
+  "reportColVsYearAgo": "{period} karşısında",
+  "reportLargestTitle": "En büyük harcamalar",
+  "reportIncomeSources": "Gelir {count} kaynaktan; en büyüğü {share}."
 }

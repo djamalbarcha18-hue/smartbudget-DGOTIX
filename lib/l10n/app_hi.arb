@@ -2513,5 +2513,8 @@
   "perfNoData": "इस अवधि में अभी कोई प्रविष्टि नहीं।",
   "perfUnconverted": "दूसरी मुद्राओं की {count} प्रविष्टियों की विनिमय दर नहीं है, वे गिनी नहीं गईं।",
   "chartToDate": "आज तक",
-  "perfPrevious": "पिछली अवधि"
+  "perfPrevious": "पिछली अवधि",
+  "reportColVsYearAgo": "{period} की तुलना में",
+  "reportLargestTitle": "सबसे बड़े खर्च",
+  "reportIncomeSources": "आय {count} स्रोतों से; सबसे बड़ा स्रोत {share} है।"
 }

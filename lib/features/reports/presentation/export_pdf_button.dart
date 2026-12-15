@@ -1,22 +1,16 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:pdf/widgets.dart' as pw;
 
 import 'package:smartbudget/features/ai/application/ai_consent.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
-import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/features/auth/application/auth_controller.dart';
 import 'package:smartbudget/features/reports/application/reports_controller.dart';
 import 'package:smartbudget/features/reports/domain/report_figures.dart';
 import 'package:smartbudget/features/reports/data/report_document.dart';
-import 'package:smartbudget/features/reports/data/report_fonts.dart';
-import 'package:smartbudget/features/reports/data/report_pdf.dart';
 import 'package:smartbudget/features/reports/data/report_insight_service.dart';
 import 'package:smartbudget/features/transactions/domain/categories.dart';
-import 'package:smartbudget/features/transactions/domain/finance_calculator.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 import 'package:smartbudget/features/billing/application/feature_gate_provider.dart';
 import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
@@ -25,6 +19,7 @@ import 'package:smartbudget/core/l10n/app_lang_context.dart';
 import 'package:smartbudget/design_system/notifications/app_notify.dart';
 import 'package:smartbudget/features/reports/presentation/report_pdf_preview_page.dart';
 import 'package:smartbudget/features/reports/presentation/pdf_export_pill.dart';
+import 'package:smartbudget/features/reports/presentation/report_pdf_maker.dart';
 
 /// Exports the current report as a branded DGOTIX PDF and shows it in the
 /// app (download / share from there).
@@ -116,7 +111,6 @@ class _ExportPdfButtonState extends ConsumerState<ExportPdfButton> {
     try {
       final ReportFigures f = ref.read(reportFiguresProvider);
       final int year = f.range.year;
-      final FinanceSummary s = f.summary;
       final String periodText = ReportDocument.periodText(f, l, lang);
 
       // Asked for before the document is laid out; a null answer (quota
@@ -145,31 +139,10 @@ class _ExportPdfButtonState extends ConsumerState<ExportPdfButton> {
         }
       }
 
-      progress(withInsight ? 0.55 : 0.25);
+      progress(withInsight ? 0.55 : 0.35);
 
-      final ReportPdfData data = ReportDocument.build(
-        figures: f,
-        l: l,
-        lang: lang,
-        now: AppClock.now(),
-        logoSvg: await ReportDocument.logo(),
-        insight: insight,
-      );
-
-      // Which faces this language and currency need (ReportFonts), loaded
-      // from the bundle so an export works with no network.
-      final ReportFontSet faces = ReportFonts.forLanguage(lang,
-          currencySymbol: s.income.currency.symbol);
-      Future<pw.Font> face(String path) async =>
-          pw.Font.ttf(await rootBundle.load(path));
-      final pw.Font base = await face(faces.base);
-      final pw.Font bold = await face(faces.bold);
-      final List<pw.Font> fallback = <pw.Font>[
-        for (final String path in faces.fallback) await face(path),
-      ];
-      progress(0.7);
-      final Uint8List bytes = await ReportPdfBuilder.build(data,
-          base: base, bold: bold, fallback: fallback);
+      final Uint8List bytes = await ReportPdfMaker.bytes(
+          figures: f, l: l, lang: lang, insight: insight);
       progress(1);
       // Handed back to the pill, which runs it only after its "PDF ready"
       // state has been seen: the report opens inside the app, with

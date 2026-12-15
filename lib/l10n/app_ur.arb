@@ -2513,5 +2513,8 @@
   "perfNoData": "اس مدت میں ابھی کوئی اندراج نہیں۔",
   "perfUnconverted": "دوسری کرنسیوں کے {count} اندراجات کی شرحِ تبادلہ نہیں، وہ شمار نہیں ہوئے۔",
   "chartToDate": "آج تک",
-  "perfPrevious": "پچھلی مدت"
+  "perfPrevious": "پچھلی مدت",
+  "reportColVsYearAgo": "{period} کے مقابلے میں",
+  "reportLargestTitle": "سب سے بڑے اخراجات",
+  "reportIncomeSources": "آمدنی {count} ذرائع سے؛ سب سے بڑا ذریعہ {share} ہے۔"
 }

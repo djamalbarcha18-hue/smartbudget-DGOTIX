@@ -2513,5 +2513,8 @@
   "perfNoData": "Belum ada catatan dalam tempoh ini.",
   "perfUnconverted": "{count} catatan dalam mata wang lain tiada kadar tukaran dan tidak dikira.",
   "chartToDate": "setakat hari ini",
-  "perfPrevious": "Tempoh sebelumnya"
+  "perfPrevious": "Tempoh sebelumnya",
+  "reportColVsYearAgo": "berbanding {period}",
+  "reportLargestTitle": "Perbelanjaan terbesar",
+  "reportIncomeSources": "Pendapatan daripada {count} sumber; yang terbesar {share}."
 }

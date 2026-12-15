@@ -37,15 +37,23 @@ String pdfSafe(String s) {
 
 /// A single label/value line in the report.
 class ReportRow {
-  const ReportRow(this.label, this.value);
+  const ReportRow(this.label, this.value,
+      {this.share, this.change, this.changeUp});
   final String label;
   final String value;
+
+  /// Its share of the table's total ("61%"), or null.
+  final String? share;
+
+  /// Against the period before ("+40.0%"), or null; [changeUp] colours it.
+  final String? change;
+  final bool? changeUp;
 }
 
 /// A line of the comparison table: this period against the one before it.
 class ReportComparisonRow {
   const ReportComparisonRow(this.label, this.now, this.before, this.change,
-      {this.up});
+      {this.up, this.yearAgo, this.yearAgoUp});
 
   final String label;
   final String now;
@@ -58,6 +66,11 @@ class ReportComparisonRow {
   /// Colour is never the only carrier: the sign is in [change] too, for a
   /// reader printing in black and white.
   final bool? up;
+
+  /// The change against the same period a year earlier ("+8.0%"), or null
+  /// when there is no such period; [yearAgoUp] colours it like [up].
+  final String? yearAgo;
+  final bool? yearAgoUp;
 }
 
 /// A small titled panel: the budget, the debts, the health score.
@@ -194,7 +207,20 @@ class ReportPdfData {
     this.renewals = const <ReportRow>[],
     this.givingTitle,
     this.giving = const <ReportRow>[],
+    this.largestTitle,
+    this.largest = const <ReportRow>[],
+    this.incomeNote,
   });
+
+  /// Under the income table: how many sources, and the largest one's
+  /// share (half-year and year reports), or null.
+  final String? incomeNote;
+
+  /// The period's largest expenses (date · category · note, amount).
+  final String? largestTitle;
+  final List<ReportRow> largest;
+
+  bool get hasLargest => largestTitle != null && largest.isNotEmpty;
 
   final String title; // functional report title
   final String subtitle; // period · year
@@ -427,6 +453,10 @@ abstract final class ReportPdfBuilder {
             _top(data),
             pw.SizedBox(height: 14),
           ],
+          if (data.hasLargest) ...<pw.Widget>[
+            _table(data.largestTitle!, data.largest, ''),
+            pw.SizedBox(height: 13),
+          ],
           if (data.hasRisks) ...<pw.Widget>[
             _risks(data),
             pw.SizedBox(height: 13),
@@ -443,7 +473,8 @@ abstract final class ReportPdfBuilder {
             _table(data.renewalsTitle!, data.renewals, ''),
             pw.SizedBox(height: 13),
           ],
-          _table(data.incomeTitle, data.income, data.emptyLabel),
+          _table(data.incomeTitle, data.income, data.emptyLabel,
+              note: data.incomeNote),
           if (data.showExpenseTable) ...<pw.Widget>[
             pw.SizedBox(height: 13),
             _table(data.expenseTitle, data.expenses, data.emptyLabel),
@@ -570,8 +601,14 @@ abstract final class ReportPdfBuilder {
           if (d.comparisonHeaders.length == 3)
             _headerRow(<String>['', ...d.comparisonHeaders],
                 flex: const <int>[4, 3, 3, 2]),
+          // With the same period a year earlier: a fifth column.
+          if (d.comparisonHeaders.length == 4)
+            _headerRow(<String>['', ...d.comparisonHeaders],
+                flex: const <int>[4, 3, 3, 2, 2]),
           for (int i = 0; i < d.comparison.length; i++)
-            _comparisonRow(d.comparison[i], last: i == d.comparison.length - 1),
+            _comparisonRow(d.comparison[i],
+                last: i == d.comparison.length - 1,
+                yearAgo: d.comparisonHeaders.length == 4),
         ],
       ),
     );
@@ -708,8 +745,11 @@ abstract final class ReportPdfBuilder {
     ]);
   }
 
-  static pw.Widget _comparisonRow(ReportComparisonRow r, {required bool last}) {
+  static pw.Widget _comparisonRow(ReportComparisonRow r,
+      {required bool last, bool yearAgo = false}) {
     final PdfColor tone = r.up == null ? _muted : (r.up! ? _up : _down);
+    final PdfColor yaTone =
+        r.yearAgoUp == null ? _muted : (r.yearAgoUp! ? _up : _down);
     return pw.Container(
       padding: const pw.EdgeInsets.symmetric(vertical: 4),
       decoration: last
@@ -742,6 +782,15 @@ abstract final class ReportPdfBuilder {
                 style: pw.TextStyle(
                     color: tone, fontWeight: pw.FontWeight.bold, fontSize: 9)),
           ),
+          if (yearAgo)
+            pw.Expanded(
+              flex: 2,
+              child: pw.Text(pdfSafe(r.yearAgo ?? '—'),
+                  style: pw.TextStyle(
+                      color: yaTone,
+                      fontWeight: pw.FontWeight.bold,
+                      fontSize: 9)),
+            ),
         ],
       ),
     );
@@ -1243,7 +1292,10 @@ abstract final class ReportPdfBuilder {
     );
   }
 
-  static pw.Widget _table(String title, List<ReportRow> rows, String empty) {
+  static pw.Widget _table(String title, List<ReportRow> rows, String empty,
+      {String? note}) {
+    final bool extra =
+        rows.any((ReportRow r) => r.share != null || r.change != null);
     return _sectionRows(title, <pw.Widget>[
       if (rows.isEmpty)
         pw.Text(pdfSafe(empty),
@@ -1262,6 +1314,24 @@ abstract final class ReportPdfBuilder {
                       style: const pw.TextStyle(color: _ink, fontSize: 10)),
                 ),
                 pw.SizedBox(width: 10),
+                // A source's weight and its move, beside its amount.
+                if (extra) ...<pw.Widget>[
+                  pw.SizedBox(
+                    width: 38,
+                    child: pw.Text(pdfSafe(r.share ?? ''),
+                        style: const pw.TextStyle(color: _muted, fontSize: 9)),
+                  ),
+                  pw.SizedBox(
+                    width: 48,
+                    child: pw.Text(pdfSafe(r.change ?? ''),
+                        style: pw.TextStyle(
+                            color: r.changeUp == null
+                                ? _muted
+                                : (r.changeUp! ? _up : _down),
+                            fontWeight: pw.FontWeight.bold,
+                            fontSize: 9)),
+                  ),
+                ],
                 pw.Text(pdfSafe(r.value),
                     style: const pw.TextStyle(
                         color: _ink,
@@ -1270,6 +1340,12 @@ abstract final class ReportPdfBuilder {
               ],
             ),
           ),
+      if (note != null)
+        pw.Padding(
+          padding: const pw.EdgeInsets.only(top: 6),
+          child: pw.Text(pdfSafe(note),
+              style: const pw.TextStyle(color: _muted, fontSize: 9)),
+        ),
     ], lead: 2);
   }
 }

@@ -2513,5 +2513,8 @@
   "perfNoData": "Ende pa regjistrime në këtë periudhë.",
   "perfUnconverted": "{count} regjistrime në monedha të tjera nuk kanë kurs këmbimi dhe nuk llogariten.",
   "chartToDate": "deri sot",
-  "perfPrevious": "Periudha e mëparshme"
+  "perfPrevious": "Periudha e mëparshme",
+  "reportColVsYearAgo": "kundrejt {period}",
+  "reportLargestTitle": "Shpenzimet më të mëdha",
+  "reportIncomeSources": "Të ardhura nga {count} burime; më i madhi përbën {share}."
 }

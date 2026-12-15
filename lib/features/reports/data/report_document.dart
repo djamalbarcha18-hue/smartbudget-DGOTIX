@@ -23,6 +23,7 @@ import 'package:smartbudget/features/reports/domain/report_period.dart';
 import 'package:smartbudget/features/reports/domain/report_range.dart';
 import 'package:smartbudget/features/transactions/domain/categories.dart';
 import 'package:smartbudget/features/transactions/domain/finance_calculator.dart';
+import 'package:smartbudget/features/transactions/domain/transaction.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
 abstract final class ReportDocument {
@@ -84,6 +85,15 @@ abstract final class ReportDocument {
               _rangeLabel(figures.range, l, lang),
               _rangeLabel(figures.range.previous, l, lang),
               l.reportColChange,
+              // The same period a year earlier, when there was one.
+              if (figures.lastYear != null)
+                l.reportColVsYearAgo(_rangeLabel(
+                    ReportRange(
+                        period: figures.range.period,
+                        year: figures.range.year - 1,
+                        sub: figures.range.sub),
+                    l,
+                    lang)),
             ]
           : const <String>[],
       noComparisonLabel: l.reportNoPrevious,
@@ -132,6 +142,16 @@ abstract final class ReportDocument {
       risks: yearly && figures.healthScore != null
           ? <String>[for (final HealthRisk r in figures.risks) _risk(r, l)]
           : const <String>[],
+      largestTitle: l.reportLargestTitle,
+      largest: <ReportRow>[
+        for (final Transaction t in figures.largest)
+          ReportRow(
+            '${t.date.day} ${MonthNames.short(lang: lang)[t.date.month - 1]}'
+            ' · ${Catalog.label(t.category, lang: lang)}'
+            '${t.description.trim().isEmpty || t.description.trim() == t.category ? '' : ' — ${t.description.trim()}'}',
+            money(t.amount),
+          ),
+      ],
       topTitle: l.reportTopCategories,
       top: _top(figures, lang, money, l,
           count: _topCount(period)),
@@ -144,9 +164,14 @@ abstract final class ReportDocument {
       incomeTitle: l.reportIncomeByCategory,
       // A year lists every source; shorter reports the largest few and the
       // rest summed, so a long list does not push the page over.
-      income: yearly
-          ? _rows(figures.income, lang)
-          : _rowsCapped(figures.income, lang, l, figures.currency),
+      // Each source with its share of the income and its move against the
+      // period before: where the money comes from, and what is growing.
+      income: _incomeRows(figures, lang, l, all: yearly),
+      incomeNote: assessed && figures.income.length >= 2
+          ? l.reportIncomeSources(
+              '${figures.income.length}',
+              '${(figures.income.first.amount.minorUnits * 100 / figures.summary.income.minorUnits).round()}%')
+          : null,
       expenseTitle: l.reportExpenseByCategory,
       expenses: _rows(figures.expenses, lang),
       // The year's breakdown is every category: in the bars, and in the
@@ -436,18 +461,35 @@ abstract final class ReportDocument {
       return invert ? !c.isUp : c.isUp;
     }
 
+    // Against the same period a year earlier, when there was one.
+    final FinanceSummary? ya = f.lastYear;
+    PeriodChange? yc(Money now, Money then) =>
+        ya == null ? null : PeriodChange(now: now, before: then);
+    final PeriodChange? yInc = ya == null ? null : yc(f.summary.income, ya.income);
+    final PeriodChange? yExp =
+        ya == null ? null : yc(f.summary.expense, ya.expense);
+    final PeriodChange? yNet = ya == null ? null : yc(f.summary.net, ya.net);
+    final double? yRate =
+        ya == null ? null : f.summary.savingsRate - ya.savingsRate;
+
     // Spending less is the good direction, so the arrow is inverted for it:
     // colour follows what the figure means, not which way it moved.
     return <ReportComparisonRow>[
       ReportComparisonRow(l.kpiTotalIncome, money(f.summary.income),
           money(was.income), pct(f.incomeChange!),
-          up: dir(f.incomeChange!)),
+          up: dir(f.incomeChange!),
+          yearAgo: yInc == null ? null : pct(yInc),
+          yearAgoUp: yInc == null ? null : dir(yInc)),
       ReportComparisonRow(l.kpiTotalExpenses, money(f.summary.expense),
           money(was.expense), pct(f.expenseChange!),
-          up: dir(f.expenseChange!, invert: true)),
+          up: dir(f.expenseChange!, invert: true),
+          yearAgo: yExp == null ? null : pct(yExp),
+          yearAgoUp: yExp == null ? null : dir(yExp, invert: true)),
       ReportComparisonRow(l.kpiNetProfit, money(f.summary.net), money(was.net),
           pct(f.netChange!),
-          up: dir(f.netChange!)),
+          up: dir(f.netChange!),
+          yearAgo: yNet == null ? null : pct(yNet),
+          yearAgoUp: yNet == null ? null : dir(yNet)),
       ReportComparisonRow(
         l.kpiSavingsRate,
         MoneyFormatter.percent(f.summary.savingsRate),
@@ -456,6 +498,10 @@ abstract final class ReportDocument {
         up: _roundsToZero(f.savingsRateChange! * 100)
             ? null
             : f.savingsRateChange! > 0,
+        yearAgo: yRate == null ? null : l.reportPointsChange(_points(yRate)),
+        yearAgoUp: yRate == null || _roundsToZero(yRate * 100)
+            ? null
+            : yRate > 0,
       ),
     ];
   }
@@ -580,18 +626,48 @@ abstract final class ReportDocument {
 
   /// The largest [keep] lines and, when there are more, one line with the
   /// rest summed — so the total still adds up.
-  static List<ReportRow> _rowsCapped(List<CategoryTotal> totals, AppLang lang,
-      AppLocalizations l, String currency,
-      {int keep = 3}) {
-    if (totals.length <= keep + 1) return _rows(totals, lang);
-    final int rest = totals
-        .skip(keep)
-        .fold<int>(0, (int a, CategoryTotal t) => a + t.amount.minorUnits);
-    return <ReportRow>[
-      ..._rows(totals.take(keep).toList(), lang),
-      ReportRow(l.reportOtherCategories,
-          MoneyFormatter.format(Money(rest, currency))),
+  static List<ReportRow> _incomeRows(
+      ReportFigures f, AppLang lang, AppLocalizations l,
+      {required bool all}) {
+    final int total = f.summary.income.minorUnits;
+    if (total <= 0) return _rows(f.income, lang);
+    final Map<String, int> before = <String, int>{
+      for (final CategoryTotal t in f.previousIncome)
+        t.category: t.amount.minorUnits,
+    };
+    String share(int v) => '${(v * 100 / total).round()}%';
+    ReportRow row(String label, int v, int? was) {
+      String? change;
+      bool? up;
+      if (f.hasComparison && was != null && was > 0) {
+        final double r = (v - was) / was * 100;
+        if (_roundsToZero(r)) {
+          change = '0.0%';
+        } else {
+          change = '${r >= 0 ? '+' : ''}${r.toStringAsFixed(1)}%';
+          up = r > 0;
+        }
+      }
+      return ReportRow(label, MoneyFormatter.format(Money(v, f.currency)),
+          share: share(v), change: change, changeUp: up);
+    }
+
+    const int keep = 3;
+    final List<CategoryTotal> shown = all || f.income.length <= keep + 1
+        ? f.income
+        : f.income.take(keep).toList();
+    final List<ReportRow> rows = <ReportRow>[
+      for (final CategoryTotal t in shown)
+        row(Catalog.label(t.category, lang: lang), t.amount.minorUnits,
+            before[t.category]),
     ];
+    if (shown.length < f.income.length) {
+      final int rest = f.income
+          .skip(keep)
+          .fold<int>(0, (int a, CategoryTotal t) => a + t.amount.minorUnits);
+      rows.add(row(l.reportOtherCategories, rest, null));
+    }
+    return rows;
   }
 
   static List<ReportRow> _rows(List<CategoryTotal> totals, AppLang lang) =>

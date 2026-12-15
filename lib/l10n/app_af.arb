@@ -2513,5 +2513,8 @@
   "perfNoData": "Nog geen inskrywings in hierdie tydperk nie.",
   "perfUnconverted": "{count} inskrywings in ander geldeenhede het geen wisselkoers nie en word nie getel nie.",
   "chartToDate": "tot op datum",
-  "perfPrevious": "Vorige tydperk"
+  "perfPrevious": "Vorige tydperk",
+  "reportColVsYearAgo": "teenoor {period}",
+  "reportLargestTitle": "Grootste uitgawes",
+  "reportIncomeSources": "Inkomste uit {count} bronne; die grootste is {share} daarvan."
 }

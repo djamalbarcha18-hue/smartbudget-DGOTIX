@@ -2513,5 +2513,8 @@
   "perfNoData": "Još nema unosa u ovom periodu.",
   "perfUnconverted": "{count} unosa u drugim valutama nema kurs i ne računaju se.",
   "chartToDate": "do danas",
-  "perfPrevious": "Prethodni period"
+  "perfPrevious": "Prethodni period",
+  "reportColVsYearAgo": "vs. {period}",
+  "reportLargestTitle": "Najveći troškovi",
+  "reportIncomeSources": "Prihod iz {count} izvora; najveći čini {share}."
 }

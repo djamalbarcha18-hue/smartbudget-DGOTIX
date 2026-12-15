@@ -2712,5 +2712,8 @@
   "perfNoData": "لا معاملات في هذه الفترة بعد.",
   "perfUnconverted": "{count} معاملات بعملات أخرى بلا سعر صرف، غير محسوبة.",
   "chartToDate": "حتى اليوم",
-  "perfPrevious": "الفترة السابقة"
+  "perfPrevious": "الفترة السابقة",
+  "reportColVsYearAgo": "مقابل {period}",
+  "reportLargestTitle": "أكبر المصاريف",
+  "reportIncomeSources": "دخلك من {count} مصادر، وأكبرها يمثّل {share} منه."
 }

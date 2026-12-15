@@ -15,6 +15,7 @@ import 'package:smartbudget/features/budget/domain/budget_target.dart';
 import 'package:smartbudget/features/debts/domain/debt_calculator.dart';
 import 'package:smartbudget/features/financial_health/domain/health_engine.dart';
 import 'package:smartbudget/features/goals/domain/goal.dart';
+import 'package:smartbudget/features/reports/domain/report_period.dart';
 import 'package:smartbudget/features/reports/domain/report_range.dart';
 import 'package:smartbudget/features/transactions/domain/finance_calculator.dart';
 import 'package:smartbudget/features/transactions/domain/transaction.dart';
@@ -118,6 +119,9 @@ class ReportFigures {
     required this.budget,
     required this.year,
     this.previous,
+    this.lastYear,
+    this.largest = const <Transaction>[],
+    this.previousIncome = const <CategoryTotal>[],
     this.debts,
     this.healthScore,
     this.excludedCount = 0,
@@ -185,6 +189,16 @@ class ReportFigures {
   /// names zakat beside charity; off, it speaks only of giving.
   final bool islamic;
 
+  /// The same period a year earlier (not for a yearly report, whose period
+  /// before already is the year before); null when nothing was recorded then.
+  final FinanceSummary? lastYear;
+
+  /// The period's largest expenses, in the report's currency, largest first.
+  final List<Transaction> largest;
+
+  /// The period before's income by source (each source's change).
+  final List<CategoryTotal> previousIncome;
+
   bool get hasComparison => previous != null;
 
   PeriodChange? get incomeChange => previous == null
@@ -230,6 +244,21 @@ class ReportFigures {
         .toList(growable: false);
 
     final ReportRange before = range.previous;
+    final ReportRange? yearAgo = range.period == ReportPeriod.yearly
+        ? null
+        : ReportRange(period: range.period, year: range.year - 1, sub: range.sub);
+    final List<Transaction> inYearAgo = yearAgo == null
+        ? const <Transaction>[]
+        : ledger
+            .where((Transaction t) => yearAgo.contains(t.date))
+            .toList(growable: false);
+    // The largest expenses, as the report's currency counts them.
+    final List<Transaction> spent = <Transaction>[
+      for (final Transaction t in inRange)
+        if (!t.isIncome)
+          if (t.inCurrency(currency) case final Transaction v) v,
+    ]..sort((Transaction a, Transaction b) =>
+        b.amount.minorUnits.compareTo(a.amount.minorUnits));
     final List<Transaction> inBefore = ledger
         .where((Transaction t) => before.contains(t.date))
         .toList(growable: false);
@@ -257,6 +286,12 @@ class ReportFigures {
       previous: inBefore.isEmpty
           ? null
           : FinanceCalculator.summarize(inBefore, currency),
+      lastYear: inYearAgo.isEmpty
+          ? null
+          : FinanceCalculator.summarize(inYearAgo, currency),
+      largest: spent.take(5).toList(growable: false),
+      previousIncome: FinanceCalculator.categoryTotals(
+          inBefore, TransactionType.income, currency),
       debts: debts,
       healthScore: healthScore,
       excludedCount: excluded,
