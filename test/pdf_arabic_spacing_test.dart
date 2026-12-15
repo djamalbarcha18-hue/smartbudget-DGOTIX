@@ -51,4 +51,21 @@ void main() {
           pdfSafe('SmartBudget — تقرير سنوي'), 'SmartBudget  —  تقرير  سنوي');
     });
   });
+
+  group('figures inside Arabic lines', () {
+    test('a percent is written where it will print right', () {
+      expect(pdfSafe('ادّخرت 89% من دخلك (82%).'),
+          'ادّخرت  %89  من  دخلك  (%82).');
+    });
+    test('a sign too, and both together', () {
+      expect(pdfSafe('+7.6 نقطة'), '7.6+  نقطة');
+      expect(pdfSafe('ارتفع +12.5% هذا'), 'ارتفع  %12.5+  هذا');
+    });
+    test('dates and Latin lines are left alone; twice is once', () {
+      expect(pdfSafe('حان موعد (2026-12-08)'), 'حان  موعد  (2026-12-08)');
+      expect(pdfSafe('+1.3%'), '+1.3%');
+      const String s = 'أنفقت أقل بـ 18% (-1,250.50 د.ج)';
+      expect(pdfSafe(pdfSafe(s)), pdfSafe(s));
+    });
+  });
 }

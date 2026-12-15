@@ -143,7 +143,11 @@ abstract final class ReportDocument {
           ? <String>[for (final HealthRisk r in figures.risks) _risk(r, l)]
           : const <String>[],
       largestTitle: l.reportLargestTitle,
-      largest: <ReportRow>[
+      // Only with a few expenses to rank: one or two would repeat the
+      // categories above them.
+      largest: figures.largest.length < 3
+          ? const <ReportRow>[]
+          : <ReportRow>[
         for (final Transaction t in figures.largest)
           ReportRow(
             '${t.date.day} ${MonthNames.short(lang: lang)[t.date.month - 1]}'
@@ -153,8 +157,10 @@ abstract final class ReportDocument {
           ),
       ],
       topTitle: l.reportTopCategories,
-      top: _top(figures, lang, money, l,
-          count: _topCount(period)),
+      // One category is 100% of the spending: a bar that says nothing.
+      top: figures.expenses.length < 2
+          ? const <ReportBar>[]
+          : _top(figures, lang, money, l, count: _topCount(period)),
       givingTitle: yearly
           ? (figures.islamic ? l.reportGivingTitleIslamic : l.reportGivingTitle)
           : null,
