@@ -41,6 +41,7 @@ class InviteRewardsCard extends ConsumerWidget {
     final String? code = ref.watch(referralCodeProvider).valueOrNull;
     // The welcome gift of someone who was invited, while it runs.
     final DateTime? giftAt = ref.watch(welcomeGiftProvider).valueOrNull;
+    final RewardJourney journey = ref.watch(rewardJourneyProvider);
     final DateTime? giftEnds =
         ReferralRewards.welcomeGiftActive(giftAt, AppClock.now())
             ? ReferralRewards.welcomeGiftEnds(giftAt)
@@ -52,11 +53,20 @@ class InviteRewardsCard extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           DsSectionHeader(
-            title: l.journeyTitle,
+            title: l.inviteHeadline,
+            maxLines: 2,
             icon: Icons.card_giftcard_rounded,
           ),
           const SizedBox(height: DsSpacing.sm),
-          Text(l.inviteBody, style: t.bodySmall?.copyWith(color: c.textMuted)),
+          Text(l.inviteBodyShort,
+              style: t.bodyMedium?.copyWith(color: c.textMuted, height: 1.4)),
+          // What sharing earns, in plain sight before the first reward: a
+          // locked ladder alone gives no reason to share. Once one is earned
+          // the ladder and the pick panel name them.
+          if (journey.picked.isEmpty && journey.picksAvailable == 0) ...<Widget>[
+            const SizedBox(height: DsSpacing.md),
+            const _RewardChips(),
+          ],
           if (giftEnds != null) ...<Widget>[
             const SizedBox(height: DsSpacing.sm),
             Row(
@@ -617,7 +627,9 @@ class _Progress extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Text(
-          l.inviteProgressLine(journey.activated, journey.nextMilestone),
+          journey.friendsToNext > 0
+              ? l.inviteLeft(journey.friendsToNext)
+              : l.inviteProgressLine(journey.activated, journey.nextMilestone),
           style: Theme.of(context)
               .textTheme
               .labelMedium
@@ -640,6 +652,59 @@ class _Progress extends StatelessWidget {
               valueColor: AlwaysStoppedAnimation<Color>(c.brand),
             ),
           ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The three rewards, visible before any is earned: what the ladder opens.
+class _RewardChips extends StatelessWidget {
+  const _RewardChips();
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Text(l.inviteRewards,
+            style: t.labelMedium?.copyWith(
+                color: c.textMuted, fontWeight: FontWeight.w700)),
+        const SizedBox(height: DsSpacing.xs),
+        Wrap(
+          spacing: DsSpacing.sm,
+          runSpacing: DsSpacing.sm,
+          children: <Widget>[
+            for (final ReferralReward r in ReferralReward.values)
+              Container(
+                padding: const EdgeInsets.symmetric(
+                    horizontal: DsSpacing.md, vertical: DsSpacing.sm),
+                decoration: BoxDecoration(
+                  borderRadius: DsRadius.brMd,
+                  color: c.brand.withValues(alpha: 0.08),
+                  border: Border.all(color: c.brand.withValues(alpha: 0.35)),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Icon(_rewardIcon(r), size: 18, color: c.brand),
+                    const SizedBox(width: DsSpacing.xs),
+                    Flexible(
+                      child: Text(
+                          r == ReferralReward.higherLimits
+                              ? l.rewardHigherLimitsShort
+                              : rewardName(l, r),
+                          style: t.labelMedium?.copyWith(
+                              color: c.textPrimary,
+                              fontWeight: FontWeight.w600)),
+                    ),
+                  ],
+                ),
+              ),
+          ],
         ),
       ],
     );

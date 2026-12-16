@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:smartbudget/features/auth/application/auth_controller.dart';
 import 'package:smartbudget/features/backup/application/backup_export.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
-import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/features/account/application/account_deletion.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
@@ -19,27 +18,18 @@ class DeleteAccountSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l = AppLocalizations.of(context);
     final DsColors c = context.dsColors;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Text(l.deleteAccountHint,
-            style: Theme.of(context)
-                .textTheme
-                .bodySmall
-                ?.copyWith(color: c.textMuted)),
-        const SizedBox(height: DsSpacing.md),
-        OutlinedButton.icon(
-          style: OutlinedButton.styleFrom(
-            foregroundColor: c.expense,
-            side: BorderSide(color: c.expense.withValues(alpha: 0.6)),
-            shape: const RoundedRectangleBorder(borderRadius: DsRadius.brMd),
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-          ),
-          icon: const Icon(Icons.person_remove_outlined, size: 18),
-          label: Text(l.deleteAccount),
-          onPressed: () => _confirm(context, ref),
+    // A quiet text link, not a red button: easy to find for whoever looks
+    // for it, hard to tap by mistake. The dialog explains what is lost and
+    // asks for a typed word.
+    return Center(
+      child: TextButton(
+        style: TextButton.styleFrom(
+          foregroundColor: c.textMuted,
+          textStyle: Theme.of(context).textTheme.labelMedium,
         ),
-      ],
+        onPressed: () => _confirm(context, ref),
+        child: Text(l.deleteAccount),
+      ),
     );
   }
 

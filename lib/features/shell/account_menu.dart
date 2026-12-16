@@ -29,10 +29,11 @@ String maskEmail(String email) {
   return '${local.take(keep)}•••@$domain';
 }
 
-enum _AccountAction { invite, signOut }
+enum _AccountAction { invite }
 
 /// The avatar in the top bar and the small account menu under it: the
-/// account (fixed title + masked e-mail) and sign out. Settings live in the
+/// account (fixed title + masked e-mail) and sharing with friends to unlock
+/// Pro features. Sign out and account deletion are in Settings → Security. Settings live in the
 /// side menu, so they are not repeated here. Everything shown comes from the current session:
 /// opening it asks the backend for nothing.
 class AccountMenuButton extends ConsumerStatefulWidget {
@@ -80,11 +81,8 @@ class _AccountMenuButtonState extends ConsumerState<AccountMenuButton> {
       onCanceled: () => _set(false),
       onSelected: (_AccountAction a) {
         _set(false);
-        // The same sign-out as before.
-        if (a == _AccountAction.signOut) {
-          ref.read(authControllerProvider.notifier).signOut();
-        }
-        // Invite friends and the rewards (moved here from Settings).
+        // Share with friends and unlock Pro features: kept one tap from the
+        // avatar. Signing out lives in Settings → Security.
         if (a == _AccountAction.invite) ShareAppSheet.show(context);
       },
       itemBuilder: (BuildContext context) => <PopupMenuEntry<_AccountAction>>[
@@ -266,20 +264,11 @@ class _AccountPanelState extends State<_AccountPanel>
                 const SizedBox(height: DsSpacing.xs),
                 _Row(
                   icon: Icons.card_giftcard_rounded,
-                  label: l.shareTabInvite,
+                  label: l.accountMenuShare,
                   color: c.textPrimary,
                   iconColor: c.brand,
                   hover: c.brand.withValues(alpha: 0.08),
                   onTap: () => _pick(_AccountAction.invite),
-                ),
-                // A calm red: softened toward the text colour.
-                _Row(
-                  icon: Icons.logout_rounded,
-                  label: l.authSignOut,
-                  color: Color.lerp(c.expense, c.textPrimary, 0.22)!,
-                  iconColor: Color.lerp(c.expense, c.textPrimary, 0.22)!,
-                  hover: c.expense.withValues(alpha: 0.08),
-                  onTap: () => _pick(_AccountAction.signOut),
                 ),
               ],
             ),
@@ -344,7 +333,7 @@ class _Row extends StatelessWidget {
                 Expanded(
                   child: Text(
                     label,
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: Theme.of(context)
                         .textTheme

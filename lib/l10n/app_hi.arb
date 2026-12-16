@@ -2485,9 +2485,9 @@
   "setHelpTitle": "सहायता और परिचय",
   "setCategoriesSub": "आय और खर्च की श्रेणियाँ, आइकन",
   "setFeaturesSub": "वैकल्पिक और इस्लामी सुविधाएँ",
-  "setSecuritySub": "लॉक, राशि छिपाना, खाता हटाना",
+  "setSecuritySub": "लॉक, राशि छिपाना, साइन आउट, खाता हटाना",
   "setDataSub": "बैकअप, सिंक, निर्यात",
-  "setAccountSub": "आपका प्लान, आमंत्रण, साइन आउट",
+  "setAccountSub": "आपका प्लान, आमंत्रण",
   "setHelpSub": "संपर्क, गाइड, प्रश्न, परिचय",
   "setSearchHint": "सेटिंग्स खोजें",
   "setSearchNone": "इस नाम की कोई सेटिंग नहीं",
@@ -2521,5 +2521,10 @@
   "storyThrough": "{date} तक",
   "storyCoverTeaser": "आपने अपनी आय का {percent} बचाया",
   "storyWinCalmDays": "बिना खर्च वाले दिन: {count}",
-  "storyEndPartial": "बाकी महीना आपके हाथ में है"
+  "storyEndPartial": "बाकी महीना आपके हाथ में है",
+  "inviteHeadline": "ऐप शेयर करें और कुछ Pro फ़ीचर मुफ़्त पाएँ",
+  "inviteBodyShort": "हर 3 दोस्तों के जुड़ने पर = आपकी पसंद का एक फ़ीचर, जो आपका रहेगा।",
+  "inviteLeft": "{count, plural, =1{अगले पुरस्कार के लिए 1 और दोस्त} other{अगले पुरस्कार के लिए {count} और दोस्त}}",
+  "rewardHigherLimitsShort": "ज़्यादा सीमाएँ",
+  "accountMenuShare": "दोस्तों से शेयर करें और Pro फ़ीचर खोलें"
 }

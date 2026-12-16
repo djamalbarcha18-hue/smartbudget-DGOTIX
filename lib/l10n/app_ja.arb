@@ -2485,9 +2485,9 @@
   "setHelpTitle": "ヘルプと情報",
   "setCategoriesSub": "収入と支出のカテゴリー、アイコン",
   "setFeaturesSub": "オプション機能とイスラム機能",
-  "setSecuritySub": "ロック、金額を隠す、アカウント削除",
+  "setSecuritySub": "ロック、金額を隠す、ログアウト、アカウント削除",
   "setDataSub": "バックアップ、同期、書き出し",
-  "setAccountSub": "プラン、招待、ログアウト",
+  "setAccountSub": "プラン、招待",
   "setHelpSub": "お問い合わせ、ガイド、質問、情報",
   "setSearchHint": "設定を検索",
   "setSearchNone": "その名前の設定はありません",
@@ -2521,5 +2521,10 @@
   "storyThrough": "{date}まで",
   "storyCoverTeaser": "収入の{percent}を残しました",
   "storyWinCalmDays": "支出のない日：{count}",
-  "storyEndPartial": "残りの今月はあなた次第"
+  "storyEndPartial": "残りの今月はあなた次第",
+  "inviteHeadline": "アプリを共有して、Pro機能を無料で",
+  "inviteBodyShort": "友だちが3人参加するごとに、好きな機能を1つ。ずっと使えます。",
+  "inviteLeft": "{count, plural, other{次の特典まであと{count}人}}",
+  "rewardHigherLimitsShort": "上限アップ",
+  "accountMenuShare": "友だちに共有してPro機能を解放"
 }

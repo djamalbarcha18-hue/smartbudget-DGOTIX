@@ -16,6 +16,8 @@ import 'package:smartbudget/design_system/theme/ds_theme.dart';
 import 'package:smartbudget/features/auth/application/auth_controller.dart';
 import 'package:smartbudget/features/billing/application/entitlement_controller.dart';
 import 'package:smartbudget/features/billing/domain/plan.dart';
+import 'package:smartbudget/features/referrals/application/referrals_controller.dart';
+import 'package:smartbudget/features/referrals/data/referral_service.dart';
 import 'package:smartbudget/features/settings/presentation/settings_page.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
@@ -47,7 +49,9 @@ void main() {
   ]) {
     final String name = 'settings_${area?.name ?? 'list'}_ar';
     testWidgets(name, (WidgetTester tester) async {
-      tester.view.physicalSize = const Size(1080, 2600);
+      // The account area runs long: invite card, then sign out and delete.
+      tester.view.physicalSize = Size(
+          1080, area == SettingsArea.account ? 3900 : 2600);
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
       SharedPreferences.setMockInitialValues(
@@ -56,6 +60,10 @@ void main() {
         overrides: <Override>[
           currentAccountIdProvider.overrideWithValue('preview'),
           effectivePlanProvider.overrideWithValue(Plan.free),
+          // A signed-in member with one friend so far: the whole invite card.
+          referralCodeProvider.overrideWith((Ref ref) async => 'AB23CD45'),
+          referralProgressProvider.overrideWith((Ref ref) async =>
+              const ReferralProgress(joined: 1, activated: 1)),
         ],
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
