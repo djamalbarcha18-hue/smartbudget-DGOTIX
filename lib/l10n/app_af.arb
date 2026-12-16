@@ -2485,9 +2485,9 @@
   "setHelpTitle": "Hulp en oor",
   "setCategoriesSub": "Inkomste- en uitgawekategorieë, ikone",
   "setFeaturesSub": "Opsionele en Islamitiese kenmerke",
-  "setSecuritySub": "Slot, bedrae versteek",
+  "setSecuritySub": "Slot, bedrae versteek, meld af, skrap rekening",
   "setDataSub": "Rugsteun, sinkronisering, uitvoer",
-  "setAccountSub": "Jou plan, uitnodigings, meld af, skrap rekening",
+  "setAccountSub": "Jou plan, uitnodigings",
   "setHelpSub": "Kontak, gids, vrae, oor",
   "setSearchHint": "Soek in instellings",
   "setSearchNone": "Geen instelling met daardie naam nie",
@@ -2525,5 +2525,6 @@
   "inviteHeadline": "Deel die app en kry Pro-funksies gratis",
   "inviteBodyShort": "Elke 3 vriende wat aansluit = 'n funksie wat jy kies, en dit bly joune.",
   "inviteLeft": "{count, plural, =1{Nog 1 vriend tot jou volgende beloning} other{Nog {count} vriende tot jou volgende beloning}}",
-  "rewardHigherLimitsShort": "Hoër limiete"
+  "rewardHigherLimitsShort": "Hoër limiete",
+  "accountMenuShare": "Deel met vriende en ontsluit Pro-funksies"
 }

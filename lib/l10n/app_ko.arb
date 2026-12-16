@@ -2485,9 +2485,9 @@
   "setHelpTitle": "도움말 및 정보",
   "setCategoriesSub": "수입 및 지출 카테고리, 아이콘",
   "setFeaturesSub": "선택 기능 및 이슬람 기능",
-  "setSecuritySub": "잠금, 금액 숨기기",
+  "setSecuritySub": "잠금, 금액 숨기기, 로그아웃, 계정 삭제",
   "setDataSub": "백업, 동기화, 내보내기",
-  "setAccountSub": "내 요금제, 초대, 로그아웃, 계정 삭제",
+  "setAccountSub": "내 요금제, 초대",
   "setHelpSub": "문의, 가이드, 질문, 정보",
   "setSearchHint": "설정 검색",
   "setSearchNone": "이 이름의 설정이 없어요",
@@ -2525,5 +2525,6 @@
   "inviteHeadline": "앱을 공유하고 Pro 기능을 무료로 받으세요",
   "inviteBodyShort": "친구 3명이 가입할 때마다 = 원하는 기능 하나, 계속 내 것이 됩니다.",
   "inviteLeft": "{count, plural, other{다음 보상까지 친구 {count}명 남음}}",
-  "rewardHigherLimitsShort": "더 높은 한도"
+  "rewardHigherLimitsShort": "더 높은 한도",
+  "accountMenuShare": "친구에게 공유하고 Pro 기능 열기"
 }

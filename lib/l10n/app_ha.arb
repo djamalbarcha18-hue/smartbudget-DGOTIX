@@ -2485,9 +2485,9 @@
   "setHelpTitle": "Taimako da bayani",
   "setCategoriesSub": "Rukunin kuɗin shiga da kashewa, alamomi",
   "setFeaturesSub": "Fasaloli na zaɓi da na Musulunci",
-  "setSecuritySub": "Kulle, ɓoye adadi",
+  "setSecuritySub": "Kulle, ɓoye adadi, fita, share asusu",
   "setDataSub": "Ajiya, daidaitawa, fitarwa",
-  "setAccountSub": "Tsarinka, gayyata, fita, share asusu",
+  "setAccountSub": "Tsarinka, gayyata",
   "setHelpSub": "Tuntuɓe mu, jagora, tambayoyi, bayani",
   "setSearchHint": "Nemi saituna",
   "setSearchNone": "Babu saitin da ke da wannan suna",
@@ -2525,5 +2525,6 @@
   "inviteHeadline": "Raba manhajar ka sami wasu fasalolin Pro kyauta",
   "inviteBodyShort": "Duk abokai 3 da suka shiga = fasali da ka zaɓa, kuma ya zama naka.",
   "inviteLeft": "{count, plural, =1{Saura aboki 1 zuwa kyauta ta gaba} other{Saura abokai {count} zuwa kyauta ta gaba}}",
-  "rewardHigherLimitsShort": "Iyakoki mafi girma"
+  "rewardHigherLimitsShort": "Iyakoki mafi girma",
+  "accountMenuShare": "Raba wa abokai ka buɗe fasalolin Pro"
 }

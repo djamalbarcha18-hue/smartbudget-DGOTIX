@@ -2485,9 +2485,9 @@
   "setHelpTitle": "مدد اور تعارف",
   "setCategoriesSub": "آمدنی اور خرچ کے زمرے، آئیکن",
   "setFeaturesSub": "اختیاری اور اسلامی خصوصیات",
-  "setSecuritySub": "لاک، رقم چھپانا",
+  "setSecuritySub": "لاک، رقم چھپانا، سائن آؤٹ، اکاؤنٹ حذف",
   "setDataSub": "بیک اپ، ہم آہنگی، برآمد",
-  "setAccountSub": "آپ کا پلان، دعوتیں، سائن آؤٹ، اکاؤنٹ حذف",
+  "setAccountSub": "آپ کا پلان، دعوتیں",
   "setHelpSub": "رابطہ، رہنما، سوالات، تعارف",
   "setSearchHint": "ترتیبات میں تلاش کریں",
   "setSearchNone": "اس نام کی کوئی ترتیب نہیں",
@@ -2525,5 +2525,6 @@
   "inviteHeadline": "ایپ شیئر کریں اور Pro کے کچھ فیچر مفت حاصل کریں",
   "inviteBodyShort": "ہر 3 دوستوں کے شامل ہونے پر = آپ کی پسند کا ایک فیچر، جو آپ کا رہے گا۔",
   "inviteLeft": "{count, plural, =1{اگلے انعام کے لیے 1 اور دوست} other{اگلے انعام کے لیے {count} اور دوست}}",
-  "rewardHigherLimitsShort": "زیادہ حدیں"
+  "rewardHigherLimitsShort": "زیادہ حدیں",
+  "accountMenuShare": "دوستوں سے شیئر کریں اور Pro فیچر کھولیں"
 }

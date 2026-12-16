@@ -2485,9 +2485,9 @@
   "setHelpTitle": "Ajuda e sobre",
   "setCategoriesSub": "Categorias de rendimento e gastos, ícones",
   "setFeaturesSub": "Funções opcionais e islâmicas",
-  "setSecuritySub": "Bloqueio, ocultar valores",
+  "setSecuritySub": "Bloqueio, ocultar valores, terminar sessão, eliminar conta",
   "setDataSub": "Cópia, sincronização, exportar",
-  "setAccountSub": "O seu plano, convites, terminar sessão, eliminar conta",
+  "setAccountSub": "O seu plano, convites",
   "setHelpSub": "Contacto, guia, perguntas, sobre",
   "setSearchHint": "Pesquisar definições",
   "setSearchNone": "Nenhuma definição com esse nome",
@@ -2525,5 +2525,6 @@
   "inviteHeadline": "Partilhe a app e ganhe funções Pro grátis",
   "inviteBodyShort": "Cada 3 amigos que aderem = uma função à sua escolha, que fica sua.",
   "inviteLeft": "{count, plural, =1{Falta 1 amigo para a próxima recompensa} other{Faltam {count} amigos para a próxima recompensa}}",
-  "rewardHigherLimitsShort": "Limites mais altos"
+  "rewardHigherLimitsShort": "Limites mais altos",
+  "accountMenuShare": "Partilhe com amigos e desbloqueie funções Pro"
 }

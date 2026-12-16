@@ -2485,9 +2485,9 @@
   "setHelpTitle": "Hilfe und Info",
   "setCategoriesSub": "Einnahmen- und Ausgabenkategorien, Symbole",
   "setFeaturesSub": "Optionale und islamische Funktionen",
-  "setSecuritySub": "App-Sperre, Beträge verbergen",
+  "setSecuritySub": "App-Sperre, Beträge verbergen, Abmelden, Konto löschen",
   "setDataSub": "Sicherung, Sync, Export",
-  "setAccountSub": "Dein Plan, Einladungen, Abmelden, Konto löschen",
+  "setAccountSub": "Dein Plan, Einladungen",
   "setHelpSub": "Kontakt, Anleitung, Fragen, Info",
   "setSearchHint": "Einstellungen durchsuchen",
   "setSearchNone": "Keine Einstellung mit diesem Namen",
@@ -2525,5 +2525,6 @@
   "inviteHeadline": "Teile die App und erhalte Pro-Funktionen gratis",
   "inviteBodyShort": "Je 3 Freunde, die mitmachen = eine Funktion deiner Wahl, die dir bleibt.",
   "inviteLeft": "{count, plural, =1{Noch 1 Freund bis zur nächsten Belohnung} other{Noch {count} Freunde bis zur nächsten Belohnung}}",
-  "rewardHigherLimitsShort": "Höhere Limits"
+  "rewardHigherLimitsShort": "Höhere Limits",
+  "accountMenuShare": "Mit Freunden teilen & Pro-Funktionen freischalten"
 }

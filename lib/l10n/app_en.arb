@@ -2890,9 +2890,9 @@
   "setHelpTitle": "Help and about",
   "setCategoriesSub": "Income and expense categories, icons",
   "setFeaturesSub": "Optional and Islamic features",
-  "setSecuritySub": "App lock, hiding amounts",
+  "setSecuritySub": "App lock, hiding amounts, sign out, delete account",
   "setDataSub": "Backup, sync, export",
-  "setAccountSub": "Your plan, invitations, sign out, delete account",
+  "setAccountSub": "Your plan, invitations",
   "setHelpSub": "Contact us, guide, questions, about",
   "setSearchHint": "Search settings",
   "setSearchNone": "No setting by that name",
@@ -2947,5 +2947,6 @@
   "inviteBodyShort": "Every 3 friends who join = a feature you choose, and it stays yours.",
   "inviteLeft": "{count, plural, =1{1 more friend to your next reward} other{{count} more friends to your next reward}}",
   "rewardHigherLimitsShort": "Higher limits",
-  "@inviteLeft": { "placeholders": { "count": { "type": "int" } } }
+  "@inviteLeft": { "placeholders": { "count": { "type": "int" } } },
+  "accountMenuShare": "Share with friends & unlock Pro features"
 }

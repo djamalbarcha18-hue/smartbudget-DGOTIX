@@ -2485,9 +2485,9 @@
   "setHelpTitle": "Yardım ve hakkında",
   "setCategoriesSub": "Gelir ve gider kategorileri, simgeler",
   "setFeaturesSub": "İsteğe bağlı ve İslami özellikler",
-  "setSecuritySub": "Kilit, tutarları gizle",
+  "setSecuritySub": "Kilit, tutarları gizle, çıkış, hesabı sil",
   "setDataSub": "Yedek, eşitleme, dışa aktar",
-  "setAccountSub": "Planın, davetler, çıkış, hesabı sil",
+  "setAccountSub": "Planın, davetler",
   "setHelpSub": "İletişim, rehber, sorular, hakkında",
   "setSearchHint": "Ayarlarda ara",
   "setSearchNone": "Bu adla bir ayar yok",
@@ -2525,5 +2525,6 @@
   "inviteHeadline": "Uygulamayı paylaş, Pro özelliklerini ücretsiz kazan",
   "inviteBodyShort": "Katılan her 3 arkadaş = seçtiğin bir özellik, ve senin kalır.",
   "inviteLeft": "{count, plural, other{Sonraki ödüle {count} arkadaş kaldı}}",
-  "rewardHigherLimitsShort": "Daha yüksek sınırlar"
+  "rewardHigherLimitsShort": "Daha yüksek sınırlar",
+  "accountMenuShare": "Arkadaşlarınla paylaş, Pro özelliklerini aç"
 }

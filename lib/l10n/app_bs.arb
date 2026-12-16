@@ -2485,9 +2485,9 @@
   "setHelpTitle": "Pomoć i o aplikaciji",
   "setCategoriesSub": "Kategorije prihoda i troškova, ikone",
   "setFeaturesSub": "Opcionalne i islamske funkcije",
-  "setSecuritySub": "Zaključavanje, skrivanje iznosa",
+  "setSecuritySub": "Zaključavanje, skrivanje iznosa, odjava, brisanje računa",
   "setDataSub": "Sigurnosna kopija, sinhronizacija, izvoz",
-  "setAccountSub": "Tvoj paket, pozivnice, odjava, brisanje računa",
+  "setAccountSub": "Tvoj paket, pozivnice",
   "setHelpSub": "Kontakt, vodič, pitanja, o aplikaciji",
   "setSearchHint": "Pretraži postavke",
   "setSearchNone": "Nema postavke s tim imenom",
@@ -2525,5 +2525,6 @@
   "inviteHeadline": "Podijeli aplikaciju i dobij Pro funkcije besplatno",
   "inviteBodyShort": "Svaka 3 prijatelja koja se pridruže = funkcija koju biraš i koja ostaje tvoja.",
   "inviteLeft": "{count, plural, =1{Još 1 prijatelj do sljedeće nagrade} other{Još {count} prijatelja do sljedeće nagrade}}",
-  "rewardHigherLimitsShort": "Veća ograničenja"
+  "rewardHigherLimitsShort": "Veća ograničenja",
+  "accountMenuShare": "Podijeli s prijateljima i otključaj Pro funkcije"
 }
