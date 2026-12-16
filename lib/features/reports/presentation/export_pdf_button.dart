@@ -24,7 +24,13 @@ import 'package:smartbudget/features/reports/presentation/report_pdf_maker.dart'
 /// Exports the current report as a branded DGOTIX PDF and shows it in the
 /// app (download / share from there).
 class ExportPdfButton extends ConsumerStatefulWidget {
-  const ExportPdfButton({super.key});
+  const ExportPdfButton({super.key, this.label, this.fullWidth = false});
+
+  /// The button's words; the export label when null.
+  final String? label;
+
+  /// Phones: the pill spans the page, as the page's one main action.
+  final bool fullWidth;
 
   @override
   ConsumerState<ExportPdfButton> createState() => _ExportPdfButtonState();
@@ -52,7 +58,8 @@ class _ExportPdfButtonState extends ConsumerState<ExportPdfButton> {
 
     final int year = ref.watch(reportFiguresProvider).range.year;
     final Widget button = PdfExportPill(
-      label: l.reportExportPdf,
+      label: widget.label ?? l.reportExportPdf,
+      fullWidth: widget.fullWidth,
       doneLabel: l.reportPdfReady,
       fileName: 'DGOTIX-Analytics-$year.pdf',
       locked: !full,
@@ -63,7 +70,9 @@ class _ExportPdfButtonState extends ConsumerState<ExportPdfButton> {
 
     if (!canWrite) return button;
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: widget.fullWidth
+          ? CrossAxisAlignment.stretch
+          : CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         SwitchListTile.adaptive(
