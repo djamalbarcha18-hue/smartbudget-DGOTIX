@@ -127,11 +127,11 @@ const List<GuideStep> kSmartGuideSteps = <GuideStep>[
 Duration guideStepDuration(GuideStepId id, int bodyChars) {
   switch (id) {
     case GuideStepId.add:
-      return const Duration(milliseconds: 7000);
+      return const Duration(milliseconds: 6500);
     case GuideStepId.done:
       return Duration.zero;
     default:
-      final int ms = (2200 + 32 * bodyChars).clamp(3000, 4800);
+      final int ms = (1800 + 28 * bodyChars).clamp(2800, 4400);
       return Duration(milliseconds: ms);
   }
 }

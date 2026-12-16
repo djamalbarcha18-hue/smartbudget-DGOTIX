@@ -28,11 +28,11 @@ void main() {
     test('each step stays long enough to read, the demo longest', () {
       expect(guideStepDuration(GuideStepId.done, 40), Duration.zero);
       expect(guideStepDuration(GuideStepId.add, 40),
-          const Duration(milliseconds: 7000));
+          const Duration(milliseconds: 6500));
       final Duration short = guideStepDuration(GuideStepId.tabs, 10);
       final Duration long = guideStepDuration(GuideStepId.tabs, 130);
-      expect(short, const Duration(milliseconds: 3000));
-      expect(long, const Duration(milliseconds: 4800));
+      expect(short, const Duration(milliseconds: 2800));
+      expect(long, const Duration(milliseconds: 4400));
       // About half a minute in all.
       int ms = 0;
       for (final GuideStep st in kSmartGuideSteps) {
