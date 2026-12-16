@@ -2541,5 +2541,9 @@
   "sgDemoText": "कॉफ़ी 200",
   "sgDemoDone": "बस, दो सेकंड में!",
   "sgTourPause": "रोकें",
-  "sgTourPlay": "चलाएँ"
+  "sgTourPlay": "चलाएँ",
+  "goalDoneTitle": "लक्ष्य पूरा!",
+  "goalDoneBody": "“{name}”: आपने {amount} बचाए। शाबाश!",
+  "goalDetails": "विवरण",
+  "goalCelebrate": "जश्न"
 }

@@ -2541,5 +2541,9 @@
   "sgDemoText": "Кофе 200",
   "sgDemoDone": "Готово, за две секунды!",
   "sgTourPause": "Пауза",
-  "sgTourPlay": "Продолжить"
+  "sgTourPlay": "Продолжить",
+  "goalDoneTitle": "Цель достигнута!",
+  "goalDoneBody": "«{name}»: вы накопили {amount}. Отлично!",
+  "goalDetails": "Подробнее",
+  "goalCelebrate": "Отпраздновать"
 }

@@ -2541,5 +2541,9 @@
   "sgDemoText": "Kahve 200",
   "sgDemoDone": "İşte bu, iki saniyede!",
   "sgTourPause": "Duraklat",
-  "sgTourPlay": "Oynat"
+  "sgTourPlay": "Oynat",
+  "goalDoneTitle": "Hedefe ulaştın!",
+  "goalDoneBody": "“{name}”: {amount} biriktirdin. Tebrikler!",
+  "goalDetails": "Ayrıntılar",
+  "goalCelebrate": "Kutla"
 }

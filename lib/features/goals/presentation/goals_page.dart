@@ -8,7 +8,9 @@ import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
 import 'package:smartbudget/design_system/components/currency_suffix.dart';
 import 'package:smartbudget/design_system/components/ds_badge.dart';
+import 'package:smartbudget/design_system/brand/brand_assets.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
+import 'package:smartbudget/design_system/components/ds_flip.dart';
 import 'package:smartbudget/design_system/components/ds_skeleton.dart';
 import 'package:smartbudget/design_system/components/ds_states.dart';
 import 'package:smartbudget/design_system/icons/sb_icons.dart';
@@ -151,7 +153,10 @@ class _GoalCard extends ConsumerWidget {
               ]
             : null,
       ),
-      child: GlassCard(
+      child: _GoalDoneFlip(
+        goal: goal,
+        done: status == GoalStatus.completed,
+        front: (VoidCallback celebrate) => GlassCard(
         child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -164,6 +169,14 @@ class _GoalCard extends ConsumerWidget {
                     overflow: TextOverflow.ellipsis),
               ),
               _GoalStatusBadge(status: status),
+              if (status == GoalStatus.completed)
+                IconButton(
+                  key: ValueKey<String>('goal-celebrate-${goal.id}'),
+                  tooltip: l.goalCelebrate,
+                  icon: Icon(Icons.celebration_rounded,
+                      size: 18, color: c.income),
+                  onPressed: celebrate,
+                ),
               if (status == GoalStatus.completed)
                 IconButton(
                   tooltip: l.shareAchievement,
@@ -259,6 +272,7 @@ class _GoalCard extends ConsumerWidget {
             onPressed: () => _contribute(context, ref, goal, l),
           ),
         ],
+      ),
       ),
       ),
     );
@@ -489,6 +503,143 @@ class _DueRow extends StatelessWidget {
           ],
         ),
       ],
+    );
+  }
+}
+
+/// A reached goal turns over, the first time it is seen reached, to Jo
+/// cheering: "Goal reached!", what was saved, and Share. "Details" turns it
+/// back; the party button on the card turns it over again.
+class _GoalDoneFlip extends StatefulWidget {
+  const _GoalDoneFlip({
+    required this.goal,
+    required this.done,
+    required this.front,
+  });
+
+  final Goal goal;
+  final bool done;
+  final Widget Function(VoidCallback celebrate) front;
+
+  @override
+  State<_GoalDoneFlip> createState() => _GoalDoneFlipState();
+}
+
+class _GoalDoneFlipState extends State<_GoalDoneFlip> {
+  bool _back = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _check();
+  }
+
+  @override
+  void didUpdateWidget(_GoalDoneFlip old) {
+    super.didUpdateWidget(old);
+    if (!old.done && widget.done) _check();
+    if (!widget.done && _back) _back = false;
+  }
+
+  String get _id => 'goal-done-${widget.goal.id}';
+
+  Future<void> _check() async {
+    if (!widget.done) return;
+    if (await SeenReveals.seen(_id) != false || !mounted) return;
+    await SeenReveals.mark(_id);
+    if (mounted && widget.done) setState(() => _back = true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final Widget front = widget.front(() => setState(() => _back = true));
+    if (!widget.done) return front;
+    return DsFlip(
+      key: ValueKey<String>('goal-flip-${widget.goal.id}'),
+      front: front,
+      back: _GoalDoneFace(
+        goal: widget.goal,
+        onDetails: () => setState(() => _back = false),
+      ),
+      showBack: _back,
+    );
+  }
+}
+
+class _GoalDoneFace extends StatelessWidget {
+  const _GoalDoneFace({required this.goal, required this.onDetails});
+  final Goal goal;
+  final VoidCallback onDetails;
+
+  @override
+  Widget build(BuildContext context) {
+    final DsColors c = context.dsColors;
+    final AppLocalizations l = AppLocalizations.of(context);
+    final TextTheme t = Theme.of(context).textTheme;
+    return Container(
+      key: ValueKey<String>('goal-done-face-${goal.id}'),
+      decoration: BoxDecoration(
+        borderRadius: DsRadius.brLg,
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: <Color>[
+            c.income.withValues(alpha: 0.18),
+            c.bgElevated,
+          ],
+        ),
+        border: Border.all(color: c.income.withValues(alpha: 0.45)),
+      ),
+      child: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(DsSpacing.lg),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Image.asset(
+                BrandAssets.owlPose('cheer'),
+                width: 84,
+                height: 84,
+                excludeFromSemantics: true,
+                errorBuilder: (BuildContext _, Object __, StackTrace? ___) =>
+                    Icon(Icons.emoji_events_rounded,
+                        size: 56, color: c.income),
+              ),
+              const SizedBox(height: DsSpacing.sm),
+              Text(l.goalDoneTitle,
+                  textAlign: TextAlign.center,
+                  style: t.titleLarge?.copyWith(
+                      color: c.income, fontWeight: FontWeight.w800)),
+              const SizedBox(height: DsSpacing.xs),
+              Text(
+                  l.goalDoneBody(
+                      goal.name, MoneyFormatter.format(goal.saved)),
+                  textAlign: TextAlign.center,
+                  style: t.bodyMedium?.copyWith(color: c.textMuted)),
+              const SizedBox(height: DsSpacing.md),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: DsSpacing.sm,
+                runSpacing: DsSpacing.sm,
+                children: <Widget>[
+                  DsButton(
+                    label: l.shareAchievement,
+                    icon: Icons.ios_share_rounded,
+                    onPressed: () =>
+                        ShareAppSheet.show(context, tab: ShareTab.progress),
+                  ),
+                  DsButton(
+                    key: ValueKey<String>('goal-details-${goal.id}'),
+                    label: l.goalDetails,
+                    variant: DsButtonVariant.ghost,
+                    onPressed: onDetails,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

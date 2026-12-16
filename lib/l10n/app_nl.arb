@@ -2541,5 +2541,9 @@
   "sgDemoText": "Koffie 200",
   "sgDemoDone": "Klaar, in twee seconden!",
   "sgTourPause": "Pauze",
-  "sgTourPlay": "Verder"
+  "sgTourPlay": "Verder",
+  "goalDoneTitle": "Doel bereikt!",
+  "goalDoneBody": "‘{name}’: je hebt {amount} gespaard. Goed gedaan!",
+  "goalDetails": "Details",
+  "goalCelebrate": "Vieren"
 }

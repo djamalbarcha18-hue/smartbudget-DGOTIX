@@ -2541,5 +2541,9 @@
   "sgDemoText": "コーヒー 200",
   "sgDemoDone": "これだけ、2秒で完了！",
   "sgTourPause": "一時停止",
-  "sgTourPlay": "再生"
+  "sgTourPlay": "再生",
+  "goalDoneTitle": "目標達成！",
+  "goalDoneBody": "「{name}」：{amount}を貯めました。おめでとう！",
+  "goalDetails": "詳細",
+  "goalCelebrate": "お祝い"
 }

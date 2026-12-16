@@ -2541,5 +2541,9 @@
   "sgDemoText": "Kafa 200",
   "sgDemoDone": "To je to, za dvije sekunde!",
   "sgTourPause": "Pauza",
-  "sgTourPlay": "Nastavi"
+  "sgTourPlay": "Nastavi",
+  "goalDoneTitle": "Cilj ostvaren!",
+  "goalDoneBody": "„{name}”: uštedio si {amount}. Bravo!",
+  "goalDetails": "Detalji",
+  "goalCelebrate": "Proslavi"
 }

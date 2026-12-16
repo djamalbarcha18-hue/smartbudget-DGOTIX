@@ -2541,5 +2541,9 @@
   "sgDemoText": "Kofi 200",
   "sgDemoDone": "Shi ke nan, cikin daƙiƙa biyu!",
   "sgTourPause": "Dakata",
-  "sgTourPlay": "Ci gaba"
+  "sgTourPlay": "Ci gaba",
+  "goalDoneTitle": "An cimma manufa!",
+  "goalDoneBody": "“{name}”: ka tara {amount}. Madalla!",
+  "goalDetails": "Bayani",
+  "goalCelebrate": "Yi murna"
 }
