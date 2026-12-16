@@ -385,6 +385,9 @@ void main() {
       expect(find.text('مرحبًا بك في SmartBudget'), findsOneWidget);
       expect(find.text('لنبدأ'), findsOneWidget);
       for (int i = 1; i < kSmartGuideSteps.length; i++) {
+        // On a small phone the "+" card (with its demo) scrolls inside.
+        await tester.ensureVisible(_next);
+        await tester.pumpAndSettle();
         await tester.tap(_next);
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull, reason: 'step ${i + 1}');
