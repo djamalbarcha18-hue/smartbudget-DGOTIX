@@ -13,6 +13,7 @@ import 'package:smartbudget/design_system/brand/branded_title.dart';
 import 'package:smartbudget/design_system/components/ds_states.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
 import 'package:smartbudget/design_system/components/money_privacy.dart';
+import 'package:smartbudget/design_system/tokens/ds_breakpoints.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
@@ -87,7 +88,13 @@ class ReportsPage extends ConsumerWidget {
               const SizedBox(height: DsSpacing.lg),
               const _SummaryStrip(),
               const SizedBox(height: DsSpacing.lg),
-              const _ReportPreview(),
+              // On a phone an A4 page drawn at screen width can't be read:
+              // the figures above are the glance, the report opens on demand.
+              // Wider screens keep the live pages.
+              if (context.isMobile)
+                const _OpenReportButton()
+              else
+                const _ReportPreview(),
               const SizedBox(height: DsSpacing.lg),
               const ExportPdfButton(),
             ],
@@ -533,6 +540,79 @@ class _ReportPreviewState extends ConsumerState<_ReportPreview> {
           child: body,
         ),
       ],
+    );
+  }
+}
+
+/// Phones: one button that makes the report for the chosen period and opens
+/// it full screen (pages, download and share), instead of drawing it on the
+/// page every time the period changes.
+class _OpenReportButton extends ConsumerStatefulWidget {
+  const _OpenReportButton();
+
+  @override
+  ConsumerState<_OpenReportButton> createState() => _OpenReportButtonState();
+}
+
+class _OpenReportButtonState extends ConsumerState<_OpenReportButton> {
+  bool _busy = false;
+
+  Future<void> _open() async {
+    if (_busy) return;
+    final ReportFigures f = ref.read(reportFiguresProvider);
+    final AppLang ui = appLangOf(context);
+    // Some scripts can't be set in the PDF: those reports are in English,
+    // as the export makes them.
+    final AppLang lang = ui.pdfInEnglish ? AppLang.en : ui;
+    final AppLocalizations l = lang == ui
+        ? AppLocalizations.of(context)
+        : lookupAppLocalizations(const Locale('en'));
+    setState(() => _busy = true);
+    try {
+      final Uint8List pdf = await ReportPdfMaker.bytes(
+          figures: f,
+          l: l,
+          lang: lang,
+          // The comparison with the period before is PRO.
+          compare:
+              ref.read(featureGateProvider(Feature.performanceFull)).allowed);
+      if (!mounted) return;
+      await ReportPdfPreviewPage.open(context,
+          bytes: pdf, fileName: 'DGOTIX-Analytics-${f.range.year}.pdf');
+    } catch (_) {
+      // Nothing to open; the button is ready for another try.
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final DsColors c = context.dsColors;
+    return SizedBox(
+      height: 52,
+      child: OutlinedButton.icon(
+        onPressed: _busy ? null : _open,
+        style: OutlinedButton.styleFrom(
+          foregroundColor: c.brand,
+          side: BorderSide(color: c.brand.withValues(alpha: 0.45)),
+          shape: RoundedRectangleBorder(borderRadius: DsRadius.brLg),
+        ),
+        icon: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 200),
+          child: _busy
+              ? const SizedBox(
+                  key: ValueKey<String>('busy'),
+                  width: 18,
+                  height: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2))
+              : const Icon(Icons.description_outlined,
+                  key: ValueKey<String>('idle')),
+        ),
+        label: Text(l.reportOpenFull,
+            style: const TextStyle(fontWeight: FontWeight.w700)),
+      ),
     );
   }
 }

@@ -896,6 +896,7 @@
   "reportPdfReady": "PDF listo",
   "reportInsightWriting": "DGOTIX AI está escribiendo…",
   "reportPreviewTitle": "Tu informe",
+  "reportOpenFull": "Ver informe",
   "reportDownload": "Descargar",
   "reportShare": "Compartir",
   "reportReadyHint": "Tu informe está listo. Descárgalo o compártelo.",
