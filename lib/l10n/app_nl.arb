@@ -2551,5 +2551,7 @@
   "featLuxuryHome": "Premium startkaart",
   "featPerformanceFull": "Volledige prestaties: alle periodes, vergelijkingen en notities",
   "inviteGiftKeepHint": "Nodig één vriend uit die SmartBudget gaat gebruiken en de slimme salarisverdeling is voorgoed van jou.",
-  "inviteGiftKept": "De slimme salarisverdeling is voorgoed van jou: bedankt voor het uitnodigen van een vriend!"
+  "inviteGiftKept": "De slimme salarisverdeling is voorgoed van jou: bedankt voor het uitnodigen van een vriend!",
+  "authSignOutAll": "Op alle apparaten afmelden",
+  "authSignOutAllBody": "Je wordt hier en op elke telefoon of computer met dit account afgemeld. Je gegevens blijven veilig en komen terug als je weer inlogt."
 }

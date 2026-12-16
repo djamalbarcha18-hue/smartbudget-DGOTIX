@@ -2551,5 +2551,7 @@
   "featLuxuryHome": "Premium tuiskaart",
   "featPerformanceFull": "Volle prestasie: alle tydperke, vergelykings en notas",
   "inviteGiftKeepHint": "Nooi een vriend wat SmartBudget begin gebruik, en die slim salarisverdeling is vir altyd joune.",
-  "inviteGiftKept": "Die slim salarisverdeling is nou vir altyd joune: dankie dat jy ’n vriend genooi het!"
+  "inviteGiftKept": "Die slim salarisverdeling is nou vir altyd joune: dankie dat jy ’n vriend genooi het!",
+  "authSignOutAll": "Teken op alle toestelle uit",
+  "authSignOutAllBody": "Jy word hier en op elke foon of rekenaar wat met hierdie rekening aangeteken is, uitgeteken. Jou data bly veilig en kom terug wanneer jy weer aanteken."
 }

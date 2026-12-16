@@ -123,6 +123,10 @@ class SupabaseAuthRepository implements AuthRepository {
   Future<void> signOut() => _client.auth.signOut();
 
   @override
+  Future<void> signOutEverywhere() =>
+      _client.auth.signOut(scope: sb.SignOutScope.global);
+
+  @override
   Future<void> sendPasswordReset(
       {required String email, String? captchaToken}) async {
     try {
@@ -165,6 +169,15 @@ class SupabaseAuthRepository implements AuthRepository {
     } catch (e) {
       await _safeSignOut();
       throw AuthFailure(AuthFailureKind.unknown, e.toString());
+    }
+
+    // 3) A new password ends every other session (security audit 2026-12,
+    //    M-2): whoever held a stolen session or device is signed out.
+    //    Best effort: the password is already changed either way.
+    try {
+      await _client.auth.signOut(scope: sb.SignOutScope.others);
+    } catch (_) {
+      // The other sessions still expire with their refresh tokens.
     }
   }
 

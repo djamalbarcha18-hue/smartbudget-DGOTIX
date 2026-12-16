@@ -2551,5 +2551,7 @@
   "featLuxuryHome": "Carte d’accueil premium",
   "featPerformanceFull": "Performance complète : toutes les périodes, comparaisons et remarques",
   "inviteGiftKeepHint": "Invitez un ami qui commence à utiliser SmartBudget et la répartition intelligente du salaire est à vous pour de bon.",
-  "inviteGiftKept": "La répartition intelligente du salaire est à vous pour de bon : merci d’avoir invité un ami !"
+  "inviteGiftKept": "La répartition intelligente du salaire est à vous pour de bon : merci d’avoir invité un ami !",
+  "authSignOutAll": "Se déconnecter de tous les appareils",
+  "authSignOutAllBody": "Vous serez déconnecté ici et sur chaque téléphone ou ordinateur connecté à ce compte. Vos données restent en sécurité et reviennent à la reconnexion."
 }

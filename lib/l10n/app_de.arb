@@ -2551,5 +2551,7 @@
   "featLuxuryHome": "Premium-Startkarte",
   "featPerformanceFull": "Volle Auswertung: alle Zeiträume, Vergleiche und Hinweise",
   "inviteGiftKeepHint": "Lade einen Freund ein, der SmartBudget nutzt, und die smarte Gehaltsaufteilung gehört dir für immer.",
-  "inviteGiftKept": "Die smarte Gehaltsaufteilung gehört dir für immer: Danke, dass du einen Freund eingeladen hast!"
+  "inviteGiftKept": "Die smarte Gehaltsaufteilung gehört dir für immer: Danke, dass du einen Freund eingeladen hast!",
+  "authSignOutAll": "Auf allen Geräten abmelden",
+  "authSignOutAllBody": "Du wirst hier und auf jedem Telefon oder Computer mit diesem Konto abgemeldet. Deine Daten bleiben sicher und sind nach der Anmeldung wieder da."
 }

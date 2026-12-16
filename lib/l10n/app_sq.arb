@@ -2551,5 +2551,7 @@
   "featLuxuryHome": "Karta premium e faqes kryesore",
   "featPerformanceFull": "Ecuria e plotë: të gjitha periudhat, krahasimet dhe shënimet",
   "inviteGiftKeepHint": "Fto një mik që fillon të përdorë SmartBudget dhe ndarja e zgjuar e pagës mbetet jotja përgjithmonë.",
-  "inviteGiftKept": "Ndarja e zgjuar e pagës është jotja përgjithmonë: faleminderit që ftove një mik!"
+  "inviteGiftKept": "Ndarja e zgjuar e pagës është jotja përgjithmonë: faleminderit që ftove një mik!",
+  "authSignOutAll": "Dil nga të gjitha pajisjet",
+  "authSignOutAllBody": "Do të dalësh këtu dhe në çdo telefon ose kompjuter të lidhur me këtë llogari. Të dhënat e tua mbeten të sigurta dhe kthehen kur hyn sërish."
 }

@@ -2551,5 +2551,7 @@
   "featLuxuryHome": "Scheda home premium",
   "featPerformanceFull": "Andamento completo: tutti i periodi, confronti e note",
   "inviteGiftKeepHint": "Invita un amico che inizia a usare SmartBudget e la ripartizione intelligente dello stipendio resta tua per sempre.",
-  "inviteGiftKept": "La ripartizione intelligente dello stipendio è tua per sempre: grazie per aver invitato un amico!"
+  "inviteGiftKept": "La ripartizione intelligente dello stipendio è tua per sempre: grazie per aver invitato un amico!",
+  "authSignOutAll": "Esci da tutti i dispositivi",
+  "authSignOutAllBody": "Uscirai qui e da ogni telefono o computer collegato a questo account. I tuoi dati restano al sicuro e tornano quando accedi di nuovo."
 }
