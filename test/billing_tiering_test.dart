@@ -234,7 +234,7 @@ void main() {
 
     test('overuse is clamped, never negative remaining', () {
       final GateDecision d =
-          FeatureGate.evaluate(Feature.dgotixAi, plan: Plan.free, used: 99);
+          FeatureGate.evaluate(Feature.dgotixAi, plan: Plan.pro, used: 999);
       expect(d.remaining, 0);
       expect(d.usedFraction, 1.0);
     });
