@@ -2554,5 +2554,18 @@
   "inviteGiftKept": "Pembahagian gaji pintar kini milik anda selamanya: terima kasih kerana menjemput rakan!",
   "authSignOutAll": "Log keluar daripada semua peranti",
   "authSignOutAllBody": "Anda akan dilog keluar di sini dan pada setiap telefon atau komputer yang menggunakan akaun ini. Data anda kekal selamat dan kembali apabila anda log masuk semula.",
-  "planFeatRestore3Days": "Pulihkan data anda seperti sehingga 3 hari lalu"
+  "planFeatRestore3Days": "Pulihkan data anda seperti sehingga 3 hari lalu",
+  "mfaTitle": "Pengesahan dua langkah",
+  "mfaBody": "Apabila log masuk dari peranti baharu, SmartBudget turut meminta kod 6 digit daripada aplikasi pengesah (Google Authenticator, Microsoft Authenticator…). Walaupun tahu kata laluan anda, tiada siapa boleh masuk tanpa telefon anda.",
+  "mfaTurnOn": "Hidupkan",
+  "mfaTurnOff": "Matikan",
+  "mfaTurnOffBody": "Akaun anda hanya akan dilindungi kata laluan.",
+  "mfaSetupBody": "Tambah SmartBudget pada aplikasi pengesah anda: buka melalui butang, imbas kod dari peranti lain atau salin kunci. Kemudian masukkan kod 6 digit yang dipaparkan.",
+  "mfaOpenApp": "Buka aplikasi pengesah",
+  "mfaCopyKey": "Salin kunci",
+  "mfaCodeHint": "Kod 6 digit",
+  "mfaVerify": "Sahkan",
+  "mfaWrongCode": "Kod salah atau tamat tempoh. Cuba lagi.",
+  "mfaEnabled": "Pengesahan dua langkah dihidupkan",
+  "mfaChallengeBody": "Buka aplikasi pengesah dan masukkan kod 6 digit untuk SmartBudget."
 }

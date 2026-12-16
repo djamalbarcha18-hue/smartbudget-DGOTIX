@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:smartbudget/features/auth/presentation/mfa_section.dart';
 import 'package:smartbudget/features/referrals/presentation/invite_rewards_card.dart';
 import 'package:smartbudget/features/settings/presentation/optional_features_section.dart';
 import 'package:smartbudget/features/settings/presentation/islamic_features_section.dart';
@@ -296,6 +297,15 @@ class SettingsPage extends ConsumerWidget {
                 title: l.settingsLock,
                 child: const AppLockSection(),
               ),
+              // Two-step verification (accounts on the cloud only).
+              if (AppEnv.hasSupabase) ...<Widget>[
+                const SizedBox(height: DsSpacing.lg),
+                _SettingsSection(
+                  icon: Icons.verified_user_outlined,
+                  title: l.mfaTitle,
+                  child: const MfaSection(),
+                ),
+              ],
               const SizedBox(height: DsSpacing.lg),
               _SettingsSection(
                 icon: Icons.visibility_off_outlined,

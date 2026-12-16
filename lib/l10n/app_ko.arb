@@ -2554,5 +2554,18 @@
   "inviteGiftKept": "스마트 급여 분배가 이제 영원히 당신 것입니다: 친구를 초대해 주셔서 감사합니다!",
   "authSignOutAll": "모든 기기에서 로그아웃",
   "authSignOutAllBody": "여기와 이 계정으로 로그인된 모든 휴대폰과 컴퓨터에서 로그아웃됩니다. 데이터는 안전하게 보관되며 다시 로그인하면 돌아옵니다.",
-  "planFeatRestore3Days": "최대 3일 전 상태로 데이터 복원"
+  "planFeatRestore3Days": "최대 3일 전 상태로 데이터 복원",
+  "mfaTitle": "2단계 인증",
+  "mfaBody": "새 기기에서 로그인할 때 SmartBudget은 인증 앱(Google Authenticator, Microsoft Authenticator…)의 6자리 코드도 요청합니다. 비밀번호를 알아도 휴대폰 없이는 아무도 들어올 수 없습니다.",
+  "mfaTurnOn": "켜기",
+  "mfaTurnOff": "끄기",
+  "mfaTurnOffBody": "계정은 비밀번호로만 보호됩니다.",
+  "mfaSetupBody": "SmartBudget을 인증 앱에 추가하세요: 버튼으로 열거나, 다른 기기로 코드를 스캔하거나, 키를 복사하세요. 그런 다음 표시된 6자리 코드를 입력하세요.",
+  "mfaOpenApp": "인증 앱 열기",
+  "mfaCopyKey": "키 복사",
+  "mfaCodeHint": "6자리 코드",
+  "mfaVerify": "확인",
+  "mfaWrongCode": "코드가 틀렸거나 만료되었습니다. 다시 시도하세요.",
+  "mfaEnabled": "2단계 인증이 켜져 있습니다",
+  "mfaChallengeBody": "인증 앱을 열고 SmartBudget의 6자리 코드를 입력하세요."
 }

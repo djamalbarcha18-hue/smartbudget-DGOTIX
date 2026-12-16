@@ -7,6 +7,8 @@ import 'package:smartbudget/features/calculator/presentation/calculator_page.dar
 import 'package:smartbudget/features/digital_store/digital_store_pages.dart'
     deferred as store;
 import 'package:smartbudget/features/auth/application/auth_controller.dart';
+import 'package:smartbudget/features/auth/application/mfa_gate.dart';
+import 'package:smartbudget/features/auth/presentation/mfa_challenge_page.dart';
 import 'package:smartbudget/features/auth/presentation/forgot_password_page.dart';
 import 'package:smartbudget/features/auth/presentation/login_page.dart';
 import 'package:smartbudget/features/auth/presentation/signup_page.dart';
@@ -68,6 +70,8 @@ GoRouter buildRouter(Ref ref) {
   // Bridge Riverpod auth changes to go_router's refresh mechanism.
   final ValueNotifier<int> refresh = ValueNotifier<int>(0);
   ref.listen(authControllerProvider, (_, __) => refresh.value++);
+  // Two-step verification owed (or just given): the guard decides again.
+  ref.listen(mfaRequiredProvider, (_, __) => refresh.value++);
   ref.onDispose(refresh.dispose);
 
   return GoRouter(
@@ -97,8 +101,12 @@ GoRouter buildRouter(Ref ref) {
       return switch (status) {
         AuthStatus.unknown => onSplash ? null : keeping('/'),
         AuthStatus.unauthenticated => onAuth ? null : keeping('/login'),
-        AuthStatus.authenticated =>
-          (onAuth || onSplash) ? (from ?? '/dashboard') : null,
+        // A sign-in that still owes its two-step code sees only that page.
+        AuthStatus.authenticated when ref.read(mfaRequiredProvider) =>
+          loc == '/mfa' ? null : '/mfa',
+        AuthStatus.authenticated => (onAuth || onSplash || loc == '/mfa')
+            ? (from ?? '/dashboard')
+            : null,
       };
     },
     routes: <RouteBase>[
@@ -106,6 +114,7 @@ GoRouter buildRouter(Ref ref) {
       GoRoute(path: '/login', builder: (_, __) => const LoginPage()),
       GoRoute(path: '/signup', builder: (_, __) => const SignupPage()),
       GoRoute(path: '/forgot', builder: (_, __) => const ForgotPasswordPage()),
+      GoRoute(path: '/mfa', builder: (_, __) => const MfaChallengePage()),
       GoRoute(
         path: '/privacy',
         builder: (_, GoRouterState s) => PublicLegalPage(

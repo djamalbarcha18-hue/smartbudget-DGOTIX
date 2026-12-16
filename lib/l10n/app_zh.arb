@@ -2554,5 +2554,18 @@
   "inviteGiftKept": "智能工资分配已永久归你：感谢你邀请朋友！",
   "authSignOutAll": "退出所有设备",
   "authSignOutAllBody": "你将在此处以及所有登录此账户的手机或电脑上退出。你的数据保持安全，重新登录后即可恢复。",
-  "planFeatRestore3Days": "将数据恢复到最多 3 天前的状态"
+  "planFeatRestore3Days": "将数据恢复到最多 3 天前的状态",
+  "mfaTitle": "两步验证",
+  "mfaBody": "在新设备上登录时，SmartBudget 还会要求输入验证器应用（Google Authenticator、Microsoft Authenticator…）中的 6 位验证码。即使知道你的密码，没有你的手机也无法登录。",
+  "mfaTurnOn": "开启",
+  "mfaTurnOff": "关闭",
+  "mfaTurnOffBody": "你的账户将只受密码保护。",
+  "mfaSetupBody": "将 SmartBudget 添加到验证器应用：用按钮打开、用另一台设备扫描二维码，或复制密钥。然后输入显示的 6 位验证码。",
+  "mfaOpenApp": "打开验证器应用",
+  "mfaCopyKey": "复制密钥",
+  "mfaCodeHint": "6 位验证码",
+  "mfaVerify": "验证",
+  "mfaWrongCode": "验证码错误或已过期，请重试。",
+  "mfaEnabled": "两步验证已开启",
+  "mfaChallengeBody": "打开验证器应用，输入 SmartBudget 的 6 位验证码。"
 }

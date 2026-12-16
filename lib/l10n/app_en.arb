@@ -2977,5 +2977,18 @@
   "inviteGiftKept": "The smart salary split is yours for good: thank you for inviting a friend!",
   "authSignOutAll": "Sign out of all devices",
   "authSignOutAllBody": "You will be signed out here and on every phone and computer signed in to this account. Your data stays safe and comes back when you sign in again.",
-  "planFeatRestore3Days": "Restore your data as it was up to 3 days ago"
+  "planFeatRestore3Days": "Restore your data as it was up to 3 days ago",
+  "mfaTitle": "Two-step verification",
+  "mfaBody": "When you sign in on a new device, SmartBudget also asks for a 6-digit code from an authenticator app (Google Authenticator, Microsoft Authenticator…). Even with your password, nobody gets in without your phone.",
+  "mfaTurnOn": "Turn on",
+  "mfaTurnOff": "Turn off",
+  "mfaTurnOffBody": "Your account will be protected by your password only.",
+  "mfaSetupBody": "Add SmartBudget to your authenticator app: open it from the button, scan the code from another device, or copy the key. Then enter the 6-digit code it shows.",
+  "mfaOpenApp": "Open the authenticator app",
+  "mfaCopyKey": "Copy key",
+  "mfaCodeHint": "6-digit code",
+  "mfaVerify": "Verify",
+  "mfaWrongCode": "Wrong or expired code. Try again.",
+  "mfaEnabled": "Two-step verification is on",
+  "mfaChallengeBody": "Open your authenticator app and enter the 6-digit code for SmartBudget."
 }

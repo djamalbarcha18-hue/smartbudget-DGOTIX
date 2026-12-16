@@ -2554,5 +2554,18 @@
   "inviteGiftKept": "La ripartizione intelligente dello stipendio è tua per sempre: grazie per aver invitato un amico!",
   "authSignOutAll": "Esci da tutti i dispositivi",
   "authSignOutAllBody": "Uscirai qui e da ogni telefono o computer collegato a questo account. I tuoi dati restano al sicuro e tornano quando accedi di nuovo.",
-  "planFeatRestore3Days": "Ripristina i tuoi dati com’erano fino a 3 giorni fa"
+  "planFeatRestore3Days": "Ripristina i tuoi dati com’erano fino a 3 giorni fa",
+  "mfaTitle": "Verifica in due passaggi",
+  "mfaBody": "Quando accedi da un nuovo dispositivo, SmartBudget chiede anche un codice di 6 cifre da un’app di autenticazione (Google Authenticator, Microsoft Authenticator…). Anche con la tua password, nessuno entra senza il tuo telefono.",
+  "mfaTurnOn": "Attiva",
+  "mfaTurnOff": "Disattiva",
+  "mfaTurnOffBody": "Il tuo account sarà protetto solo dalla password.",
+  "mfaSetupBody": "Aggiungi SmartBudget alla tua app di autenticazione: aprila dal pulsante, scansiona il codice da un altro dispositivo o copia la chiave. Poi inserisci il codice di 6 cifre mostrato.",
+  "mfaOpenApp": "Apri l’app di autenticazione",
+  "mfaCopyKey": "Copia chiave",
+  "mfaCodeHint": "Codice di 6 cifre",
+  "mfaVerify": "Verifica",
+  "mfaWrongCode": "Codice errato o scaduto. Riprova.",
+  "mfaEnabled": "La verifica in due passaggi è attiva",
+  "mfaChallengeBody": "Apri l’app di autenticazione e inserisci il codice di 6 cifre di SmartBudget."
 }
