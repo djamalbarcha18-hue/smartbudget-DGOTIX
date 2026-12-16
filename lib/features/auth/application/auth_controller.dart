@@ -117,6 +117,9 @@ class AuthController extends Notifier<AuthState> {
 
   Future<void> signOut() => _repo.signOut();
 
+  /// Signs out on every device, this one included.
+  Future<void> signOutEverywhere() => _repo.signOutEverywhere();
+
   Future<void> sendPasswordReset({required String email, String? captchaToken}) =>
       _repo.sendPasswordReset(email: email, captchaToken: captchaToken);
 

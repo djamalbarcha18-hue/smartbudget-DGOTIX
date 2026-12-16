@@ -110,6 +110,9 @@ class FakeAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<void> signOutEverywhere() => signOut();
+
+  @override
   Future<void> signOut() async {
     _current = null;
     try {

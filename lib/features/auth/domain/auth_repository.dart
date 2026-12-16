@@ -47,6 +47,10 @@ abstract interface class AuthRepository {
 
   Future<void> signOut();
 
+  /// Signs this account out on every device, this one included (each
+  /// session's refresh token is revoked on the server).
+  Future<void> signOutEverywhere();
+
   /// Emails a one-time recovery code to [email]. Throws [AuthFailure] on
   /// error. For privacy it succeeds whether or not an account exists.
   Future<void> sendPasswordReset({required String email, String? captchaToken});

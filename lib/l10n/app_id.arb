@@ -2551,5 +2551,7 @@
   "featLuxuryHome": "Kartu beranda premium",
   "featPerformanceFull": "Performa lengkap: semua periode, perbandingan, dan catatan",
   "inviteGiftKeepHint": "Undang satu teman yang mulai memakai SmartBudget, dan pembagian gaji pintar jadi milikmu selamanya.",
-  "inviteGiftKept": "Pembagian gaji pintar kini milikmu selamanya: terima kasih telah mengundang teman!"
+  "inviteGiftKept": "Pembagian gaji pintar kini milikmu selamanya: terima kasih telah mengundang teman!",
+  "authSignOutAll": "Keluar dari semua perangkat",
+  "authSignOutAllBody": "Kamu akan keluar di sini dan di setiap ponsel atau komputer yang masuk dengan akun ini. Datamu tetap aman dan kembali saat kamu masuk lagi."
 }

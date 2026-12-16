@@ -314,6 +314,40 @@ class SettingsPage extends ConsumerWidget {
                 onPressed: () =>
                     ref.read(authControllerProvider.notifier).signOut(),
               ),
+              // A lost phone or a shared computer: every session ends.
+              if (AppEnv.hasSupabase) ...<Widget>[
+                const SizedBox(height: DsSpacing.sm),
+                Center(
+                  child: TextButton.icon(
+                    icon: const Icon(Icons.devices_other_rounded, size: 18),
+                    label: Text(l.authSignOutAll),
+                    onPressed: () async {
+                      final bool? yes = await showDialog<bool>(
+                        context: context,
+                        builder: (BuildContext ctx) => AlertDialog(
+                          title: Text(l.authSignOutAll),
+                          content: Text(l.authSignOutAllBody),
+                          actions: <Widget>[
+                            TextButton(
+                              onPressed: () => Navigator.of(ctx).pop(false),
+                              child: Text(l.cancel),
+                            ),
+                            FilledButton(
+                              onPressed: () => Navigator.of(ctx).pop(true),
+                              child: Text(l.authSignOutAll),
+                            ),
+                          ],
+                        ),
+                      );
+                      if (yes == true) {
+                        await ref
+                            .read(authControllerProvider.notifier)
+                            .signOutEverywhere();
+                      }
+                    },
+                  ),
+                ),
+              ],
               const SizedBox(height: DsSpacing.xl),
               const DeleteAccountSection(),
             ],
