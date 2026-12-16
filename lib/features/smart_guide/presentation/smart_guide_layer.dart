@@ -1105,7 +1105,8 @@ class _DemoButton extends StatelessWidget {
             const SizedBox(width: 4),
             Flexible(
               child: Text(label,
-                  maxLines: 1,
+                  maxLines: 2,
+                  textAlign: TextAlign.center,
                   overflow: TextOverflow.ellipsis,
                   style: t.labelLarge
                       ?.copyWith(color: fg, fontWeight: FontWeight.w700)),
