@@ -50,8 +50,21 @@ set role authenticated;
 select set_config('request.jwt.claim.sub', 'aaaaaaaa-0000-0000-0000-000000000001', false);
 
 select pg_temp.attempt('A reads B transactions', 'select * from transactions where user_id <> auth.uid()', 'rows=0');
-select pg_temp.attempt('A edits B transactions', 'update transactions set amount_minor = 1 where user_id <> auth.uid()', 'rows=0');
-select pg_temp.attempt('A deletes B transactions', 'delete from transactions where user_id <> auth.uid()', 'rows=0');
+select pg_temp.attempt('A edits B transactions', 'update transactions set amount_minor = 1 where user_id <> auth.uid()', 'denied');
+select pg_temp.attempt('A deletes B transactions', 'delete from transactions where user_id <> auth.uid()', 'denied');
+-- The first design's ledgers are unused by the app: nobody writes them, not
+-- even their own rows (security audit 2026-12, H-1: unlimited writes could
+-- fill the database).
+select pg_temp.attempt('A writes own transaction', $q$insert into transactions (user_id, txn_date, type, amount_minor, currency, description) values (auth.uid(), '2026-10-02', 'expense', 1, 'USD', repeat('x', 100000))$q$, 'denied');
+select pg_temp.attempt('A writes own debt', $q$insert into debts (user_id, party, type, original_minor, currency) values (auth.uid(), 'p', 'lent', 1, 'USD')$q$, 'denied');
+select pg_temp.attempt('A writes own health snapshot', $q$insert into financial_health_snapshots (user_id, period, score) values (auth.uid(), 'x', 1)$q$, 'denied');
+select pg_temp.attempt('A writes own category', $q$insert into categories (user_id, kind, name) values (auth.uid(), 'expense', 'x')$q$, 'denied');
+select pg_temp.attempt('A writes own goal', $q$insert into goals (user_id, name, target_minor, currency) values (auth.uid(), 'x', 1, 'USD')$q$, 'denied');
+select pg_temp.attempt('A writes own budget', $q$insert into budgets (user_id, year, month) values (auth.uid(), 2026, 1)$q$, 'denied');
+select pg_temp.attempt('A writes own zakat record', $q$insert into zakat_records (user_id, year, nisab_basis, currency) values (auth.uid(), 2026, 'gold', 'USD')$q$, 'denied');
+select pg_temp.attempt('A writes own payment method', $q$insert into payment_methods (user_id, name) values (auth.uid(), 'x')$q$, 'denied');
+select pg_temp.attempt('A truncates transactions', 'truncate transactions', 'denied');
+select pg_temp.attempt('A adds a currency', $q$insert into currencies (code, name_ar, name_en, symbol) values ('ZZZ', 'z', 'z', 'z')$q$, 'denied');
 select pg_temp.attempt('A inserts a transaction for B', $q$insert into transactions (user_id, txn_date, type, amount_minor, currency) values ('bbbbbbbb-0000-0000-0000-000000000002','2026-10-02','income',1,'USD')$q$, 'denied');
 select pg_temp.attempt('A reads B backup', 'select * from user_backups where user_id <> auth.uid()', 'rows=0');
 select pg_temp.attempt('A overwrites B backup', $q$update user_backups set data = '{}' where user_id <> auth.uid()$q$, 'rows=0');

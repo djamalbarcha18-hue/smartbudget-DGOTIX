@@ -20,6 +20,7 @@ import { HttpError, serviceClient } from "../_shared/auth.ts";
 import { markEventOnce, priceToPlan, unmarkEvent } from "../_shared/billing.ts";
 import {
   paypalAccessToken,
+  paypalNextBilling,
   paypalSale,
   plausiblePaypalSignature,
   verifyPaypalWebhook,
@@ -171,6 +172,9 @@ async function apply(
     // recovered.
     const subscriptionId = String(resource?.billing_agreement_id ?? "");
     if (!subscriptionId) return ok({ ignored: "not_a_subscription" });
+    // The payment carries no date: the new period's end is read back from
+    // PayPal, so the expiry check sees the period just paid for.
+    const periodEnd = await paypalNextBilling(token, subscriptionId);
     return result(
       await applySubscriptionEvent(db, {
         provider: "paypal",
@@ -179,6 +183,7 @@ async function apply(
         plan: null,
         period: null,
         status: "active",
+        periodEnd,
         eventAt,
         payment: true,
       }),

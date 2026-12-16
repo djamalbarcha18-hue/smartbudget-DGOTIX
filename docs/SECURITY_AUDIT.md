@@ -150,6 +150,16 @@ RLS on all 32 tables, every Edge Function, the app, Android, CI and the site.
 | 32 | Info | dgotix.com | No Content-Security-Policy. | Fixed: CSP (scripts from the site only, moved to `site.js`) and a referrer policy; checked in Chromium |
 | 33 | Info | Plan limits | The Free limits (counts, sync, reports…) are checked on the device; a modified client can pass them. Costly features (AI, cloud OCR) stay enforced by the server. | Accepted. Later: check the plan server-side before accepting sync writes |
 
+### Third pass (16 December 2026)
+
+Full read-only audit, then fixes for the two High findings (the full report
+is kept outside the repository).
+
+| # | Sev. | Component | Finding | Status |
+|---|---|---|---|---|
+| 34 | High | Database | The first design's ledgers (`transactions`, `debts`, `goals`… from `schema.sql`), unused by the app, kept owner policies FOR ALL: any signed-in account could write rows of any size through the API and fill the database (31 MB in one statement in a local test; the free plan stops writing at 500 MB, for every user). | Fixed: `legacy_tables_lockdown.sql` (no client insert/update/delete/truncate; reading one's own rows unchanged; nothing dropped). Access tests: 86/86 |
+| 35 | High | paypal-webhook | A renewal (`PAYMENT.SALE.COMPLETED`) carries no date, so the stored period end stayed at the first one and the hourly expiry took Pro away from a paying subscriber two days after it. | Fixed: the new period's end is read back from PayPal (`GET /v1/billing/subscriptions/{id}`); lifecycle test renewal + expiry sweep |
+
 ## 5. Verification
 
 | What | How | Result |

@@ -45,6 +45,9 @@ export const model = {
 };
 /** PayPal sales by id, as the sale lookup returns them. */
 export const paypalSales: Record<string, any> = {};
+/** PayPal subscriptions by id, as the subscription lookup returns them
+ * (unknown ones answer 404). */
+export const paypalSubscriptions: Record<string, any> = {};
 
 /** Whop's memberships by id, as its API returns them now. */
 export const whopMemberships: Record<string, any> = {};
@@ -92,6 +95,11 @@ globalThis.fetch = (async (input: any, init?: any) => {
   }
   if (url.includes("/v1/oauth2/token")) return new Response(JSON.stringify({ access_token: "t" }));
   if (url.includes("verify-webhook-signature")) return new Response(JSON.stringify({ verification_status: "SUCCESS" }));
+  const subLookup = url.match(/\/v1\/billing\/subscriptions\/([^/?]+)$/);
+  if (subLookup) {
+    const s = paypalSubscriptions[decodeURIComponent(subLookup[1])];
+    return s ? new Response(JSON.stringify(s)) : new Response("{}", { status: 404 });
+  }
   const sale = url.match(/\/v1\/payments\/sale\/([^/?]+)/);
   if (sale) {
     const s = paypalSales[decodeURIComponent(sale[1])];
