@@ -58,6 +58,19 @@ abstract final class PriceHistory {
     return out;
   }
 
+  /// Whether [value] is believable next to [previous], the last good price
+  /// of the same series (security audit L-10). A source that sends a price
+  /// [maxRatio] times higher or lower than the last one (a misplaced decimal,
+  /// grams for ounces) is wrong, not news: the caller keeps the last good
+  /// price instead. With no previous price, anything positive passes.
+  static bool plausible(double? previous, double value,
+      {required double maxRatio}) {
+    if (!value.isFinite || value <= 0) return false;
+    if (previous == null || !previous.isFinite || previous <= 0) return true;
+    final double r = value > previous ? value / previous : previous / value;
+    return r <= maxRatio;
+  }
+
   /// The point to compare the latest one with, or null.
   static PricePoint? reference(List<PricePoint> points, int nowMs) {
     const int target = 24 * 60 * 60 * 1000;
