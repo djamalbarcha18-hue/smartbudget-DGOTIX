@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:smartbudget/core/l10n/date_text.dart';
+import 'package:smartbudget/core/text/ltr.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/design_system/notifications/app_notify.dart';
 import 'package:smartbudget/features/billing/application/entitlement_controller.dart';
@@ -56,7 +57,7 @@ abstract final class ProTrialOffer {
     switch (r.error) {
       case null:
         AppNotify.success(
-            l.trialActive('⁦${isoDate(r.endsAt!.toLocal())}⁩'));
+            l.trialActive(ltr(isoDate(r.endsAt!.toLocal()))));
         return true;
       case TrialError.used || TrialError.paid:
         AppNotify.info(l.trialUsed);
