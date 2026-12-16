@@ -1216,7 +1216,7 @@
   "usageQuotaUsed": "已使用 {used} / {limit} 次回答",
   "usageQuotaMonthly": "每月初重置。",
   "usageQuotaLifetime": "一次性试用额度。",
-  "planFeatFreeLimits": "{wallets} 个单一币种钱包 · {budgets} 个类别预算 · 2 个目标",
+  "planFeatFreeLimits": "{wallets} 个单一币种钱包 · {budgets} 个类别预算 · 1 个目标",
   "planFeatZakatFree": "天课计算器和应用锁，永久免费",
   "planFeatUnlimited": "不限数量的钱包、预算、目标、借款和储蓄互助会",
   "planFeatMultiCurrency": "支持所有阿拉伯国家和世界货币的钱包和借款",
@@ -2545,5 +2545,11 @@
   "goalDoneTitle": "目标达成！",
   "goalDoneBody": "“{name}”：你存下了 {amount}。真棒！",
   "goalDetails": "详情",
-  "goalCelebrate": "庆祝"
+  "goalCelebrate": "庆祝",
+  "askAiProOnly": "DGOTIX AI 是 Pro 功能。升级到 Pro 即可使用。",
+  "aiTrialOfferBody": "DGOTIX AI 属于 Pro。免费试用 Pro 两周，畅享全部功能。",
+  "featLuxuryHome": "高级首页卡片",
+  "featPerformanceFull": "完整表现：所有时段、对比和提示",
+  "inviteGiftKeepHint": "邀请一位开始使用 SmartBudget 的朋友，智能工资分配就永久归你。",
+  "inviteGiftKept": "智能工资分配已永久归你：感谢你邀请朋友！"
 }

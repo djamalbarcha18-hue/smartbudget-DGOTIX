@@ -49,6 +49,8 @@ int _usedFor(Ref ref, Feature f) {
     case Feature.projects:
     case Feature.metals:
     case Feature.metalsAdvanced:
+    case Feature.luxuryHome:
+    case Feature.performanceFull:
       return 0;
   }
 }

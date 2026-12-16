@@ -8,6 +8,8 @@ import 'package:smartbudget/features/auth/application/auth_controller.dart';
 import 'package:smartbudget/features/referrals/data/referral_service.dart';
 import 'package:smartbudget/features/referrals/domain/referral_reward.dart';
 import 'package:smartbudget/features/referrals/domain/reward_journey.dart';
+import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
+import 'package:smartbudget/features/transactions/domain/transaction.dart';
 
 /// The signed-in account, so every provider below re-reads when it changes
 /// (signing out must not leave another account's rewards on screen).
@@ -39,6 +41,34 @@ final welcomeGiftProvider = FutureProvider<DateTime?>((Ref ref) async {
   return ref.watch(referralServiceProvider).welcomeGiftGrantedAt();
 });
 
+/// Whether the welcome gift is kept for good (the member brought a friend).
+final welcomeGiftKeptProvider = FutureProvider<bool>((Ref ref) async {
+  if (_uid(ref) == null) return false;
+  return ref.watch(referralServiceProvider).welcomeGiftKept();
+});
+
+/// The date of the oldest entry on record (null: none yet). The welcome
+/// gift's days start once a month of entries is there.
+final firstEntryDateProvider = Provider<DateTime?>((Ref ref) {
+  DateTime? first;
+  for (final Transaction t
+      in ref.watch(transactionsProvider).valueOrNull ?? const <Transaction>[]) {
+    if (first == null || t.date.isBefore(first)) first = t.date;
+  }
+  return first;
+});
+
+/// Whether the welcome gift is running now: kept for good, or within its
+/// days (counted once a month of entries is on record).
+final welcomeGiftActiveProvider = Provider<bool>((Ref ref) {
+  final DateTime? gift = ref.watch(welcomeGiftProvider).valueOrNull;
+  // No gift: nothing else to read (the entries are only looked at for one).
+  if (gift == null) return false;
+  if (ref.watch(welcomeGiftKeptProvider).valueOrNull ?? false) return true;
+  return ReferralRewards.welcomeGiftActive(gift, AppClock.now(),
+      firstEntry: ref.watch(firstEntryDateProvider));
+});
+
 /// The rewards in force right now, for the feature gate: the picks, plus the
 /// smart salary split while the welcome gift runs.
 ///
@@ -49,8 +79,7 @@ final activeRewardsProvider = Provider<Set<ReferralReward>>((Ref ref) {
   final Set<ReferralReward> picks =
       ref.watch(referralGrantsProvider).valueOrNull ??
           const <ReferralReward>{};
-  final DateTime? gift = ref.watch(welcomeGiftProvider).valueOrNull;
-  if (ReferralRewards.welcomeGiftActive(gift, AppClock.now())) {
+  if (ref.watch(welcomeGiftActiveProvider)) {
     return <ReferralReward>{...picks, ReferralReward.salarySplit};
   }
   return picks;

@@ -120,14 +120,22 @@ class ReferralService {
 
   /// When this account got its welcome gift (it was invited and has started),
   /// or null when it has none.
-  Future<DateTime?> welcomeGiftGrantedAt() async {
+  Future<DateTime?> welcomeGiftGrantedAt() =>
+      _grantedAt(ReferralRewards.welcomeGiftId);
+
+  /// Whether this account keeps its welcome gift for good (it brought a
+  /// friend of its own). False when unknown: the safe answer.
+  Future<bool> welcomeGiftKept() async =>
+      await _grantedAt(ReferralRewards.welcomeGiftKeptId) != null;
+
+  Future<DateTime?> _grantedAt(String reward) async {
     if (!_ready) return null;
     try {
       final Map<String, dynamic>? row = await _client
           .from('reward_grants')
           .select('granted_at')
           .eq('user_id', _client.auth.currentUser!.id)
-          .eq('reward', ReferralRewards.welcomeGiftId)
+          .eq('reward', reward)
           .maybeSingle();
       final Object? at = row?['granted_at'];
       return at is String ? DateTime.tryParse(at) : null;

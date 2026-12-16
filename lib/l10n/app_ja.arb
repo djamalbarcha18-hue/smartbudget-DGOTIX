@@ -1216,7 +1216,7 @@
   "usageQuotaUsed": "{used} / {limit} 回の回答を使用",
   "usageQuotaMonthly": "毎月初めにリセットされます。",
   "usageQuotaLifetime": "1 回限りのお試し枠です。",
-  "planFeatFreeLimits": "1 通貨のウォレット {wallets} 個 · カテゴリ予算 {budgets} 個 · 目標 2 個",
+  "planFeatFreeLimits": "1 通貨のウォレット {wallets} 個 · カテゴリ予算 {budgets} 個 · 目標 1 個",
   "planFeatZakatFree": "ザカート計算とアプリロックはずっと無料",
   "planFeatUnlimited": "ウォレット、予算、目標、借金、積立講が無制限",
   "planFeatMultiCurrency": "アラブ諸国と世界のすべての通貨のウォレットと借金",
@@ -2545,5 +2545,11 @@
   "goalDoneTitle": "目標達成！",
   "goalDoneBody": "「{name}」：{amount}を貯めました。おめでとう！",
   "goalDetails": "詳細",
-  "goalCelebrate": "お祝い"
+  "goalCelebrate": "お祝い",
+  "askAiProOnly": "DGOTIX AI は Pro の機能です。使うには Pro にアップグレードしてください。",
+  "aiTrialOfferBody": "DGOTIX AI は Pro に含まれます。2週間無料で Pro を試して、すべての機能をお使いください。",
+  "featLuxuryHome": "プレミアムホームカード",
+  "featPerformanceFull": "完全な推移：すべての期間、比較、メモ",
+  "inviteGiftKeepHint": "SmartBudget を使い始める友だちを1人招待すると、スマート給与配分がずっと使えます。",
+  "inviteGiftKept": "スマート給与配分がずっと使えるようになりました。友だちを招待してくれてありがとう！"
 }

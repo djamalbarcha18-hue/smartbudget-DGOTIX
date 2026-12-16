@@ -1216,7 +1216,7 @@
   "usageQuotaUsed": "{used} van {limit} antwoorden gebruikt",
   "usageQuotaMonthly": "Wordt aan het begin van elke maand gereset.",
   "usageQuotaLifetime": "Eenmalig proefquotum.",
-  "planFeatFreeLimits": "{wallets} portemonnees in één valuta · {budgets} categoriebudgetten · 2 doelen",
+  "planFeatFreeLimits": "{wallets} portemonnees in één valuta · {budgets} categoriebudgetten · 1 doel",
   "planFeatZakatFree": "Zakat-calculator en app-vergrendeling, altijd gratis",
   "planFeatUnlimited": "Onbeperkt portemonnees, budgetten, doelen, schulden en spaarkringen",
   "planFeatMultiCurrency": "Portemonnees en schulden in elke Arabische en internationale valuta",
@@ -2545,5 +2545,11 @@
   "goalDoneTitle": "Doel bereikt!",
   "goalDoneBody": "‘{name}’: je hebt {amount} gespaard. Goed gedaan!",
   "goalDetails": "Details",
-  "goalCelebrate": "Vieren"
+  "goalCelebrate": "Vieren",
+  "askAiProOnly": "DGOTIX AI is een Pro-functie. Stap over op Pro om het te gebruiken.",
+  "aiTrialOfferBody": "DGOTIX AI hoort bij Pro. Probeer Pro twee weken gratis en gebruik alle functies.",
+  "featLuxuryHome": "Premium startkaart",
+  "featPerformanceFull": "Volledige prestaties: alle periodes, vergelijkingen en notities",
+  "inviteGiftKeepHint": "Nodig één vriend uit die SmartBudget gaat gebruiken en de slimme salarisverdeling is voorgoed van jou.",
+  "inviteGiftKept": "De slimme salarisverdeling is voorgoed van jou: bedankt voor het uitnodigen van een vriend!"
 }

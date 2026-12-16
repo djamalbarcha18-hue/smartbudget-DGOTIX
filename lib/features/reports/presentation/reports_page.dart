@@ -16,6 +16,7 @@ import 'package:smartbudget/design_system/components/money_privacy.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
+import 'package:smartbudget/features/billing/application/feature_gate_provider.dart';
 import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
 import 'package:smartbudget/features/billing/presentation/upgrade_prompt.dart';
 import 'package:smartbudget/features/reports/application/reports_controller.dart';
@@ -388,7 +389,13 @@ class _ReportPreviewState extends ConsumerState<_ReportPreview> {
     });
     try {
       final Uint8List pdf =
-          await ReportPdfMaker.bytes(figures: f, l: l, lang: lang);
+          await ReportPdfMaker.bytes(
+              figures: f,
+              l: l,
+              lang: lang,
+              // The comparison with the period before is PRO.
+              compare:
+                  ref.read(featureGateProvider(Feature.performanceFull)).allowed);
       if (!mounted || run != _run) return;
       final List<Uint8List> pages = <Uint8List>[];
       await _sub?.cancel();

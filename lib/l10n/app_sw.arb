@@ -1216,7 +1216,7 @@
   "usageQuotaUsed": "Majibu {used} kati ya {limit} yametumika",
   "usageQuotaMonthly": "Yanaanza upya mwanzo wa kila mwezi.",
   "usageQuotaLifetime": "Kiwango cha majaribio cha mara moja.",
-  "planFeatFreeLimits": "Pochi {wallets} za sarafu moja · bajeti {budgets} za kategoria · malengo 2",
+  "planFeatFreeLimits": "Pochi {wallets} za sarafu moja · bajeti {budgets} za kategoria · lengo 1",
   "planFeatZakatFree": "Kikokotoo cha zaka na kufunga programu, bure daima",
   "planFeatUnlimited": "Pochi, bajeti, malengo, madeni na mizunguko ya akiba bila kikomo",
   "planFeatMultiCurrency": "Pochi na madeni kwa kila sarafu ya Kiarabu na ya dunia",
@@ -2545,5 +2545,11 @@
   "goalDoneTitle": "Lengo limefikiwa!",
   "goalDoneBody": "“{name}”: umeweka akiba ya {amount}. Hongera!",
   "goalDetails": "Maelezo",
-  "goalCelebrate": "Sherehekea"
+  "goalCelebrate": "Sherehekea",
+  "askAiProOnly": "DGOTIX AI ni kipengele cha Pro. Pandisha hadi Pro ili ukitumie.",
+  "aiTrialOfferBody": "DGOTIX AI ni sehemu ya Pro. Jaribu Pro bure kwa wiki mbili na ufurahie vipengele vyake vyote.",
+  "featLuxuryHome": "Kadi ya mwanzo ya kifahari",
+  "featPerformanceFull": "Utendaji kamili: vipindi vyote, ulinganisho na maelezo",
+  "inviteGiftKeepHint": "Mwalike rafiki mmoja anayeanza kutumia SmartBudget, na mgawanyo mahiri wa mshahara utakuwa wako milele.",
+  "inviteGiftKept": "Mgawanyo mahiri wa mshahara sasa ni wako milele: asante kwa kumwalika rafiki!"
 }

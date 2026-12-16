@@ -49,6 +49,8 @@ String featureTitle(AppLocalizations l, Feature f) => switch (f) {
       Feature.categoryIcons => l.featCategoryIcons,
       Feature.metals => l.featMetals,
       Feature.metalsAdvanced => l.featMetalsAdvanced,
+      Feature.luxuryHome => l.featLuxuryHome,
+      Feature.performanceFull => l.featPerformanceFull,
     };
 
 /// One tap to invite: opens the app's own share sheet (branded card, progress

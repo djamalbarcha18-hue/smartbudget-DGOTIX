@@ -1216,7 +1216,7 @@
   "usageQuotaUsed": "{used} از {limit} پاسخ استفاده شده",
   "usageQuotaMonthly": "در آغاز هر ماه از نو تنظیم می‌شود.",
   "usageQuotaLifetime": "سهمیه آزمایشی یک‌باره.",
-  "planFeatFreeLimits": "{wallets} کیف‌پول با یک ارز · {budgets} بودجه دسته · 2 هدف",
+  "planFeatFreeLimits": "{wallets} کیف‌پول با یک ارز · {budgets} بودجه دسته · 1 هدف",
   "planFeatZakatFree": "ماشین‌حساب زکات و قفل برنامه، همیشه رایگان",
   "planFeatUnlimited": "کیف‌پول، بودجه، هدف، بدهی و صندوق نامحدود",
   "planFeatMultiCurrency": "کیف‌پول و بدهی‌ها به همه ارزهای عربی و جهانی",
@@ -2545,5 +2545,11 @@
   "goalDoneTitle": "به هدفت رسیدی!",
   "goalDoneBody": "«{name}»: {amount} پس‌انداز کردی. آفرین!",
   "goalDetails": "جزئیات",
-  "goalCelebrate": "جشن"
+  "goalCelebrate": "جشن",
+  "askAiProOnly": "DGOTIX AI یکی از امکانات Pro است. برای استفاده از آن به Pro ارتقا دهید.",
+  "aiTrialOfferBody": "DGOTIX AI بخشی از Pro است. دو هفته Pro را رایگان امتحان کنید و از همه امکاناتش بهره ببرید.",
+  "featLuxuryHome": "کارت خانه ویژه",
+  "featPerformanceFull": "عملکرد کامل: همه دوره‌ها، مقایسه‌ها و یادداشت‌ها",
+  "inviteGiftKeepHint": "یک دوست را دعوت کنید که استفاده از SmartBudget را شروع کند، و تقسیم هوشمند حقوق برای همیشه مال شما می‌شود.",
+  "inviteGiftKept": "تقسیم هوشمند حقوق برای همیشه مال شماست: ممنون که دوستی را دعوت کردید!"
 }

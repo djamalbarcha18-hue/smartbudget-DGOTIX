@@ -1216,7 +1216,7 @@
   "usageQuotaUsed": "{limit} में से {used} जवाब इस्तेमाल हुए",
   "usageQuotaMonthly": "हर महीने की शुरुआत में फिर से शुरू होता है।",
   "usageQuotaLifetime": "एक बार की ट्रायल सीमा।",
-  "planFeatFreeLimits": "एक मुद्रा में {wallets} वॉलेट · {budgets} श्रेणी बजट · 2 लक्ष्य",
+  "planFeatFreeLimits": "एक मुद्रा में {wallets} वॉलेट · {budgets} श्रेणी बजट · 1 लक्ष्य",
   "planFeatZakatFree": "ज़कात कैलकुलेटर और ऐप लॉक, हमेशा मुफ़्त",
   "planFeatUnlimited": "असीमित वॉलेट, बजट, लक्ष्य, क़र्ज़ और बचत कमेटियाँ",
   "planFeatMultiCurrency": "हर अरब और विश्व मुद्रा में वॉलेट और क़र्ज़",
@@ -2545,5 +2545,11 @@
   "goalDoneTitle": "लक्ष्य पूरा!",
   "goalDoneBody": "“{name}”: आपने {amount} बचाए। शाबाश!",
   "goalDetails": "विवरण",
-  "goalCelebrate": "जश्न"
+  "goalCelebrate": "जश्न",
+  "askAiProOnly": "DGOTIX AI एक Pro सुविधा है। इसे इस्तेमाल करने के लिए Pro लें।",
+  "aiTrialOfferBody": "DGOTIX AI, Pro का हिस्सा है। दो हफ़्ते मुफ़्त Pro आज़माएँ और इसकी सभी सुविधाओं का लाभ उठाएँ।",
+  "featLuxuryHome": "प्रीमियम होम कार्ड",
+  "featPerformanceFull": "पूरा प्रदर्शन: सभी अवधियाँ, तुलनाएँ और नोट्स",
+  "inviteGiftKeepHint": "एक दोस्त को आमंत्रित करें जो SmartBudget इस्तेमाल करना शुरू करे, और स्मार्ट वेतन बँटवारा हमेशा के लिए आपका।",
+  "inviteGiftKept": "स्मार्ट वेतन बँटवारा अब हमेशा के लिए आपका है: दोस्त को आमंत्रित करने के लिए धन्यवाद!"
 }

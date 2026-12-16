@@ -6,6 +6,7 @@ import 'package:smartbudget/features/billing/presentation/plan_labels.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:smartbudget/features/billing/presentation/pro_trial_offer.dart';
 import 'package:smartbudget/features/billing/presentation/upgrade_popup.dart';
 import 'package:smartbudget/core/l10n/date_text.dart';
 import 'package:smartbudget/core/network/connectivity.dart';
@@ -105,6 +106,21 @@ class _AskDgotixCardState extends ConsumerState<AskDgotixCard> {
       setState(() => _error = l.askAiOffline);
       return;
     }
+    // DGOTIX AI is PRO: a FREE account is offered its 14-day trial the
+    // first time it asks (the question is kept and sent once it starts);
+    // without a trial to offer, it is told so, with the upgrade.
+    if (ref.read(effectivePlanProvider) == Plan.free &&
+        ref.read(featureGateProvider(Feature.dgotixAi)).limit == 0) {
+      final bool started = await ProTrialOffer.ask(context, ref);
+      if (!mounted) return;
+      if (!started) {
+        setState(() {
+          _error = l.askAiProOnly;
+          _errorIsQuota = true;
+        });
+        return;
+      }
+    }
     // Asked once: what is sent to DGOTIX AI, and where.
     if (!await AiConsent.ensure(context, ref,
             use: AiConsentUse.chat) || !mounted) return;
@@ -148,7 +164,10 @@ class _AskDgotixCardState extends ConsumerState<AskDgotixCard> {
   }
 
   String _gatewayError(AppLocalizations l, AiFailure e) => switch (e.kind) {
-        AiErrorKind.quotaExceeded => _spentText(l, e.quota) ?? l.askAiErrQuota,
+        // No allowance at all (FREE, outside the trial): the PRO wording.
+        AiErrorKind.quotaExceeded => e.quota?.limit == 0
+            ? l.askAiProOnly
+            : (_spentText(l, e.quota) ?? l.askAiErrQuota),
         AiErrorKind.rateLimited => l.askAiErrRate,
         _ => l.askAiUnavailable,
       };

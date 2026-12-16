@@ -1877,8 +1877,27 @@ begin
   -- A separate reward id, so it never counts as one of the inviter-side picks.
   insert into reward_grants (user_id, reward) values (uid, 'welcome_salary_split')
     on conflict (user_id, reward) do nothing;
+  -- An invited member who brings a friend of their own keeps that gift for
+  -- good (owner's decision 2026-12-16): one activated friend is enough. Its
+  -- own reward id, so it is never one of the picks either.
+  insert into reward_grants (user_id, reward)
+    select ref.referrer_id, 'welcome_salary_split_kept'
+    where exists (select 1 from reward_grants
+                  where user_id = ref.referrer_id
+                    and reward = 'welcome_salary_split')
+    on conflict (user_id, reward) do nothing;
   return true;
 end $$;
+
+-- Members who were invited and had already brought a friend before the rule
+-- above existed keep their gift too (safe to re-run).
+insert into reward_grants (user_id, reward)
+  select distinct r.referrer_id, 'welcome_salary_split_kept'
+  from referrals r
+  join reward_grants g
+    on g.user_id = r.referrer_id and g.reward = 'welcome_salary_split'
+  where r.activated_at is not null
+  on conflict (user_id, reward) do nothing;
 
 -- ---- The inviter picks a reward ---------------------------------------------
 -- Every three activated friends earn one pick (referral_picks_for); a pick

@@ -6,7 +6,7 @@
 > human-readable companion. When the two disagree, the code is authoritative —
 > fix this doc.
 
-Status: **design locked** · Prices in **USD** · Last reviewed **2026-10**.
+Status: **design locked** · Prices in **USD** · Last reviewed **2026-12**.
 
 > **Two plans: FREE and PRO** (since 2026-10; BASIC was merged into PRO).
 >
@@ -77,10 +77,15 @@ below is the count of **successful** assistant answers per period.
 
 | | FREE | PRO |
 |---|---|---|
-| DGOTIX AI answers | **2 total** (one-time) | **80 / month** |
-| Reset | never (lifetime intro) | monthly (calendar) |
+| DGOTIX AI answers | **none** (the 14-day trial: 5) | **80 / month** |
+| Reset | — | monthly (calendar) |
 
-- FREE's 2 is a **lifetime** allowance to feel the value, not a monthly refill.
+- FREE has **no** assistant answers (owner's decision 2026-12-16; was 2
+  one-time). The assistant is tried only in the 14-day PRO trial, 5 answers
+  and 5 cloud scans. The first time a FREE account asks DGOTIX AI, the app
+  offers that trial ("upgrade to Pro free for two weeks"); once it was used,
+  the PRO offer. The Edge Function secret `FREE_AI_ANSWERS` turns a one-time
+  FREE allowance back on without a deploy.
 - Quotas are **request budgets bounded by token governance** (§4), not raw
   request counts alone — a single abusive request cannot drain the month.
 - **DGOTIX is the only AI provider.** Users never bring their own key: every
@@ -171,6 +176,8 @@ The catalog is the source of truth; this is the intended shape:
 | Capability | FREE | PRO |
 |---|---|---|
 | Transactions, categories, dashboard, quick entry | ✅ unlimited | ✅ |
+| Home card | plain card: net, income, expenses, difference | premium card (pace line, own figures and colour) |
+| Performance tab | one month at a time (any month, from the top bar), no comparison, no notes | + week, 30 days, 3/6/12 months, custom dates, comparison with the period before, the 12 months side by side, notes, month-end forecast |
 | Zakat calculator, app lock, challenges and badges | ✅ | ✅ |
 | On-device receipt OCR | ✅ unlimited | ✅ |
 | Wallets | 2 (incl. General), base currency only | unlimited, any currency |
@@ -178,14 +185,14 @@ The catalog is the source of truth; this is the intended shape:
 | Goals / debts / darets | 1 / 2 / 1 | unlimited |
 | Members in one daret (building it; joining a shared one is free at any size) | 12 | unlimited |
 | Season plans (still ahead or running) | 1 | unlimited |
-| Recurring rules | 5 | unlimited |
-| Subscriptions (renewal reminders free on every plan) | 5 | unlimited |
+| Recurring rules | 4 | unlimited |
+| Subscriptions (renewal reminders free on every plan) | 1 | unlimited |
 | Reports | monthly: this month and the previous one | every period, any year |
 | Exchange rates | official rates + converter | + parallel / P2P / custom |
 | Financial health | score, risks, emergency fund | + strengths, pillars, recommendations |
 | Automatic sync across devices | — (backup file export only) | ✅ |
 | Smart salary split | — | ✅ |
-| PDF report export | ✅ this month and last | ✅ every period |
+| PDF report export | ✅ this month and last, without the comparison | ✅ every period, with the comparison |
 | Written AI analysis in the PDF | — | ✅ |
 | Yearly trend chart (months compared) | — | ✅ |
 | Smart alerts (forecasts, unusual spending, summaries) | — | ✅ |
@@ -195,7 +202,7 @@ The catalog is the source of truth; this is the intended shape:
 | Metal price alerts, value history, recording a sale | — | ✅ |
 | Projects and investment portfolio | — | ✅ |
 | Cloud receipt OCR | — (trial: 5) | 50 / mo |
-| DGOTIX AI assistant | 2 lifetime | 80 / mo |
+| DGOTIX AI assistant | — (trial: 5) | 80 / mo |
 | Priority support | — | ✅ |
 
 - **Counted features** (`QuotaWindow.items`) are checked where something new

@@ -18,6 +18,14 @@ code waits on the device, the Settings card shows when it ends, and a note over
 the app says it once. It is local arithmetic like every reward, so it costs
 nothing to give.
 
+Since 2026-12-16 (owner's decision): the 30 days start once a month of entries
+is on record (the oldest entry's date + 30 days, or the day it was given if
+later), since the split has nothing to work with before; and an invited member
+who brings **one** friend of their own who activates keeps the gift for good
+(`welcome_salary_split_kept`, granted by `complete_referral`, never a pick;
+`referrals.sql` also grants it to members who had already brought one).
+The Settings card says how to keep it, then that it is kept.
+
 **The title, and good moments to share.** At nine friends the member becomes a
 **DGOTIX Ambassador**: a badge on the journey card, and an ambassador card on
 the share sheet's "progress" tab (the friend count, with the member's link and
@@ -44,10 +52,12 @@ is what caps the damage.
 | Smart salary split | PRO | nothing (local maths) |
 | Financial-health breakdown and advice | PRO | nothing (local maths) |
 | Category budgets | 5 | unlimited — nothing |
-| Goals · debts | 2 each | 5 each — nothing |
+| Goals | 1 | 4 — nothing |
+| Debts | 2 | 5 — nothing |
 | Wallets | 2 | 4 — nothing |
-| Recurring rules | 5 | 10 — nothing |
+| Recurring rules | 4 | 8 — nothing |
 | Darets · seasons | 1 each | 3 each — nothing |
+| Subscriptions (renewal reminders) | 1 | 2 — nothing |
 
 When someone reaches a counted free limit (recurring items, goals, debts,
 wallets, budgets, darets, seasons) the upgrade sheet also offers "Invite 3

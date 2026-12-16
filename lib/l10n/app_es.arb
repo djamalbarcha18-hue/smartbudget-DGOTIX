@@ -1216,7 +1216,7 @@
   "usageQuotaUsed": "{used} de {limit} respuestas usadas",
   "usageQuotaMonthly": "Se reinicia al comienzo de cada mes.",
   "usageQuotaLifetime": "Saldo de prueba de una sola vez.",
-  "planFeatFreeLimits": "{wallets} billeteras en una moneda · {budgets} presupuestos por categoría · 2 metas",
+  "planFeatFreeLimits": "{wallets} billeteras en una moneda · {budgets} presupuestos por categoría · 1 meta",
   "planFeatZakatFree": "Calculadora de zakat y bloqueo de la app, siempre gratis",
   "planFeatUnlimited": "Billeteras, presupuestos, metas, deudas y tandas ilimitados",
   "planFeatMultiCurrency": "Billeteras y deudas en todas las monedas árabes y del mundo",
@@ -2545,5 +2545,11 @@
   "goalDoneTitle": "¡Meta cumplida!",
   "goalDoneBody": "«{name}»: ahorraste {amount}. ¡Bien hecho!",
   "goalDetails": "Detalles",
-  "goalCelebrate": "Celebrar"
+  "goalCelebrate": "Celebrar",
+  "askAiProOnly": "DGOTIX AI es una función de Pro. Pásate a Pro para usarla.",
+  "aiTrialOfferBody": "DGOTIX AI forma parte de Pro. Pásate a Pro gratis durante dos semanas y disfruta de todas sus funciones.",
+  "featLuxuryHome": "Tarjeta de inicio premium",
+  "featPerformanceFull": "Rendimiento completo: todos los periodos, comparaciones y notas",
+  "inviteGiftKeepHint": "Invita a un amigo que empiece a usar SmartBudget y el reparto inteligente del sueldo será tuyo para siempre.",
+  "inviteGiftKept": "El reparto inteligente del sueldo es tuyo para siempre: ¡gracias por invitar a un amigo!"
 }

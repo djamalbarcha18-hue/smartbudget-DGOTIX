@@ -13,6 +13,9 @@ Deno.env.set("AI_TIMEOUT_MS", "300");
 // FREE has no cloud scans by default (quota_test.ts checks that); these
 // scenarios exercise the scan path with the switchable monthly allowance.
 Deno.env.set("FREE_OCR_SCANS", "2");
+// The same for the assistant: FREE has no answers by default (quota_test.ts),
+// these scenarios use the switchable one-time allowance of 2.
+Deno.env.set("FREE_AI_ANSWERS", "2");
 const handlers = await load("whop-webhook", "paypal-webhook", "create-checkout", "receipt-scan", "ai-gateway", "billing-config", "delete-account", "market-proxy", "parallel-proxy");
 db.tables.billing_prices = PRICES;
 const U1 = "11111111-1111-4111-8111-111111111111";
@@ -137,7 +140,7 @@ Deno.env.delete("FOUNDING_OFFER_ENDS_AT");
 r = await whop(whopMem("membership.activated", U1, "mem_f", "plan_pro_founding", "active"));
 check("Founding: a founding membership is PRO yearly", last().p_plan === "pro" && last().p_period === "yearly", JSON.stringify(last()));
 
-// ---- Usage limits (BETA off: FREE = 2 scans a month, 2 lifetime AI answers) ----
+// ---- Usage limits (BETA off; FREE_OCR_SCANS=2 and FREE_AI_ANSWERS=2 above) ----
 const scan = () => handlers["receipt-scan"](new Request("http://x/", { method: "POST", headers: { Authorization: "Bearer user-u7" }, body: JSON.stringify({ imageBase64: "AAAA", mimeType: "image/jpeg", v: 2 }) }));
 model.reply = JSON.stringify({ r: true, inv: "", dt: "2026-10-01", cur: "USD", sym: "$", sup: "S", cus: "", cat: "x", it: [], sub: "", dis: "", tax: "", tot: "9.50", paid: "", due: "" });
 model.calls = 0;

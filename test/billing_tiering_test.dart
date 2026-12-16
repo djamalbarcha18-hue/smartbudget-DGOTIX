@@ -37,8 +37,8 @@ void main() {
   });
 
   group('FeatureCatalog quotas (locked)', () {
-    test('DGOTIX AI: 2 lifetime / 80 a month', () {
-      expect(FeatureCatalog.quotaFor(Feature.dgotixAi, Plan.free)!.limit, 2);
+    test('DGOTIX AI: none on FREE (the trial has its own 5) / 80 a month', () {
+      expect(FeatureCatalog.quotaFor(Feature.dgotixAi, Plan.free)!.limit, 0);
       expect(FeatureCatalog.quotaFor(Feature.dgotixAi, Plan.free)!.window,
           QuotaWindow.lifetime);
       expect(FeatureCatalog.quotaFor(Feature.dgotixAi, Plan.pro)!.limit, 80);
@@ -110,12 +110,13 @@ void main() {
       const Map<Feature, int> freeLimits = <Feature, int>{
         Feature.wallets: 2,
         Feature.categoryBudgets: 5,
-        Feature.goals: 2,
+        Feature.goals: 1,
         Feature.debts: 2,
         Feature.darets: 1,
         Feature.daretMembers: 12,
         Feature.seasons: 1,
-        Feature.recurringRules: 5,
+        Feature.recurringRules: 4,
+        Feature.subscriptions: 1,
       };
       freeLimits.forEach((Feature f, int limit) {
         expect(
@@ -179,6 +180,8 @@ void main() {
         Feature.tripPhotoCard,
         Feature.proThemes,
         Feature.categoryIcons,
+        Feature.luxuryHome,
+        Feature.performanceFull,
       ]) {
         final GateDecision d = FeatureGate.evaluate(f, plan: Plan.free);
         expect(d.allowed, isFalse, reason: '$f');
@@ -232,7 +235,7 @@ void main() {
 
     test('overuse is clamped, never negative remaining', () {
       final GateDecision d =
-          FeatureGate.evaluate(Feature.dgotixAi, plan: Plan.free, used: 99);
+          FeatureGate.evaluate(Feature.dgotixAi, plan: Plan.pro, used: 999);
       expect(d.remaining, 0);
       expect(d.usedFraction, 1.0);
     });

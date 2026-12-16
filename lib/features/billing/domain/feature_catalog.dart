@@ -70,7 +70,7 @@ enum Feature {
   recurringRules,
 
   /// Subscriptions to be reminded of before they are charged. The reminders
-  /// themselves are free on every plan; FREE keeps up to five at once.
+  /// themselves are free on every plan; FREE keeps one at a time.
   subscriptions,
 
   /// The financial-health breakdown: strengths and weaknesses, the pillars
@@ -112,6 +112,16 @@ enum Feature {
   /// Around the metals: price alerts, the value history and recording a
   /// sale. PRO only (a reward does not open it).
   metalsAdvanced,
+
+  /// The premium home card (the dark bank-card-style one, with its pace line
+  /// and its choices). FREE gets a plain card with the same figures.
+  luxuryHome,
+
+  /// Performance beyond one month at a time: the other periods (a week,
+  /// 30 days, 3/6/12 months, custom dates), the comparison with the period
+  /// before (on the Performance tab and in the PDF report) and the notes.
+  /// FREE follows one month at a time, any month.
+  performanceFull,
 }
 
 /// How a metered quota resets.
@@ -168,7 +178,9 @@ abstract final class FeatureCatalog {
       feature: Feature.dgotixAi,
       minTier: Plan.free,
       quotas: <Plan, Quota>{
-        Plan.free: Quota(2, QuotaWindow.lifetime),
+        // PRO only (and the 14-day trial's 5, counted on the server): no
+        // FREE answers (owner's decision 2026-12-16; was 2 one-time).
+        Plan.free: Quota(0, QuotaWindow.lifetime),
         Plan.pro: Quota(80, QuotaWindow.monthly),
       },
     ),
@@ -240,11 +252,11 @@ abstract final class FeatureCatalog {
       minTier: Plan.free,
       quotas: _freeItems5,
     ),
-    // Two goals free (with the funding line above them); more on Pro.
+    // One goal free (owner's decision 2026-12-16; was two); more on Pro.
     Feature.goals: FeatureRule(
       feature: Feature.goals,
       minTier: Plan.free,
-      quotas: _freeItems2,
+      quotas: _freeItems1,
     ),
     Feature.debts: FeatureRule(
       feature: Feature.debts,
@@ -270,15 +282,17 @@ abstract final class FeatureCatalog {
       minTier: Plan.free,
       quotas: _freeItems1,
     ),
+    // Four recurring rules and one subscription free (owner's decision
+    // 2026-12-16; were five and five).
     Feature.recurringRules: FeatureRule(
       feature: Feature.recurringRules,
       minTier: Plan.free,
-      quotas: _freeItems5,
+      quotas: _freeItems4,
     ),
     Feature.subscriptions: FeatureRule(
       feature: Feature.subscriptions,
       minTier: Plan.free,
-      quotas: _freeItems5,
+      quotas: _freeItems1,
     ),
     Feature.healthDetails: FeatureRule(
       feature: Feature.healthDetails,
@@ -308,6 +322,14 @@ abstract final class FeatureCatalog {
       feature: Feature.smartAlerts,
       minTier: Plan.pro,
     ),
+    Feature.luxuryHome: FeatureRule(
+      feature: Feature.luxuryHome,
+      minTier: Plan.pro,
+    ),
+    Feature.performanceFull: FeatureRule(
+      feature: Feature.performanceFull,
+      minTier: Plan.pro,
+    ),
   };
 
   // Counted features: FREE gets a few, the paid plans as many as they like.
@@ -317,6 +339,10 @@ abstract final class FeatureCatalog {
   };
   static const Map<Plan, Quota> _freeItems2 = <Plan, Quota>{
     Plan.free: Quota(2, QuotaWindow.items),
+    Plan.pro: _unlimitedItems,
+  };
+  static const Map<Plan, Quota> _freeItems4 = <Plan, Quota>{
+    Plan.free: Quota(4, QuotaWindow.items),
     Plan.pro: _unlimitedItems,
   };
   static const Map<Plan, Quota> _freeItems5 = <Plan, Quota>{

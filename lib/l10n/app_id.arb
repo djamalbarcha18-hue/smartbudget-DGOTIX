@@ -1216,7 +1216,7 @@
   "usageQuotaUsed": "{used} dari {limit} jawaban terpakai",
   "usageQuotaMonthly": "Diatur ulang setiap awal bulan.",
   "usageQuotaLifetime": "Jatah uji coba sekali pakai.",
-  "planFeatFreeLimits": "{wallets} dompet dalam satu mata uang · {budgets} anggaran kategori · 2 target",
+  "planFeatFreeLimits": "{wallets} dompet dalam satu mata uang · {budgets} anggaran kategori · 1 target",
   "planFeatZakatFree": "Kalkulator zakat dan kunci aplikasi, selalu gratis",
   "planFeatUnlimited": "Dompet, anggaran, target, utang, dan arisan tanpa batas",
   "planFeatMultiCurrency": "Dompet dan utang dalam semua mata uang Arab dan dunia",
@@ -2545,5 +2545,11 @@
   "goalDoneTitle": "Tujuan tercapai!",
   "goalDoneBody": "“{name}”: kamu menabung {amount}. Hebat!",
   "goalDetails": "Detail",
-  "goalCelebrate": "Rayakan"
+  "goalCelebrate": "Rayakan",
+  "askAiProOnly": "DGOTIX AI adalah fitur Pro. Tingkatkan ke Pro untuk menggunakannya.",
+  "aiTrialOfferBody": "DGOTIX AI termasuk dalam Pro. Coba Pro gratis selama dua minggu dan nikmati semua fiturnya.",
+  "featLuxuryHome": "Kartu beranda premium",
+  "featPerformanceFull": "Performa lengkap: semua periode, perbandingan, dan catatan",
+  "inviteGiftKeepHint": "Undang satu teman yang mulai memakai SmartBudget, dan pembagian gaji pintar jadi milikmu selamanya.",
+  "inviteGiftKept": "Pembagian gaji pintar kini milikmu selamanya: terima kasih telah mengundang teman!"
 }

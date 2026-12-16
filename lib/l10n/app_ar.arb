@@ -1415,7 +1415,7 @@
   "@usageQuotaUsed": {"placeholders": {"used": {"type": "int"}, "limit": {"type": "int"}}},
   "usageQuotaMonthly": "يتجدّد الرصيد في بداية كل شهر.",
   "usageQuotaLifetime": "رصيد تجريبي لمرة واحدة.",
-  "planFeatFreeLimits": "{wallets} محفظة بعملة واحدة · {budgets} ميزانيات للفئات · هدفان",
+  "planFeatFreeLimits": "{wallets} محفظة بعملة واحدة · {budgets} ميزانيات للفئات · هدف واحد",
   "planFeatZakatFree": "حاسبة الزكاة وقفل التطبيق مجاناً دائماً",
   "planFeatUnlimited": "محافظ وميزانيات وأهداف وديون وجمعيات بلا حدود",
   "planFeatMultiCurrency": "محافظ وديون بكل العملات العربية والعالمية",
@@ -2744,5 +2744,11 @@
   "goalDoneTitle": "حققتَ هدفك!",
   "goalDoneBody": "«{name}»: جمعتَ {amount}. أحسنت!",
   "goalDetails": "التفاصيل",
-  "goalCelebrate": "احتفل"
+  "goalCelebrate": "احتفل",
+  "askAiProOnly": "DGOTIX AI ميزة في Pro. اشترك في Pro لتستخدمه.",
+  "aiTrialOfferBody": "DGOTIX AI من مزايا Pro. رقِّ حسابك إلى Pro مجانًا لمدة أسبوعين واستفد من كل مزاياه.",
+  "featLuxuryHome": "بطاقة الرئيسية الفاخرة",
+  "featPerformanceFull": "الأداء الكامل: كل الفترات والمقارنات والملاحظات",
+  "inviteGiftKeepHint": "ادعُ صديقًا واحدًا يبدأ استخدام SmartBudget، ويبقى «التقسيم الذكي للراتب» لك دائمًا.",
+  "inviteGiftKept": "«التقسيم الذكي للراتب» صار لك دائمًا: شكرًا لدعوتك صديقًا!"
 }

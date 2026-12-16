@@ -1216,7 +1216,7 @@
   "usageQuotaUsed": "{used} nga {limit} përgjigje të përdorura",
   "usageQuotaMonthly": "Rivendoset në fillim të çdo muaji.",
   "usageQuotaLifetime": "Kuotë prove e njëhershme.",
-  "planFeatFreeLimits": "{wallets} portofola në një monedhë · {budgets} buxhete kategorish · 2 qëllime",
+  "planFeatFreeLimits": "{wallets} portofola në një monedhë · {budgets} buxhete kategorish · 1 qëllim",
   "planFeatZakatFree": "Llogaritësi i zekatit dhe kyçja e aplikacionit, gjithmonë falas",
   "planFeatUnlimited": "Portofola, buxhete, qëllime, borxhe dhe rrethe kursimi pa kufi",
   "planFeatMultiCurrency": "Portofola dhe borxhe në çdo monedhë arabe dhe botërore",
@@ -2545,5 +2545,11 @@
   "goalDoneTitle": "Synimi u arrit!",
   "goalDoneBody": "“{name}”: kurseve {amount}. Të lumtë!",
   "goalDetails": "Detajet",
-  "goalCelebrate": "Festo"
+  "goalCelebrate": "Festo",
+  "askAiProOnly": "DGOTIX AI është veçori e Pro. Kalo në Pro për ta përdorur.",
+  "aiTrialOfferBody": "DGOTIX AI është pjesë e Pro. Provo Pro falas për dy javë dhe shijo të gjitha veçoritë e tij.",
+  "featLuxuryHome": "Karta premium e faqes kryesore",
+  "featPerformanceFull": "Ecuria e plotë: të gjitha periudhat, krahasimet dhe shënimet",
+  "inviteGiftKeepHint": "Fto një mik që fillon të përdorë SmartBudget dhe ndarja e zgjuar e pagës mbetet jotja përgjithmonë.",
+  "inviteGiftKept": "Ndarja e zgjuar e pagës është jotja përgjithmonë: faleminderit që ftove një mik!"
 }

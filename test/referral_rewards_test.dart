@@ -41,12 +41,13 @@ void main() {
 
     test('the other counted features get more room, not unlimited', () {
       const Map<Feature, int> expected = <Feature, int>{
-        Feature.goals: 5,
+        Feature.goals: 4,
         Feature.debts: 5,
         Feature.wallets: 4,
-        Feature.recurringRules: 10,
+        Feature.recurringRules: 8,
         Feature.darets: 3,
         Feature.seasons: 3,
+        Feature.subscriptions: 2,
       };
       expected.forEach((Feature f, int limit) {
         expect(_gate(f, used: limit - 1, rewards: _all).allowed, isTrue,
@@ -91,7 +92,7 @@ void main() {
           _gate(Feature.dgotixAi, used: 1, rewards: _all);
       expect(earned.limit, plain.limit);
       expect(earned.remaining, plain.remaining);
-      // The free lifetime allowance is two: the third is refused either way.
+      // FREE has no answers (the trial has its own): refused either way.
       expect(_gate(Feature.dgotixAi, used: 2, rewards: _all).allowed, isFalse);
     });
   });

@@ -26,6 +26,9 @@ import 'package:smartbudget/features/auth/application/auth_controller.dart';
 import 'package:smartbudget/features/backup/presentation/backup_reminder_card.dart';
 import 'package:smartbudget/features/dashboard/application/dashboard_controller.dart';
 import 'package:smartbudget/features/dashboard/presentation/dashboard_cards.dart';
+import 'package:smartbudget/features/billing/application/feature_gate_provider.dart';
+import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
+import 'package:smartbudget/features/dashboard/presentation/home_basic_card.dart';
 import 'package:smartbudget/features/dashboard/presentation/home_month_card.dart';
 import 'package:smartbudget/features/dashboard/presentation/performance_tab.dart';
 import 'package:smartbudget/features/month_story/presentation/month_story_page.dart';
@@ -128,7 +131,10 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
         //    month, and income, expenses and the difference.
         SmartGuideTarget(
           anchor: GuideAnchor.dashboardKpis,
-          child: HomeMonthCard(scope: scope, summary: summary),
+          // The premium card is PRO; FREE gets the plain one, same figures.
+          child: ref.watch(featureGateProvider(Feature.luxuryHome)).allowed
+              ? HomeMonthCard(scope: scope, summary: summary)
+              : HomeBasicCard(summary: summary),
         ),
         const SizedBox(height: gap),
         // A subscription charge waiting for "was it charged?" (only then).

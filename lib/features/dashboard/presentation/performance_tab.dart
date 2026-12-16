@@ -22,6 +22,7 @@ import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/design_system/tokens/ds_typography.dart';
 import 'package:smartbudget/features/billing/application/feature_gate_provider.dart';
 import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
+import 'package:smartbudget/features/billing/presentation/upgrade_prompt.dart';
 import 'package:smartbudget/features/dashboard/presentation/dashboard_page.dart';
 import 'package:smartbudget/features/dashboard/presentation/income_expense_card.dart';
 import 'package:smartbudget/features/dashboard/presentation/perf_notes.dart';
@@ -36,8 +37,9 @@ import 'package:smartbudget/features/transactions/domain/transaction.dart';
 import 'package:smartbudget/features/transactions/presentation/transactions_list.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
-/// The period the Performance tab looks at. Its own choice, apart from the
-/// month picked in the top bar: "this month" or a rolling window to today.
+/// The period the Performance tab looks at: the month picked in the top bar
+/// (one month at a time, any month: every plan), or on PRO a rolling window
+/// to today or chosen dates ([Feature.performanceFull]).
 enum PerfPeriod { week, month, days30, months3, months6, months12, custom }
 
 /// The day the user's week starts ([DateTime.weekday]: 1 Monday … 7
@@ -345,12 +347,37 @@ class PerfData {
   }
 }
 
+/// Whether the Performance tab may show more than one month at a time, the
+/// comparison with the period before and the notes (PRO).
+final perfFullProvider = Provider<bool>(
+    (ref) => ref.watch(featureGateProvider(Feature.performanceFull)).allowed);
+
+/// The period in force: the one chosen, or the month on a plan without
+/// [Feature.performanceFull] (a trial that ended keeps no other period).
+final perfPeriodInForceProvider = Provider<PerfPeriod>((ref) =>
+    ref.watch(perfFullProvider) ? ref.watch(perfPeriodProvider) : PerfPeriod.month);
+
+/// The moment the month period is read at: now for the current month, the
+/// last day of a past month picked in the top bar (the whole month), the
+/// first day of a future one (nothing yet).
+DateTime perfMonthMoment(int year, int month, DateTime now) {
+  if (year == now.year && month == now.month) return now;
+  final DateTime first = DateTime(year, month);
+  if (first.isAfter(now)) return first;
+  return DateTime(year, month + 1, 0, 23, 59);
+}
+
 final perfDataProvider = Provider<PerfData>((ref) {
+  final PerfPeriod p = ref.watch(perfPeriodInForceProvider);
+  final DateTime now = AppClock.now();
   return PerfData.build(
     ref.watch(transactionsProvider).valueOrNull ?? const <Transaction>[],
-    ref.watch(perfPeriodProvider),
+    p,
     ref.watch(baseCurrencyProvider),
-    AppClock.now(),
+    p == PerfPeriod.month
+        ? perfMonthMoment(ref.watch(selectedYearProvider),
+            ref.watch(selectedMonthProvider).clamp(1, 12), now)
+        : now,
     range: ref.watch(perfRangeProvider),
     weekStart: ref.watch(weekStartProvider),
   );
@@ -422,15 +449,19 @@ class PerformanceTab extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: gap),
-        _ChartCard(
-          title: null,
-          icon: null,
-          bare: true,
-          builder: (BuildContext context, bool large) => SizedBox(
-            height: large ? 460 : 380,
-            child: const MonthlyComparisonCard(),
-          ),
-        ),
+        // The twelve months side by side compare months: PRO.
+        if (ref.watch(perfFullProvider))
+          _ChartCard(
+            title: null,
+            icon: null,
+            bare: true,
+            builder: (BuildContext context, bool large) => SizedBox(
+              height: large ? 460 : 380,
+              child: const MonthlyComparisonCard(),
+            ),
+          )
+        else
+          const LockedFeatureCard(feature: Feature.performanceFull),
         const SizedBox(height: gap),
         _ChartCard(
           title: l.perfHeatmapTitle,
@@ -465,7 +496,7 @@ class PerformanceTab extends ConsumerWidget {
 /// monthly one there anyway (the reports page applies its own limits).
 void _openReport(BuildContext context, WidgetRef ref) {
   final DateTime now = AppClock.now();
-  final ReportPeriod rp = switch (ref.read(perfPeriodProvider)) {
+  final ReportPeriod rp = switch (ref.read(perfPeriodInForceProvider)) {
     PerfPeriod.months3 => ReportPeriod.quarterly,
     PerfPeriod.months6 => ReportPeriod.halfYearly,
     PerfPeriod.months12 => ReportPeriod.yearly,
@@ -490,12 +521,20 @@ class _PeriodPicker extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l = AppLocalizations.of(context);
     final DsColors c = context.dsColors;
-    final PerfPeriod p = ref.watch(perfPeriodProvider);
+    final PerfPeriod p = ref.watch(perfPeriodInForceProvider);
+    final bool full = ref.watch(perfFullProvider);
     final DateTimeRange? range = ref.watch(perfRangeProvider);
     final Locale locale = Localizations.localeOf(context);
+    // The month picked in the top bar: "this month", or its name.
+    final DateTime now0 = AppClock.now();
+    final int year = ref.watch(selectedYearProvider);
+    final int month = ref.watch(selectedMonthProvider).clamp(1, 12);
+    final String monthLabel = year == now0.year && month == now0.month
+        ? l.perfPeriodMonth
+        : '${MonthNames.full(lang: appLangOf(context))[month - 1]} ${ltr('$year')}';
     String label(PerfPeriod x) => switch (x) {
           PerfPeriod.week => l.perfPeriodWeek,
-          PerfPeriod.month => l.perfPeriodMonth,
+          PerfPeriod.month => monthLabel,
           PerfPeriod.days30 => l.perfPeriod30,
           PerfPeriod.months3 => l.perfPeriod3m,
           PerfPeriod.months6 => l.perfPeriod6m,
@@ -526,6 +565,11 @@ class _PeriodPicker extends ConsumerWidget {
     return PopupMenuButton<PerfPeriod>(
       initialValue: p,
       onSelected: (PerfPeriod x) {
+        // One month at a time on FREE: the others open the PRO offer.
+        if (x != PerfPeriod.month &&
+            !PlanLimits.allow(context, Feature.performanceFull)) {
+          return;
+        }
         if (x == PerfPeriod.custom) {
           pickRange();
         } else {
@@ -534,7 +578,16 @@ class _PeriodPicker extends ConsumerWidget {
       },
       itemBuilder: (BuildContext context) => <PopupMenuEntry<PerfPeriod>>[
         for (final PerfPeriod x in PerfPeriod.values)
-          PopupMenuItem<PerfPeriod>(value: x, child: Text(label(x))),
+          PopupMenuItem<PerfPeriod>(
+            value: x,
+            child: Row(
+              children: <Widget>[
+                Expanded(child: Text(label(x))),
+                if (!full && x != PerfPeriod.month)
+                  Icon(Icons.lock_outline_rounded, size: 16, color: c.textMuted),
+              ],
+            ),
+          ),
       ],
       child: Padding(
         padding: const EdgeInsets.symmetric(
@@ -566,13 +619,15 @@ class _MetricCards extends ConsumerWidget {
     final TextTheme t = Theme.of(context).textTheme;
     final PerfMetric chosen = ref.watch(perfMetricProvider);
     final bool masked = MoneyPrivacy.maybeOf(context)?.masked ?? false;
+    // The change against the period before is PRO.
+    final bool full = ref.watch(perfFullProvider);
 
     Widget card(PerfMetric m, Money now, Money before,
         {required bool upIsGood}) {
       final bool sel = m == chosen;
       String? change;
       Color tone = c.textMuted;
-      if (before.minorUnits != 0) {
+      if (full && before.minorUnits != 0) {
         final double pct =
             (now.minorUnits - before.minorUnits) / before.minorUnits.abs() * 100;
         final int r = pct.round();
@@ -612,9 +667,11 @@ class _MetricCards extends ConsumerWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                    change == null
-                        ? l.perfNoPrevious
-                        : '${ltr(change)} ${l.perfVsPrevious}',
+                    !full
+                        ? 'PRO · ${l.perfVsPrevious}'
+                        : change == null
+                            ? l.perfNoPrevious
+                            : '${ltr(change)} ${l.perfVsPrevious}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: t.labelSmall
@@ -773,7 +830,8 @@ class _TrendChartState extends ConsumerState<_TrendChart> {
     final bool masked = MoneyPrivacy.maybeOf(context)?.masked ?? false;
     // The same days of the period before, as a grey dashed curve (only when
     // there was something then).
-    final List<int>? before0 = data.previousSeries(m);
+    final List<int>? before0 =
+        ref.watch(perfFullProvider) ? data.previousSeries(m) : null;
     final List<int>? before =
         before0 != null && before0.any((int v) => v != 0) ? before0 : null;
     final AppLang lang = appLangOf(context);
@@ -781,7 +839,9 @@ class _TrendChartState extends ConsumerState<_TrendChart> {
 
     // The month's end at today's pace (expenses, this month, PRO).
     int? forecast;
+    final DateTime now1 = AppClock.now();
     if (w.period == PerfPeriod.month &&
+        w.contains(DateTime(now1.year, now1.month, now1.day)) &&
         m == PerfMetric.expense &&
         s.isNotEmpty &&
         s.last > 0 &&
@@ -1483,6 +1543,9 @@ class _NotesCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final List<PerfNote> notes = PerfNotes.of(ref.watch(perfDataProvider));
     if (notes.isEmpty) return const SizedBox.shrink();
+    // The notes are PRO (the locked card in place of the twelve months
+    // already offers them, with the comparisons).
+    if (!ref.watch(perfFullProvider)) return const SizedBox.shrink();
     final AppLocalizations l = AppLocalizations.of(context);
     final DsColors c = context.dsColors;
     final TextTheme t = Theme.of(context).textTheme;
