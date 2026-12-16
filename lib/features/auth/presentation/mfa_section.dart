@@ -159,12 +159,22 @@ class _SetupDialog extends ConsumerStatefulWidget {
 
 class _SetupDialogState extends ConsumerState<_SetupDialog> {
   final TextEditingController _code = TextEditingController();
+  final FocusNode _focus = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    _focus.addListener(() {
+      if (mounted) setState(() {});
+    });
+  }
   bool _busy = false;
   String? _error;
 
   @override
   void dispose() {
     _code.dispose();
+    _focus.dispose();
     super.dispose();
   }
 
@@ -224,9 +234,11 @@ class _SetupDialogState extends ConsumerState<_SetupDialog> {
     final DsColors c = context.dsColors;
     final TextTheme t = Theme.of(context).textTheme;
     final MfaEnrollment e = widget.enrollment;
-    // While the keyboard is up only what is needed to type the code stays,
-    // so the field is never pushed out of sight.
-    final bool typing = MediaQuery.viewInsetsOf(context).bottom > 0;
+    // While the code is typed only the field stays, so the keyboard never
+    // pushes it out of sight (focus, not the keyboard inset: a phone browser
+    // shrinks the page instead of reporting an inset).
+    final bool typing =
+        _focus.hasFocus || MediaQuery.viewInsetsOf(context).bottom > 0;
     return AlertDialog(
       title: Text(l.mfaTitle),
       content: SingleChildScrollView(
@@ -255,6 +267,7 @@ class _SetupDialogState extends ConsumerState<_SetupDialog> {
             ],
             TextField(
               controller: _code,
+              focusNode: _focus,
               keyboardType: TextInputType.number,
               textAlign: TextAlign.center,
               autofillHints: const <String>[AutofillHints.oneTimeCode],
