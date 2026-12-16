@@ -2485,9 +2485,9 @@
   "setHelpTitle": "Msaada na kuhusu",
   "setCategoriesSub": "Makundi ya mapato na matumizi, aikoni",
   "setFeaturesSub": "Vipengele vya hiari na vya Kiislamu",
-  "setSecuritySub": "Kufunga, kuficha kiasi, kufuta akaunti",
+  "setSecuritySub": "Kufunga, kuficha kiasi",
   "setDataSub": "Hifadhi, usawazishaji, kuhamisha",
-  "setAccountSub": "Mpango wako, mialiko, toka",
+  "setAccountSub": "Mpango wako, mialiko, toka, kufuta akaunti",
   "setHelpSub": "Wasiliana, mwongozo, maswali, kuhusu",
   "setSearchHint": "Tafuta mipangilio",
   "setSearchNone": "Hakuna mpangilio wa jina hilo",
@@ -2521,5 +2521,9 @@
   "storyThrough": "Hadi {date}",
   "storyCoverTeaser": "Ulibaki na {percent} ya mapato yako",
   "storyWinCalmDays": "Siku bila matumizi: {count}",
-  "storyEndPartial": "Muda uliobaki wa mwezi ni wako"
+  "storyEndPartial": "Muda uliobaki wa mwezi ni wako",
+  "inviteHeadline": "Shiriki programu upate baadhi ya vipengele vya Pro bure",
+  "inviteBodyShort": "Kila marafiki 3 wanaojiunga = kipengele unachochagua, na kinabaki chako.",
+  "inviteLeft": "{count, plural, =1{Rafiki 1 zaidi hadi zawadi inayofuata} other{Marafiki {count} zaidi hadi zawadi inayofuata}}",
+  "rewardHigherLimitsShort": "Vikomo vya juu zaidi"
 }

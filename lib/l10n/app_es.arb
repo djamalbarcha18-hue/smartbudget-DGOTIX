@@ -2485,9 +2485,9 @@
   "setHelpTitle": "Ayuda y acerca de",
   "setCategoriesSub": "Categorías de ingresos y gastos, iconos",
   "setFeaturesSub": "Funciones opcionales e islámicas",
-  "setSecuritySub": "Bloqueo, ocultar importes, eliminar cuenta",
+  "setSecuritySub": "Bloqueo, ocultar importes",
   "setDataSub": "Copia, sincronización, exportar",
-  "setAccountSub": "Tu plan, invitaciones, cerrar sesión",
+  "setAccountSub": "Tu plan, invitaciones, cerrar sesión, eliminar cuenta",
   "setHelpSub": "Contacto, guía, preguntas, acerca de",
   "setSearchHint": "Buscar en ajustes",
   "setSearchNone": "Ningún ajuste con ese nombre",
@@ -2521,5 +2521,9 @@
   "storyThrough": "Hasta el {date}",
   "storyCoverTeaser": "Conservaste el {percent} de tus ingresos",
   "storyWinCalmDays": "Días sin gastos: {count}",
-  "storyEndPartial": "El resto del mes es tuyo"
+  "storyEndPartial": "El resto del mes es tuyo",
+  "inviteHeadline": "Comparte la app y consigue funciones Pro gratis",
+  "inviteBodyShort": "Cada 3 amigos que se unen = una función que eliges y que se queda contigo.",
+  "inviteLeft": "{count, plural, =1{Te falta 1 amigo para la próxima recompensa} other{Te faltan {count} amigos para la próxima recompensa}}",
+  "rewardHigherLimitsShort": "Límites más altos"
 }

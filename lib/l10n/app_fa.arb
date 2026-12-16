@@ -2485,9 +2485,9 @@
   "setHelpTitle": "راهنما و درباره",
   "setCategoriesSub": "دسته‌های درآمد و هزینه، نمادها",
   "setFeaturesSub": "ویژگی‌های اختیاری و اسلامی",
-  "setSecuritySub": "قفل، پنهان کردن مبالغ، حذف حساب",
+  "setSecuritySub": "قفل، پنهان کردن مبالغ",
   "setDataSub": "پشتیبان، همگام‌سازی، خروجی",
-  "setAccountSub": "اشتراک شما، دعوت‌ها، خروج",
+  "setAccountSub": "اشتراک شما، دعوت‌ها، خروج، حذف حساب",
   "setHelpSub": "تماس، راهنما، پرسش‌ها، درباره",
   "setSearchHint": "جستجو در تنظیمات",
   "setSearchNone": "تنظیمی با این نام نیست",
@@ -2521,5 +2521,9 @@
   "storyThrough": "تا {date}",
   "storyCoverTeaser": "{percent} از درآمدتان را نگه داشتید",
   "storyWinCalmDays": "روزهای بدون هزینه: {count}",
-  "storyEndPartial": "بقیه ماه در دست شماست"
+  "storyEndPartial": "بقیه ماه در دست شماست",
+  "inviteHeadline": "برنامه را به اشتراک بگذار و ویژگی‌هایی از Pro را رایگان بگیر",
+  "inviteBodyShort": "هر ۳ دوستی که بپیوندند = یک ویژگی به انتخاب تو که برایت می‌ماند.",
+  "inviteLeft": "{count, plural, =1{۱ دوست دیگر تا پاداش بعدی} other{{count} دوست دیگر تا پاداش بعدی}}",
+  "rewardHigherLimitsShort": "محدودیت‌های بالاتر"
 }

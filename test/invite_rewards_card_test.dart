@@ -75,8 +75,12 @@ void main() {
   testWidgets('no friends yet: the ladder, the target and the share button',
       (WidgetTester tester) async {
     await _pump(tester, activated: 0);
-    expect(find.text('Rewards journey'), findsOneWidget);
-    expect(find.text('0 of 3 joined and started'), findsOneWidget);
+    expect(find.text('Share the app and get Pro features free'), findsOneWidget);
+    expect(find.text('3 more friends to your next reward'), findsOneWidget);
+    // What sharing opens is named from the start.
+    expect(find.text('What you unlock'), findsOneWidget);
+    expect(find.text('Smart salary split'), findsOneWidget);
+    expect(find.text('Higher limits'), findsOneWidget);
     expect(find.text('3 friends'), findsOneWidget);
     expect(find.text('6 friends'), findsOneWidget);
     expect(find.text('9 friends'), findsOneWidget);

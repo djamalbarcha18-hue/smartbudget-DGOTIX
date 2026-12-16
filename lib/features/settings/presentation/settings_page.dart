@@ -302,13 +302,6 @@ class SettingsPage extends ConsumerWidget {
                 title: l.settingsPrivacy,
                 child: const PrivacySection(),
               ),
-              const SizedBox(height: DsSpacing.lg),
-              // Last, apart: deleting the account and its data.
-              _SettingsSection(
-                icon: Icons.delete_forever_outlined,
-                title: l.setDeleteTitle,
-                child: const DeleteAccountSection(),
-              ),
             ],
       SettingsArea.data => <Widget>[
               _SettingsSection(
@@ -342,16 +335,19 @@ class SettingsPage extends ConsumerWidget {
               const SizedBox(height: DsSpacing.lg),
               const InviteRewardsCard(),
               const SizedBox(height: DsSpacing.lg),
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: DsButton(
-                  label: l.authSignOut,
-                  icon: Icons.logout_rounded,
-                  variant: DsButtonVariant.secondary,
-                  onPressed: () =>
-                      ref.read(authControllerProvider.notifier).signOut(),
-                ),
+              // Last, from lightest to heaviest: signing out, then — quiet
+              // and apart — deleting the account (it still asks for a typed
+              // confirmation word).
+              DsButton(
+                label: l.authSignOut,
+                icon: Icons.logout_rounded,
+                variant: DsButtonVariant.secondary,
+                expand: true,
+                onPressed: () =>
+                    ref.read(authControllerProvider.notifier).signOut(),
               ),
+              const SizedBox(height: DsSpacing.xl),
+              const DeleteAccountSection(),
             ],
     };
 
@@ -464,9 +460,9 @@ class _SettingsHomeState extends ConsumerState<_SettingsHome> {
           l.planCurrent,
           l.inviteTitle,
           l.authSignOut,
+          l.deleteAccount,
         ])
           (w, SettingsArea.account),
-        (l.deleteAccount, SettingsArea.security),
       ];
 
   @override

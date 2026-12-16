@@ -2684,9 +2684,9 @@
   "setHelpTitle": "المساعدة وحول التطبيق",
   "setCategoriesSub": "فئات الدخل والمصروف وأيقوناتها",
   "setFeaturesSub": "الميزات الاختيارية والإسلامية",
-  "setSecuritySub": "القفل، إخفاء المبالغ، حذف الحساب",
+  "setSecuritySub": "القفل، إخفاء المبالغ",
   "setDataSub": "النسخ الاحتياطي، المزامنة، التصدير",
-  "setAccountSub": "خطتك، الدعوات، تسجيل الخروج",
+  "setAccountSub": "خطتك، الدعوات، تسجيل الخروج، حذف الحساب",
   "setHelpSub": "تواصل معنا، الدليل، الأسئلة، حول التطبيق",
   "setSearchHint": "ابحث في الإعدادات",
   "setSearchNone": "لا يوجد إعداد بهذا الاسم",
@@ -2720,5 +2720,9 @@
   "storyThrough": "حتى {date}",
   "storyCoverTeaser": "ادّخرتَ {percent} من دخلك",
   "storyWinCalmDays": "أيام بلا مصاريف: {count}",
-  "storyEndPartial": "بقية الشهر بين يديك"
+  "storyEndPartial": "بقية الشهر بين يديك",
+  "inviteHeadline": "شارك التطبيق واحصل على ميزات من Pro مجانًا",
+  "inviteBodyShort": "كل 3 أصدقاء ينضمون = ميزة تختارها وتبقى لك.",
+  "inviteLeft": "{count, plural, =1{بقي لك صديق واحد للمكافأة التالية} =2{بقي لك صديقان للمكافأة التالية} few{بقي لك {count} أصدقاء للمكافأة التالية} other{بقي لك {count} صديقًا للمكافأة التالية}}",
+  "rewardHigherLimitsShort": "حدود أعلى"
 }

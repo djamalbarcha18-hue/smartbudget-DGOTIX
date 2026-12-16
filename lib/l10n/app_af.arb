@@ -2485,9 +2485,9 @@
   "setHelpTitle": "Hulp en oor",
   "setCategoriesSub": "Inkomste- en uitgawekategorieë, ikone",
   "setFeaturesSub": "Opsionele en Islamitiese kenmerke",
-  "setSecuritySub": "Slot, bedrae versteek, skrap rekening",
+  "setSecuritySub": "Slot, bedrae versteek",
   "setDataSub": "Rugsteun, sinkronisering, uitvoer",
-  "setAccountSub": "Jou plan, uitnodigings, meld af",
+  "setAccountSub": "Jou plan, uitnodigings, meld af, skrap rekening",
   "setHelpSub": "Kontak, gids, vrae, oor",
   "setSearchHint": "Soek in instellings",
   "setSearchNone": "Geen instelling met daardie naam nie",
@@ -2521,5 +2521,9 @@
   "storyThrough": "Tot {date}",
   "storyCoverTeaser": "Jy het {percent} van jou inkomste behou",
   "storyWinCalmDays": "Dae sonder uitgawes: {count}",
-  "storyEndPartial": "Die res van die maand is joune"
+  "storyEndPartial": "Die res van die maand is joune",
+  "inviteHeadline": "Deel die app en kry Pro-funksies gratis",
+  "inviteBodyShort": "Elke 3 vriende wat aansluit = 'n funksie wat jy kies, en dit bly joune.",
+  "inviteLeft": "{count, plural, =1{Nog 1 vriend tot jou volgende beloning} other{Nog {count} vriende tot jou volgende beloning}}",
+  "rewardHigherLimitsShort": "Hoër limiete"
 }

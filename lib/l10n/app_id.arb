@@ -2485,9 +2485,9 @@
   "setHelpTitle": "Bantuan dan tentang",
   "setCategoriesSub": "Kategori pemasukan dan pengeluaran, ikon",
   "setFeaturesSub": "Fitur opsional dan Islami",
-  "setSecuritySub": "Kunci, sembunyikan jumlah, hapus akun",
+  "setSecuritySub": "Kunci, sembunyikan jumlah",
   "setDataSub": "Cadangan, sinkronisasi, ekspor",
-  "setAccountSub": "Paketmu, undangan, keluar",
+  "setAccountSub": "Paketmu, undangan, keluar, hapus akun",
   "setHelpSub": "Kontak, panduan, pertanyaan, tentang",
   "setSearchHint": "Cari pengaturan",
   "setSearchNone": "Tidak ada pengaturan dengan nama itu",
@@ -2521,5 +2521,9 @@
   "storyThrough": "Hingga {date}",
   "storyCoverTeaser": "Anda menyimpan {percent} dari pemasukan",
   "storyWinCalmDays": "Hari tanpa pengeluaran: {count}",
-  "storyEndPartial": "Sisa bulan ini milik Anda"
+  "storyEndPartial": "Sisa bulan ini milik Anda",
+  "inviteHeadline": "Bagikan aplikasi dan dapatkan fitur Pro gratis",
+  "inviteBodyShort": "Setiap 3 teman yang bergabung = satu fitur pilihanmu, dan jadi milikmu.",
+  "inviteLeft": "{count, plural, other{{count} teman lagi menuju hadiah berikutnya}}",
+  "rewardHigherLimitsShort": "Batas lebih tinggi"
 }

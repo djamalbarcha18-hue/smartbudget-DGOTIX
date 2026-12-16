@@ -2485,9 +2485,9 @@
   "setHelpTitle": "Hulp en info",
   "setCategoriesSub": "Inkomsten- en uitgavencategorieën, iconen",
   "setFeaturesSub": "Optionele en islamitische functies",
-  "setSecuritySub": "Vergrendeling, bedragen verbergen, account verwijderen",
+  "setSecuritySub": "Vergrendeling, bedragen verbergen",
   "setDataSub": "Back-up, sync, export",
-  "setAccountSub": "Je abonnement, uitnodigingen, afmelden",
+  "setAccountSub": "Je abonnement, uitnodigingen, afmelden, account verwijderen",
   "setHelpSub": "Contact, gids, vragen, over",
   "setSearchHint": "Instellingen doorzoeken",
   "setSearchNone": "Geen instelling met die naam",
@@ -2521,5 +2521,9 @@
   "storyThrough": "Tot {date}",
   "storyCoverTeaser": "Je hield {percent} van je inkomen over",
   "storyWinCalmDays": "Dagen zonder uitgaven: {count}",
-  "storyEndPartial": "De rest van de maand is van jou"
+  "storyEndPartial": "De rest van de maand is van jou",
+  "inviteHeadline": "Deel de app en krijg Pro-functies gratis",
+  "inviteBodyShort": "Elke 3 vrienden die meedoen = een functie naar keuze, en die blijft van jou.",
+  "inviteLeft": "{count, plural, =1{Nog 1 vriend tot je volgende beloning} other{Nog {count} vrienden tot je volgende beloning}}",
+  "rewardHigherLimitsShort": "Hogere limieten"
 }

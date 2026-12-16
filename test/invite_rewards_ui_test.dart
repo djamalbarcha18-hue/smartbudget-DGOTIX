@@ -76,7 +76,7 @@ void main() {
         progress: const ReferralProgress(joined: 5, activated: 2)));
     await tester.pumpAndSettle();
     final AppLocalizations l = await _l();
-    expect(find.text(l.inviteProgressLine(2, 3)), findsOneWidget);
+    expect(find.text(l.inviteLeft(1)), findsOneWidget);
     final LinearProgressIndicator bar =
         tester.widget(find.byType(LinearProgressIndicator));
     expect(bar.value, closeTo(2 / 3, 0.001));
@@ -138,8 +138,8 @@ void main() {
         locale: const Locale('en')));
     await tester.pumpAndSettle();
     final AppLocalizations l = await _l(const Locale('en'));
-    expect(find.text(l.journeyTitle), findsOneWidget);
-    expect(find.text(l.inviteProgressLine(1, 3)), findsOneWidget);
+    expect(find.text(l.inviteHeadline), findsOneWidget);
+    expect(find.text(l.inviteLeft(2)), findsOneWidget);
     // The card shows counts; it must never have a name or an address on it.
     expect(find.textContaining('@'), findsNothing);
   });

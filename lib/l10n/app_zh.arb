@@ -2485,9 +2485,9 @@
   "setHelpTitle": "帮助和关于",
   "setCategoriesSub": "收入和支出分类、图标",
   "setFeaturesSub": "可选功能和伊斯兰功能",
-  "setSecuritySub": "应用锁、隐藏金额、删除账户",
+  "setSecuritySub": "应用锁、隐藏金额",
   "setDataSub": "备份、同步、导出",
-  "setAccountSub": "你的方案、邀请、退出",
+  "setAccountSub": "你的方案、邀请、退出、删除账户",
   "setHelpSub": "联系我们、指南、问题、关于",
   "setSearchHint": "搜索设置",
   "setSearchNone": "没有这个名称的设置",
@@ -2521,5 +2521,9 @@
   "storyThrough": "截至{date}",
   "storyCoverTeaser": "你留住了收入的{percent}",
   "storyWinCalmDays": "无支出天数：{count}",
-  "storyEndPartial": "本月剩下的日子由你掌握"
+  "storyEndPartial": "本月剩下的日子由你掌握",
+  "inviteHeadline": "分享应用，免费获得部分 Pro 功能",
+  "inviteBodyShort": "每有 3 位朋友加入 = 一项你选的功能，永久归你。",
+  "inviteLeft": "{count, plural, other{距下一个奖励还差 {count} 位朋友}}",
+  "rewardHigherLimitsShort": "更高上限"
 }

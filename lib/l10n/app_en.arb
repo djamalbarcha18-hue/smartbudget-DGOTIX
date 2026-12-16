@@ -2890,9 +2890,9 @@
   "setHelpTitle": "Help and about",
   "setCategoriesSub": "Income and expense categories, icons",
   "setFeaturesSub": "Optional and Islamic features",
-  "setSecuritySub": "App lock, hiding amounts, delete account",
+  "setSecuritySub": "App lock, hiding amounts",
   "setDataSub": "Backup, sync, export",
-  "setAccountSub": "Your plan, invitations, sign out",
+  "setAccountSub": "Your plan, invitations, sign out, delete account",
   "setHelpSub": "Contact us, guide, questions, about",
   "setSearchHint": "Search settings",
   "setSearchNone": "No setting by that name",
@@ -2942,5 +2942,10 @@
   "@storyCoverTeaser": {"placeholders": {"percent": {"type": "String"}}},
   "storyWinCalmDays": "Days without spending: {count}",
   "@storyWinCalmDays": {"placeholders": {"count": {"type": "String"}}},
-  "storyEndPartial": "The rest of the month is yours"
+  "storyEndPartial": "The rest of the month is yours",
+  "inviteHeadline": "Share the app and get Pro features free",
+  "inviteBodyShort": "Every 3 friends who join = a feature you choose, and it stays yours.",
+  "inviteLeft": "{count, plural, =1{1 more friend to your next reward} other{{count} more friends to your next reward}}",
+  "rewardHigherLimitsShort": "Higher limits",
+  "@inviteLeft": { "placeholders": { "count": { "type": "int" } } }
 }

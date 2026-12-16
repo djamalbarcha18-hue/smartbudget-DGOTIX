@@ -2485,9 +2485,9 @@
   "setHelpTitle": "Bantuan dan perihal",
   "setCategoriesSub": "Kategori pendapatan dan perbelanjaan, ikon",
   "setFeaturesSub": "Ciri pilihan dan Islam",
-  "setSecuritySub": "Kunci, sembunyi jumlah, padam akaun",
+  "setSecuritySub": "Kunci, sembunyi jumlah",
   "setDataSub": "Sandaran, penyegerakan, eksport",
-  "setAccountSub": "Pelan anda, jemputan, log keluar",
+  "setAccountSub": "Pelan anda, jemputan, log keluar, padam akaun",
   "setHelpSub": "Hubungi, panduan, soalan, perihal",
   "setSearchHint": "Cari tetapan",
   "setSearchNone": "Tiada tetapan dengan nama itu",
@@ -2521,5 +2521,9 @@
   "storyThrough": "Hingga {date}",
   "storyCoverTeaser": "Anda menyimpan {percent} daripada pendapatan",
   "storyWinCalmDays": "Hari tanpa perbelanjaan: {count}",
-  "storyEndPartial": "Baki bulan ini milik anda"
+  "storyEndPartial": "Baki bulan ini milik anda",
+  "inviteHeadline": "Kongsi aplikasi dan dapatkan ciri Pro secara percuma",
+  "inviteBodyShort": "Setiap 3 rakan yang menyertai = satu ciri pilihan anda, kekal milik anda.",
+  "inviteLeft": "{count, plural, other{{count} rakan lagi untuk ganjaran seterusnya}}",
+  "rewardHigherLimitsShort": "Had lebih tinggi"
 }

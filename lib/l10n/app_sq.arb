@@ -2485,9 +2485,9 @@
   "setHelpTitle": "Ndihmë dhe rreth",
   "setCategoriesSub": "Kategoritë e të ardhurave dhe shpenzimeve, ikona",
   "setFeaturesSub": "Veçori opsionale dhe islame",
-  "setSecuritySub": "Kyçja, fshehja e shumave, fshirja e llogarisë",
+  "setSecuritySub": "Kyçja, fshehja e shumave",
   "setDataSub": "Kopje, sinkronizim, eksport",
-  "setAccountSub": "Plani yt, ftesat, dalja",
+  "setAccountSub": "Plani yt, ftesat, dalja, fshirja e llogarisë",
   "setHelpSub": "Kontakt, udhëzues, pyetje, rreth",
   "setSearchHint": "Kërko në cilësime",
   "setSearchNone": "Asnjë cilësim me këtë emër",
@@ -2521,5 +2521,9 @@
   "storyThrough": "Deri më {date}",
   "storyCoverTeaser": "Ruajtët {percent} të të ardhurave",
   "storyWinCalmDays": "Ditë pa shpenzime: {count}",
-  "storyEndPartial": "Pjesa tjetër e muajit është e juaja"
+  "storyEndPartial": "Pjesa tjetër e muajit është e juaja",
+  "inviteHeadline": "Ndaje aplikacionin dhe merr veçori Pro falas",
+  "inviteBodyShort": "Çdo 3 miq që bashkohen = një veçori që zgjedh ti, dhe mbetet e jotja.",
+  "inviteLeft": "{count, plural, =1{Edhe 1 mik deri te shpërblimi i radhës} other{Edhe {count} miq deri te shpërblimi i radhës}}",
+  "rewardHigherLimitsShort": "Kufij më të lartë"
 }
