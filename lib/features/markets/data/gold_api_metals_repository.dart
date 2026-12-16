@@ -1,6 +1,7 @@
 import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/features/markets/data/market_http.dart';
 import 'package:smartbudget/features/markets/data/price_history.dart';
+import 'package:smartbudget/features/markets/data/price_sanity.dart';
 import 'package:smartbudget/features/markets/data/rate_cache.dart';
 import 'package:smartbudget/features/markets/domain/commodity_config.dart';
 import 'package:smartbudget/features/markets/domain/commodity_models.dart';
@@ -37,6 +38,11 @@ class GoldApiMetalsRepository implements MarketDataProvider {
   /// new price.
   static const Duration _ttl = Duration(seconds: 50);
 
+  /// A metal price more than twice, or under half, the last good one is
+  /// refused (audit L-10). Real moves stay well inside: even silver's
+  /// sharpest days are near 30%.
+  static const double maxMetalJump = 2;
+
   @override
   Future<List<CommodityQuote>> fetch(List<CommoditySpec> specs) async {
     final List<CommodityQuote> out = <CommodityQuote>[];
@@ -56,17 +62,32 @@ class GoldApiMetalsRepository implements MarketDataProvider {
     if (cached is Map) data = Map<String, dynamic>.from(cached);
 
     if (data == null) {
+      Map<String, dynamic>? stale;
+      final dynamic old = await _cache.readStale(key);
+      if (old is Map) stale = Map<String, dynamic>.from(old);
       try {
         final dynamic fetched =
             await _http.getJson(Uri.parse('https://api.gold-api.com/price/$sym'));
         if (fetched is Map) {
-          data = Map<String, dynamic>.from(fetched);
-          await _cache.write(key, data);
-          fresh = true;
+          final Map<String, dynamic> got = Map<String, dynamic>.from(fetched);
+          // A price far off the last good one is a source error: kept out
+          // of the cache and the history; the last good price stays shown.
+          final double? next = parse(spec, got).priceUsd;
+          // Judged only against a recent price: a lasting move is real.
+          final CommodityQuote? before = stale == null ? null : parse(spec, stale);
+          final double? last =
+              PriceSanity.recent(before?.updatedAt) ? before?.priceUsd : null;
+          if (next != null &&
+              PriceHistory.plausible(last, next, maxRatio: maxMetalJump)) {
+            data = got;
+            await _cache.write(key, data);
+            fresh = true;
+          } else {
+            data = stale;
+          }
         }
       } catch (_) {
-        final dynamic stale = await _cache.readStale(key);
-        if (stale is Map) data = Map<String, dynamic>.from(stale);
+        data = stale;
       }
     }
 
