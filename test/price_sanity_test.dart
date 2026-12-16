@@ -5,10 +5,14 @@ import 'package:smartbudget/features/markets/data/gold_api_metals_repository.dar
 import 'package:smartbudget/features/markets/data/market_http.dart';
 import 'package:smartbudget/features/markets/data/open_erapi_fx_repository.dart';
 import 'package:smartbudget/features/markets/data/price_history.dart';
+import 'package:smartbudget/features/markets/data/price_sanity.dart';
 import 'package:smartbudget/features/markets/data/rate_cache.dart';
+import 'package:smartbudget/features/markets/data/square_dz_repository.dart';
 import 'package:smartbudget/features/markets/domain/commodity_config.dart';
 import 'package:smartbudget/features/markets/domain/commodity_models.dart';
 import 'package:smartbudget/features/markets/domain/market_category.dart';
+import 'package:smartbudget/features/markets/domain/market_config.dart';
+import 'package:smartbudget/features/markets/domain/market_models.dart';
 
 /// Serves the prices queued in [answers], one per call.
 class _QueuedHttp extends MarketHttp {
@@ -77,10 +81,11 @@ void main() {
     setUp(() => SharedPreferences.setMockInitialValues(<String, Object>{}));
 
     test('a price ten times off is not shown, cached or recorded', () async {
+      final String t = DateTime.now().toUtc().toIso8601String();
       final _QueuedHttp http = _QueuedHttp(<Object?>[
-        <String, dynamic>{'price': 2650.0, 'updatedAt': '2026-12-16T10:00:00Z'},
-        <String, dynamic>{'price': 265.0, 'updatedAt': '2026-12-16T10:01:00Z'},
-        <String, dynamic>{'price': 2672.0, 'updatedAt': '2026-12-16T10:02:00Z'},
+        <String, dynamic>{'price': 2650.0, 'updatedAt': t},
+        <String, dynamic>{'price': 265.0, 'updatedAt': t},
+        <String, dynamic>{'price': 2672.0, 'updatedAt': t},
       ]);
       final GoldApiMetalsRepository repo = GoldApiMetalsRepository(
           http: http, cache: const _AlwaysExpiredCache());
@@ -107,6 +112,63 @@ void main() {
       );
       final CommodityQuote q = (await repo.fetch(<CommoditySpec>[_gold])).single;
       expect(q.priceUsd, 2650.0);
+    });
+  });
+
+  group('Square (parallel) rates', () {
+    const CountryMarket dz = CountryMarket(
+      country: 'dz',
+      nameEn: 'Algeria',
+      nameAr: 'الجزائر',
+      base: 'DZD',
+      pairs: <String>['EUR', 'USD'],
+      parallelSourceId: 'square_dz',
+    );
+    setUp(() => SharedPreferences.setMockInitialValues(<String, Object>{}));
+
+    test('a Square rate ten times off keeps the last good one', () async {
+      final String today = DateTime.now().toUtc().toIso8601String();
+      final _QueuedHttp http = _QueuedHttp(<Object?>[
+        <String, dynamic>{'updatedAt': today, 'currencies': <Object>[
+          <String, dynamic>{'code': 'EUR', 'buy': 262.0, 'sell': 264.0},
+          <String, dynamic>{'code': 'USD', 'buy': 240.0, 'sell': 242.0},
+        ]},
+        <String, dynamic>{'updatedAt': today, 'currencies': <Object>[
+          <String, dynamic>{'code': 'EUR', 'buy': 26.2, 'sell': 26.4},
+          <String, dynamic>{'code': 'USD', 'buy': 241.0, 'sell': 243.0},
+        ]},
+      ]);
+      final SquareDzRepository repo =
+          SquareDzRepository(http: http, cache: const _AlwaysExpiredCache());
+      await repo.quotes(dz);
+      final List<FxQuote> q = await repo.quotes(dz);
+      final FxQuote eur = q.firstWhere((FxQuote x) => x.currency == 'EUR');
+      final FxQuote usd = q.firstWhere((FxQuote x) => x.currency == 'USD');
+      expect(eur.buy, 262.0, reason: 'the wrong 26.2 is refused');
+      expect(usd.buy, 241.0, reason: 'other currencies still update');
+    });
+
+    test('an old last price no longer judges: a lasting move is taken', () {
+      final DateTime now = DateTime.utc(2026, 12, 16);
+      FxQuote q(double buy, DateTime at) => FxQuote(
+            currency: 'EUR',
+            baseCurrency: 'DZD',
+            marketType: MarketType.parallel,
+            source: 'test',
+            updatedAt: at,
+            buy: buy,
+          );
+      final ({List<FxQuote> quotes, bool replaced}) recent = PriceSanity.mergeParallel(
+          <FxQuote>[q(262, now.subtract(const Duration(days: 1)))],
+          <FxQuote>[q(600, now)],
+          now: now);
+      expect(recent.replaced, isTrue);
+      final ({List<FxQuote> quotes, bool replaced}) old = PriceSanity.mergeParallel(
+          <FxQuote>[q(262, now.subtract(const Duration(days: 5)))],
+          <FxQuote>[q(600, now)],
+          now: now);
+      expect(old.replaced, isFalse);
+      expect(old.quotes.single.buy, 600);
     });
   });
 }

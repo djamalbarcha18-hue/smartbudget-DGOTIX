@@ -1,6 +1,7 @@
 import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/features/markets/data/market_http.dart';
 import 'package:smartbudget/features/markets/data/price_history.dart';
+import 'package:smartbudget/features/markets/data/price_sanity.dart';
 import 'package:smartbudget/features/markets/data/rate_cache.dart';
 import 'package:smartbudget/features/markets/domain/commodity_config.dart';
 import 'package:smartbudget/features/markets/domain/commodity_models.dart';
@@ -72,7 +73,10 @@ class GoldApiMetalsRepository implements MarketDataProvider {
           // A price far off the last good one is a source error: kept out
           // of the cache and the history; the last good price stays shown.
           final double? next = parse(spec, got).priceUsd;
-          final double? last = stale == null ? null : parse(spec, stale).priceUsd;
+          // Judged only against a recent price: a lasting move is real.
+          final CommodityQuote? before = stale == null ? null : parse(spec, stale);
+          final double? last =
+              PriceSanity.recent(before?.updatedAt) ? before?.priceUsd : null;
           if (next != null &&
               PriceHistory.plausible(last, next, maxRatio: maxMetalJump)) {
             data = got;
