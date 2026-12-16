@@ -16,7 +16,7 @@ Deno.env.set("FREE_OCR_SCANS", "2");
 // The same for the assistant: FREE has no answers by default (quota_test.ts),
 // these scenarios use the switchable one-time allowance of 2.
 Deno.env.set("FREE_AI_ANSWERS", "2");
-const handlers = await load("whop-webhook", "paypal-webhook", "create-checkout", "receipt-scan", "ai-gateway", "billing-config", "delete-account", "market-proxy", "parallel-proxy");
+const handlers = await load("whop-webhook", "paypal-webhook", "create-checkout", "receipt-scan", "ai-gateway", "billing-config", "delete-account", "market-proxy", "parallel-proxy", "coupon-validate");
 db.tables.billing_prices = PRICES;
 const U1 = "11111111-1111-4111-8111-111111111111";
 const calls = () => db.calls.length;
@@ -302,6 +302,21 @@ check("Pay test: in sandbox the list changes nothing", sandboxOwner.sandbox === 
   db.tables.subscriptions.push({ user_id: D(3), plan: "pro", status: "active", cancel_at_period_end: true });
   d = await del(jwt(D(3), 60 * 1000));
   check("Delete: a cancelled subscription running to its end doesn't block it", d.status === 200 && d.body.deleted === true, JSON.stringify(d));
+}
+
+// ---- Coupon checks: an atomic hourly limit (audit L-8) ----
+{
+  const ask = async () => {
+    const res = await handlers["coupon-validate"](new Request("http://x/", { method: "POST", headers: { Authorization: "Bearer user-cpn1" }, body: JSON.stringify({ code: "NOPE" }) }));
+    return await res.json();
+  };
+  const answers = await Promise.all(Array.from({ length: 12 }, ask));
+  const limited = answers.filter((a: any) => a.reason === "rate_limited").length;
+  check("Coupon: 12 checks at once, the 2 over the hourly limit of 10 are refused", limited === 2, JSON.stringify(answers.map((a: any) => a.reason)));
+  db.failRpc = "rate_limit_hit";
+  const closed = await ask();
+  db.failRpc = "";
+  check("Coupon: counter unreachable, checking is refused (fails closed)", closed.reason === "rate_limited", JSON.stringify(closed));
 }
 
 // ---- Two-step verification: a half-done sign-in is refused (audit M-3) ----

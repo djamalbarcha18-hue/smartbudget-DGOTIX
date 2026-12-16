@@ -146,6 +146,16 @@ export function createClient(..._args: unknown[]): any {
       if (fn === "apply_subscription_event") return await applySubscriptionEvent(a);
       if (g.__pg && PG_FUNCTIONS.has(fn)) return await onPostgres(fn, a);
       if (fn === "reserve_usage") return { data: reserve(a), error: null };
+      // Only the coupon counter is simulated here (other limits are tested on
+      // the real Postgres, usage_limits_test.ts).
+      if (fn === "rate_limit_hit" && a.p_bucket === "coupon") {
+        const win = Math.floor(Date.now() / 1000 / a.p_window_s);
+        const rows = t("rate_limits");
+        let row = rows.find((r) => r.user_id === a.p_user && r.bucket === a.p_bucket && r.window === win);
+        if (!row) { row = { user_id: a.p_user, bucket: a.p_bucket, window: win, count: 0 }; rows.push(row); }
+        row.count += 1;
+        return { data: row.count <= a.p_max, error: null };
+      }
       if (fn === "record_account_tombstone") return { data: null, error: null };
       if (fn === "add_ai_usage") {
         const m = t("ai_usage_monthly");

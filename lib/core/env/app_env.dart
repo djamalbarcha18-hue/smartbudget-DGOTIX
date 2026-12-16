@@ -66,9 +66,10 @@ abstract final class AppEnv {
       defaultValue: 'https://smartbudget.dgotix.com/turnstile.html');
 
   /// Beta: every paid feature is unlocked for everyone (PRO limits, yearly
-  /// extras) and upgrade prompts are hidden. ON while the app is in beta; turn
-  /// it off when paid plans go live by building with
-  ///   --dart-define=BETA_ALL_ACCESS=false
+  /// extras) and upgrade prompts are hidden. OFF unless a build passes
+  ///   --dart-define=BETA_ALL_ACCESS=true
+  /// (fails closed like the server, security audit L-7; every release
+  /// workflow sets it explicitly)
   /// (the server mirror is the BETA_ALL_ACCESS Edge Function secret).
   ///
   /// Follows the same switch in a store build: while the app is in beta the
@@ -78,7 +79,7 @@ abstract final class AppEnv {
   /// website works there, but it never offers or links to a payment (see
   /// [storeFreeMode]).
   static const bool betaAllAccess =
-      bool.fromEnvironment('BETA_ALL_ACCESS', defaultValue: true);
+      bool.fromEnvironment('BETA_ALL_ACCESS', defaultValue: false);
 
   /// A store build after the beta: plan limits apply, the account's plan comes
   /// from the server, and nothing in the app sells, prices or links to a
