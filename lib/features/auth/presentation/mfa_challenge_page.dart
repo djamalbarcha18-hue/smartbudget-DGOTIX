@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:smartbudget/core/input/code_clipboard.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/components/ds_text_field.dart';
 import 'package:smartbudget/design_system/components/latin_digits_formatter.dart';
@@ -78,6 +79,12 @@ class _MfaChallengePageState extends ConsumerState<MfaChallengePage> {
             LengthLimitingTextInputFormatter(6),
           ],
           onSubmitted: (_) => _verify(),
+          onPaste: () async {
+            final String code = await CodeClipboard.digits();
+            if (code.isEmpty || !mounted) return;
+            _code.text = code;
+            if (code.length == 6) await _verify();
+          },
         ),
         const SizedBox(height: DsSpacing.lg),
         DsButton(

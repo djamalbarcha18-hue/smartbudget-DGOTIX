@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'package:smartbudget/core/input/code_clipboard.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/components/latin_digits_formatter.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
@@ -159,12 +160,22 @@ class _SetupDialog extends ConsumerStatefulWidget {
 
 class _SetupDialogState extends ConsumerState<_SetupDialog> {
   final TextEditingController _code = TextEditingController();
+  final FocusNode _focus = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    _focus.addListener(() {
+      if (mounted) setState(() {});
+    });
+  }
   bool _busy = false;
   String? _error;
 
   @override
   void dispose() {
     _code.dispose();
+    _focus.dispose();
     super.dispose();
   }
 
@@ -190,6 +201,17 @@ class _SetupDialogState extends ConsumerState<_SetupDialog> {
     }
   }
 
+  /// The code copied from the authenticator app (spaces dropped).
+  Future<void> _paste() async {
+    final String code = await CodeClipboard.digits();
+    if (code.isEmpty || !mounted) return;
+    setState(() {
+      _code.text = code;
+      _error = null;
+    });
+    if (code.length == 6) await _verify();
+  }
+
   Future<void> _cancel() async {
     // The unfinished setup is dropped, so nothing is left half on.
     try {
@@ -206,6 +228,11 @@ class _SetupDialogState extends ConsumerState<_SetupDialog> {
     final DsColors c = context.dsColors;
     final TextTheme t = Theme.of(context).textTheme;
     final MfaEnrollment e = widget.enrollment;
+    // While the code is typed only the field stays, so the keyboard never
+    // pushes it out of sight (focus, not the keyboard inset: a phone browser
+    // shrinks the page instead of reporting an inset).
+    final bool typing =
+        _focus.hasFocus || MediaQuery.viewInsetsOf(context).bottom > 0;
     return AlertDialog(
       title: Text(l.mfaTitle),
       content: SingleChildScrollView(
@@ -213,43 +240,31 @@ class _SetupDialogState extends ConsumerState<_SetupDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            Text(l.mfaSetupBody, style: t.bodyMedium),
-            const SizedBox(height: DsSpacing.md),
-            OutlinedButton.icon(
-              icon: const Icon(Icons.open_in_new_rounded, size: 18),
-              label: Text(l.mfaOpenApp),
-              onPressed: () => launchUrl(Uri.parse(e.uri),
-                  mode: LaunchMode.externalApplication),
-            ),
-            const SizedBox(height: DsSpacing.sm),
-            Center(
-              child: Container(
-                color: Colors.white,
-                padding: const EdgeInsets.all(DsSpacing.sm),
-                child: SvgPicture.string(e.qrSvg, width: 160, height: 160),
+            if (!typing) ...<Widget>[
+              Text(l.mfaSetupBody, style: t.bodyMedium),
+              const SizedBox(height: DsSpacing.md),
+              OutlinedButton.icon(
+                icon: const Icon(Icons.open_in_new_rounded, size: 18),
+                label: Text(l.mfaOpenApp),
+                onPressed: () => launchUrl(Uri.parse(e.uri),
+                    mode: LaunchMode.externalApplication),
               ),
-            ),
-            const SizedBox(height: DsSpacing.sm),
-            Directionality(
-              textDirection: TextDirection.ltr,
-              child: SelectableText(e.secret,
-                  textAlign: TextAlign.center,
-                  style: t.bodySmall?.copyWith(
-                      fontFamily: 'monospace', color: c.textMuted)),
-            ),
-            TextButton.icon(
-              icon: const Icon(Icons.copy_rounded, size: 16),
-              label: Text(l.mfaCopyKey),
-              onPressed: () async {
-                await Clipboard.setData(ClipboardData(text: e.secret));
-                AppNotify.success(l.lockRecoveryCopied);
-              },
-            ),
-            const SizedBox(height: DsSpacing.sm),
+              TextButton.icon(
+                icon: const Icon(Icons.copy_rounded, size: 16),
+                label: Text(l.mfaCopyKey),
+                onPressed: () async {
+                  await Clipboard.setData(ClipboardData(text: e.secret));
+                  AppNotify.success(l.lockRecoveryCopied);
+                },
+              ),
+              const SizedBox(height: DsSpacing.sm),
+            ],
             TextField(
               controller: _code,
+              focusNode: _focus,
               keyboardType: TextInputType.number,
               textAlign: TextAlign.center,
+              autofillHints: const <String>[AutofillHints.oneTimeCode],
               inputFormatters: <TextInputFormatter>[
                 ...LatinDigitsFormatter.only,
                 FilteringTextInputFormatter.digitsOnly,
@@ -258,9 +273,32 @@ class _SetupDialogState extends ConsumerState<_SetupDialog> {
               decoration: InputDecoration(
                 hintText: l.mfaCodeHint,
                 errorText: _error,
+                suffixIcon: IconButton(
+                  icon: const Icon(Icons.content_paste_rounded),
+                  onPressed: _paste,
+                ),
               ),
               onSubmitted: (_) => _verify(),
             ),
+            if (!typing) ...<Widget>[
+              const SizedBox(height: DsSpacing.md),
+              // For adding it from a second device.
+              Center(
+                child: Container(
+                  color: Colors.white,
+                  padding: const EdgeInsets.all(DsSpacing.sm),
+                  child: SvgPicture.string(e.qrSvg, width: 140, height: 140),
+                ),
+              ),
+              const SizedBox(height: DsSpacing.xs),
+              Directionality(
+                textDirection: TextDirection.ltr,
+                child: SelectableText(e.secret,
+                    textAlign: TextAlign.center,
+                    style: t.bodySmall?.copyWith(
+                        fontFamily: 'monospace', color: c.textMuted)),
+              ),
+            ],
           ],
         ),
       ),
