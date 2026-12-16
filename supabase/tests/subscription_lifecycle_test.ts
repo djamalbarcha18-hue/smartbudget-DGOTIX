@@ -4,7 +4,7 @@
 // .github/workflows/security-tests.yml). Needs PGHOST/PGUSER/PGPASSWORD.
 //   deno run -A --import-map supabase/tests/import_map.json supabase/tests/subscription_lifecycle_test.ts
 // Exits non-zero when a scenario fails.
-import { check, db, finish, load, paypal, paypalSales, paypalSub, PRICES, sql, whop, whopHeaders, whopMem, whopMemberships } from "./harness.ts";
+import { check, db, finish, load, paypal, paypalSales, paypalSub, paypalSubscriptions, PRICES, sql, whop, whopHeaders, whopMem, whopMemberships } from "./harness.ts";
 
 if (!Deno.env.get("PGHOST")) throw new Error("set PGHOST (and PGUSER/PGPASSWORD) to a database with setup_all.sql");
 await load("whop-webhook", "paypal-webhook");
@@ -194,8 +194,20 @@ const ev = () => "evt_" + (++seq);
   await sql(`insert into ai_entitlements (user_id, plan) values ('${z}', 'pro')`);
   check("Expiry: a plan set by hand (no subscription) is never touched", await refresh(z) === "unchanged" && await plan(z) === "pro", await plan(z));
 
+  // A PayPal renewal: the payment event carries no date, the new period's
+  // end is read back from PayPal, so the expiry keeps the paying subscriber
+  // on Pro (security audit 2026-12, H-2).
+  const r = await user();
+  await paypal(paypalSub(ev(), "BILLING.SUBSCRIPTION.ACTIVATED", r, "I-RENEW", "P-PRO", "ACTIVE", at(-35 * day),
+    { billing_info: { next_billing_time: at(-5 * day) } }));
+  paypalSubscriptions["I-RENEW"] = { id: "I-RENEW", status: "ACTIVE", billing_info: { next_billing_time: at(25 * day) } };
+  const paid = await paypal({ id: ev(), event_type: "PAYMENT.SALE.COMPLETED", create_time: at(-5 * day), resource: { id: "S-RN", billing_agreement_id: "I-RENEW", amount: { total: "9.99" } } });
+  check("PayPal renewal: the new period's end is stored", paid.status === 200 && (await sql(`select (current_period_end > now() + interval '20 days')::text from billing_subscriptions where provider_subscription_id = 'I-RENEW'`)) === "true", await sql(`select current_period_end::text from billing_subscriptions where provider_subscription_id = 'I-RENEW'`));
+  check("PayPal renewal: the expiry keeps the paying subscriber on Pro", await refresh(r) === "unchanged" && await plan(r) === "pro", await plan(r));
+
   const swept = Number(await sql(`select public.expire_entitlements()`));
   check("Expiry: the sweep leaves the expired user on Free", swept >= 0 && await plan(v) === "free", await plan(v));
+  check("Expiry: the sweep keeps the renewed PayPal subscriber on Pro", await plan(r) === "pro", await plan(r));
 
 }
 

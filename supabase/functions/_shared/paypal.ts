@@ -141,6 +141,29 @@ export async function verifyPaypalWebhook(
   return j?.verification_status === "SUCCESS";
 }
 
+/**
+ * When a subscription bills next, as PayPal has it now (its paid period ends
+ * then), or null when PayPal doesn't know the subscription or gives no date.
+ * Throws on any other failure, so the webhook is retried. A renewal payment
+ * (PAYMENT.SALE.COMPLETED) carries no date of its own; without this the
+ * stored period end stayed at the first one and the hourly expiry took Pro
+ * away from a paying subscriber (security audit 2026-12, H-2).
+ */
+export async function paypalNextBilling(
+  token: string,
+  subscriptionId: string,
+): Promise<string | null> {
+  const res = await fetch(
+    `${paypalApiBase()}/v1/billing/subscriptions/${encodeURIComponent(subscriptionId)}`,
+    { headers: { "Authorization": `Bearer ${token}` } },
+  );
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error("paypal_subscription_lookup_failed");
+  const j = await res.json();
+  const next = j?.billing_info?.next_billing_time;
+  return typeof next === "string" && next ? next : null;
+}
+
 /** A captured payment (sale): its subscription and amount, or throws. */
 export async function paypalSale(
   token: string,
