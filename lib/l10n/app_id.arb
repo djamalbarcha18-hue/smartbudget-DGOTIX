@@ -2526,5 +2526,20 @@
   "inviteBodyShort": "Setiap 3 teman yang bergabung = satu fitur pilihanmu, dan jadi milikmu.",
   "inviteLeft": "{count, plural, other{{count} teman lagi menuju hadiah berikutnya}}",
   "rewardHigherLimitsShort": "Batas lebih tinggi",
-  "accountMenuShare": "Bagikan ke teman & buka fitur Pro"
+  "accountMenuShare": "Bagikan ke teman & buka fitur Pro",
+  "sgTourCurrencyFirstTitle": "Pilih mata uangmu dulu",
+  "sgTourCurrencyFirstBody": "Semua jumlahmu dihitung dengannya. Ketuk untuk memilih; bisa diubah kapan saja.",
+  "sgTourHomeBody": "Yang bisa kamu belanjakan hari ini, pemasukan, pengeluaran, dan bersih, sekilas.",
+  "sgTourTabsTitle": "Beranda dan Performa",
+  "sgTourTabsBody": "Geser atau ketuk judul untuk berpindah. Performa berisi grafik dan catatan.",
+  "sgTourAddTitle": "Tombol tambah",
+  "sgTourAddBody": "Setiap pemasukan atau pengeluaran ditambahkan di sini, dalam detik.",
+  "sgTourShortcutsTitle": "Pintasanmu",
+  "sgTourShortcutsBody": "Anggaran, tujuan, pasar, dan DGOTIX AI, sekali ketuk.",
+  "sgTourShareTitle": "Bagikan dan buka Pro",
+  "sgTourShareBody": "Dari fotomu: undang teman dan dapatkan fitur Pro gratis.",
+  "sgDemoText": "Kopi 200",
+  "sgDemoDone": "Selesai, dalam dua detik!",
+  "sgTourPause": "Jeda",
+  "sgTourPlay": "Lanjut"
 }

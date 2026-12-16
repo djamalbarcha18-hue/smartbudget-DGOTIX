@@ -2526,5 +2526,20 @@
   "inviteBodyShort": "Duk abokai 3 da suka shiga = fasali da ka zaɓa, kuma ya zama naka.",
   "inviteLeft": "{count, plural, =1{Saura aboki 1 zuwa kyauta ta gaba} other{Saura abokai {count} zuwa kyauta ta gaba}}",
   "rewardHigherLimitsShort": "Iyakoki mafi girma",
-  "accountMenuShare": "Raba wa abokai ka buɗe fasalolin Pro"
+  "accountMenuShare": "Raba wa abokai ka buɗe fasalolin Pro",
+  "sgTourCurrencyFirstTitle": "Zaɓi kuɗinka da farko",
+  "sgTourCurrencyFirstBody": "Duk adadinka ana lissafa su da shi. Taɓa don zaɓa; za ka iya canza shi kowane lokaci.",
+  "sgTourHomeBody": "Abin da za ka iya kashewa yau, kuɗin shiga, kashe kuɗi da ragowa, a kallo ɗaya.",
+  "sgTourTabsTitle": "Gida da Aiki",
+  "sgTourTabsBody": "Ja ko taɓa take don sauyawa. A Aiki akwai zane-zane da bayanai.",
+  "sgTourAddTitle": "Maɓallin ƙarawa",
+  "sgTourAddBody": "Kowane kuɗin shiga ko kashewa ana ƙara shi a nan, cikin daƙiƙoƙi.",
+  "sgTourShortcutsTitle": "Gajerun hanyoyinka",
+  "sgTourShortcutsBody": "Kasafi, manufofi, kasuwanni da DGOTIX AI, da taɓawa ɗaya.",
+  "sgTourShareTitle": "Raba ka buɗe Pro",
+  "sgTourShareBody": "Daga hotonka: gayyaci abokai ka sami fasalolin Pro kyauta.",
+  "sgDemoText": "Kofi 200",
+  "sgDemoDone": "Shi ke nan, cikin daƙiƙa biyu!",
+  "sgTourPause": "Dakata",
+  "sgTourPlay": "Ci gaba"
 }

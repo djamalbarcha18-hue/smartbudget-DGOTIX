@@ -2526,5 +2526,20 @@
   "inviteBodyShort": "हर 3 दोस्तों के जुड़ने पर = आपकी पसंद का एक फ़ीचर, जो आपका रहेगा।",
   "inviteLeft": "{count, plural, =1{अगले पुरस्कार के लिए 1 और दोस्त} other{अगले पुरस्कार के लिए {count} और दोस्त}}",
   "rewardHigherLimitsShort": "ज़्यादा सीमाएँ",
-  "accountMenuShare": "दोस्तों से शेयर करें और Pro फ़ीचर खोलें"
+  "accountMenuShare": "दोस्तों से शेयर करें और Pro फ़ीचर खोलें",
+  "sgTourCurrencyFirstTitle": "पहले अपनी मुद्रा चुनें",
+  "sgTourCurrencyFirstBody": "आपकी सभी राशियाँ इसी में गिनी जाती हैं। चुनने के लिए टैप करें; कभी भी बदलें।",
+  "sgTourHomeBody": "आज आप कितना खर्च कर सकते हैं, आय, खर्च और शुद्ध, एक नज़र में।",
+  "sgTourTabsTitle": "होम और प्रदर्शन",
+  "sgTourTabsBody": "बदलने के लिए स्वाइप करें या शीर्षक टैप करें। प्रदर्शन में चार्ट और नोट्स।",
+  "sgTourAddTitle": "जोड़ने का बटन",
+  "sgTourAddBody": "हर आय या खर्च यहीं से, सेकंडों में जुड़ता है।",
+  "sgTourShortcutsTitle": "आपके शॉर्टकट",
+  "sgTourShortcutsBody": "बजट, लक्ष्य, बाज़ार और DGOTIX AI, एक टैप में।",
+  "sgTourShareTitle": "शेयर करें और Pro खोलें",
+  "sgTourShareBody": "अपनी तस्वीर से: दोस्तों को बुलाएँ और Pro फ़ीचर मुफ़्त पाएँ।",
+  "sgDemoText": "कॉफ़ी 200",
+  "sgDemoDone": "बस, दो सेकंड में!",
+  "sgTourPause": "रोकें",
+  "sgTourPlay": "चलाएँ"
 }

@@ -21,10 +21,87 @@ const String _key = SmartGuideController.prefsKey;
 
 void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
+  // The cards wait for Next here; the live tour has its own test below.
+  setUp(() => SmartGuideLayer.live = false);
+
+  group('the live tour', () {
+    test('each step stays long enough to read, the demo longest', () {
+      expect(guideStepDuration(GuideStepId.done, 40), Duration.zero);
+      expect(guideStepDuration(GuideStepId.add, 40),
+          const Duration(milliseconds: 6500));
+      final Duration short = guideStepDuration(GuideStepId.tabs, 10);
+      final Duration long = guideStepDuration(GuideStepId.tabs, 130);
+      expect(short, const Duration(milliseconds: 2800));
+      expect(long, const Duration(milliseconds: 4400));
+      // About half a minute in all.
+      int ms = 0;
+      for (final GuideStep st in kSmartGuideSteps) {
+        ms += guideStepDuration(st.id, 70).inMilliseconds;
+      }
+      expect(ms, lessThan(36000));
+    });
+
+    test('Jo has a pose for every step', () {
+      for (final GuideStepId id in GuideStepId.values) {
+        expect(guideStepPose(id), isNotEmpty);
+      }
+      expect(guideStepPose(GuideStepId.done), 'cheer');
+    });
+
+    testWidgets('moves on by itself, and pause holds it',
+        (WidgetTester tester) async {
+      SmartGuideLayer.live = true;
+      addTearDown(() => SmartGuideLayer.live = false);
+      SharedPreferences.setMockInitialValues(<String, Object>{_key: true});
+      await _pumpApp(tester);
+      _container(tester).read(smartGuideProvider.notifier).start();
+      for (int i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(_progress('1/9'), findsOneWidget);
+      // The welcome card moves on by itself.
+      for (int i = 0; i < 60; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(_progress('1/9'), findsNothing);
+      expect(_progress('2/9'), findsOneWidget);
+      // Paused: it stays.
+      await tester.tap(find.byKey(const ValueKey<String>('smart-guide-pause')));
+      for (int i = 0; i < 80; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(_progress('2/9'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey<String>('smart-guide-skip')));
+      for (int i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(_card, findsNothing);
+    });
+
+    testWidgets('the "+" step shows how an entry is typed',
+        (WidgetTester tester) async {
+      SharedPreferences.setMockInitialValues(<String, Object>{_key: true});
+      await _pumpApp(tester);
+      final SmartGuideController ctl =
+          _container(tester).read(smartGuideProvider.notifier);
+      ctl.start();
+      await tester.pumpAndSettle();
+      for (int i = 0; i < 4; i++) {
+        await tester.tap(_next);
+        await tester.pumpAndSettle();
+      }
+      expect(_progress('5/9'), findsOneWidget);
+      expect(find.byKey(const ValueKey<String>('smart-guide-demo')),
+          findsOneWidget);
+      expect(find.text('Coffee 200'), findsOneWidget);
+      expect(find.text('Add expense'), findsOneWidget);
+      expect(find.text("That's it, in two seconds!"), findsOneWidget);
+    });
+  });
 
   group('the steps', () {
     test('ten steps, from a welcome to a send-off', () {
-      expect(kSmartGuideSteps, hasLength(10));
+      expect(kSmartGuideSteps, hasLength(9));
       expect(kSmartGuideSteps.first.id, GuideStepId.welcome);
       expect(kSmartGuideSteps.first.centered, isTrue);
       expect(kSmartGuideSteps.last.id, GuideStepId.done);
@@ -36,10 +113,6 @@ void main() {
     test('each step is on a real page of the app', () {
       const Set<String> pages = <String>{
         '/dashboard',
-        '/transactions',
-        '/budget',
-        '/goals',
-        '/reports',
       };
       for (final GuideStep s in kSmartGuideSteps) {
         if (s.route != null) expect(pages, contains(s.route), reason: '${s.id}');
@@ -238,7 +311,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(_card, findsOneWidget);
       expect(find.text('Welcome to SmartBudget'), findsOneWidget);
-      expect(_progress('1/10'), findsOneWidget);
+      expect(_progress('1/9'), findsOneWidget);
 
       await tester.tap(find.byKey(const ValueKey<String>('smart-guide-skip')));
       await tester.pumpAndSettle();
@@ -260,47 +333,38 @@ void main() {
 
       _container(tester).read(smartGuideProvider.notifier).start();
       await tester.pumpAndSettle();
-      expect(_progress('1/10'), findsOneWidget);
+      expect(_progress('1/9'), findsOneWidget);
 
       final List<String> pages = <String>[];
       for (int i = 1; i < kSmartGuideSteps.length; i++) {
         await tester.tap(_next);
         await tester.pumpAndSettle();
-        expect(_progress('${i + 1}/10'), findsOneWidget);
+        expect(_progress('${i + 1}/9'), findsOneWidget);
         pages.add(router.routerDelegate.currentConfiguration.uri.path);
         expect(tester.takeException(), isNull);
       }
-      expect(pages, <String>[
-        '/dashboard', // the figures
-        '/dashboard', // the menu
-        '/transactions', // income
-        '/transactions', // expense
-        '/budget',
-        '/goals',
-        '/reports',
-        '/reports', // currency: the top bar, on any page
-        '/reports', // the end
-      ]);
+      // The whole tour stays on the home screen.
+      expect(pages, List<String>.filled(8, '/dashboard'));
 
       // No Back on the last card; Back on the others, and the phone's back
       // button steps back too.
-      expect(_progress('10/10'), findsOneWidget);
+      expect(_progress('9/9'), findsOneWidget);
       expect(find.byKey(const ValueKey<String>('smart-guide-back')),
           findsNothing);
       _container(tester).read(smartGuideProvider.notifier).back();
       await tester.pumpAndSettle();
-      expect(_progress('9/10'), findsOneWidget);
+      expect(_progress('8/9'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey<String>('smart-guide-back')));
       await tester.pumpAndSettle();
-      expect(_progress('8/10'), findsOneWidget);
+      expect(_progress('7/9'), findsOneWidget);
       expect(BackSteps.interceptor?.call(), isTrue);
       await tester.pumpAndSettle();
-      expect(_progress('7/10'), findsOneWidget);
+      expect(_progress('6/9'), findsOneWidget);
       for (int i = 0; i < 3; i++) {
         await tester.tap(_next);
         await tester.pumpAndSettle();
       }
-      expect(_progress('10/10'), findsOneWidget);
+      expect(_progress('9/9'), findsOneWidget);
 
       // "Start now": done, and back to the dashboard.
       expect(find.text('Start now'), findsOneWidget);
@@ -321,6 +385,9 @@ void main() {
       expect(find.text('مرحبًا بك في SmartBudget'), findsOneWidget);
       expect(find.text('لنبدأ'), findsOneWidget);
       for (int i = 1; i < kSmartGuideSteps.length; i++) {
+        // On a small phone the "+" card (with its demo) scrolls inside.
+        await tester.ensureVisible(_next);
+        await tester.pumpAndSettle();
         await tester.tap(_next);
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull, reason: 'step ${i + 1}');
@@ -340,10 +407,11 @@ void main() {
       await _pumpApp(tester, size: const Size(1400, 900));
       _container(tester).read(smartGuideProvider.notifier).start();
       await tester.pumpAndSettle();
-      await tester.tap(_next);
-      await tester.pumpAndSettle();
-      await tester.tap(_next);
-      await tester.pumpAndSettle();
+      // The menu is the seventh card.
+      for (int i = 0; i < 6; i++) {
+        await tester.tap(_next);
+        await tester.pumpAndSettle();
+      }
       expect(find.textContaining('The side menu takes you anywhere'),
           findsOneWidget);
     });
@@ -370,10 +438,32 @@ Future<GoRouter> _pumpApp(
   addTearDown(tester.view.reset);
 
   Widget page(String path) => switch (path) {
-        '/dashboard' => const Column(children: <Widget>[
-            SmartGuideTarget(
-              anchor: GuideAnchor.dashboardHeader,
-              child: SizedBox(height: 80, child: Text('Hello')),
+        // Tabs, the home card, the shortcuts far down, and the "+" floating.
+        '/dashboard' => const Stack(children: <Widget>[
+            SingleChildScrollView(
+              child: Column(children: <Widget>[
+                SmartGuideTarget(
+                  anchor: GuideAnchor.homeTabs,
+                  child: SizedBox(height: 48, child: Text('Home | Performance')),
+                ),
+                SmartGuideTarget(
+                  anchor: GuideAnchor.dashboardKpis,
+                  child: SizedBox(height: 300, child: Text('Card')),
+                ),
+                SizedBox(height: 900),
+                SmartGuideTarget(
+                  anchor: GuideAnchor.shortcuts,
+                  child: SizedBox(height: 120, child: Text('Shortcuts')),
+                ),
+              ]),
+            ),
+            PositionedDirectional(
+              end: 16,
+              bottom: 16,
+              child: SmartGuideTarget(
+                anchor: GuideAnchor.addButton,
+                child: SizedBox(width: 56, height: 56, child: Text('+')),
+              ),
             ),
           ]),
         '/transactions' => const Wrap(children: <Widget>[
@@ -427,6 +517,9 @@ Future<GoRouter> _pumpApp(
                   SmartGuideTarget(
                       anchor: GuideAnchor.currencyChip,
                       child: SizedBox(width: 70, height: 32, child: Text('USD'))),
+                  SmartGuideTarget(
+                      anchor: GuideAnchor.accountMenu,
+                      child: SizedBox(width: 44, height: 44)),
                 ]),
                 Expanded(child: child),
               ]),

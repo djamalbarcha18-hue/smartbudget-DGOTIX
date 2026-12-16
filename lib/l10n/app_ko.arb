@@ -2526,5 +2526,20 @@
   "inviteBodyShort": "친구 3명이 가입할 때마다 = 원하는 기능 하나, 계속 내 것이 됩니다.",
   "inviteLeft": "{count, plural, other{다음 보상까지 친구 {count}명 남음}}",
   "rewardHigherLimitsShort": "더 높은 한도",
-  "accountMenuShare": "친구에게 공유하고 Pro 기능 열기"
+  "accountMenuShare": "친구에게 공유하고 Pro 기능 열기",
+  "sgTourCurrencyFirstTitle": "먼저 통화를 고르세요",
+  "sgTourCurrencyFirstBody": "모든 금액이 이 통화로 계산됩니다. 눌러서 선택하고 언제든 바꿀 수 있어요.",
+  "sgTourHomeBody": "오늘 쓸 수 있는 금액, 수입, 지출, 순액을 한눈에.",
+  "sgTourTabsTitle": "홈과 성과",
+  "sgTourTabsBody": "밀거나 제목을 눌러 전환하세요. 성과에는 차트와 메모가 있어요.",
+  "sgTourAddTitle": "추가 버튼",
+  "sgTourAddBody": "모든 수입과 지출을 여기서 몇 초 만에 추가해요.",
+  "sgTourShortcutsTitle": "바로가기",
+  "sgTourShortcutsBody": "예산, 목표, 시장, DGOTIX AI를 한 번에.",
+  "sgTourShareTitle": "공유하고 Pro 열기",
+  "sgTourShareBody": "프로필 사진에서 친구를 초대하고 Pro 기능을 무료로 받으세요.",
+  "sgDemoText": "커피 200",
+  "sgDemoDone": "끝, 단 2초!",
+  "sgTourPause": "일시정지",
+  "sgTourPlay": "재생"
 }

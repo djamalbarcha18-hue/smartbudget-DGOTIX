@@ -232,7 +232,10 @@ class AppTopBar extends StatelessWidget {
           const ThemeToggleButton(),
           const NotificationsBell(inset: _phoneInset),
           const SizedBox(width: DsSpacing.xs),
-          const AccountMenuButton(),
+          const SmartGuideTarget(
+            anchor: GuideAnchor.accountMenu,
+            child: AccountMenuButton(),
+          ),
         ],
       ),
       ),
@@ -284,7 +287,10 @@ class AppTopBar extends StatelessWidget {
               // Only when a PIN is set; otherwise no empty slot in the row.
               if (lock) const _LockNowButton(),
               const NotificationsBell(inset: _phoneInset),
-              const Padding(padding: inset, child: AccountMenuButton()),
+              const SmartGuideTarget(
+                anchor: GuideAnchor.accountMenu,
+                child: Padding(padding: inset, child: AccountMenuButton()),
+              ),
             ],
           ),
         );

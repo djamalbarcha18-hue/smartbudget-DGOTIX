@@ -2526,5 +2526,20 @@
   "inviteBodyShort": "Elke 3 vrienden die meedoen = een functie naar keuze, en die blijft van jou.",
   "inviteLeft": "{count, plural, =1{Nog 1 vriend tot je volgende beloning} other{Nog {count} vrienden tot je volgende beloning}}",
   "rewardHigherLimitsShort": "Hogere limieten",
-  "accountMenuShare": "Deel met vrienden en ontgrendel Pro-functies"
+  "accountMenuShare": "Deel met vrienden en ontgrendel Pro-functies",
+  "sgTourCurrencyFirstTitle": "Kies eerst je valuta",
+  "sgTourCurrencyFirstBody": "Al je bedragen worden erin geteld. Tik om te kiezen; je kunt het altijd wijzigen.",
+  "sgTourHomeBody": "Wat je vandaag kunt uitgeven, inkomsten, uitgaven en saldo in één oogopslag.",
+  "sgTourTabsTitle": "Start en Prestaties",
+  "sgTourTabsBody": "Veeg of tik op een titel om te wisselen. Prestaties: grafieken en notities.",
+  "sgTourAddTitle": "De plusknop",
+  "sgTourAddBody": "Elke inkomst of uitgave voeg je hier toe, in seconden.",
+  "sgTourShortcutsTitle": "Je snelkoppelingen",
+  "sgTourShortcutsBody": "Budget, doelen, markten en DGOTIX AI met één tik.",
+  "sgTourShareTitle": "Deel en ontgrendel Pro",
+  "sgTourShareBody": "Via je foto: nodig vrienden uit en krijg Pro-functies gratis.",
+  "sgDemoText": "Koffie 200",
+  "sgDemoDone": "Klaar, in twee seconden!",
+  "sgTourPause": "Pauze",
+  "sgTourPlay": "Verder"
 }

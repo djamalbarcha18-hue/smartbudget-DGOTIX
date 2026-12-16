@@ -2526,5 +2526,20 @@
   "inviteBodyShort": "Kila marafiki 3 wanaojiunga = kipengele unachochagua, na kinabaki chako.",
   "inviteLeft": "{count, plural, =1{Rafiki 1 zaidi hadi zawadi inayofuata} other{Marafiki {count} zaidi hadi zawadi inayofuata}}",
   "rewardHigherLimitsShort": "Vikomo vya juu zaidi",
-  "accountMenuShare": "Shiriki na marafiki ufungue vipengele vya Pro"
+  "accountMenuShare": "Shiriki na marafiki ufungue vipengele vya Pro",
+  "sgTourCurrencyFirstTitle": "Chagua sarafu yako kwanza",
+  "sgTourCurrencyFirstBody": "Kiasi chako chote huhesabiwa nayo. Gusa kuchagua; unaweza kuibadilisha wakati wowote.",
+  "sgTourHomeBody": "Unachoweza kutumia leo, mapato, matumizi na salio, kwa mtazamo mmoja.",
+  "sgTourTabsTitle": "Nyumbani na Utendaji",
+  "sgTourTabsBody": "Telezesha au gusa kichwa kubadili. Utendaji una chati na maelezo.",
+  "sgTourAddTitle": "Kitufe cha kuongeza",
+  "sgTourAddBody": "Kila pato au matumizi huongezwa hapa, kwa sekunde.",
+  "sgTourShortcutsTitle": "Njia zako za mkato",
+  "sgTourShortcutsBody": "Bajeti, malengo, masoko na DGOTIX AI, kwa mguso mmoja.",
+  "sgTourShareTitle": "Shiriki ufungue Pro",
+  "sgTourShareBody": "Kutoka kwenye picha yako: alika marafiki upate vipengele vya Pro bure.",
+  "sgDemoText": "Kahawa 200",
+  "sgDemoDone": "Ndivyo, kwa sekunde mbili!",
+  "sgTourPause": "Simamisha",
+  "sgTourPlay": "Endelea"
 }

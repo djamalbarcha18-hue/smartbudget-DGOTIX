@@ -2526,5 +2526,20 @@
   "inviteBodyShort": "Çdo 3 miq që bashkohen = një veçori që zgjedh ti, dhe mbetet e jotja.",
   "inviteLeft": "{count, plural, =1{Edhe 1 mik deri te shpërblimi i radhës} other{Edhe {count} miq deri te shpërblimi i radhës}}",
   "rewardHigherLimitsShort": "Kufij më të lartë",
-  "accountMenuShare": "Ndaje me miqtë dhe shkyç veçori Pro"
+  "accountMenuShare": "Ndaje me miqtë dhe shkyç veçori Pro",
+  "sgTourCurrencyFirstTitle": "Zgjidh fillimisht monedhën",
+  "sgTourCurrencyFirstBody": "Të gjitha shumat llogariten me të. Prek për ta zgjedhur; mund ta ndryshosh kurdo.",
+  "sgTourHomeBody": "Sa mund të shpenzosh sot, të ardhurat, shpenzimet dhe neto, me një shikim.",
+  "sgTourTabsTitle": "Kryefaqja dhe Performanca",
+  "sgTourTabsBody": "Rrëshqit ose prek titullin për të kaluar. Performanca ka grafikë dhe shënime.",
+  "sgTourAddTitle": "Butoni i shtimit",
+  "sgTourAddBody": "Çdo e ardhur ose shpenzim shtohet këtu, në sekonda.",
+  "sgTourShortcutsTitle": "Shkurtoret e tua",
+  "sgTourShortcutsBody": "Buxheti, synimet, tregjet dhe DGOTIX AI, me një prekje.",
+  "sgTourShareTitle": "Ndaj dhe shkyç Pro",
+  "sgTourShareBody": "Nga fotoja jote: fto miqtë dhe merr veçori Pro falas.",
+  "sgDemoText": "Kafe 200",
+  "sgDemoDone": "Kaq, në dy sekonda!",
+  "sgTourPause": "Pauzë",
+  "sgTourPlay": "Vazhdo"
 }

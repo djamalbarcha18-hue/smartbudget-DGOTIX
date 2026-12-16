@@ -6,7 +6,11 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:smartbudget/design_system/brand/dgotix_owl.dart';
+import 'package:smartbudget/core/money/money.dart';
+import 'package:smartbudget/core/money/money_formatter.dart';
+import 'package:smartbudget/core/l10n/app_lang.dart';
+import 'package:smartbudget/core/money/currency_defaults.dart';
+import 'package:smartbudget/design_system/brand/brand_assets.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/motion/ds_motion.dart';
 import 'package:smartbudget/design_system/tokens/ds_breakpoints.dart';
@@ -40,6 +44,11 @@ class SmartGuideLayer extends ConsumerStatefulWidget {
   /// Wait before starting on its own, so the dashboard has settled.
   static const Duration autoStartDelay = Duration(milliseconds: 1200);
 
+  /// The live tour: steps move on by themselves, a tap pulses on the lit
+  /// button, the entry demo plays and confetti ends it. Off in tests (and
+  /// whenever the system asks for less motion): the cards wait for Next.
+  static bool live = true;
+
   @override
   ConsumerState<SmartGuideLayer> createState() => _SmartGuideLayerState();
 }
@@ -53,6 +62,10 @@ class _SmartGuideLayerState extends ConsumerState<SmartGuideLayer>
   /// The whole layer fading in and out.
   late final AnimationController _show = AnimationController(
       vsync: this, duration: const Duration(milliseconds: 260));
+
+  /// The "finger" tapping on a small lit button, over and over.
+  late final AnimationController _pulse = AnimationController(
+      vsync: this, duration: const Duration(milliseconds: 1400));
 
   final GlobalKey _areaKey = GlobalKey(debugLabel: 'smart-guide-area');
 
@@ -94,6 +107,7 @@ class _SmartGuideLayerState extends ConsumerState<SmartGuideLayer>
     if (BackSteps.interceptor == _onBack) BackSteps.interceptor = null;
     _move.dispose();
     _show.dispose();
+    _pulse.dispose();
     super.dispose();
   }
 
@@ -165,6 +179,9 @@ class _SmartGuideLayerState extends ConsumerState<SmartGuideLayer>
 
   // ── Steps ──────────────────────────────────────────────────────────────
 
+  static bool _isLive(BuildContext context) =>
+      SmartGuideLayer.live && !MediaQuery.disableAnimationsOf(context);
+
   bool _onBack() {
     final SmartGuideController ctl = ref.read(smartGuideProvider.notifier);
     final int? i = ref.read(smartGuideProvider).index;
@@ -181,6 +198,7 @@ class _SmartGuideLayerState extends ConsumerState<SmartGuideLayer>
     final int token = ++_token;
     if (index == null) {
       _requested = null;
+      _pulse.stop();
       if (BackSteps.interceptor == _onBack) BackSteps.interceptor = null;
       _show.reverse().whenComplete(() {
         if (mounted && !ref.read(smartGuideProvider).active) {
@@ -195,6 +213,7 @@ class _SmartGuideLayerState extends ConsumerState<SmartGuideLayer>
       return;
     }
     BackSteps.interceptor = _onBack;
+    if (_isLive(context) && !_pulse.isAnimating) _pulse.repeat();
     _show.duration = DsMotion.of(context, const Duration(milliseconds: 260));
     _show.forward();
     _track();
@@ -364,8 +383,11 @@ class _SmartGuideLayerState extends ConsumerState<SmartGuideLayer>
               onTap: () {},
               child: CustomPaint(
                 painter: _SpotlightPainter(
-                  repaint: _move,
+                  repaint: Listenable.merge(<Listenable>[_move, _pulse]),
                   hole: () => _holeAt(_move.value),
+                  pulse: () => _pulse.isAnimating && !_move.isAnimating
+                      ? _pulse.value
+                      : null,
                   dim: (dark ? Colors.black : const Color(0xFF0B1220))
                       .withValues(alpha: dark ? 0.72 : 0.62),
                   ring: c.brand,
@@ -392,12 +414,20 @@ class _SmartGuideLayerState extends ConsumerState<SmartGuideLayer>
                     curve: DsMotion.ease,
                     child: IgnorePointer(
                       ignoring: !_ready,
-                      child: _GuideCard(index: shown),
+                      child: _GuideCard(
+                          key: ValueKey<int>(shown),
+                          index: shown,
+                          live: _isLive(context)),
                     ),
                   ),
                 ),
               ),
             ),
+          // Jo's celebration: a short burst of confetti over the last card.
+          if (shown == kSmartGuideSteps.length - 1 &&
+              _ready &&
+              _isLive(context))
+            const Positioned.fill(child: IgnorePointer(child: _Confetti())),
         ],
       ),
     );
@@ -445,11 +475,15 @@ class _SpotlightPainter extends CustomPainter {
   _SpotlightPainter({
     required Listenable repaint,
     required this.hole,
+    required this.pulse,
     required this.dim,
     required this.ring,
   }) : super(repaint: repaint);
 
   final Rect? Function() hole;
+
+  /// Where the repeating tap is (0..1), or null for none.
+  final double? Function() pulse;
   final Color dim;
   final Color ring;
 
@@ -483,6 +517,26 @@ class _SpotlightPainter extends CustomPainter {
         ..strokeWidth = 1.6
         ..color = ring.withValues(alpha: 0.9),
     );
+    // A finger tapping on a button-sized target: a dot pressing in, then a
+    // ring spreading out from it.
+    final double? p = pulse();
+    if (p != null && h.width < 180 && h.height < 180) {
+      final Offset at = h.center;
+      final double press = p < 0.25 ? p / 0.25 : 1 - ((p - 0.25) / 0.75);
+      canvas.drawCircle(
+          at,
+          10 + 4 * press,
+          Paint()..color = Colors.white.withValues(alpha: 0.55 * press));
+      final double grow = p;
+      canvas.drawCircle(
+        at,
+        12 + 34 * grow,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.4
+          ..color = Colors.white.withValues(alpha: 0.7 * (1 - grow)),
+      );
+    }
   }
 
   @override
@@ -490,25 +544,81 @@ class _SpotlightPainter extends CustomPainter {
       old.dim != dim || old.ring != ring || old.hole != hole;
 }
 
-/// The explanation: where the step is in the tour, a title, a sentence or
-/// two, and the buttons.
-class _GuideCard extends ConsumerWidget {
-  const _GuideCard({required this.index});
+/// The explanation, said by Jo: his pose for the step, the words in a
+/// bubble, a demo of entering a transaction on the "+" step, and the
+/// buttons. In the live tour the card moves on by itself (the bar fills
+/// with the time left); a tap on pause holds it.
+class _GuideCard extends ConsumerStatefulWidget {
+  const _GuideCard({super.key, required this.index, required this.live});
 
   final int index;
+  final bool live;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_GuideCard> createState() => _GuideCardState();
+}
+
+class _GuideCardState extends ConsumerState<_GuideCard>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _time = AnimationController(vsync: this);
+  bool _paused = false;
+
+  GuideStep get _step => kSmartGuideSteps[widget.index];
+
+  @override
+  void initState() {
+    super.initState();
+    _time.addStatusListener((AnimationStatus st) {
+      if (st == AnimationStatus.completed && mounted) {
+        ref.read(smartGuideProvider.notifier).next();
+      }
+    });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!widget.live || _time.isAnimating || _time.value > 0) return;
+    final AppLocalizations l = AppLocalizations.of(context);
+    final (_, String body) =
+        guideStepText(l, _step.id, wide: !context.isMobile);
+    final Duration d = guideStepDuration(_step.id, body.length);
+    if (d == Duration.zero) return;
+    _time.duration = d;
+    _time.forward();
+  }
+
+  @override
+  void dispose() {
+    _time.dispose();
+    super.dispose();
+  }
+
+  void _togglePause() {
+    setState(() => _paused = !_paused);
+    if (_paused) {
+      _time.stop();
+    } else if (_time.duration != null) {
+      _time.forward();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context);
     final DsColors c = context.dsColors;
     final TextTheme t = Theme.of(context).textTheme;
     final SmartGuideController ctl = ref.read(smartGuideProvider.notifier);
-    final GuideStep step = kSmartGuideSteps[index];
+    final int index = widget.index;
+    final GuideStep step = _step;
     final int total = kSmartGuideSteps.length;
     final bool first = index == 0;
     final bool last = index == total - 1;
+    final bool timed = widget.live && _time.duration != null;
     final (String title, String body) = guideStepText(l, step.id,
         wide: !context.isMobile);
+    // Jo is bigger on the cards in the middle of the screen.
+    final double jo = step.centered ? 88 : 60;
 
     return Semantics(
       container: true,
@@ -552,6 +662,17 @@ class _GuideCard extends ConsumerWidget {
                           color: c.brand, fontWeight: FontWeight.w700),
                     ),
                   ),
+                  if (timed)
+                    IconButton(
+                      key: const ValueKey<String>('smart-guide-pause'),
+                      tooltip: _paused ? l.sgTourPlay : l.sgTourPause,
+                      visualDensity: VisualDensity.compact,
+                      color: c.textMuted,
+                      icon: Icon(_paused
+                          ? Icons.play_arrow_rounded
+                          : Icons.pause_rounded),
+                      onPressed: _togglePause,
+                    ),
                   const Spacer(),
                   if (!last)
                     TextButton(
@@ -565,18 +686,42 @@ class _GuideCard extends ConsumerWidget {
                     ),
                 ],
               ),
-              if (step.centered) ...<Widget>[
-                const SizedBox(height: DsSpacing.sm),
-                const Center(child: DgotixOwl(size: 64, smiling: true)),
-              ],
               const SizedBox(height: DsSpacing.sm),
-              Text(title,
-                  style: t.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
-              const SizedBox(height: DsSpacing.xs + 2),
-              Text(body,
-                  style: t.bodyMedium?.copyWith(color: c.textMuted, height: 1.45)),
+              // Jo and what he says.
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: <Widget>[
+                  _Jo(pose: guideStepPose(step.id), size: jo, live: widget.live),
+                  const SizedBox(width: DsSpacing.sm),
+                  Expanded(
+                    child: _Bubble(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          Text(title,
+                              style: t.titleMedium
+                                  ?.copyWith(fontWeight: FontWeight.w700)),
+                          const SizedBox(height: DsSpacing.xs),
+                          Text(body,
+                              style: t.bodyMedium?.copyWith(
+                                  color: c.textMuted, height: 1.45)),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              if (step.id == GuideStepId.add) ...<Widget>[
+                const SizedBox(height: DsSpacing.md),
+                _EntryDemo(live: widget.live),
+              ],
               const SizedBox(height: DsSpacing.md),
-              _Progress(value: (index + 1) / total),
+              AnimatedBuilder(
+                animation: _time,
+                builder: (BuildContext context, Widget? _) => _Progress(
+                    value: (index + (timed ? _time.value : 1)) / total),
+              ),
               const SizedBox(height: DsSpacing.md),
               // Side by side when they fit; on a narrow screen with long
               // words, one under the other (the main button last).
@@ -629,6 +774,444 @@ class _GuideCard extends ConsumerWidget {
   }
 }
 
+/// Jo in a pose, popping in with a small bounce in the live tour.
+class _Jo extends StatelessWidget {
+  const _Jo({required this.pose, required this.size, required this.live});
+
+  final String pose;
+  final double size;
+  final bool live;
+
+  @override
+  Widget build(BuildContext context) {
+    final Widget img = Image.asset(
+      BrandAssets.owlPose(pose),
+      width: size,
+      height: size,
+      fit: BoxFit.contain,
+      excludeFromSemantics: true,
+      errorBuilder: (BuildContext _, Object __, StackTrace? ___) =>
+          SizedBox(width: size, height: size),
+    );
+    if (!live) return img;
+    return TweenAnimationBuilder<double>(
+      tween: Tween<double>(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 520),
+      curve: Curves.elasticOut,
+      builder: (BuildContext _, double v, Widget? child) =>
+          Transform.scale(scale: 0.6 + 0.4 * v, child: child),
+      child: img,
+    );
+  }
+}
+
+/// Jo's speech bubble.
+class _Bubble extends StatelessWidget {
+  const _Bubble({required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final DsColors c = context.dsColors;
+    return Container(
+      padding: const EdgeInsets.all(DsSpacing.md),
+      decoration: BoxDecoration(
+        color: c.brand.withValues(alpha: 0.07),
+        border: Border.all(color: c.brand.withValues(alpha: 0.22)),
+        // The corner by Jo stays sharp: the bubble comes from him.
+        borderRadius: const BorderRadiusDirectional.only(
+          topStart: Radius.circular(16),
+          topEnd: Radius.circular(16),
+          bottomEnd: Radius.circular(16),
+          bottomStart: Radius.circular(4),
+        ),
+      ),
+      child: child,
+    );
+  }
+}
+
+/// A small copy of the quick entry sheet that plays itself: a transaction
+/// is typed as it is said ("Coffee 200"), the app reads the amount, the
+/// category and the day, and "Add expense" fills. Nothing is saved. Without
+/// motion it shows the end straight away.
+class _EntryDemo extends ConsumerStatefulWidget {
+  const _EntryDemo({required this.live});
+  final bool live;
+
+  @override
+  ConsumerState<_EntryDemo> createState() => _EntryDemoState();
+}
+
+class _EntryDemoState extends ConsumerState<_EntryDemo>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _a = AnimationController(
+      vsync: this, duration: const Duration(milliseconds: 6200));
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.live) {
+      _a.forward();
+    } else {
+      _a.value = 1;
+    }
+  }
+
+  @override
+  void dispose() {
+    _a.dispose();
+    super.dispose();
+  }
+
+  static double _span(double v, double from, double to) =>
+      ((v - from) / (to - from)).clamp(0.0, 1.0);
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
+    // The example speaks the tour's language with that language's own
+    // currency (the riyal in Arabic, the euro in French, ...), the same for
+    // every reader of that language.
+    final String base = CurrencyDefaults.suggest(
+        AppLang.fromCode(Localizations.localeOf(context).languageCode));
+    final String said = l.sgDemoText;
+    // The words before the amount: what the money went on.
+    final String what = said.replaceAll(RegExp(r'[\s\d]+$'), '');
+    final String amount =
+        MoneyFormatter.format(Money.fromDouble(200, base), trimWholeDecimals: true);
+
+    return AnimatedBuilder(
+      animation: _a,
+      builder: (BuildContext context, Widget? _) {
+        final double v = _a.value;
+        final int shown = (said.length * _span(v, 0.06, 0.40)).round();
+        final double read = _span(v, 0.44, 0.54);
+        final double press = _span(v, 0.62, 0.72);
+        final double happy = _span(v, 0.78, 0.88);
+        final bool caret = v < 0.44 && (v * 12).floor().isEven;
+        Widget reveal(double f, Widget child) => ClipRect(
+              child: Align(
+                alignment: AlignmentDirectional.topStart,
+                heightFactor: f,
+                child: Opacity(opacity: f, child: child),
+              ),
+            );
+        // Laid out as the real sheet: the two buttons for the full form on
+        // top, then the field, what the app read, and Save.
+        return Container(
+          key: const ValueKey<String>('smart-guide-demo'),
+          padding: const EdgeInsets.all(DsSpacing.md),
+          decoration: BoxDecoration(
+            color: c.surfaceMuted.withValues(alpha: 0.6),
+            borderRadius: DsRadius.brLg,
+            border: Border.all(color: c.border),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  Icon(Icons.bolt_rounded, size: 18, color: c.brand),
+                  const SizedBox(width: 4),
+                  Text(l.quickTitle,
+                      style: t.labelLarge?.copyWith(
+                          color: c.textPrimary, fontWeight: FontWeight.w700)),
+                ],
+              ),
+              const SizedBox(height: DsSpacing.sm),
+              Row(
+                children: <Widget>[
+                  Expanded(
+                    child: _DemoButton(
+                      label: l.addExpense,
+                      icon: Icons.north_east_rounded,
+                      color: c.expense,
+                      fill: 0,
+                    ),
+                  ),
+                  const SizedBox(width: DsSpacing.sm),
+                  Expanded(
+                    child: _DemoButton(
+                      label: l.addIncome,
+                      icon: Icons.south_west_rounded,
+                      color: c.income,
+                      fill: 0,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: DsSpacing.sm),
+              // The field, typed into.
+              Container(
+                padding: const EdgeInsets.symmetric(
+                    horizontal: DsSpacing.md, vertical: DsSpacing.sm),
+                decoration: BoxDecoration(
+                  color: c.bgElevated,
+                  borderRadius: DsRadius.brMd,
+                  border: Border.all(
+                      color: v < 0.44 ? c.brand : c.border, width: 1.4),
+                ),
+                child: Row(
+                  children: <Widget>[
+                    Icon(Icons.edit_note_rounded,
+                        size: 20, color: c.textMuted),
+                    const SizedBox(width: DsSpacing.sm),
+                    Expanded(
+                      child: Text(
+                        '${said.substring(0, shown)}${caret ? '|' : ''}',
+                        style: t.bodyLarge
+                            ?.copyWith(fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              // What the app read from it, as the real sheet shows it.
+              reveal(
+                read,
+                Padding(
+                  padding: const EdgeInsets.only(top: DsSpacing.sm),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: DsSpacing.md, vertical: DsSpacing.sm),
+                    decoration: BoxDecoration(
+                      color: c.bgElevated,
+                      borderRadius: DsRadius.brMd,
+                      border: Border.all(color: c.border),
+                    ),
+                    child: Row(
+                      children: <Widget>[
+                        Icon(Icons.north_east_rounded,
+                            size: 18, color: c.expense),
+                        const SizedBox(width: DsSpacing.sm),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              Text(l.stkEnvFood, style: t.titleSmall),
+                              Text('$what · ${l.quickToday}',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: t.bodySmall
+                                      ?.copyWith(color: c.textMuted)),
+                            ],
+                          ),
+                        ),
+                        Text(amount,
+                            style: t.titleSmall?.copyWith(
+                                color: c.expense,
+                                fontWeight: FontWeight.w700)),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              // Save, pressed.
+              reveal(
+                read,
+                Padding(
+                  padding: const EdgeInsets.only(top: DsSpacing.sm),
+                  child: Transform.scale(
+                    scale: 1 - 0.05 * math.sin(press * math.pi),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: DsSpacing.sm + 2),
+                      decoration: BoxDecoration(
+                        color: Color.lerp(c.brand, Colors.black, 0.18 * math.sin(press * math.pi)),
+                        borderRadius: DsRadius.brMd,
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: <Widget>[
+                          Icon(Icons.check_rounded, size: 18, color: c.onBrand),
+                          const SizedBox(width: 4),
+                          Text(l.save,
+                              style: t.labelLarge?.copyWith(
+                                  color: c.onBrand,
+                                  fontWeight: FontWeight.w700)),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              // Jo, pleased: that is all it takes.
+              reveal(
+                happy,
+                Padding(
+                  padding: const EdgeInsets.only(top: DsSpacing.sm),
+                  child: Row(
+                    children: <Widget>[
+                      Icon(Icons.check_circle_rounded,
+                          size: 18, color: c.income),
+                      const SizedBox(width: DsSpacing.xs),
+                      Expanded(
+                        child: Text(l.sgDemoDone,
+                            style: t.labelLarge?.copyWith(
+                                color: c.income,
+                                fontWeight: FontWeight.w700)),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// A demo button: neutral with a coloured arrow, filling with its colour
+/// as it is "pressed" (as the real ones do).
+class _DemoButton extends StatelessWidget {
+  const _DemoButton({
+    required this.label,
+    required this.icon,
+    required this.color,
+    required this.fill,
+  });
+
+  final String label;
+  final IconData icon;
+  final Color color;
+  final double fill;
+
+  @override
+  Widget build(BuildContext context) {
+    final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
+    final Color fg = Color.lerp(c.textPrimary, Colors.white, fill)!;
+    return Transform.scale(
+      scale: 1 - 0.04 * math.sin(fill * math.pi),
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+            horizontal: DsSpacing.sm, vertical: DsSpacing.sm),
+        decoration: BoxDecoration(
+          color: Color.lerp(c.bgElevated, color, fill),
+          borderRadius: DsRadius.brMd,
+          border: Border.all(color: Color.lerp(c.border, color, fill)!),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            Icon(icon, size: 18, color: Color.lerp(color, Colors.white, fill)),
+            const SizedBox(width: 4),
+            Flexible(
+              child: Text(label,
+                  maxLines: 2,
+                  textAlign: TextAlign.center,
+                  overflow: TextOverflow.ellipsis,
+                  style: t.labelLarge
+                      ?.copyWith(color: fg, fontWeight: FontWeight.w700)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A short burst of confetti in the brand's colours, falling once.
+class _Confetti extends StatefulWidget {
+  const _Confetti();
+
+  @override
+  State<_Confetti> createState() => _ConfettiState();
+}
+
+class _ConfettiState extends State<_Confetti>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _a = AnimationController(
+      vsync: this, duration: const Duration(milliseconds: 2200))
+    ..forward();
+  final List<_Bit> _bits = List<_Bit>.generate(70, (int i) {
+    final math.Random r = math.Random(i * 7919);
+    return _Bit(
+      x: r.nextDouble(),
+      drift: (r.nextDouble() - 0.5) * 0.3,
+      delay: r.nextDouble() * 0.35,
+      speed: 0.7 + r.nextDouble() * 0.6,
+      spin: (r.nextDouble() - 0.5) * 14,
+      size: 5 + r.nextDouble() * 6,
+      color: i % 4,
+    );
+  });
+
+  @override
+  void dispose() {
+    _a.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final DsColors c = context.dsColors;
+    final List<Color> colors = <Color>[
+      c.brand,
+      c.income,
+      const Color(0xFFF5B83D),
+      const Color(0xFFEF6A8A),
+    ];
+    return CustomPaint(
+      painter: _ConfettiPainter(_a, _bits, colors),
+    );
+  }
+}
+
+class _Bit {
+  const _Bit({
+    required this.x,
+    required this.drift,
+    required this.delay,
+    required this.speed,
+    required this.spin,
+    required this.size,
+    required this.color,
+  });
+  final double x, drift, delay, speed, spin, size;
+  final int color;
+}
+
+class _ConfettiPainter extends CustomPainter {
+  _ConfettiPainter(this.a, this.bits, this.colors) : super(repaint: a);
+  final Animation<double> a;
+  final List<_Bit> bits;
+  final List<Color> colors;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    for (final _Bit b in bits) {
+      final double t = ((a.value - b.delay) / (1 - b.delay)).clamp(0.0, 1.0);
+      if (t <= 0 || t >= 1) continue;
+      final double y = -20 + (size.height * 0.75) * t * b.speed;
+      final double x = size.width * (b.x + b.drift * t) +
+          math.sin(t * 9 + b.x * 6) * 10;
+      final double fade = t > 0.75 ? (1 - t) / 0.25 : 1;
+      canvas.save();
+      canvas.translate(x, y);
+      canvas.rotate(b.spin * t);
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+            Rect.fromCenter(
+                center: Offset.zero, width: b.size, height: b.size * 0.55),
+            const Radius.circular(1.5)),
+        Paint()..color = colors[b.color].withValues(alpha: fade),
+      );
+      canvas.restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(_ConfettiPainter old) => false;
+}
+
 /// A thin bar of how far the tour has come (fills from the reading start).
 class _Progress extends StatelessWidget {
   const _Progress({required this.value});
@@ -665,16 +1248,16 @@ class _Progress extends StatelessWidget {
         {bool wide = false}) =>
     switch (id) {
       GuideStepId.welcome => (l.sgTourWelcomeTitle, l.sgTourWelcomeBody),
-      GuideStepId.dashboard => (l.sgTourDashboardTitle, l.sgTourDashboardBody),
+      GuideStepId.dashboard => (l.sgTourDashboardTitle, l.sgTourHomeBody),
       GuideStepId.navigation => (
           l.sgTourNavTitle,
           wide ? l.sgTourNavBodyWide : l.sgTourNavBodyPhone
         ),
-      GuideStepId.income => (l.sgTourIncomeTitle, l.sgTourIncomeBody),
-      GuideStepId.expense => (l.sgTourExpenseTitle, l.sgTourExpenseBody),
-      GuideStepId.budget => (l.sgTourBudgetTitle, l.sgTourBudgetBody),
-      GuideStepId.goals => (l.sgTourGoalsTitle, l.sgTourGoalsBody),
-      GuideStepId.reports => (l.sgTourReportsTitle, l.sgTourReportsBody),
-      GuideStepId.currency => (l.sgTourCurrencyTitle, l.sgTourCurrencyBody),
+      GuideStepId.currency =>
+        (l.sgTourCurrencyFirstTitle, l.sgTourCurrencyFirstBody),
+      GuideStepId.tabs => (l.sgTourTabsTitle, l.sgTourTabsBody),
+      GuideStepId.add => (l.sgTourAddTitle, l.sgTourAddBody),
+      GuideStepId.shortcuts => (l.sgTourShortcutsTitle, l.sgTourShortcutsBody),
+      GuideStepId.share => (l.sgTourShareTitle, l.sgTourShareBody),
       GuideStepId.done => (l.sgTourDoneTitle, l.sgTourDoneBody),
     };

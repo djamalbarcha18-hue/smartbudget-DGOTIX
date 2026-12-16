@@ -2526,5 +2526,20 @@
   "inviteBodyShort": "Tous les 3 amis qui rejoignent = une fonction de votre choix, qui reste à vous.",
   "inviteLeft": "{count, plural, =1{Encore 1 ami avant la prochaine récompense} other{Encore {count} amis avant la prochaine récompense}}",
   "rewardHigherLimitsShort": "Limites plus élevées",
-  "accountMenuShare": "Partagez avec vos amis et débloquez des fonctions Pro"
+  "accountMenuShare": "Partagez avec vos amis et débloquez des fonctions Pro",
+  "sgTourCurrencyFirstTitle": "Choisissez d'abord votre devise",
+  "sgTourCurrencyFirstBody": "Tous vos montants y sont comptés. Touchez pour choisir ; modifiable à tout moment.",
+  "sgTourHomeBody": "Ce que vous pouvez dépenser aujourd'hui, revenus, dépenses et solde, d'un coup d'œil.",
+  "sgTourTabsTitle": "Accueil et Performance",
+  "sgTourTabsBody": "Glissez ou touchez un titre pour changer. Performance : graphiques et notes.",
+  "sgTourAddTitle": "Le bouton d'ajout",
+  "sgTourAddBody": "Chaque revenu ou dépense s'ajoute ici, en quelques secondes.",
+  "sgTourShortcutsTitle": "Vos raccourcis",
+  "sgTourShortcutsBody": "Budget, objectifs, marchés et DGOTIX AI, d'un toucher.",
+  "sgTourShareTitle": "Partagez et débloquez Pro",
+  "sgTourShareBody": "Depuis votre photo : invitez des amis et obtenez des fonctions Pro gratuites.",
+  "sgDemoText": "Café 200",
+  "sgDemoDone": "Voilà, en deux secondes !",
+  "sgTourPause": "Pause",
+  "sgTourPlay": "Reprendre"
 }

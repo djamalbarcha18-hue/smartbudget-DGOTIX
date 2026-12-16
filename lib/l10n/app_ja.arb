@@ -2526,5 +2526,20 @@
   "inviteBodyShort": "友だちが3人参加するごとに、好きな機能を1つ。ずっと使えます。",
   "inviteLeft": "{count, plural, other{次の特典まであと{count}人}}",
   "rewardHigherLimitsShort": "上限アップ",
-  "accountMenuShare": "友だちに共有してPro機能を解放"
+  "accountMenuShare": "友だちに共有してPro機能を解放",
+  "sgTourCurrencyFirstTitle": "まず通貨を選ぶ",
+  "sgTourCurrencyFirstBody": "金額はすべてこの通貨で計算されます。タップして選択、いつでも変更できます。",
+  "sgTourHomeBody": "今日使える額、収入・支出・差額がひと目でわかります。",
+  "sgTourTabsTitle": "ホームとパフォーマンス",
+  "sgTourTabsBody": "スワイプかタイトルをタップで切り替え。パフォーマンスにはグラフとメモ。",
+  "sgTourAddTitle": "追加ボタン",
+  "sgTourAddBody": "収入も支出もここから数秒で追加。",
+  "sgTourShortcutsTitle": "ショートカット",
+  "sgTourShortcutsBody": "予算、目標、マーケット、DGOTIX AIにワンタップ。",
+  "sgTourShareTitle": "共有してPro機能を解放",
+  "sgTourShareBody": "プロフィール画像から友だちを招待して、Pro機能を無料で。",
+  "sgDemoText": "コーヒー 200",
+  "sgDemoDone": "これだけ、2秒で完了！",
+  "sgTourPause": "一時停止",
+  "sgTourPlay": "再生"
 }

@@ -2526,5 +2526,20 @@
   "inviteBodyShort": "Je 3 Freunde, die mitmachen = eine Funktion deiner Wahl, die dir bleibt.",
   "inviteLeft": "{count, plural, =1{Noch 1 Freund bis zur nächsten Belohnung} other{Noch {count} Freunde bis zur nächsten Belohnung}}",
   "rewardHigherLimitsShort": "Höhere Limits",
-  "accountMenuShare": "Mit Freunden teilen & Pro-Funktionen freischalten"
+  "accountMenuShare": "Mit Freunden teilen & Pro-Funktionen freischalten",
+  "sgTourCurrencyFirstTitle": "Wähle zuerst deine Währung",
+  "sgTourCurrencyFirstBody": "Alle Beträge werden darin gerechnet. Tippe zum Wählen; du kannst sie jederzeit ändern.",
+  "sgTourHomeBody": "Was du heute ausgeben kannst, Einnahmen, Ausgaben und Saldo auf einen Blick.",
+  "sgTourTabsTitle": "Start und Leistung",
+  "sgTourTabsBody": "Wische oder tippe auf einen Titel zum Wechseln. Unter Leistung: Diagramme und Hinweise.",
+  "sgTourAddTitle": "Die Plus-Taste",
+  "sgTourAddBody": "Jede Einnahme oder Ausgabe fügst du hier hinzu, in Sekunden.",
+  "sgTourShortcutsTitle": "Deine Abkürzungen",
+  "sgTourShortcutsBody": "Budget, Ziele, Märkte und DGOTIX AI mit einem Tipp.",
+  "sgTourShareTitle": "Teilen und Pro freischalten",
+  "sgTourShareBody": "Über dein Bild: Freunde einladen und Pro-Funktionen gratis erhalten.",
+  "sgDemoText": "Kaffee 200",
+  "sgDemoDone": "Fertig, in zwei Sekunden!",
+  "sgTourPause": "Pause",
+  "sgTourPlay": "Weiter"
 }

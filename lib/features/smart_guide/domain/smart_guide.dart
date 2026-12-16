@@ -36,19 +36,30 @@ enum GuideAnchor {
 
   /// The currency chip in the top bar (on every page).
   currencyChip,
+
+  /// The Home / Performance tabs on the dashboard.
+  homeTabs,
+
+  /// The floating "+" on the dashboard: every income and expense.
+  addButton,
+
+  /// The shortcuts card on the dashboard.
+  shortcuts,
+
+  /// The avatar in the top bar: share with friends, unlock Pro features.
+  accountMenu,
 }
 
 /// What a step explains. The words come from the app's translations.
 enum GuideStepId {
   welcome,
-  dashboard,
-  navigation,
-  income,
-  expense,
-  budget,
-  goals,
-  reports,
   currency,
+  dashboard,
+  tabs,
+  add,
+  shortcuts,
+  navigation,
+  share,
   done,
 }
 
@@ -71,9 +82,15 @@ class GuideStep {
   bool get centered => anchors.isEmpty;
 }
 
-/// The tour, in order.
+/// The tour, in order. All of it on the dashboard: no trip through the
+/// pages; the shortcuts and the menu say where the rest is. The currency
+/// comes first, before any amount is written.
 const List<GuideStep> kSmartGuideSteps = <GuideStep>[
   GuideStep(id: GuideStepId.welcome, route: '/dashboard'),
+  GuideStep(
+      id: GuideStepId.currency,
+      route: '/dashboard',
+      anchors: <GuideAnchor>[GuideAnchor.currencyChip]),
   GuideStep(
       id: GuideStepId.dashboard,
       route: '/dashboard',
@@ -82,34 +99,55 @@ const List<GuideStep> kSmartGuideSteps = <GuideStep>[
         GuideAnchor.dashboardHeader,
       ]),
   GuideStep(
+      id: GuideStepId.tabs,
+      route: '/dashboard',
+      anchors: <GuideAnchor>[GuideAnchor.homeTabs]),
+  GuideStep(
+      id: GuideStepId.add,
+      route: '/dashboard',
+      anchors: <GuideAnchor>[GuideAnchor.addButton]),
+  GuideStep(
+      id: GuideStepId.shortcuts,
+      route: '/dashboard',
+      anchors: <GuideAnchor>[GuideAnchor.shortcuts]),
+  GuideStep(
       id: GuideStepId.navigation,
       route: '/dashboard',
       anchors: <GuideAnchor>[GuideAnchor.navMenu]),
   GuideStep(
-      id: GuideStepId.income,
-      route: '/transactions',
-      anchors: <GuideAnchor>[GuideAnchor.addIncome]),
-  GuideStep(
-      id: GuideStepId.expense,
-      route: '/transactions',
-      anchors: <GuideAnchor>[GuideAnchor.addExpense]),
-  GuideStep(
-      id: GuideStepId.budget,
-      route: '/budget',
-      anchors: <GuideAnchor>[GuideAnchor.budgetSection]),
-  GuideStep(
-      id: GuideStepId.goals,
-      route: '/goals',
-      anchors: <GuideAnchor>[GuideAnchor.addGoal]),
-  GuideStep(
-      id: GuideStepId.reports,
-      route: '/reports',
-      anchors: <GuideAnchor>[GuideAnchor.reportsBody]),
-  GuideStep(
-      id: GuideStepId.currency,
-      anchors: <GuideAnchor>[GuideAnchor.currencyChip]),
+      id: GuideStepId.share,
+      route: '/dashboard',
+      anchors: <GuideAnchor>[GuideAnchor.accountMenu]),
   GuideStep(id: GuideStepId.done),
 ];
+
+/// How long a step stays before the live tour moves on by itself: long
+/// enough to read its words (longer languages get longer), the entry demo
+/// long enough to play. The last card waits for the user (zero).
+Duration guideStepDuration(GuideStepId id, int bodyChars) {
+  switch (id) {
+    case GuideStepId.add:
+      return const Duration(milliseconds: 6500);
+    case GuideStepId.done:
+      return Duration.zero;
+    default:
+      final int ms = (1800 + 28 * bodyChars).clamp(2800, 4400);
+      return Duration(milliseconds: ms);
+  }
+}
+
+/// Jo's pose for a step (an `owl-pose-<name>` picture).
+String guideStepPose(GuideStepId id) => switch (id) {
+      GuideStepId.welcome => 'hello',
+      GuideStepId.currency => 'idea',
+      GuideStepId.dashboard => 'happy',
+      GuideStepId.tabs => 'thinking',
+      GuideStepId.add => 'phone',
+      GuideStepId.shortcuts => 'cool',
+      GuideStepId.navigation => 'reading',
+      GuideStepId.share => 'love',
+      GuideStepId.done => 'cheer',
+    };
 
 /// The tour's state: whether this device has finished (or skipped) it, and
 /// the step on screen while it runs.

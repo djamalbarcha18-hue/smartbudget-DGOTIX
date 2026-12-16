@@ -2526,5 +2526,20 @@
   "inviteBodyShort": "Katılan her 3 arkadaş = seçtiğin bir özellik, ve senin kalır.",
   "inviteLeft": "{count, plural, other{Sonraki ödüle {count} arkadaş kaldı}}",
   "rewardHigherLimitsShort": "Daha yüksek sınırlar",
-  "accountMenuShare": "Arkadaşlarınla paylaş, Pro özelliklerini aç"
+  "accountMenuShare": "Arkadaşlarınla paylaş, Pro özelliklerini aç",
+  "sgTourCurrencyFirstTitle": "Önce para birimini seç",
+  "sgTourCurrencyFirstBody": "Tüm tutarların onunla hesaplanır. Seçmek için dokun; istediğin zaman değiştir.",
+  "sgTourHomeBody": "Bugün harcayabileceğin, gelir, gider ve net bir bakışta.",
+  "sgTourTabsTitle": "Ana sayfa ve Performans",
+  "sgTourTabsBody": "Geçmek için kaydır ya da başlığa dokun. Performans'ta grafikler ve notlar.",
+  "sgTourAddTitle": "Ekle düğmesi",
+  "sgTourAddBody": "Her gelir veya gider buradan saniyeler içinde eklenir.",
+  "sgTourShortcutsTitle": "Kısayolların",
+  "sgTourShortcutsBody": "Bütçe, hedefler, piyasalar ve DGOTIX AI tek dokunuşta.",
+  "sgTourShareTitle": "Paylaş ve Pro'yu aç",
+  "sgTourShareBody": "Profil resminden: arkadaşlarını davet et, Pro özelliklerini ücretsiz al.",
+  "sgDemoText": "Kahve 200",
+  "sgDemoDone": "İşte bu, iki saniyede!",
+  "sgTourPause": "Duraklat",
+  "sgTourPlay": "Oynat"
 }

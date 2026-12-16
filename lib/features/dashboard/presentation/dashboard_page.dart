@@ -150,7 +150,10 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
         const SizedBox(height: gap),
         // ⑤ The features used most, one tap away (everything else is in
         //    the menu).
-        const _Shortcuts(),
+        const SmartGuideTarget(
+          anchor: GuideAnchor.shortcuts,
+          child: _Shortcuts(),
+        ),
       ],
     ];
 
@@ -193,8 +196,10 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
             padding: const EdgeInsets.fromLTRB(DsSpacing.pageGutter,
                 DsSpacing.xs, DsSpacing.pageGutter, 0),
             child: SmartGuideTarget(
-                anchor: GuideAnchor.dashboardHeader,
-                child: _Tabs(pages: _pages, enabled: !waiting)),
+                anchor: GuideAnchor.homeTabs,
+                child: SmartGuideTarget(
+                    anchor: GuideAnchor.dashboardHeader,
+                    child: _Tabs(pages: _pages, enabled: !waiting))),
           ),
           Expanded(
             child: PageView(
@@ -234,7 +239,9 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
         PositionedDirectional(
           end: DsSpacing.lg,
           bottom: DsSpacing.lg,
-          child: FloatingActionButton(
+          child: SmartGuideTarget(
+            anchor: GuideAnchor.addButton,
+            child: FloatingActionButton(
             heroTag: 'dashboard-quick-entry',
             elevation: 2,
             shape: const CircleBorder(),
@@ -244,6 +251,7 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
             onPressed: () => QuickEntrySheet.show(context,
                 date: _entryDate(ref, scope)),
             child: const Icon(Icons.add_rounded, size: 30),
+          ),
           ),
         ),
       ],
