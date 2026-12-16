@@ -2541,5 +2541,9 @@
   "sgDemoText": "Kahawa 200",
   "sgDemoDone": "Ndivyo, kwa sekunde mbili!",
   "sgTourPause": "Simamisha",
-  "sgTourPlay": "Endelea"
+  "sgTourPlay": "Endelea",
+  "goalDoneTitle": "Lengo limefikiwa!",
+  "goalDoneBody": "“{name}”: umeweka akiba ya {amount}. Hongera!",
+  "goalDetails": "Maelezo",
+  "goalCelebrate": "Sherehekea"
 }

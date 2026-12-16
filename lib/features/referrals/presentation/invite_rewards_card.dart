@@ -11,6 +11,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:smartbudget/design_system/components/ds_flip.dart';
 
 import 'package:smartbudget/design_system/components/forward_chevron.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
@@ -320,16 +321,39 @@ class _StepDotState extends State<_StepDot>
   late final AnimationController _pulse = AnimationController(
       vsync: this, duration: const Duration(milliseconds: 1100));
 
+  /// The look this step had before, while it turns over to the new one
+  /// (the first time a step is earned or its reward is picked).
+  JourneyStepState? _from;
+
   @override
   void initState() {
     super.initState();
     _sync();
+    _checkReveal();
   }
 
   @override
   void didUpdateWidget(_StepDot old) {
     super.didUpdateWidget(old);
     _sync();
+    if (old.step.state != widget.step.state) _checkReveal();
+  }
+
+  String get _revealId =>
+      'journey-${widget.step.friends}-${widget.step.state.name}';
+
+  // Earned or picked for the first time on this device: turn the dot over
+  // from its previous look.
+  Future<void> _checkReveal() async {
+    final JourneyStepState now = widget.step.state;
+    if (now == JourneyStepState.locked) return;
+    final String id = _revealId;
+    if (await SeenReveals.seen(id) != false || !mounted) return;
+    if (widget.step.state != now) return;
+    await SeenReveals.mark(id);
+    setState(() => _from = now == JourneyStepState.picked
+        ? JourneyStepState.pickable
+        : JourneyStepState.locked);
   }
 
   // A step waiting to be picked breathes gently; nothing moves when the
@@ -351,14 +375,33 @@ class _StepDotState extends State<_StepDot>
 
   @override
   Widget build(BuildContext context) {
+    final JourneyStepState? from = _from;
+    if (from != null) {
+      return DsFlip(
+        key: ValueKey<String>('journey-flip-${widget.step.friends}'),
+        front: _face(context, from),
+        back: _face(context, widget.step.state),
+        showBack: true,
+        animateIn: true,
+        onFlipped: () {
+          if (mounted) setState(() => _from = null);
+        },
+      );
+    }
+    return _face(context, widget.step.state, live: true);
+  }
+
+  Widget _face(BuildContext context, JourneyStepState state,
+      {bool live = false}) {
     final DsColors c = context.dsColors;
     final JourneyStep s = widget.step;
     final bool reduce = MediaQuery.disableAnimationsOf(context);
-    final (Color fill, Color ring, Widget icon) = switch (s.state) {
+    final (Color fill, Color ring, Widget icon) = switch (state) {
       JourneyStepState.picked => (
           c.income.withValues(alpha: 0.16),
           c.income,
-          Icon(_rewardIcon(s.reward!), size: 22, color: c.income),
+          Icon(s.reward == null ? Icons.card_giftcard_rounded : _rewardIcon(s.reward!),
+              size: 22, color: c.income),
         ),
       JourneyStepState.pickable => (
           c.brand.withValues(alpha: 0.18),
@@ -379,11 +422,11 @@ class _StepDotState extends State<_StepDot>
         color: fill,
         border: Border.all(
             color: ring,
-            width: s.state == JourneyStepState.locked ? 1.5 : 2),
+            width: state == JourneyStepState.locked ? 1.5 : 2),
       ),
       child: Center(child: icon),
     );
-    if (s.state == JourneyStepState.picked) {
+    if (state == JourneyStepState.picked) {
       dot = Stack(
         clipBehavior: Clip.none,
         children: <Widget>[
@@ -401,7 +444,7 @@ class _StepDotState extends State<_StepDot>
         ],
       );
     }
-    if (s.state == JourneyStepState.pickable && !reduce) {
+    if (live && state == JourneyStepState.pickable && !reduce) {
       return AnimatedBuilder(
         animation: _pulse,
         builder: (BuildContext context, Widget? child) => Transform.scale(

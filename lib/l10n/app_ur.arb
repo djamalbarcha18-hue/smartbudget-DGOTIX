@@ -2541,5 +2541,9 @@
   "sgDemoText": "کافی 200",
   "sgDemoDone": "بس، دو سیکنڈ میں!",
   "sgTourPause": "روکیں",
-  "sgTourPlay": "چلائیں"
+  "sgTourPlay": "چلائیں",
+  "goalDoneTitle": "ہدف پورا!",
+  "goalDoneBody": "«{name}»: آپ نے {amount} بچائے۔ شاباش!",
+  "goalDetails": "تفصیل",
+  "goalCelebrate": "جشن"
 }

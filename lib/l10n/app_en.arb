@@ -2963,5 +2963,10 @@
   "sgDemoText": "Coffee 200",
   "sgDemoDone": "That's it, in two seconds!",
   "sgTourPause": "Pause",
-  "sgTourPlay": "Play"
+  "sgTourPlay": "Play",
+  "goalDoneTitle": "Goal reached!",
+  "goalDoneBody": "“{name}”: you saved {amount}. Well done!",
+  "goalDetails": "Details",
+  "goalCelebrate": "Celebrate",
+  "@goalDoneBody": { "placeholders": { "name": { "type": "String" }, "amount": { "type": "String" } } }
 }

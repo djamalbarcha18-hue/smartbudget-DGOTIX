@@ -2541,5 +2541,9 @@
   "sgDemoText": "قهوه 200",
   "sgDemoDone": "همین، در دو ثانیه!",
   "sgTourPause": "توقف",
-  "sgTourPlay": "ادامه"
+  "sgTourPlay": "ادامه",
+  "goalDoneTitle": "به هدفت رسیدی!",
+  "goalDoneBody": "«{name}»: {amount} پس‌انداز کردی. آفرین!",
+  "goalDetails": "جزئیات",
+  "goalCelebrate": "جشن"
 }

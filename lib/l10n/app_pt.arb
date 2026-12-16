@@ -2541,5 +2541,9 @@
   "sgDemoText": "Café 200",
   "sgDemoDone": "Pronto, em dois segundos!",
   "sgTourPause": "Pausa",
-  "sgTourPlay": "Continuar"
+  "sgTourPlay": "Continuar",
+  "goalDoneTitle": "Meta alcançada!",
+  "goalDoneBody": "«{name}»: poupou {amount}. Parabéns!",
+  "goalDetails": "Detalhes",
+  "goalCelebrate": "Celebrar"
 }

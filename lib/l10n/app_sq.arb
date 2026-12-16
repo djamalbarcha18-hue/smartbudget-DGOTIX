@@ -2541,5 +2541,9 @@
   "sgDemoText": "Kafe 200",
   "sgDemoDone": "Kaq, në dy sekonda!",
   "sgTourPause": "Pauzë",
-  "sgTourPlay": "Vazhdo"
+  "sgTourPlay": "Vazhdo",
+  "goalDoneTitle": "Synimi u arrit!",
+  "goalDoneBody": "“{name}”: kurseve {amount}. Të lumtë!",
+  "goalDetails": "Detajet",
+  "goalCelebrate": "Festo"
 }

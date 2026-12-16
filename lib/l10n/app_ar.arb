@@ -2740,5 +2740,9 @@
   "sgDemoText": "قهوة 200",
   "sgDemoDone": "هكذا، في ثانيتين!",
   "sgTourPause": "إيقاف مؤقت",
-  "sgTourPlay": "متابعة"
+  "sgTourPlay": "متابعة",
+  "goalDoneTitle": "حققتَ هدفك!",
+  "goalDoneBody": "«{name}»: جمعتَ {amount}. أحسنت!",
+  "goalDetails": "التفاصيل",
+  "goalCelebrate": "احتفل"
 }

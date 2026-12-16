@@ -2541,5 +2541,9 @@
   "sgDemoText": "커피 200",
   "sgDemoDone": "끝, 단 2초!",
   "sgTourPause": "일시정지",
-  "sgTourPlay": "재생"
+  "sgTourPlay": "재생",
+  "goalDoneTitle": "목표 달성!",
+  "goalDoneBody": "“{name}”: {amount}을 모았어요. 잘했어요!",
+  "goalDetails": "자세히",
+  "goalCelebrate": "축하"
 }

@@ -2541,5 +2541,9 @@
   "sgDemoText": "咖啡 200",
   "sgDemoDone": "就这样，两秒搞定！",
   "sgTourPause": "暂停",
-  "sgTourPlay": "继续"
+  "sgTourPlay": "继续",
+  "goalDoneTitle": "目标达成！",
+  "goalDoneBody": "“{name}”：你存下了 {amount}。真棒！",
+  "goalDetails": "详情",
+  "goalCelebrate": "庆祝"
 }

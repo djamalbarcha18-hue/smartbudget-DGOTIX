@@ -2541,5 +2541,9 @@
   "sgDemoText": "Kopi 200",
   "sgDemoDone": "Selesai, dalam dua detik!",
   "sgTourPause": "Jeda",
-  "sgTourPlay": "Lanjut"
+  "sgTourPlay": "Lanjut",
+  "goalDoneTitle": "Tujuan tercapai!",
+  "goalDoneBody": "“{name}”: kamu menabung {amount}. Hebat!",
+  "goalDetails": "Detail",
+  "goalCelebrate": "Rayakan"
 }
