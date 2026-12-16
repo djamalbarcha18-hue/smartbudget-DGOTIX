@@ -2526,5 +2526,16 @@
   "inviteBodyShort": "ہر 3 دوستوں کے شامل ہونے پر = آپ کی پسند کا ایک فیچر، جو آپ کا رہے گا۔",
   "inviteLeft": "{count, plural, =1{اگلے انعام کے لیے 1 اور دوست} other{اگلے انعام کے لیے {count} اور دوست}}",
   "rewardHigherLimitsShort": "زیادہ حدیں",
-  "accountMenuShare": "دوستوں سے شیئر کریں اور Pro فیچر کھولیں"
+  "accountMenuShare": "دوستوں سے شیئر کریں اور Pro فیچر کھولیں",
+  "sgTourCurrencyFirstTitle": "پہلے اپنی کرنسی چنیں",
+  "sgTourCurrencyFirstBody": "آپ کی تمام رقمیں اسی میں گنی جاتی ہیں۔ چننے کے لیے ٹیپ کریں؛ کبھی بھی بدلیں۔",
+  "sgTourHomeBody": "آج آپ کتنا خرچ کر سکتے ہیں، آمدنی، اخراجات اور خالص، ایک نظر میں۔",
+  "sgTourTabsTitle": "ہوم اور کارکردگی",
+  "sgTourTabsBody": "بدلنے کے لیے سوائپ کریں یا عنوان ٹیپ کریں۔ کارکردگی میں چارٹ اور نوٹس۔",
+  "sgTourAddTitle": "شامل کرنے کا بٹن",
+  "sgTourAddBody": "ہر آمدنی یا خرچ یہیں سے، سیکنڈوں میں شامل ہوتا ہے۔",
+  "sgTourShortcutsTitle": "آپ کے شارٹ کٹ",
+  "sgTourShortcutsBody": "بجٹ، اہداف، مارکیٹیں اور DGOTIX AI، ایک ٹیپ پر۔",
+  "sgTourShareTitle": "شیئر کریں اور Pro کھولیں",
+  "sgTourShareBody": "اپنی تصویر سے: دوستوں کو بلائیں اور Pro فیچر مفت پائیں۔"
 }

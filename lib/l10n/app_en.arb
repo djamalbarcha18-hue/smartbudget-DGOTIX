@@ -2948,5 +2948,16 @@
   "inviteLeft": "{count, plural, =1{1 more friend to your next reward} other{{count} more friends to your next reward}}",
   "rewardHigherLimitsShort": "Higher limits",
   "@inviteLeft": { "placeholders": { "count": { "type": "int" } } },
-  "accountMenuShare": "Share with friends & unlock Pro features"
+  "accountMenuShare": "Share with friends & unlock Pro features",
+  "sgTourCurrencyFirstTitle": "Pick your currency first",
+  "sgTourCurrencyFirstBody": "All your amounts are counted in it. Tap it to choose; you can change it any time.",
+  "sgTourHomeBody": "What you can spend today, your income, expenses and net, at a glance.",
+  "sgTourTabsTitle": "Home and Performance",
+  "sgTourTabsBody": "Swipe or tap a title to switch. Performance holds the charts and notes.",
+  "sgTourAddTitle": "The add button",
+  "sgTourAddBody": "Every income or expense is added here, in seconds.",
+  "sgTourShortcutsTitle": "Your shortcuts",
+  "sgTourShortcutsBody": "Budget, goals, markets and DGOTIX AI, one tap away.",
+  "sgTourShareTitle": "Share and unlock Pro features",
+  "sgTourShareBody": "From your picture: invite friends and get Pro features free."
 }

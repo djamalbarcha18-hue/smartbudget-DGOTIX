@@ -2725,5 +2725,16 @@
   "inviteBodyShort": "كل 3 أصدقاء ينضمون = ميزة تختارها وتبقى لك.",
   "inviteLeft": "{count, plural, =1{بقي لك صديق واحد للمكافأة التالية} =2{بقي لك صديقان للمكافأة التالية} few{بقي لك {count} أصدقاء للمكافأة التالية} other{بقي لك {count} صديقًا للمكافأة التالية}}",
   "rewardHigherLimitsShort": "حدود أعلى",
-  "accountMenuShare": "شارك مع أصدقائك وافتح ميزات Pro"
+  "accountMenuShare": "شارك مع أصدقائك وافتح ميزات Pro",
+  "sgTourCurrencyFirstTitle": "اختر عملتك أولًا",
+  "sgTourCurrencyFirstBody": "كل مبالغك تُحسب بها. اضغط عليها لتختارها، ويمكنك تغييرها في أي وقت.",
+  "sgTourHomeBody": "المتاح لك اليوم، ودخلك ومصروفاتك والصافي، في لمحة واحدة.",
+  "sgTourTabsTitle": "الرئيسية والأداء",
+  "sgTourTabsBody": "اسحب بإصبعك أو اضغط العنوان للانتقال بينهما. في الأداء: الرسوم والملاحظات.",
+  "sgTourAddTitle": "زر الإضافة",
+  "sgTourAddBody": "كل دخل أو مصروف يُضاف من هنا، في ثوانٍ.",
+  "sgTourShortcutsTitle": "اختصاراتك",
+  "sgTourShortcutsBody": "الميزانية والأهداف والأسواق وDGOTIX AI، بلمسة واحدة.",
+  "sgTourShareTitle": "شارك وافتح ميزات Pro",
+  "sgTourShareBody": "من صورتك الشخصية: ادعُ أصدقاءك واحصل على ميزات من Pro مجانًا."
 }

@@ -35,6 +35,9 @@ class WelcomeCard extends ConsumerWidget {
     final TextTheme t = Theme.of(context).textTheme;
     final int done = steps.where((OnboardingStep s) => s.done).length;
     final bool allDone = done == steps.length;
+    // Done: nothing to say on the home screen any more (no "all set" card to
+    // close by hand). The guide stays in the menu and Settings.
+    if (allDone) return const SizedBox.shrink();
     // The one thing to do now. The card leads with it as a button; the chips
     // below only show where the user stands.
     final OnboardingStep? next = nextOnboardingStep(steps);

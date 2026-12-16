@@ -2526,5 +2526,16 @@
   "inviteBodyShort": "Setiap 3 rakan yang menyertai = satu ciri pilihan anda, kekal milik anda.",
   "inviteLeft": "{count, plural, other{{count} rakan lagi untuk ganjaran seterusnya}}",
   "rewardHigherLimitsShort": "Had lebih tinggi",
-  "accountMenuShare": "Kongsi dengan rakan & buka ciri Pro"
+  "accountMenuShare": "Kongsi dengan rakan & buka ciri Pro",
+  "sgTourCurrencyFirstTitle": "Pilih mata wang anda dahulu",
+  "sgTourCurrencyFirstBody": "Semua jumlah anda dikira dengannya. Ketik untuk memilih; boleh ditukar bila-bila masa.",
+  "sgTourHomeBody": "Apa yang boleh dibelanjakan hari ini, pendapatan, perbelanjaan dan bersih, sepintas lalu.",
+  "sgTourTabsTitle": "Utama dan Prestasi",
+  "sgTourTabsBody": "Leret atau ketik tajuk untuk bertukar. Prestasi ada carta dan nota.",
+  "sgTourAddTitle": "Butang tambah",
+  "sgTourAddBody": "Setiap pendapatan atau perbelanjaan ditambah di sini, dalam saat.",
+  "sgTourShortcutsTitle": "Pintasan anda",
+  "sgTourShortcutsBody": "Bajet, matlamat, pasaran dan DGOTIX AI, sekali ketik.",
+  "sgTourShareTitle": "Kongsi dan buka Pro",
+  "sgTourShareBody": "Dari gambar anda: jemput rakan dan dapatkan ciri Pro percuma."
 }

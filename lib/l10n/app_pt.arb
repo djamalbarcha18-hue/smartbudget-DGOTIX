@@ -2526,5 +2526,16 @@
   "inviteBodyShort": "Cada 3 amigos que aderem = uma função à sua escolha, que fica sua.",
   "inviteLeft": "{count, plural, =1{Falta 1 amigo para a próxima recompensa} other{Faltam {count} amigos para a próxima recompensa}}",
   "rewardHigherLimitsShort": "Limites mais altos",
-  "accountMenuShare": "Partilhe com amigos e desbloqueie funções Pro"
+  "accountMenuShare": "Partilhe com amigos e desbloqueie funções Pro",
+  "sgTourCurrencyFirstTitle": "Escolha primeiro a sua moeda",
+  "sgTourCurrencyFirstBody": "Todos os valores são contados nela. Toque para escolher; pode mudá-la quando quiser.",
+  "sgTourHomeBody": "O que pode gastar hoje, rendimentos, despesas e saldo, num relance.",
+  "sgTourTabsTitle": "Início e Desempenho",
+  "sgTourTabsBody": "Deslize ou toque num título para mudar. Em Desempenho: gráficos e notas.",
+  "sgTourAddTitle": "O botão de adicionar",
+  "sgTourAddBody": "Cada rendimento ou despesa adiciona-se aqui, em segundos.",
+  "sgTourShortcutsTitle": "Os seus atalhos",
+  "sgTourShortcutsBody": "Orçamento, metas, mercados e DGOTIX AI, num toque.",
+  "sgTourShareTitle": "Partilhe e desbloqueie Pro",
+  "sgTourShareBody": "Na sua foto: convide amigos e ganhe funções Pro grátis."
 }

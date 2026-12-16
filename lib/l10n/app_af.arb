@@ -2526,5 +2526,16 @@
   "inviteBodyShort": "Elke 3 vriende wat aansluit = 'n funksie wat jy kies, en dit bly joune.",
   "inviteLeft": "{count, plural, =1{Nog 1 vriend tot jou volgende beloning} other{Nog {count} vriende tot jou volgende beloning}}",
   "rewardHigherLimitsShort": "Hoër limiete",
-  "accountMenuShare": "Deel met vriende en ontsluit Pro-funksies"
+  "accountMenuShare": "Deel met vriende en ontsluit Pro-funksies",
+  "sgTourCurrencyFirstTitle": "Kies eers jou geldeenheid",
+  "sgTourCurrencyFirstBody": "Al jou bedrae word daarin bereken. Tik om te kies; jy kan dit enige tyd verander.",
+  "sgTourHomeBody": "Wat jy vandag kan spandeer, jou inkomste, uitgawes en netto, in een oogopslag.",
+  "sgTourTabsTitle": "Tuis en Prestasie",
+  "sgTourTabsBody": "Swiep of tik 'n titel om te wissel. Prestasie het die grafieke en notas.",
+  "sgTourAddTitle": "Die byvoeg-knoppie",
+  "sgTourAddBody": "Elke inkomste of uitgawe word hier bygevoeg, in sekondes.",
+  "sgTourShortcutsTitle": "Jou kortpaaie",
+  "sgTourShortcutsBody": "Begroting, doelwitte, markte en DGOTIX AI, een tik weg.",
+  "sgTourShareTitle": "Deel en ontsluit Pro-funksies",
+  "sgTourShareBody": "Vanaf jou prent: nooi vriende en kry Pro-funksies gratis."
 }

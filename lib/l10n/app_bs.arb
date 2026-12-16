@@ -2526,5 +2526,16 @@
   "inviteBodyShort": "Svaka 3 prijatelja koja se pridruže = funkcija koju biraš i koja ostaje tvoja.",
   "inviteLeft": "{count, plural, =1{Još 1 prijatelj do sljedeće nagrade} other{Još {count} prijatelja do sljedeće nagrade}}",
   "rewardHigherLimitsShort": "Veća ograničenja",
-  "accountMenuShare": "Podijeli s prijateljima i otključaj Pro funkcije"
+  "accountMenuShare": "Podijeli s prijateljima i otključaj Pro funkcije",
+  "sgTourCurrencyFirstTitle": "Prvo izaberi valutu",
+  "sgTourCurrencyFirstBody": "Svi tvoji iznosi se računaju u njoj. Dodirni da izabereš; možeš je promijeniti bilo kad.",
+  "sgTourHomeBody": "Koliko danas možeš potrošiti, prihodi, troškovi i neto, na prvi pogled.",
+  "sgTourTabsTitle": "Početna i Učinak",
+  "sgTourTabsBody": "Prevuci ili dodirni naslov za prelaz. U Učinku su grafikoni i bilješke.",
+  "sgTourAddTitle": "Dugme za dodavanje",
+  "sgTourAddBody": "Svaki prihod ili trošak dodaješ ovdje, za par sekundi.",
+  "sgTourShortcutsTitle": "Tvoje prečice",
+  "sgTourShortcutsBody": "Budžet, ciljevi, tržišta i DGOTIX AI, jednim dodirom.",
+  "sgTourShareTitle": "Podijeli i otključaj Pro",
+  "sgTourShareBody": "Sa tvoje slike: pozovi prijatelje i dobij Pro funkcije besplatno."
 }

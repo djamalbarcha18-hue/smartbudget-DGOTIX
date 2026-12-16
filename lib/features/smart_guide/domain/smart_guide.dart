@@ -36,19 +36,30 @@ enum GuideAnchor {
 
   /// The currency chip in the top bar (on every page).
   currencyChip,
+
+  /// The Home / Performance tabs on the dashboard.
+  homeTabs,
+
+  /// The floating "+" on the dashboard: every income and expense.
+  addButton,
+
+  /// The shortcuts card on the dashboard.
+  shortcuts,
+
+  /// The avatar in the top bar: share with friends, unlock Pro features.
+  accountMenu,
 }
 
 /// What a step explains. The words come from the app's translations.
 enum GuideStepId {
   welcome,
-  dashboard,
-  navigation,
-  income,
-  expense,
-  budget,
-  goals,
-  reports,
   currency,
+  dashboard,
+  tabs,
+  add,
+  shortcuts,
+  navigation,
+  share,
   done,
 }
 
@@ -71,9 +82,15 @@ class GuideStep {
   bool get centered => anchors.isEmpty;
 }
 
-/// The tour, in order.
+/// The tour, in order. All of it on the dashboard: no trip through the
+/// pages; the shortcuts and the menu say where the rest is. The currency
+/// comes first, before any amount is written.
 const List<GuideStep> kSmartGuideSteps = <GuideStep>[
   GuideStep(id: GuideStepId.welcome, route: '/dashboard'),
+  GuideStep(
+      id: GuideStepId.currency,
+      route: '/dashboard',
+      anchors: <GuideAnchor>[GuideAnchor.currencyChip]),
   GuideStep(
       id: GuideStepId.dashboard,
       route: '/dashboard',
@@ -82,32 +99,25 @@ const List<GuideStep> kSmartGuideSteps = <GuideStep>[
         GuideAnchor.dashboardHeader,
       ]),
   GuideStep(
+      id: GuideStepId.tabs,
+      route: '/dashboard',
+      anchors: <GuideAnchor>[GuideAnchor.homeTabs]),
+  GuideStep(
+      id: GuideStepId.add,
+      route: '/dashboard',
+      anchors: <GuideAnchor>[GuideAnchor.addButton]),
+  GuideStep(
+      id: GuideStepId.shortcuts,
+      route: '/dashboard',
+      anchors: <GuideAnchor>[GuideAnchor.shortcuts]),
+  GuideStep(
       id: GuideStepId.navigation,
       route: '/dashboard',
       anchors: <GuideAnchor>[GuideAnchor.navMenu]),
   GuideStep(
-      id: GuideStepId.income,
-      route: '/transactions',
-      anchors: <GuideAnchor>[GuideAnchor.addIncome]),
-  GuideStep(
-      id: GuideStepId.expense,
-      route: '/transactions',
-      anchors: <GuideAnchor>[GuideAnchor.addExpense]),
-  GuideStep(
-      id: GuideStepId.budget,
-      route: '/budget',
-      anchors: <GuideAnchor>[GuideAnchor.budgetSection]),
-  GuideStep(
-      id: GuideStepId.goals,
-      route: '/goals',
-      anchors: <GuideAnchor>[GuideAnchor.addGoal]),
-  GuideStep(
-      id: GuideStepId.reports,
-      route: '/reports',
-      anchors: <GuideAnchor>[GuideAnchor.reportsBody]),
-  GuideStep(
-      id: GuideStepId.currency,
-      anchors: <GuideAnchor>[GuideAnchor.currencyChip]),
+      id: GuideStepId.share,
+      route: '/dashboard',
+      anchors: <GuideAnchor>[GuideAnchor.accountMenu]),
   GuideStep(id: GuideStepId.done),
 ];
 

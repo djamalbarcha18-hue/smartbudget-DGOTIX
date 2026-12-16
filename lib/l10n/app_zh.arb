@@ -2526,5 +2526,16 @@
   "inviteBodyShort": "每有 3 位朋友加入 = 一项你选的功能，永久归你。",
   "inviteLeft": "{count, plural, other{距下一个奖励还差 {count} 位朋友}}",
   "rewardHigherLimitsShort": "更高上限",
-  "accountMenuShare": "分享给朋友，解锁 Pro 功能"
+  "accountMenuShare": "分享给朋友，解锁 Pro 功能",
+  "sgTourCurrencyFirstTitle": "先选择你的货币",
+  "sgTourCurrencyFirstBody": "所有金额都按它计算。点按即可选择，随时可以更改。",
+  "sgTourHomeBody": "今天可花多少、收入、支出和结余，一目了然。",
+  "sgTourTabsTitle": "首页与表现",
+  "sgTourTabsBody": "滑动或点按标题切换。表现页有图表和提示。",
+  "sgTourAddTitle": "添加按钮",
+  "sgTourAddBody": "每笔收入或支出都在这里几秒添加。",
+  "sgTourShortcutsTitle": "你的快捷方式",
+  "sgTourShortcutsBody": "预算、目标、市场和 DGOTIX AI，一点即达。",
+  "sgTourShareTitle": "分享并解锁 Pro",
+  "sgTourShareBody": "在你的头像里：邀请朋友，免费获得部分 Pro 功能。"
 }

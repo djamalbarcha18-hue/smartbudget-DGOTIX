@@ -2526,5 +2526,16 @@
   "inviteBodyShort": "هر ۳ دوستی که بپیوندند = یک ویژگی به انتخاب تو که برایت می‌ماند.",
   "inviteLeft": "{count, plural, =1{۱ دوست دیگر تا پاداش بعدی} other{{count} دوست دیگر تا پاداش بعدی}}",
   "rewardHigherLimitsShort": "محدودیت‌های بالاتر",
-  "accountMenuShare": "با دوستانت به اشتراک بگذار و ویژگی‌های Pro را باز کن"
+  "accountMenuShare": "با دوستانت به اشتراک بگذار و ویژگی‌های Pro را باز کن",
+  "sgTourCurrencyFirstTitle": "اول ارزت را انتخاب کن",
+  "sgTourCurrencyFirstBody": "همه مبالغت با آن حساب می‌شود. برای انتخاب لمسش کن؛ هر وقت خواستی عوضش کن.",
+  "sgTourHomeBody": "آنچه امروز می‌توانی خرج کنی، درآمد، هزینه‌ها و خالص، در یک نگاه.",
+  "sgTourTabsTitle": "خانه و عملکرد",
+  "sgTourTabsBody": "برای جابه‌جایی بکش یا روی عنوان بزن. در عملکرد: نمودارها و نکته‌ها.",
+  "sgTourAddTitle": "دکمه افزودن",
+  "sgTourAddBody": "هر درآمد یا هزینه از اینجا، در چند ثانیه اضافه می‌شود.",
+  "sgTourShortcutsTitle": "میانبرهای تو",
+  "sgTourShortcutsBody": "بودجه، اهداف، بازارها و DGOTIX AI با یک لمس.",
+  "sgTourShareTitle": "اشتراک بگذار و Pro را باز کن",
+  "sgTourShareBody": "از عکس پروفایلت: دوستانت را دعوت کن و ویژگی‌های Pro را رایگان بگیر."
 }

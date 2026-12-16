@@ -665,16 +665,16 @@ class _Progress extends StatelessWidget {
         {bool wide = false}) =>
     switch (id) {
       GuideStepId.welcome => (l.sgTourWelcomeTitle, l.sgTourWelcomeBody),
-      GuideStepId.dashboard => (l.sgTourDashboardTitle, l.sgTourDashboardBody),
+      GuideStepId.dashboard => (l.sgTourDashboardTitle, l.sgTourHomeBody),
       GuideStepId.navigation => (
           l.sgTourNavTitle,
           wide ? l.sgTourNavBodyWide : l.sgTourNavBodyPhone
         ),
-      GuideStepId.income => (l.sgTourIncomeTitle, l.sgTourIncomeBody),
-      GuideStepId.expense => (l.sgTourExpenseTitle, l.sgTourExpenseBody),
-      GuideStepId.budget => (l.sgTourBudgetTitle, l.sgTourBudgetBody),
-      GuideStepId.goals => (l.sgTourGoalsTitle, l.sgTourGoalsBody),
-      GuideStepId.reports => (l.sgTourReportsTitle, l.sgTourReportsBody),
-      GuideStepId.currency => (l.sgTourCurrencyTitle, l.sgTourCurrencyBody),
+      GuideStepId.currency =>
+        (l.sgTourCurrencyFirstTitle, l.sgTourCurrencyFirstBody),
+      GuideStepId.tabs => (l.sgTourTabsTitle, l.sgTourTabsBody),
+      GuideStepId.add => (l.sgTourAddTitle, l.sgTourAddBody),
+      GuideStepId.shortcuts => (l.sgTourShortcutsTitle, l.sgTourShortcutsBody),
+      GuideStepId.share => (l.sgTourShareTitle, l.sgTourShareBody),
       GuideStepId.done => (l.sgTourDoneTitle, l.sgTourDoneBody),
     };
