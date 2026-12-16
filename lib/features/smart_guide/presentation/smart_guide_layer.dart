@@ -8,7 +8,8 @@ import 'package:go_router/go_router.dart';
 
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
-import 'package:smartbudget/core/settings/base_currency_controller.dart';
+import 'package:smartbudget/core/l10n/app_lang.dart';
+import 'package:smartbudget/core/money/currency_defaults.dart';
 import 'package:smartbudget/design_system/brand/brand_assets.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/motion/ds_motion.dart';
@@ -871,12 +872,11 @@ class _EntryDemoState extends ConsumerState<_EntryDemo>
     final AppLocalizations l = AppLocalizations.of(context);
     final DsColors c = context.dsColors;
     final TextTheme t = Theme.of(context).textTheme;
-    // The example's currency: the Saudi riyal in the Arabic tour (one
-    // currency for every Arabic reader); otherwise the user's own.
-    final String base =
-        Localizations.localeOf(context).languageCode == 'ar'
-            ? 'SAR'
-            : ref.watch(baseCurrencyProvider);
+    // The example speaks the tour's language with that language's own
+    // currency (the riyal in Arabic, the euro in French, ...), the same for
+    // every reader of that language.
+    final String base = CurrencyDefaults.suggest(
+        AppLang.fromCode(Localizations.localeOf(context).languageCode));
     final String said = l.sgDemoText;
     // The words before the amount: what the money went on.
     final String what = said.replaceAll(RegExp(r'[\s\d]+$'), '');

@@ -52,7 +52,8 @@ void main() {
     SmartGuideLayer.live = false;
   });
 
-  testWidgets('guide ar', (WidgetTester tester) async {
+  for (final String lang in <String>['ar', 'en', 'fr']) {
+  testWidgets('guide $lang', (WidgetTester tester) async {
     tester.view.physicalSize = const Size(1080, 2340);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
@@ -135,7 +136,7 @@ void main() {
         refOut = ref;
         return MaterialApp.router(
           debugShowCheckedModeBanner: false,
-          locale: const Locale('ar'),
+          locale: Locale(lang),
           localizationsDelegates: const <LocalizationsDelegate<Object>>[
             AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
@@ -143,7 +144,7 @@ void main() {
             GlobalCupertinoLocalizations.delegate,
           ],
           supportedLocales: AppLocalizations.supportedLocales,
-          theme: DsTheme.light(lang: AppLang.ar).copyWith(
+          theme: DsTheme.light(lang: AppLang.fromCode(lang)).copyWith(
               textTheme: DsTheme.light().textTheme.apply(
                   fontFamily: 'SbTajawal',
                   fontFamilyFallback: <String>['SbInter'])),
@@ -168,13 +169,14 @@ void main() {
         refOut.read(smartGuideProvider.notifier).next();
         await tester.pumpAndSettle();
       }
-      if (<int>{0, 1, 3, 4, 7, 8}.contains(i)) {
+      if ((lang == 'ar' ? <int>{0, 1, 3, 4, 7, 8} : <int>{4}).contains(i)) {
         await tester.runAsync(
             () => Future<void>.delayed(const Duration(milliseconds: 100)));
         await tester.pump();
         await expectLater(find.byType(MaterialApp),
-            matchesGoldenFile('goldens/guide_ar_${i + 1}.png'));
+            matchesGoldenFile('goldens/guide_${lang}_${i + 1}.png'));
       }
     }
   });
+  }
 }
