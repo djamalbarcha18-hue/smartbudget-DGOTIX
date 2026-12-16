@@ -190,6 +190,24 @@ class _SetupDialogState extends ConsumerState<_SetupDialog> {
     }
   }
 
+  /// The code copied from the authenticator app (spaces dropped).
+  Future<void> _paste() async {
+    ClipboardData? d;
+    try {
+      d = await Clipboard.getData(Clipboard.kTextPlain);
+    } catch (_) {
+      return; // The browser refused: a long press in the field still pastes.
+    }
+    final String digits = (d?.text ?? '').replaceAll(RegExp(r'[^0-9]'), '');
+    if (digits.isEmpty || !mounted) return;
+    final String code = digits.length > 6 ? digits.substring(0, 6) : digits;
+    setState(() {
+      _code.text = code;
+      _error = null;
+    });
+    if (code.length == 6) await _verify();
+  }
+
   Future<void> _cancel() async {
     // The unfinished setup is dropped, so nothing is left half on.
     try {
@@ -206,6 +224,9 @@ class _SetupDialogState extends ConsumerState<_SetupDialog> {
     final DsColors c = context.dsColors;
     final TextTheme t = Theme.of(context).textTheme;
     final MfaEnrollment e = widget.enrollment;
+    // While the keyboard is up only what is needed to type the code stays,
+    // so the field is never pushed out of sight.
+    final bool typing = MediaQuery.viewInsetsOf(context).bottom > 0;
     return AlertDialog(
       title: Text(l.mfaTitle),
       content: SingleChildScrollView(
@@ -213,43 +234,30 @@ class _SetupDialogState extends ConsumerState<_SetupDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            Text(l.mfaSetupBody, style: t.bodyMedium),
-            const SizedBox(height: DsSpacing.md),
-            OutlinedButton.icon(
-              icon: const Icon(Icons.open_in_new_rounded, size: 18),
-              label: Text(l.mfaOpenApp),
-              onPressed: () => launchUrl(Uri.parse(e.uri),
-                  mode: LaunchMode.externalApplication),
-            ),
-            const SizedBox(height: DsSpacing.sm),
-            Center(
-              child: Container(
-                color: Colors.white,
-                padding: const EdgeInsets.all(DsSpacing.sm),
-                child: SvgPicture.string(e.qrSvg, width: 160, height: 160),
+            if (!typing) ...<Widget>[
+              Text(l.mfaSetupBody, style: t.bodyMedium),
+              const SizedBox(height: DsSpacing.md),
+              OutlinedButton.icon(
+                icon: const Icon(Icons.open_in_new_rounded, size: 18),
+                label: Text(l.mfaOpenApp),
+                onPressed: () => launchUrl(Uri.parse(e.uri),
+                    mode: LaunchMode.externalApplication),
               ),
-            ),
-            const SizedBox(height: DsSpacing.sm),
-            Directionality(
-              textDirection: TextDirection.ltr,
-              child: SelectableText(e.secret,
-                  textAlign: TextAlign.center,
-                  style: t.bodySmall?.copyWith(
-                      fontFamily: 'monospace', color: c.textMuted)),
-            ),
-            TextButton.icon(
-              icon: const Icon(Icons.copy_rounded, size: 16),
-              label: Text(l.mfaCopyKey),
-              onPressed: () async {
-                await Clipboard.setData(ClipboardData(text: e.secret));
-                AppNotify.success(l.lockRecoveryCopied);
-              },
-            ),
-            const SizedBox(height: DsSpacing.sm),
+              TextButton.icon(
+                icon: const Icon(Icons.copy_rounded, size: 16),
+                label: Text(l.mfaCopyKey),
+                onPressed: () async {
+                  await Clipboard.setData(ClipboardData(text: e.secret));
+                  AppNotify.success(l.lockRecoveryCopied);
+                },
+              ),
+              const SizedBox(height: DsSpacing.sm),
+            ],
             TextField(
               controller: _code,
               keyboardType: TextInputType.number,
               textAlign: TextAlign.center,
+              autofillHints: const <String>[AutofillHints.oneTimeCode],
               inputFormatters: <TextInputFormatter>[
                 ...LatinDigitsFormatter.only,
                 FilteringTextInputFormatter.digitsOnly,
@@ -258,9 +266,32 @@ class _SetupDialogState extends ConsumerState<_SetupDialog> {
               decoration: InputDecoration(
                 hintText: l.mfaCodeHint,
                 errorText: _error,
+                suffixIcon: IconButton(
+                  icon: const Icon(Icons.content_paste_rounded),
+                  onPressed: _paste,
+                ),
               ),
               onSubmitted: (_) => _verify(),
             ),
+            if (!typing) ...<Widget>[
+              const SizedBox(height: DsSpacing.md),
+              // For adding it from a second device.
+              Center(
+                child: Container(
+                  color: Colors.white,
+                  padding: const EdgeInsets.all(DsSpacing.sm),
+                  child: SvgPicture.string(e.qrSvg, width: 140, height: 140),
+                ),
+              ),
+              const SizedBox(height: DsSpacing.xs),
+              Directionality(
+                textDirection: TextDirection.ltr,
+                child: SelectableText(e.secret,
+                    textAlign: TextAlign.center,
+                    style: t.bodySmall?.copyWith(
+                        fontFamily: 'monospace', color: c.textMuted)),
+              ),
+            ],
           ],
         ),
       ),
