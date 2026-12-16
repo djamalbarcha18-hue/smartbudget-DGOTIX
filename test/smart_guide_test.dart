@@ -271,23 +271,23 @@ void main() {
 
       // No Back on the last card; Back on the others, and the phone's back
       // button steps back too.
-      expect(_progress('10/9'), findsOneWidget);
+      expect(_progress('9/9'), findsOneWidget);
       expect(find.byKey(const ValueKey<String>('smart-guide-back')),
           findsNothing);
       _container(tester).read(smartGuideProvider.notifier).back();
       await tester.pumpAndSettle();
-      expect(_progress('9/9'), findsOneWidget);
+      expect(_progress('8/9'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey<String>('smart-guide-back')));
       await tester.pumpAndSettle();
-      expect(_progress('8/9'), findsOneWidget);
+      expect(_progress('7/9'), findsOneWidget);
       expect(BackSteps.interceptor?.call(), isTrue);
       await tester.pumpAndSettle();
-      expect(_progress('7/9'), findsOneWidget);
+      expect(_progress('6/9'), findsOneWidget);
       for (int i = 0; i < 3; i++) {
         await tester.tap(_next);
         await tester.pumpAndSettle();
       }
-      expect(_progress('10/9'), findsOneWidget);
+      expect(_progress('9/9'), findsOneWidget);
 
       // "Start now": done, and back to the dashboard.
       expect(find.text('Start now'), findsOneWidget);
@@ -327,10 +327,11 @@ void main() {
       await _pumpApp(tester, size: const Size(1400, 900));
       _container(tester).read(smartGuideProvider.notifier).start();
       await tester.pumpAndSettle();
-      await tester.tap(_next);
-      await tester.pumpAndSettle();
-      await tester.tap(_next);
-      await tester.pumpAndSettle();
+      // The menu is the seventh card.
+      for (int i = 0; i < 6; i++) {
+        await tester.tap(_next);
+        await tester.pumpAndSettle();
+      }
       expect(find.textContaining('The side menu takes you anywhere'),
           findsOneWidget);
     });
