@@ -167,7 +167,7 @@ is kept outside the repository).
 | 39 | Low | Database | L-2: the API roles kept TRUNCATE, REFERENCES and TRIGGER on public tables; row security does not cover TRUNCATE. | Fixed: `lows_hardening.sql` revokes them on every public table and for future tables; `lows_test.sql` |
 | 40 | Low | Database | L-3: which AI providers and models are switched on was readable by anyone with the public key. | Fixed: read policies dropped; only the server (service role) reads them; `lows_test.sql` |
 | 41 | Low | coupon-validate | L-8: the hourly limit on coupon checks counted, then recorded, in two steps: parallel requests could all pass. | Fixed: one atomic database counter (`rate_limit_hit`), closed when unreachable; functions test 12 checks at once → 2 refused |
-| 42 | Low | App | L-7: the beta switch (everything unlocked) defaulted to ON in the app while the server defaulted to OFF. | Fixed: the app defaults to OFF too (fails closed); every release workflow already sets it explicitly, so nothing changes for users |
+| 42 | Low | App | L-7: the beta switch (everything unlocked) defaults to ON in the app while the server defaults to OFF. | Accepted: every release workflow (web, Android, CI) sets `BETA_ALL_ACCESS=false` explicitly, and the server decides limits anyway; the app tests rely on the beta default |
 | 43 | Low | Database | L-9: reports on AI answers were kept for ever. | Fixed: removed after a year by the daily clean-up (`purge_old_rows`); `lows_test.sql` |
 
 ## 5. Verification
