@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:smartbudget/design_system/components/ds_backdrop.dart';
+import 'package:smartbudget/design_system/motion/ds_motion.dart';
 import 'package:smartbudget/design_system/tokens/ds_breakpoints.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/features/search/app_search.dart';
@@ -41,23 +42,31 @@ class AppShell extends StatelessWidget {
     }
 
     final double inset = isMobile ? 8 : 12;
-    final Widget content = Column(
+    final Widget content = _BarSlimmer(
+      enabled: isMobile,
+      route: route,
+      builder: (bool slim, Widget page) => Column(
       children: <Widget>[
-        Padding(
+        AnimatedPadding(
+          duration: DsMotion.reduced(context) ? Duration.zero : DsMotion.panel,
+          curve: DsMotion.ease,
           padding: EdgeInsetsDirectional.fromSTEB(
-              isMobile ? inset : 0, inset, inset, 0),
+              isMobile ? inset : 0, slim ? 4 : inset, inset, 0),
           child: Builder(
             builder: (BuildContext ctx) => AppTopBar(
+              compact: slim,
               onOpenMenu: () => Scaffold.of(ctx).openDrawer(),
             ),
           ),
         ),
-        Expanded(child: child),
+        Expanded(child: page),
         _MarkSeen(route: route),
         // Phones keep the whole screen for the page; the legal and help
         // links are in Support, in the menu.
         if (!isMobile) const AppFooter(),
       ],
+      ),
+      page: child,
     );
 
     // A tap on the daily reminder opens quick entry here, and a bank
@@ -158,5 +167,79 @@ class _MarkSeen extends ConsumerWidget {
           (_) => ref.read(navSeenProvider.notifier).markSeen(route));
     }
     return const SizedBox.shrink();
+  }
+}
+
+/// Watches the page's vertical scrolling (phones only) and tells the top bar
+/// when to slim: a deliberate scroll down slims it, any scroll up or reaching
+/// the top brings it back to full size. Opening another page starts full.
+class _BarSlimmer extends StatefulWidget {
+  const _BarSlimmer({
+    required this.enabled,
+    required this.route,
+    required this.page,
+    required this.builder,
+  });
+
+  final bool enabled;
+  final String route;
+  final Widget page;
+  final Widget Function(bool slim, Widget page) builder;
+
+  @override
+  State<_BarSlimmer> createState() => _BarSlimmerState();
+}
+
+class _BarSlimmerState extends State<_BarSlimmer> {
+  bool _slim = false;
+
+  /// How far the page must travel one way before the bar changes, so small
+  /// finger jitters never make it flicker.
+  static const double _down = 24;
+  static const double _up = 12;
+  double _run = 0;
+
+  @override
+  void didUpdateWidget(_BarSlimmer old) {
+    super.didUpdateWidget(old);
+    if (old.route != widget.route || !widget.enabled) {
+      _run = 0;
+      _slim = false;
+    }
+  }
+
+  void _set(bool slim) {
+    if (_slim != slim) setState(() => _slim = slim);
+  }
+
+  bool _onScroll(ScrollUpdateNotification n) {
+    final ScrollMetrics m = n.metrics;
+    final double? delta = n.scrollDelta;
+    // Only the page going up and down: not carousels, tabs or charts.
+    if (m.axis != Axis.vertical || delta == null) return false;
+    // Pages too short to scroll much keep the full bar.
+    if (m.maxScrollExtent < 120 || m.pixels <= 8) {
+      _run = 0;
+      _set(false);
+      return false;
+    }
+    // A new direction starts a new run.
+    if ((delta > 0) != (_run > 0)) _run = 0;
+    _run += delta;
+    if (_run > _down) _set(true);
+    if (_run < -_up) _set(false);
+    return false;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!widget.enabled) return widget.builder(false, widget.page);
+    return widget.builder(
+      _slim,
+      NotificationListener<ScrollUpdateNotification>(
+        onNotification: _onScroll,
+        child: widget.page,
+      ),
+    );
   }
 }

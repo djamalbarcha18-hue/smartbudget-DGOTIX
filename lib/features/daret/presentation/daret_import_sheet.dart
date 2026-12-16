@@ -24,6 +24,7 @@ class DaretImportSheet extends ConsumerStatefulWidget {
 
   static Future<void> show(BuildContext context, SharedDaret shared) =>
       showModalBottomSheet<void>(
+        useRootNavigator: true,
         context: context,
         isScrollControlled: true,
         backgroundColor: Colors.transparent,

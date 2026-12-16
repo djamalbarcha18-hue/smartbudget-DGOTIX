@@ -71,6 +71,7 @@ class InvoiceReviewSheet extends StatefulWidget {
     return PrivacyController.whileEntering(
       context,
       () => showModalBottomSheet<InvoiceReading>(
+        useRootNavigator: true,
         context: context,
         isScrollControlled: true,
         backgroundColor: Colors.transparent,

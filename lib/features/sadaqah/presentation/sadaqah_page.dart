@@ -84,6 +84,7 @@ class _SadaqahPageState extends ConsumerState<SadaqahPage> {
     final String base = ref.read(baseCurrencyProvider);
     final SadaqahCommitment? result =
         await showModalBottomSheet<SadaqahCommitment>(
+      useRootNavigator: true,
       context: context,
       isScrollControlled: true,
       useSafeArea: true,

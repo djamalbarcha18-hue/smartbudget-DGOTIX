@@ -50,6 +50,7 @@ class SeasonEditorSheet extends ConsumerStatefulWidget {
       return;
     }
     return showModalBottomSheet<void>(
+      useRootNavigator: true,
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,

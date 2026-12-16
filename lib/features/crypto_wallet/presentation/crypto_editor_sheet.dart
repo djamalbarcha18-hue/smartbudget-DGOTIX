@@ -29,6 +29,7 @@ class CryptoEditorSheet extends ConsumerStatefulWidget {
 
   static Future<void> show(BuildContext context, {CryptoHolding? existing}) =>
       showModalBottomSheet<void>(
+        useRootNavigator: true,
         context: context,
         isScrollControlled: true,
         backgroundColor: Colors.transparent,

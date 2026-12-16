@@ -76,6 +76,7 @@ Future<PayProvider?> _pickProvider(
   final AppLocalizations l = AppLocalizations.of(context);
   final DsColors c = context.dsColors;
   return showModalBottomSheet<PayProvider>(
+    useRootNavigator: true,
     context: context,
     backgroundColor: c.bgElevated,
     shape: const RoundedRectangleBorder(

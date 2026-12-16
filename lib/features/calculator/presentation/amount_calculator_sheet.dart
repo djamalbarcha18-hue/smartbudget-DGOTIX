@@ -20,6 +20,7 @@ class AmountCalculatorSheet extends StatefulWidget {
   /// without one (nothing, zero or less, or an error on the screen).
   static Future<double?> show(BuildContext context, {double? start}) =>
       showModalBottomSheet<double>(
+        useRootNavigator: true,
         context: context,
         isScrollControlled: true,
         useSafeArea: true,

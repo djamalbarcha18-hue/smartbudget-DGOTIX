@@ -26,6 +26,7 @@ import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
 Future<void> _sheet(BuildContext context, Widget child) =>
     showModalBottomSheet<void>(
+      useRootNavigator: true,
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,

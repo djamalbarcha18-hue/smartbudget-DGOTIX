@@ -69,6 +69,7 @@ class _SubscriptionDueCardState extends ConsumerState<SubscriptionDueCard> {
           ref.read(subscriptionsProvider).valueOrNull ?? const []),
     );
     final Transaction? picked = await showModalBottomSheet<Transaction>(
+      useRootNavigator: true,
       context: context,
       showDragHandle: true,
       builder: (BuildContext ctx) => SafeArea(

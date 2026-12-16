@@ -26,6 +26,7 @@ class PinSetupSheet extends ConsumerStatefulWidget {
 
   static Future<String?> show(BuildContext context, PinSheetMode mode) {
     return showModalBottomSheet<String>(
+      useRootNavigator: true,
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,

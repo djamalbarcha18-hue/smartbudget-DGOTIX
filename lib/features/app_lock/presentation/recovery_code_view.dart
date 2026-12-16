@@ -113,6 +113,7 @@ abstract final class RecoveryCodeSheet {
   }) {
     final AppLocalizations l = AppLocalizations.of(context);
     return showModalBottomSheet<void>(
+      useRootNavigator: true,
       context: context,
       isScrollControlled: true,
       isDismissible: false,

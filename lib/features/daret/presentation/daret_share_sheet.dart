@@ -30,6 +30,7 @@ class DaretShareSheet extends ConsumerStatefulWidget {
 
   static Future<void> show(BuildContext context, Daret daret) =>
       showModalBottomSheet<void>(
+        useRootNavigator: true,
         context: context,
         isScrollControlled: true,
         backgroundColor: Colors.transparent,

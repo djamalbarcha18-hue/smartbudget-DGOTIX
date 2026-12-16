@@ -164,6 +164,7 @@ class _ZakatEnginePageState extends ConsumerState<ZakatEnginePage> {
 
   void _openMethod() {
     showModalBottomSheet<void>(
+      useRootNavigator: true,
       context: context,
       isScrollControlled: true,
       builder: (BuildContext _) => _MethodSheet(onSave: (ZakatSettings next) {
@@ -1065,6 +1066,7 @@ class _HistoryCard extends ConsumerWidget {
   void _show(BuildContext context, ZakatRecord r) {
     final AppLocalizations l = AppLocalizations.of(context);
     showModalBottomSheet<void>(
+      useRootNavigator: true,
       context: context,
       isScrollControlled: true,
       builder: (BuildContext ctx) => SafeArea(

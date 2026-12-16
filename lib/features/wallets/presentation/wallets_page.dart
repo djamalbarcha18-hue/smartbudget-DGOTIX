@@ -441,6 +441,7 @@ class _WalletDetails extends ConsumerWidget {
 
   static Future<void> show(BuildContext context, Wallet w) =>
       showModalBottomSheet<void>(
+        useRootNavigator: true,
         context: context,
         isScrollControlled: true,
         backgroundColor: Colors.transparent,

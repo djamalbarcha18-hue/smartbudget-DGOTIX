@@ -50,6 +50,7 @@ class SubscriptionEditorSheet extends ConsumerStatefulWidget {
       return;
     }
     return showModalBottomSheet<void>(
+      useRootNavigator: true,
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
@@ -332,6 +333,7 @@ class _SubscriptionEditorSheetState
     if (e == null) return;
     final AppLocalizations l = AppLocalizations.of(context);
     final CancelOutcome? o = await showModalBottomSheet<CancelOutcome>(
+      useRootNavigator: true,
       context: context,
       showDragHandle: true,
       builder: (BuildContext ctx) => SafeArea(

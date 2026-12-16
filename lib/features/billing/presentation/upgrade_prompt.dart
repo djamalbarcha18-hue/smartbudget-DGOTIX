@@ -129,6 +129,7 @@ class UpgradeSheet extends ConsumerWidget {
   static Future<void> show(BuildContext context, GateDecision decision,
           {int? inviteLimit, bool inviteUnlock = false}) =>
       showModalBottomSheet<void>(
+        useRootNavigator: true,
         context: context,
         // The default caps a sheet at 9/16 of the screen, which cuts the
         // buttons off on a short phone once the invitation is shown.

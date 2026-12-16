@@ -208,6 +208,7 @@ class CategoryLookSheet extends ConsumerStatefulWidget {
   static Future<CustomCategoryLook?> show(BuildContext context,
           {required TransactionType type, CustomCategoryLook? look}) =>
       showModalBottomSheet<CustomCategoryLook>(
+        useRootNavigator: true,
         context: context,
         isScrollControlled: true,
         showDragHandle: true,
