@@ -46,7 +46,7 @@ void main() {
     for (final String s in <String>['3 friends', '6 friends', '9 friends']) {
       expect(find.text(s), findsOneWidget);
     }
-    expect(find.text('1 of 3 joined and started'), findsOneWidget);
+    expect(find.text('2 more friends to your next reward'), findsOneWidget);
     // The share channels are still there.
     expect(find.text('WhatsApp'), findsOneWidget);
   });
