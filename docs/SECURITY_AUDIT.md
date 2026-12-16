@@ -163,6 +163,7 @@ is kept outside the repository).
 | 36 | Medium | Auth | A new password left every other session signed in (a stolen session or a lost phone kept access), and there was no way to end them. | Fixed: after a password reset the other sessions are revoked (`signOut(scope: others)`); Settings has «Sign out of all devices» (`scope: global`) |
 
 | 37 | Medium | Database | Seven daily snapshots of a cloud copy of up to 10 MB: about 80 MB per account, a handful of accounts filled the free plan; an account that stopped syncing kept its snapshots for ever. | Fixed: `snapshot_retention.sql` — the newest snapshot on FREE, three on PRO and the trial (the newest always kept, a daily clean-up for every account), cloud copy 5 MB (1 MB the first week); `snapshot_retention_test.sql` |
+| 38 | Medium | Auth | No two-step verification: a leaked or reused password was enough to open an account and its whole financial history. | Fixed (optional for each user): Settings → Security → «Two-step verification» with an authenticator app (TOTP, Supabase Auth MFA). Once on, a sign-in with the password only (aal1) opens only the code screen and syncs nothing; the database (`mfa.sql`, a restrictive `mfa_required` policy on every user table) and every server function (`mfa_required`, 401) refuse it until the code is given (aal2). Turning it on signs out the other devices. Tests: `mfa_test.sql` 10/10, functions 76/76 |
 
 ## 5. Verification
 
