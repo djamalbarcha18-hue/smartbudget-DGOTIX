@@ -162,6 +162,8 @@ is kept outside the repository).
 
 | 36 | Medium | Auth | A new password left every other session signed in (a stolen session or a lost phone kept access), and there was no way to end them. | Fixed: after a password reset the other sessions are revoked (`signOut(scope: others)`); Settings has «Sign out of all devices» (`scope: global`) |
 
+| 37 | Medium | Database | Seven daily snapshots of a cloud copy of up to 10 MB: about 80 MB per account, a handful of accounts filled the free plan; an account that stopped syncing kept its snapshots for ever. | Fixed: `snapshot_retention.sql` — the newest snapshot on FREE, three on PRO and the trial (the newest always kept, a daily clean-up for every account), cloud copy 5 MB (1 MB the first week); `snapshot_retention_test.sql` |
+
 ## 5. Verification
 
 | What | How | Result |

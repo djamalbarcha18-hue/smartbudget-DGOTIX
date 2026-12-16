@@ -2553,5 +2553,6 @@
   "inviteGiftKeepHint": "Convide um amigo que comece a usar o SmartBudget e a divisão inteligente do salário fica sua para sempre.",
   "inviteGiftKept": "A divisão inteligente do salário é sua para sempre: obrigado por convidar um amigo!",
   "authSignOutAll": "Sair de todos os dispositivos",
-  "authSignOutAllBody": "Você sairá aqui e em todos os telefones ou computadores conectados a esta conta. Seus dados ficam seguros e voltam ao entrar novamente."
+  "authSignOutAllBody": "Você sairá aqui e em todos os telefones ou computadores conectados a esta conta. Seus dados ficam seguros e voltam ao entrar novamente.",
+  "planFeatRestore3Days": "Restaure seus dados como estavam até 3 dias atrás"
 }

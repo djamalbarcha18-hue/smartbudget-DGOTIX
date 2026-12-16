@@ -2553,5 +2553,6 @@
   "inviteGiftKeepHint": "Jemput seorang rakan yang mula menggunakan SmartBudget dan pembahagian gaji pintar menjadi milik anda selamanya.",
   "inviteGiftKept": "Pembahagian gaji pintar kini milik anda selamanya: terima kasih kerana menjemput rakan!",
   "authSignOutAll": "Log keluar daripada semua peranti",
-  "authSignOutAllBody": "Anda akan dilog keluar di sini dan pada setiap telefon atau komputer yang menggunakan akaun ini. Data anda kekal selamat dan kembali apabila anda log masuk semula."
+  "authSignOutAllBody": "Anda akan dilog keluar di sini dan pada setiap telefon atau komputer yang menggunakan akaun ini. Data anda kekal selamat dan kembali apabila anda log masuk semula.",
+  "planFeatRestore3Days": "Pulihkan data anda seperti sehingga 3 hari lalu"
 }

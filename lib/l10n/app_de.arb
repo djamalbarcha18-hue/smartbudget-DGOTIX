@@ -2553,5 +2553,6 @@
   "inviteGiftKeepHint": "Lade einen Freund ein, der SmartBudget nutzt, und die smarte Gehaltsaufteilung gehört dir für immer.",
   "inviteGiftKept": "Die smarte Gehaltsaufteilung gehört dir für immer: Danke, dass du einen Freund eingeladen hast!",
   "authSignOutAll": "Auf allen Geräten abmelden",
-  "authSignOutAllBody": "Du wirst hier und auf jedem Telefon oder Computer mit diesem Konto abgemeldet. Deine Daten bleiben sicher und sind nach der Anmeldung wieder da."
+  "authSignOutAllBody": "Du wirst hier und auf jedem Telefon oder Computer mit diesem Konto abgemeldet. Deine Daten bleiben sicher und sind nach der Anmeldung wieder da.",
+  "planFeatRestore3Days": "Deine Daten wiederherstellen, wie sie vor bis zu 3 Tagen waren"
 }

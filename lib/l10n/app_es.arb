@@ -2553,5 +2553,6 @@
   "inviteGiftKeepHint": "Invita a un amigo que empiece a usar SmartBudget y el reparto inteligente del sueldo será tuyo para siempre.",
   "inviteGiftKept": "El reparto inteligente del sueldo es tuyo para siempre: ¡gracias por invitar a un amigo!",
   "authSignOutAll": "Cerrar sesión en todos los dispositivos",
-  "authSignOutAllBody": "Se cerrará la sesión aquí y en cada teléfono u ordenador conectado a esta cuenta. Tus datos siguen a salvo y vuelven al iniciar sesión de nuevo."
+  "authSignOutAllBody": "Se cerrará la sesión aquí y en cada teléfono u ordenador conectado a esta cuenta. Tus datos siguen a salvo y vuelven al iniciar sesión de nuevo.",
+  "planFeatRestore3Days": "Recupera tus datos tal como estaban hasta hace 3 días"
 }

@@ -2553,5 +2553,6 @@
   "inviteGiftKeepHint": "Mwalike rafiki mmoja anayeanza kutumia SmartBudget, na mgawanyo mahiri wa mshahara utakuwa wako milele.",
   "inviteGiftKept": "Mgawanyo mahiri wa mshahara sasa ni wako milele: asante kwa kumwalika rafiki!",
   "authSignOutAll": "Ondoka kwenye vifaa vyote",
-  "authSignOutAllBody": "Utaondolewa hapa na kwenye kila simu au kompyuta iliyoingia kwa akaunti hii. Data yako inabaki salama na inarudi ukiingia tena."
+  "authSignOutAllBody": "Utaondolewa hapa na kwenye kila simu au kompyuta iliyoingia kwa akaunti hii. Data yako inabaki salama na inarudi ukiingia tena.",
+  "planFeatRestore3Days": "Rejesha data yako kama ilivyokuwa hadi siku 3 zilizopita"
 }

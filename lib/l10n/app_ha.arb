@@ -2553,5 +2553,6 @@
   "inviteGiftKeepHint": "Gayyaci aboki ɗaya da zai fara amfani da SmartBudget, kuma rabon albashi mai wayo zai zama naka har abada.",
   "inviteGiftKept": "Rabon albashi mai wayo yanzu naka ne har abada: mun gode da gayyatar aboki!",
   "authSignOutAll": "Fita daga dukkan na'urori",
-  "authSignOutAllBody": "Za a fitar da kai a nan da kuma a kowace waya ko kwamfuta da ke da wannan asusun. Bayananka suna nan lafiya kuma za su dawo idan ka sake shiga."
+  "authSignOutAllBody": "Za a fitar da kai a nan da kuma a kowace waya ko kwamfuta da ke da wannan asusun. Bayananka suna nan lafiya kuma za su dawo idan ka sake shiga.",
+  "planFeatRestore3Days": "Maido da bayananka kamar yadda suke har kwanaki 3 da suka wuce"
 }
