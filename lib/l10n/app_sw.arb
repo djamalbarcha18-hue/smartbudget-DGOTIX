@@ -2537,5 +2537,9 @@
   "sgTourShortcutsTitle": "Njia zako za mkato",
   "sgTourShortcutsBody": "Bajeti, malengo, masoko na DGOTIX AI, kwa mguso mmoja.",
   "sgTourShareTitle": "Shiriki ufungue Pro",
-  "sgTourShareBody": "Kutoka kwenye picha yako: alika marafiki upate vipengele vya Pro bure."
+  "sgTourShareBody": "Kutoka kwenye picha yako: alika marafiki upate vipengele vya Pro bure.",
+  "sgDemoText": "Kahawa 200",
+  "sgDemoDone": "Ndivyo, kwa sekunde mbili!",
+  "sgTourPause": "Simamisha",
+  "sgTourPlay": "Endelea"
 }

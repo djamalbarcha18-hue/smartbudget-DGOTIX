@@ -2537,5 +2537,9 @@
   "sgTourShortcutsTitle": "Os seus atalhos",
   "sgTourShortcutsBody": "Orçamento, metas, mercados e DGOTIX AI, num toque.",
   "sgTourShareTitle": "Partilhe e desbloqueie Pro",
-  "sgTourShareBody": "Na sua foto: convide amigos e ganhe funções Pro grátis."
+  "sgTourShareBody": "Na sua foto: convide amigos e ganhe funções Pro grátis.",
+  "sgDemoText": "Café 200",
+  "sgDemoDone": "Pronto, em dois segundos!",
+  "sgTourPause": "Pausa",
+  "sgTourPlay": "Continuar"
 }

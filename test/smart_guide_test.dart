@@ -21,6 +21,83 @@ const String _key = SmartGuideController.prefsKey;
 
 void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
+  // The cards wait for Next here; the live tour has its own test below.
+  setUp(() => SmartGuideLayer.live = false);
+
+  group('the live tour', () {
+    test('each step stays long enough to read, the demo longest', () {
+      expect(guideStepDuration(GuideStepId.done, 40), Duration.zero);
+      expect(guideStepDuration(GuideStepId.add, 40),
+          const Duration(milliseconds: 7000));
+      final Duration short = guideStepDuration(GuideStepId.tabs, 10);
+      final Duration long = guideStepDuration(GuideStepId.tabs, 130);
+      expect(short, const Duration(milliseconds: 3000));
+      expect(long, const Duration(milliseconds: 4800));
+      // About half a minute in all.
+      int ms = 0;
+      for (final GuideStep st in kSmartGuideSteps) {
+        ms += guideStepDuration(st.id, 70).inMilliseconds;
+      }
+      expect(ms, lessThan(36000));
+    });
+
+    test('Jo has a pose for every step', () {
+      for (final GuideStepId id in GuideStepId.values) {
+        expect(guideStepPose(id), isNotEmpty);
+      }
+      expect(guideStepPose(GuideStepId.done), 'cheer');
+    });
+
+    testWidgets('moves on by itself, and pause holds it',
+        (WidgetTester tester) async {
+      SmartGuideLayer.live = true;
+      addTearDown(() => SmartGuideLayer.live = false);
+      SharedPreferences.setMockInitialValues(<String, Object>{_key: true});
+      await _pumpApp(tester);
+      _container(tester).read(smartGuideProvider.notifier).start();
+      for (int i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(_progress('1/9'), findsOneWidget);
+      // The welcome card moves on by itself.
+      for (int i = 0; i < 60; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(_progress('1/9'), findsNothing);
+      expect(_progress('2/9'), findsOneWidget);
+      // Paused: it stays.
+      await tester.tap(find.byKey(const ValueKey<String>('smart-guide-pause')));
+      for (int i = 0; i < 80; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(_progress('2/9'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey<String>('smart-guide-skip')));
+      for (int i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(_card, findsNothing);
+    });
+
+    testWidgets('the "+" step shows how an entry is typed',
+        (WidgetTester tester) async {
+      SharedPreferences.setMockInitialValues(<String, Object>{_key: true});
+      await _pumpApp(tester);
+      final SmartGuideController ctl =
+          _container(tester).read(smartGuideProvider.notifier);
+      ctl.start();
+      await tester.pumpAndSettle();
+      for (int i = 0; i < 4; i++) {
+        await tester.tap(_next);
+        await tester.pumpAndSettle();
+      }
+      expect(_progress('5/9'), findsOneWidget);
+      expect(find.byKey(const ValueKey<String>('smart-guide-demo')),
+          findsOneWidget);
+      expect(find.text('Coffee 200'), findsOneWidget);
+      expect(find.text('Add expense'), findsOneWidget);
+      expect(find.text("That's it, in two seconds!"), findsOneWidget);
+    });
+  });
 
   group('the steps', () {
     test('ten steps, from a welcome to a send-off', () {

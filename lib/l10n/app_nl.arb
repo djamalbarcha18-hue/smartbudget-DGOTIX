@@ -2537,5 +2537,9 @@
   "sgTourShortcutsTitle": "Je snelkoppelingen",
   "sgTourShortcutsBody": "Budget, doelen, markten en DGOTIX AI met één tik.",
   "sgTourShareTitle": "Deel en ontgrendel Pro",
-  "sgTourShareBody": "Via je foto: nodig vrienden uit en krijg Pro-functies gratis."
+  "sgTourShareBody": "Via je foto: nodig vrienden uit en krijg Pro-functies gratis.",
+  "sgDemoText": "Koffie 200",
+  "sgDemoDone": "Klaar, in twee seconden!",
+  "sgTourPause": "Pauze",
+  "sgTourPlay": "Verder"
 }

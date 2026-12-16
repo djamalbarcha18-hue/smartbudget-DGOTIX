@@ -2537,5 +2537,9 @@
   "sgTourShortcutsTitle": "آپ کے شارٹ کٹ",
   "sgTourShortcutsBody": "بجٹ، اہداف، مارکیٹیں اور DGOTIX AI، ایک ٹیپ پر۔",
   "sgTourShareTitle": "شیئر کریں اور Pro کھولیں",
-  "sgTourShareBody": "اپنی تصویر سے: دوستوں کو بلائیں اور Pro فیچر مفت پائیں۔"
+  "sgTourShareBody": "اپنی تصویر سے: دوستوں کو بلائیں اور Pro فیچر مفت پائیں۔",
+  "sgDemoText": "کافی 200",
+  "sgDemoDone": "بس، دو سیکنڈ میں!",
+  "sgTourPause": "روکیں",
+  "sgTourPlay": "چلائیں"
 }

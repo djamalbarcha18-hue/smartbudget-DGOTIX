@@ -2537,5 +2537,9 @@
   "sgTourShortcutsTitle": "Ваши ярлыки",
   "sgTourShortcutsBody": "Бюджет, цели, рынки и DGOTIX AI в одно касание.",
   "sgTourShareTitle": "Поделитесь и откройте Pro",
-  "sgTourShareBody": "Через ваше фото: пригласите друзей и получите функции Pro бесплатно."
+  "sgTourShareBody": "Через ваше фото: пригласите друзей и получите функции Pro бесплатно.",
+  "sgDemoText": "Кофе 200",
+  "sgDemoDone": "Готово, за две секунды!",
+  "sgTourPause": "Пауза",
+  "sgTourPlay": "Продолжить"
 }

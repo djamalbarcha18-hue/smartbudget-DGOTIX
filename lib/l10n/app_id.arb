@@ -2537,5 +2537,9 @@
   "sgTourShortcutsTitle": "Pintasanmu",
   "sgTourShortcutsBody": "Anggaran, tujuan, pasar, dan DGOTIX AI, sekali ketuk.",
   "sgTourShareTitle": "Bagikan dan buka Pro",
-  "sgTourShareBody": "Dari fotomu: undang teman dan dapatkan fitur Pro gratis."
+  "sgTourShareBody": "Dari fotomu: undang teman dan dapatkan fitur Pro gratis.",
+  "sgDemoText": "Kopi 200",
+  "sgDemoDone": "Selesai, dalam dua detik!",
+  "sgTourPause": "Jeda",
+  "sgTourPlay": "Lanjut"
 }

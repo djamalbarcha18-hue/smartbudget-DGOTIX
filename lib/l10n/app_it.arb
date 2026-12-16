@@ -2537,5 +2537,9 @@
   "sgTourShortcutsTitle": "Le tue scorciatoie",
   "sgTourShortcutsBody": "Budget, obiettivi, mercati e DGOTIX AI, con un tocco.",
   "sgTourShareTitle": "Condividi e sblocca Pro",
-  "sgTourShareBody": "Dalla tua foto: invita amici e ottieni funzioni Pro gratis."
+  "sgTourShareBody": "Dalla tua foto: invita amici e ottieni funzioni Pro gratis.",
+  "sgDemoText": "Caffè 200",
+  "sgDemoDone": "Fatto, in due secondi!",
+  "sgTourPause": "Pausa",
+  "sgTourPlay": "Riprendi"
 }

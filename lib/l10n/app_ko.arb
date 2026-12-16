@@ -2537,5 +2537,9 @@
   "sgTourShortcutsTitle": "바로가기",
   "sgTourShortcutsBody": "예산, 목표, 시장, DGOTIX AI를 한 번에.",
   "sgTourShareTitle": "공유하고 Pro 열기",
-  "sgTourShareBody": "프로필 사진에서 친구를 초대하고 Pro 기능을 무료로 받으세요."
+  "sgTourShareBody": "프로필 사진에서 친구를 초대하고 Pro 기능을 무료로 받으세요.",
+  "sgDemoText": "커피 200",
+  "sgDemoDone": "끝, 단 2초!",
+  "sgTourPause": "일시정지",
+  "sgTourPlay": "재생"
 }

@@ -2537,5 +2537,9 @@
   "sgTourShortcutsTitle": "Shkurtoret e tua",
   "sgTourShortcutsBody": "Buxheti, synimet, tregjet dhe DGOTIX AI, me një prekje.",
   "sgTourShareTitle": "Ndaj dhe shkyç Pro",
-  "sgTourShareBody": "Nga fotoja jote: fto miqtë dhe merr veçori Pro falas."
+  "sgTourShareBody": "Nga fotoja jote: fto miqtë dhe merr veçori Pro falas.",
+  "sgDemoText": "Kafe 200",
+  "sgDemoDone": "Kaq, në dy sekonda!",
+  "sgTourPause": "Pauzë",
+  "sgTourPlay": "Vazhdo"
 }

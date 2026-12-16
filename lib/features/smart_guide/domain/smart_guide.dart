@@ -121,6 +121,34 @@ const List<GuideStep> kSmartGuideSteps = <GuideStep>[
   GuideStep(id: GuideStepId.done),
 ];
 
+/// How long a step stays before the live tour moves on by itself: long
+/// enough to read its words (longer languages get longer), the entry demo
+/// long enough to play. The last card waits for the user (zero).
+Duration guideStepDuration(GuideStepId id, int bodyChars) {
+  switch (id) {
+    case GuideStepId.add:
+      return const Duration(milliseconds: 7000);
+    case GuideStepId.done:
+      return Duration.zero;
+    default:
+      final int ms = (2200 + 32 * bodyChars).clamp(3000, 4800);
+      return Duration(milliseconds: ms);
+  }
+}
+
+/// Jo's pose for a step (an `owl-pose-<name>` picture).
+String guideStepPose(GuideStepId id) => switch (id) {
+      GuideStepId.welcome => 'hello',
+      GuideStepId.currency => 'idea',
+      GuideStepId.dashboard => 'happy',
+      GuideStepId.tabs => 'thinking',
+      GuideStepId.add => 'phone',
+      GuideStepId.shortcuts => 'cool',
+      GuideStepId.navigation => 'reading',
+      GuideStepId.share => 'love',
+      GuideStepId.done => 'cheer',
+    };
+
 /// The tour's state: whether this device has finished (or skipped) it, and
 /// the step on screen while it runs.
 class SmartGuideState {

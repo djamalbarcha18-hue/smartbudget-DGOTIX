@@ -2537,5 +2537,9 @@
   "sgTourShortcutsTitle": "Kısayolların",
   "sgTourShortcutsBody": "Bütçe, hedefler, piyasalar ve DGOTIX AI tek dokunuşta.",
   "sgTourShareTitle": "Paylaş ve Pro'yu aç",
-  "sgTourShareBody": "Profil resminden: arkadaşlarını davet et, Pro özelliklerini ücretsiz al."
+  "sgTourShareBody": "Profil resminden: arkadaşlarını davet et, Pro özelliklerini ücretsiz al.",
+  "sgDemoText": "Kahve 200",
+  "sgDemoDone": "İşte bu, iki saniyede!",
+  "sgTourPause": "Duraklat",
+  "sgTourPlay": "Oynat"
 }

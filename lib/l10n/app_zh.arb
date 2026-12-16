@@ -2537,5 +2537,9 @@
   "sgTourShortcutsTitle": "你的快捷方式",
   "sgTourShortcutsBody": "预算、目标、市场和 DGOTIX AI，一点即达。",
   "sgTourShareTitle": "分享并解锁 Pro",
-  "sgTourShareBody": "在你的头像里：邀请朋友，免费获得部分 Pro 功能。"
+  "sgTourShareBody": "在你的头像里：邀请朋友，免费获得部分 Pro 功能。",
+  "sgDemoText": "咖啡 200",
+  "sgDemoDone": "就这样，两秒搞定！",
+  "sgTourPause": "暂停",
+  "sgTourPlay": "继续"
 }

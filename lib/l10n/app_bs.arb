@@ -2537,5 +2537,9 @@
   "sgTourShortcutsTitle": "Tvoje prečice",
   "sgTourShortcutsBody": "Budžet, ciljevi, tržišta i DGOTIX AI, jednim dodirom.",
   "sgTourShareTitle": "Podijeli i otključaj Pro",
-  "sgTourShareBody": "Sa tvoje slike: pozovi prijatelje i dobij Pro funkcije besplatno."
+  "sgTourShareBody": "Sa tvoje slike: pozovi prijatelje i dobij Pro funkcije besplatno.",
+  "sgDemoText": "Kafa 200",
+  "sgDemoDone": "To je to, za dvije sekunde!",
+  "sgTourPause": "Pauza",
+  "sgTourPlay": "Nastavi"
 }

@@ -2537,5 +2537,9 @@
   "sgTourShortcutsTitle": "Gajerun hanyoyinka",
   "sgTourShortcutsBody": "Kasafi, manufofi, kasuwanni da DGOTIX AI, da taɓawa ɗaya.",
   "sgTourShareTitle": "Raba ka buɗe Pro",
-  "sgTourShareBody": "Daga hotonka: gayyaci abokai ka sami fasalolin Pro kyauta."
+  "sgTourShareBody": "Daga hotonka: gayyaci abokai ka sami fasalolin Pro kyauta.",
+  "sgDemoText": "Kofi 200",
+  "sgDemoDone": "Shi ke nan, cikin daƙiƙa biyu!",
+  "sgTourPause": "Dakata",
+  "sgTourPlay": "Ci gaba"
 }

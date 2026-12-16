@@ -2736,5 +2736,9 @@
   "sgTourShortcutsTitle": "اختصاراتك",
   "sgTourShortcutsBody": "الميزانية والأهداف والأسواق وDGOTIX AI، بلمسة واحدة.",
   "sgTourShareTitle": "شارك وافتح ميزات Pro",
-  "sgTourShareBody": "من صورتك الشخصية: ادعُ أصدقاءك واحصل على ميزات من Pro مجانًا."
+  "sgTourShareBody": "من صورتك الشخصية: ادعُ أصدقاءك واحصل على ميزات من Pro مجانًا.",
+  "sgDemoText": "قهوة 200",
+  "sgDemoDone": "هكذا، في ثانيتين!",
+  "sgTourPause": "إيقاف مؤقت",
+  "sgTourPlay": "متابعة"
 }

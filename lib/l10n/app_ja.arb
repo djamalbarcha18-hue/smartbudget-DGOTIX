@@ -2537,5 +2537,9 @@
   "sgTourShortcutsTitle": "ショートカット",
   "sgTourShortcutsBody": "予算、目標、マーケット、DGOTIX AIにワンタップ。",
   "sgTourShareTitle": "共有してPro機能を解放",
-  "sgTourShareBody": "プロフィール画像から友だちを招待して、Pro機能を無料で。"
+  "sgTourShareBody": "プロフィール画像から友だちを招待して、Pro機能を無料で。",
+  "sgDemoText": "コーヒー 200",
+  "sgDemoDone": "これだけ、2秒で完了！",
+  "sgTourPause": "一時停止",
+  "sgTourPlay": "再生"
 }

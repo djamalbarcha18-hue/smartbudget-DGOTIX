@@ -2537,5 +2537,9 @@
   "sgTourShortcutsTitle": "میانبرهای تو",
   "sgTourShortcutsBody": "بودجه، اهداف، بازارها و DGOTIX AI با یک لمس.",
   "sgTourShareTitle": "اشتراک بگذار و Pro را باز کن",
-  "sgTourShareBody": "از عکس پروفایلت: دوستانت را دعوت کن و ویژگی‌های Pro را رایگان بگیر."
+  "sgTourShareBody": "از عکس پروفایلت: دوستانت را دعوت کن و ویژگی‌های Pro را رایگان بگیر.",
+  "sgDemoText": "قهوه 200",
+  "sgDemoDone": "همین، در دو ثانیه!",
+  "sgTourPause": "توقف",
+  "sgTourPlay": "ادامه"
 }

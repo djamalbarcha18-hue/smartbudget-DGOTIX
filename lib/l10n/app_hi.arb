@@ -2537,5 +2537,9 @@
   "sgTourShortcutsTitle": "आपके शॉर्टकट",
   "sgTourShortcutsBody": "बजट, लक्ष्य, बाज़ार और DGOTIX AI, एक टैप में।",
   "sgTourShareTitle": "शेयर करें और Pro खोलें",
-  "sgTourShareBody": "अपनी तस्वीर से: दोस्तों को बुलाएँ और Pro फ़ीचर मुफ़्त पाएँ।"
+  "sgTourShareBody": "अपनी तस्वीर से: दोस्तों को बुलाएँ और Pro फ़ीचर मुफ़्त पाएँ।",
+  "sgDemoText": "कॉफ़ी 200",
+  "sgDemoDone": "बस, दो सेकंड में!",
+  "sgTourPause": "रोकें",
+  "sgTourPlay": "चलाएँ"
 }

@@ -2537,5 +2537,9 @@
   "sgTourShortcutsTitle": "Deine Abkürzungen",
   "sgTourShortcutsBody": "Budget, Ziele, Märkte und DGOTIX AI mit einem Tipp.",
   "sgTourShareTitle": "Teilen und Pro freischalten",
-  "sgTourShareBody": "Über dein Bild: Freunde einladen und Pro-Funktionen gratis erhalten."
+  "sgTourShareBody": "Über dein Bild: Freunde einladen und Pro-Funktionen gratis erhalten.",
+  "sgDemoText": "Kaffee 200",
+  "sgDemoDone": "Fertig, in zwei Sekunden!",
+  "sgTourPause": "Pause",
+  "sgTourPlay": "Weiter"
 }

@@ -2537,5 +2537,9 @@
   "sgTourShortcutsTitle": "Pintasan anda",
   "sgTourShortcutsBody": "Bajet, matlamat, pasaran dan DGOTIX AI, sekali ketik.",
   "sgTourShareTitle": "Kongsi dan buka Pro",
-  "sgTourShareBody": "Dari gambar anda: jemput rakan dan dapatkan ciri Pro percuma."
+  "sgTourShareBody": "Dari gambar anda: jemput rakan dan dapatkan ciri Pro percuma.",
+  "sgDemoText": "Kopi 200",
+  "sgDemoDone": "Siap, dalam dua saat!",
+  "sgTourPause": "Jeda",
+  "sgTourPlay": "Main"
 }
