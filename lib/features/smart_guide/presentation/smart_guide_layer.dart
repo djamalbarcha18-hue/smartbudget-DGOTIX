@@ -655,7 +655,7 @@ class _GuideCardState extends ConsumerState<_GuideCard>
                     ),
                     child: Text(
                       // Digits read left to right in every language.
-                      '⁦${index + 1}/$total⁩',
+                      '\u2066${index + 1}/$total\u2069',
                       key: const ValueKey<String>('smart-guide-progress'),
                       style: t.labelMedium?.copyWith(
                           color: c.brand, fontWeight: FontWeight.w700),
@@ -919,9 +919,10 @@ class _EntryDemoState extends ConsumerState<_EntryDemo>
                 ),
               ),
               // What the app read from it.
-              SizeTransition(
-                sizeFactor: AlwaysStoppedAnimation<double>(read),
-                axisAlignment: -1,
+              ClipRect(
+                child: Align(
+                alignment: AlignmentDirectional.topStart,
+                heightFactor: read,
                 child: Opacity(
                   opacity: read,
                   child: Padding(
@@ -947,6 +948,7 @@ class _EntryDemoState extends ConsumerState<_EntryDemo>
                   ),
                 ),
               ),
+              ),
               const SizedBox(height: DsSpacing.sm),
               Row(
                 children: <Widget>[
@@ -970,9 +972,10 @@ class _EntryDemoState extends ConsumerState<_EntryDemo>
                 ],
               ),
               // Jo, pleased: that is all it takes.
-              SizeTransition(
-                sizeFactor: AlwaysStoppedAnimation<double>(happy),
-                axisAlignment: -1,
+              ClipRect(
+                child: Align(
+                alignment: AlignmentDirectional.topStart,
+                heightFactor: happy,
                 child: Opacity(
                   opacity: happy,
                   child: Padding(
@@ -992,6 +995,7 @@ class _EntryDemoState extends ConsumerState<_EntryDemo>
                     ),
                   ),
                 ),
+              ),
               ),
             ],
           ),
