@@ -22,6 +22,7 @@ class DsTextField extends StatefulWidget {
     this.autofillHints,
     this.inputFormatters,
     this.suffixText,
+    this.onPaste,
     this.minLines,
     this.maxLines = 1,
     this.autofocus = false,
@@ -41,6 +42,10 @@ class DsTextField extends StatefulWidget {
 
   /// Currency code shown at the end of the field (always visible).
   final String? suffixText;
+
+  /// Shows a paste button in the field (codes: the long-press menu is
+  /// unreliable on some phones while the keyboard opens).
+  final VoidCallback? onPaste;
 
   /// Multi-line fields (notes): grows from [minLines] up to [maxLines].
   final int? minLines;
@@ -106,9 +111,16 @@ class _DsTextFieldState extends State<DsTextField> {
                       color: c.textMuted,
                     ),
                   )
-                : widget.suffixText == null
-                    ? null
-                    : CurrencySuffix(widget.suffixText!),
+                : widget.onPaste != null
+                    ? IconButton(
+                        onPressed: widget.onPaste,
+                        tooltip: MaterialLocalizations.of(context).pasteButtonLabel,
+                        icon: Icon(Icons.content_paste_rounded,
+                            size: 18, color: c.textMuted),
+                      )
+                    : widget.suffixText == null
+                        ? null
+                        : CurrencySuffix(widget.suffixText!),
             enabledBorder: border(c.border),
             focusedBorder: border(c.brand),
             errorBorder: border(c.expense),

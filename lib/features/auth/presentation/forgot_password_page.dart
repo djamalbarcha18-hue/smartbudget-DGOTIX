@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:smartbudget/core/input/code_clipboard.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/components/ds_text_field.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
@@ -229,6 +230,10 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
                 LengthLimitingTextInputFormatter(10),
               ],
               validator: (String? v) => AuthValidators.code(v, l),
+              onPaste: () async {
+                final String code = await CodeClipboard.digits(maxLength: 10);
+                if (code.isNotEmpty && mounted) _code.text = code;
+              },
             ),
             const SizedBox(height: DsSpacing.lg),
             DsTextField(

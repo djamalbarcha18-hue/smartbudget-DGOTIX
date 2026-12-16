@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'package:smartbudget/core/input/code_clipboard.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/components/latin_digits_formatter.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
@@ -202,15 +203,8 @@ class _SetupDialogState extends ConsumerState<_SetupDialog> {
 
   /// The code copied from the authenticator app (spaces dropped).
   Future<void> _paste() async {
-    ClipboardData? d;
-    try {
-      d = await Clipboard.getData(Clipboard.kTextPlain);
-    } catch (_) {
-      return; // The browser refused: a long press in the field still pastes.
-    }
-    final String digits = (d?.text ?? '').replaceAll(RegExp(r'[^0-9]'), '');
-    if (digits.isEmpty || !mounted) return;
-    final String code = digits.length > 6 ? digits.substring(0, 6) : digits;
+    final String code = await CodeClipboard.digits();
+    if (code.isEmpty || !mounted) return;
     setState(() {
       _code.text = code;
       _error = null;
