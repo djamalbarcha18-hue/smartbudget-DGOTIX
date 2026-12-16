@@ -54,13 +54,15 @@ create index if not exists coupon_attempts_at_idx on coupon_attempts (attempted_
 create index if not exists referrals_referrer_idx on referrals (referrer_id);
 
 -- ---- Retention (DB-7, DB-21) ----------------------------------------------
--- One daily clean-up with documented periods. User data (backups, reports,
--- subscriptions) is never touched here; only logs and counters.
+-- One daily clean-up with documented periods. User data (backups,
+-- subscriptions) is never touched here; only logs, counters and the
+-- AI-answer reports (after a year).
 --   ai_request_log       90 days   (per-request log: debugging and abuse)
 --   coupon_attempts      30 days   (brute-force window is minutes)
 --   rate_limits           2 days   (windows are minutes to a day)
 --   billing_events      400 days   (a year of payment history, plus a margin)
 --   error_reports_daily 180 days   (anonymous daily counts)
+--   ai_reports          365 days   (feedback on AI answers, audit L-9)
 --   *_usage_monthly      24 months (quota history)
 --   usage_pools          24 months
 --   account_tombstones   24 months (account_tombstones.sql)
@@ -71,7 +73,7 @@ set search_path = public, pg_temp
 as $$
 declare
   n_log int; n_coupon int; n_rate int; n_billing int; n_errors int;
-  n_ai int; n_ocr int; n_pools int; n_tomb int;
+  n_ai int; n_ocr int; n_pools int; n_tomb int; n_reports int;
   oldest_month text := to_char(now() - interval '24 months', 'YYYY-MM');
 begin
   delete from ai_request_log where created_at < now() - interval '90 days';
@@ -92,12 +94,14 @@ begin
   get diagnostics n_pools = row_count;
   delete from account_tombstones where deleted_at < now() - interval '24 months';
   get diagnostics n_tomb = row_count;
+  delete from ai_reports where created_at < now() - interval '365 days';
+  get diagnostics n_reports = row_count;
   return jsonb_build_object(
     'ai_request_log', n_log, 'coupon_attempts', n_coupon,
     'rate_limits', n_rate, 'billing_events', n_billing,
     'error_reports_daily', n_errors, 'ai_usage_monthly', n_ai,
     'ocr_usage_monthly', n_ocr, 'usage_pools', n_pools,
-    'account_tombstones', n_tomb);
+    'account_tombstones', n_tomb, 'ai_reports', n_reports);
 end $$;
 
 revoke all on function public.purge_old_rows() from public, anon, authenticated;

@@ -149,27 +149,22 @@ Deno.serve(async (req: Request) => {
 });
 
 /**
- * Records this check, or returns true when the user has already made
- * COUPON_CHECKS_PER_HOUR in the last hour. Checks aren't limited while the
- * coupon_attempts table doesn't exist yet (supabase/coupons.sql not run).
+ * Counts this check and returns true when the user has already made
+ * COUPON_CHECKS_PER_HOUR this hour. One atomic step in the database
+ * (rate_limit_hit), so parallel requests can't all slip under the limit
+ * (security audit L-8). Closed on failure: guessing codes must not become
+ * unlimited because the counter can't be reached.
  */
 async function tooManyChecks(
   db: ReturnType<typeof serviceClient>,
   userId: string,
 ): Promise<boolean> {
-  const now = Date.now();
-  const { count, error } = await db.from("coupon_attempts")
-    .select("id", { count: "exact", head: true })
-    .eq("user_id", userId)
-    .gte("attempted_at", new Date(now - HOUR_MS).toISOString());
-  // Closed on failure: guessing codes must not become unlimited because the
-  // attempts table can't be read.
+  const { data, error } = await db.rpc("rate_limit_hit", {
+    p_user: userId,
+    p_bucket: "coupon",
+    p_window_s: HOUR_MS / 1000,
+    p_max: COUPON_CHECKS_PER_HOUR,
+  });
   if (error) return true;
-  if ((count ?? 0) >= COUPON_CHECKS_PER_HOUR) return true;
-  await db.from("coupon_attempts").insert({ user_id: userId });
-  // Older checks no longer count: drop them.
-  await db.from("coupon_attempts").delete()
-    .eq("user_id", userId)
-    .lt("attempted_at", new Date(now - 24 * HOUR_MS).toISOString());
-  return false;
+  return data !== true;
 }
