@@ -2549,5 +2549,7 @@
   "askAiProOnly": "DGOTIX AI fasalin Pro ne. Haɓaka zuwa Pro don amfani da shi.",
   "aiTrialOfferBody": "DGOTIX AI na cikin Pro. Gwada Pro kyauta na makonni biyu kuma ka more duk fasalolinsa.",
   "featLuxuryHome": "Katin farko na musamman",
-  "featPerformanceFull": "Cikakken aiki: dukkan lokuta, kwatance da bayanai"
+  "featPerformanceFull": "Cikakken aiki: dukkan lokuta, kwatance da bayanai",
+  "inviteGiftKeepHint": "Gayyaci aboki ɗaya da zai fara amfani da SmartBudget, kuma rabon albashi mai wayo zai zama naka har abada.",
+  "inviteGiftKept": "Rabon albashi mai wayo yanzu naka ne har abada: mun gode da gayyatar aboki!"
 }

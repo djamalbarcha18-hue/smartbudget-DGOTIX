@@ -45,18 +45,41 @@ abstract final class ReferralRewards {
   static const int needed = 3;
 
   /// The welcome gift of an invited person: the smart salary split, free for
-  /// [welcomeGiftDays] days from the day they activate. A separate reward id
+  /// [welcomeGiftDays] days once there is a month of entries to split from
+  /// (owner's decision 2026-12-16: a new account's first weeks leave the
+  /// split nothing to work with). A separate reward id
   /// (`reward_grants.reward`), so it never counts as a pick.
   static const String welcomeGiftId = 'welcome_salary_split';
   static const int welcomeGiftDays = 30;
 
-  /// When the gift given at [grantedAt] ends, or null when there is none.
-  static DateTime? welcomeGiftEnds(DateTime? grantedAt) =>
-      grantedAt?.add(const Duration(days: welcomeGiftDays));
+  /// Granted by the server when the invited member brings one friend of
+  /// their own who activates: the welcome gift is then kept for good
+  /// (supabase/referrals.sql, complete_referral). Never a pick either.
+  static const String welcomeGiftKeptId = 'welcome_salary_split_kept';
 
-  /// Whether the gift given at [grantedAt] is still running at [now].
-  static bool welcomeGiftActive(DateTime? grantedAt, DateTime now) {
-    final DateTime? ends = welcomeGiftEnds(grantedAt);
+  /// When the gift given at [grantedAt] ends, or null when there is none.
+  /// Its [welcomeGiftDays] start on the later of the day it was given and
+  /// the day a month of entries is on record ([firstEntry], the oldest
+  /// entry's date, plus [welcomeGiftDays]). With no entry yet they have not
+  /// started: they run from [now] (the day it is asked).
+  static DateTime? welcomeGiftEnds(DateTime? grantedAt,
+      {DateTime? firstEntry, DateTime? now}) {
+    if (grantedAt == null) return null;
+    final DateTime ready = firstEntry == null
+        ? (now ?? grantedAt)
+        : firstEntry.add(const Duration(days: welcomeGiftDays));
+    final DateTime start = ready.isAfter(grantedAt) ? ready : grantedAt;
+    return start.add(const Duration(days: welcomeGiftDays));
+  }
+
+  /// Whether the gift given at [grantedAt] is still running at [now]: for
+  /// good once [kept], else until [welcomeGiftEnds].
+  static bool welcomeGiftActive(DateTime? grantedAt, DateTime now,
+      {DateTime? firstEntry, bool kept = false}) {
+    if (grantedAt == null) return false;
+    if (kept) return true;
+    final DateTime? ends =
+        welcomeGiftEnds(grantedAt, firstEntry: firstEntry, now: now);
     return ends != null && now.isBefore(ends);
   }
 

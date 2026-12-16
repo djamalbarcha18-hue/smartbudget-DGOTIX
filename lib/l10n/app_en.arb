@@ -2972,5 +2972,7 @@
   "askAiProOnly": "DGOTIX AI is a Pro feature. Upgrade to Pro to use it.",
   "aiTrialOfferBody": "DGOTIX AI is part of Pro. Upgrade to Pro free for two weeks and enjoy all its features.",
   "featLuxuryHome": "Premium home card",
-  "featPerformanceFull": "Full performance: every period, comparisons and notes"
+  "featPerformanceFull": "Full performance: every period, comparisons and notes",
+  "inviteGiftKeepHint": "Invite one friend who starts using SmartBudget and the smart salary split is yours for good.",
+  "inviteGiftKept": "The smart salary split is yours for good: thank you for inviting a friend!"
 }

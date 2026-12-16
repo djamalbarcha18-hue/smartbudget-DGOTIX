@@ -35,6 +35,8 @@ class _FakeService implements ReferralService {
   Future<bool> choose(ReferralReward reward) async => true;
   @override
   Future<DateTime?> welcomeGiftGrantedAt() async => null;
+  @override
+  Future<bool> welcomeGiftKept() async => false;
 }
 
 const String _app = 'https://smartbudget.dgotix.com/';

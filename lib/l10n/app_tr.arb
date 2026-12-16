@@ -2549,5 +2549,7 @@
   "askAiProOnly": "DGOTIX AI bir Pro özelliğidir. Kullanmak için Pro’ya geçin.",
   "aiTrialOfferBody": "DGOTIX AI, Pro’nun bir parçasıdır. İki hafta ücretsiz Pro’ya geçin ve tüm özelliklerinden yararlanın.",
   "featLuxuryHome": "Premium ana sayfa kartı",
-  "featPerformanceFull": "Tam performans: tüm dönemler, karşılaştırmalar ve notlar"
+  "featPerformanceFull": "Tam performans: tüm dönemler, karşılaştırmalar ve notlar",
+  "inviteGiftKeepHint": "SmartBudget’ı kullanmaya başlayan bir arkadaşını davet et, akıllı maaş bölüştürme sonsuza dek senin olsun.",
+  "inviteGiftKept": "Akıllı maaş bölüştürme artık sonsuza dek senin: bir arkadaşını davet ettiğin için teşekkürler!"
 }

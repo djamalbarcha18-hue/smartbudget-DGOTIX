@@ -160,4 +160,30 @@ select set_config('request.jwt.claim.sub', '22222222-2222-2222-2222-222222222222
 select assert(choose_reward('higher_limits') = true,
        'the welcome gift does not use up a pick earned by three friends');
 
+-- ------------------- an invited member who brings a friend keeps the gift
+select assert((select count(*) from reward_grants
+         where user_id = '22222222-2222-2222-2222-222222222222'
+           and reward = 'welcome_salary_split_kept') = 0,
+       'friends added by hand earn nothing until one activates');
+insert into auth.users (id, email, created_at, email_confirmed_at) values
+  ('99999999-9999-9999-9999-999999999999', 'd@ref.test', now(), now());
+insert into referrals (invitee_id, referrer_id, code)
+  values ('99999999-9999-9999-9999-999999999999',
+          '22222222-2222-2222-2222-222222222222', 'X');
+select set_config('request.jwt.claim.sub', '99999999-9999-9999-9999-999999999999', false);
+select assert(complete_referral() = true, 'the invitee''s own friend activates');
+select assert((select count(*) from reward_grants
+         where user_id = '22222222-2222-2222-2222-222222222222'
+           and reward = 'welcome_salary_split_kept') = 1,
+       'an invited member who brings one friend keeps the gift for good');
+select assert((select count(*) from reward_grants
+         where user_id = '11111111-1111-1111-1111-111111111111'
+           and reward = 'welcome_salary_split_kept') = 0,
+       'an inviter who was never invited gets no kept gift');
+select assert(not ('welcome_salary_split_kept' = any (referral_rewards()))
+         and (select count(*) from reward_grants
+              where user_id = '22222222-2222-2222-2222-222222222222'
+                and reward = any (referral_rewards())) = 1,
+       'the kept gift is not a pick and uses none up');
+
 select 'ALL REFERRAL TESTS PASSED' as result;

@@ -2549,5 +2549,7 @@
   "askAiProOnly": "DGOTIX AI 是 Pro 功能。升级到 Pro 即可使用。",
   "aiTrialOfferBody": "DGOTIX AI 属于 Pro。免费试用 Pro 两周，畅享全部功能。",
   "featLuxuryHome": "高级首页卡片",
-  "featPerformanceFull": "完整表现：所有时段、对比和提示"
+  "featPerformanceFull": "完整表现：所有时段、对比和提示",
+  "inviteGiftKeepHint": "邀请一位开始使用 SmartBudget 的朋友，智能工资分配就永久归你。",
+  "inviteGiftKept": "智能工资分配已永久归你：感谢你邀请朋友！"
 }

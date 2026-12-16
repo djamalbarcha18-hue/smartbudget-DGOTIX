@@ -18,6 +18,14 @@ code waits on the device, the Settings card shows when it ends, and a note over
 the app says it once. It is local arithmetic like every reward, so it costs
 nothing to give.
 
+Since 2026-12-16 (owner's decision): the 30 days start once a month of entries
+is on record (the oldest entry's date + 30 days, or the day it was given if
+later), since the split has nothing to work with before; and an invited member
+who brings **one** friend of their own who activates keeps the gift for good
+(`welcome_salary_split_kept`, granted by `complete_referral`, never a pick;
+`referrals.sql` also grants it to members who had already brought one).
+The Settings card says how to keep it, then that it is kept.
+
 **The title, and good moments to share.** At nine friends the member becomes a
 **DGOTIX Ambassador**: a badge on the journey card, and an ambassador card on
 the share sheet's "progress" tab (the friend count, with the member's link and

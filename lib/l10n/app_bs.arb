@@ -2549,5 +2549,7 @@
   "askAiProOnly": "DGOTIX AI je Pro funkcija. Pređi na Pro da ga koristiš.",
   "aiTrialOfferBody": "DGOTIX AI je dio Pro paketa. Isprobaj Pro besplatno dvije sedmice i koristi sve njegove funkcije.",
   "featLuxuryHome": "Premium početna kartica",
-  "featPerformanceFull": "Puni učinak: svi periodi, poređenja i bilješke"
+  "featPerformanceFull": "Puni učinak: svi periodi, poređenja i bilješke",
+  "inviteGiftKeepHint": "Pozovi jednog prijatelja koji počne koristiti SmartBudget i pametna podjela plate ostaje tvoja zauvijek.",
+  "inviteGiftKept": "Pametna podjela plate je sada tvoja zauvijek: hvala što si pozvao prijatelja!"
 }

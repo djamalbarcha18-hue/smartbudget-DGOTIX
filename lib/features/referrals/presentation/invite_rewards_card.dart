@@ -43,10 +43,17 @@ class InviteRewardsCard extends ConsumerWidget {
     // The welcome gift of someone who was invited, while it runs.
     final DateTime? giftAt = ref.watch(welcomeGiftProvider).valueOrNull;
     final RewardJourney journey = ref.watch(rewardJourneyProvider);
-    final DateTime? giftEnds =
-        ReferralRewards.welcomeGiftActive(giftAt, AppClock.now())
-            ? ReferralRewards.welcomeGiftEnds(giftAt)
-            : null;
+    // Kept for good once this member brought a friend of their own;
+    // otherwise until its days end (counted once a month of entries is
+    // on record), with the way to keep it.
+    final bool giftKept = giftAt != null &&
+        (ref.watch(welcomeGiftKeptProvider).valueOrNull ?? false);
+    final DateTime now = AppClock.now();
+    final DateTime? giftEnds = !giftKept &&
+            ref.watch(welcomeGiftActiveProvider)
+        ? ReferralRewards.welcomeGiftEnds(giftAt,
+            firstEntry: ref.watch(firstEntryDateProvider), now: now)
+        : null;
 
     return GlassCard(
       accent: c.brand,
@@ -78,6 +85,23 @@ class InviteRewardsCard extends ConsumerWidget {
                   child: Text(
                       l.inviteGiftUntil(MaterialLocalizations.of(context)
                           .formatMediumDate(giftEnds)),
+                      style: t.labelMedium?.copyWith(
+                          color: c.income, fontWeight: FontWeight.w700)),
+                ),
+              ],
+            ),
+            const SizedBox(height: 2),
+            Text(l.inviteGiftKeepHint,
+                style: t.labelSmall?.copyWith(color: c.textMuted)),
+          ],
+          if (giftKept) ...<Widget>[
+            const SizedBox(height: DsSpacing.sm),
+            Row(
+              children: <Widget>[
+                Icon(Icons.card_giftcard_rounded, size: 16, color: c.income),
+                const SizedBox(width: DsSpacing.xs),
+                Expanded(
+                  child: Text(l.inviteGiftKept,
                       style: t.labelMedium?.copyWith(
                           color: c.income, fontWeight: FontWeight.w700)),
                 ),

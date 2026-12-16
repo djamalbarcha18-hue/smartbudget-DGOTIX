@@ -2549,5 +2549,7 @@
   "askAiProOnly": "DGOTIX AI는 Pro 기능입니다. 사용하려면 Pro로 업그레이드하세요.",
   "aiTrialOfferBody": "DGOTIX AI는 Pro에 포함됩니다. 2주 동안 무료로 Pro를 체험하고 모든 기능을 누리세요.",
   "featLuxuryHome": "프리미엄 홈 카드",
-  "featPerformanceFull": "전체 성과: 모든 기간, 비교 및 메모"
+  "featPerformanceFull": "전체 성과: 모든 기간, 비교 및 메모",
+  "inviteGiftKeepHint": "SmartBudget을 쓰기 시작하는 친구 한 명을 초대하면 스마트 급여 분배가 영원히 당신 것입니다.",
+  "inviteGiftKept": "스마트 급여 분배가 이제 영원히 당신 것입니다: 친구를 초대해 주셔서 감사합니다!"
 }

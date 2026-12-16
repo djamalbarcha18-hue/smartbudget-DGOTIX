@@ -2549,5 +2549,7 @@
   "askAiProOnly": "DGOTIX AI ni kipengele cha Pro. Pandisha hadi Pro ili ukitumie.",
   "aiTrialOfferBody": "DGOTIX AI ni sehemu ya Pro. Jaribu Pro bure kwa wiki mbili na ufurahie vipengele vyake vyote.",
   "featLuxuryHome": "Kadi ya mwanzo ya kifahari",
-  "featPerformanceFull": "Utendaji kamili: vipindi vyote, ulinganisho na maelezo"
+  "featPerformanceFull": "Utendaji kamili: vipindi vyote, ulinganisho na maelezo",
+  "inviteGiftKeepHint": "Mwalike rafiki mmoja anayeanza kutumia SmartBudget, na mgawanyo mahiri wa mshahara utakuwa wako milele.",
+  "inviteGiftKept": "Mgawanyo mahiri wa mshahara sasa ni wako milele: asante kwa kumwalika rafiki!"
 }

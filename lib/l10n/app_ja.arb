@@ -2549,5 +2549,7 @@
   "askAiProOnly": "DGOTIX AI は Pro の機能です。使うには Pro にアップグレードしてください。",
   "aiTrialOfferBody": "DGOTIX AI は Pro に含まれます。2週間無料で Pro を試して、すべての機能をお使いください。",
   "featLuxuryHome": "プレミアムホームカード",
-  "featPerformanceFull": "完全な推移：すべての期間、比較、メモ"
+  "featPerformanceFull": "完全な推移：すべての期間、比較、メモ",
+  "inviteGiftKeepHint": "SmartBudget を使い始める友だちを1人招待すると、スマート給与配分がずっと使えます。",
+  "inviteGiftKept": "スマート給与配分がずっと使えるようになりました。友だちを招待してくれてありがとう！"
 }

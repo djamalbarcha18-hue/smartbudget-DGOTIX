@@ -2549,5 +2549,7 @@
   "askAiProOnly": "DGOTIX AI es una función de Pro. Pásate a Pro para usarla.",
   "aiTrialOfferBody": "DGOTIX AI forma parte de Pro. Pásate a Pro gratis durante dos semanas y disfruta de todas sus funciones.",
   "featLuxuryHome": "Tarjeta de inicio premium",
-  "featPerformanceFull": "Rendimiento completo: todos los periodos, comparaciones y notas"
+  "featPerformanceFull": "Rendimiento completo: todos los periodos, comparaciones y notas",
+  "inviteGiftKeepHint": "Invita a un amigo que empiece a usar SmartBudget y el reparto inteligente del sueldo será tuyo para siempre.",
+  "inviteGiftKept": "El reparto inteligente del sueldo es tuyo para siempre: ¡gracias por invitar a un amigo!"
 }

@@ -18,6 +18,8 @@ class _Service implements ReferralService {
   @override
   Future<DateTime?> welcomeGiftGrantedAt() async => null;
   @override
+  Future<bool> welcomeGiftKept() async => false;
+  @override
   Future<bool> choose(ReferralReward r) async {
     chosen.add(r);
     return accept;
@@ -53,6 +55,8 @@ Future<_Service> _pump(WidgetTester tester,
           .overrideWith((_) async => ReferralProgress(activated: activated)),
       referralGrantsProvider.overrideWith((_) async => picked.toSet()),
       welcomeGiftProvider.overrideWith((_) async => gift),
+      welcomeGiftKeptProvider.overrideWith((_) async => false),
+      firstEntryDateProvider.overrideWithValue(null),
     ],
     child: MaterialApp(
       builder: (_, Widget? c) => AppNotificationHost(child: c!),
