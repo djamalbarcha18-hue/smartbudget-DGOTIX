@@ -2545,5 +2545,9 @@
   "goalDoneTitle": "लक्ष्य पूरा!",
   "goalDoneBody": "“{name}”: आपने {amount} बचाए। शाबाश!",
   "goalDetails": "विवरण",
-  "goalCelebrate": "जश्न"
+  "goalCelebrate": "जश्न",
+  "askAiProOnly": "DGOTIX AI एक Pro सुविधा है। इसे इस्तेमाल करने के लिए Pro लें।",
+  "aiTrialOfferBody": "DGOTIX AI, Pro का हिस्सा है। दो हफ़्ते मुफ़्त Pro आज़माएँ और इसकी सभी सुविधाओं का लाभ उठाएँ।",
+  "featLuxuryHome": "प्रीमियम होम कार्ड",
+  "featPerformanceFull": "पूरा प्रदर्शन: सभी अवधियाँ, तुलनाएँ और नोट्स"
 }

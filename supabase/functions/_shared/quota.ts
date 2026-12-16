@@ -18,9 +18,26 @@ export interface Allowance {
   readonly offset?: number;
 }
 
+/**
+ * FREE's one-time AI answers: 0 unless the secret FREE_AI_ANSWERS says. The
+ * assistant is a PRO feature, tried only during the 14-day trial (5 answers;
+ * owner's decision 2026-12-16). The secret turns a one-time free allowance
+ * back on without a deploy.
+ */
+function freeAiAnswers(): number {
+  try {
+    const raw = (Deno.env.get("FREE_AI_ANSWERS") ?? "").trim();
+    const n = Number(raw);
+    return raw && Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
+  } catch {
+    // No env access (unit tests): the default.
+    return 0;
+  }
+}
+
 /** DGOTIX AI answers per period (docs/PRICING.md §2). */
 export const AI_QUOTA: Record<Plan, Allowance> = {
-  free: { limit: 2, window: "lifetime" },
+  free: { limit: freeAiAnswers(), window: "lifetime" },
   // 80 a month (owner's AI policy, docs/AI_ARCHITECTURE.md): unused requests
   // are not carried over.
   pro: { limit: 80, window: "monthly" },

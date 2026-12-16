@@ -2545,5 +2545,9 @@
   "goalDoneTitle": "目标达成！",
   "goalDoneBody": "“{name}”：你存下了 {amount}。真棒！",
   "goalDetails": "详情",
-  "goalCelebrate": "庆祝"
+  "goalCelebrate": "庆祝",
+  "askAiProOnly": "DGOTIX AI 是 Pro 功能。升级到 Pro 即可使用。",
+  "aiTrialOfferBody": "DGOTIX AI 属于 Pro。免费试用 Pro 两周，畅享全部功能。",
+  "featLuxuryHome": "高级首页卡片",
+  "featPerformanceFull": "完整表现：所有时段、对比和提示"
 }

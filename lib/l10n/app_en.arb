@@ -2968,5 +2968,9 @@
   "goalDoneBody": "“{name}”: you saved {amount}. Well done!",
   "goalDetails": "Details",
   "goalCelebrate": "Celebrate",
-  "@goalDoneBody": { "placeholders": { "name": { "type": "String" }, "amount": { "type": "String" } } }
+  "@goalDoneBody": { "placeholders": { "name": { "type": "String" }, "amount": { "type": "String" } } },
+  "askAiProOnly": "DGOTIX AI is a Pro feature. Upgrade to Pro to use it.",
+  "aiTrialOfferBody": "DGOTIX AI is part of Pro. Upgrade to Pro free for two weeks and enjoy all its features.",
+  "featLuxuryHome": "Premium home card",
+  "featPerformanceFull": "Full performance: every period, comparisons and notes"
 }

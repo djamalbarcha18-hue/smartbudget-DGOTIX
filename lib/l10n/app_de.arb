@@ -2545,5 +2545,9 @@
   "goalDoneTitle": "Ziel erreicht!",
   "goalDoneBody": "„{name}“: Du hast {amount} gespart. Super!",
   "goalDetails": "Details",
-  "goalCelebrate": "Feiern"
+  "goalCelebrate": "Feiern",
+  "askAiProOnly": "DGOTIX AI ist eine Pro-Funktion. Wechsle zu Pro, um sie zu nutzen.",
+  "aiTrialOfferBody": "DGOTIX AI gehört zu Pro. Teste Pro zwei Wochen kostenlos und nutze alle Funktionen.",
+  "featLuxuryHome": "Premium-Startkarte",
+  "featPerformanceFull": "Volle Auswertung: alle Zeiträume, Vergleiche und Hinweise"
 }

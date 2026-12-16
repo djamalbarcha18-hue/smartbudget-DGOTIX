@@ -2545,5 +2545,9 @@
   "goalDoneTitle": "به هدفت رسیدی!",
   "goalDoneBody": "«{name}»: {amount} پس‌انداز کردی. آفرین!",
   "goalDetails": "جزئیات",
-  "goalCelebrate": "جشن"
+  "goalCelebrate": "جشن",
+  "askAiProOnly": "DGOTIX AI یکی از امکانات Pro است. برای استفاده از آن به Pro ارتقا دهید.",
+  "aiTrialOfferBody": "DGOTIX AI بخشی از Pro است. دو هفته Pro را رایگان امتحان کنید و از همه امکاناتش بهره ببرید.",
+  "featLuxuryHome": "کارت خانه ویژه",
+  "featPerformanceFull": "عملکرد کامل: همه دوره‌ها، مقایسه‌ها و یادداشت‌ها"
 }

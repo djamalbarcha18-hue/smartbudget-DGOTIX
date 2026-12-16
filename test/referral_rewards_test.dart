@@ -91,7 +91,7 @@ void main() {
           _gate(Feature.dgotixAi, used: 1, rewards: _all);
       expect(earned.limit, plain.limit);
       expect(earned.remaining, plain.remaining);
-      // The free lifetime allowance is two: the third is refused either way.
+      // FREE has no answers (the trial has its own): refused either way.
       expect(_gate(Feature.dgotixAi, used: 2, rewards: _all).allowed, isFalse);
     });
   });

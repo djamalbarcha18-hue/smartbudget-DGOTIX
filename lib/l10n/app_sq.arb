@@ -2545,5 +2545,9 @@
   "goalDoneTitle": "Synimi u arrit!",
   "goalDoneBody": "“{name}”: kurseve {amount}. Të lumtë!",
   "goalDetails": "Detajet",
-  "goalCelebrate": "Festo"
+  "goalCelebrate": "Festo",
+  "askAiProOnly": "DGOTIX AI është veçori e Pro. Kalo në Pro për ta përdorur.",
+  "aiTrialOfferBody": "DGOTIX AI është pjesë e Pro. Provo Pro falas për dy javë dhe shijo të gjitha veçoritë e tij.",
+  "featLuxuryHome": "Karta premium e faqes kryesore",
+  "featPerformanceFull": "Ecuria e plotë: të gjitha periudhat, krahasimet dhe shënimet"
 }

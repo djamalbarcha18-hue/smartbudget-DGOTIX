@@ -2545,5 +2545,9 @@
   "goalDoneTitle": "Цель достигнута!",
   "goalDoneBody": "«{name}»: вы накопили {amount}. Отлично!",
   "goalDetails": "Подробнее",
-  "goalCelebrate": "Отпраздновать"
+  "goalCelebrate": "Отпраздновать",
+  "askAiProOnly": "DGOTIX AI — функция Pro. Перейдите на Pro, чтобы пользоваться им.",
+  "aiTrialOfferBody": "DGOTIX AI входит в Pro. Попробуйте Pro бесплатно две недели и пользуйтесь всеми возможностями.",
+  "featLuxuryHome": "Премиум-карточка главной",
+  "featPerformanceFull": "Полная динамика: все периоды, сравнения и заметки"
 }

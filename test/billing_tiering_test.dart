@@ -37,8 +37,8 @@ void main() {
   });
 
   group('FeatureCatalog quotas (locked)', () {
-    test('DGOTIX AI: 2 lifetime / 80 a month', () {
-      expect(FeatureCatalog.quotaFor(Feature.dgotixAi, Plan.free)!.limit, 2);
+    test('DGOTIX AI: none on FREE (the trial has its own 5) / 80 a month', () {
+      expect(FeatureCatalog.quotaFor(Feature.dgotixAi, Plan.free)!.limit, 0);
       expect(FeatureCatalog.quotaFor(Feature.dgotixAi, Plan.free)!.window,
           QuotaWindow.lifetime);
       expect(FeatureCatalog.quotaFor(Feature.dgotixAi, Plan.pro)!.limit, 80);
@@ -179,6 +179,8 @@ void main() {
         Feature.tripPhotoCard,
         Feature.proThemes,
         Feature.categoryIcons,
+        Feature.luxuryHome,
+        Feature.performanceFull,
       ]) {
         final GateDecision d = FeatureGate.evaluate(f, plan: Plan.free);
         expect(d.allowed, isFalse, reason: '$f');

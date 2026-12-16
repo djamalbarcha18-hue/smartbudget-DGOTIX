@@ -2545,5 +2545,9 @@
   "goalDoneTitle": "목표 달성!",
   "goalDoneBody": "“{name}”: {amount}을 모았어요. 잘했어요!",
   "goalDetails": "자세히",
-  "goalCelebrate": "축하"
+  "goalCelebrate": "축하",
+  "askAiProOnly": "DGOTIX AI는 Pro 기능입니다. 사용하려면 Pro로 업그레이드하세요.",
+  "aiTrialOfferBody": "DGOTIX AI는 Pro에 포함됩니다. 2주 동안 무료로 Pro를 체험하고 모든 기능을 누리세요.",
+  "featLuxuryHome": "프리미엄 홈 카드",
+  "featPerformanceFull": "전체 성과: 모든 기간, 비교 및 메모"
 }

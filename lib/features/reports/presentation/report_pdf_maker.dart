@@ -26,6 +26,7 @@ abstract final class ReportPdfMaker {
     required AppLocalizations l,
     required AppLang lang,
     String? insight,
+    bool compare = true,
   }) async {
     final ReportPdfData data = ReportDocument.build(
       figures: figures,
@@ -34,6 +35,7 @@ abstract final class ReportPdfMaker {
       now: AppClock.now(),
       logoSvg: _logo ??= await ReportDocument.logo(),
       insight: insight,
+      compare: compare,
     );
     // Which faces this language and currency need, from the bundle (an
     // export works with no network).

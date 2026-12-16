@@ -2545,5 +2545,9 @@
   "goalDoneTitle": "Cilj ostvaren!",
   "goalDoneBody": "„{name}”: uštedio si {amount}. Bravo!",
   "goalDetails": "Detalji",
-  "goalCelebrate": "Proslavi"
+  "goalCelebrate": "Proslavi",
+  "askAiProOnly": "DGOTIX AI je Pro funkcija. Pređi na Pro da ga koristiš.",
+  "aiTrialOfferBody": "DGOTIX AI je dio Pro paketa. Isprobaj Pro besplatno dvije sedmice i koristi sve njegove funkcije.",
+  "featLuxuryHome": "Premium početna kartica",
+  "featPerformanceFull": "Puni učinak: svi periodi, poređenja i bilješke"
 }

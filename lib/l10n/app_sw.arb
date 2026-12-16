@@ -2545,5 +2545,9 @@
   "goalDoneTitle": "Lengo limefikiwa!",
   "goalDoneBody": "“{name}”: umeweka akiba ya {amount}. Hongera!",
   "goalDetails": "Maelezo",
-  "goalCelebrate": "Sherehekea"
+  "goalCelebrate": "Sherehekea",
+  "askAiProOnly": "DGOTIX AI ni kipengele cha Pro. Pandisha hadi Pro ili ukitumie.",
+  "aiTrialOfferBody": "DGOTIX AI ni sehemu ya Pro. Jaribu Pro bure kwa wiki mbili na ufurahie vipengele vyake vyote.",
+  "featLuxuryHome": "Kadi ya mwanzo ya kifahari",
+  "featPerformanceFull": "Utendaji kamili: vipindi vyote, ulinganisho na maelezo"
 }

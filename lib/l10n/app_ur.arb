@@ -2545,5 +2545,9 @@
   "goalDoneTitle": "ہدف پورا!",
   "goalDoneBody": "«{name}»: آپ نے {amount} بچائے۔ شاباش!",
   "goalDetails": "تفصیل",
-  "goalCelebrate": "جشن"
+  "goalCelebrate": "جشن",
+  "askAiProOnly": "DGOTIX AI ایک Pro فیچر ہے۔ اسے استعمال کرنے کے لیے Pro لیں۔",
+  "aiTrialOfferBody": "DGOTIX AI، Pro کا حصہ ہے۔ دو ہفتوں کے لیے مفت Pro آزمائیں اور اس کی تمام خصوصیات سے فائدہ اٹھائیں۔",
+  "featLuxuryHome": "پریمیم ہوم کارڈ",
+  "featPerformanceFull": "مکمل کارکردگی: تمام مدتیں، موازنے اور نوٹس"
 }

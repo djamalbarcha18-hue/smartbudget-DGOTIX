@@ -2545,5 +2545,9 @@
   "goalDoneTitle": "Meta alcançada!",
   "goalDoneBody": "«{name}»: poupou {amount}. Parabéns!",
   "goalDetails": "Detalhes",
-  "goalCelebrate": "Celebrar"
+  "goalCelebrate": "Celebrar",
+  "askAiProOnly": "O DGOTIX AI é um recurso Pro. Mude para o Pro para usá-lo.",
+  "aiTrialOfferBody": "O DGOTIX AI faz parte do Pro. Mude para o Pro grátis por duas semanas e aproveite todos os recursos.",
+  "featLuxuryHome": "Cartão inicial premium",
+  "featPerformanceFull": "Desempenho completo: todos os períodos, comparações e notas"
 }

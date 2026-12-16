@@ -2545,5 +2545,9 @@
   "goalDoneTitle": "目標達成！",
   "goalDoneBody": "「{name}」：{amount}を貯めました。おめでとう！",
   "goalDetails": "詳細",
-  "goalCelebrate": "お祝い"
+  "goalCelebrate": "お祝い",
+  "askAiProOnly": "DGOTIX AI は Pro の機能です。使うには Pro にアップグレードしてください。",
+  "aiTrialOfferBody": "DGOTIX AI は Pro に含まれます。2週間無料で Pro を試して、すべての機能をお使いください。",
+  "featLuxuryHome": "プレミアムホームカード",
+  "featPerformanceFull": "完全な推移：すべての期間、比較、メモ"
 }

@@ -32,6 +32,8 @@ abstract final class ReportDocument {
   /// [now] is passed in rather than read from the clock so a test can fix
   /// the date on the page. [insight] is the written analysis when the reader
   /// asked for one and it came back; null leaves that block out entirely.
+  /// [compare] false (FREE, [Feature.performanceFull]) leaves out the
+  /// comparison with the period before and a month's two-month chart.
   static ReportPdfData build({
     required ReportFigures figures,
     required AppLocalizations l,
@@ -39,6 +41,7 @@ abstract final class ReportDocument {
     required DateTime now,
     String? logoSvg,
     String? insight,
+    bool compare = true,
   }) {
     final FinanceSummary s = figures.summary;
     String money(Money m) => MoneyFormatter.format(m);
@@ -78,7 +81,7 @@ abstract final class ReportDocument {
               (figures.excludedCurrencies.toList()..sort()).join(' · '),
             )
           : null,
-      comparisonTitle: l.reportVsPrevious,
+      comparisonTitle: compare ? l.reportVsPrevious : null,
       comparison: _comparison(figures, l, money),
       comparisonHeaders: figures.hasComparison
           ? <String>[
@@ -101,7 +104,7 @@ abstract final class ReportDocument {
           debts: !monthly, health: assessed),
       trendTitle: l.sectionIncomeExpenseTrend,
       trend: monthly
-          ? _monthPair(figures, lang)
+          ? (compare ? _monthPair(figures, lang) : const <ReportTrendPoint>[])
           : <ReportTrendPoint>[
               for (final MonthPoint m in months)
                 ReportTrendPoint(

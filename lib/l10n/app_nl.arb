@@ -2545,5 +2545,9 @@
   "goalDoneTitle": "Doel bereikt!",
   "goalDoneBody": "‘{name}’: je hebt {amount} gespaard. Goed gedaan!",
   "goalDetails": "Details",
-  "goalCelebrate": "Vieren"
+  "goalCelebrate": "Vieren",
+  "askAiProOnly": "DGOTIX AI is een Pro-functie. Stap over op Pro om het te gebruiken.",
+  "aiTrialOfferBody": "DGOTIX AI hoort bij Pro. Probeer Pro twee weken gratis en gebruik alle functies.",
+  "featLuxuryHome": "Premium startkaart",
+  "featPerformanceFull": "Volledige prestaties: alle periodes, vergelijkingen en notities"
 }

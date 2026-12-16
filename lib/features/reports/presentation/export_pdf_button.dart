@@ -142,7 +142,13 @@ class _ExportPdfButtonState extends ConsumerState<ExportPdfButton> {
       progress(withInsight ? 0.55 : 0.35);
 
       final Uint8List bytes = await ReportPdfMaker.bytes(
-          figures: f, l: l, lang: lang, insight: insight);
+          figures: f,
+          l: l,
+          lang: lang,
+          insight: insight,
+          // The comparison with the period before is PRO.
+          compare:
+              ref.read(featureGateProvider(Feature.performanceFull)).allowed);
       progress(1);
       // Handed back to the pill, which runs it only after its "PDF ready"
       // state has been seen: the report opens inside the app, with

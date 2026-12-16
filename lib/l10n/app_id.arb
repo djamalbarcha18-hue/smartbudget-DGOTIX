@@ -2545,5 +2545,9 @@
   "goalDoneTitle": "Tujuan tercapai!",
   "goalDoneBody": "“{name}”: kamu menabung {amount}. Hebat!",
   "goalDetails": "Detail",
-  "goalCelebrate": "Rayakan"
+  "goalCelebrate": "Rayakan",
+  "askAiProOnly": "DGOTIX AI adalah fitur Pro. Tingkatkan ke Pro untuk menggunakannya.",
+  "aiTrialOfferBody": "DGOTIX AI termasuk dalam Pro. Coba Pro gratis selama dua minggu dan nikmati semua fiturnya.",
+  "featLuxuryHome": "Kartu beranda premium",
+  "featPerformanceFull": "Performa lengkap: semua periode, perbandingan, dan catatan"
 }

@@ -112,6 +112,16 @@ enum Feature {
   /// Around the metals: price alerts, the value history and recording a
   /// sale. PRO only (a reward does not open it).
   metalsAdvanced,
+
+  /// The premium home card (the dark bank-card-style one, with its pace line
+  /// and its choices). FREE gets a plain card with the same figures.
+  luxuryHome,
+
+  /// Performance beyond one month at a time: the other periods (a week,
+  /// 30 days, 3/6/12 months, custom dates), the comparison with the period
+  /// before (on the Performance tab and in the PDF report) and the notes.
+  /// FREE follows one month at a time, any month.
+  performanceFull,
 }
 
 /// How a metered quota resets.
@@ -168,7 +178,9 @@ abstract final class FeatureCatalog {
       feature: Feature.dgotixAi,
       minTier: Plan.free,
       quotas: <Plan, Quota>{
-        Plan.free: Quota(2, QuotaWindow.lifetime),
+        // PRO only (and the 14-day trial's 5, counted on the server): no
+        // FREE answers (owner's decision 2026-12-16; was 2 one-time).
+        Plan.free: Quota(0, QuotaWindow.lifetime),
         Plan.pro: Quota(80, QuotaWindow.monthly),
       },
     ),
@@ -306,6 +318,14 @@ abstract final class FeatureCatalog {
     ),
     Feature.smartAlerts: FeatureRule(
       feature: Feature.smartAlerts,
+      minTier: Plan.pro,
+    ),
+    Feature.luxuryHome: FeatureRule(
+      feature: Feature.luxuryHome,
+      minTier: Plan.pro,
+    ),
+    Feature.performanceFull: FeatureRule(
+      feature: Feature.performanceFull,
       minTier: Plan.pro,
     ),
   };

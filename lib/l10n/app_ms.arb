@@ -2545,5 +2545,9 @@
   "goalDoneTitle": "Matlamat tercapai!",
   "goalDoneBody": "“{name}”: anda menyimpan {amount}. Syabas!",
   "goalDetails": "Butiran",
-  "goalCelebrate": "Raikan"
+  "goalCelebrate": "Raikan",
+  "askAiProOnly": "DGOTIX AI ialah ciri Pro. Naik taraf ke Pro untuk menggunakannya.",
+  "aiTrialOfferBody": "DGOTIX AI ialah sebahagian daripada Pro. Cuba Pro percuma selama dua minggu dan nikmati semua cirinya.",
+  "featLuxuryHome": "Kad laman utama premium",
+  "featPerformanceFull": "Prestasi penuh: semua tempoh, perbandingan dan nota"
 }

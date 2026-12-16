@@ -572,7 +572,8 @@ class _PlanCard extends StatelessWidget {
           l.planFeatFreeLimits(
               _limit(Feature.wallets), _limit(Feature.categoryBudgets)),
           l.planFeatZakatFree,
-          l.planFeatAiLifetime(_limit(Feature.dgotixAi)),
+          if (_limit(Feature.dgotixAi) > 0)
+            l.planFeatAiLifetime(_limit(Feature.dgotixAi)),
           if (_limit(Feature.cloudOcr) > 0)
             l.planFeatOcrMonthly(_limit(Feature.cloudOcr)),
           l.planFeatOnDeviceOcr,
@@ -590,6 +591,8 @@ class _PlanCard extends StatelessWidget {
           l.planFeatAdvancedReports,
           l.planFeatPdf,
           l.planFeatTrends,
+          l.featPerformanceFull,
+          l.featLuxuryHome,
           l.planFeatSmartAlerts,
           l.planFeatUnlimited,
           l.planFeatHealthDetails,
