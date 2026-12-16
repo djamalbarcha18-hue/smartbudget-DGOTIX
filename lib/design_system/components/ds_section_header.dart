@@ -9,11 +9,15 @@ class DsSectionHeader extends StatelessWidget {
     required this.title,
     this.icon,
     this.trailing,
+    this.maxLines,
   });
 
   final String title;
   final IconData? icon;
   final Widget? trailing;
+
+  /// Lines the title may take before it is cut (one when null).
+  final int? maxLines;
 
   @override
   Widget build(BuildContext context) {
@@ -41,6 +45,7 @@ class DsSectionHeader extends StatelessWidget {
                 .textTheme
                 .titleMedium
                 ?.copyWith(fontWeight: FontWeight.w700),
+            maxLines: maxLines,
             overflow: TextOverflow.ellipsis,
           ),
         ),

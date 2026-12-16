@@ -54,6 +54,7 @@ class InviteRewardsCard extends ConsumerWidget {
         children: <Widget>[
           DsSectionHeader(
             title: l.inviteHeadline,
+            maxLines: 2,
             icon: Icons.card_giftcard_rounded,
           ),
           const SizedBox(height: DsSpacing.sm),
