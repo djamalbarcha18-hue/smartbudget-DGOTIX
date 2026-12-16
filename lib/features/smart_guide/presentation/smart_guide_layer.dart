@@ -887,11 +887,20 @@ class _EntryDemoState extends ConsumerState<_EntryDemo>
       animation: _a,
       builder: (BuildContext context, Widget? _) {
         final double v = _a.value;
-        final int shown = (said.length * _span(v, 0.06, 0.42)).round();
-        final double read = _span(v, 0.46, 0.56);
-        final double press = _span(v, 0.66, 0.74);
-        final double happy = _span(v, 0.8, 0.88);
-        final bool caret = v < 0.46 && (v * 12).floor().isEven;
+        final int shown = (said.length * _span(v, 0.06, 0.40)).round();
+        final double read = _span(v, 0.44, 0.54);
+        final double press = _span(v, 0.62, 0.72);
+        final double happy = _span(v, 0.78, 0.88);
+        final bool caret = v < 0.44 && (v * 12).floor().isEven;
+        Widget reveal(double f, Widget child) => ClipRect(
+              child: Align(
+                alignment: AlignmentDirectional.topStart,
+                heightFactor: f,
+                child: Opacity(opacity: f, child: child),
+              ),
+            );
+        // Laid out as the real sheet: the two buttons for the full form on
+        // top, then the field, what the app read, and Save.
         return Container(
           key: const ValueKey<String>('smart-guide-demo'),
           padding: const EdgeInsets.all(DsSpacing.md),
@@ -904,10 +913,38 @@ class _EntryDemoState extends ConsumerState<_EntryDemo>
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              Text(l.quickTitle,
-                  style: t.labelMedium?.copyWith(
-                      color: c.textMuted, fontWeight: FontWeight.w700)),
-              const SizedBox(height: DsSpacing.xs),
+              Row(
+                children: <Widget>[
+                  Icon(Icons.bolt_rounded, size: 18, color: c.brand),
+                  const SizedBox(width: 4),
+                  Text(l.quickTitle,
+                      style: t.labelLarge?.copyWith(
+                          color: c.textPrimary, fontWeight: FontWeight.w700)),
+                ],
+              ),
+              const SizedBox(height: DsSpacing.sm),
+              Row(
+                children: <Widget>[
+                  Expanded(
+                    child: _DemoButton(
+                      label: l.addExpense,
+                      icon: Icons.north_east_rounded,
+                      color: c.expense,
+                      fill: 0,
+                    ),
+                  ),
+                  const SizedBox(width: DsSpacing.sm),
+                  Expanded(
+                    child: _DemoButton(
+                      label: l.addIncome,
+                      icon: Icons.south_west_rounded,
+                      color: c.income,
+                      fill: 0,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: DsSpacing.sm),
               // The field, typed into.
               Container(
                 padding: const EdgeInsets.symmetric(
@@ -916,36 +953,57 @@ class _EntryDemoState extends ConsumerState<_EntryDemo>
                   color: c.bgElevated,
                   borderRadius: DsRadius.brMd,
                   border: Border.all(
-                      color: v < 0.46 ? c.brand : c.border, width: 1.4),
+                      color: v < 0.44 ? c.brand : c.border, width: 1.4),
                 ),
-                child: Text(
-                  '${said.substring(0, shown)}${caret ? '|' : ''}',
-                  style: t.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
+                child: Row(
+                  children: <Widget>[
+                    Icon(Icons.edit_note_rounded,
+                        size: 20, color: c.textMuted),
+                    const SizedBox(width: DsSpacing.sm),
+                    Expanded(
+                      child: Text(
+                        '${said.substring(0, shown)}${caret ? '|' : ''}',
+                        style: t.bodyLarge
+                            ?.copyWith(fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              // What the app read from it.
-              ClipRect(
-                child: Align(
-                alignment: AlignmentDirectional.topStart,
-                heightFactor: read,
-                child: Opacity(
-                  opacity: read,
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: DsSpacing.sm),
+              // What the app read from it, as the real sheet shows it.
+              reveal(
+                read,
+                Padding(
+                  padding: const EdgeInsets.only(top: DsSpacing.sm),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: DsSpacing.md, vertical: DsSpacing.sm),
+                    decoration: BoxDecoration(
+                      color: c.bgElevated,
+                      borderRadius: DsRadius.brMd,
+                      border: Border.all(color: c.border),
+                    ),
                     child: Row(
                       children: <Widget>[
-                        Icon(Icons.local_cafe_outlined,
-                            size: 20, color: c.expense),
-                        const SizedBox(width: DsSpacing.xs),
+                        Icon(Icons.north_east_rounded,
+                            size: 18, color: c.expense),
+                        const SizedBox(width: DsSpacing.sm),
                         Expanded(
-                          child: Text('$what · ${l.stkEnvFood} · ${l.quickToday}',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: t.bodySmall
-                                  ?.copyWith(color: c.textMuted)),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              Text(l.stkEnvFood, style: t.titleSmall),
+                              Text('$what · ${l.quickToday}',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: t.bodySmall
+                                      ?.copyWith(color: c.textMuted)),
+                            ],
+                          ),
                         ),
                         Text(amount,
-                            style: t.bodyMedium?.copyWith(
+                            style: t.titleSmall?.copyWith(
                                 color: c.expense,
                                 fontWeight: FontWeight.w700)),
                       ],
@@ -953,54 +1011,54 @@ class _EntryDemoState extends ConsumerState<_EntryDemo>
                   ),
                 ),
               ),
-              ),
-              const SizedBox(height: DsSpacing.sm),
-              Row(
-                children: <Widget>[
-                  Expanded(
-                    child: _DemoButton(
-                      label: l.addExpense,
-                      icon: Icons.south_east_rounded,
-                      color: c.expense,
-                      fill: press,
-                    ),
-                  ),
-                  const SizedBox(width: DsSpacing.sm),
-                  Expanded(
-                    child: _DemoButton(
-                      label: l.addIncome,
-                      icon: Icons.north_east_rounded,
-                      color: c.income,
-                      fill: 0,
-                    ),
-                  ),
-                ],
-              ),
-              // Jo, pleased: that is all it takes.
-              ClipRect(
-                child: Align(
-                alignment: AlignmentDirectional.topStart,
-                heightFactor: happy,
-                child: Opacity(
-                  opacity: happy,
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: DsSpacing.sm),
-                    child: Row(
-                      children: <Widget>[
-                        Icon(Icons.check_circle_rounded,
-                            size: 18, color: c.income),
-                        const SizedBox(width: DsSpacing.xs),
-                        Expanded(
-                          child: Text(l.sgDemoDone,
+              // Save, pressed.
+              reveal(
+                read,
+                Padding(
+                  padding: const EdgeInsets.only(top: DsSpacing.sm),
+                  child: Transform.scale(
+                    scale: 1 - 0.05 * math.sin(press * math.pi),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: DsSpacing.sm + 2),
+                      decoration: BoxDecoration(
+                        color: Color.lerp(c.brand, Colors.black, 0.18 * math.sin(press * math.pi)),
+                        borderRadius: DsRadius.brMd,
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: <Widget>[
+                          Icon(Icons.check_rounded, size: 18, color: c.onBrand),
+                          const SizedBox(width: 4),
+                          Text(l.save,
                               style: t.labelLarge?.copyWith(
-                                  color: c.income,
+                                  color: c.onBrand,
                                   fontWeight: FontWeight.w700)),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
               ),
+              // Jo, pleased: that is all it takes.
+              reveal(
+                happy,
+                Padding(
+                  padding: const EdgeInsets.only(top: DsSpacing.sm),
+                  child: Row(
+                    children: <Widget>[
+                      Icon(Icons.check_circle_rounded,
+                          size: 18, color: c.income),
+                      const SizedBox(width: DsSpacing.xs),
+                      Expanded(
+                        child: Text(l.sgDemoDone,
+                            style: t.labelLarge?.copyWith(
+                                color: c.income,
+                                fontWeight: FontWeight.w700)),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ],
           ),
