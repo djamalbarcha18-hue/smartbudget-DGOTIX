@@ -401,6 +401,7 @@ class _JarStudioPageState extends ConsumerState<JarStudioPage> {
                       variant: DsButtonVariant.secondary,
                       expand: true,
                       onPressed: () => showModalBottomSheet<void>(
+                        useRootNavigator: true,
                         context: ctx,
                         showDragHandle: true,
                         builder: (BuildContext _) => _ShareSheet(

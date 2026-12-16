@@ -71,6 +71,7 @@ class _ReceiptScanButtonState extends ConsumerState<ReceiptScanButton> {
     final AppLocalizations l = AppLocalizations.of(context);
     final DsColors c = context.dsColors;
     return showModalBottomSheet<ImageSource>(
+      useRootNavigator: true,
       context: context,
       backgroundColor: c.bgElevated,
       shape: const RoundedRectangleBorder(

@@ -190,22 +190,71 @@ class _LogoMenuButtonState extends State<_LogoMenuButton>
 }
 
 class AppTopBar extends StatelessWidget {
-  const AppTopBar({super.key, this.onOpenMenu});
+  const AppTopBar({super.key, this.onOpenMenu, this.compact = false});
 
   /// On small screens, opens the navigation drawer.
   final VoidCallback? onOpenMenu;
+
+  /// Phones only: while the page scrolls down the bar slims to a quieter,
+  /// smaller version of itself (same items, same order), and grows back as
+  /// soon as the page scrolls up. Never hidden: the bar stays at hand.
+  final bool compact;
+
+  /// Full and slim heights of the phone bar, and how small its items get.
+  static const double _fullHeight = 60;
+  static const double _slimHeight = 48;
+  static const double _slimScale = 0.84;
 
   @override
   Widget build(BuildContext context) {
     final DsColors c = context.dsColors;
     final bool isMobile = context.isMobile;
 
+    if (isMobile) {
+      final bool slim = compact;
+      final Duration d =
+          DsMotion.reduced(context) ? Duration.zero : DsMotion.panel;
+      return GlassPanel(
+        borderRadius: DsRadius.brLg,
+        padding: const EdgeInsets.symmetric(horizontal: DsSpacing.xs),
+        child: TweenAnimationBuilder<double>(
+          tween: Tween<double>(end: slim ? 1 : 0),
+          duration: d,
+          curve: DsMotion.ease,
+          // The row is laid out at full size and drawn smaller, so every
+          // item keeps its place and the gaps stay equal while it slims.
+          child: _mobile(context, c),
+          builder: (BuildContext context, double t, Widget? row) {
+            final double h =
+                _fullHeight + (_slimHeight - _fullHeight) * t;
+            final double s = 1 + (_slimScale - 1) * t;
+            return SizedBox(
+              height: h,
+              child: LayoutBuilder(
+                builder: (BuildContext context, BoxConstraints box) {
+                  return ClipRect(
+                    child: OverflowBox(
+                      minWidth: box.maxWidth / s,
+                      maxWidth: box.maxWidth / s,
+                      minHeight: h / s,
+                      maxHeight: h / s,
+                      child: Transform.scale(scale: s, child: row),
+                    ),
+                  );
+                },
+              ),
+            );
+          },
+        ),
+      );
+    }
+
     return GlassPanel(
       borderRadius: DsRadius.brLg,
       padding: EdgeInsets.symmetric(
           horizontal: isMobile ? DsSpacing.xs : DsSpacing.md),
       child: SizedBox(
-      height: 60,
+      height: _fullHeight,
       child: isMobile ? _mobile(context, c) : Row(
         children: <Widget>[
           Expanded(
@@ -621,6 +670,7 @@ class _PeriodChipState extends ConsumerState<_PeriodChip> {
   Future<void> _pick() async {
     setState(() => _open = true);
     await showModalBottomSheet<void>(
+      useRootNavigator: true,
       context: context,
       backgroundColor: context.dsColors.bgElevated,
       shape: const RoundedRectangleBorder(

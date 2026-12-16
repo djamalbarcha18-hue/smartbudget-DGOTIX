@@ -39,6 +39,7 @@ class ShareAppSheet extends ConsumerStatefulWidget {
   static Future<void> show(BuildContext context,
       {ShareTab tab = ShareTab.invite}) {
     return showModalBottomSheet<void>(
+      useRootNavigator: true,
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,

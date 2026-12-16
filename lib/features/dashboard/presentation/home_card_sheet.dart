@@ -20,6 +20,7 @@ class HomeCardSheet extends ConsumerStatefulWidget {
   static Future<void> show(
           BuildContext context, DashboardScope scope, FinanceSummary summary) =>
       showModalBottomSheet<void>(
+        useRootNavigator: true,
         context: context,
         isScrollControlled: true,
         showDragHandle: true,

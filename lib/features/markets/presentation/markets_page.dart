@@ -643,6 +643,7 @@ class _CryptoSection extends ConsumerWidget {
                 tooltip: l.cryptoWatchEdit,
                 visualDensity: VisualDensity.compact,
                 onPressed: () => showModalBottomSheet<void>(
+                  useRootNavigator: true,
                   context: context,
                   backgroundColor: Colors.transparent,
                   isScrollControlled: true,

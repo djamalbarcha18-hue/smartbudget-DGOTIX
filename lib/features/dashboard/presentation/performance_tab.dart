@@ -1415,6 +1415,7 @@ class _SpendingCalendar extends ConsumerWidget {
           .where((Transaction x) => x.date.day == d)
           .toList(growable: false);
       showModalBottomSheet<void>(
+        useRootNavigator: true,
         context: context,
         showDragHandle: true,
         builder: (BuildContext ctx) => SafeArea(

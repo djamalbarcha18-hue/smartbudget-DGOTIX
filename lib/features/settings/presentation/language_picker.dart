@@ -23,6 +23,7 @@ abstract final class LanguagePicker {
   static Future<void> show(BuildContext context) async {
     final AppLang? picked = context.isMobile
         ? await showModalBottomSheet<AppLang>(
+            useRootNavigator: true,
             context: context,
             isScrollControlled: true,
             useSafeArea: true,

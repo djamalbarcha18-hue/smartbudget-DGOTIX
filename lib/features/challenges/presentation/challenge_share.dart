@@ -243,6 +243,7 @@ class ChallengeShareSheet extends ConsumerStatefulWidget {
     ChallengeProgress progress,
   ) {
     return showModalBottomSheet<void>(
+      useRootNavigator: true,
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,

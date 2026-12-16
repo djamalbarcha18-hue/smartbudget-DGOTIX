@@ -46,6 +46,7 @@ class TripEditorSheet extends ConsumerStatefulWidget {
   static Future<void> show(BuildContext context,
       {Trip? existing, bool editSplit = false}) {
     return showModalBottomSheet<void>(
+      useRootNavigator: true,
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,

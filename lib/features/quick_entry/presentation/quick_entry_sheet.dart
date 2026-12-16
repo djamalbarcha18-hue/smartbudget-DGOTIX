@@ -43,6 +43,7 @@ class QuickEntrySheet extends ConsumerStatefulWidget {
     return PrivacyController.whileEntering(
       context,
       () => showModalBottomSheet<void>(
+        useRootNavigator: true,
         context: context,
         isScrollControlled: true,
         backgroundColor: Colors.transparent,

@@ -30,6 +30,7 @@ class MetalSaleSheet extends ConsumerStatefulWidget {
 
   static Future<void> show(BuildContext context, MetalHolding h) =>
       showModalBottomSheet<void>(
+        useRootNavigator: true,
         context: context,
         isScrollControlled: true,
         backgroundColor: Colors.transparent,

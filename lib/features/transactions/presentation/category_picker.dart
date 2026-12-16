@@ -119,6 +119,7 @@ class CategoryPickerSheet extends ConsumerStatefulWidget {
   static Future<String?> show(BuildContext context,
           {required TransactionType type, String? selected}) =>
       showModalBottomSheet<String>(
+        useRootNavigator: true,
         context: context,
         isScrollControlled: true,
         showDragHandle: true,
@@ -384,6 +385,7 @@ class _CategoryHubState extends ConsumerState<CategoryHub> {
     }
     final TransactionType type = _type;
     final String? action = await showModalBottomSheet<String>(
+      useRootNavigator: true,
       context: context,
       showDragHandle: true,
       builder: (BuildContext ctx) => SafeArea(

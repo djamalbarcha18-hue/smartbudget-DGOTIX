@@ -759,6 +759,7 @@ class _UpgradeCtaState extends ConsumerState<_UpgradeCta> {
     final DsColors c = context.dsColors;
     final int? save = _yearlySavePercentFor(widget.plan);
     return showModalBottomSheet<BillingPeriod>(
+      useRootNavigator: true,
       context: context,
       backgroundColor: c.bgElevated,
       shape: const RoundedRectangleBorder(
