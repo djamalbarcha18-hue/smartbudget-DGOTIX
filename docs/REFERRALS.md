@@ -57,6 +57,7 @@ is what caps the damage.
 | Wallets | 2 | 4 — nothing |
 | Recurring rules | 4 | 8 — nothing |
 | Darets · seasons | 1 each | 3 each — nothing |
+| Subscriptions (renewal reminders) | 1 | 2 — nothing |
 
 When someone reaches a counted free limit (recurring items, goals, debts,
 wallets, budgets, darets, seasons) the upgrade sheet also offers "Invite 3

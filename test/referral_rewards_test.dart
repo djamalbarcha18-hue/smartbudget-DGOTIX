@@ -47,6 +47,7 @@ void main() {
         Feature.recurringRules: 8,
         Feature.darets: 3,
         Feature.seasons: 3,
+        Feature.subscriptions: 2,
       };
       expected.forEach((Feature f, int limit) {
         expect(_gate(f, used: limit - 1, rewards: _all).allowed, isTrue,
