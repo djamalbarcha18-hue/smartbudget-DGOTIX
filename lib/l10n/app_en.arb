@@ -2976,5 +2976,6 @@
   "inviteGiftKeepHint": "Invite one friend who starts using SmartBudget and the smart salary split is yours for good.",
   "inviteGiftKept": "The smart salary split is yours for good: thank you for inviting a friend!",
   "authSignOutAll": "Sign out of all devices",
-  "authSignOutAllBody": "You will be signed out here and on every phone and computer signed in to this account. Your data stays safe and comes back when you sign in again."
+  "authSignOutAllBody": "You will be signed out here and on every phone and computer signed in to this account. Your data stays safe and comes back when you sign in again.",
+  "planFeatRestore3Days": "Restore your data as it was up to 3 days ago"
 }

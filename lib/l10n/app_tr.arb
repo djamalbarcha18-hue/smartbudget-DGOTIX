@@ -2553,5 +2553,6 @@
   "inviteGiftKeepHint": "SmartBudget’ı kullanmaya başlayan bir arkadaşını davet et, akıllı maaş bölüştürme sonsuza dek senin olsun.",
   "inviteGiftKept": "Akıllı maaş bölüştürme artık sonsuza dek senin: bir arkadaşını davet ettiğin için teşekkürler!",
   "authSignOutAll": "Tüm cihazlardan çıkış yap",
-  "authSignOutAllBody": "Burada ve bu hesapla oturum açılmış her telefon veya bilgisayarda oturumun kapanacak. Verilerin güvende kalır ve yeniden giriş yaptığında geri gelir."
+  "authSignOutAllBody": "Burada ve bu hesapla oturum açılmış her telefon veya bilgisayarda oturumun kapanacak. Verilerin güvende kalır ve yeniden giriş yaptığında geri gelir.",
+  "planFeatRestore3Days": "Verilerini 3 güne kadar önceki hâline geri getir"
 }

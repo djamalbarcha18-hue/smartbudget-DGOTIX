@@ -9,7 +9,7 @@ files=(schema.sql cloud_backup.sql billing.sql coupons.sql ai_gateway.sql
        subscription_lifecycle.sql entitlement_expiry.sql abuse_limits.sql sync.sql
        backup_snapshots.sql app_stats.sql
        launch_offers.sql referrals.sql error_reports.sql account_tombstones.sql maintenance.sql
-       legacy_tables_lockdown.sql search_path_hardening.sql)
+       legacy_tables_lockdown.sql snapshot_retention.sql search_path_hardening.sql)
 {
   echo "-- ============================================================================"
   echo "-- SmartBudget: full database setup in one paste (Supabase SQL editor)."
