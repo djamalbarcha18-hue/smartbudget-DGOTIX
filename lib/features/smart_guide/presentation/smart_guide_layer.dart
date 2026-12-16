@@ -871,7 +871,12 @@ class _EntryDemoState extends ConsumerState<_EntryDemo>
     final AppLocalizations l = AppLocalizations.of(context);
     final DsColors c = context.dsColors;
     final TextTheme t = Theme.of(context).textTheme;
-    final String base = ref.watch(baseCurrencyProvider);
+    // The example's currency: the Saudi riyal in the Arabic tour (one
+    // currency for every Arabic reader); otherwise the user's own.
+    final String base =
+        Localizations.localeOf(context).languageCode == 'ar'
+            ? 'SAR'
+            : ref.watch(baseCurrencyProvider);
     final String said = l.sgDemoText;
     // The words before the amount: what the money went on.
     final String what = said.replaceAll(RegExp(r'[\s\d]+$'), '');
