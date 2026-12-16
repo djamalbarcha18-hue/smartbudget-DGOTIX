@@ -96,10 +96,10 @@ abstract final class ReferralRewards {
   /// PRO gives, so a reward never overtakes a subscription.
   static const Map<Feature, int> _raised = <Feature, int>{
     Feature.categoryBudgets: -1, // unlimited: this feeds "safe to spend today"
-    Feature.goals: 5,
+    Feature.goals: 4,
     Feature.debts: 5,
     Feature.wallets: 4,
-    Feature.recurringRules: 10,
+    Feature.recurringRules: 8,
     Feature.darets: 3,
     Feature.seasons: 3,
   };

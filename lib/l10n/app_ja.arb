@@ -1216,7 +1216,7 @@
   "usageQuotaUsed": "{used} / {limit} 回の回答を使用",
   "usageQuotaMonthly": "毎月初めにリセットされます。",
   "usageQuotaLifetime": "1 回限りのお試し枠です。",
-  "planFeatFreeLimits": "1 通貨のウォレット {wallets} 個 · カテゴリ予算 {budgets} 個 · 目標 2 個",
+  "planFeatFreeLimits": "1 通貨のウォレット {wallets} 個 · カテゴリ予算 {budgets} 個 · 目標 1 個",
   "planFeatZakatFree": "ザカート計算とアプリロックはずっと無料",
   "planFeatUnlimited": "ウォレット、予算、目標、借金、積立講が無制限",
   "planFeatMultiCurrency": "アラブ諸国と世界のすべての通貨のウォレットと借金",

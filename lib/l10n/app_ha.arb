@@ -1216,7 +1216,7 @@
   "usageQuotaUsed": "An yi amfani da amsoshi {used} cikin {limit}",
   "usageQuotaMonthly": "Yana farawa sabo a farkon kowane wata.",
   "usageQuotaLifetime": "Iyakar gwaji ta sau ɗaya.",
-  "planFeatFreeLimits": "Jakunkuna {wallets} a kuɗi ɗaya · kasafin rukuni {budgets} · buri 2",
+  "planFeatFreeLimits": "Jakunkuna {wallets} a kuɗi ɗaya · kasafin rukuni {budgets} · buri 1",
   "planFeatZakatFree": "Lissafin zakka da kulle manhaja, kyauta koyaushe",
   "planFeatUnlimited": "Jakunkuna, kasafi, buri, basussuka da adashe ba iyaka",
   "planFeatMultiCurrency": "Jakunkuna da basussuka a kowane kuɗin Larabawa da na duniya",

@@ -1216,7 +1216,7 @@
   "usageQuotaUsed": "{used} von {limit} Antworten genutzt",
   "usageQuotaMonthly": "Wird zu Beginn jedes Monats zurückgesetzt.",
   "usageQuotaLifetime": "Einmaliges Testkontingent.",
-  "planFeatFreeLimits": "{wallets} Geldbörsen in einer Währung · {budgets} Kategoriebudgets · 2 Ziele",
+  "planFeatFreeLimits": "{wallets} Geldbörsen in einer Währung · {budgets} Kategoriebudgets · 1 Ziel",
   "planFeatZakatFree": "Zakat-Rechner und App-Sperre, immer kostenlos",
   "planFeatUnlimited": "Unbegrenzt Geldbörsen, Budgets, Ziele, Schulden und Sparrunden",
   "planFeatMultiCurrency": "Geldbörsen und Schulden in jeder arabischen und internationalen Währung",

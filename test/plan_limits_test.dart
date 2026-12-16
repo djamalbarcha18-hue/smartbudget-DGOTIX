@@ -104,7 +104,7 @@ void main() {
 
   testWidgets('who already earned the reward is not offered it again',
       (WidgetTester tester) async {
-    // The raised limit (10) is reached: only the upgrade is left to offer.
+    // The raised limit (8) is passed: only the upgrade is left to offer.
     await tester.pumpWidget(_host(Plan.free, const _RecurringProbe(10),
         extra: <Override>[
           activeRewardsProvider.overrideWithValue(

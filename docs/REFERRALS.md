@@ -52,9 +52,10 @@ is what caps the damage.
 | Smart salary split | PRO | nothing (local maths) |
 | Financial-health breakdown and advice | PRO | nothing (local maths) |
 | Category budgets | 5 | unlimited — nothing |
-| Goals · debts | 2 each | 5 each — nothing |
+| Goals | 1 | 4 — nothing |
+| Debts | 2 | 5 — nothing |
 | Wallets | 2 | 4 — nothing |
-| Recurring rules | 5 | 10 — nothing |
+| Recurring rules | 4 | 8 — nothing |
 | Darets · seasons | 1 each | 3 each — nothing |
 
 When someone reaches a counted free limit (recurring items, goals, debts,

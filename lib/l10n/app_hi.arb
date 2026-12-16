@@ -1216,7 +1216,7 @@
   "usageQuotaUsed": "{limit} में से {used} जवाब इस्तेमाल हुए",
   "usageQuotaMonthly": "हर महीने की शुरुआत में फिर से शुरू होता है।",
   "usageQuotaLifetime": "एक बार की ट्रायल सीमा।",
-  "planFeatFreeLimits": "एक मुद्रा में {wallets} वॉलेट · {budgets} श्रेणी बजट · 2 लक्ष्य",
+  "planFeatFreeLimits": "एक मुद्रा में {wallets} वॉलेट · {budgets} श्रेणी बजट · 1 लक्ष्य",
   "planFeatZakatFree": "ज़कात कैलकुलेटर और ऐप लॉक, हमेशा मुफ़्त",
   "planFeatUnlimited": "असीमित वॉलेट, बजट, लक्ष्य, क़र्ज़ और बचत कमेटियाँ",
   "planFeatMultiCurrency": "हर अरब और विश्व मुद्रा में वॉलेट और क़र्ज़",

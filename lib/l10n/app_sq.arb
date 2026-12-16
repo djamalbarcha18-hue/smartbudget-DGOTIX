@@ -1216,7 +1216,7 @@
   "usageQuotaUsed": "{used} nga {limit} përgjigje të përdorura",
   "usageQuotaMonthly": "Rivendoset në fillim të çdo muaji.",
   "usageQuotaLifetime": "Kuotë prove e njëhershme.",
-  "planFeatFreeLimits": "{wallets} portofola në një monedhë · {budgets} buxhete kategorish · 2 qëllime",
+  "planFeatFreeLimits": "{wallets} portofola në një monedhë · {budgets} buxhete kategorish · 1 qëllim",
   "planFeatZakatFree": "Llogaritësi i zekatit dhe kyçja e aplikacionit, gjithmonë falas",
   "planFeatUnlimited": "Portofola, buxhete, qëllime, borxhe dhe rrethe kursimi pa kufi",
   "planFeatMultiCurrency": "Portofola dhe borxhe në çdo monedhë arabe dhe botërore",

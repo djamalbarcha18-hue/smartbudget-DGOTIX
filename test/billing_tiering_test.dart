@@ -110,12 +110,13 @@ void main() {
       const Map<Feature, int> freeLimits = <Feature, int>{
         Feature.wallets: 2,
         Feature.categoryBudgets: 5,
-        Feature.goals: 2,
+        Feature.goals: 1,
         Feature.debts: 2,
         Feature.darets: 1,
         Feature.daretMembers: 12,
         Feature.seasons: 1,
-        Feature.recurringRules: 5,
+        Feature.recurringRules: 4,
+        Feature.subscriptions: 1,
       };
       freeLimits.forEach((Feature f, int limit) {
         expect(

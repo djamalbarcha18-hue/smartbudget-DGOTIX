@@ -70,7 +70,7 @@ enum Feature {
   recurringRules,
 
   /// Subscriptions to be reminded of before they are charged. The reminders
-  /// themselves are free on every plan; FREE keeps up to five at once.
+  /// themselves are free on every plan; FREE keeps one at a time.
   subscriptions,
 
   /// The financial-health breakdown: strengths and weaknesses, the pillars
@@ -252,11 +252,11 @@ abstract final class FeatureCatalog {
       minTier: Plan.free,
       quotas: _freeItems5,
     ),
-    // Two goals free (with the funding line above them); more on Pro.
+    // One goal free (owner's decision 2026-12-16; was two); more on Pro.
     Feature.goals: FeatureRule(
       feature: Feature.goals,
       minTier: Plan.free,
-      quotas: _freeItems2,
+      quotas: _freeItems1,
     ),
     Feature.debts: FeatureRule(
       feature: Feature.debts,
@@ -282,15 +282,17 @@ abstract final class FeatureCatalog {
       minTier: Plan.free,
       quotas: _freeItems1,
     ),
+    // Four recurring rules and one subscription free (owner's decision
+    // 2026-12-16; were five and five).
     Feature.recurringRules: FeatureRule(
       feature: Feature.recurringRules,
       minTier: Plan.free,
-      quotas: _freeItems5,
+      quotas: _freeItems4,
     ),
     Feature.subscriptions: FeatureRule(
       feature: Feature.subscriptions,
       minTier: Plan.free,
-      quotas: _freeItems5,
+      quotas: _freeItems1,
     ),
     Feature.healthDetails: FeatureRule(
       feature: Feature.healthDetails,
@@ -337,6 +339,10 @@ abstract final class FeatureCatalog {
   };
   static const Map<Plan, Quota> _freeItems2 = <Plan, Quota>{
     Plan.free: Quota(2, QuotaWindow.items),
+    Plan.pro: _unlimitedItems,
+  };
+  static const Map<Plan, Quota> _freeItems4 = <Plan, Quota>{
+    Plan.free: Quota(4, QuotaWindow.items),
     Plan.pro: _unlimitedItems,
   };
   static const Map<Plan, Quota> _freeItems5 = <Plan, Quota>{

@@ -1216,7 +1216,7 @@
   "usageQuotaUsed": "{used} van {limit} antwoorde gebruik",
   "usageQuotaMonthly": "Word aan die begin van elke maand teruggestel.",
   "usageQuotaLifetime": "Eenmalige proeftoelae.",
-  "planFeatFreeLimits": "{wallets} beursies in een geldeenheid · {budgets} kategoriebegrotings · 2 doelwitte",
+  "planFeatFreeLimits": "{wallets} beursies in een geldeenheid · {budgets} kategoriebegrotings · 1 doelwit",
   "planFeatZakatFree": "Zakat-sakrekenaar en appslot, altyd gratis",
   "planFeatUnlimited": "Onbeperkte beursies, begrotings, doelwitte, skuld en spaarkringe",
   "planFeatMultiCurrency": "Beursies en skuld in elke Arabiese en wêreldgeldeenheid",

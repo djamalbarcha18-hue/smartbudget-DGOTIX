@@ -41,10 +41,10 @@ void main() {
 
     test('the other counted features get more room, not unlimited', () {
       const Map<Feature, int> expected = <Feature, int>{
-        Feature.goals: 5,
+        Feature.goals: 4,
         Feature.debts: 5,
         Feature.wallets: 4,
-        Feature.recurringRules: 10,
+        Feature.recurringRules: 8,
         Feature.darets: 3,
         Feature.seasons: 3,
       };

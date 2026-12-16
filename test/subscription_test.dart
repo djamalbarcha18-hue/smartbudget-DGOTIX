@@ -844,10 +844,10 @@ void main() {
   });
 
   group('Plan', () {
-    test('five subscriptions free, unlimited on PRO', () {
+    test('one subscription free, unlimited on PRO', () {
       expect(FeatureCatalog.minTierFor(Feature.subscriptions), Plan.free);
       expect(FeatureCatalog.quotaFor(Feature.subscriptions, Plan.free)!.limit,
-          5);
+          1);
       expect(
           FeatureCatalog.quotaFor(Feature.subscriptions, Plan.pro)!.isUnlimited,
           isTrue);

@@ -1216,7 +1216,7 @@
   "usageQuotaUsed": "{used} de {limit} respostas usadas",
   "usageQuotaMonthly": "Renova no início de cada mês.",
   "usageQuotaLifetime": "Cota de teste única.",
-  "planFeatFreeLimits": "{wallets} carteiras em uma moeda · {budgets} orçamentos por categoria · 2 metas",
+  "planFeatFreeLimits": "{wallets} carteiras em uma moeda · {budgets} orçamentos por categoria · 1 meta",
   "planFeatZakatFree": "Calculadora de Zakat e bloqueio do app, sempre grátis",
   "planFeatUnlimited": "Carteiras, orçamentos, metas, dívidas e círculos de poupança ilimitados",
   "planFeatMultiCurrency": "Carteiras e dívidas em todas as moedas árabes e internacionais",

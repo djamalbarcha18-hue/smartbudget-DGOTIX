@@ -1216,7 +1216,7 @@
   "usageQuotaUsed": "{used} از {limit} پاسخ استفاده شده",
   "usageQuotaMonthly": "در آغاز هر ماه از نو تنظیم می‌شود.",
   "usageQuotaLifetime": "سهمیه آزمایشی یک‌باره.",
-  "planFeatFreeLimits": "{wallets} کیف‌پول با یک ارز · {budgets} بودجه دسته · 2 هدف",
+  "planFeatFreeLimits": "{wallets} کیف‌پول با یک ارز · {budgets} بودجه دسته · 1 هدف",
   "planFeatZakatFree": "ماشین‌حساب زکات و قفل برنامه، همیشه رایگان",
   "planFeatUnlimited": "کیف‌پول، بودجه، هدف، بدهی و صندوق نامحدود",
   "planFeatMultiCurrency": "کیف‌پول و بدهی‌ها به همه ارزهای عربی و جهانی",

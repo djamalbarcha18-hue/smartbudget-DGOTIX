@@ -1216,7 +1216,7 @@
   "usageQuotaUsed": "Iskorišteno {used} od {limit} odgovora",
   "usageQuotaMonthly": "Resetuje se početkom svakog mjeseca.",
   "usageQuotaLifetime": "Jednokratna probna kvota.",
-  "planFeatFreeLimits": "Novčanika u jednoj valuti: {wallets} · budžeta po kategoriji: {budgets} · 2 cilja",
+  "planFeatFreeLimits": "Novčanika u jednoj valuti: {wallets} · budžeta po kategoriji: {budgets} · 1 cilj",
   "planFeatZakatFree": "Kalkulator zekata i zaključavanje aplikacije, uvijek besplatno",
   "planFeatUnlimited": "Neograničeno novčanika, budžeta, ciljeva, dugova i krugova štednje",
   "planFeatMultiCurrency": "Novčanici i dugovi u svim arapskim i svjetskim valutama",

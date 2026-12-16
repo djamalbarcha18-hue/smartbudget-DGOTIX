@@ -1216,7 +1216,7 @@
   "usageQuotaUsed": "답변 {limit}회 중 {used}회 사용",
   "usageQuotaMonthly": "매달 초에 초기화돼요.",
   "usageQuotaLifetime": "1회 한정 체험 한도예요.",
-  "planFeatFreeLimits": "단일 통화 지갑 {wallets}개 · 카테고리 예산 {budgets}개 · 목표 2개",
+  "planFeatFreeLimits": "단일 통화 지갑 {wallets}개 · 카테고리 예산 {budgets}개 · 목표 1개",
   "planFeatZakatFree": "자카트 계산기와 앱 잠금은 언제나 무료",
   "planFeatUnlimited": "지갑, 예산, 목표, 빚, 계 무제한",
   "planFeatMultiCurrency": "모든 아랍 통화와 세계 통화의 지갑과 채무",
