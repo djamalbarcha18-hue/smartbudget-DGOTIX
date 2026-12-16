@@ -2554,5 +2554,18 @@
   "inviteGiftKept": "La répartition intelligente du salaire est à vous pour de bon : merci d’avoir invité un ami !",
   "authSignOutAll": "Se déconnecter de tous les appareils",
   "authSignOutAllBody": "Vous serez déconnecté ici et sur chaque téléphone ou ordinateur connecté à ce compte. Vos données restent en sécurité et reviennent à la reconnexion.",
-  "planFeatRestore3Days": "Restaurer vos données telles qu’elles étaient jusqu’à 3 jours avant"
+  "planFeatRestore3Days": "Restaurer vos données telles qu’elles étaient jusqu’à 3 jours avant",
+  "mfaTitle": "Validation en deux étapes",
+  "mfaBody": "Lors d’une connexion sur un nouvel appareil, SmartBudget demande aussi un code à 6 chiffres d’une application d’authentification (Google Authenticator, Microsoft Authenticator…). Même avec votre mot de passe, personne n’entre sans votre téléphone.",
+  "mfaTurnOn": "Activer",
+  "mfaTurnOff": "Désactiver",
+  "mfaTurnOffBody": "Votre compte ne sera protégé que par votre mot de passe.",
+  "mfaSetupBody": "Ajoutez SmartBudget à votre application d’authentification : ouvrez-la avec le bouton, scannez le code depuis un autre appareil ou copiez la clé. Saisissez ensuite le code à 6 chiffres affiché.",
+  "mfaOpenApp": "Ouvrir l’application d’authentification",
+  "mfaCopyKey": "Copier la clé",
+  "mfaCodeHint": "Code à 6 chiffres",
+  "mfaVerify": "Vérifier",
+  "mfaWrongCode": "Code erroné ou expiré. Réessayez.",
+  "mfaEnabled": "La validation en deux étapes est activée",
+  "mfaChallengeBody": "Ouvrez votre application d’authentification et saisissez le code à 6 chiffres de SmartBudget."
 }

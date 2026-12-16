@@ -67,11 +67,32 @@ export async function requireAccount(req: Request): Promise<Account> {
   const { data, error } = await client.auth.getUser(token);
   if (error || !data.user) throw new HttpError(401, "invalid_token");
   const u = data.user;
+  // Two-step verification: an account with a verified authenticator must
+  // have finished the code step (aal2) before any function answers it.
+  const verified = (u.factors ?? []).some((f: { status?: string }) =>
+    f.status === "verified"
+  );
+  if (verified && tokenAal(token) !== "aal2") {
+    throw new HttpError(401, "mfa_required");
+  }
   return {
     id: u.id,
     createdAt: u.created_at ?? null,
     emailConfirmed: Boolean(u.email_confirmed_at ?? u.confirmed_at),
   };
+}
+
+/** The `aal` claim of a JWT already checked by `auth.getUser` ("aal1" if absent). */
+export function tokenAal(token: string): string {
+  try {
+    const part = token.split(".")[1] ?? "";
+    const b64 = part.replace(/-/g, "+").replace(/_/g, "/");
+    const pad = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
+    const claims = JSON.parse(atob(pad));
+    return typeof claims.aal === "string" ? claims.aal : "aal1";
+  } catch {
+    return "aal1";
+  }
 }
 
 /** Resolves the caller's JWT to a verified user id, or throws HttpError(401). */

@@ -2554,5 +2554,18 @@
   "inviteGiftKept": "Ndarja e zgjuar e pagës është jotja përgjithmonë: faleminderit që ftove një mik!",
   "authSignOutAll": "Dil nga të gjitha pajisjet",
   "authSignOutAllBody": "Do të dalësh këtu dhe në çdo telefon ose kompjuter të lidhur me këtë llogari. Të dhënat e tua mbeten të sigurta dhe kthehen kur hyn sërish.",
-  "planFeatRestore3Days": "Rikthe të dhënat siç ishin deri 3 ditë më parë"
+  "planFeatRestore3Days": "Rikthe të dhënat siç ishin deri 3 ditë më parë",
+  "mfaTitle": "Verifikimi me dy hapa",
+  "mfaBody": "Kur hyn nga një pajisje e re, SmartBudget kërkon edhe një kod 6-shifror nga një aplikacion vërtetimi (Google Authenticator, Microsoft Authenticator…). Edhe me fjalëkalimin tënd, askush nuk hyn pa telefonin tënd.",
+  "mfaTurnOn": "Aktivizo",
+  "mfaTurnOff": "Çaktivizo",
+  "mfaTurnOffBody": "Llogaria do të mbrohet vetëm nga fjalëkalimi.",
+  "mfaSetupBody": "Shto SmartBudget në aplikacionin e vërtetimit: hape me butonin, skano kodin nga një pajisje tjetër ose kopjo çelësin. Pastaj fut kodin 6-shifror që shfaqet.",
+  "mfaOpenApp": "Hap aplikacionin e vërtetimit",
+  "mfaCopyKey": "Kopjo çelësin",
+  "mfaCodeHint": "Kod 6-shifror",
+  "mfaVerify": "Verifiko",
+  "mfaWrongCode": "Kodi është i gabuar ose ka skaduar. Provo sërish.",
+  "mfaEnabled": "Verifikimi me dy hapa është aktiv",
+  "mfaChallengeBody": "Hap aplikacionin e vërtetimit dhe fut kodin 6-shifror të SmartBudget."
 }

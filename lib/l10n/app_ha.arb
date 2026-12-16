@@ -2554,5 +2554,18 @@
   "inviteGiftKept": "Rabon albashi mai wayo yanzu naka ne har abada: mun gode da gayyatar aboki!",
   "authSignOutAll": "Fita daga dukkan na'urori",
   "authSignOutAllBody": "Za a fitar da kai a nan da kuma a kowace waya ko kwamfuta da ke da wannan asusun. Bayananka suna nan lafiya kuma za su dawo idan ka sake shiga.",
-  "planFeatRestore3Days": "Maido da bayananka kamar yadda suke har kwanaki 3 da suka wuce"
+  "planFeatRestore3Days": "Maido da bayananka kamar yadda suke har kwanaki 3 da suka wuce",
+  "mfaTitle": "Tabbatarwa matakai biyu",
+  "mfaBody": "Idan ka shiga daga sabuwar na'ura, SmartBudget zai kuma nemi lamba mai lambobi 6 daga manhajar tabbatarwa (Google Authenticator, Microsoft Authenticator…). Ko da an san kalmar sirrinka, babu wanda zai shiga ba tare da wayarka ba.",
+  "mfaTurnOn": "Kunna",
+  "mfaTurnOff": "Kashe",
+  "mfaTurnOffBody": "Kalmar sirri kaɗai za ta kare asusunka.",
+  "mfaSetupBody": "Ƙara SmartBudget a manhajar tabbatarwarka: buɗe ta da maɓalli, duba lambar daga wata na'ura ko kwafi maɓallin. Sannan shigar da lambar mai lambobi 6 da ta bayyana.",
+  "mfaOpenApp": "Buɗe manhajar tabbatarwa",
+  "mfaCopyKey": "Kwafi maɓalli",
+  "mfaCodeHint": "Lamba mai lambobi 6",
+  "mfaVerify": "Tabbatar",
+  "mfaWrongCode": "Lambar ba daidai ba ce ko ta ƙare. Sake gwadawa.",
+  "mfaEnabled": "Tabbatarwa matakai biyu a kunne take",
+  "mfaChallengeBody": "Buɗe manhajar tabbatarwarka ka shigar da lambar SmartBudget mai lambobi 6."
 }

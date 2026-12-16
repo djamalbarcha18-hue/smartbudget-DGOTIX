@@ -304,6 +304,23 @@ check("Pay test: in sandbox the list changes nothing", sandboxOwner.sandbox === 
   check("Delete: a cancelled subscription running to its end doesn't block it", d.status === 200 && d.body.deleted === true, JSON.stringify(d));
 }
 
+// ---- Two-step verification: a half-done sign-in is refused (audit M-3) ----
+{
+  const b64 = (o: any) => btoa(JSON.stringify(o)).replace(/=+$/, "").replace(/\+/g, "-").replace(/\//g, "_");
+  const tok = (aal: string | null) =>
+    [b64({ alg: "HS256" }), b64({ sub: "eeeeeeee-0000-4000-8000-000000000001", test_mfa: true, ...(aal ? { aal } : {}), amr: [{ method: "totp", timestamp: Math.floor(Date.now() / 1000) }] }), "sig"].join(".");
+  const del = async (token: string) => {
+    const res = await handlers["delete-account"](new Request("http://x/", { method: "POST", headers: { Authorization: "Bearer " + token } }));
+    return { status: res.status, body: await res.json() };
+  };
+  let m = await del(tok("aal1"));
+  check("MFA: an account with an authenticator, code not given yet (aal1), is refused", m.status === 401 && m.body.error === "mfa_required", JSON.stringify(m));
+  m = await del(tok(null));
+  check("MFA: no aal claim counts as aal1, refused", m.status === 401 && m.body.error === "mfa_required", JSON.stringify(m));
+  m = await del(tok("aal2"));
+  check("MFA: after the code (aal2) it goes through", m.status !== 401, JSON.stringify(m));
+}
+
 // ---- Public proxies: only their own catalogue keys (security audit F-09) ----
 // "constructor", "__proto__", "toString" exist on every object; a plain
 // lookup let them through to a 500. They must get the same 400 as any

@@ -2554,5 +2554,18 @@
   "inviteGiftKept": "De slimme salarisverdeling is voorgoed van jou: bedankt voor het uitnodigen van een vriend!",
   "authSignOutAll": "Op alle apparaten afmelden",
   "authSignOutAllBody": "Je wordt hier en op elke telefoon of computer met dit account afgemeld. Je gegevens blijven veilig en komen terug als je weer inlogt.",
-  "planFeatRestore3Days": "Je gegevens herstellen zoals ze tot 3 dagen geleden waren"
+  "planFeatRestore3Days": "Je gegevens herstellen zoals ze tot 3 dagen geleden waren",
+  "mfaTitle": "Verificatie in twee stappen",
+  "mfaBody": "Bij inloggen op een nieuw apparaat vraagt SmartBudget ook een 6-cijferige code uit een authenticator-app (Google Authenticator, Microsoft Authenticator…). Zelfs met je wachtwoord komt niemand binnen zonder je telefoon.",
+  "mfaTurnOn": "Inschakelen",
+  "mfaTurnOff": "Uitschakelen",
+  "mfaTurnOffBody": "Je account wordt dan alleen door je wachtwoord beschermd.",
+  "mfaSetupBody": "Voeg SmartBudget toe aan je authenticator-app: open die via de knop, scan de code met een ander apparaat of kopieer de sleutel. Voer daarna de 6-cijferige code in.",
+  "mfaOpenApp": "Authenticator-app openen",
+  "mfaCopyKey": "Sleutel kopiëren",
+  "mfaCodeHint": "6-cijferige code",
+  "mfaVerify": "Verifiëren",
+  "mfaWrongCode": "Onjuiste of verlopen code. Probeer opnieuw.",
+  "mfaEnabled": "Verificatie in twee stappen staat aan",
+  "mfaChallengeBody": "Open je authenticator-app en voer de 6-cijferige code voor SmartBudget in."
 }

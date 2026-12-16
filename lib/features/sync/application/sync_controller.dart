@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:smartbudget/features/auth/application/mfa_gate.dart';
 import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/core/network/connectivity.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
@@ -137,7 +138,12 @@ class SyncController extends Notifier<SyncStatus> {
     ref.onDispose(_stop);
     // Everyone syncs; what is covered depends on the plan.
     _full = ref.watch(featureGateProvider(Feature.cloudSyncFull)).allowed;
-    if (!ref.watch(syncAvailableProvider) || account == null || !enabled) {
+    // Nothing is synced while the sign-in still owes its two-step code (the
+    // database refuses that half-done session anyway).
+    if (!ref.watch(syncAvailableProvider) ||
+        account == null ||
+        !enabled ||
+        ref.watch(mfaRequiredProvider)) {
       return const SyncStatus(SyncPhase.off);
     }
     _account = account;

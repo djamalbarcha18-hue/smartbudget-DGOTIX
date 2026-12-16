@@ -2554,5 +2554,18 @@
   "inviteGiftKept": "Pembagian gaji pintar kini milikmu selamanya: terima kasih telah mengundang teman!",
   "authSignOutAll": "Keluar dari semua perangkat",
   "authSignOutAllBody": "Kamu akan keluar di sini dan di setiap ponsel atau komputer yang masuk dengan akun ini. Datamu tetap aman dan kembali saat kamu masuk lagi.",
-  "planFeatRestore3Days": "Pulihkan datamu seperti hingga 3 hari lalu"
+  "planFeatRestore3Days": "Pulihkan datamu seperti hingga 3 hari lalu",
+  "mfaTitle": "Verifikasi dua langkah",
+  "mfaBody": "Saat masuk dari perangkat baru, SmartBudget juga meminta kode 6 digit dari aplikasi autentikator (Google Authenticator, Microsoft Authenticator…). Meski tahu kata sandimu, tak ada yang bisa masuk tanpa ponselmu.",
+  "mfaTurnOn": "Aktifkan",
+  "mfaTurnOff": "Matikan",
+  "mfaTurnOffBody": "Akunmu hanya akan dilindungi kata sandi.",
+  "mfaSetupBody": "Tambahkan SmartBudget ke aplikasi autentikatormu: buka lewat tombol, pindai kode dari perangkat lain, atau salin kuncinya. Lalu masukkan kode 6 digit yang muncul.",
+  "mfaOpenApp": "Buka aplikasi autentikator",
+  "mfaCopyKey": "Salin kunci",
+  "mfaCodeHint": "Kode 6 digit",
+  "mfaVerify": "Verifikasi",
+  "mfaWrongCode": "Kode salah atau kedaluwarsa. Coba lagi.",
+  "mfaEnabled": "Verifikasi dua langkah aktif",
+  "mfaChallengeBody": "Buka aplikasi autentikator dan masukkan kode 6 digit untuk SmartBudget."
 }

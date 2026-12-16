@@ -2554,5 +2554,18 @@
   "inviteGiftKept": "Akıllı maaş bölüştürme artık sonsuza dek senin: bir arkadaşını davet ettiğin için teşekkürler!",
   "authSignOutAll": "Tüm cihazlardan çıkış yap",
   "authSignOutAllBody": "Burada ve bu hesapla oturum açılmış her telefon veya bilgisayarda oturumun kapanacak. Verilerin güvende kalır ve yeniden giriş yaptığında geri gelir.",
-  "planFeatRestore3Days": "Verilerini 3 güne kadar önceki hâline geri getir"
+  "planFeatRestore3Days": "Verilerini 3 güne kadar önceki hâline geri getir",
+  "mfaTitle": "İki adımlı doğrulama",
+  "mfaBody": "Yeni bir cihazdan girişte SmartBudget ayrıca bir doğrulama uygulamasından 6 haneli kod ister (Google Authenticator, Microsoft Authenticator…). Şifreni bilse bile kimse telefonun olmadan giremez.",
+  "mfaTurnOn": "Aç",
+  "mfaTurnOff": "Kapat",
+  "mfaTurnOffBody": "Hesabın yalnızca şifrenle korunacak.",
+  "mfaSetupBody": "SmartBudget’ı doğrulama uygulamana ekle: düğmeyle aç, kodu başka bir cihazdan tara ya da anahtarı kopyala. Sonra gösterilen 6 haneli kodu gir.",
+  "mfaOpenApp": "Doğrulama uygulamasını aç",
+  "mfaCopyKey": "Anahtarı kopyala",
+  "mfaCodeHint": "6 haneli kod",
+  "mfaVerify": "Doğrula",
+  "mfaWrongCode": "Kod yanlış veya süresi dolmuş. Tekrar dene.",
+  "mfaEnabled": "İki adımlı doğrulama açık",
+  "mfaChallengeBody": "Doğrulama uygulamanı aç ve SmartBudget için 6 haneli kodu gir."
 }

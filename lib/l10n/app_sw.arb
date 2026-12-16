@@ -2554,5 +2554,18 @@
   "inviteGiftKept": "Mgawanyo mahiri wa mshahara sasa ni wako milele: asante kwa kumwalika rafiki!",
   "authSignOutAll": "Ondoka kwenye vifaa vyote",
   "authSignOutAllBody": "Utaondolewa hapa na kwenye kila simu au kompyuta iliyoingia kwa akaunti hii. Data yako inabaki salama na inarudi ukiingia tena.",
-  "planFeatRestore3Days": "Rejesha data yako kama ilivyokuwa hadi siku 3 zilizopita"
+  "planFeatRestore3Days": "Rejesha data yako kama ilivyokuwa hadi siku 3 zilizopita",
+  "mfaTitle": "Uthibitishaji wa hatua mbili",
+  "mfaBody": "Unapoingia kwenye kifaa kipya, SmartBudget pia huomba msimbo wa tarakimu 6 kutoka programu ya uthibitishaji (Google Authenticator, Microsoft Authenticator…). Hata akijua nenosiri lako, hakuna anayeingia bila simu yako.",
+  "mfaTurnOn": "Washa",
+  "mfaTurnOff": "Zima",
+  "mfaTurnOffBody": "Akaunti yako italindwa kwa nenosiri pekee.",
+  "mfaSetupBody": "Ongeza SmartBudget kwenye programu yako ya uthibitishaji: ifungue kwa kitufe, changanua msimbo kutoka kifaa kingine au nakili ufunguo. Kisha weka msimbo wa tarakimu 6 unaoonekana.",
+  "mfaOpenApp": "Fungua programu ya uthibitishaji",
+  "mfaCopyKey": "Nakili ufunguo",
+  "mfaCodeHint": "Msimbo wa tarakimu 6",
+  "mfaVerify": "Thibitisha",
+  "mfaWrongCode": "Msimbo si sahihi au umeisha muda. Jaribu tena.",
+  "mfaEnabled": "Uthibitishaji wa hatua mbili umewashwa",
+  "mfaChallengeBody": "Fungua programu yako ya uthibitishaji na uweke msimbo wa tarakimu 6 wa SmartBudget."
 }

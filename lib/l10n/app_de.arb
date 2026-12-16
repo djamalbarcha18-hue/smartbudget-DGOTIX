@@ -2554,5 +2554,18 @@
   "inviteGiftKept": "Die smarte Gehaltsaufteilung gehört dir für immer: Danke, dass du einen Freund eingeladen hast!",
   "authSignOutAll": "Auf allen Geräten abmelden",
   "authSignOutAllBody": "Du wirst hier und auf jedem Telefon oder Computer mit diesem Konto abgemeldet. Deine Daten bleiben sicher und sind nach der Anmeldung wieder da.",
-  "planFeatRestore3Days": "Deine Daten wiederherstellen, wie sie vor bis zu 3 Tagen waren"
+  "planFeatRestore3Days": "Deine Daten wiederherstellen, wie sie vor bis zu 3 Tagen waren",
+  "mfaTitle": "Bestätigung in zwei Schritten",
+  "mfaBody": "Bei der Anmeldung auf einem neuen Gerät fragt SmartBudget zusätzlich nach einem 6-stelligen Code aus einer Authenticator-App (Google Authenticator, Microsoft Authenticator…). Selbst mit deinem Passwort kommt niemand ohne dein Telefon hinein.",
+  "mfaTurnOn": "Einschalten",
+  "mfaTurnOff": "Ausschalten",
+  "mfaTurnOffBody": "Dein Konto ist dann nur durch dein Passwort geschützt.",
+  "mfaSetupBody": "Füge SmartBudget deiner Authenticator-App hinzu: öffne sie über die Schaltfläche, scanne den Code mit einem anderen Gerät oder kopiere den Schlüssel. Gib dann den 6-stelligen Code ein.",
+  "mfaOpenApp": "Authenticator-App öffnen",
+  "mfaCopyKey": "Schlüssel kopieren",
+  "mfaCodeHint": "6-stelliger Code",
+  "mfaVerify": "Bestätigen",
+  "mfaWrongCode": "Falscher oder abgelaufener Code. Versuche es erneut.",
+  "mfaEnabled": "Die Bestätigung in zwei Schritten ist an",
+  "mfaChallengeBody": "Öffne deine Authenticator-App und gib den 6-stelligen Code für SmartBudget ein."
 }

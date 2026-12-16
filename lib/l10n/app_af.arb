@@ -2554,5 +2554,18 @@
   "inviteGiftKept": "Die slim salarisverdeling is nou vir altyd joune: dankie dat jy ’n vriend genooi het!",
   "authSignOutAll": "Teken op alle toestelle uit",
   "authSignOutAllBody": "Jy word hier en op elke foon of rekenaar wat met hierdie rekening aangeteken is, uitgeteken. Jou data bly veilig en kom terug wanneer jy weer aanteken.",
-  "planFeatRestore3Days": "Herstel jou data soos dit tot 3 dae gelede was"
+  "planFeatRestore3Days": "Herstel jou data soos dit tot 3 dae gelede was",
+  "mfaTitle": "Tweestap-verifikasie",
+  "mfaBody": "Wanneer jy op ’n nuwe toestel aanteken, vra SmartBudget ook ’n 6-syferkode uit ’n verifikasie-app (Google Authenticator, Microsoft Authenticator…). Selfs met jou wagwoord kom niemand in sonder jou foon nie.",
+  "mfaTurnOn": "Skakel aan",
+  "mfaTurnOff": "Skakel af",
+  "mfaTurnOffBody": "Jou rekening sal net deur jou wagwoord beskerm word.",
+  "mfaSetupBody": "Voeg SmartBudget by jou verifikasie-app: maak dit oop met die knoppie, skandeer die kode van ’n ander toestel of kopieer die sleutel. Tik dan die 6-syferkode wat dit wys.",
+  "mfaOpenApp": "Maak die verifikasie-app oop",
+  "mfaCopyKey": "Kopieer sleutel",
+  "mfaCodeHint": "6-syferkode",
+  "mfaVerify": "Verifieer",
+  "mfaWrongCode": "Verkeerde of verstreke kode. Probeer weer.",
+  "mfaEnabled": "Tweestap-verifikasie is aan",
+  "mfaChallengeBody": "Maak jou verifikasie-app oop en tik die 6-syferkode vir SmartBudget."
 }

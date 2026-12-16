@@ -119,9 +119,14 @@ async function onPostgres(fn: string, a: any): Promise<any> {
 async function getUser(tok: string): Promise<any> {
   // A JWT-shaped token (tests of claims such as amr): the user is its `sub`.
   const parts = tok.split(".");
-  const id = parts.length === 3
-    ? JSON.parse(atob(parts[1].replace(/-/g, "+").replace(/_/g, "/"))).sub
-    : tok.replace("user-", "");
+  const claims = parts.length === 3
+    ? JSON.parse(atob(parts[1].replace(/-/g, "+").replace(/_/g, "/")))
+    : {};
+  const id = parts.length === 3 ? claims.sub : tok.replace("user-", "");
+  // Test-only claim: the account has a verified authenticator app.
+  if (claims.test_mfa) {
+    return { data: { user: { id, created_at: "2025-01-01T00:00:00Z", email_confirmed_at: "2025-01-01T00:00:00Z", factors: [{ id: "f1", factor_type: "totp", status: "verified" }] } }, error: null };
+  }
   if (g.__pg && /^[0-9a-f-]{36}$/.test(id)) {
     const row = await g.__pg(`select json_build_object('created_at', created_at, 'email_confirmed_at', email_confirmed_at) from auth.users where id = '${id}'`);
     if (!row) return { data: { user: null }, error: { message: "no such user" } };
