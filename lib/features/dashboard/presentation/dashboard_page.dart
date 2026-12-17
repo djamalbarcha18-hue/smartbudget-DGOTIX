@@ -407,12 +407,16 @@ class _Shortcuts extends StatelessWidget {
     ];
     final ScaffoldState? shell = Scaffold.maybeOf(context);
     final bool dark = Theme.of(context).brightness == Brightness.dark;
-    // Light: white tiles on a faint grey panel. Dark: raised tiles on a
-    // panel a step deeper than the card.
+    // Everything takes the theme's colour: a faint wash of it on the panel,
+    // a soft tint of it on each tile (lighter than the panel), and the icon
+    // in the colour itself.
     final Color panel = dark
-        ? Color.lerp(c.surface, Colors.black, 0.18)!
-        : Color.lerp(c.surface, c.textPrimary, 0.04)!;
-    final Color tile = dark ? c.surfaceMuted : Colors.white;
+        ? Color.alphaBlend(
+            c.brand.withValues(alpha: 0.06), Color.lerp(c.surface, Colors.black, 0.18)!)
+        : Color.alphaBlend(c.brand.withValues(alpha: 0.07), c.surface);
+    final Color tile = dark
+        ? Color.alphaBlend(c.brand.withValues(alpha: 0.16), c.surfaceMuted)
+        : Color.alphaBlend(c.brand.withValues(alpha: 0.05), Colors.white);
     return GlassCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -459,7 +463,9 @@ class _Shortcuts extends StatelessWidget {
                               decoration: BoxDecoration(
                                 color: tile,
                                 borderRadius: BorderRadius.circular(16),
-                                border: Border.all(color: c.border, width: 0.5),
+                                border: Border.all(
+                                    color: c.brand.withValues(alpha: 0.18),
+                                    width: 0.8),
                                 boxShadow: <BoxShadow>[
                                   BoxShadow(
                                     color: c.shadow,
