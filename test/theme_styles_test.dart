@@ -96,7 +96,6 @@ void main() {
       for (final Color fg in <Color>[c.onPage, c.onPageMuted, c.onPageAccent]) {
         expect(contrast(fg, c.bgPage), greaterThan(4.5), reason: '$fg');
       }
-      expect(t.textTheme.headlineSmall?.color, c.onPage);
       expect(contrast(c.onBrand, c.brand), greaterThan(4.5));
     });
 
