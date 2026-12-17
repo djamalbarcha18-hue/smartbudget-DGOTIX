@@ -35,7 +35,8 @@ class FinancialHealthPage extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Text(l.pageFinancialHealth,
-              style: Theme.of(context).textTheme.headlineSmall),
+              style: Theme.of(context).textTheme.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage)),
           const SizedBox(height: DsSpacing.xl),
           if (!hasData)
             Padding(

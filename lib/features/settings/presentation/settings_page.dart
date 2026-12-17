@@ -414,7 +414,8 @@ class SettingsPage extends ConsumerWidget {
                   const SizedBox(width: DsSpacing.xs),
                   Expanded(
                     child: Text(titleOf(l, a),
-                        style: Theme.of(context).textTheme.headlineSmall),
+                        style: Theme.of(context).textTheme.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage)),
                   ),
                 ],
               ),
@@ -569,7 +570,8 @@ class _SettingsHomeState extends ConsumerState<_SettingsHome> {
                 Row(
                   children: <Widget>[
                     Expanded(
-                        child: Text(l.pageSettings, style: t.headlineSmall)),
+                        child: Text(l.pageSettings, style: t.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage))),
                     IconButton(
                       key: const ValueKey<String>('settings-search'),
                       tooltip: l.setSearchHint,

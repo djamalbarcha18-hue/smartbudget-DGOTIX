@@ -56,14 +56,15 @@ class MarketsPage extends ConsumerWidget {
                   const SizedBox(width: DsSpacing.sm),
                   Expanded(
                     child: Text(l.pageMarkets,
-                        style: Theme.of(context).textTheme.headlineSmall),
+                        style: Theme.of(context).textTheme.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage)),
                   ),
                   // The converter, reached from here (not from the menu).
                   IconButton(
                     tooltip: l.navExchangeRates,
                     onPressed: () => context.go('/exchange-rates'),
                     icon: Icon(Icons.currency_exchange_rounded,
-                        color: c.textMuted),
+                        color: c.onPageMuted),
                   ),
                   IconButton(
                     tooltip: l.marketsRefresh,

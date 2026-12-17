@@ -43,7 +43,8 @@ class LegalPage extends StatelessWidget {
                   ],
                   Expanded(
                     child: Text(title,
-                        style: Theme.of(context).textTheme.headlineSmall),
+                        style: Theme.of(context).textTheme.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage)),
                   ),
                 ],
               ),

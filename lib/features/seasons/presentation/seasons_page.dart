@@ -82,10 +82,11 @@ class SeasonsPage extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  Text(l.navSeasons, style: t.headlineSmall),
+                  Text(l.navSeasons, style: t.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage)),
                   const SizedBox(height: DsSpacing.xs),
                   Text(l.seasonsSubtitle,
-                      style: t.bodySmall?.copyWith(color: c.textMuted)),
+                      style: t.bodySmall?.copyWith(color: c.onPageMuted)),
                 ],
               ),
               DsButton(

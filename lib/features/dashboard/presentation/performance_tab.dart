@@ -17,6 +17,7 @@ import 'package:smartbudget/design_system/components/ds_section_header.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
 import 'package:smartbudget/design_system/components/money_privacy.dart';
 import 'package:smartbudget/design_system/components/monthly_bars_chart.dart' show chartAxisLabel, chartNiceStep;
+import 'package:smartbudget/design_system/theme/page_ink.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
@@ -404,17 +405,16 @@ class PerformanceTab extends ConsumerWidget {
           children: <Widget>[
             Expanded(
               child: Text(l.dashTabPerformance,
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleLarge
-                      ?.copyWith(fontWeight: FontWeight.w700)),
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w700, color: context.inkPrimary)),
             ),
             const _PeriodPicker(),
             // The PDF is made on the reports page (its rules per report
             // type, its plan limits): this opens it on the matching report.
             IconButton(
               tooltip: l.reportExportPdf,
-              icon: Icon(Icons.picture_as_pdf_outlined, color: c.textMuted),
+              icon: Icon(Icons.picture_as_pdf_outlined,
+                  color: context.inkMuted),
               onPressed: () => _openReport(context, ref),
             ),
           ],
@@ -481,7 +481,7 @@ class PerformanceTab extends ConsumerWidget {
         const SizedBox(height: DsSpacing.sm),
         Center(
           child: TextButton(
-            style: TextButton.styleFrom(foregroundColor: c.brand),
+            style: TextButton.styleFrom(foregroundColor: context.inkAccent),
             onPressed: () => context.go('/reports'),
             child: Text(l.perfFullReport),
           ),
@@ -598,8 +598,8 @@ class _PeriodPicker extends ConsumerWidget {
           children: <Widget>[
             Text(label(p),
                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    color: c.textMuted, fontWeight: FontWeight.w700)),
-            Icon(Icons.keyboard_arrow_down_rounded, color: c.textMuted),
+                    color: context.inkMuted, fontWeight: FontWeight.w700)),
+            Icon(Icons.keyboard_arrow_down_rounded, color: context.inkMuted),
           ],
         ),
       ),

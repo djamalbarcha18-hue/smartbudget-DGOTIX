@@ -38,7 +38,8 @@ class SupportPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
               Text(l.pageSupport,
-                  style: Theme.of(context).textTheme.headlineSmall),
+                  style: Theme.of(context).textTheme.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage)),
               const SizedBox(height: DsSpacing.xl),
 
               // Contact.

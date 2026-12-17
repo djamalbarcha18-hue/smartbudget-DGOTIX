@@ -47,10 +47,11 @@ class CryptoWalletPage extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            Text(l.cryptoTitle, style: t.headlineSmall),
+            Text(l.cryptoTitle, style: t.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage)),
             const SizedBox(height: DsSpacing.xs),
             Text(l.cryptoHint,
-                style: t.bodyMedium?.copyWith(color: c.textMuted)),
+                style: t.bodyMedium?.copyWith(color: c.onPageMuted)),
             const SizedBox(height: DsSpacing.lg),
             DsButton(
               label: l.cryptoAdd,

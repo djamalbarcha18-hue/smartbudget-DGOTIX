@@ -112,7 +112,8 @@ class _RecurringRulesTab extends ConsumerWidget {
         padding: const EdgeInsets.all(DsSpacing.pageGutter),
         children: <Widget>[
           if (context.isMobile) ...<Widget>[
-            Text(l.navRecurring, style: t.headlineSmall),
+            Text(l.navRecurring, style: t.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage)),
             const SizedBox(height: DsSpacing.md),
             Wrap(
                 spacing: DsSpacing.sm,
@@ -121,7 +122,8 @@ class _RecurringRulesTab extends ConsumerWidget {
           ] else
             Row(
               children: <Widget>[
-                Expanded(child: Text(l.navRecurring, style: t.headlineSmall)),
+                Expanded(child: Text(l.navRecurring, style: t.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage))),
                 for (final Widget b in addButtons) ...<Widget>[
                   b,
                   const SizedBox(width: DsSpacing.sm),
@@ -130,7 +132,7 @@ class _RecurringRulesTab extends ConsumerWidget {
             ),
           const SizedBox(height: DsSpacing.sm),
           Text(l.recurringIntro,
-              style: t.bodyMedium?.copyWith(color: c.textMuted)),
+              style: t.bodyMedium?.copyWith(color: c.onPageMuted)),
           const SizedBox(height: DsSpacing.lg),
           if (rules.isEmpty)
             Padding(

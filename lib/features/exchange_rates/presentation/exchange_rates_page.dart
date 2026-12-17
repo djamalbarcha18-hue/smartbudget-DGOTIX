@@ -131,7 +131,8 @@ class _ExchangeRatesPageState extends ConsumerState<ExchangeRatesPage> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           Text(l.navExchangeRates,
-              style: Theme.of(context).textTheme.headlineSmall),
+              style: Theme.of(context).textTheme.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage)),
           const SizedBox(height: DsSpacing.xl),
 
           // Base currency.

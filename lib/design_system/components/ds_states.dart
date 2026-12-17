@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:smartbudget/design_system/theme/page_ink.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 
@@ -52,7 +53,6 @@ class DsEmpty extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final DsColors c = context.dsColors;
     final TextTheme t = Theme.of(context).textTheme;
     return Center(
       child: Padding(
@@ -60,14 +60,18 @@ class DsEmpty extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            art ?? Icon(icon, size: 40, color: c.brand.withValues(alpha: 0.6)),
+            art ??
+                Icon(icon,
+                    size: 40, color: context.inkAccent.withValues(alpha: 0.6)),
             const SizedBox(height: DsSpacing.md),
-            Text(title, style: t.titleMedium, textAlign: TextAlign.center),
+            Text(title,
+                style: t.titleMedium?.copyWith(color: context.inkPrimary),
+                textAlign: TextAlign.center),
             if (message != null) ...<Widget>[
               const SizedBox(height: DsSpacing.xs),
               Text(
                 message!,
-                style: t.bodySmall,
+                style: t.bodySmall?.copyWith(color: context.inkMuted),
                 textAlign: TextAlign.center,
               ),
             ],
@@ -102,7 +106,10 @@ class DsError extends StatelessWidget {
             const SizedBox(height: DsSpacing.md),
             Text(
               message,
-              style: Theme.of(context).textTheme.bodyMedium,
+              style: Theme.of(context)
+                  .textTheme
+                  .bodyMedium
+                  ?.copyWith(color: context.inkPrimary),
               textAlign: TextAlign.center,
             ),
             if (onRetry != null) ...<Widget>[

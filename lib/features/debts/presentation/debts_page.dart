@@ -54,7 +54,8 @@ class DebtsPage extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           if (context.isMobile) ...<Widget>[
-            Text(l.navDebts, style: Theme.of(context).textTheme.headlineSmall),
+            Text(l.navDebts, style: Theme.of(context).textTheme.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage)),
             const SizedBox(height: DsSpacing.md),
             addBtn,
           ] else
@@ -62,7 +63,8 @@ class DebtsPage extends ConsumerWidget {
               children: <Widget>[
                 Expanded(
                   child: Text(l.navDebts,
-                      style: Theme.of(context).textTheme.headlineSmall),
+                      style: Theme.of(context).textTheme.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage)),
                 ),
                 addBtn,
               ],

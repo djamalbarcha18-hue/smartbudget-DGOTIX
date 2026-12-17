@@ -40,7 +40,8 @@ class GuidePage extends StatelessWidget {
                   Icon(Icons.explore_outlined, color: c.brand),
                   const SizedBox(width: DsSpacing.sm),
                   Expanded(
-                    child: Text(l.guideTitle, style: t.headlineSmall),
+                    child: Text(l.guideTitle, style: t.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage)),
                   ),
                 ],
               ),

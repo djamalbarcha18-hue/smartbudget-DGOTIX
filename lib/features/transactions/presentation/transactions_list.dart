@@ -5,6 +5,7 @@ import 'package:smartbudget/core/l10n/date_text.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
 import 'package:smartbudget/design_system/components/ds_states.dart';
 import 'package:smartbudget/design_system/components/latin_digits_formatter.dart';
+import 'package:smartbudget/design_system/theme/page_ink.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
@@ -257,7 +258,7 @@ class _DayGroupedList extends StatelessWidget {
           child: Text(
             heading(day),
             style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                  color: c.textMuted,
+                  color: context.inkMuted,
                   fontWeight: FontWeight.w700,
                 ),
           ),

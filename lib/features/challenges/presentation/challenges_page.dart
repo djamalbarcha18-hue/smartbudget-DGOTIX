@@ -138,9 +138,10 @@ class ChallengesPage extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Text(l.navChallenges, style: t.headlineSmall),
+          Text(l.navChallenges, style: t.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage)),
           const SizedBox(height: DsSpacing.xs),
-          Text(l.chSubtitle, style: t.bodySmall?.copyWith(color: c.textMuted)),
+          Text(l.chSubtitle, style: t.bodySmall?.copyWith(color: c.onPageMuted)),
           const SizedBox(height: DsSpacing.xl),
           grid(<Widget>[
             _StatTile(

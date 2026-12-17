@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:smartbudget/design_system/theme/page_ink.dart';
 import 'package:smartbudget/features/ai/application/ai_consent.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
 import 'package:smartbudget/features/auth/application/auth_controller.dart';
@@ -82,9 +83,15 @@ class _ExportPdfButtonState extends ConsumerState<ExportPdfButton> {
           dense: true,
           contentPadding: EdgeInsets.zero,
           title: Text(l.reportWithInsight,
-              style: Theme.of(context).textTheme.bodySmall),
+              style: Theme.of(context)
+                  .textTheme
+                  .bodySmall
+                  ?.copyWith(color: context.inkPrimary)),
           subtitle: Text(l.reportInsightHint,
-              style: Theme.of(context).textTheme.labelSmall),
+              style: Theme.of(context)
+                  .textTheme
+                  .labelSmall
+                  ?.copyWith(color: context.inkMuted)),
         ),
         button,
       ],
