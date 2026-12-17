@@ -204,8 +204,8 @@ class DsColors extends ThemeExtension<DsColors> {
     shadow: Color(0x66020F0C), // deep green-black, not pure black
   );
 
-  /// Emerald Night's chart cards: a very light mint card that sits on the
-  /// deep emerald page, with dark-green text, so charts read like paper.
+  /// Emerald Night's cards (and its top bar): white cards on the deep
+  /// emerald page, with dark-green text; only the page stays green.
   static const DsColors emeraldMint = DsColors(
     brand: Color(0xFF0B7A63),
     brandStrong: Color(0xFF085C4B),
@@ -214,10 +214,10 @@ class DsColors extends ThemeExtension<DsColors> {
     saving: Color(0xFF2F63B8),
     net: Color(0xFF1A6C7C),
     warning: Color(0xFF8A5E0F),
-    bgPage: Color(0xFFEAF5F0),
-    bgElevated: Color(0xFFF7FCFA),
-    surface: Color(0xFFF2FAF6),
-    surfaceMuted: Color(0xFFE3F1EA),
+    bgPage: Color(0xFFF4FAF7),
+    bgElevated: Color(0xFFFFFFFF),
+    surface: Color(0xFFFFFFFF),
+    surfaceMuted: Color(0xFFEAF4EF),
     border: Color(0x1F0B3B30), // deep green @ 12%
     borderStrong: Color(0x380B3B30),
     textPrimary: Color(0xFF0B3B30),

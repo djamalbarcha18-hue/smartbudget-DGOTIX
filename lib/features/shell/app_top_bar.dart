@@ -19,6 +19,7 @@ import 'package:smartbudget/design_system/components/glass_panel.dart';
 import 'package:smartbudget/design_system/components/press_scale.dart';
 import 'package:smartbudget/design_system/motion/ds_active.dart';
 import 'package:smartbudget/design_system/motion/ds_motion.dart';
+import 'package:smartbudget/design_system/theme/light_card_theme.dart';
 import 'package:smartbudget/design_system/tokens/ds_breakpoints.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
@@ -205,8 +206,12 @@ class AppTopBar extends StatelessWidget {
   static const double _slimHeight = 48;
   static const double _slimScale = 0.84;
 
+  // Emerald Night draws the bar white, like its cards (see LightCardTheme).
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      LightCardTheme(child: Builder(builder: _bar));
+
+  Widget _bar(BuildContext context) {
     final DsColors c = context.dsColors;
     final bool isMobile = context.isMobile;
 
