@@ -9,14 +9,14 @@ import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
-  test('only Black Gold keeps the colored logo on a dark surface', () {
-    expect(BrandAssets.keepsColoredLogo(DsColors.black), isTrue);
+  test('only Emerald Night keeps the colored logo on a dark surface', () {
+    expect(BrandAssets.keepsColoredLogo(DsColors.emerald), isTrue);
     for (final DsColors c in <DsColors>[
       DsColors.dark,
       DsColors.light,
       DsColors.beige,
       DsColors.sage,
-      DsColors.pomegranate,
+      DsColors.blush,
     ]) {
       expect(BrandAssets.keepsColoredLogo(c), isFalse);
     }
@@ -34,8 +34,8 @@ void main() {
     ('light', DsColors.light, Brightness.light),
     ('beige', DsColors.beige, Brightness.light),
     ('sage', DsColors.sage, Brightness.light),
-    ('pomegranate', DsColors.pomegranate, Brightness.light),
-    ('black gold', DsColors.black, Brightness.dark),
+    ('blush', DsColors.blush, Brightness.light),
+    ('emerald night', DsColors.emerald, Brightness.dark),
   ]) {
     testWidgets('$name: "Budget" keeps the logo blue', (WidgetTester t) async {
       await t.pumpWidget(MaterialApp(

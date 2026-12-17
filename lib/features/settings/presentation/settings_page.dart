@@ -461,8 +461,8 @@ class _SettingsHomeState extends ConsumerState<_SettingsHome> {
             l.themeClassic,
             l.themeBeige,
             l.themeSage,
-            l.themePomegranate,
-            l.themeBlack,
+            l.themeBlush,
+            l.themeEmerald,
           ],
         ])
           (w, SettingsArea.appearance),
@@ -874,16 +874,16 @@ class _ThemeStylePicker extends ConsumerWidget {
         AppThemeStyle.classic => DsColors.light,
         AppThemeStyle.beige => DsColors.beige,
         AppThemeStyle.sage => DsColors.sage,
-        AppThemeStyle.pomegranate => DsColors.pomegranate,
-        AppThemeStyle.black => DsColors.black,
+        AppThemeStyle.blush => DsColors.blush,
+        AppThemeStyle.emerald => DsColors.emerald,
       };
 
   static String _label(AppLocalizations l, AppThemeStyle s) => switch (s) {
         AppThemeStyle.classic => l.themeClassic,
         AppThemeStyle.beige => l.themeBeige,
         AppThemeStyle.sage => l.themeSage,
-        AppThemeStyle.pomegranate => l.themePomegranate,
-        AppThemeStyle.black => l.themeBlack,
+        AppThemeStyle.blush => l.themeBlush,
+        AppThemeStyle.emerald => l.themeEmerald,
       };
 
   @override
@@ -897,12 +897,12 @@ class _ThemeStylePicker extends ConsumerWidget {
       if (style == current) return;
       final bool pro = style != AppThemeStyle.classic;
       if (pro && !PlanLimits.allow(context, Feature.proThemes)) return;
-      final bool dark = style == AppThemeStyle.black ||
+      final bool dark = style == AppThemeStyle.emerald ||
           (!pro && Theme.of(context).brightness == Brightness.dark);
       ThemeReveal.run(from, to: themeColors(style, dark: dark).bgPage, () {
         ref.read(themeStyleProvider.notifier).set(style);
-        // Black is a dark theme, the other Pro themes are light: show it.
-        if (style == AppThemeStyle.black) {
+        // Emerald is a dark theme, the other Pro themes are light: show it.
+        if (style == AppThemeStyle.emerald) {
           if (mode != ThemeMode.dark) {
             ref.read(themeModeProvider.notifier).set(ThemeMode.dark);
           }

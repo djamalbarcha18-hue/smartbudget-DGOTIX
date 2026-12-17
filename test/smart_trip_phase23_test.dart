@@ -748,7 +748,7 @@ void main() {
       await pump(tester, const TripSharePage(tripId: 'a'),
           prefs: <String, Object>{
             ...stored(<Trip>[trip('a', from: -9, to: -3, budget: 1500)], five),
-            'flutter.sb_theme_style': 'pomegranate',
+            'flutter.sb_theme_style': 'blush',
           },
           overrides: <Override>[
             effectivePlanProvider.overrideWithValue(Plan.pro),
@@ -760,13 +760,13 @@ void main() {
                   matching: find.byType(ColoredBox))
               .first)
           .color;
-      expect(background(), ShareCardSkin.pomegranate.solid);
+      expect(background(), ShareCardSkin.blush.solid);
       await tester.tap(find.bySemanticsLabel('Blue'));
       await tester.pumpAndSettle();
       expect(background(), TripCardColor.blue.color);
       await tester.tap(find.bySemanticsLabel('In my theme colours'));
       await tester.pumpAndSettle();
-      expect(background(), ShareCardSkin.pomegranate.solid);
+      expect(background(), ShareCardSkin.blush.solid);
     });
 
     testWidgets('with a photo from the gallery, and back to the default',
@@ -890,13 +890,13 @@ void main() {
         File('${out.path}/trip-card-clear-ar.png').writeAsBytesSync(png);
       });
 
-      testWidgets('Black Gold: a touch of gold on the photo, or plain white',
+      testWidgets('Emerald Night: a touch of emerald on the photo, or plain white',
           (WidgetTester tester) async {
         await pump(tester, const TripSharePage(tripId: 'a'),
             prefs: <String, Object>{
               ...stored(
                   <Trip>[trip('a', from: -9, to: -3, budget: 1500)], five),
-              'flutter.sb_theme_style': 'black',
+              'flutter.sb_theme_style': 'emerald',
             },
             overrides: <Override>[
               effectivePlanProvider.overrideWithValue(Plan.pro),
@@ -907,7 +907,7 @@ void main() {
         Finder gold() => find.descendant(
             of: find.byType(TripShareCard),
             matching: find.byWidgetPredicate((Widget w) =>
-                w is Text && w.style?.color == ShareCardSkin.blackGold.accent));
+                w is Text && w.style?.color == ShareCardSkin.emerald.accent));
         // The total in gold; the colours stay hidden.
         expect(gold(), findsOneWidget);
         expect(find.bySemanticsLabel('Green'), findsNothing);

@@ -293,8 +293,8 @@ void main() {
       DsColors.dark,
       DsColors.beige,
       DsColors.sage,
-      DsColors.pomegranate,
-      DsColors.black,
+      DsColors.blush,
+      DsColors.emerald,
     ]) {
       for (final Color color in <Color>[c.income, c.expense]) {
         final Color tint =

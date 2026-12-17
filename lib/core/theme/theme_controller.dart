@@ -11,17 +11,17 @@ import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 /// in shared_preferences — a per-viewer convenience, never financial data — and
 /// every read/write is guarded so a storage failure can never break the app.
 /// The colours of the light theme: Classic (free) or a Pro theme.
-enum AppThemeStyle { classic, beige, sage, pomegranate, black }
+enum AppThemeStyle { classic, beige, sage, blush, emerald }
 
-/// The colours a theme shows, as app.dart builds it: Black Gold is the dark
+/// The colours a theme shows, as app.dart builds it: Emerald Night is the dark
 /// Pro theme (its light side stays classic), the others are light.
 DsColors themeColors(AppThemeStyle style, {required bool dark}) => dark
-    ? (style == AppThemeStyle.black ? DsColors.black : DsColors.dark)
+    ? (style == AppThemeStyle.emerald ? DsColors.emerald : DsColors.dark)
     : switch (style) {
         AppThemeStyle.beige => DsColors.beige,
         AppThemeStyle.sage => DsColors.sage,
-        AppThemeStyle.pomegranate => DsColors.pomegranate,
-        AppThemeStyle.classic || AppThemeStyle.black => DsColors.light,
+        AppThemeStyle.blush => DsColors.blush,
+        AppThemeStyle.classic || AppThemeStyle.emerald => DsColors.light,
       };
 
 /// The chosen light-theme colours (see AppEnv.proThemes). Stored on the
@@ -45,7 +45,14 @@ class ThemeStyleController extends Notifier<AppThemeStyle> {
   Future<void> _load() async {
     try {
       final SharedPreferences prefs = await SharedPreferences.getInstance();
-      final String? name = prefs.getString(_key);
+      final String? stored = prefs.getString(_key);
+      // Themes that were replaced: Pomegranate is now Blush, Black Gold is
+      // now Emerald Night.
+      final String? name = switch (stored) {
+        'pomegranate' => AppThemeStyle.blush.name,
+        'black' => AppThemeStyle.emerald.name,
+        _ => stored,
+      };
       if (name != null) {
         state = AppThemeStyle.values.firstWhere(
             (AppThemeStyle s) => s.name == name,
