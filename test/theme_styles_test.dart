@@ -125,6 +125,19 @@ void main() {
       }
     });
 
+    test('Blush: pink stays off the charts, other themes chart in their brand',
+        () {
+      expect(DsColors.blush.chartAccent, DsColors.light.brand);
+      for (final DsColors c in <DsColors>[
+        DsColors.light,
+        DsColors.beige,
+        DsColors.sage,
+        DsColors.emerald,
+      ]) {
+        expect(c.chartAccent, c.brand);
+      }
+    });
+
     test('Emerald Night: income stays apart from the emerald accent', () {
       const DsColors c = DsColors.emerald;
       final double hi = HSLColor.fromColor(c.income).hue;

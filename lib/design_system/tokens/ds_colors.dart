@@ -203,6 +203,11 @@ class DsColors extends ThemeExtension<DsColors> {
     shadow: Color(0x80000000),
   );
 
+  /// The colour charts draw their own lines and marks in (the expense and
+  /// net curves, the net line of the monthly bars). Blush keeps its pink
+  /// for backgrounds and buttons only, so its charts use the standard blue.
+  Color get chartAccent => brand == blush.brand ? light.brand : brand;
+
   @override
   DsColors copyWith({
     Color? brand,

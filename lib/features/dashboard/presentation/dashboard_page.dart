@@ -615,7 +615,7 @@ class MonthlyComparisonCard extends ConsumerWidget {
       children: <Widget>[
         _LegendDot(color: c.income, label: l.legendIncome),
         _LegendDot(color: c.expense, label: l.legendExpenses),
-        _LegendDot(color: c.brand, label: l.legendNet),
+        _LegendDot(color: c.chartAccent, label: l.legendNet),
       ],
     );
     final Widget header = DsSectionHeader(
@@ -655,7 +655,7 @@ class MonthlyComparisonCard extends ConsumerWidget {
                       points: points,
                       income: c.income,
                       expense: c.expense,
-                      net: c.brand,
+                      net: c.chartAccent,
                       loss: c.expense,
                       axis: c.textFaint,
                       grid: c.border,

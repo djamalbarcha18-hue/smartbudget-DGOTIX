@@ -12,6 +12,7 @@ import 'package:smartbudget/core/money/money_formatter.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/core/text/ltr.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
+import 'package:smartbudget/design_system/brand/brand_assets.dart';
 import 'package:smartbudget/design_system/components/ds_section_header.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
 import 'package:smartbudget/design_system/components/money_privacy.dart';
@@ -877,7 +878,7 @@ class _TrendChartState extends ConsumerState<_TrendChart> {
             (w.period == PerfPeriod.custom && !w.monthly)
         ? DateTime(w.end.year, w.end.month, w.end.day - 1)
         : w.bucketStarts.last;
-    final Color line = m == PerfMetric.income ? c.income : c.brand;
+    final Color line = m == PerfMetric.income ? c.income : c.chartAccent;
     final bool empty = s.every((int v) => v == 0) && forecast == null;
 
     Widget chart() => LayoutBuilder(
@@ -1029,7 +1030,8 @@ class _TrendChartState extends ConsumerState<_TrendChart> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
                 decoration: BoxDecoration(
-                  color: c.brand,
+                  // The PRO badge stays in the logo blue in every theme.
+                  color: BrandAssets.logoBlue,
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text('PRO',
