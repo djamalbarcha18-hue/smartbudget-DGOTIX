@@ -34,21 +34,20 @@ abstract final class DsTheme {
         lang: lang,
       );
 
-  /// Emerald Night (Pro): deep green-black and emerald, the dark Pro theme.
-  static ThemeData emerald({AppLang lang = AppLang.en}) => _build(
-        brightness: Brightness.dark,
-        colors: DsColors.emerald,
-        glass: DsGlass.emerald,
-        lang: lang,
-      );
-
-  /// The light mint cards that hold charts inside Emerald Night.
-  static ThemeData emeraldMint({AppLang lang = AppLang.en}) => _build(
-        brightness: Brightness.light,
-        colors: DsColors.emeraldMint,
-        glass: DsGlass.emeraldMint,
-        lang: lang,
-      );
+  /// Emerald Night (Pro): a deep emerald page with white cards. Light
+  /// everywhere a card, sheet or dialog is drawn; what sits straight on the
+  /// page (titles, tabs) uses DsColors.onPage and its siblings.
+  static ThemeData emerald({AppLang lang = AppLang.en}) {
+    const DsColors c = DsColors.emerald;
+    final ThemeData t = _build(
+      brightness: Brightness.light,
+      colors: c,
+      glass: DsGlass.emerald,
+      lang: lang,
+    );
+    // Menus, sheets and drawers are white like the cards.
+    return t.copyWith(canvasColor: c.bgElevated);
+  }
 
   /// Blush (Pro): blush pink and deep berry.
   static ThemeData blush({AppLang lang = AppLang.en}) => _build(

@@ -7,6 +7,7 @@ import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/components/ds_states.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
 import 'package:smartbudget/design_system/components/latin_digits_formatter.dart';
+import 'package:smartbudget/design_system/theme/page_ink.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
@@ -35,7 +36,8 @@ class FinancialHealthPage extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Text(l.pageFinancialHealth,
-              style: Theme.of(context).textTheme.headlineSmall),
+              style: Theme.of(context).textTheme.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage)),
           const SizedBox(height: DsSpacing.xl),
           if (!hasData)
             Padding(
@@ -174,7 +176,10 @@ class _HealthBody extends ConsumerWidget {
         // ---- Dimensions (pillars) ----
         const SizedBox(height: DsSpacing.xxl),
         Text(l.healthDimensions,
-            style: Theme.of(context).textTheme.titleMedium),
+            style: Theme.of(context)
+                .textTheme
+                .titleMedium
+                ?.copyWith(color: context.inkPrimary)),
         const SizedBox(height: DsSpacing.md),
         for (final HealthPillar p in r.pillars)
           Padding(

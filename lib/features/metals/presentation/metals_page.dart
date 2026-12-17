@@ -60,9 +60,10 @@ class MetalsPage extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Text(l.metalsTitle, style: t.headlineSmall),
+          Text(l.metalsTitle, style: t.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage)),
           const SizedBox(height: DsSpacing.xs),
-          Text(l.metalsHint, style: t.bodyMedium?.copyWith(color: c.textMuted)),
+          Text(l.metalsHint, style: t.bodyMedium?.copyWith(color: c.onPageMuted)),
           const SizedBox(height: DsSpacing.lg),
           DsButton(
             label: l.metalsAdd,

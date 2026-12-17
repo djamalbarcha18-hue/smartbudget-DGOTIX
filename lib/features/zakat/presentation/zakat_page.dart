@@ -134,7 +134,8 @@ class _ZakatPageState extends ConsumerState<ZakatPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Text(l.navZakat, style: Theme.of(context).textTheme.headlineSmall),
+          Text(l.navZakat, style: Theme.of(context).textTheme.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage)),
           const SizedBox(height: DsSpacing.xl),
 
           // The answer first; what it is worked out from comes below.

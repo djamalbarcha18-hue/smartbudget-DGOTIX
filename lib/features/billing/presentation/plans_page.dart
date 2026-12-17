@@ -78,15 +78,19 @@ class PlansPage extends ConsumerWidget {
               Row(
                 children: <Widget>[
                   Icon(Icons.workspace_premium_outlined,
-                      color: context.dsColors.brand),
+                      color: context.dsColors.onPageAccent),
                   const SizedBox(width: DsSpacing.sm),
                   BrandedTitle(l.plansTitle,
-                      style: Theme.of(context).textTheme.headlineSmall),
+                      style: Theme.of(context).textTheme.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage)),
                 ],
               ),
               const SizedBox(height: DsSpacing.xs),
               Text(l.plansSubtitle,
-                  style: Theme.of(context).textTheme.bodySmall),
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodySmall
+                      ?.copyWith(color: context.dsColors.onPageMuted)),
               const SizedBox(height: DsSpacing.xl),
               if (payTest) const _PayTestBanner(),
               if (AppEnv.betaAllAccess) const _BetaBanner(),

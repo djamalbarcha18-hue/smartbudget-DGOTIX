@@ -1052,7 +1052,7 @@ class _Tabs extends ConsumerWidget {
                           const TextStyle())
                       .copyWith(
                           fontWeight: FontWeight.w700,
-                          color: tab == i ? c.brand : c.textMuted),
+                          color: tab == i ? c.onPageAccent : c.onPageMuted),
                   child: Text(label),
                 ),
               ),
@@ -1062,7 +1062,11 @@ class _Tabs extends ConsumerWidget {
 
     return DecoratedBox(
       decoration: BoxDecoration(
-          border: Border(bottom: BorderSide(color: c.border))),
+          border: Border(
+              bottom: BorderSide(
+                  color: c.darkPage
+                      ? c.onPageMuted.withValues(alpha: 0.2)
+                      : c.border))),
       child: Column(
         children: <Widget>[
           Row(
@@ -1086,7 +1090,7 @@ class _Tabs extends ConsumerWidget {
                   child: Container(
                     height: 3,
                     decoration: BoxDecoration(
-                      color: c.brand,
+                      color: c.onPageAccent,
                       borderRadius: DsRadius.brPill,
                     ),
                   ),

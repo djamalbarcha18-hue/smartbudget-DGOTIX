@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:smartbudget/design_system/theme/page_ink.dart';
 import 'package:smartbudget/features/auth/presentation/mfa_section.dart';
 import 'package:smartbudget/features/referrals/presentation/invite_rewards_card.dart';
 import 'package:smartbudget/features/settings/presentation/optional_features_section.dart';
@@ -414,7 +415,8 @@ class SettingsPage extends ConsumerWidget {
                   const SizedBox(width: DsSpacing.xs),
                   Expanded(
                     child: Text(titleOf(l, a),
-                        style: Theme.of(context).textTheme.headlineSmall),
+                        style: Theme.of(context).textTheme.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage)),
                   ),
                 ],
               ),
@@ -569,11 +571,13 @@ class _SettingsHomeState extends ConsumerState<_SettingsHome> {
                 Row(
                   children: <Widget>[
                     Expanded(
-                        child: Text(l.pageSettings, style: t.headlineSmall)),
+                        child: Text(l.pageSettings, style: t.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage))),
                     IconButton(
                       key: const ValueKey<String>('settings-search'),
                       tooltip: l.setSearchHint,
-                      icon: const Icon(Icons.search_rounded),
+                      icon: Icon(Icons.search_rounded,
+                          color: context.inkAccent),
                       onPressed: () => setState(() => _query = ''),
                     ),
                   ],

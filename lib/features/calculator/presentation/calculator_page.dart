@@ -102,7 +102,8 @@ class _CalculatorPageState extends State<CalculatorPage> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
                     Text(l.navCalculator,
-                        style: Theme.of(context).textTheme.headlineSmall),
+                        style: Theme.of(context).textTheme.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage)),
                     const SizedBox(height: DsSpacing.lg),
                     GlassCard(
                       child: Column(

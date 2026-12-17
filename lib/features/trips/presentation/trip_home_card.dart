@@ -12,6 +12,7 @@ import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/icons/sb_icons.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
 import 'package:smartbudget/design_system/components/money_privacy.dart';
+import 'package:smartbudget/design_system/theme/page_ink.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
@@ -54,6 +55,7 @@ class TripHomeCard extends ConsumerWidget {
       return Align(
         alignment: AlignmentDirectional.centerStart,
         child: TextButton.icon(
+          style: TextButton.styleFrom(foregroundColor: context.inkAccent),
           icon: const Icon(Icons.flight_takeoff_outlined, size: 18),
           label: Text(l.tripNew),
           onPressed: () => TripEditorSheet.show(context),

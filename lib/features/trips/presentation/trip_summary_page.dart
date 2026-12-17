@@ -75,7 +75,8 @@ class TripSummaryPage extends ConsumerWidget {
             children: <Widget>[
               const DsBackButton(fallbackRoute: '/trips'),
               const SizedBox(width: DsSpacing.xs),
-              Expanded(child: Text(l.tripSummaryTitle, style: t.headlineSmall)),
+              Expanded(child: Text(l.tripSummaryTitle, style: t.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage))),
             ],
           ),
           const SizedBox(height: DsSpacing.md),

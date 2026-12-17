@@ -192,7 +192,8 @@ class _ZakatEnginePageState extends ConsumerState<ZakatEnginePage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Text(l.navZakat, style: Theme.of(context).textTheme.headlineSmall),
+          Text(l.navZakat, style: Theme.of(context).textTheme.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage)),
           const SizedBox(height: DsSpacing.xs),
           _MethodChip(rules: o.rules, onTap: _openMethod),
           const SizedBox(height: DsSpacing.lg),

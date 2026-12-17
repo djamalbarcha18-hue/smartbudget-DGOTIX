@@ -35,7 +35,7 @@ void main() {
     ('beige', DsColors.beige, Brightness.light),
     ('sage', DsColors.sage, Brightness.light),
     ('blush', DsColors.blush, Brightness.light),
-    ('emerald night', DsColors.emerald, Brightness.dark),
+    ('emerald night', DsColors.emerald, Brightness.light),
   ]) {
     testWidgets('$name: "Budget" keeps the logo blue', (WidgetTester t) async {
       await t.pumpWidget(MaterialApp(

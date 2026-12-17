@@ -226,12 +226,13 @@ class _StatementImportPageState extends ConsumerState<StatementImportPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Text(l.importStatementTitle, style: t.headlineSmall),
+          Text(l.importStatementTitle, style: t.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage)),
           const SizedBox(height: DsSpacing.sm),
           Text(l.importStatementHint,
-              style: t.bodyMedium?.copyWith(color: c.textMuted)),
+              style: t.bodyMedium?.copyWith(color: c.onPageMuted)),
           const SizedBox(height: DsSpacing.sm),
-          line(l.importOnDevice, c.textMuted, Icons.lock_outline_rounded),
+          line(l.importOnDevice, c.onPageMuted, Icons.lock_outline_rounded),
           const SizedBox(height: DsSpacing.lg),
           DsButton(
             label: l.importChooseFile,

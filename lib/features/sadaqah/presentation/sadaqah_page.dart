@@ -112,7 +112,8 @@ class _SadaqahPageState extends ConsumerState<SadaqahPage> {
         children: <Widget>[
           Row(
             children: <Widget>[
-              Expanded(child: Text(s.title, style: t.headlineSmall)),
+              Expanded(child: Text(s.title, style: t.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage))),
               IconButton(
                 tooltip:
                     st.hideAmounts ? l.sadaqahShowAmounts : l.sadaqahHideAmounts,

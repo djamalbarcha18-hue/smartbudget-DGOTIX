@@ -379,28 +379,34 @@ class _NotificationCenterPanelState
                         DsSpacing.lg, DsSpacing.md, DsSpacing.sm, 0),
                     child: Row(
                       children: <Widget>[
-                        Flexible(
-                          flex: 3,
-                          child: Text(
-                            l.alertsSection,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: t.titleSmall?.copyWith(
-                                color: c.textPrimary,
-                                fontWeight: FontWeight.w700),
+                        // The title takes the room it needs first; the
+                        // button shrinks before the title is cut.
+                        Expanded(
+                          child: Row(
+                            children: <Widget>[
+                              Flexible(
+                                child: Text(
+                                  l.alertsSection,
+                                  maxLines: 1,
+                                  softWrap: false,
+                                  overflow: TextOverflow.fade,
+                                  style: t.titleSmall?.copyWith(
+                                      color: c.textPrimary,
+                                      fontWeight: FontWeight.w700),
+                                ),
+                              ),
+                              if (unread.isNotEmpty) ...<Widget>[
+                                const SizedBox(width: DsSpacing.sm),
+                                _SoftPill(
+                                  text: '${unread.length}',
+                                  color: c.expense,
+                                ),
+                              ],
+                            ],
                           ),
                         ),
-                        if (unread.isNotEmpty) ...<Widget>[
-                          const SizedBox(width: DsSpacing.sm),
-                          _SoftPill(
-                            text: '${unread.length}',
-                            color: c.expense,
-                          ),
-                        ],
-                        const Spacer(),
                         if (unread.isNotEmpty)
                           Flexible(
-                            flex: 4,
                             child: TextButton(
                             onPressed: widget.onMarkAllRead,
                             style: TextButton.styleFrom(
@@ -551,11 +557,21 @@ class _NotificationRow extends StatelessWidget {
       _ => v.color,
     };
     final BorderRadius radius = BorderRadius.circular(14);
+    // Calm, neutral rows in every theme (a coloured wash turned pink on
+    // light pink themes): the kind's colour stays on the icon, and an unread
+    // row is a raised card with a soft edge in that colour.
+    final bool dark = Theme.of(context).brightness == Brightness.dark;
+    final Color neutral = dark
+        ? Color.lerp(c.surface, Colors.white, 0.03)!
+        : Color.lerp(c.surface, c.textPrimary, 0.035)!;
     return Material(
-      color: unread
-          ? accent.withValues(alpha: 0.07)
-          : c.surfaceMuted.withValues(alpha: 0.45),
-      borderRadius: radius,
+      color: unread ? c.surface : neutral,
+      shape: RoundedRectangleBorder(
+        borderRadius: radius,
+        side: unread
+            ? BorderSide(color: accent.withValues(alpha: 0.28))
+            : BorderSide.none,
+      ),
       child: InkWell(
         onTap: onTap,
         borderRadius: radius,

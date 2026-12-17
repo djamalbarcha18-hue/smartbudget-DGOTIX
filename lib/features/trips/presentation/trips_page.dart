@@ -78,10 +78,11 @@ class TripsPage extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  Text(l.navTrips, style: t.headlineSmall),
+                  Text(l.navTrips, style: t.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage)),
                   const SizedBox(height: DsSpacing.xs),
                   Text(l.tripsSubtitle,
-                      style: t.bodySmall?.copyWith(color: c.textMuted)),
+                      style: t.bodySmall?.copyWith(color: c.onPageMuted)),
                 ],
               ),
               DsButton(

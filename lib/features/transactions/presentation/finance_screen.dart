@@ -44,7 +44,8 @@ class FinanceScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
                   Text(title,
-                      style: Theme.of(context).textTheme.headlineSmall),
+                      style: Theme.of(context).textTheme.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage)),
                   const SizedBox(height: DsSpacing.md),
                   const Expanded(
                       child: TransactionsListView(bottomRoom: 96)),
@@ -129,7 +130,8 @@ class FinanceScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           if (isMobile) ...<Widget>[
-            Text(title, style: Theme.of(context).textTheme.headlineSmall),
+            Text(title, style: Theme.of(context).textTheme.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage)),
             const SizedBox(height: DsSpacing.md),
             Wrap(spacing: DsSpacing.sm, runSpacing: DsSpacing.sm, children: addButtons),
           ] else
@@ -137,7 +139,8 @@ class FinanceScreen extends StatelessWidget {
               children: <Widget>[
                 Expanded(
                   child: Text(title,
-                      style: Theme.of(context).textTheme.headlineSmall),
+                      style: Theme.of(context).textTheme.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage)),
                 ),
                 for (final Widget b in addButtons) ...<Widget>[
                   b,

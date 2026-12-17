@@ -13,6 +13,7 @@ import 'package:smartbudget/design_system/brand/branded_title.dart';
 import 'package:smartbudget/design_system/components/ds_states.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
 import 'package:smartbudget/design_system/components/money_privacy.dart';
+import 'package:smartbudget/design_system/theme/page_ink.dart';
 import 'package:smartbudget/design_system/tokens/ds_breakpoints.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
@@ -60,7 +61,8 @@ class ReportsPage extends ConsumerWidget {
           children: <Widget>[
             // Named as in the menu, so the page is recognised.
             BrandedTitle(l.navReports,
-                style: Theme.of(context).textTheme.headlineSmall),
+                style: Theme.of(context).textTheme.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage)),
             const SizedBox(height: DsSpacing.lg),
             if (nothingYet)
               Padding(
@@ -285,10 +287,8 @@ class _PeriodStepper extends ConsumerWidget {
               label,
               key: ValueKey<String>(label),
               textAlign: TextAlign.center,
-              style: Theme.of(context)
-                  .textTheme
-                  .titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w800),
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.w800, color: context.inkPrimary),
             ),
           ),
         ),

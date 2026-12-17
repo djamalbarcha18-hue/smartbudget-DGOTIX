@@ -38,7 +38,8 @@ class AssistantPage extends ConsumerWidget {
               Row(
                 children: <Widget>[
                   BrandedTitle(l.brandAi,
-                      style: Theme.of(context).textTheme.headlineSmall),
+                      style: Theme.of(context).textTheme.headlineSmall
+            ?.copyWith(color: context.dsColors.onPage)),
                 ],
               ),
               const SizedBox(height: DsSpacing.xs),

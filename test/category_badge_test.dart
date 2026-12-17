@@ -52,7 +52,7 @@ void contrastTests() {
       DsColors.sage: Brightness.light,
       DsColors.blush: Brightness.light,
       DsColors.dark: Brightness.dark,
-      DsColors.emerald: Brightness.dark,
+      DsColors.emerald: Brightness.light,
     };
     themes.forEach((DsColors c, Brightness b) {
       for (final CategoryFamily f in CategoryFamily.values) {

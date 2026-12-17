@@ -423,10 +423,6 @@ Color chartOtherColor(Brightness b,
     {TransactionType type = TransactionType.expense, DsColors? colors}) {
   final bool dark = b == Brightness.dark;
   if (type == TransactionType.income) {
-    // Emerald Night: a quiet green-grey instead of the blue-grey.
-    if (dark && colors?.brand == DsColors.emerald.brand) {
-      return const Color(0xFF4F6B62);
-    }
     return dark ? const Color(0xFF4B5563) : const Color(0xFFA9B4BF);
   }
   return dark ? const Color(0xFF6B5552) : const Color(0xFFC9A9A6);
