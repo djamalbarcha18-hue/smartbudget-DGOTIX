@@ -129,10 +129,10 @@ class DsGlass extends ThemeExtension<DsGlass> {
   /// Near-white surfaces with a berry edge for the blush theme.
   static const DsGlass blush = DsGlass(
     blurSigma: 14,
-    fill: Color(0xE6FFFCFD),
-    fillTop: Color(0xF5FFFCFD),
-    fillStrong: Color(0xEBFFFCFD),
-    borderColor: Color(0x2E9D174D),
+    fill: Color(0xF2FFFFFF),
+    fillTop: Color(0xFAFFFFFF),
+    fillStrong: Color(0xF5FFFFFF),
+    borderColor: Color(0x249D174D),
     hoverBorder: Color(0x669D174D),
     highlight: Color(0x80FFFFFF),
     glow: Color(0x1A9D174D),

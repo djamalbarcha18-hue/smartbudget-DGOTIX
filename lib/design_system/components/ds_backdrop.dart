@@ -96,14 +96,13 @@ class _BackdropPainter extends CustomPainter {
     ],
   );
 
-  // Blush: soft pink paper, with gentle pink light pools.
+  // Blush: near-white paper with only a whisper of pink light.
   static const _BackdropPainter blush = _BackdropPainter(
-    top: Color(0xFFFFF1F6),
-    bottom: Color(0xFFFDE8F1),
+    top: Color(0xFFFFFBFC),
+    bottom: Color(0xFFFFF6F9),
     glows: <_Glow>[
-      _Glow(Offset(0.0, 0.22), 0.5, Color(0x1FF472B6)),
-      _Glow(Offset(0.98, 0.04), 0.42, Color(0x14DB2777)),
-      _Glow(Offset(1.0, 1.0), 0.55, Color(0x29F472B6)),
+      _Glow(Offset(0.98, 0.04), 0.42, Color(0x0ADB2777)),
+      _Glow(Offset(1.0, 1.0), 0.55, Color(0x0FF472B6)),
     ],
   );
 
