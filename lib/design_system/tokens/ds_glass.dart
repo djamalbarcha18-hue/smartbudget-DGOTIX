@@ -129,10 +129,10 @@ class DsGlass extends ThemeExtension<DsGlass> {
   /// Near-white surfaces with a berry edge for the blush theme.
   static const DsGlass blush = DsGlass(
     blurSigma: 14,
-    fill: Color(0xE6FFFCFD),
-    fillTop: Color(0xF5FFFCFD),
-    fillStrong: Color(0xEBFFFCFD),
-    borderColor: Color(0x2E9D174D),
+    fill: Color(0xF2FFFFFF),
+    fillTop: Color(0xFAFFFFFF),
+    fillStrong: Color(0xF5FFFFFF),
+    borderColor: Color(0x249D174D),
     hoverBorder: Color(0x669D174D),
     highlight: Color(0x80FFFFFF),
     glow: Color(0x1A9D174D),
@@ -144,21 +144,39 @@ class DsGlass extends ThemeExtension<DsGlass> {
     ],
   );
 
-  /// Deep green surfaces with an emerald edge on hover for Emerald Night.
+  /// Forest-green surfaces with a soft teal edge on hover for Emerald Night.
   static const DsGlass emerald = DsGlass(
     blurSigma: 16,
-    fill: Color(0xE60D2E28),
-    fillTop: Color(0xF0123A33),
-    fillStrong: Color(0xF20A2520),
-    borderColor: Color(0x1AFFFFFF),
-    hoverBorder: Color(0x662EC7A4),
-    highlight: Color(0x14FFFFFF),
-    glow: Color(0x1F2EC7A4),
+    fill: Color(0xEB103D33),
+    fillTop: Color(0xF216483B),
+    fillStrong: Color(0xF50C2C25),
+    borderColor: Color(0x2483D8C1),
+    hoverBorder: Color(0x662BC4A3),
+    highlight: Color(0x14F1F7F4),
+    glow: Color(0x1F2BC4A3),
     shadow: <BoxShadow>[
-      BoxShadow(color: Color(0x66000000), blurRadius: 26, offset: Offset(0, 12)),
+      BoxShadow(color: Color(0x66020F0C), blurRadius: 26, offset: Offset(0, 12)),
     ],
     hoverShadow: <BoxShadow>[
-      BoxShadow(color: Color(0x80000000), blurRadius: 32, offset: Offset(0, 16)),
+      BoxShadow(color: Color(0x80020F0C), blurRadius: 32, offset: Offset(0, 16)),
+    ],
+  );
+
+  /// Emerald Night's chart cards: near-opaque light mint, a soft green edge.
+  static const DsGlass emeraldMint = DsGlass(
+    blurSigma: 12,
+    fill: Color(0xF7F2FAF6),
+    fillTop: Color(0xFCF7FCFA),
+    fillStrong: Color(0xFAF2FAF6),
+    borderColor: Color(0x2E83D8C1),
+    hoverBorder: Color(0x660B7A63),
+    highlight: Color(0x80FFFFFF),
+    glow: Color(0x1A0B7A63),
+    shadow: <BoxShadow>[
+      BoxShadow(color: Color(0x4D020F0C), blurRadius: 24, offset: Offset(0, 10)),
+    ],
+    hoverShadow: <BoxShadow>[
+      BoxShadow(color: Color(0x66020F0C), blurRadius: 30, offset: Offset(0, 14)),
     ],
   );
 

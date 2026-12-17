@@ -406,6 +406,17 @@ class _Shortcuts extends StatelessWidget {
       (Icons.auto_awesome_outlined, 'DGOTIX AI', '/assistant'),
     ];
     final ScaffoldState? shell = Scaffold.maybeOf(context);
+    final bool dark = Theme.of(context).brightness == Brightness.dark;
+    // Everything takes the theme's colour: a faint wash of it on the panel,
+    // a soft tint of it on each tile (lighter than the panel), and the icon
+    // in the colour itself.
+    final Color panel = dark
+        ? Color.alphaBlend(
+            c.brand.withValues(alpha: 0.06), Color.lerp(c.surface, Colors.black, 0.18)!)
+        : Color.alphaBlend(c.brand.withValues(alpha: 0.07), c.surface);
+    final Color tile = dark
+        ? Color.alphaBlend(c.brand.withValues(alpha: 0.16), c.surfaceMuted)
+        : Color.alphaBlend(c.brand.withValues(alpha: 0.05), Colors.white);
     return GlassCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -422,41 +433,64 @@ class _Shortcuts extends StatelessWidget {
                 : null,
           ),
           const SizedBox(height: DsSpacing.md),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              for (final (IconData icon, String label, String route) in items)
-                Expanded(
-                  child: InkWell(
-                    borderRadius: DsRadius.brMd,
-                    onTap: () => context.go(route),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 4),
-                      child: Column(
-                        children: <Widget>[
-                          Container(
-                            width: 48,
-                            height: 48,
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              color: c.brand.withValues(alpha: 0.12),
-                              borderRadius: DsRadius.brMd,
+          // A soft panel holding a tile per feature: a light rounded square
+          // with one outline icon in the theme's colour, the name under it.
+          Container(
+            padding: const EdgeInsets.fromLTRB(
+                DsSpacing.sm, DsSpacing.md, DsSpacing.sm, DsSpacing.sm),
+            decoration: BoxDecoration(
+              color: panel,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                for (final (IconData icon, String label, String route)
+                    in items)
+                  Expanded(
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(16),
+                      onTap: () => context.go(route),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 4, vertical: 4),
+                        child: Column(
+                          children: <Widget>[
+                            Container(
+                              width: 60,
+                              height: 60,
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                color: tile,
+                                borderRadius: BorderRadius.circular(16),
+                                border: Border.all(
+                                    color: c.brand.withValues(alpha: 0.18),
+                                    width: 0.8),
+                                boxShadow: <BoxShadow>[
+                                  BoxShadow(
+                                    color: c.shadow,
+                                    blurRadius: 10,
+                                    offset: const Offset(0, 3),
+                                  ),
+                                ],
+                              ),
+                              child: Icon(icon, color: c.brand, size: 26),
                             ),
-                            child: Icon(icon, color: c.brand, size: 24),
-                          ),
-                          const SizedBox(height: 6),
-                          Text(label,
-                              maxLines: 2,
-                              textAlign: TextAlign.center,
-                              overflow: TextOverflow.ellipsis,
-                              style: t.labelSmall
-                                  ?.copyWith(fontWeight: FontWeight.w600)),
-                        ],
+                            const SizedBox(height: 8),
+                            Text(label,
+                                maxLines: 2,
+                                textAlign: TextAlign.center,
+                                overflow: TextOverflow.ellipsis,
+                                style: t.labelMedium?.copyWith(
+                                    color: c.textPrimary,
+                                    fontWeight: FontWeight.w500)),
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         ],
       ),
@@ -615,7 +649,7 @@ class MonthlyComparisonCard extends ConsumerWidget {
       children: <Widget>[
         _LegendDot(color: c.income, label: l.legendIncome),
         _LegendDot(color: c.expense, label: l.legendExpenses),
-        _LegendDot(color: c.brand, label: l.legendNet),
+        _LegendDot(color: c.chartAccent, label: l.legendNet),
       ],
     );
     final Widget header = DsSectionHeader(
@@ -655,7 +689,7 @@ class MonthlyComparisonCard extends ConsumerWidget {
                       points: points,
                       income: c.income,
                       expense: c.expense,
-                      net: c.brand,
+                      net: c.chartAccent,
                       loss: c.expense,
                       axis: c.textFaint,
                       grid: c.border,

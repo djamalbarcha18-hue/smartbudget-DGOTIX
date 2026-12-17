@@ -42,6 +42,14 @@ abstract final class DsTheme {
         lang: lang,
       );
 
+  /// The light mint cards that hold charts inside Emerald Night.
+  static ThemeData emeraldMint({AppLang lang = AppLang.en}) => _build(
+        brightness: Brightness.light,
+        colors: DsColors.emeraldMint,
+        glass: DsGlass.emeraldMint,
+        lang: lang,
+      );
+
   /// Blush (Pro): blush pink and deep berry.
   static ThemeData blush({AppLang lang = AppLang.en}) => _build(
         brightness: Brightness.light,

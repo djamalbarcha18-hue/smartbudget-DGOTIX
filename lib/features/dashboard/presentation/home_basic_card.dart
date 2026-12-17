@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
 import 'package:smartbudget/core/text/ltr.dart';
+import 'package:smartbudget/design_system/brand/brand_assets.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
 import 'package:smartbudget/design_system/components/money_privacy.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
@@ -68,7 +69,8 @@ class HomeBasicCard extends StatelessWidget {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                   decoration: BoxDecoration(
-                    color: c.brand,
+                    // The PRO badge stays in the logo blue in every theme.
+                    color: BrandAssets.logoBlue,
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Row(

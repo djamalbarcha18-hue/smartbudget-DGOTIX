@@ -157,8 +157,8 @@ class DsColors extends ThemeExtension<DsColors> {
     shadow: Color(0x14223028),
   );
 
-  /// Blush (Pro): a soft blush-pink page, near-white cards and a deep
-  /// berry accent. Expenses stay a true red so they never melt into the pink.
+  /// Blush (Pro): a white page with the faintest warm pink, pure white cards,
+  /// and the deep berry only on buttons and accents. Expenses stay a true red so they never melt into the pink.
   static const DsColors blush = DsColors(
     brand: Color(0xFF9D174D),
     brandStrong: Color(0xFF831843),
@@ -167,11 +167,11 @@ class DsColors extends ThemeExtension<DsColors> {
     saving: Color(0xFF2F5FB3),
     net: Color(0xFF2B7F80),
     warning: Color(0xFFA8741A),
-    bgPage: Color(0xFFFFF1F6),
-    bgElevated: Color(0xFFFFF7FA),
-    surface: Color(0xFFFFFCFD),
-    surfaceMuted: Color(0xFFFCE4EF),
-    border: Color(0x2E9D174D), // berry @ 18%
+    bgPage: Color(0xFFFFF9FB),
+    bgElevated: Color(0xFFFFFFFF),
+    surface: Color(0xFFFFFFFF),
+    surfaceMuted: Color(0xFFFCEEF4),
+    border: Color(0x249D174D), // berry @ 14%
     borderStrong: Color(0x4D9D174D),
     textPrimary: Color(0xFF4A0F2A),
     textMuted: Color(0xFF7A3D58),
@@ -180,28 +180,69 @@ class DsColors extends ThemeExtension<DsColors> {
     shadow: Color(0x1A831843),
   );
 
-  /// Emerald Night (Pro): a deep green-black dark theme with an emerald
-  /// accent. Income is a clear green, apart from the emerald accent.
+  /// Emerald Night (Pro): a deep emerald page, forest-green cards in two
+  /// calm steps, a soft teal accent and a warm champagne for warnings. Income
+  /// is a light green apart from the teal; expenses a calm rose red.
   static const DsColors emerald = DsColors(
-    brand: Color(0xFF2EC7A4),
-    brandStrong: Color(0xFF6DE7C1),
-    income: Color(0xFF4ADE80),
-    expense: Color(0xFFF87171),
-    saving: Color(0xFF60A5FA),
-    net: Color(0xFF67E8F9),
-    warning: Color(0xFFFB923C),
-    bgPage: Color(0xFF071E1A),
-    bgElevated: Color(0xFF0A2520),
-    surface: Color(0xFF0D2E28),
-    surfaceMuted: Color(0xFF123A33),
-    border: Color(0x1AE8FFF5), // mint white @ 10%
-    borderStrong: Color(0x2EE8FFF5),
-    textPrimary: Color(0xFFE8FFF5),
-    textMuted: Color(0xFF9CC9BB),
-    textFaint: Color(0xFF5F8A7E),
+    brand: Color(0xFF2BC4A3),
+    brandStrong: Color(0xFF83D8C1),
+    income: Color(0xFF7DDB8E),
+    expense: Color(0xFFF7959A),
+    saving: Color(0xFF8CB8F0),
+    net: Color(0xFF9ED9E6),
+    warning: Color(0xFFD6B77A),
+    bgPage: Color(0xFF09251F),
+    bgElevated: Color(0xFF0C2C25),
+    surface: Color(0xFF103D33),
+    surfaceMuted: Color(0xFF16483B),
+    border: Color(0x2483D8C1), // mint @ 14%
+    borderStrong: Color(0x3D83D8C1),
+    textPrimary: Color(0xFFF1F7F4),
+    textMuted: Color(0xFFA9C9BE),
+    textFaint: Color(0xFF6F9387),
     onBrand: Color(0xFF04221C),
-    shadow: Color(0x80000000),
+    shadow: Color(0x66020F0C), // deep green-black, not pure black
   );
+
+  /// Emerald Night's chart cards: a very light mint card that sits on the
+  /// deep emerald page, with dark-green text, so charts read like paper.
+  static const DsColors emeraldMint = DsColors(
+    brand: Color(0xFF0B7A63),
+    brandStrong: Color(0xFF085C4B),
+    income: Color(0xFF17703F),
+    expense: Color(0xFFB8343A),
+    saving: Color(0xFF2F63B8),
+    net: Color(0xFF1A6C7C),
+    warning: Color(0xFF8A5E0F),
+    bgPage: Color(0xFFEAF5F0),
+    bgElevated: Color(0xFFF7FCFA),
+    surface: Color(0xFFF2FAF6),
+    surfaceMuted: Color(0xFFE3F1EA),
+    border: Color(0x1F0B3B30), // deep green @ 12%
+    borderStrong: Color(0x380B3B30),
+    textPrimary: Color(0xFF0B3B30),
+    textMuted: Color(0xFF3F6B5F),
+    textFaint: Color(0xFF7A9C92),
+    onBrand: Color(0xFFFFFFFF),
+    shadow: Color(0x4D020F0C),
+  );
+
+  /// Where the daily spending heatmap starts (the lightest spending day), or
+  /// null to wash the expense colour over the card. Emerald Night starts from
+  /// a deep rose, so red never mixes with its green into brown.
+  Color? get heatmapBase =>
+      brand == emerald.brand ? const Color(0xFF3E262C) : null;
+
+  /// The colour charts draw their own lines and marks in (the expense and
+  /// net curves, the net line of the monthly bars). Blush keeps its pink
+  /// for backgrounds and buttons only, so its charts use the standard blue.
+  /// Emerald Night's mint chart cards draw in a deep champagne gold, apart
+  /// from the green of income.
+  Color get chartAccent => brand == emeraldMint.brand
+      ? const Color(0xFFA9812F)
+      : brand == blush.brand
+          ? light.brand
+          : brand;
 
   @override
   DsColors copyWith({

@@ -12,10 +12,12 @@ import 'package:smartbudget/core/money/money_formatter.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/core/text/ltr.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
+import 'package:smartbudget/design_system/brand/brand_assets.dart';
 import 'package:smartbudget/design_system/components/ds_section_header.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
 import 'package:smartbudget/design_system/components/money_privacy.dart';
 import 'package:smartbudget/design_system/components/monthly_bars_chart.dart' show chartAxisLabel, chartNiceStep;
+import 'package:smartbudget/design_system/theme/ds_theme.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
@@ -761,27 +763,38 @@ class _ChartCard extends StatelessWidget {
     final Widget expand = IconButton(
       tooltip: l.perfEnlarge,
       visualDensity: VisualDensity.compact,
-      icon: Icon(Icons.open_in_full_rounded, size: 18, color: c.textMuted),
+      icon: Icon(Icons.open_in_full_rounded, size: 18,
+          color: c.brand == DsColors.emerald.brand
+              ? DsColors.emeraldMint.textMuted
+              : c.textMuted),
       onPressed: () => _open(context),
     );
-    if (bare) {
-      return Stack(
-        children: <Widget>[
-          builder(context, false),
-          PositionedDirectional(top: 4, end: 4, child: expand),
-        ],
+    final Widget card = bare
+        ? Stack(
+            children: <Widget>[
+              builder(context, false),
+              PositionedDirectional(top: 4, end: 4, child: expand),
+            ],
+          )
+        : GlassCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                DsSectionHeader(
+                    title: title ?? '', icon: icon, trailing: expand),
+                const SizedBox(height: DsSpacing.sm),
+                builder(context, false),
+              ],
+            ),
+          );
+    // Emerald Night shows its charts on very light mint cards.
+    if (c.brand == DsColors.emerald.brand) {
+      return Theme(
+        data: DsTheme.emeraldMint(lang: appLangOf(context)),
+        child: card,
       );
     }
-    return GlassCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          DsSectionHeader(title: title ?? '', icon: icon, trailing: expand),
-          const SizedBox(height: DsSpacing.sm),
-          builder(context, false),
-        ],
-      ),
-    );
+    return card;
   }
 }
 
@@ -877,7 +890,7 @@ class _TrendChartState extends ConsumerState<_TrendChart> {
             (w.period == PerfPeriod.custom && !w.monthly)
         ? DateTime(w.end.year, w.end.month, w.end.day - 1)
         : w.bucketStarts.last;
-    final Color line = m == PerfMetric.income ? c.income : c.brand;
+    final Color line = m == PerfMetric.income ? c.income : c.chartAccent;
     final bool empty = s.every((int v) => v == 0) && forecast == null;
 
     Widget chart() => LayoutBuilder(
@@ -1029,7 +1042,8 @@ class _TrendChartState extends ConsumerState<_TrendChart> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
                 decoration: BoxDecoration(
-                  color: c.brand,
+                  // The PRO badge stays in the logo blue in every theme.
+                  color: BrandAssets.logoBlue,
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text('PRO',
@@ -1394,12 +1408,30 @@ class _SpendingCalendar extends ConsumerWidget {
       if (b != null) spent[tx.date.day] += b.amount.minorUnits;
     }
     final int top = spent.fold<int>(0, math.max);
+    final Color? heatBase = c.heatmapBase;
+    Color heat(double a) => heatBase == null
+        ? c.expense.withValues(alpha: a)
+        : Color.lerp(heatBase, c.expense, a)!;
     Color fill(int d) {
       final int v = spent[d];
       if (v <= 0 || top <= 0) return c.surfaceMuted;
       final double r = v / top;
       final double a = r > 0.75 ? 0.95 : r > 0.5 ? 0.7 : r > 0.25 ? 0.45 : 0.22;
-      return c.expense.withValues(alpha: a);
+      return heat(a);
+    }
+
+    // The day number on a cell: white on the strong cells, or, on a solid
+    // ramp, whichever reads better on that cell.
+    Color dayInk(int d) {
+      final bool strong = spent[d] > 0 && spent[d] > top * 0.5;
+      if (heatBase == null) return strong ? Colors.white : c.textPrimary;
+      if (spent[d] <= 0 || top <= 0) return c.textPrimary;
+      final double bg = fill(d).computeLuminance();
+      double ratio(Color fg) {
+        final double l = fg.computeLuminance();
+        return l > bg ? (l + 0.05) / (bg + 0.05) : (bg + 0.05) / (l + 0.05);
+      }
+      return ratio(c.textPrimary) >= ratio(c.bgPage) ? c.textPrimary : c.bgPage;
     }
 
     // Weeks start where the user's language starts them.
@@ -1496,9 +1528,7 @@ class _SpendingCalendar extends ConsumerWidget {
                             child: Text('$d',
                                 style: t.labelMedium?.copyWith(
                                     fontWeight: FontWeight.w600,
-                                    color: spent[d] > 0 && spent[d] > top * 0.5
-                                        ? Colors.white
-                                        : c.textPrimary)),
+                                    color: dayInk(d))),
                           ),
                         );
                       }),
@@ -1519,7 +1549,7 @@ class _SpendingCalendar extends ConsumerWidget {
                 height: 10,
                 margin: const EdgeInsets.symmetric(horizontal: 2),
                 decoration: BoxDecoration(
-                  color: c.expense.withValues(alpha: a),
+                  color: heat(a),
                   borderRadius: BorderRadius.circular(3),
                 ),
               ),

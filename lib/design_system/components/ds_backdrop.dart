@@ -86,24 +86,23 @@ class _BackdropPainter extends CustomPainter {
     ],
   );
 
-  // Emerald Night: deep green-black, a faint emerald light from the top corner.
+  // Emerald Night: deep emerald, a faint teal light from the top corner.
   static const _BackdropPainter emerald = _BackdropPainter(
-    top: Color(0xFF0A2520),
-    bottom: Color(0xFF061A16),
+    top: Color(0xFF0B2A23),
+    bottom: Color(0xFF08211B),
     glows: <_Glow>[
-      _Glow(Offset(0.95, 0.0), 0.5, Color(0x1A2EC7A4)),
-      _Glow(Offset(0.0, 1.0), 0.55, Color(0x0A6DE7C1)),
+      _Glow(Offset(0.95, 0.0), 0.5, Color(0x142BC4A3)),
+      _Glow(Offset(0.0, 1.0), 0.55, Color(0x0A83D8C1)),
     ],
   );
 
-  // Blush: soft pink paper, with gentle pink light pools.
+  // Blush: near-white paper with only a whisper of pink light.
   static const _BackdropPainter blush = _BackdropPainter(
-    top: Color(0xFFFFF1F6),
-    bottom: Color(0xFFFDE8F1),
+    top: Color(0xFFFFFBFC),
+    bottom: Color(0xFFFFF6F9),
     glows: <_Glow>[
-      _Glow(Offset(0.0, 0.22), 0.5, Color(0x1FF472B6)),
-      _Glow(Offset(0.98, 0.04), 0.42, Color(0x14DB2777)),
-      _Glow(Offset(1.0, 1.0), 0.55, Color(0x29F472B6)),
+      _Glow(Offset(0.98, 0.04), 0.42, Color(0x0ADB2777)),
+      _Glow(Offset(1.0, 1.0), 0.55, Color(0x0FF472B6)),
     ],
   );
 

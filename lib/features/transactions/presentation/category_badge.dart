@@ -266,13 +266,13 @@ abstract final class ExpenseTone {
   static const CategoryTone amber =
       CategoryTone._(Color(0xFFA37508), Color(0xFFE3B341));
   static const CategoryTone brown =
-      CategoryTone._(Color(0xFF8A5A2B), Color(0xFFB07C4F));
+      CategoryTone._(Color(0xFF8A5A2B), Color(0xFFC4915F));
   static const CategoryTone rose =
       CategoryTone._(Color(0xFFBA3F78), Color(0xFFF09AC0));
   static const CategoryTone magenta =
       CategoryTone._(Color(0xFF9C2F8C), Color(0xFFD98BD0));
   static const CategoryTone wine =
-      CategoryTone._(Color(0xFF7E2A42), Color(0xFFCC5F7C));
+      CategoryTone._(Color(0xFF7E2A42), Color(0xFFDA7590));
   static const CategoryTone plum =
       CategoryTone._(Color(0xFF6E3B8E), Color(0xFFA98CE0));
 
@@ -389,7 +389,7 @@ List<Color> chartColorsFor(List<String> categories, TransactionType type,
   final List<Color> own = <Color>[
     for (final String cat in categories) categoryColor(cat, type, looks, c, b),
   ];
-  final Color other = chartOtherColor(b, type: type);
+  final Color other = chartOtherColor(b, type: type, colors: c);
   final List<Color> used = <Color>[];
   for (int i = 0; i < own.length; i++) {
     // Keep clear of what is already on the ring and of the slices to come.
@@ -420,9 +420,13 @@ List<Color> chartColorsFor(List<String> categories, TransactionType type,
 /// rest". Warm (a dusty rose) on the expense ring, cool (a blue-grey) on the
 /// income one.
 Color chartOtherColor(Brightness b,
-    {TransactionType type = TransactionType.expense}) {
+    {TransactionType type = TransactionType.expense, DsColors? colors}) {
   final bool dark = b == Brightness.dark;
   if (type == TransactionType.income) {
+    // Emerald Night: a quiet green-grey instead of the blue-grey.
+    if (dark && colors?.brand == DsColors.emerald.brand) {
+      return const Color(0xFF4F6B62);
+    }
     return dark ? const Color(0xFF4B5563) : const Color(0xFFA9B4BF);
   }
   return dark ? const Color(0xFF6B5552) : const Color(0xFFC9A9A6);
