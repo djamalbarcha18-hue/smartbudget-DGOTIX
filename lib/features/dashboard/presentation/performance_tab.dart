@@ -17,6 +17,7 @@ import 'package:smartbudget/design_system/components/ds_section_header.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
 import 'package:smartbudget/design_system/components/money_privacy.dart';
 import 'package:smartbudget/design_system/components/monthly_bars_chart.dart' show chartAxisLabel, chartNiceStep;
+import 'package:smartbudget/design_system/theme/ds_theme.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
@@ -762,27 +763,38 @@ class _ChartCard extends StatelessWidget {
     final Widget expand = IconButton(
       tooltip: l.perfEnlarge,
       visualDensity: VisualDensity.compact,
-      icon: Icon(Icons.open_in_full_rounded, size: 18, color: c.textMuted),
+      icon: Icon(Icons.open_in_full_rounded, size: 18,
+          color: c.brand == DsColors.emerald.brand
+              ? DsColors.emeraldMint.textMuted
+              : c.textMuted),
       onPressed: () => _open(context),
     );
-    if (bare) {
-      return Stack(
-        children: <Widget>[
-          builder(context, false),
-          PositionedDirectional(top: 4, end: 4, child: expand),
-        ],
+    final Widget card = bare
+        ? Stack(
+            children: <Widget>[
+              builder(context, false),
+              PositionedDirectional(top: 4, end: 4, child: expand),
+            ],
+          )
+        : GlassCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                DsSectionHeader(
+                    title: title ?? '', icon: icon, trailing: expand),
+                const SizedBox(height: DsSpacing.sm),
+                builder(context, false),
+              ],
+            ),
+          );
+    // Emerald Night shows its charts on very light mint cards.
+    if (c.brand == DsColors.emerald.brand) {
+      return Theme(
+        data: DsTheme.emeraldMint(lang: appLangOf(context)),
+        child: card,
       );
     }
-    return GlassCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          DsSectionHeader(title: title ?? '', icon: icon, trailing: expand),
-          const SizedBox(height: DsSpacing.sm),
-          builder(context, false),
-        ],
-      ),
-    );
+    return card;
   }
 }
 

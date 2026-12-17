@@ -204,6 +204,29 @@ class DsColors extends ThemeExtension<DsColors> {
     shadow: Color(0x66020F0C), // deep green-black, not pure black
   );
 
+  /// Emerald Night's chart cards: a very light mint card that sits on the
+  /// deep emerald page, with dark-green text, so charts read like paper.
+  static const DsColors emeraldMint = DsColors(
+    brand: Color(0xFF0B7A63),
+    brandStrong: Color(0xFF085C4B),
+    income: Color(0xFF17703F),
+    expense: Color(0xFFB8343A),
+    saving: Color(0xFF2F63B8),
+    net: Color(0xFF1A6C7C),
+    warning: Color(0xFF8A5E0F),
+    bgPage: Color(0xFFEAF5F0),
+    bgElevated: Color(0xFFF7FCFA),
+    surface: Color(0xFFF2FAF6),
+    surfaceMuted: Color(0xFFE3F1EA),
+    border: Color(0x1F0B3B30), // deep green @ 12%
+    borderStrong: Color(0x380B3B30),
+    textPrimary: Color(0xFF0B3B30),
+    textMuted: Color(0xFF3F6B5F),
+    textFaint: Color(0xFF7A9C92),
+    onBrand: Color(0xFFFFFFFF),
+    shadow: Color(0x4D020F0C),
+  );
+
   /// Where the daily spending heatmap starts (the lightest spending day), or
   /// null to wash the expense colour over the card. Emerald Night starts from
   /// a deep rose, so red never mixes with its green into brown.

@@ -151,6 +151,27 @@ void main() {
       }
     });
 
+    test('Emerald Night chart cards: light mint, every figure readable', () {
+      final ThemeData t = DsTheme.emeraldMint();
+      const DsColors c = DsColors.emeraldMint;
+      expect(t.brightness, Brightness.light);
+      expect(t.extension<DsColors>(), c);
+      for (final Color fg in <Color>[
+        c.textPrimary,
+        c.textMuted,
+        c.income,
+        c.expense,
+        c.brand,
+        c.warning,
+        c.saving,
+        c.net,
+      ]) {
+        expect(contrast(fg, c.surface), greaterThan(4.5), reason: '$fg');
+        expect(contrast(fg, c.surfaceMuted), greaterThan(4.5), reason: '$fg');
+      }
+      expect(contrast(c.onBrand, c.brand), greaterThan(4.5));
+    });
+
     test('Emerald Night: figures read on both card steps', () {
       const DsColors c = DsColors.emerald;
       for (final Color fg in <Color>[
