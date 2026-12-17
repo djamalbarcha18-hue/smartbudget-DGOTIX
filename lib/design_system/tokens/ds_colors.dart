@@ -159,7 +159,7 @@ class DsColors extends ThemeExtension<DsColors> {
   );
 
   /// Blush (Pro): a white page with the faintest warm pink, pure white cards,
-  /// and the deep berry only on buttons and accents. Expenses stay a true red so they never melt into the pink.
+  /// near-black text, and the deep berry only on buttons and accents. Expenses stay a true red so they never melt into the pink.
   static const DsColors blush = DsColors(
     brand: Color(0xFF9D174D),
     brandStrong: Color(0xFF831843),
@@ -174,9 +174,9 @@ class DsColors extends ThemeExtension<DsColors> {
     surfaceMuted: Color(0xFFFCEEF4),
     border: Color(0x249D174D), // berry @ 14%
     borderStrong: Color(0x4D9D174D),
-    textPrimary: Color(0xFF4A0F2A),
-    textMuted: Color(0xFF7A3D58),
-    textFaint: Color(0xFFA86F89),
+    textPrimary: Color(0xFF1F1A1C), // near black, warm
+    textMuted: Color(0xFF5E5659),
+    textFaint: Color(0xFF9A9094),
     onBrand: Color(0xFFFFFFFF),
     shadow: Color(0x1A831843),
   );
