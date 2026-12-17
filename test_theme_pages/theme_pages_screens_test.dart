@@ -17,6 +17,7 @@ import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/design_system/components/ds_backdrop.dart';
 import 'package:smartbudget/design_system/theme/ds_theme.dart';
+import 'package:smartbudget/features/analytics/domain/alerts.dart';
 import 'package:smartbudget/features/auth/application/auth_controller.dart';
 import 'package:smartbudget/features/budget/application/budget_controller.dart';
 import 'package:smartbudget/features/budget/domain/budget_target.dart';
@@ -37,6 +38,7 @@ import 'package:smartbudget/features/wallets/presentation/wallets_page.dart';
 import 'package:smartbudget/features/goals/application/goals_controller.dart';
 import 'package:smartbudget/features/goals/domain/goal.dart';
 import 'package:smartbudget/features/notifications/application/notifications_controller.dart';
+import 'package:smartbudget/features/notifications/presentation/notification_center.dart';
 import 'package:smartbudget/features/notifications/domain/notification_feed.dart';
 import 'package:smartbudget/features/sync/application/data_loading.dart';
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
@@ -114,6 +116,19 @@ void main() {
     'debts': () => const DebtsPage(),
     'health': () => const FinancialHealthPage(),
     'plans': () => const PlansPage(),
+    'notifications': () => Padding(
+          padding: const EdgeInsets.all(12),
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: NotificationCenterPanel(
+              maxHeight: 720,
+              onOpen: (_) {},
+              onGo: (_) {},
+              onMarkAllRead: () {},
+              onPlans: () {},
+            ),
+          ),
+        ),
   };
 
   for (final MapEntry<String, Widget Function()> page in pages.entries) {
@@ -133,7 +148,31 @@ void main() {
             currentAccountIdProvider.overrideWithValue('preview'),
             firstCloudCopyPendingProvider.overrideWithValue(false),
             effectivePlanProvider.overrideWithValue(Plan.pro),
-            notificationsProvider.overrideWith((Ref ref) => <FeedItem>[]),
+            notificationsProvider.overrideWith((Ref ref) => <FeedItem>[
+                  for (final (String cat, int cents) in <(String, int)>[
+                    ('السكن', 226420),
+                    ('الصحة', 285104),
+                    ('النقل', 341367),
+                  ])
+                    FeedItem(
+                        id: 'over:$cat',
+                        alert: AppAlert(
+                            kind: AlertKind.budgetOver,
+                            severity: AlertSeverity.high,
+                            subject: cat,
+                            amount: Money(cents, 'EUR'),
+                            ratio: 1.2,
+                            route: '/budget')),
+                  FeedItem(
+                      id: 'near:food',
+                      alert: AppAlert(
+                          kind: AlertKind.budgetNear,
+                          severity: AlertSeverity.medium,
+                          subject: 'الطعام',
+                          amount: const Money(18945, 'EUR'),
+                          ratio: 0.9,
+                          route: '/budget')),
+                ]),
             transactionsProvider.overrideWith(
                 (Ref ref) => Stream<List<Transaction>>.value(_txns())),
             debtsProvider.overrideWith(
