@@ -36,6 +36,14 @@ jobs:
       - name: Take screenshots
         run: flutter test test_screens --update-goldens --reporter expanded
 
+      # The Pro themes on the other pages: a page that cannot be drawn here
+      # (it needs the network) is skipped, the others still come out.
+      - name: Take theme page screenshots
+        run: |
+          flutter test test_theme_pages --update-goldens --reporter expanded || true
+          mkdir -p test_screens/goldens
+          cp test_theme_pages/goldens/*.png test_screens/goldens/ 2>/dev/null || true
+
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
