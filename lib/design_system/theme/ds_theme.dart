@@ -34,21 +34,33 @@ abstract final class DsTheme {
         lang: lang,
       );
 
-  /// Emerald Night (Pro): deep green-black and emerald, the dark Pro theme.
-  static ThemeData emerald({AppLang lang = AppLang.en}) => _build(
-        brightness: Brightness.dark,
-        colors: DsColors.emerald,
-        glass: DsGlass.emerald,
-        lang: lang,
-      );
-
-  /// The light mint cards that hold charts inside Emerald Night.
-  static ThemeData emeraldMint({AppLang lang = AppLang.en}) => _build(
-        brightness: Brightness.light,
-        colors: DsColors.emeraldMint,
-        glass: DsGlass.emeraldMint,
-        lang: lang,
-      );
+  /// Emerald Night (Pro): a deep emerald page with white cards. Light
+  /// everywhere a card, sheet or dialog is drawn; the page titles (headline
+  /// styles) and the page itself stay in the light-on-green colours.
+  static ThemeData emerald({AppLang lang = AppLang.en}) {
+    const DsColors c = DsColors.emerald;
+    final ThemeData t = _build(
+      brightness: Brightness.light,
+      colors: c,
+      glass: DsGlass.emerald,
+      lang: lang,
+    );
+    final Color onPage = c.onPage;
+    return t.copyWith(
+      // Menus, sheets and drawers are white like the cards.
+      canvasColor: c.bgElevated,
+      textTheme: t.textTheme.copyWith(
+        headlineLarge: t.textTheme.headlineLarge?.copyWith(color: onPage),
+        headlineMedium: t.textTheme.headlineMedium?.copyWith(color: onPage),
+        headlineSmall: t.textTheme.headlineSmall?.copyWith(color: onPage),
+      ),
+      // Dialog titles sit on white: keep them dark.
+      dialogTheme: t.dialogTheme.copyWith(
+        titleTextStyle:
+            t.textTheme.headlineSmall?.copyWith(color: c.textPrimary),
+      ),
+    );
+  }
 
   /// Blush (Pro): blush pink and deep berry.
   static ThemeData blush({AppLang lang = AppLang.en}) => _build(

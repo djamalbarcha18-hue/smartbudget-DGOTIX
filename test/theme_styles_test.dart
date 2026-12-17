@@ -70,24 +70,33 @@ void main() {
       });
     }
 
-    test('emerald: a dark theme with an emerald accent, easy to read', () {
+    test('emerald: a deep emerald page with white cards, easy to read', () {
       final ThemeData t = DsTheme.emerald();
       const DsColors c = DsColors.emerald;
-      expect(t.brightness, Brightness.dark);
+      expect(t.brightness, Brightness.light);
       expect(t.extension<DsColors>(), c);
       expect(t.extension<DsGlass>(), DsGlass.emerald);
       expect(t.scaffoldBackgroundColor, c.bgPage);
+      expect(c.surface, const Color(0xFFFFFFFF));
+      // On the white cards.
       for (final Color fg in <Color>[
         c.textPrimary,
         c.textMuted,
         c.income,
         c.expense,
-        c.brand
+        c.brand,
+        c.warning,
+        c.saving,
+        c.net,
       ]) {
         expect(contrast(fg, c.surface), greaterThan(4.5), reason: '$fg');
+        expect(contrast(fg, c.surfaceMuted), greaterThan(4.5), reason: '$fg');
+      }
+      // Straight on the green page.
+      for (final Color fg in <Color>[c.onPage, c.onPageMuted, c.onPageAccent]) {
         expect(contrast(fg, c.bgPage), greaterThan(4.5), reason: '$fg');
       }
-      // Dark text on the gold buttons.
+      expect(t.textTheme.headlineSmall?.color, c.onPage);
       expect(contrast(c.onBrand, c.brand), greaterThan(4.5));
     });
 
@@ -125,22 +134,21 @@ void main() {
       }
     });
 
-    test('Blush: pink stays off the charts, other themes chart in their brand',
+    test('chart lines: blue on Blush, gold on Emerald, the brand elsewhere',
         () {
       expect(DsColors.blush.chartAccent, DsColors.light.brand);
-      expect(DsColors.emeraldMint.chartAccent, const Color(0xFFA9812F));
+      expect(DsColors.emerald.chartAccent, const Color(0xFFA9812F));
       for (final DsColors c in <DsColors>[
         DsColors.light,
         DsColors.beige,
         DsColors.sage,
-        DsColors.emerald,
       ]) {
         expect(c.chartAccent, c.brand);
       }
     });
 
-    test('Emerald Night: a solid rose heatmap ramp, the others a wash', () {
-      expect(DsColors.emerald.heatmapBase, isNotNull);
+    test('only Emerald draws on a dark page under light cards', () {
+      expect(DsColors.emerald.darkPage, isTrue);
       for (final DsColors c in <DsColors>[
         DsColors.light,
         DsColors.dark,
@@ -148,42 +156,8 @@ void main() {
         DsColors.sage,
         DsColors.blush,
       ]) {
-        expect(c.heatmapBase, isNull);
-      }
-    });
-
-    test('Emerald Night chart cards: light mint, every figure readable', () {
-      final ThemeData t = DsTheme.emeraldMint();
-      const DsColors c = DsColors.emeraldMint;
-      expect(t.brightness, Brightness.light);
-      expect(t.extension<DsColors>(), c);
-      for (final Color fg in <Color>[
-        c.textPrimary,
-        c.textMuted,
-        c.income,
-        c.expense,
-        c.brand,
-        c.warning,
-        c.saving,
-        c.net,
-      ]) {
-        expect(contrast(fg, c.surface), greaterThan(4.5), reason: '$fg');
-        expect(contrast(fg, c.surfaceMuted), greaterThan(4.5), reason: '$fg');
-      }
-      expect(contrast(c.onBrand, c.brand), greaterThan(4.5));
-    });
-
-    test('Emerald Night: figures read on both card steps', () {
-      const DsColors c = DsColors.emerald;
-      for (final Color fg in <Color>[
-        c.textPrimary,
-        c.textMuted,
-        c.income,
-        c.expense,
-        c.brand,
-        c.warning,
-      ]) {
-        expect(contrast(fg, c.surfaceMuted), greaterThan(4.5), reason: '$fg');
+        expect(c.darkPage, isFalse);
+        expect(c.onPage, c.textPrimary);
       }
     });
 

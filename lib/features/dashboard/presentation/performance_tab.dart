@@ -17,7 +17,6 @@ import 'package:smartbudget/design_system/components/ds_section_header.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
 import 'package:smartbudget/design_system/components/money_privacy.dart';
 import 'package:smartbudget/design_system/components/monthly_bars_chart.dart' show chartAxisLabel, chartNiceStep;
-import 'package:smartbudget/design_system/theme/ds_theme.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
@@ -763,10 +762,7 @@ class _ChartCard extends StatelessWidget {
     final Widget expand = IconButton(
       tooltip: l.perfEnlarge,
       visualDensity: VisualDensity.compact,
-      icon: Icon(Icons.open_in_full_rounded, size: 18,
-          color: c.brand == DsColors.emerald.brand
-              ? DsColors.emeraldMint.textMuted
-              : c.textMuted),
+      icon: Icon(Icons.open_in_full_rounded, size: 18, color: c.textMuted),
       onPressed: () => _open(context),
     );
     final Widget card = bare
@@ -787,13 +783,6 @@ class _ChartCard extends StatelessWidget {
               ],
             ),
           );
-    // Emerald Night shows its charts on very light mint cards.
-    if (c.brand == DsColors.emerald.brand) {
-      return Theme(
-        data: DsTheme.emeraldMint(lang: appLangOf(context)),
-        child: card,
-      );
-    }
     return card;
   }
 }
@@ -1408,10 +1397,7 @@ class _SpendingCalendar extends ConsumerWidget {
       if (b != null) spent[tx.date.day] += b.amount.minorUnits;
     }
     final int top = spent.fold<int>(0, math.max);
-    final Color? heatBase = c.heatmapBase;
-    Color heat(double a) => heatBase == null
-        ? c.expense.withValues(alpha: a)
-        : Color.lerp(heatBase, c.expense, a)!;
+    Color heat(double a) => c.expense.withValues(alpha: a);
     Color fill(int d) {
       final int v = spent[d];
       if (v <= 0 || top <= 0) return c.surfaceMuted;
@@ -1420,19 +1406,8 @@ class _SpendingCalendar extends ConsumerWidget {
       return heat(a);
     }
 
-    // The day number on a cell: white on the strong cells, or, on a solid
-    // ramp, whichever reads better on that cell.
-    Color dayInk(int d) {
-      final bool strong = spent[d] > 0 && spent[d] > top * 0.5;
-      if (heatBase == null) return strong ? Colors.white : c.textPrimary;
-      if (spent[d] <= 0 || top <= 0) return c.textPrimary;
-      final double bg = fill(d).computeLuminance();
-      double ratio(Color fg) {
-        final double l = fg.computeLuminance();
-        return l > bg ? (l + 0.05) / (bg + 0.05) : (bg + 0.05) / (l + 0.05);
-      }
-      return ratio(c.textPrimary) >= ratio(c.bgPage) ? c.textPrimary : c.bgPage;
-    }
+    Color dayInk(int d) =>
+        spent[d] > 0 && spent[d] > top * 0.5 ? Colors.white : c.textPrimary;
 
     // Weeks start where the user's language starts them.
     final int firstIndex = ml.firstDayOfWeekIndex; // 0 = Sunday

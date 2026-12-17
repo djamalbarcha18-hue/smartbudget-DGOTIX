@@ -144,30 +144,12 @@ class DsGlass extends ThemeExtension<DsGlass> {
     ],
   );
 
-  /// Forest-green surfaces with a soft teal edge on hover for Emerald Night.
+  /// White cards with a soft green edge on the deep emerald page.
   static const DsGlass emerald = DsGlass(
-    blurSigma: 16,
-    fill: Color(0xEB103D33),
-    fillTop: Color(0xF216483B),
-    fillStrong: Color(0xF50C2C25),
-    borderColor: Color(0x2483D8C1),
-    hoverBorder: Color(0x662BC4A3),
-    highlight: Color(0x14F1F7F4),
-    glow: Color(0x1F2BC4A3),
-    shadow: <BoxShadow>[
-      BoxShadow(color: Color(0x66020F0C), blurRadius: 26, offset: Offset(0, 12)),
-    ],
-    hoverShadow: <BoxShadow>[
-      BoxShadow(color: Color(0x80020F0C), blurRadius: 32, offset: Offset(0, 16)),
-    ],
-  );
-
-  /// Emerald Night's chart cards: near-opaque light mint, a soft green edge.
-  static const DsGlass emeraldMint = DsGlass(
     blurSigma: 12,
-    fill: Color(0xF7F2FAF6),
-    fillTop: Color(0xFCF7FCFA),
-    fillStrong: Color(0xFAF2FAF6),
+    fill: Color(0xFFFFFFFF),
+    fillTop: Color(0xFFFFFFFF),
+    fillStrong: Color(0xFFFFFFFF),
     borderColor: Color(0x2E83D8C1),
     hoverBorder: Color(0x660B7A63),
     highlight: Color(0x80FFFFFF),
