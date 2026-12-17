@@ -266,13 +266,13 @@ abstract final class ExpenseTone {
   static const CategoryTone amber =
       CategoryTone._(Color(0xFFA37508), Color(0xFFE3B341));
   static const CategoryTone brown =
-      CategoryTone._(Color(0xFF8A5A2B), Color(0xFFB07C4F));
+      CategoryTone._(Color(0xFF8A5A2B), Color(0xFFC4915F));
   static const CategoryTone rose =
       CategoryTone._(Color(0xFFBA3F78), Color(0xFFF09AC0));
   static const CategoryTone magenta =
       CategoryTone._(Color(0xFF9C2F8C), Color(0xFFD98BD0));
   static const CategoryTone wine =
-      CategoryTone._(Color(0xFF7E2A42), Color(0xFFCC5F7C));
+      CategoryTone._(Color(0xFF7E2A42), Color(0xFFDA7590));
   static const CategoryTone plum =
       CategoryTone._(Color(0xFF6E3B8E), Color(0xFFA98CE0));
 
