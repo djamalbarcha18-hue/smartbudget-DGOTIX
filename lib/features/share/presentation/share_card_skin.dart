@@ -50,9 +50,9 @@ class ShareCardSkin {
     accent: Color(0xFFFBCFE8),
   );
   static const ShareCardSkin emerald = ShareCardSkin(
-    gradient: <Color>[Color(0xFF04130F), Color(0xFF0A2520), Color(0xFF0D3B33)],
-    accent: Color(0xFF2EC7A4),
-    border: Color(0x802EC7A4),
+    gradient: <Color>[Color(0xFF061A15), Color(0xFF09251F), Color(0xFF103D33)],
+    accent: Color(0xFF2BC4A3),
+    border: Color(0x802BC4A3),
   );
 
   /// The skin of a Pro theme, or null for Classic.

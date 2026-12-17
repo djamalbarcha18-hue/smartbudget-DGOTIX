@@ -48,7 +48,16 @@ class NotifyPalette {
   static NotifyPalette of(BuildContext context, NotifyType type) {
     final bool dark = Theme.of(context).brightness == Brightness.dark;
     final DsColors c = _colors(context, dark);
-    final Color accent = _accent(type, dark);
+    // Emerald Night speaks in its own colours; other themes keep the shared
+    // set.
+    final Color accent = c.brand == DsColors.emerald.brand
+        ? switch (type) {
+            NotifyType.success => c.income,
+            NotifyType.error => c.expense,
+            NotifyType.warning => c.warning,
+            NotifyType.info => c.saving,
+          }
+        : _accent(type, dark);
     final Color base = dark ? c.surface : c.bgElevated;
     return NotifyPalette(
       accent: accent,

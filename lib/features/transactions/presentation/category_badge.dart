@@ -389,7 +389,7 @@ List<Color> chartColorsFor(List<String> categories, TransactionType type,
   final List<Color> own = <Color>[
     for (final String cat in categories) categoryColor(cat, type, looks, c, b),
   ];
-  final Color other = chartOtherColor(b, type: type);
+  final Color other = chartOtherColor(b, type: type, colors: c);
   final List<Color> used = <Color>[];
   for (int i = 0; i < own.length; i++) {
     // Keep clear of what is already on the ring and of the slices to come.
@@ -420,9 +420,13 @@ List<Color> chartColorsFor(List<String> categories, TransactionType type,
 /// rest". Warm (a dusty rose) on the expense ring, cool (a blue-grey) on the
 /// income one.
 Color chartOtherColor(Brightness b,
-    {TransactionType type = TransactionType.expense}) {
+    {TransactionType type = TransactionType.expense, DsColors? colors}) {
   final bool dark = b == Brightness.dark;
   if (type == TransactionType.income) {
+    // Emerald Night: a quiet green-grey instead of the blue-grey.
+    if (dark && colors?.brand == DsColors.emerald.brand) {
+      return const Color(0xFF4F6B62);
+    }
     return dark ? const Color(0xFF4B5563) : const Color(0xFFA9B4BF);
   }
   return dark ? const Color(0xFF6B5552) : const Color(0xFFC9A9A6);

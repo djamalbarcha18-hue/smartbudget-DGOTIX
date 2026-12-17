@@ -138,6 +138,33 @@ void main() {
       }
     });
 
+    test('Emerald Night: a solid rose heatmap ramp, the others a wash', () {
+      expect(DsColors.emerald.heatmapBase, isNotNull);
+      for (final DsColors c in <DsColors>[
+        DsColors.light,
+        DsColors.dark,
+        DsColors.beige,
+        DsColors.sage,
+        DsColors.blush,
+      ]) {
+        expect(c.heatmapBase, isNull);
+      }
+    });
+
+    test('Emerald Night: figures read on both card steps', () {
+      const DsColors c = DsColors.emerald;
+      for (final Color fg in <Color>[
+        c.textPrimary,
+        c.textMuted,
+        c.income,
+        c.expense,
+        c.brand,
+        c.warning,
+      ]) {
+        expect(contrast(fg, c.surfaceMuted), greaterThan(4.5), reason: '$fg');
+      }
+    });
+
     test('Emerald Night: income stays apart from the emerald accent', () {
       const DsColors c = DsColors.emerald;
       final double hi = HSLColor.fromColor(c.income).hue;

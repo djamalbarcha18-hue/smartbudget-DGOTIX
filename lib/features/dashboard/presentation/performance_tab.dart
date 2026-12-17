@@ -1396,12 +1396,30 @@ class _SpendingCalendar extends ConsumerWidget {
       if (b != null) spent[tx.date.day] += b.amount.minorUnits;
     }
     final int top = spent.fold<int>(0, math.max);
+    final Color? heatBase = c.heatmapBase;
+    Color heat(double a) => heatBase == null
+        ? c.expense.withValues(alpha: a)
+        : Color.lerp(heatBase, c.expense, a)!;
     Color fill(int d) {
       final int v = spent[d];
       if (v <= 0 || top <= 0) return c.surfaceMuted;
       final double r = v / top;
       final double a = r > 0.75 ? 0.95 : r > 0.5 ? 0.7 : r > 0.25 ? 0.45 : 0.22;
-      return c.expense.withValues(alpha: a);
+      return heat(a);
+    }
+
+    // The day number on a cell: white on the strong cells, or, on a solid
+    // ramp, whichever reads better on that cell.
+    Color dayInk(int d) {
+      final bool strong = spent[d] > 0 && spent[d] > top * 0.5;
+      if (heatBase == null) return strong ? Colors.white : c.textPrimary;
+      if (spent[d] <= 0 || top <= 0) return c.textPrimary;
+      final double bg = fill(d).computeLuminance();
+      double ratio(Color fg) {
+        final double l = fg.computeLuminance();
+        return l > bg ? (l + 0.05) / (bg + 0.05) : (bg + 0.05) / (l + 0.05);
+      }
+      return ratio(c.textPrimary) >= ratio(c.bgPage) ? c.textPrimary : c.bgPage;
     }
 
     // Weeks start where the user's language starts them.
@@ -1498,9 +1516,7 @@ class _SpendingCalendar extends ConsumerWidget {
                             child: Text('$d',
                                 style: t.labelMedium?.copyWith(
                                     fontWeight: FontWeight.w600,
-                                    color: spent[d] > 0 && spent[d] > top * 0.5
-                                        ? Colors.white
-                                        : c.textPrimary)),
+                                    color: dayInk(d))),
                           ),
                         );
                       }),
@@ -1521,7 +1537,7 @@ class _SpendingCalendar extends ConsumerWidget {
                 height: 10,
                 margin: const EdgeInsets.symmetric(horizontal: 2),
                 decoration: BoxDecoration(
-                  color: c.expense.withValues(alpha: a),
+                  color: heat(a),
                   borderRadius: BorderRadius.circular(3),
                 ),
               ),

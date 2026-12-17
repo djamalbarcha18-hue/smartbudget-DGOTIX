@@ -180,28 +180,35 @@ class DsColors extends ThemeExtension<DsColors> {
     shadow: Color(0x1A831843),
   );
 
-  /// Emerald Night (Pro): a deep green-black dark theme with an emerald
-  /// accent. Income is a clear green, apart from the emerald accent.
+  /// Emerald Night (Pro): a deep emerald page, forest-green cards in two
+  /// calm steps, a soft teal accent and a warm champagne for warnings. Income
+  /// is a light green apart from the teal; expenses a calm rose red.
   static const DsColors emerald = DsColors(
-    brand: Color(0xFF2EC7A4),
-    brandStrong: Color(0xFF6DE7C1),
-    income: Color(0xFF4ADE80),
-    expense: Color(0xFFF87171),
-    saving: Color(0xFF60A5FA),
-    net: Color(0xFF67E8F9),
-    warning: Color(0xFFFB923C),
-    bgPage: Color(0xFF071E1A),
-    bgElevated: Color(0xFF0A2520),
-    surface: Color(0xFF0D2E28),
-    surfaceMuted: Color(0xFF123A33),
-    border: Color(0x1AE8FFF5), // mint white @ 10%
-    borderStrong: Color(0x2EE8FFF5),
-    textPrimary: Color(0xFFE8FFF5),
-    textMuted: Color(0xFF9CC9BB),
-    textFaint: Color(0xFF5F8A7E),
+    brand: Color(0xFF2BC4A3),
+    brandStrong: Color(0xFF83D8C1),
+    income: Color(0xFF7DDB8E),
+    expense: Color(0xFFF7959A),
+    saving: Color(0xFF8CB8F0),
+    net: Color(0xFF9ED9E6),
+    warning: Color(0xFFD6B77A),
+    bgPage: Color(0xFF09251F),
+    bgElevated: Color(0xFF0C2C25),
+    surface: Color(0xFF103D33),
+    surfaceMuted: Color(0xFF16483B),
+    border: Color(0x2483D8C1), // mint @ 14%
+    borderStrong: Color(0x3D83D8C1),
+    textPrimary: Color(0xFFF1F7F4),
+    textMuted: Color(0xFFA9C9BE),
+    textFaint: Color(0xFF6F9387),
     onBrand: Color(0xFF04221C),
-    shadow: Color(0x80000000),
+    shadow: Color(0x66020F0C), // deep green-black, not pure black
   );
+
+  /// Where the daily spending heatmap starts (the lightest spending day), or
+  /// null to wash the expense colour over the card. Emerald Night starts from
+  /// a deep rose, so red never mixes with its green into brown.
+  Color? get heatmapBase =>
+      brand == emerald.brand ? const Color(0xFF3E262C) : null;
 
   /// The colour charts draw their own lines and marks in (the expense and
   /// net curves, the net line of the monthly bars). Blush keeps its pink

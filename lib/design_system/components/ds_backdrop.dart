@@ -86,13 +86,13 @@ class _BackdropPainter extends CustomPainter {
     ],
   );
 
-  // Emerald Night: deep green-black, a faint emerald light from the top corner.
+  // Emerald Night: deep emerald, a faint teal light from the top corner.
   static const _BackdropPainter emerald = _BackdropPainter(
-    top: Color(0xFF0A2520),
-    bottom: Color(0xFF061A16),
+    top: Color(0xFF0B2A23),
+    bottom: Color(0xFF08211B),
     glows: <_Glow>[
-      _Glow(Offset(0.95, 0.0), 0.5, Color(0x1A2EC7A4)),
-      _Glow(Offset(0.0, 1.0), 0.55, Color(0x0A6DE7C1)),
+      _Glow(Offset(0.95, 0.0), 0.5, Color(0x142BC4A3)),
+      _Glow(Offset(0.0, 1.0), 0.55, Color(0x0A83D8C1)),
     ],
   );
 
