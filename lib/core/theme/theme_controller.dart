@@ -11,17 +11,26 @@ import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 /// in shared_preferences — a per-viewer convenience, never financial data — and
 /// every read/write is guarded so a storage failure can never break the app.
 /// The colours of the light theme: Classic (free) or a Pro theme.
-enum AppThemeStyle { classic, beige, sage, blush, emerald }
+enum AppThemeStyle { classic, beige, aurora, blush, emerald }
 
-/// The colours a theme shows, as app.dart builds it: Emerald Night is the dark
-/// Pro theme (its light side stays classic), the others are light.
+/// Whether a theme is one of the dark Pro themes (Emerald Night, Royal
+/// Aurora): choosing it switches the app to the dark mode.
+bool isDarkProTheme(AppThemeStyle style) =>
+    style == AppThemeStyle.emerald || style == AppThemeStyle.aurora;
+
+/// The colours a theme shows, as app.dart builds it: Emerald Night and Royal
+/// Aurora are the dark Pro themes (their light side stays classic), the
+/// others are light.
 DsColors themeColors(AppThemeStyle style, {required bool dark}) => dark
-    ? (style == AppThemeStyle.emerald ? DsColors.emerald : DsColors.dark)
+    ? switch (style) {
+        AppThemeStyle.emerald => DsColors.emerald,
+        AppThemeStyle.aurora => DsColors.aurora,
+        _ => DsColors.dark,
+      }
     : switch (style) {
         AppThemeStyle.beige => DsColors.beige,
-        AppThemeStyle.sage => DsColors.sage,
         AppThemeStyle.blush => DsColors.blush,
-        AppThemeStyle.classic || AppThemeStyle.emerald => DsColors.light,
+        _ => DsColors.light,
       };
 
 /// The chosen light-theme colours (see AppEnv.proThemes). Stored on the
@@ -51,6 +60,7 @@ class ThemeStyleController extends Notifier<AppThemeStyle> {
       final String? name = switch (stored) {
         'pomegranate' => AppThemeStyle.blush.name,
         'black' => AppThemeStyle.emerald.name,
+        'sage' => AppThemeStyle.aurora.name,
         _ => stored,
       };
       if (name != null) {

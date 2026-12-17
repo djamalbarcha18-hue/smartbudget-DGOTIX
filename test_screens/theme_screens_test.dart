@@ -46,7 +46,7 @@ Future<void> _loadFonts() async {
 ThemeData _theme(Locale locale, {required bool dark}) {
   final AppLang lang = locale.languageCode == 'ar' ? AppLang.ar : AppLang.en;
   final ThemeData t =
-      dark ? DsTheme.emerald(lang: lang) : DsTheme.blush(lang: lang);
+      dark ? DsTheme.emerald(lang: lang) : DsTheme.aurora(lang: lang);
   return t.copyWith(
     textTheme: t.textTheme
         .apply(fontFamily: 'SbTajawal', fontFamilyFallback: <String>['SbInter']),
@@ -88,7 +88,7 @@ void main() {
   for (final int tab in const <int>[0, 1])
   for (final Locale locale in const <Locale>[Locale('ar')]) {
     for (final bool dark in const <bool>[false, true]) {
-      final String name = 'theme_${dark ? 'emerald' : 'blush'}'
+      final String name = 'theme_${dark ? 'emerald' : 'aurora'}'
           '_${tab == 0 ? 'home' : 'performance'}';
       testWidgets(name, (WidgetTester tester) async {
         tester.view.physicalSize = Size(1080, tab == 0 ? 4200 : 6600);

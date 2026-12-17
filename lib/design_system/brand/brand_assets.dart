@@ -44,10 +44,11 @@ abstract final class BrandAssets {
   /// The logo's own blue.
   static const Color logoBlue = Color(0xFF1680F7);
 
-  /// Themes that keep the original colored logo on their dark surface
-  /// (Emerald Night): the blue mark as it is, only its dark letters lightened
-  /// ([OnDarkLogoColors]). Other dark themes use the gray logo.
-  static bool keepsColoredLogo(DsColors c) => c.brand == DsColors.emerald.brand;
+  /// Themes that keep the original colored logo (Emerald Night, Royal
+  /// Aurora): the blue mark as it is, only its dark letters lightened on a
+  /// dark surface ([OnDarkLogoColors]). Other dark themes use the gray logo.
+  static bool keepsColoredLogo(DsColors c) =>
+      c.brand == DsColors.emerald.brand || c.brand == DsColors.aurora.brand;
 }
 
 /// The colored logo on a dark surface: every color of the file kept as is,

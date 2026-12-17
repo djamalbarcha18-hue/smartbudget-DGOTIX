@@ -108,21 +108,22 @@ class DsGlass extends ThemeExtension<DsGlass> {
     ],
   );
 
-  /// Light grey-green surfaces for the sage theme.
-  static const DsGlass sage = DsGlass(
-    blurSigma: 14,
-    fill: Color(0xE0FCFDFB),
-    fillTop: Color(0xF5FCFDFB),
-    fillStrong: Color(0xEBFCFDFB),
-    borderColor: Color(0x1F2F3D33),
-    hoverBorder: Color(0x4D2E6E9E),
-    highlight: Color(0x80FFFFFF),
-    glow: Color(0x0F2E6E9E),
+  /// Solid graphite cards over Royal Aurora's pattern: the pattern never
+  /// shows through a card.
+  static const DsGlass aurora = DsGlass(
+    blurSigma: 0,
+    fill: Color(0xFF121418),
+    fillTop: Color(0xFF15171C),
+    fillStrong: Color(0xFF101216),
+    borderColor: Color(0x14FFFFFF),
+    hoverBorder: Color(0x667B86F5),
+    highlight: Color(0x14FFFFFF),
+    glow: Color(0x1F7B86F5),
     shadow: <BoxShadow>[
-      BoxShadow(color: Color(0x10223028), blurRadius: 20, offset: Offset(0, 10)),
+      BoxShadow(color: Color(0x80000000), blurRadius: 24, offset: Offset(0, 10)),
     ],
     hoverShadow: <BoxShadow>[
-      BoxShadow(color: Color(0x18223028), blurRadius: 26, offset: Offset(0, 14)),
+      BoxShadow(color: Color(0x99000000), blurRadius: 30, offset: Offset(0, 14)),
     ],
   );
 

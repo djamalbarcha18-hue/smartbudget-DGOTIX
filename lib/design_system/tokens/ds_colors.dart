@@ -134,27 +134,28 @@ class DsColors extends ThemeExtension<DsColors> {
     shadow: Color(0x14322A1F),
   );
 
-  /// Sage (Pro): a very light grey-green, restful in daylight; the same
-  /// quiet accents as beige, a cool teal-blue for the brand.
-  static const DsColors sage = DsColors(
-    brand: Color(0xFF1F7561),
-    brandStrong: Color(0xFF18604F),
-    income: Color(0xFF1B7347),
-    expense: Color(0xFFB53A51), // soft pomegranate
-    saving: Color(0xFF2F6AA8),
-    net: Color(0xFF2B7F80),
-    warning: Color(0xFFA8741A),
-    bgPage: Color(0xFFE7EFE6),
-    bgElevated: Color(0xFFF1F7F0),
-    surface: Color(0xFFF9FCF8),
-    surfaceMuted: Color(0xFFDCE8DA),
-    border: Color(0x381E4632), // green @ ~22%
-    borderStrong: Color(0x4D1E4632),
-    textPrimary: Color(0xFF16231B),
-    textMuted: Color(0xFF41544A),
-    textFaint: Color(0xFF85928A),
-    onBrand: Color(0xFFFFFFFF),
-    shadow: Color(0x14223028),
+  /// Royal Aurora (Pro): a near-black page under a pattern of money symbols
+  /// and Jo whose lines shift from royal blue through violet to gold (see
+  /// DsBackdrop), with deep graphite cards and a soft royal-blue accent.
+  static const DsColors aurora = DsColors(
+    brand: Color(0xFF7B86F5),
+    brandStrong: Color(0xFFA9B1FF),
+    income: Color(0xFF7BD88F),
+    expense: Color(0xFFF2858A),
+    saving: Color(0xFF6FA8FF),
+    net: Color(0xFFC3A6FF),
+    warning: Color(0xFFE2BE6A),
+    bgPage: Color(0xFF050607),
+    bgElevated: Color(0xFF121418),
+    surface: Color(0xFF121418),
+    surfaceMuted: Color(0xFF1A1D23),
+    border: Color(0x14FFFFFF),
+    borderStrong: Color(0x24FFFFFF),
+    textPrimary: Color(0xFFF2F3F5),
+    textMuted: Color(0xFF9BA1AC),
+    textFaint: Color(0xFF646A75),
+    onBrand: Color(0xFF0B0D1A),
+    shadow: Color(0x99000000),
   );
 
   /// Blush (Pro): a white page with the faintest warm pink, pure white cards,

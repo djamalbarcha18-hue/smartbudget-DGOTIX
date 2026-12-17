@@ -49,7 +49,7 @@ void contrastTests() {
     final Map<DsColors, Brightness> themes = <DsColors, Brightness>{
       DsColors.light: Brightness.light,
       DsColors.beige: Brightness.light,
-      DsColors.sage: Brightness.light,
+      DsColors.aurora: Brightness.dark,
       DsColors.blush: Brightness.light,
       DsColors.dark: Brightness.dark,
       DsColors.emerald: Brightness.light,

@@ -292,7 +292,7 @@ void main() {
       DsColors.light,
       DsColors.dark,
       DsColors.beige,
-      DsColors.sage,
+      DsColors.aurora,
       DsColors.blush,
       DsColors.emerald,
     ]) {

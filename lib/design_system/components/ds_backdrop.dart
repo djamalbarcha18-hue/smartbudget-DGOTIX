@@ -16,6 +16,8 @@ class DsBackdrop extends StatelessWidget {
     final ThemeData theme = Theme.of(context);
     final bool dark = theme.brightness == Brightness.dark;
     final DsColors? colors = theme.extension<DsColors>();
+    // Royal Aurora: a pattern of money symbols and Jo over a near-black page.
+    if (colors == DsColors.aurora) return const _AuroraBackdrop();
     return RepaintBoundary(
       child: CustomPaint(
         painter: colors == DsColors.emerald
@@ -24,9 +26,7 @@ class DsBackdrop extends StatelessWidget {
                 ? _BackdropPainter.dark
                 : colors == DsColors.beige
                 ? _BackdropPainter.beige
-                : colors == DsColors.sage
-                    ? _BackdropPainter.sage
-                    : colors == DsColors.blush
+                : colors == DsColors.blush
                         ? _BackdropPainter.blush
                         : _BackdropPainter.light,
         size: Size.infinite,
@@ -106,14 +106,6 @@ class _BackdropPainter extends CustomPainter {
     ],
   );
 
-  // Sage: a light grey-green, a faint green light.
-  static const _BackdropPainter sage = _BackdropPainter(
-    top: Color(0xFFF3F6F2),
-    bottom: Color(0xFFEDF1EC),
-    glows: <_Glow>[
-      _Glow(Offset(0.92, 0.02), 0.55, Color(0x0F9DB8A5)),
-    ],
-  );
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -145,4 +137,50 @@ class _BackdropPainter extends CustomPainter {
   @override
   bool shouldRepaint(_BackdropPainter old) =>
       old.top != top || old.bottom != bottom || old.glows != glows;
+}
+
+/// Royal Aurora's page: near-black under a pattern of money symbols, wallets
+/// and Jo (one tile, repeated) whose thin lines shift from royal blue through
+/// violet to gold across the screen. Faint, so the page stays calm; the cards
+/// are solid, so the pattern never sits under any text.
+class _AuroraBackdrop extends StatelessWidget {
+  const _AuroraBackdrop();
+
+  static const Color _page = Color(0xFF050607);
+  static const List<Color> _gradient = <Color>[
+    Color(0xFF2F7BF0), // royal blue
+    Color(0xFF7A4FD6), // violet
+    Color(0xFFD4AF37), // gold
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return RepaintBoundary(
+      child: Stack(
+        fit: StackFit.expand,
+        children: <Widget>[
+          const ColoredBox(color: _page),
+          ShaderMask(
+            blendMode: BlendMode.srcIn,
+            shaderCallback: (Rect r) => const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: _gradient,
+            ).createShader(r),
+            child: Image.asset(
+              'assets/brand/aurora-pattern.png',
+              repeat: ImageRepeat.repeat,
+              alignment: Alignment.topLeft,
+              scale: 3,
+              filterQuality: FilterQuality.medium,
+              // The lines at about a third of their strength.
+              color: const Color(0x5CFFFFFF),
+              colorBlendMode: BlendMode.modulate,
+              excludeFromSemantics: true,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

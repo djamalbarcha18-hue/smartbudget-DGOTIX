@@ -462,7 +462,7 @@ class _SettingsHomeState extends ConsumerState<_SettingsHome> {
           if (AppEnv.proThemes) ...<String>[
             l.themeClassic,
             l.themeBeige,
-            l.themeSage,
+            l.themeAurora,
             l.themeBlush,
             l.themeEmerald,
           ],
@@ -867,7 +867,8 @@ class _SearchResults extends StatelessWidget {
   }
 }
 
-/// The colours of the light theme: Classic (free), Beige and Sage (Pro),
+/// The theme colours: Classic (free), and the Pro themes Beige, Blush,
+/// Emerald Night and Royal Aurora,
 /// each with a small preview. A Pro theme on the free plan opens the
 /// upgrade sheet.
 class _ThemeStylePicker extends ConsumerWidget {
@@ -877,7 +878,7 @@ class _ThemeStylePicker extends ConsumerWidget {
   static DsColors _preview(AppThemeStyle s) => switch (s) {
         AppThemeStyle.classic => DsColors.light,
         AppThemeStyle.beige => DsColors.beige,
-        AppThemeStyle.sage => DsColors.sage,
+        AppThemeStyle.aurora => DsColors.aurora,
         AppThemeStyle.blush => DsColors.blush,
         AppThemeStyle.emerald => DsColors.emerald,
       };
@@ -885,7 +886,7 @@ class _ThemeStylePicker extends ConsumerWidget {
   static String _label(AppLocalizations l, AppThemeStyle s) => switch (s) {
         AppThemeStyle.classic => l.themeClassic,
         AppThemeStyle.beige => l.themeBeige,
-        AppThemeStyle.sage => l.themeSage,
+        AppThemeStyle.aurora => l.themeAurora,
         AppThemeStyle.blush => l.themeBlush,
         AppThemeStyle.emerald => l.themeEmerald,
       };
@@ -901,12 +902,12 @@ class _ThemeStylePicker extends ConsumerWidget {
       if (style == current) return;
       final bool pro = style != AppThemeStyle.classic;
       if (pro && !PlanLimits.allow(context, Feature.proThemes)) return;
-      final bool dark = style == AppThemeStyle.emerald ||
+      final bool dark = isDarkProTheme(style) ||
           (!pro && Theme.of(context).brightness == Brightness.dark);
       ThemeReveal.run(from, to: themeColors(style, dark: dark).bgPage, () {
         ref.read(themeStyleProvider.notifier).set(style);
-        // Emerald is a dark theme, the other Pro themes are light: show it.
-        if (style == AppThemeStyle.emerald) {
+        // Emerald and Aurora are dark themes, the others light: show it.
+        if (isDarkProTheme(style)) {
           if (mode != ThemeMode.dark) {
             ref.read(themeModeProvider.notifier).set(ThemeMode.dark);
           }

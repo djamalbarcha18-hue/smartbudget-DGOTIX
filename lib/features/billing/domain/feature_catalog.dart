@@ -97,7 +97,7 @@ enum Feature {
   /// SmartTrip's clear share card: the whole photo with light details.
   tripPhotoCard,
 
-  /// The Pro theme colours (Beige, Sage): softer on the eyes.
+  /// The Pro theme colours (Beige, Blush, Emerald Night, Royal Aurora).
   proThemes,
 
   /// Own icon and colour for the categories the user makes (the built-in

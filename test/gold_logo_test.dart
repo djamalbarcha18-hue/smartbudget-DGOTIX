@@ -9,13 +9,13 @@ import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
-  test('only Emerald Night keeps the colored logo on a dark surface', () {
+  test('Emerald Night and Royal Aurora keep the colored logo', () {
     expect(BrandAssets.keepsColoredLogo(DsColors.emerald), isTrue);
+    expect(BrandAssets.keepsColoredLogo(DsColors.aurora), isTrue);
     for (final DsColors c in <DsColors>[
       DsColors.dark,
       DsColors.light,
       DsColors.beige,
-      DsColors.sage,
       DsColors.blush,
     ]) {
       expect(BrandAssets.keepsColoredLogo(c), isFalse);
@@ -33,7 +33,7 @@ void main() {
   for (final (String name, DsColors c, Brightness b) in <(String, DsColors, Brightness)>[
     ('light', DsColors.light, Brightness.light),
     ('beige', DsColors.beige, Brightness.light),
-    ('sage', DsColors.sage, Brightness.light),
+    ('royal aurora', DsColors.aurora, Brightness.dark),
     ('blush', DsColors.blush, Brightness.light),
     ('emerald night', DsColors.emerald, Brightness.light),
   ]) {

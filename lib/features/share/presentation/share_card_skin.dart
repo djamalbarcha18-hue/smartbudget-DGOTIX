@@ -41,9 +41,10 @@ class ShareCardSkin {
     gradient: <Color>[Color(0xFF2B241D), Color(0xFF5C4A3A), Color(0xFF7A5C42)],
     accent: Color(0xFFF6E7CC),
   );
-  static const ShareCardSkin sage = ShareCardSkin(
-    gradient: <Color>[Color(0xFF17221C), Color(0xFF2F5A48), Color(0xFF42705A)],
-    accent: Color(0xFFDCEFE1),
+  static const ShareCardSkin aurora = ShareCardSkin(
+    gradient: <Color>[Color(0xFF0B1530), Color(0xFF2A1B5C), Color(0xFF3A2A10)],
+    accent: Color(0xFFD4AF37),
+    border: Color(0x80D4AF37),
   );
   static const ShareCardSkin blush = ShareCardSkin(
     gradient: <Color>[Color(0xFF3B0820), Color(0xFF831843), Color(0xFF9D174D)],
@@ -59,7 +60,7 @@ class ShareCardSkin {
   static ShareCardSkin? ofStyle(AppThemeStyle style) => switch (style) {
         AppThemeStyle.classic => null,
         AppThemeStyle.beige => beige,
-        AppThemeStyle.sage => sage,
+        AppThemeStyle.aurora => aurora,
         AppThemeStyle.blush => blush,
         AppThemeStyle.emerald => emerald,
       };

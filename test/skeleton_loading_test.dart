@@ -209,7 +209,7 @@ void main() {
         ('light', DsColors.light, DsGlass.light, Brightness.light),
         ('dark', DsColors.dark, DsGlass.dark, Brightness.dark),
         ('beige', DsColors.beige, DsGlass.beige, Brightness.light),
-        ('sage', DsColors.sage, DsGlass.light, Brightness.light),
+        ('aurora', DsColors.aurora, DsGlass.aurora, Brightness.dark),
         ('blush', DsColors.blush, DsGlass.light, Brightness.light),
         ('emerald', DsColors.emerald, DsGlass.emerald, Brightness.light),
       ]) {
