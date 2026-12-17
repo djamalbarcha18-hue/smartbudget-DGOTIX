@@ -233,11 +233,11 @@ void main() {
       final SharedPreferences prefs = await SharedPreferences.getInstance();
       expect(prefs.getString('sb_theme_style'), 'sage');
       // Emerald switches to the dark mode, Blush back to light.
-      await tester.tap(find.text('أسود ذهبي'));
+      await tester.tap(find.text('زمرّد ليلي'));
       await tester.pumpAndSettle();
       expect(c.read(themeStyleProvider), AppThemeStyle.emerald);
       expect(c.read(themeModeProvider), ThemeMode.dark);
-      await tester.tap(find.text('رماني'));
+      await tester.tap(find.text('وردي فاخر'));
       await tester.pumpAndSettle();
       expect(c.read(themeStyleProvider), AppThemeStyle.blush);
       expect(c.read(themeModeProvider), ThemeMode.light);
