@@ -229,7 +229,6 @@ class _DayGroupedList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context);
-    final DsColors c = context.dsColors;
     final Locale locale = Localizations.localeOf(context);
     final DateTime now = AppClock.now();
     final DateTime today = DateTime(now.year, now.month, now.day);

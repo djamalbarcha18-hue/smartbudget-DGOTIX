@@ -395,7 +395,6 @@ class PerformanceTab extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l = AppLocalizations.of(context);
-    final DsColors c = context.dsColors;
     final PerfData data = ref.watch(perfDataProvider);
     const double gap = DsSpacing.gridGap;
     return Column(
