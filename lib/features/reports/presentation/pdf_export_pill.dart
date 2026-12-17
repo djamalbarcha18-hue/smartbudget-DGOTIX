@@ -27,7 +27,11 @@ class PdfExportPill extends StatefulWidget {
     this.locked = false,
     this.onLockedTap,
     this.onBeforeStart,
+    this.fullWidth = false,
   });
+
+  /// Spans the width it is given in every phase (no width morph).
+  final bool fullWidth;
 
   final String label;
   final String doneLabel;
@@ -169,7 +173,11 @@ class _PdfExportPillState extends State<PdfExportPill> {
     super.dispose();
   }
 
+  /// The width the parent offers, for [PdfExportPill.fullWidth].
+  double? _span;
+
   double get _width {
+    if (widget.fullWidth && _span != null) return _span!;
     switch (_phase) {
       case _Phase.idle:
         return 190;
@@ -185,6 +193,16 @@ class _PdfExportPillState extends State<PdfExportPill> {
 
   @override
   Widget build(BuildContext context) {
+    if (!widget.fullWidth) return _pill(context);
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints box) {
+        _span = box.maxWidth.isFinite ? box.maxWidth : null;
+        return _pill(context);
+      },
+    );
+  }
+
+  Widget _pill(BuildContext context) {
     final DsColors c = context.dsColors;
     final Color accent = c.income;
     final Duration morph = DsMotion.of(context, const Duration(milliseconds: 450));
