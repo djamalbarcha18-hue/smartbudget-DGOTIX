@@ -16,8 +16,9 @@ class DsBackdrop extends StatelessWidget {
     final ThemeData theme = Theme.of(context);
     final bool dark = theme.brightness == Brightness.dark;
     final DsColors? colors = theme.extension<DsColors>();
-    // Royal Aurora: a pattern of money symbols and Jo over a near-black page.
-    if (colors == DsColors.aurora) return const _AuroraBackdrop();
+    // The patterned Pro themes: money symbols and Jo over the page.
+    if (colors == DsColors.aurora) return _PatternBackdrop.aurora;
+    if (colors == DsColors.blush) return _PatternBackdrop.blush;
     return RepaintBoundary(
       child: CustomPaint(
         painter: colors == DsColors.emerald
@@ -139,19 +140,41 @@ class _BackdropPainter extends CustomPainter {
       old.top != top || old.bottom != bottom || old.glows != glows;
 }
 
-/// Royal Aurora's page: near-black under a pattern of money symbols, wallets
-/// and Jo (one tile, repeated) whose thin lines shift from royal blue through
-/// violet to gold across the screen. Faint, so the page stays calm; the cards
-/// are solid, so the pattern never sits under any text.
-class _AuroraBackdrop extends StatelessWidget {
-  const _AuroraBackdrop();
+/// A patterned page (Royal Aurora, Blush): one tile of thin line icons,
+/// repeated, tinted by a gradient across the screen at a fraction of its
+/// strength. The cards are solid, so the pattern never sits under any text.
+class _PatternBackdrop extends StatelessWidget {
+  const _PatternBackdrop({
+    required this.page,
+    required this.asset,
+    required this.gradient,
+    required this.strength,
+  });
 
-  static const Color _page = Color(0xFF050607);
-  static const List<Color> _gradient = <Color>[
-    Color(0xFF2F7BF0), // royal blue
-    Color(0xFF7A4FD6), // violet
-    Color(0xFFD4AF37), // gold
-  ];
+  final Color page;
+  final String asset;
+  final List<Color> gradient;
+
+  /// How strongly the lines show (0..1).
+  final double strength;
+
+  /// Near-black under money symbols, wallets, cards and Jo, from royal blue
+  /// through violet to gold.
+  static const _PatternBackdrop aurora = _PatternBackdrop(
+    page: Color(0xFF050607),
+    asset: 'assets/brand/aurora-pattern.png',
+    gradient: <Color>[Color(0xFF2F7BF0), Color(0xFF7A4FD6), Color(0xFFD4AF37)],
+    strength: 0.36,
+  );
+
+  /// Soft white under hearts, coins of many currencies, wallets and Jo, from
+  /// rose through berry to gold, fainter than on a dark page.
+  static const _PatternBackdrop blush = _PatternBackdrop(
+    page: Color(0xFFFFF9FB),
+    asset: 'assets/brand/blush-pattern.png',
+    gradient: <Color>[Color(0xFFF472B6), Color(0xFF9D174D), Color(0xFFC9A24A)],
+    strength: 0.22,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -159,22 +182,21 @@ class _AuroraBackdrop extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: <Widget>[
-          const ColoredBox(color: _page),
+          ColoredBox(color: page),
           ShaderMask(
             blendMode: BlendMode.srcIn,
-            shaderCallback: (Rect r) => const LinearGradient(
+            shaderCallback: (Rect r) => LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: _gradient,
+              colors: gradient,
             ).createShader(r),
             child: Image.asset(
-              'assets/brand/aurora-pattern.png',
+              asset,
               repeat: ImageRepeat.repeat,
               alignment: Alignment.topLeft,
               scale: 3,
               filterQuality: FilterQuality.medium,
-              // The lines at about a third of their strength.
-              color: const Color(0x5CFFFFFF),
+              color: Color.fromRGBO(255, 255, 255, strength),
               colorBlendMode: BlendMode.modulate,
               excludeFromSemantics: true,
             ),

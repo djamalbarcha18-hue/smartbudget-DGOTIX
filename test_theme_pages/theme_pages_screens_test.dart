@@ -60,7 +60,7 @@ Future<void> _loadFonts() async {
 ThemeData _theme(Locale locale, {required bool dark}) {
   final AppLang lang = locale.languageCode == 'ar' ? AppLang.ar : AppLang.en;
   final ThemeData t =
-      dark ? DsTheme.emerald(lang: lang) : DsTheme.aurora(lang: lang);
+      dark ? DsTheme.blush(lang: lang) : DsTheme.aurora(lang: lang);
   return t.copyWith(
     textTheme: t.textTheme
         .apply(fontFamily: 'SbTajawal', fontFamilyFallback: <String>['SbInter']),
@@ -134,7 +134,7 @@ void main() {
   for (final MapEntry<String, Widget Function()> page in pages.entries) {
     for (final bool dark in const <bool>[false, true]) {
       const Locale locale = Locale('ar');
-      final String name = 'page_${dark ? 'emerald' : 'aurora'}_${page.key}';
+      final String name = 'page_${dark ? 'blush' : 'aurora'}_${page.key}';
       testWidgets(name, (WidgetTester tester) async {
         tester.view.physicalSize = const Size(1080, 2400);
         tester.view.devicePixelRatio = 3;
