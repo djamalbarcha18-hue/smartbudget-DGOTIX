@@ -128,7 +128,7 @@ void main() {
     test('Blush: pink stays off the charts, other themes chart in their brand',
         () {
       expect(DsColors.blush.chartAccent, DsColors.light.brand);
-      expect(DsColors.emeraldMint.chartAccent, DsColors.light.brand);
+      expect(DsColors.emeraldMint.chartAccent, const Color(0xFFA9812F));
       for (final DsColors c in <DsColors>[
         DsColors.light,
         DsColors.beige,

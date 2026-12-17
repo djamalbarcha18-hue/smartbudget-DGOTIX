@@ -236,10 +236,13 @@ class DsColors extends ThemeExtension<DsColors> {
   /// The colour charts draw their own lines and marks in (the expense and
   /// net curves, the net line of the monthly bars). Blush keeps its pink
   /// for backgrounds and buttons only, so its charts use the standard blue.
-  /// Emerald Night's mint chart cards use it too, so the net line never
-  /// looks like the green of income.
-  Color get chartAccent =>
-      brand == blush.brand || brand == emeraldMint.brand ? light.brand : brand;
+  /// Emerald Night's mint chart cards draw in a deep champagne gold, apart
+  /// from the green of income.
+  Color get chartAccent => brand == emeraldMint.brand
+      ? const Color(0xFFA9812F)
+      : brand == blush.brand
+          ? light.brand
+          : brand;
 
   @override
   DsColors copyWith({
