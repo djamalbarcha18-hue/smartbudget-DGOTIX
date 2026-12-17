@@ -2568,5 +2568,10 @@
   "mfaVerify": "Doğrula",
   "mfaWrongCode": "Kod yanlış veya süresi dolmuş. Tekrar dene.",
   "mfaEnabled": "İki adımlı doğrulama açık",
-  "mfaChallengeBody": "Doğrulama uygulamanı aç ve SmartBudget için 6 haneli kodu gir."
+  "mfaChallengeBody": "Doğrulama uygulamanı aç ve SmartBudget için 6 haneli kodu gir.",
+  "centimesMillion": "{n} milyon santim",
+  "centimesThousand": "{n} bin santim",
+  "centimesUnit": "santim",
+  "centimesSettingTitle": "Milyon ve santim göster",
+  "centimesSettingHint": "Cezayir dinarı için: 10.000 DA = 1 milyon santim."
 }

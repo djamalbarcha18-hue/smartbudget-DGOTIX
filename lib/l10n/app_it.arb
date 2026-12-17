@@ -2568,5 +2568,10 @@
   "mfaVerify": "Verifica",
   "mfaWrongCode": "Codice errato o scaduto. Riprova.",
   "mfaEnabled": "La verifica in due passaggi è attiva",
-  "mfaChallengeBody": "Apri l’app di autenticazione e inserisci il codice di 6 cifre di SmartBudget."
+  "mfaChallengeBody": "Apri l’app di autenticazione e inserisci il codice di 6 cifre di SmartBudget.",
+  "centimesMillion": "{n} milioni di centesimi",
+  "centimesThousand": "{n} mila centesimi",
+  "centimesUnit": "centesimi",
+  "centimesSettingTitle": "Mostra milioni e centesimi",
+  "centimesSettingHint": "Per il dinaro algerino: 10.000 DA = 1 milione di centesimi."
 }

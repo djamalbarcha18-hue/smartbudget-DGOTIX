@@ -2568,5 +2568,10 @@
   "mfaVerify": "Verifikasi",
   "mfaWrongCode": "Kode salah atau kedaluwarsa. Coba lagi.",
   "mfaEnabled": "Verifikasi dua langkah aktif",
-  "mfaChallengeBody": "Buka aplikasi autentikator dan masukkan kode 6 digit untuk SmartBudget."
+  "mfaChallengeBody": "Buka aplikasi autentikator dan masukkan kode 6 digit untuk SmartBudget.",
+  "centimesMillion": "{n} juta sentim",
+  "centimesThousand": "{n} ribu sentim",
+  "centimesUnit": "sentim",
+  "centimesSettingTitle": "Tampilkan juta & sentim",
+  "centimesSettingHint": "Untuk dinar Aljazair: 10.000 DA = 1 juta sentim."
 }

@@ -2568,5 +2568,10 @@
   "mfaVerify": "Sahkan",
   "mfaWrongCode": "Kod salah atau tamat tempoh. Cuba lagi.",
   "mfaEnabled": "Pengesahan dua langkah dihidupkan",
-  "mfaChallengeBody": "Buka aplikasi pengesah dan masukkan kod 6 digit untuk SmartBudget."
+  "mfaChallengeBody": "Buka aplikasi pengesah dan masukkan kod 6 digit untuk SmartBudget.",
+  "centimesMillion": "{n} juta sentim",
+  "centimesThousand": "{n} ribu sentim",
+  "centimesUnit": "sentim",
+  "centimesSettingTitle": "Tunjuk juta & sentim",
+  "centimesSettingHint": "Untuk dinar Algeria: 10,000 DA = 1 juta sentim."
 }

@@ -2568,5 +2568,10 @@
   "mfaVerify": "Tabbatar",
   "mfaWrongCode": "Lambar ba daidai ba ce ko ta ƙare. Sake gwadawa.",
   "mfaEnabled": "Tabbatarwa matakai biyu a kunne take",
-  "mfaChallengeBody": "Buɗe manhajar tabbatarwarka ka shigar da lambar SmartBudget mai lambobi 6."
+  "mfaChallengeBody": "Buɗe manhajar tabbatarwarka ka shigar da lambar SmartBudget mai lambobi 6.",
+  "centimesMillion": "santim miliyan {n}",
+  "centimesThousand": "santim dubu {n}",
+  "centimesUnit": "santim",
+  "centimesSettingTitle": "Nuna miliyan da santim",
+  "centimesSettingHint": "Don dinar Aljeriya: DA 10,000 = santim miliyan 1."
 }

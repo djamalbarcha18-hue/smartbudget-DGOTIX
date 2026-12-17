@@ -2568,5 +2568,10 @@
   "mfaVerify": "Potvrdi",
   "mfaWrongCode": "Kod je pogrešan ili je istekao. Pokušaj ponovo.",
   "mfaEnabled": "Provjera u dva koraka je uključena",
-  "mfaChallengeBody": "Otvori aplikaciju za autentifikaciju i unesi 6-cifreni kod za SmartBudget."
+  "mfaChallengeBody": "Otvori aplikaciju za autentifikaciju i unesi 6-cifreni kod za SmartBudget.",
+  "centimesMillion": "{n} miliona santima",
+  "centimesThousand": "{n} hiljada santima",
+  "centimesUnit": "santimi",
+  "centimesSettingTitle": "Prikaži milione i santime",
+  "centimesSettingHint": "Za alžirski dinar: 10.000 DA = 1 milion santima."
 }

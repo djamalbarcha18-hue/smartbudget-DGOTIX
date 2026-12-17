@@ -12,6 +12,7 @@ import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/core/text/ltr.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/design_system/components/kpi_card.dart';
+import 'package:smartbudget/design_system/components/centimes_hint.dart';
 import 'package:smartbudget/design_system/components/money_privacy.dart';
 import 'package:smartbudget/design_system/motion/ds_counting_text.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
@@ -495,6 +496,8 @@ class HomeMonthCard extends ConsumerWidget {
                         text: whole,
                         style: bigStyle),
               ),
+              CentimesHint(head,
+                  style: t.labelMedium?.copyWith(color: soft)),
               if (safeLine != null) ...<Widget>[
                 const SizedBox(height: 2),
                 Text(safeLine,

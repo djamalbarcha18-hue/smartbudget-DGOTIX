@@ -2568,5 +2568,10 @@
   "mfaVerify": "確認",
   "mfaWrongCode": "コードが正しくないか期限切れです。もう一度お試しください。",
   "mfaEnabled": "2段階認証はオンです",
-  "mfaChallengeBody": "認証アプリを開き、SmartBudget の6桁のコードを入力してください。"
+  "mfaChallengeBody": "認証アプリを開き、SmartBudget の6桁のコードを入力してください。",
+  "centimesMillion": "{n}百万サンチーム",
+  "centimesThousand": "{n}千サンチーム",
+  "centimesUnit": "サンチーム",
+  "centimesSettingTitle": "百万・サンチーム表示",
+  "centimesSettingHint": "アルジェリア・ディナール：10,000 DA = 100万サンチーム。"
 }

@@ -2568,5 +2568,10 @@
   "mfaVerify": "تأیید",
   "mfaWrongCode": "کد اشتباه یا منقضی است. دوباره امتحان کنید.",
   "mfaEnabled": "تأیید دومرحله‌ای روشن است",
-  "mfaChallengeBody": "برنامه احراز هویت را باز کنید و کد ۶ رقمی SmartBudget را وارد کنید."
+  "mfaChallengeBody": "برنامه احراز هویت را باز کنید و کد ۶ رقمی SmartBudget را وارد کنید.",
+  "centimesMillion": "{n} میلیون سانتیم",
+  "centimesThousand": "{n} هزار سانتیم",
+  "centimesUnit": "سانتیم",
+  "centimesSettingTitle": "نمایش میلیون و سانتیم",
+  "centimesSettingHint": "برای دینار الجزایر: ۱۰٬۰۰۰ دینار = ۱ میلیون سانتیم."
 }

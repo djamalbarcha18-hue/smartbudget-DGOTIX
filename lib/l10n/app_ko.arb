@@ -2568,5 +2568,10 @@
   "mfaVerify": "확인",
   "mfaWrongCode": "코드가 틀렸거나 만료되었습니다. 다시 시도하세요.",
   "mfaEnabled": "2단계 인증이 켜져 있습니다",
-  "mfaChallengeBody": "인증 앱을 열고 SmartBudget의 6자리 코드를 입력하세요."
+  "mfaChallengeBody": "인증 앱을 열고 SmartBudget의 6자리 코드를 입력하세요.",
+  "centimesMillion": "{n}백만 상팀",
+  "centimesThousand": "{n}천 상팀",
+  "centimesUnit": "상팀",
+  "centimesSettingTitle": "백만·상팀으로 표시",
+  "centimesSettingHint": "알제리 디나르: 10,000 DA = 100만 상팀."
 }
