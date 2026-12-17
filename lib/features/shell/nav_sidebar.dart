@@ -74,12 +74,17 @@ class NavSidebar extends StatelessWidget {
               IslamicFeatures.enabled,
               OptionalFeatures.enabled,
             ]),
-            builder: (BuildContext context, Widget? __) => ListView(
-              padding: const EdgeInsets.symmetric(
-                horizontal: DsSpacing.md,
-                vertical: DsSpacing.md,
+            // The markets, tools and occasions sit below the fold: a soft
+            // fade and a small arrow say there is more until it is seen.
+            builder: (BuildContext context, Widget? __) => _MoreBelow(
+              fadeTo: floating ? null : c.bgElevated,
+              child: ListView(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: DsSpacing.md,
+                  vertical: DsSpacing.md,
+                ),
+                children: _buildMenu(context, l),
               ),
-              children: _buildMenu(context, l),
             ),
           ),
         ),
@@ -462,6 +467,85 @@ class _UpgradeCard extends StatelessWidget {
               onPressed: () => UpgradePopup.show(context),
             ),
         ],
+      ),
+    );
+  }
+}
+
+/// Wraps the menu's list: while part of it is still below, a soft fade over
+/// the last line and a small arrow hint that it scrolls. Both
+/// go once the end is reached.
+class _MoreBelow extends StatefulWidget {
+  const _MoreBelow({required this.child, this.fadeTo});
+  final Widget child;
+
+  /// The surface colour to fade into; none on the glass panel (desktop),
+  /// where only the arrow shows.
+  final Color? fadeTo;
+
+  @override
+  State<_MoreBelow> createState() => _MoreBelowState();
+}
+
+class _MoreBelowState extends State<_MoreBelow> {
+  bool _more = false;
+
+  bool _onMetrics(ScrollMetrics m) {
+    if (m.axis != Axis.vertical) return false;
+    final bool more = m.extentAfter > 8;
+    if (more != _more) {
+      // Not during layout: after this frame.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _more != more) setState(() => _more = more);
+      });
+    }
+    return false;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final DsColors c = context.dsColors;
+    final Color? to = widget.fadeTo;
+    return NotificationListener<ScrollMetricsNotification>(
+      onNotification: (ScrollMetricsNotification n) => _onMetrics(n.metrics),
+      child: NotificationListener<ScrollNotification>(
+        onNotification: (ScrollNotification n) => _onMetrics(n.metrics),
+        child: Stack(
+          children: <Widget>[
+            widget.child,
+            PositionedDirectional(
+              start: 0,
+              end: 0,
+              bottom: 0,
+              child: IgnorePointer(
+                child: AnimatedOpacity(
+                  opacity: _more ? 1 : 0,
+                  duration: DsMotion.of(
+                      context, const Duration(milliseconds: 220)),
+                  child: Container(
+                    height: 44,
+                    alignment: Alignment.bottomCenter,
+                    padding: const EdgeInsets.only(bottom: 2),
+                    decoration: to == null
+                        ? null
+                        : BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: <Color>[
+                                to.withValues(alpha: 0),
+                                to,
+                              ],
+                            ),
+                          ),
+                    child: Icon(Icons.keyboard_arrow_down_rounded,
+                        size: 22, color: c.textMuted),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
