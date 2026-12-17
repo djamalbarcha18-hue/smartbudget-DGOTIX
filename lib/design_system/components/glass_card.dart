@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'package:smartbudget/design_system/theme/light_card_theme.dart';
 import 'package:smartbudget/design_system/tokens/ds_glass.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
@@ -53,12 +52,8 @@ class _GlassCardState extends State<GlassCard> {
     if (_hover != v) setState(() => _hover = v);
   }
 
-  // Emerald Night draws its cards white (see LightCardTheme).
   @override
-  Widget build(BuildContext context) =>
-      LightCardTheme(child: Builder(builder: _card));
-
-  Widget _card(BuildContext context) {
+  Widget build(BuildContext context) {
     final DsGlass g = context.dsGlass;
     final bool reduceMotion = MediaQuery.disableAnimationsOf(context);
     final bool lifted = _hover && widget.hoverable;
