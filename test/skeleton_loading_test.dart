@@ -210,8 +210,8 @@ void main() {
         ('dark', DsColors.dark, DsGlass.dark, Brightness.dark),
         ('beige', DsColors.beige, DsGlass.beige, Brightness.light),
         ('sage', DsColors.sage, DsGlass.light, Brightness.light),
-        ('pomegranate', DsColors.pomegranate, DsGlass.light, Brightness.light),
-        ('black', DsColors.black, DsGlass.dark, Brightness.dark),
+        ('blush', DsColors.blush, DsGlass.light, Brightness.light),
+        ('emerald', DsColors.emerald, DsGlass.dark, Brightness.dark),
       ]) {
         for (final Locale locale in const <Locale>[Locale('ar'), Locale('en')]) {
           await tester.pumpWidget(_app(

@@ -35,10 +35,10 @@ void main() {
       ('beige', () => DsTheme.beige(), DsColors.beige, DsGlass.beige),
       ('sage', () => DsTheme.sage(), DsColors.sage, DsGlass.sage),
       (
-        'pomegranate',
-        () => DsTheme.pomegranate(),
-        DsColors.pomegranate,
-        DsGlass.pomegranate
+        'blush',
+        () => DsTheme.blush(),
+        DsColors.blush,
+        DsGlass.blush
       ),
     ]) {
       test('${v.$1}: a light theme with its own colours, easy to read', () {
@@ -70,12 +70,12 @@ void main() {
       });
     }
 
-    test('black: a dark theme with a gold accent, easy to read', () {
-      final ThemeData t = DsTheme.black();
-      const DsColors c = DsColors.black;
+    test('emerald: a dark theme with an emerald accent, easy to read', () {
+      final ThemeData t = DsTheme.emerald();
+      const DsColors c = DsColors.emerald;
       expect(t.brightness, Brightness.dark);
       expect(t.extension<DsColors>(), c);
-      expect(t.extension<DsGlass>(), DsGlass.black);
+      expect(t.extension<DsGlass>(), DsGlass.emerald);
       expect(t.scaffoldBackgroundColor, c.bgPage);
       for (final Color fg in <Color>[
         c.textPrimary,
@@ -108,6 +108,29 @@ void main() {
       await Future<void>.delayed(Duration.zero);
       expect(c.read(themeStyleProvider), AppThemeStyle.beige);
     });
+
+    test('replaced themes move on: Pomegranate to Blush, Black Gold to Emerald',
+        () async {
+      for (final (String, AppThemeStyle) v in <(String, AppThemeStyle)>[
+        ('pomegranate', AppThemeStyle.blush),
+        ('black', AppThemeStyle.emerald),
+      ]) {
+        SharedPreferences.setMockInitialValues(
+            <String, Object>{'flutter.sb_theme_style': v.$1});
+        final ProviderContainer c = ProviderContainer();
+        addTearDown(c.dispose);
+        c.read(themeStyleProvider);
+        await Future<void>.delayed(Duration.zero);
+        expect(c.read(themeStyleProvider), v.$2);
+      }
+    });
+
+    test('Emerald Night: income stays apart from the emerald accent', () {
+      const DsColors c = DsColors.emerald;
+      final double hi = HSLColor.fromColor(c.income).hue;
+      final double ha = HSLColor.fromColor(c.brand).hue;
+      expect((hi - ha).abs(), greaterThan(15));
+    });
   });
 
   group('share cards in the Pro theme', () {
@@ -137,16 +160,16 @@ void main() {
       return c;
     }
 
-    test('Pro with Black Gold: the card wears it, unless switched off',
+    test('Pro with Emerald Night: the card wears it, unless switched off',
         () async {
-      final ProviderContainer c = await container(Plan.pro, 'black');
-      expect(c.read(shareCardSkinProvider), ShareCardSkin.blackGold);
+      final ProviderContainer c = await container(Plan.pro, 'emerald');
+      expect(c.read(shareCardSkinProvider), ShareCardSkin.emerald);
       c.read(shareCardUseThemeProvider.notifier).state = false;
       expect(c.read(shareCardSkinProvider), isNull);
     });
 
     test('free plan or Classic: the DGOTIX colours', () async {
-      expect((await container(Plan.free, 'black')).read(shareCardSkinProvider),
+      expect((await container(Plan.free, 'emerald')).read(shareCardSkinProvider),
           isNull);
       expect((await container(Plan.pro, 'classic')).read(shareCardSkinProvider),
           isNull);
@@ -209,14 +232,14 @@ void main() {
       expect(c.read(themeStyleProvider), AppThemeStyle.sage);
       final SharedPreferences prefs = await SharedPreferences.getInstance();
       expect(prefs.getString('sb_theme_style'), 'sage');
-      // Black switches to the dark mode, Pomegranate back to light.
-      await tester.tap(find.text('أسود ذهبي'));
+      // Emerald switches to the dark mode, Blush back to light.
+      await tester.tap(find.text('زمرّد ليلي'));
       await tester.pumpAndSettle();
-      expect(c.read(themeStyleProvider), AppThemeStyle.black);
+      expect(c.read(themeStyleProvider), AppThemeStyle.emerald);
       expect(c.read(themeModeProvider), ThemeMode.dark);
-      await tester.tap(find.text('رماني'));
+      await tester.tap(find.text('وردي فاخر'));
       await tester.pumpAndSettle();
-      expect(c.read(themeStyleProvider), AppThemeStyle.pomegranate);
+      expect(c.read(themeStyleProvider), AppThemeStyle.blush);
       expect(c.read(themeModeProvider), ThemeMode.light);
       // Back to Classic.
       await tester.tap(find.text('كلاسيكي'));

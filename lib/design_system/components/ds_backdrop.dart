@@ -18,16 +18,16 @@ class DsBackdrop extends StatelessWidget {
     final DsColors? colors = theme.extension<DsColors>();
     return RepaintBoundary(
       child: CustomPaint(
-        painter: colors == DsColors.black
-            ? _BackdropPainter.black
+        painter: colors == DsColors.emerald
+            ? _BackdropPainter.emerald
             : dark
                 ? _BackdropPainter.dark
                 : colors == DsColors.beige
                 ? _BackdropPainter.beige
                 : colors == DsColors.sage
                     ? _BackdropPainter.sage
-                    : colors == DsColors.pomegranate
-                        ? _BackdropPainter.pomegranate
+                    : colors == DsColors.blush
+                        ? _BackdropPainter.blush
                         : _BackdropPainter.light,
         size: Size.infinite,
       ),
@@ -86,24 +86,24 @@ class _BackdropPainter extends CustomPainter {
     ],
   );
 
-  // Black Gold: warm charcoal, with a faint gold light from the top corner.
-  static const _BackdropPainter black = _BackdropPainter(
-    top: Color(0xFF171513),
-    bottom: Color(0xFF0F0E0D),
+  // Emerald Night: deep green-black, a faint emerald light from the top corner.
+  static const _BackdropPainter emerald = _BackdropPainter(
+    top: Color(0xFF0A2520),
+    bottom: Color(0xFF061A16),
     glows: <_Glow>[
-      _Glow(Offset(0.95, 0.0), 0.5, Color(0x17D4AF37)),
-      _Glow(Offset(0.0, 1.0), 0.55, Color(0x0AFFF4E0)),
+      _Glow(Offset(0.95, 0.0), 0.5, Color(0x1A2EC7A4)),
+      _Glow(Offset(0.0, 1.0), 0.55, Color(0x0A6DE7C1)),
     ],
   );
 
-  // Pomegranate: rose, with soft wine-coloured pools like gentle waves.
-  static const _BackdropPainter pomegranate = _BackdropPainter(
-    top: Color(0xFFF7E1E5),
-    bottom: Color(0xFFF5DEE0),
+  // Blush: soft pink paper, with gentle pink light pools.
+  static const _BackdropPainter blush = _BackdropPainter(
+    top: Color(0xFFFFF1F6),
+    bottom: Color(0xFFFDE8F1),
     glows: <_Glow>[
-      _Glow(Offset(0.0, 0.22), 0.5, Color(0x2EA45368)),
-      _Glow(Offset(0.98, 0.04), 0.42, Color(0x1F943851)),
-      _Glow(Offset(1.0, 1.0), 0.55, Color(0x40A45368)),
+      _Glow(Offset(0.0, 0.22), 0.5, Color(0x1FF472B6)),
+      _Glow(Offset(0.98, 0.04), 0.42, Color(0x14DB2777)),
+      _Glow(Offset(1.0, 1.0), 0.55, Color(0x29F472B6)),
     ],
   );
 

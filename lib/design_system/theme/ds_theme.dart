@@ -34,19 +34,19 @@ abstract final class DsTheme {
         lang: lang,
       );
 
-  /// Black Gold (Pro): graphite black and gold, the dark Pro theme.
-  static ThemeData black({AppLang lang = AppLang.en}) => _build(
+  /// Emerald Night (Pro): deep green-black and emerald, the dark Pro theme.
+  static ThemeData emerald({AppLang lang = AppLang.en}) => _build(
         brightness: Brightness.dark,
-        colors: DsColors.black,
-        glass: DsGlass.black,
+        colors: DsColors.emerald,
+        glass: DsGlass.emerald,
         lang: lang,
       );
 
-  /// Pomegranate (Pro): rose and deep wine.
-  static ThemeData pomegranate({AppLang lang = AppLang.en}) => _build(
+  /// Blush (Pro): blush pink and deep berry.
+  static ThemeData blush({AppLang lang = AppLang.en}) => _build(
         brightness: Brightness.light,
-        colors: DsColors.pomegranate,
-        glass: DsGlass.pomegranate,
+        colors: DsColors.blush,
+        glass: DsGlass.blush,
         lang: lang,
       );
 
@@ -106,7 +106,7 @@ abstract final class DsTheme {
               BorderSide(color: colors.borderStrong)),
         ),
       ),
-      // Chosen chips too (Today / Yesterday…), so Black Gold shows gold.
+      // Chosen chips too (Today / Yesterday…), so Emerald Night shows emerald.
       chipTheme: ChipThemeData(
         selectedColor: colors.brand,
         checkmarkColor: colors.onBrand,

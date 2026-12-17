@@ -22,8 +22,8 @@ const Map<String, DsColors> _themes = <String, DsColors>{
   'light': DsColors.light,
   'beige': DsColors.beige,
   'sage': DsColors.sage,
-  'pomegranate': DsColors.pomegranate,
-  'black': DsColors.black,
+  'blush': DsColors.blush,
+  'emerald': DsColors.emerald,
 };
 
 double _contrast(Color a, Color b) {

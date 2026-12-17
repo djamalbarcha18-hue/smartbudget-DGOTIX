@@ -157,50 +157,49 @@ class DsColors extends ThemeExtension<DsColors> {
     shadow: Color(0x14223028),
   );
 
-  /// Pomegranate (Pro): a light rose page, blush-white cards and a deep
-  /// pomegranate (wine) accent.
-  static const DsColors pomegranate = DsColors(
-    brand: Color(0xFF8E3550),
-    brandStrong: Color(0xFF772539),
-    income: Color(0xFF2B7349),
-    expense: Color(0xFFA3304A),
-    saving: Color(0xFF7B3F75),
-    // Net apart from expense (wine) and income (green): a deep steel blue,
-    // like the teal/blue net of the other themes.
-    net: Color(0xFF2F6E8C),
-    warning: Color(0xFF9A6A16),
-    bgPage: Color(0xFFF8E7EA),
-    bgElevated: Color(0xFFFDF6F6),
-    surface: Color(0xFFFFF8F8),
-    surfaceMuted: Color(0xFFF6E0E6),
-    border: Color(0x338E3550), // pomegranate @ 20%
-    borderStrong: Color(0x4D8E3550),
-    textPrimary: Color(0xFF3F1820),
-    textMuted: Color(0xFF6E4650),
-    textFaint: Color(0xFFA27C86),
+  /// Blush (Pro): a soft blush-pink page, near-white cards and a deep
+  /// berry accent. Expenses stay a true red so they never melt into the pink.
+  static const DsColors blush = DsColors(
+    brand: Color(0xFF9D174D),
+    brandStrong: Color(0xFF831843),
+    income: Color(0xFF1B7347),
+    expense: Color(0xFFC0262D),
+    saving: Color(0xFF2F5FB3),
+    net: Color(0xFF2B7F80),
+    warning: Color(0xFFA8741A),
+    bgPage: Color(0xFFFFF1F6),
+    bgElevated: Color(0xFFFFF7FA),
+    surface: Color(0xFFFFFCFD),
+    surfaceMuted: Color(0xFFFCE4EF),
+    border: Color(0x2E9D174D), // berry @ 18%
+    borderStrong: Color(0x4D9D174D),
+    textPrimary: Color(0xFF4A0F2A),
+    textMuted: Color(0xFF7A3D58),
+    textFaint: Color(0xFFA86F89),
     onBrand: Color(0xFFFFFFFF),
-    shadow: Color(0x1A632130),
+    shadow: Color(0x1A831843),
   );
 
-  /// Black Gold (Pro): a warm charcoal-black dark theme with a gold accent.
-  static const DsColors black = DsColors(
-    brand: Color(0xFFD4AF37),
-    brandStrong: Color(0xFFE6C35C),
-    income: Color(0xFF3CC9B0),
+  /// Emerald Night (Pro): a deep green-black dark theme with an emerald
+  /// accent. Income is a clear green, apart from the emerald accent.
+  static const DsColors emerald = DsColors(
+    brand: Color(0xFF2EC7A4),
+    brandStrong: Color(0xFF6DE7C1),
+    income: Color(0xFF4ADE80),
     expense: Color(0xFFF87171),
-    saving: Color(0xFF4FC3F7),
-    net: Color(0xFF5EEAD4),
+    saving: Color(0xFF60A5FA),
+    net: Color(0xFF67E8F9),
     warning: Color(0xFFFB923C),
-    bgPage: Color(0xFF121110),
-    bgElevated: Color(0xFF181614),
-    surface: Color(0xFF1E1C1A),
-    surfaceMuted: Color(0xFF292624),
-    border: Color(0x1AFFFFFF), // white @ 10%
-    borderStrong: Color(0x2EFFFFFF),
-    textPrimary: Color(0xFFF3F1EE),
-    textMuted: Color(0xFFA8A29A),
-    textFaint: Color(0xFF6F6A63),
-    onBrand: Color(0xFF17140A),
+    bgPage: Color(0xFF071E1A),
+    bgElevated: Color(0xFF0A2520),
+    surface: Color(0xFF0D2E28),
+    surfaceMuted: Color(0xFF123A33),
+    border: Color(0x1AE8FFF5), // mint white @ 10%
+    borderStrong: Color(0x2EE8FFF5),
+    textPrimary: Color(0xFFE8FFF5),
+    textMuted: Color(0xFF9CC9BB),
+    textFaint: Color(0xFF5F8A7E),
+    onBrand: Color(0xFF04221C),
     shadow: Color(0x80000000),
   );
 

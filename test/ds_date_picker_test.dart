@@ -198,7 +198,7 @@ void main() {
     for (final (ThemeData theme, DsColors c) in <(ThemeData, DsColors)>[
       (DsTheme.light(), DsColors.light),
       (DsTheme.dark(), DsColors.dark),
-      (DsTheme.black(), DsColors.black),
+      (DsTheme.emerald(), DsColors.emerald),
       (DsTheme.beige(), DsColors.beige),
     ]) {
       final DatePickerThemeData d = theme.datePickerTheme;

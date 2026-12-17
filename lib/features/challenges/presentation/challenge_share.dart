@@ -192,7 +192,7 @@ class _DotStrip extends StatelessWidget {
   const _DotStrip({required this.marks, this.clean = Colors.white});
   final List<DayMark> marks;
 
-  /// A clean day: white, or the Pro theme's accent (gold in Black Gold).
+  /// A clean day: white, or the Pro theme's accent (emerald in Emerald Night).
   final Color clean;
 
   @override

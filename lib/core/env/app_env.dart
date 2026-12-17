@@ -161,7 +161,8 @@ abstract final class AppEnv {
   static const bool errorReports =
       bool.fromEnvironment('ERROR_REPORTS', defaultValue: false);
 
-  /// The theme colours picker with the Pro themes (Beige, Sage), not
+  /// The theme colours picker with the Pro themes (Beige, Sage, Blush,
+  /// Emerald Night), not
   /// launched yet: shown in debug builds and with
   /// `--dart-define=PRO_THEMES=true`.
   static const bool proThemes =

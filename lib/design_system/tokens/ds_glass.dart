@@ -126,34 +126,34 @@ class DsGlass extends ThemeExtension<DsGlass> {
     ],
   );
 
-  /// Blush surfaces with a pomegranate edge for the pomegranate theme.
-  static const DsGlass pomegranate = DsGlass(
+  /// Near-white surfaces with a berry edge for the blush theme.
+  static const DsGlass blush = DsGlass(
     blurSigma: 14,
-    fill: Color(0xE6FFF8F8),
-    fillTop: Color(0xF5FFF8F8),
-    fillStrong: Color(0xEBFFF8F8),
-    borderColor: Color(0x338E3550),
-    hoverBorder: Color(0x668E3550),
+    fill: Color(0xE6FFFCFD),
+    fillTop: Color(0xF5FFFCFD),
+    fillStrong: Color(0xEBFFFCFD),
+    borderColor: Color(0x2E9D174D),
+    hoverBorder: Color(0x669D174D),
     highlight: Color(0x80FFFFFF),
-    glow: Color(0x1A8E3550),
+    glow: Color(0x1A9D174D),
     shadow: <BoxShadow>[
-      BoxShadow(color: Color(0x1A632130), blurRadius: 20, offset: Offset(0, 10)),
+      BoxShadow(color: Color(0x1A831843), blurRadius: 20, offset: Offset(0, 10)),
     ],
     hoverShadow: <BoxShadow>[
-      BoxShadow(color: Color(0x24632130), blurRadius: 26, offset: Offset(0, 14)),
+      BoxShadow(color: Color(0x24831843), blurRadius: 26, offset: Offset(0, 14)),
     ],
   );
 
-  /// Warm charcoal surfaces with a gold edge on hover for the black gold theme.
-  static const DsGlass black = DsGlass(
+  /// Deep green surfaces with an emerald edge on hover for Emerald Night.
+  static const DsGlass emerald = DsGlass(
     blurSigma: 16,
-    fill: Color(0xE61E1C1A),
-    fillTop: Color(0xF0262421),
-    fillStrong: Color(0xF2181614),
+    fill: Color(0xE60D2E28),
+    fillTop: Color(0xF0123A33),
+    fillStrong: Color(0xF20A2520),
     borderColor: Color(0x1AFFFFFF),
-    hoverBorder: Color(0x66D4AF37),
+    hoverBorder: Color(0x662EC7A4),
     highlight: Color(0x14FFFFFF),
-    glow: Color(0x1FD4AF37),
+    glow: Color(0x1F2EC7A4),
     shadow: <BoxShadow>[
       BoxShadow(color: Color(0x66000000), blurRadius: 26, offset: Offset(0, 12)),
     ],

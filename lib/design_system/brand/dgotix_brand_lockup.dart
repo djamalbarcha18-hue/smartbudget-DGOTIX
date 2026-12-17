@@ -21,7 +21,7 @@ enum LockupBadgeStyle {
 ///
 /// Dark mode shows it all in the logo's gray; light mode in color (blue mark,
 /// "Smart" dark, "Budget" in the logo blue in every theme, a blue badge;
-/// Black Gold keeps the colored logo too). The two lines under the
+/// Emerald Night keeps the colored logo too). The two lines under the
 /// logo are text rather than part of the SVG: at the master's proportions
 /// they would be about 3 px tall at in-app sizes.
 class DgotixBrandLockup extends StatelessWidget {
@@ -54,7 +54,7 @@ class DgotixBrandLockup extends StatelessWidget {
     final Brightness brightness = Theme.of(context).brightness;
     final bool dark = brightness == Brightness.dark;
     final DsColors c = context.dsColors;
-    // Black Gold keeps the original colored logo; other dark themes are gray.
+    // Emerald Night keeps the original colored logo; other dark themes are gray.
     final bool original = dark && BrandAssets.keepsColoredLogo(c);
     final bool mono = dark && !original;
     final double width = logoWidthFor(logoHeight);
@@ -99,7 +99,7 @@ class DgotixBrandLockup extends StatelessWidget {
             label: badge!,
             style: badgeStyle,
             size: productSize * 0.62,
-            // Black Gold: the badge in the theme's gold, beside the colored logo.
+            // Emerald Night: the badge in the theme's emerald, beside the colored logo.
             dark: mono,
             colors: c,
           ),

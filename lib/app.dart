@@ -106,12 +106,12 @@ class SmartBudgetApp extends ConsumerWidget {
         AppThemeStyle.classic => DsTheme.light(lang: lang),
         AppThemeStyle.beige => DsTheme.beige(lang: lang),
         AppThemeStyle.sage => DsTheme.sage(lang: lang),
-        AppThemeStyle.pomegranate => DsTheme.pomegranate(lang: lang),
+        AppThemeStyle.blush => DsTheme.blush(lang: lang),
         // Black is the dark Pro theme: the light theme stays classic.
-        AppThemeStyle.black => DsTheme.light(lang: lang),
+        AppThemeStyle.emerald => DsTheme.light(lang: lang),
       },
-      darkTheme: style == AppThemeStyle.black
-          ? DsTheme.black(lang: lang)
+      darkTheme: style == AppThemeStyle.emerald
+          ? DsTheme.emerald(lang: lang)
           : DsTheme.dark(lang: lang),
       themeMode: themeMode,
       // Theme changes are shown by ThemeReveal; a lerp under it would show

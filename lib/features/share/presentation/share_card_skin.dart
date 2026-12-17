@@ -24,7 +24,7 @@ class ShareCardSkin {
   /// The big figure and the icon.
   final Color accent;
 
-  /// A thin edge (Black Gold), or none.
+  /// A thin edge (Emerald Night), or none.
   final Color? border;
 
   static const ShareCardSkin brand = ShareCardSkin(
@@ -45,14 +45,14 @@ class ShareCardSkin {
     gradient: <Color>[Color(0xFF17221C), Color(0xFF2F5A48), Color(0xFF42705A)],
     accent: Color(0xFFDCEFE1),
   );
-  static const ShareCardSkin pomegranate = ShareCardSkin(
-    gradient: <Color>[Color(0xFF2A0F16), Color(0xFF632130), Color(0xFF8E3550)],
-    accent: Color(0xFFFAD9E0),
+  static const ShareCardSkin blush = ShareCardSkin(
+    gradient: <Color>[Color(0xFF3B0820), Color(0xFF831843), Color(0xFF9D174D)],
+    accent: Color(0xFFFBCFE8),
   );
-  static const ShareCardSkin blackGold = ShareCardSkin(
-    gradient: <Color>[Color(0xFF0F0E0D), Color(0xFF1C1A17), Color(0xFF2C2721)],
-    accent: Color(0xFFD4AF37),
-    border: Color(0x80D4AF37),
+  static const ShareCardSkin emerald = ShareCardSkin(
+    gradient: <Color>[Color(0xFF04130F), Color(0xFF0A2520), Color(0xFF0D3B33)],
+    accent: Color(0xFF2EC7A4),
+    border: Color(0x802EC7A4),
   );
 
   /// The skin of a Pro theme, or null for Classic.
@@ -60,15 +60,15 @@ class ShareCardSkin {
         AppThemeStyle.classic => null,
         AppThemeStyle.beige => beige,
         AppThemeStyle.sage => sage,
-        AppThemeStyle.pomegranate => pomegranate,
-        AppThemeStyle.black => blackGold,
+        AppThemeStyle.blush => blush,
+        AppThemeStyle.emerald => emerald,
       };
 
   /// One flat colour of the skin (the trip card's background).
   Color get solid => gradient[1];
 
   /// A fill that reads on white (the trip card's bars): the flat colour, or
-  /// the gold of Black Gold.
+  /// the emerald of Emerald Night.
   Color get mark => border == null ? solid : accent;
 
   BoxDecoration get decoration => BoxDecoration(
