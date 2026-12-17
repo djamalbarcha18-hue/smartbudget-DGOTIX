@@ -24,9 +24,9 @@ class LightCardTheme extends StatelessWidget {
     return Theme(
       data: DsTheme.emeraldMint(lang: appLangOf(context)),
       child: DefaultTextStyle.merge(
-        style: const TextStyle(color: c.textPrimary),
+        style: TextStyle(color: c.textPrimary),
         child: IconTheme.merge(
-          data: const IconThemeData(color: c.textMuted),
+          data: IconThemeData(color: c.textMuted),
           child: child,
         ),
       ),
