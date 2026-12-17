@@ -33,7 +33,6 @@ void main() {
     for (final (String, ThemeData Function(), DsColors, DsGlass) v
         in <(String, ThemeData Function(), DsColors, DsGlass)>[
       ('beige', () => DsTheme.beige(), DsColors.beige, DsGlass.beige),
-      ('sage', () => DsTheme.sage(), DsColors.sage, DsGlass.sage),
       (
         'blush',
         () => DsTheme.blush(),
@@ -69,6 +68,32 @@ void main() {
         expect(e.hue < 15 || e.hue > 340, isTrue, reason: '${c.expense}');
       });
     }
+
+    test('aurora: a dark theme with a royal accent, easy to read', () {
+      final ThemeData t = DsTheme.aurora();
+      const DsColors c = DsColors.aurora;
+      expect(t.brightness, Brightness.dark);
+      expect(t.extension<DsColors>(), c);
+      expect(t.extension<DsGlass>(), DsGlass.aurora);
+      expect(t.scaffoldBackgroundColor, c.bgPage);
+      for (final Color fg in <Color>[
+        c.textPrimary,
+        c.textMuted,
+        c.income,
+        c.expense,
+        c.brand,
+        c.warning,
+        c.saving,
+        c.net,
+      ]) {
+        expect(contrast(fg, c.surface), greaterThan(4.5), reason: '$fg');
+        expect(contrast(fg, c.surfaceMuted), greaterThan(4.5), reason: '$fg');
+        expect(contrast(fg, c.bgPage), greaterThan(4.5), reason: '$fg');
+      }
+      expect(contrast(c.onBrand, c.brand), greaterThan(4.5));
+      // Solid cards: the pattern never shows through.
+      expect(DsGlass.aurora.fill.a, 1.0);
+    });
 
     test('emerald: a deep emerald page with white cards, easy to read', () {
       final ThemeData t = DsTheme.emerald();
@@ -122,6 +147,7 @@ void main() {
       for (final (String, AppThemeStyle) v in <(String, AppThemeStyle)>[
         ('pomegranate', AppThemeStyle.blush),
         ('black', AppThemeStyle.emerald),
+        ('sage', AppThemeStyle.aurora),
       ]) {
         SharedPreferences.setMockInitialValues(
             <String, Object>{'flutter.sb_theme_style': v.$1});
@@ -140,7 +166,7 @@ void main() {
       for (final DsColors c in <DsColors>[
         DsColors.light,
         DsColors.beige,
-        DsColors.sage,
+        DsColors.aurora,
       ]) {
         expect(c.chartAccent, c.brand);
       }
@@ -152,7 +178,7 @@ void main() {
         DsColors.light,
         DsColors.dark,
         DsColors.beige,
-        DsColors.sage,
+        DsColors.aurora,
         DsColors.blush,
       ]) {
         expect(c.darkPage, isFalse);
@@ -252,7 +278,7 @@ void main() {
       return c;
     }
 
-    testWidgets('Pro: beige then sage from the picker, from dark to light',
+    testWidgets('Pro: beige then aurora from the picker, light and dark',
         (WidgetTester tester) async {
       expect(AppEnv.proThemes, isTrue); // debug build: shown
       final ProviderContainer c = await pump(tester, Plan.pro,
@@ -262,11 +288,12 @@ void main() {
       await tester.pumpAndSettle();
       expect(c.read(themeStyleProvider), AppThemeStyle.beige);
       expect(c.read(themeModeProvider), ThemeMode.light);
-      await tester.tap(find.text('مريمية'));
+      await tester.tap(find.text('الشفق الملكي'));
       await tester.pumpAndSettle();
-      expect(c.read(themeStyleProvider), AppThemeStyle.sage);
+      expect(c.read(themeStyleProvider), AppThemeStyle.aurora);
+      expect(c.read(themeModeProvider), ThemeMode.dark);
       final SharedPreferences prefs = await SharedPreferences.getInstance();
-      expect(prefs.getString('sb_theme_style'), 'sage');
+      expect(prefs.getString('sb_theme_style'), 'aurora');
       // Emerald switches to the dark mode, Blush back to light.
       await tester.tap(find.text('زمرّد ليلي'));
       await tester.pumpAndSettle();

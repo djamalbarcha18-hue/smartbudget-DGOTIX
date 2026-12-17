@@ -57,11 +57,12 @@ abstract final class DsTheme {
         lang: lang,
       );
 
-  /// Sage (Pro): the light grey-green theme.
-  static ThemeData sage({AppLang lang = AppLang.en}) => _build(
-        brightness: Brightness.light,
-        colors: DsColors.sage,
-        glass: DsGlass.sage,
+  /// Royal Aurora (Pro): the dark theme under a gradient pattern of money
+  /// symbols and Jo.
+  static ThemeData aurora({AppLang lang = AppLang.en}) => _build(
+        brightness: Brightness.dark,
+        colors: DsColors.aurora,
+        glass: DsGlass.aurora,
         lang: lang,
       );
 

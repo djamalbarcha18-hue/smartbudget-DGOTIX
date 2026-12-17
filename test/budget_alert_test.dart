@@ -21,7 +21,7 @@ const Map<String, DsColors> _themes = <String, DsColors>{
   'dark': DsColors.dark,
   'light': DsColors.light,
   'beige': DsColors.beige,
-  'sage': DsColors.sage,
+  'aurora': DsColors.aurora,
   'blush': DsColors.blush,
   'emerald': DsColors.emerald,
 };
