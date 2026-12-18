@@ -58,7 +58,7 @@ abstract final class DsTheme {
       );
 
   /// Royal Aurora (Pro): the dark theme under a gradient pattern of money
-  /// symbols and Jo.
+  /// symbols and DGO.
   static ThemeData aurora({AppLang lang = AppLang.en}) => _build(
         brightness: Brightness.dark,
         colors: DsColors.aurora,

@@ -509,7 +509,7 @@ class _DueRow extends StatelessWidget {
   }
 }
 
-/// A reached goal turns over, the first time it is seen reached, to Jo
+/// A reached goal turns over, the first time it is seen reached, to DGO
 /// cheering: "Goal reached!", what was saved, and Share. "Details" turns it
 /// back; the party button on the card turns it over again.
 class _GoalDoneFlip extends StatefulWidget {

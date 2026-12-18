@@ -2605,6 +2605,6 @@
   "wipeDone": "Vos données financières ont été effacées.",
   "wipeFailed": "Impossible de tout effacer. Réessayez.",
   "signOutAskTitle": "Se déconnecter ?",
-  "signOutAskBody": "DGo va s’ennuyer de vous !",
+  "signOutAskBody": "DGO va s’ennuyer de vous !",
   "signOutStay": "Rester"
 }

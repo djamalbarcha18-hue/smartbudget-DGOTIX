@@ -29,10 +29,10 @@ abstract final class BrandAssets {
   /// the store's prints.
   static const String owlHero = '$_base/dgotix-owl-hero.png';
 
-  /// Jo the traveller (hat, backpack, map): SmartTrip.
+  /// DGO the traveller (hat, backpack, map): SmartTrip.
   static const String owlTravel = '$_base/owl-pose-travel-plain.png';
 
-  /// One of Jo's poses as drawn (hello, happy, cheer, thinking, idea,
+  /// One of DGO's poses as drawn (hello, happy, cheer, thinking, idea,
   /// thumbsUp, …): see OwlPose.
   static String owlPose(String name) => '$_base/owl-pose-$name-plain.png';
 

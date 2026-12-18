@@ -136,7 +136,7 @@ Duration guideStepDuration(GuideStepId id, int bodyChars) {
   }
 }
 
-/// Jo's pose for a step (an `owl-pose-<name>` picture).
+/// DGO's pose for a step (an `owl-pose-<name>` picture).
 String guideStepPose(GuideStepId id) => switch (id) {
       GuideStepId.welcome => 'hello',
       GuideStepId.currency => 'idea',

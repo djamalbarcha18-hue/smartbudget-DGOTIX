@@ -2605,6 +2605,6 @@
   "wipeDone": "你的财务数据已清除。",
   "wipeFailed": "未能全部清除，请重试。",
   "signOutAskTitle": "要退出登录吗？",
-  "signOutAskBody": "DGo 会想你的！",
+  "signOutAskBody": "DGO 会想你的！",
   "signOutStay": "留下"
 }

@@ -2605,6 +2605,6 @@
   "wipeDone": "家計データを消去しました。",
   "wipeFailed": "すべてを消去できませんでした。もう一度お試しください。",
   "signOutAskTitle": "ログアウトしますか？",
-  "signOutAskBody": "DGoがさみしがります！",
+  "signOutAskBody": "DGOがさみしがります！",
   "signOutStay": "とどまる"
 }

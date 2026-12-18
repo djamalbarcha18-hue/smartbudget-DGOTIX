@@ -1790,7 +1790,7 @@ class _CurrencyDropdown extends ConsumerWidget {
 }
 
 /// "Are you sure?" before signing out, with the sad owl: a sign-out is easy
-/// to tap by mistake, and DGo will miss you.
+/// to tap by mistake, and DGO will miss you.
 Future<void> _confirmSignOut(BuildContext context, WidgetRef ref) async {
   final AppLocalizations l = AppLocalizations.of(context);
   final DsColors c = context.dsColors;

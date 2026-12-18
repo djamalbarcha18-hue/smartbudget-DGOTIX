@@ -3038,6 +3038,6 @@
   "wipeDone": "Your financial data was erased.",
   "wipeFailed": "Couldn't erase everything. Try again.",
   "signOutAskTitle": "Sign out?",
-  "signOutAskBody": "DGo will miss you!",
+  "signOutAskBody": "DGO will miss you!",
   "signOutStay": "Stay"
 }
