@@ -64,7 +64,7 @@ void main() {
         );
     await tester.pumpWidget(MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(fontFamily: 'SbTajawal'),
+      theme: ThemeData(fontFamily: 'SbPlexArabic'),
       home: Directionality(
         textDirection: TextDirection.rtl,
         child: Scaffold(

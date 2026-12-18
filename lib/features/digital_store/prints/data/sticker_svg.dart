@@ -17,7 +17,8 @@ class StickerSvg {
     required this.theme,
     this.owlPng,
     this.qrSvg,
-    this.fontFamily = 'Tajawal, "Noto Naskh Arabic", Arial, sans-serif',
+    this.fontFamily =
+        '"IBM Plex Sans Arabic", "Noto Naskh Arabic", Arial, sans-serif',
     this.physicalSize = true,
     this.poses = const <OwlPose, Uint8List>{},
   });

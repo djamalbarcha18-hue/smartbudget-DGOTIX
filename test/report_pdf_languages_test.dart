@@ -171,30 +171,34 @@ void main() {
   });
 
   group('the font choice follows the script, not the habit', () {
-    test('Urdu and Persian are set in Noto Naskh, with Tajawal for digits', () {
+    test('Urdu and Persian are set in Noto Naskh, with Plex for digits', () {
       for (final AppLang lang in <AppLang>[AppLang.ur, AppLang.fa]) {
         final ReportFontSet f = ReportFonts.forLanguage(lang);
         expect(f.base, contains('NotoNaskhArabic'));
-        expect(f.fallback.first, contains('Tajawal'));
+        expect(f.fallback.first, contains('IBMPlexSansArabic'));
       }
     });
 
-    test('Russian is set in Inter', () {
-      expect(ReportFonts.forLanguage(AppLang.ru).base, contains('Inter'));
+    test('Russian is set in IBM Plex Sans', () {
+      expect(ReportFonts.forLanguage(AppLang.ru).base, contains('IBMPlexSans-'));
     });
 
-    test('Arabic is set in Tajawal and needs no fallback', () {
-      final ReportFontSet f = ReportFonts.forLanguage(AppLang.ar);
-      expect(f.base, contains('Tajawal'));
-      expect(f.fallback, isEmpty);
+    test('Arabic and English are set in Plex Sans Arabic with no fallback', () {
+      for (final AppLang lang in <AppLang>[AppLang.ar, AppLang.en]) {
+        final ReportFontSet f = ReportFonts.forLanguage(lang);
+        expect(f.base, contains('IBMPlexSansArabic'));
+        expect(f.fallback, isEmpty);
+      }
     });
 
     test('a currency sign can pull in a face on its own', () {
-      // The rupee is in neither Arabic face; the rial is only in Noto Naskh.
+      // The rupee and the rial are in Plex Sans Arabic; the manat is not.
       expect(ReportFonts.forLanguage(AppLang.en, currencySymbol: '₹').fallback,
-          contains(contains('Inter')));
+          isEmpty);
       expect(ReportFonts.forLanguage(AppLang.ar, currencySymbol: '﷼').fallback,
-          contains(contains('NotoNaskhArabic')));
+          isEmpty);
+      expect(ReportFonts.forLanguage(AppLang.en, currencySymbol: '₼').fallback,
+          contains(contains('IBMPlexSans-')));
       // A plain Latin sign pulls in nothing.
       expect(ReportFonts.forLanguage(AppLang.en, currencySymbol: '\$').fallback,
           isEmpty);
@@ -211,7 +215,7 @@ void main() {
     final ReportPdfData noLogo = _data(AppLang.en, full: false);
     expect(noLogo.logoSvg, isNull);
     final pw.Font f = pw.Font.ttf(ByteData.view(
-        File('assets/fonts/Tajawal-Regular.ttf').readAsBytesSync().buffer));
+        File('assets/fonts/plex/IBMPlexSansArabic-Regular.ttf').readAsBytesSync().buffer));
     final Uint8List bytes =
         await ReportPdfBuilder.build(noLogo, base: f, bold: f);
     expect(bytes, isNotEmpty);

@@ -205,7 +205,11 @@ report is produced exactly as it is without one — same layout, no error, no
 empty block. `ReportPdfData.hasInsight` requires both the heading and the
 text, so a half-filled answer is treated as none.
 
-## The letters Tajawal was missing
+## The letters Tajawal was missing (history)
+
+Reports are now set in IBM Plex Sans Arabic, which carries every
+presentation form; the patch described here is no longer needed. Kept for
+the record:
 
 The `pdf` package shapes Arabic itself: rather than hand the font the letters
 and let OpenType choose the joined shapes, it rewrites the text into Unicode's

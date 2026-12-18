@@ -104,7 +104,7 @@ void main() {
                   lang: locale.languageCode == 'ar' ? AppLang.ar : AppLang.en)
               .copyWith(
                   textTheme: DsTheme.dark().textTheme.apply(
-                      fontFamily: 'SbTajawal',
+                      fontFamily: 'SbPlexArabic',
                       fontFamilyFallback: <String>['SbInter'])),
           home: const MonthStoryPage(year: 2026, month: 11),
         ),

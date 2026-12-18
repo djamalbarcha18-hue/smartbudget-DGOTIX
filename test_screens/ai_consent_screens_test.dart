@@ -35,7 +35,7 @@ ThemeData _theme(Locale locale) {
       lang: locale.languageCode == 'ar' ? AppLang.ar : AppLang.fr);
   return t.copyWith(
     textTheme: t.textTheme
-        .apply(fontFamily: 'SbTajawal', fontFamilyFallback: <String>['SbInter']),
+        .apply(fontFamily: 'SbPlexArabic', fontFamilyFallback: <String>['SbInter']),
   );
 }
 

@@ -31,38 +31,30 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-## Font (`assets/fonts/Tajawal-*.ttf`)
+## App typeface (`assets/fonts/plex/`)
 
-**Tajawal** by Boutros™, bundled to render Arabic text in exported PDFs offline
-(matches the app's Arabic UI typography).
+**IBM Plex Sans Arabic** and **IBM Plex Sans** by IBM, the app's typeface in
+the interface, PDF reports and printables (Light, Regular, Medium, SemiBold,
+Bold), bundled so text looks the same with no internet. Unmodified files from
+the official repository; they already carry the Arabic presentation forms the
+PDF library asks for.
 
-- Source: https://fonts.google.com/specimen/Tajawal
-- License: SIL Open Font License 1.1 (OFL) — https://openfontlicense.org
+- Source: https://github.com/IBM/plex
+- License: SIL Open Font License 1.1: `assets/fonts/OFL-IBMPlex.txt` (also
+  shown in the app's licenses page). "Plex" is a Reserved Font Name; the files
+  are not modified or renamed.
 
-The OFL permits bundling and embedding the font in documents and applications,
-and permits modification.
+## Inter (`assets/google_fonts/Inter-*.ttf`)
 
-**Modified.** The two bundled files carry 36 added cmap entries for Arabic
-presentation forms the PDF library asks for and the original cmap lacks, made
-by `tool/patch_arabic_pdf_fonts.py`. No glyph, metric or name was touched, and
-the font declares no Reserved Font Name.
-Copyright (c) 2017 Boutros International. All rights reserved.
-
-
-## Fonts for offline display (`assets/google_fonts/`)
-
-The app's other Tajawal weights (ExtraLight, Light, Medium, ExtraBold, Black)
-and Inter (Regular, Medium, SemiBold, used by the brand lockup) are bundled so
-text looks the same with no internet; `google_fonts` loads them from the app
-before trying to download. Files are the exact Google Fonts files (SHA-256
-checked against the `google_fonts` package). Both are under the SIL Open Font
-License 1.1: `assets/google_fonts/OFL-Tajawal.txt`, `OFL-Inter.txt` (also shown
-in the app's licenses page).
+Inter (Regular, Medium, SemiBold) is used by the brand lockup and as a last
+fallback for rare letters; `google_fonts` loads it from the app before trying
+to download. Exact Google Fonts files. SIL Open Font License 1.1:
+`assets/google_fonts/OFL-Inter.txt` (also shown in the app's licenses page).
 
 ## Urdu font (`assets/fonts/NotoNaskhArabic-*.ttf`)
 
 **Noto Naskh Arabic** by the Noto Project, used for Urdu text in the app and
-in exported PDFs (Tajawal has no Urdu letters). Regular and Bold instances of
+in exported PDFs (written in the Naskh style). Regular and Bold instances of
 the Google Fonts variable font, subset to the Arabic script (Arabic and Urdu).
 
 - Source: https://fonts.google.com/noto/specimen/Noto+Naskh+Arabic

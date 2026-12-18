@@ -2,11 +2,10 @@
 /// Presentation Forms-B block and looking each form up in the font's cmap. A
 /// form the font does not carry is dropped or drawn over its neighbour.
 ///
-/// Tajawal ships without the isolated forms, which silently broke every word
-/// whose last letter follows a non-joining letter — شهري, سنوي, أخرى, and the
-/// four report period names among them. `tool/patch_arabic_pdf_fonts.py` adds
-/// them to the bundled copies; these tests fail if a fresh download is dropped
-/// in without running it.
+/// A face without the isolated forms silently breaks every word whose last
+/// letter follows a non-joining letter — شهري, سنوي, أخرى, and the four report
+/// period names among them. IBM Plex Sans Arabic carries them all; these
+/// tests fail if a face that doesn't is ever dropped in.
 library;
 
 import 'dart:io';
@@ -69,9 +68,9 @@ void main() {
       ).getFont(context);
 
   for (final String weight in <String>['Regular', 'Bold']) {
-    group('Tajawal-$weight', () {
+    group('IBMPlexSansArabic-$weight', () {
       test('carries every isolated Arabic form the shaper can ask for', () {
-        final PdfFont font = open('assets/fonts/Tajawal-$weight.ttf');
+        final PdfFont font = open('assets/fonts/plex/IBMPlexSansArabic-$weight.ttf');
         final List<String> missing = <String>[];
         _isolatedForms.forEach((int form, String letter) {
           if (!font.isRuneSupported(form)) {
@@ -79,14 +78,13 @@ void main() {
           }
         });
         expect(missing, isEmpty,
-            reason: 'run tool/patch_arabic_pdf_fonts.py — these letters would '
-                'vanish from Arabic PDF reports: ${missing.join(', ')}');
+            reason: 'these letters would vanish from Arabic PDF reports: '
+                '${missing.join(', ')}');
       });
 
       test('still carries the joined forms and the plain letters', () {
-        final PdfFont font = open('assets/fonts/Tajawal-$weight.ttf');
-        // Final, initial and medial yeh, and the letters themselves: the
-        // patch adds mappings, it must never remove one.
+        final PdfFont font = open('assets/fonts/plex/IBMPlexSansArabic-$weight.ttf');
+        // Final, initial and medial yeh, and the letters themselves.
         for (final int rune in <int>[
           0xFEF2, 0xFEF3, 0xFEF4, // yeh joined
           0xFEF0, // alef maksura final

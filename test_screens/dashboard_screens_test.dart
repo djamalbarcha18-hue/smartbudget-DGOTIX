@@ -48,7 +48,7 @@ ThemeData _theme(Locale locale, {required bool dark}) {
       dark ? DsTheme.dark(lang: lang) : DsTheme.light(lang: lang);
   return t.copyWith(
     textTheme: t.textTheme
-        .apply(fontFamily: 'SbTajawal', fontFamilyFallback: <String>['SbInter']),
+        .apply(fontFamily: 'SbPlexArabic', fontFamilyFallback: <String>['SbInter']),
   );
 }
 

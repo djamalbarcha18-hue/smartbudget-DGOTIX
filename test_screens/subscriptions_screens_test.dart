@@ -126,11 +126,11 @@ Widget _app(ProviderContainer c, Locale locale, Widget home) =>
 ThemeData _theme(Locale locale) {
   final ThemeData t = DsTheme.dark(
       lang: locale.languageCode == 'ar' ? AppLang.ar : AppLang.fr);
-  // The bundled Tajawal under its plain family name (google_fonts can't load
+  // The bundled IBM Plex Sans Arabic under its plain family name (google_fonts can't load
   // in a test).
   return t.copyWith(
     textTheme: t.textTheme
-        .apply(fontFamily: 'SbTajawal', fontFamilyFallback: <String>['SbInter']),
+        .apply(fontFamily: 'SbPlexArabic', fontFamilyFallback: <String>['SbInter']),
   );
 }
 
