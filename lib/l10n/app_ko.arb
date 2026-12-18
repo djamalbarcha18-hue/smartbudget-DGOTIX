@@ -2583,5 +2583,19 @@
   "incomeRouteDone": "“{goal}”에 {amount} 모아 둠",
   "incomeRouteSavingDesc": "모아 둠: {goal}",
   "dashExtraIncome": "추가 수입: +{amount}",
-  "dashDaysToSalary": "{n, plural, =1{월급까지 1일} other{월급까지 {n}일}}"
+  "dashDaysToSalary": "{n, plural, =1{월급까지 1일} other{월급까지 {n}일}}",
+  "creditPaidNow": "지금 결제",
+  "creditOnCredit": "외상",
+  "creditShop": "가게 또는 채권자",
+  "creditShopRequired": "가게 이름을 입력하세요",
+  "creditHint": "오늘 지출에 포함되며, 지갑은 갚을 때만 줄어듭니다.",
+  "creditEditHint": "구매와 상환으로 자동 계산됩니다.",
+  "creditBadge": "외상",
+  "creditPay": "갚기",
+  "creditPayTitle": "{party}에 갚기",
+  "creditPayNote": "외상 상환: {party}",
+  "creditPaidDone": "{party}에 {amount} 상환",
+  "creditPurchases": "구매",
+  "creditNoPurchases": "아직 구매 없음",
+  "creditPayments": "상환"
 }

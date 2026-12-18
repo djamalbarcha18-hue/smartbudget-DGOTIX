@@ -2583,5 +2583,19 @@
   "incomeRouteDone": "{amount} отложено на «{goal}»",
   "incomeRouteSavingDesc": "Отложено на: {goal}",
   "dashExtraIncome": "Доп. доход: +{amount}",
-  "dashDaysToSalary": "{n, plural, one{{n} день до зарплаты} few{{n} дня до зарплаты} many{{n} дней до зарплаты} other{{n} дня до зарплаты}}"
+  "dashDaysToSalary": "{n, plural, one{{n} день до зарплаты} few{{n} дня до зарплаты} many{{n} дней до зарплаты} other{{n} дня до зарплаты}}",
+  "creditPaidNow": "Оплачено сразу",
+  "creditOnCredit": "В долг",
+  "creditShop": "Магазин или кредитор",
+  "creditShopRequired": "Укажите название магазина",
+  "creditHint": "Учитывается в расходах сегодня; кошелёк меняется только при оплате долга.",
+  "creditEditHint": "Считается по покупкам и оплатам.",
+  "creditBadge": "В долг",
+  "creditPay": "Оплатить",
+  "creditPayTitle": "Оплатить {party}",
+  "creditPayNote": "Оплата долга: {party}",
+  "creditPaidDone": "{amount} оплачено {party}",
+  "creditPurchases": "Покупки",
+  "creditNoPurchases": "Покупок пока нет",
+  "creditPayments": "Оплаты"
 }

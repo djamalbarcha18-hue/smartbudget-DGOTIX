@@ -159,6 +159,7 @@ abstract final class WalletMath {
     required List<Wallet> wallets,
     required List<Transaction> txns,
     required List<WalletMove> moves,
+    Set<String> creditDebts = const <String>{},
   }) {
     final Map<String, Wallet> byId = <String, Wallet>{
       for (final Wallet w in wallets) w.id: w,
@@ -174,6 +175,8 @@ abstract final class WalletMath {
     }
 
     for (final Transaction t in txns) {
+      // Bought on credit: nothing left the wallet (paying the debt does).
+      if (t.debtId != null && creditDebts.contains(t.debtId)) continue;
       final String id = resolve(t.walletId, known);
       // In another currency than the wallet's: its value recorded with it
       // (e.g. after the base currency changed), never one guessed today.

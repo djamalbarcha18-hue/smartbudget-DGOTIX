@@ -2583,5 +2583,19 @@
   "incomeRouteDone": "{amount} reservado para «{goal}»",
   "incomeRouteSavingDesc": "Reservado para: {goal}",
   "dashExtraIncome": "Rendimento extra: +{amount}",
-  "dashDaysToSalary": "{n, plural, =1{1 dia para o salário} other{{n} dias para o salário}}"
+  "dashDaysToSalary": "{n, plural, =1{1 dia para o salário} other{{n} dias para o salário}}",
+  "creditPaidNow": "Pago agora",
+  "creditOnCredit": "A crédito",
+  "creditShop": "Loja ou credor",
+  "creditShopRequired": "Escreva o nome da loja",
+  "creditHint": "Conta nas despesas de hoje; a carteira só muda quando pagar.",
+  "creditEditHint": "Calculado a partir das compras e pagamentos.",
+  "creditBadge": "Crédito",
+  "creditPay": "Pagar",
+  "creditPayTitle": "Pagar a {party}",
+  "creditPayNote": "Pagamento de crédito: {party}",
+  "creditPaidDone": "{amount} pago a {party}",
+  "creditPurchases": "Compras",
+  "creditNoPurchases": "Ainda sem compras",
+  "creditPayments": "Pagamentos"
 }

@@ -2583,5 +2583,19 @@
   "incomeRouteDone": "{amount} برای «{goal}» کنار گذاشته شد",
   "incomeRouteSavingDesc": "کنار گذاشته برای: {goal}",
   "dashExtraIncome": "درآمد اضافه: +{amount}",
-  "dashDaysToSalary": "{n, plural, =1{۱ روز تا حقوق} other{{n} روز تا حقوق}}"
+  "dashDaysToSalary": "{n, plural, =1{۱ روز تا حقوق} other{{n} روز تا حقوق}}",
+  "creditPaidNow": "پرداخت‌شده",
+  "creditOnCredit": "نسیه",
+  "creditShop": "نام مغازه یا طلبکار",
+  "creditShopRequired": "نام مغازه را بنویسید",
+  "creditHint": "امروز در هزینه‌ها حساب می‌شود؛ کیف پول فقط هنگام پرداخت تغییر می‌کند.",
+  "creditEditHint": "از خریدها و پرداخت‌ها محاسبه می‌شود.",
+  "creditBadge": "نسیه",
+  "creditPay": "پرداخت",
+  "creditPayTitle": "پرداخت به {party}",
+  "creditPayNote": "پرداخت نسیه: {party}",
+  "creditPaidDone": "{amount} به {party} پرداخت شد",
+  "creditPurchases": "خریدها",
+  "creditNoPurchases": "هنوز خریدی نیست",
+  "creditPayments": "پرداخت‌ها"
 }

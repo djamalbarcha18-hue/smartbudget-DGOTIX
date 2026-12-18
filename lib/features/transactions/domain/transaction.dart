@@ -24,6 +24,7 @@ class Transaction {
     this.walletId,
     this.tripId,
     this.splitId,
+    this.debtId,
     this.baseAmount,
     this.pastBase = const <String, int>{},
     required this.createdAt,
@@ -48,6 +49,13 @@ class Transaction {
   /// lines are separate transactions sharing this id, so every category's
   /// total and budget stays right.
   final String? splitId;
+
+  /// Bought on credit ("on the tab"): the credit [Debt] it adds to. It
+  /// counts as an expense the day it was bought but takes nothing from the
+  /// wallet; paying the debt does.
+  final String? debtId;
+
+  bool get onCredit => debtId != null;
 
   /// For an amount in a foreign currency: its value in the base currency at
   /// the rate of the day it was recorded, so reports can include it without
@@ -86,6 +94,7 @@ class Transaction {
       walletId: walletId,
       tripId: tripId,
       splitId: splitId,
+      debtId: debtId,
       createdAt: createdAt,
     );
   }
@@ -106,6 +115,8 @@ class Transaction {
     Money? baseAmount,
     bool clearBase = false,
     Map<String, int>? pastBase,
+    String? debtId,
+    bool clearDebt = false,
   }) {
     // Values in other currencies only hold for the amount they were taken of.
     final bool sameAmount = amount == null || amount == this.amount;
@@ -121,6 +132,7 @@ class Transaction {
       walletId: clearWallet ? null : walletId ?? this.walletId,
       tripId: clearTrip ? null : tripId ?? this.tripId,
       splitId: splitId,
+      debtId: clearDebt ? null : debtId ?? this.debtId,
       baseAmount: clearBase ? null : baseAmount ?? this.baseAmount,
       pastBase: pastBase ?? (sameAmount ? this.pastBase : const <String, int>{}),
       createdAt: createdAt,
@@ -154,6 +166,7 @@ class Transaction {
         if (walletId != null) 'walletId': walletId,
         if (tripId != null) 'tripId': tripId,
         if (splitId != null) 'splitId': splitId,
+        if (debtId != null) 'debtId': debtId,
         if (baseAmount != null) 'baseMinor': baseAmount!.minorUnits,
         if (baseAmount != null) 'baseCurrency': baseAmount!.currencyCode,
         if (pastBase.isNotEmpty) 'pastBase': pastBase,
@@ -180,6 +193,7 @@ class Transaction {
       // Absent in records made before trips: they simply have none.
       tripId: json['tripId'] as String?,
       splitId: json['splitId'] as String?,
+      debtId: json['debtId'] as String?,
       baseAmount: json['baseMinor'] == null
           ? null
           : Money((json['baseMinor'] as num).toInt(),

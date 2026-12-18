@@ -2583,5 +2583,19 @@
   "incomeRouteDone": "{amount} opsy gesit vir “{goal}”",
   "incomeRouteSavingDesc": "Opsy gesit vir: {goal}",
   "dashExtraIncome": "Ekstra inkomste: +{amount}",
-  "dashDaysToSalary": "{n, plural, =1{1 dag tot betaaldag} other{{n} dae tot betaaldag}}"
+  "dashDaysToSalary": "{n, plural, =1{1 dag tot betaaldag} other{{n} dae tot betaaldag}}",
+  "creditPaidNow": "Nou betaal",
+  "creditOnCredit": "Op krediet",
+  "creditShop": "Winkel of lener",
+  "creditShopRequired": "Skryf die winkel se naam",
+  "creditHint": "Tel vandag in jou uitgawes; jou beursie verander eers wanneer jy betaal.",
+  "creditEditHint": "Bereken uit sy aankope en betalings.",
+  "creditBadge": "Krediet",
+  "creditPay": "Betaal",
+  "creditPayTitle": "Betaal {party}",
+  "creditPayNote": "Kredietbetaling: {party}",
+  "creditPaidDone": "{amount} aan {party} betaal",
+  "creditPurchases": "Aankope",
+  "creditNoPurchases": "Nog geen aankope nie",
+  "creditPayments": "Betalings"
 }

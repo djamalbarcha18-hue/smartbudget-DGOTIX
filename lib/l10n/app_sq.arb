@@ -2583,5 +2583,19 @@
   "incomeRouteDone": "{amount} u la mënjanë për “{goal}”",
   "incomeRouteSavingDesc": "Lënë mënjanë për: {goal}",
   "dashExtraIncome": "Të ardhura shtesë: +{amount}",
-  "dashDaysToSalary": "{n, plural, =1{1 ditë deri te rroga} other{{n} ditë deri te rroga}}"
+  "dashDaysToSalary": "{n, plural, =1{1 ditë deri te rroga} other{{n} ditë deri te rroga}}",
+  "creditPaidNow": "Paguar tani",
+  "creditOnCredit": "Me kredi",
+  "creditShop": "Dyqani ose huadhënësi",
+  "creditShopRequired": "Shkruaj emrin e dyqanit",
+  "creditHint": "Llogaritet në shpenzimet e sotme; portofoli ndryshon vetëm kur paguan.",
+  "creditEditHint": "Llogaritet nga blerjet dhe pagesat.",
+  "creditBadge": "Kredi",
+  "creditPay": "Paguaj",
+  "creditPayTitle": "Paguaj {party}",
+  "creditPayNote": "Pagesë krediti: {party}",
+  "creditPaidDone": "{amount} u pagua te {party}",
+  "creditPurchases": "Blerjet",
+  "creditNoPurchases": "Ende pa blerje",
+  "creditPayments": "Pagesat"
 }

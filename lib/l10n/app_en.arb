@@ -3013,5 +3013,22 @@
   "dashExtraIncome": "Extra income: +{amount}",
   "@dashExtraIncome": {"placeholders": {"amount": {"type": "String"}}},
   "dashDaysToSalary": "{n, plural, =1{1 day to payday} other{{n} days to payday}}",
-  "@dashDaysToSalary": {"placeholders": {"n": {"type": "int"}}}
+  "@dashDaysToSalary": {"placeholders": {"n": {"type": "int"}}},
+  "creditPaidNow": "Paid now",
+  "creditOnCredit": "On credit",
+  "creditShop": "Shop or lender",
+  "creditShopRequired": "Write the shop's name",
+  "creditHint": "Counts in your expenses today; your wallet changes only when you pay the tab.",
+  "creditEditHint": "Worked out from its purchases and payments.",
+  "creditBadge": "Credit",
+  "creditPay": "Pay",
+  "creditPayTitle": "Pay {party}",
+  "@creditPayTitle": {"placeholders": {"party": {"type": "String"}}},
+  "creditPayNote": "Credit payment: {party}",
+  "@creditPayNote": {"placeholders": {"party": {"type": "String"}}},
+  "creditPaidDone": "{amount} paid to {party}",
+  "@creditPaidDone": {"placeholders": {"amount": {"type": "String"}, "party": {"type": "String"}}},
+  "creditPurchases": "Purchases",
+  "creditNoPurchases": "No purchases yet",
+  "creditPayments": "Payments"
 }

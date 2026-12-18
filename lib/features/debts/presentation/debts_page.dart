@@ -21,6 +21,7 @@ import 'package:smartbudget/features/debts/application/debt_totals_mode.dart';
 import 'package:smartbudget/features/debts/application/debts_controller.dart';
 import 'package:smartbudget/features/debts/domain/debt.dart';
 import 'package:smartbudget/features/debts/domain/debt_calculator.dart';
+import 'package:smartbudget/features/debts/presentation/credit_sheets.dart';
 import 'package:smartbudget/features/debts/presentation/debt_editor_sheet.dart';
 import 'package:smartbudget/features/exchange_rates/application/rates_controller.dart';
 import 'package:smartbudget/features/sync/presentation/page_skeleton.dart';
@@ -201,7 +202,10 @@ class _DebtTile extends ConsumerWidget {
       borderRadius: DsRadius.brMd,
       child: InkWell(
         borderRadius: DsRadius.brMd,
-        onTap: () => DebtEditorSheet.show(context, existing: debt),
+        // A shop tab opens its purchases; any other debt its editor.
+        onTap: () => debt.credit
+            ? CreditHistorySheet.show(context, debt)
+            : DebtEditorSheet.show(context, existing: debt),
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: DsSpacing.md,
@@ -236,7 +240,16 @@ class _DebtTile extends ConsumerWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 4),
-                    _StatusBadge(status: status),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 4,
+                      children: <Widget>[
+                        _StatusBadge(status: status),
+                        if (debt.credit)
+                          DsBadge(
+                              label: l.creditBadge, tone: DsBadgeTone.warning),
+                      ],
+                    ),
                   ],
                 ),
               ),
@@ -266,13 +279,23 @@ class _DebtTile extends ConsumerWidget {
                     Icon(Icons.more_vert_rounded, size: 18, color: c.textFaint),
                 color: c.bgElevated,
                 onSelected: (String v) async {
-                  if (v == 'edit') {
+                  if (v == 'pay') {
+                    await payCreditDebt(context, ref, debt);
+                  } else if (v == 'history') {
+                    await CreditHistorySheet.show(context, debt);
+                  } else if (v == 'edit') {
                     await DebtEditorSheet.show(context, existing: debt);
                   } else if (v == 'delete') {
                     await ref.read(debtActionsProvider).delete(debt.id);
                   }
                 },
                 itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
+                  if (debt.credit) ...<PopupMenuEntry<String>>[
+                    PopupMenuItem<String>(
+                        value: 'pay', child: Text(l.creditPay)),
+                    PopupMenuItem<String>(
+                        value: 'history', child: Text(l.creditPurchases)),
+                  ],
                   PopupMenuItem<String>(value: 'edit', child: Text(l.edit)),
                   PopupMenuItem<String>(value: 'delete', child: Text(l.delete)),
                 ],

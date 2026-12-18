@@ -12,6 +12,9 @@ import 'package:smartbudget/features/goals/application/goals_controller.dart';
 import 'package:smartbudget/features/goals/domain/goal.dart';
 import 'package:smartbudget/features/goals/presentation/goal_editor_sheet.dart';
 import 'package:smartbudget/features/income/domain/income_route.dart';
+import 'package:smartbudget/features/debts/application/debts_controller.dart';
+import 'package:smartbudget/features/debts/domain/credit_ledger.dart';
+import 'package:smartbudget/features/debts/domain/debt.dart';
 import 'package:smartbudget/core/money/centimes.dart';
 import 'package:smartbudget/core/money/currency.dart';
 import 'package:smartbudget/core/money/money.dart';
@@ -189,6 +192,40 @@ class _TransactionEditorSheetState
   /// amounts. The first category ([_category]) takes what's left of the
   /// total. Null when not split.
   List<_SplitLine>? _split;
+
+  /// Bought on credit (a shop tab): the shop's name, whose credit debt the
+  /// expense is added to ([CreditLedger]).
+  bool _onCredit = false;
+  late final TextEditingController _creditShop;
+
+  /// True when this entry can be bought on credit: a one-off expense that
+  /// is not part of a split receipt.
+  bool _creditOffered() =>
+      !_isIncome &&
+      _repeat == null &&
+      _split == null &&
+      widget.existing?.splitId == null;
+
+  /// The credit debt for [shop] in [currency], made when it is the first
+  /// purchase there. Returns its id.
+  Future<String> _creditDebtFor(String shop, String currency) async {
+    final List<Debt> debts =
+        ref.read(debtsProvider).valueOrNull ?? const <Debt>[];
+    final Debt? found = CreditLedger.find(debts, shop, currency);
+    if (found != null) return found.id;
+    final Debt d = Debt(
+      id: DebtActions.newId(),
+      party: shop,
+      type: DebtType.borrowed,
+      original: Money.zero(currency),
+      paid: Money.zero(currency),
+      date: _date,
+      createdAt: AppClock.now(),
+      credit: true,
+    );
+    await ref.read(debtActionsProvider).add(d);
+    return d.id;
+  }
 
   /// Where a new extra income goes ([IncomeRoute]); remembered between
   /// entries, like the goal and the share.
@@ -373,6 +410,15 @@ class _TransactionEditorSheetState
     );
     _description =
         TextEditingController(text: e?.description ?? p?.description ?? '');
+    _onCredit = e?.debtId != null;
+    _creditShop = TextEditingController(
+        text: e?.debtId == null
+            ? ''
+            : (ref.read(debtsProvider).valueOrNull ?? const <Debt>[])
+                    .where((Debt d) => d.id == e!.debtId)
+                    .firstOrNull
+                    ?.party ??
+                '');
     _notes = TextEditingController(text: e?.notes ?? p?.notes ?? '');
     _date = e?.date ?? p?.date ?? widget.initialDate ?? AppClock.now();
     _category = e?.category ?? p?.category;
@@ -440,6 +486,7 @@ class _TransactionEditorSheetState
 
   @override
   void dispose() {
+    _creditShop.dispose();
     _amount.dispose();
     _description.dispose();
     _notes.dispose();
@@ -476,6 +523,9 @@ class _TransactionEditorSheetState
     final String base = ref.read(baseCurrencyProvider);
     final Money money = Money.fromDouble(amount, currency);
     final Transaction? old = widget.existing;
+    final String? creditDebt = _creditOffered() && _onCredit
+        ? await _creditDebtFor(_creditShop.text.trim(), currency)
+        : null;
     // Keep the rate it was recorded at unless the amount itself changed.
     final Money? baseValue = currency == base
         ? null
@@ -501,6 +551,7 @@ class _TransactionEditorSheetState
       walletId:
           _walletId == null || _walletId == Wallet.generalId ? null : _walletId,
       tripId: _tripId(ref.read(tripsProvider).valueOrNull ?? const <Trip>[]),
+      debtId: creditDebt,
       createdAt: widget.existing?.createdAt ?? AppClock.now(),
     );
     final TransactionActions actions = ref.read(transactionActionsProvider);
@@ -890,6 +941,23 @@ class _TransactionEditorSheetState
                                   color: eq == null ? c.warning : c.textMuted),
                         );
                       },
+                    ),
+                  ],
+                  // An expense: paid now, or on credit (a shop tab).
+                  if (_creditOffered()) ...<Widget>[
+                    const SizedBox(height: DsSpacing.md),
+                    _CreditSection(
+                      onCredit: _onCredit,
+                      shop: _creditShop,
+                      shops: <String>[
+                        for (final Debt d in ref.watch(debtsProvider).valueOrNull ??
+                            const <Debt>[])
+                          if (d.credit && d.original.currencyCode == cur.code)
+                            d.party,
+                      ],
+                      onChanged: (bool v) => setState(() => _onCredit = v),
+                      onPick: (String name) =>
+                          setState(() => _creditShop.text = name),
                     ),
                   ],
                   // A new extra income: where it goes (balance or a goal).
@@ -1765,6 +1833,82 @@ class _IncomeRouteSection extends StatelessWidget {
                     Money(amount.minorUnits - minor, amount.currencyCode))),
             style: t.labelSmall?.copyWith(color: c.textMuted),
           ),
+        ],
+      ],
+    );
+  }
+}
+
+/// "Paid now / on credit" for an expense, and the shop's name when on
+/// credit, with the shops already on credit offered as chips.
+class _CreditSection extends StatelessWidget {
+  const _CreditSection({
+    required this.onCredit,
+    required this.shop,
+    required this.shops,
+    required this.onChanged,
+    required this.onPick,
+  });
+
+  final bool onCredit;
+  final TextEditingController shop;
+  final List<String> shops;
+  final ValueChanged<bool> onChanged;
+  final ValueChanged<String> onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final DsColors c = context.dsColors;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Wrap(
+          spacing: DsSpacing.sm,
+          children: <Widget>[
+            ChoiceChip(
+              key: const Key('credit-off'),
+              label: Text(l.creditPaidNow),
+              selected: !onCredit,
+              onSelected: (_) => onChanged(false),
+            ),
+            ChoiceChip(
+              key: const Key('credit-on'),
+              label: Text(l.creditOnCredit),
+              selected: onCredit,
+              onSelected: (_) => onChanged(true),
+            ),
+          ],
+        ),
+        if (onCredit) ...<Widget>[
+          const SizedBox(height: DsSpacing.sm),
+          DsTextField(
+            label: l.creditShop,
+            controller: shop,
+            prefixIcon: Icons.storefront_outlined,
+            validator: (String? v) =>
+                onCredit && (v ?? '').trim().isEmpty ? l.creditShopRequired : null,
+          ),
+          if (shops.isNotEmpty) ...<Widget>[
+            const SizedBox(height: DsSpacing.xs),
+            Wrap(
+              spacing: DsSpacing.xs,
+              runSpacing: DsSpacing.xs,
+              children: <Widget>[
+                for (final String name in shops.take(8))
+                  ActionChip(
+                    label: Text(name),
+                    onPressed: () => onPick(name),
+                  ),
+              ],
+            ),
+          ],
+          const SizedBox(height: DsSpacing.xs),
+          Text(l.creditHint,
+              style: Theme.of(context)
+                  .textTheme
+                  .labelSmall
+                  ?.copyWith(color: c.textMuted)),
         ],
       ],
     );

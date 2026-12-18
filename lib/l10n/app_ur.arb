@@ -2583,5 +2583,19 @@
   "incomeRouteDone": "“{goal}” کے لیے {amount} الگ رکھا",
   "incomeRouteSavingDesc": "الگ رکھا: {goal}",
   "dashExtraIncome": "اضافی آمدنی: +{amount}",
-  "dashDaysToSalary": "{n, plural, =1{تنخواہ میں 1 دن} other{تنخواہ میں {n} دن}}"
+  "dashDaysToSalary": "{n, plural, =1{تنخواہ میں 1 دن} other{تنخواہ میں {n} دن}}",
+  "creditPaidNow": "ابھی ادا",
+  "creditOnCredit": "ادھار",
+  "creditShop": "دکان یا قرض دہندہ",
+  "creditShopRequired": "دکان کا نام لکھیں",
+  "creditHint": "آج کے اخراجات میں شمار ہوتا ہے؛ والٹ صرف ادائیگی پر بدلتا ہے۔",
+  "creditEditHint": "خریداریوں اور ادائیگیوں سے حساب ہوتا ہے۔",
+  "creditBadge": "ادھار",
+  "creditPay": "ادا کریں",
+  "creditPayTitle": "{party} کو ادا کریں",
+  "creditPayNote": "ادھار ادائیگی: {party}",
+  "creditPaidDone": "{party} کو {amount} ادا کیے",
+  "creditPurchases": "خریداریاں",
+  "creditNoPurchases": "ابھی کوئی خریداری نہیں",
+  "creditPayments": "ادائیگیاں"
 }

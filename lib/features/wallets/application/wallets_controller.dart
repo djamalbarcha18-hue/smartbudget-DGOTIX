@@ -1,4 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'package:smartbudget/features/debts/application/debts_controller.dart';
+import 'package:smartbudget/features/debts/domain/credit_ledger.dart';
+import 'package:smartbudget/features/debts/domain/debt.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:smartbudget/features/budget/application/budget_controller.dart';
@@ -86,6 +90,8 @@ final walletBalancesProvider = Provider<Map<String, int>>((ref) {
     wallets: ref.watch(walletsProvider),
     txns: ref.watch(transactionsProvider).valueOrNull ?? const <Transaction>[],
     moves: ref.watch(walletMovesProvider).valueOrNull ?? const <WalletMove>[],
+    creditDebts: CreditLedger.creditIds(
+        ref.watch(debtsProvider).valueOrNull ?? const <Debt>[]),
   );
 });
 
@@ -192,6 +198,25 @@ class WalletActions {
                     toAmount.currencyCode != amount.currencyCode
                 ? toAmount
                 : null,
+            note: note,
+            createdAt: AppClock.now(),
+          ));
+
+  /// A payment on a credit debt: [amount] taken from [walletId] as a wallet
+  /// move (not an expense: the purchases already were).
+  Future<void> payCredit({
+    required String walletId,
+    required String debtId,
+    required Money amount,
+    required String note,
+  }) =>
+      _ref.read(walletMoveStoreProvider).upsert(WalletMove(
+            id: '${CreditLedger.paymentPrefix(debtId)}'
+                '${AppClock.now().microsecondsSinceEpoch.toRadixString(36)}',
+            kind: MoveKind.adjustment,
+            date: _today(),
+            amount: Money(-amount.minorUnits.abs(), amount.currencyCode),
+            toId: walletId,
             note: note,
             createdAt: AppClock.now(),
           ));

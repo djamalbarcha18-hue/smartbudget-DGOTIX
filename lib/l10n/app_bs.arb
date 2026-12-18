@@ -2583,5 +2583,19 @@
   "incomeRouteDone": "{amount} odvojeno za „{goal}”",
   "incomeRouteSavingDesc": "Odvojeno za: {goal}",
   "dashExtraIncome": "Dodatni prihod: +{amount}",
-  "dashDaysToSalary": "{n, plural, =1{1 dan do plate} other{{n} dana do plate}}"
+  "dashDaysToSalary": "{n, plural, =1{1 dan do plate} other{{n} dana do plate}}",
+  "creditPaidNow": "Plaćeno sada",
+  "creditOnCredit": "Na kredit",
+  "creditShop": "Prodavnica ili zajmodavac",
+  "creditShopRequired": "Upiši naziv prodavnice",
+  "creditHint": "Računa se u troškove danas; novčanik se mijenja tek kad platiš.",
+  "creditEditHint": "Izračunato iz kupovina i uplata.",
+  "creditBadge": "Kredit",
+  "creditPay": "Plati",
+  "creditPayTitle": "Plati {party}",
+  "creditPayNote": "Plaćanje kredita: {party}",
+  "creditPaidDone": "{amount} plaćeno {party}",
+  "creditPurchases": "Kupovine",
+  "creditNoPurchases": "Još nema kupovina",
+  "creditPayments": "Uplate"
 }

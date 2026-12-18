@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:smartbudget/features/debts/presentation/credit_debt_sync.dart';
 import 'package:smartbudget/features/calculator/presentation/calculator_page.dart'
     deferred as calculator;
 import 'package:smartbudget/features/digital_store/digital_store_pages.dart'
@@ -129,7 +130,8 @@ GoRouter buildRouter(Ref ref) {
         builder: (BuildContext context, GoRouterState state, Widget child) =>
             AppShell(
                 child: RecurringAutoPoster(
-                    child: SubscriptionReminderScheduler(child: child))),
+                    child: CreditDebtSync(
+                        child: SubscriptionReminderScheduler(child: child)))),
         routes: <RouteBase>[
           GoRoute(
             path: '/dashboard',

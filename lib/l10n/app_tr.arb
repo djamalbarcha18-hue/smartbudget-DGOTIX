@@ -2583,5 +2583,19 @@
   "incomeRouteDone": "“{goal}” için {amount} ayrıldı",
   "incomeRouteSavingDesc": "Ayrıldı: {goal}",
   "dashExtraIncome": "Ek gelir: +{amount}",
-  "dashDaysToSalary": "{n, plural, =1{Maaşa 1 gün} other{Maaşa {n} gün}}"
+  "dashDaysToSalary": "{n, plural, =1{Maaşa 1 gün} other{Maaşa {n} gün}}",
+  "creditPaidNow": "Şimdi ödendi",
+  "creditOnCredit": "Veresiye",
+  "creditShop": "Dükkân veya alacaklı",
+  "creditShopRequired": "Dükkânın adını yazın",
+  "creditHint": "Bugünkü harcamalarınıza sayılır; cüzdan yalnızca ödediğinizde değişir.",
+  "creditEditHint": "Alışverişler ve ödemelerden hesaplanır.",
+  "creditBadge": "Veresiye",
+  "creditPay": "Öde",
+  "creditPayTitle": "{party} öde",
+  "creditPayNote": "Veresiye ödemesi: {party}",
+  "creditPaidDone": "{party} için {amount} ödendi",
+  "creditPurchases": "Alışverişler",
+  "creditNoPurchases": "Henüz alışveriş yok",
+  "creditPayments": "Ödemeler"
 }

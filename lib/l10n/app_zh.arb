@@ -2583,5 +2583,19 @@
   "incomeRouteDone": "已为“{goal}”存下 {amount}",
   "incomeRouteSavingDesc": "存入：{goal}",
   "dashExtraIncome": "额外收入：+{amount}",
-  "dashDaysToSalary": "{n, plural, =1{距发薪还有 1 天} other{距发薪还有 {n} 天}}"
+  "dashDaysToSalary": "{n, plural, =1{距发薪还有 1 天} other{距发薪还有 {n} 天}}",
+  "creditPaidNow": "已付款",
+  "creditOnCredit": "赊账",
+  "creditShop": "商店或债主",
+  "creditShopRequired": "请填写商店名称",
+  "creditHint": "今天计入支出；钱包只在还款时变化。",
+  "creditEditHint": "根据购买和还款自动计算。",
+  "creditBadge": "赊账",
+  "creditPay": "还款",
+  "creditPayTitle": "向{party}还款",
+  "creditPayNote": "赊账还款：{party}",
+  "creditPaidDone": "已向{party}还款 {amount}",
+  "creditPurchases": "购买记录",
+  "creditNoPurchases": "暂无购买",
+  "creditPayments": "还款记录"
 }

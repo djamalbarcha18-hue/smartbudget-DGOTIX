@@ -2583,5 +2583,19 @@
   "incomeRouteDone": "{amount} opzijgezet voor ‘{goal}’",
   "incomeRouteSavingDesc": "Opzijgezet voor: {goal}",
   "dashExtraIncome": "Extra inkomen: +{amount}",
-  "dashDaysToSalary": "{n, plural, =1{1 dag tot salaris} other{{n} dagen tot salaris}}"
+  "dashDaysToSalary": "{n, plural, =1{1 dag tot salaris} other{{n} dagen tot salaris}}",
+  "creditPaidNow": "Nu betaald",
+  "creditOnCredit": "Op krediet",
+  "creditShop": "Winkel of geldschieter",
+  "creditShopRequired": "Vul de naam van de winkel in",
+  "creditHint": "Telt vandaag mee in je uitgaven; je portemonnee verandert pas als je betaalt.",
+  "creditEditHint": "Berekend uit aankopen en betalingen.",
+  "creditBadge": "Krediet",
+  "creditPay": "Betalen",
+  "creditPayTitle": "{party} betalen",
+  "creditPayNote": "Kredietbetaling: {party}",
+  "creditPaidDone": "{amount} betaald aan {party}",
+  "creditPurchases": "Aankopen",
+  "creditNoPurchases": "Nog geen aankopen",
+  "creditPayments": "Betalingen"
 }
