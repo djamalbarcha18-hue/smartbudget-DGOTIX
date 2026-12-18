@@ -134,7 +134,7 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
           // The premium card is PRO; FREE gets the plain one, same figures.
           child: ref.watch(featureGateProvider(Feature.luxuryHome)).allowed
               ? HomeMonthCard(scope: scope, summary: summary)
-              : HomeBasicCard(summary: summary),
+              : HomeBasicCard(scope: scope, summary: summary),
         ),
         const SizedBox(height: gap),
         // A subscription charge waiting for "was it charged?" (only then).
