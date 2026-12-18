@@ -265,8 +265,11 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
               onPressed: _loading ? null : _resetPassword,
             ),
             const SizedBox(height: DsSpacing.sm),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            // Wraps to two lines when the two labels don't fit side by side
+            // (a long translation, a wider font).
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: <Widget>[
                 TextButton(
                   onPressed: (_loading || _cooldown > 0) ? null : _sendCode,
