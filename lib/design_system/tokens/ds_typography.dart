@@ -1,22 +1,32 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'package:smartbudget/core/l10n/app_lang.dart';
 
 /// Typography tokens.
 ///
-/// Tajawal is used as the primary family: it renders Arabic beautifully and
-/// keeps Latin digits/letters clean, so a single family works for both
-/// LTR (English) and RTL (Arabic) without a font swap on locale change.
-/// Urdu and Persian need letters Tajawal lacks, so they get Noto Naskh Arabic
-/// (Arabic script only: its digits and Latin come from Tajawal); Inter fills
-/// in Latin letters Tajawal lacks (Turkish ğ ş İ).
+/// IBM Plex Sans Arabic is the app's typeface: its Arabic, Latin and digits
+/// are drawn as one family, so Arabic, English and French screens and every
+/// amount look alike, with no font swap on locale change. IBM Plex Sans
+/// fills in the Latin letters it lacks (Turkish ğ ş İ, Bosnian ć č đ) and
+/// Cyrillic. Urdu and Persian keep Noto Naskh Arabic for their letters,
+/// with Plex for digits and Latin. All bundled (pubspec fonts).
 abstract final class DsTypography {
-  /// Fallback for characters missing from the primary family (pubspec fonts).
-  /// Inter for Latin, Cyrillic and most currency signs; Noto Naskh for the
-  /// rial and afghani signs (﷼ ؋).
-  static const List<String> fallback = <String>['SbInter', 'SbNaskh'];
-  static const List<String> _urduFallback = <String>['SbTajawal', 'SbInter'];
+  /// The primary family (pubspec fonts).
+  static const String family = 'SbPlexArabic';
+
+  /// Fallback for characters missing from the primary family (pubspec fonts):
+  /// Plex Sans for extended Latin and Cyrillic, then Inter and Noto Naskh
+  /// for anything rarer.
+  static const List<String> fallback = <String>[
+    'SbPlexSans',
+    'SbInter',
+    'SbNaskh',
+  ];
+  static const List<String> _urduFallback = <String>[
+    'SbPlexArabic',
+    'SbPlexSans',
+    'SbInter',
+  ];
 
   /// The primary family for Urdu and Persian (pubspec fonts).
   static const String urduFamily = 'SbNaskh';
@@ -26,9 +36,9 @@ abstract final class DsTypography {
     required Color muted,
     AppLang lang = AppLang.en,
   }) {
-    final TextTheme base = lang.naskh
-        ? ThemeData.light().textTheme.apply(fontFamily: urduFamily)
-        : GoogleFonts.tajawalTextTheme();
+    final TextTheme base = ThemeData.light()
+        .textTheme
+        .apply(fontFamily: lang.naskh ? urduFamily : family);
 
     TextStyle p(TextStyle? s, double size, FontWeight w,
         {Color? color, double? height, double? spacing}) {

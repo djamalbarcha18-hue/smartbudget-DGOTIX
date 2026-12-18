@@ -145,6 +145,32 @@ flutter:
 
   # SmartBudget's own icons (money box instead of the pig-shaped "savings").
   fonts:
+    # The app's typeface: IBM Plex Sans Arabic (Arabic, Latin and digits
+    # drawn as one family), with IBM Plex Sans for the Latin letters it
+    # lacks (Turkish ğ ş İ, Bosnian ć č đ) and Cyrillic. Bundled, so text
+    # looks the same with no internet. OFL; see assets/fonts/OFL-IBMPlex.txt.
+    - family: SbPlexArabic
+      fonts:
+        - asset: assets/fonts/plex/IBMPlexSansArabic-Light.ttf
+          weight: 300
+        - asset: assets/fonts/plex/IBMPlexSansArabic-Regular.ttf
+        - asset: assets/fonts/plex/IBMPlexSansArabic-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/plex/IBMPlexSansArabic-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/plex/IBMPlexSansArabic-Bold.ttf
+          weight: 700
+    - family: SbPlexSans
+      fonts:
+        - asset: assets/fonts/plex/IBMPlexSans-Light.ttf
+          weight: 300
+        - asset: assets/fonts/plex/IBMPlexSans-Regular.ttf
+        - asset: assets/fonts/plex/IBMPlexSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/plex/IBMPlexSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/plex/IBMPlexSans-Bold.ttf
+          weight: 700
     - family: SbIcons
       fonts:
         - asset: assets/fonts/icons/SbIcons.ttf
