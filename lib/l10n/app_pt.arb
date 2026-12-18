@@ -2597,5 +2597,11 @@
   "creditPaidDone": "{amount} pago a {party}",
   "creditPurchases": "Compras",
   "creditNoPurchases": "Ainda sem compras",
-  "creditPayments": "Pagamentos"
+  "creditPayments": "Pagamentos",
+  "wipeTitle": "Apagar os meus dados financeiros",
+  "wipeBody": "Todos os registos são apagados, neste dispositivo e na cópia na nuvem: transações, orçamentos, metas, dívidas e crédito, carteiras, recorrentes, subscrições, viagens, ouro e cripto.",
+  "wipeKeeps": "A conta, o plano, as definições e as suas categorias ficam.",
+  "wipeSnapshots": "As cópias diárias na nuvem ficam até expirarem sozinhas, por isso ainda pode voltar atrás durante algum tempo.",
+  "wipeDone": "Os seus dados financeiros foram apagados.",
+  "wipeFailed": "Não foi possível apagar tudo. Tente novamente."
 }

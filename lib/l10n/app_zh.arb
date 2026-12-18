@@ -2597,5 +2597,11 @@
   "creditPaidDone": "已向{party}还款 {amount}",
   "creditPurchases": "购买记录",
   "creditNoPurchases": "暂无购买",
-  "creditPayments": "还款记录"
+  "creditPayments": "还款记录",
+  "wipeTitle": "清除我的财务数据",
+  "wipeBody": "此设备和云端副本中的所有记录都会被删除：交易、预算、目标、债务和赊账、钱包、定期项目、订阅、旅行、黄金和加密货币。",
+  "wipeKeeps": "你的账户、套餐、设置和自定义分类会保留。",
+  "wipeSnapshots": "云端的每日副本会保留到自动过期，所以一段时间内仍可恢复。",
+  "wipeDone": "你的财务数据已清除。",
+  "wipeFailed": "未能全部清除，请重试。"
 }

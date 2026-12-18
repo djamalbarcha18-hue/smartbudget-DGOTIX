@@ -2597,5 +2597,11 @@
   "creditPaidDone": "An biya {party} {amount}",
   "creditPurchases": "Sayayya",
   "creditNoPurchases": "Babu sayayya tukuna",
-  "creditPayments": "Biyan kuɗi"
+  "creditPayments": "Biyan kuɗi",
+  "wipeTitle": "Goge bayanan kuɗina",
+  "wipeBody": "Duk bayananka za su goge, a wannan na'ura da kwafin girgije: ma'amaloli, kasafin kuɗi, manufofi, basussuka, jakunkuna, abubuwa masu maimaitawa, biyan kuɗi, tafiye-tafiye, zinare da kripto.",
+  "wipeKeeps": "Asusunka, tsarinka, saitunanka da rukunanka za su zauna.",
+  "wipeSnapshots": "Kwafin girgije na kullum za su zauna har su ƙare da kansu, don haka za ka iya komawa na ɗan lokaci.",
+  "wipeDone": "An goge bayanan kuɗinka.",
+  "wipeFailed": "Ba a iya goge komai ba. Sake gwadawa."
 }

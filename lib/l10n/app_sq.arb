@@ -2597,5 +2597,11 @@
   "creditPaidDone": "{amount} u pagua te {party}",
   "creditPurchases": "Blerjet",
   "creditNoPurchases": "Ende pa blerje",
-  "creditPayments": "Pagesat"
+  "creditPayments": "Pagesat",
+  "wipeTitle": "Fshi të dhënat e mia financiare",
+  "wipeBody": "Të gjitha regjistrimet fshihen, në këtë pajisje dhe në kopjen në re: transaksionet, buxhetet, qëllimet, borxhet dhe kreditë, portofolat, përsëritjet, abonimet, udhëtimet, ari dhe kripto.",
+  "wipeKeeps": "Llogaria, plani, cilësimet dhe kategoritë e tua mbeten.",
+  "wipeSnapshots": "Kopjet ditore në re mbeten derisa të skadojnë vetë, kështu që mund të kthehesh edhe për pak kohë.",
+  "wipeDone": "Të dhënat financiare u fshinë.",
+  "wipeFailed": "Nuk u fshi gjithçka. Provo përsëri."
 }
