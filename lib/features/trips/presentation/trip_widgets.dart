@@ -249,7 +249,7 @@ class TripJourneyIntro extends StatelessWidget {
                       style: t.titleSmall
                           ?.copyWith(fontWeight: FontWeight.w700)),
                 ),
-                // Jo the traveller goes with the user through the trip.
+                // DGO the traveller goes with the user through the trip.
                 Image.asset(BrandAssets.owlTravel,
                     height: 56, fit: BoxFit.contain),
               ],

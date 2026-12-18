@@ -2597,5 +2597,14 @@
   "creditPaidDone": "{amount} dibayar ke {party}",
   "creditPurchases": "Pembelian",
   "creditNoPurchases": "Belum ada pembelian",
-  "creditPayments": "Pembayaran"
+  "creditPayments": "Pembayaran",
+  "wipeTitle": "Hapus data keuangan saya",
+  "wipeBody": "Semua catatan Anda dihapus, di perangkat ini dan di salinan cloud: transaksi, anggaran, tujuan, utang dan kredit, dompet, item berulang, langganan, perjalanan, emas dan kripto.",
+  "wipeKeeps": "Akun, paket, pengaturan, dan kategori Anda tetap ada.",
+  "wipeSnapshots": "Salinan harian di cloud disimpan sampai kedaluwarsa sendiri, jadi Anda masih bisa kembali untuk sementara.",
+  "wipeDone": "Data keuangan Anda telah dihapus.",
+  "wipeFailed": "Tidak bisa menghapus semuanya. Coba lagi.",
+  "signOutAskTitle": "Keluar?",
+  "signOutAskBody": "DGO akan merindukanmu!",
+  "signOutStay": "Tetap di sini"
 }

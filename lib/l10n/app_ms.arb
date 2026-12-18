@@ -2597,5 +2597,14 @@
   "creditPaidDone": "{amount} dibayar kepada {party}",
   "creditPurchases": "Pembelian",
   "creditNoPurchases": "Belum ada pembelian",
-  "creditPayments": "Bayaran"
+  "creditPayments": "Bayaran",
+  "wipeTitle": "Padam data kewangan saya",
+  "wipeBody": "Semua rekod anda dipadam, pada peranti ini dan salinan awan: transaksi, belanjawan, matlamat, hutang dan kredit, dompet, item berulang, langganan, perjalanan, emas dan kripto.",
+  "wipeKeeps": "Akaun, pelan, tetapan dan kategori anda kekal.",
+  "wipeSnapshots": "Salinan harian awan disimpan sehingga tamat sendiri, jadi anda masih boleh kembali untuk seketika.",
+  "wipeDone": "Data kewangan anda telah dipadam.",
+  "wipeFailed": "Tidak dapat memadam semuanya. Cuba lagi.",
+  "signOutAskTitle": "Log keluar?",
+  "signOutAskBody": "DGO akan merindui anda!",
+  "signOutStay": "Kekal"
 }

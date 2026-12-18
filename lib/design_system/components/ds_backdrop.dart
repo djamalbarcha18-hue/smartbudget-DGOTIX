@@ -16,7 +16,7 @@ class DsBackdrop extends StatelessWidget {
     final ThemeData theme = Theme.of(context);
     final bool dark = theme.brightness == Brightness.dark;
     final DsColors? colors = theme.extension<DsColors>();
-    // The patterned Pro themes: money symbols and Jo over the page.
+    // The patterned Pro themes: money symbols and DGO over the page.
     if (colors == DsColors.aurora) return _PatternBackdrop.aurora;
     if (colors == DsColors.blush) return _PatternBackdrop.blush;
     return RepaintBoundary(
@@ -158,7 +158,7 @@ class _PatternBackdrop extends StatelessWidget {
   /// How strongly the lines show (0..1).
   final double strength;
 
-  /// Near-black under money symbols, wallets, cards and Jo, from royal blue
+  /// Near-black under money symbols, wallets, cards and DGO, from royal blue
   /// through violet to gold.
   static const _PatternBackdrop aurora = _PatternBackdrop(
     page: Color(0xFF050607),
@@ -167,7 +167,7 @@ class _PatternBackdrop extends StatelessWidget {
     strength: 0.36,
   );
 
-  /// Soft white under hearts, coins of many currencies, wallets and Jo, from
+  /// Soft white under hearts, coins of many currencies, wallets and DGO, from
   /// rose through berry to gold, fainter than on a dark page.
   static const _PatternBackdrop blush = _PatternBackdrop(
     page: Color(0xFFFFF9FB),

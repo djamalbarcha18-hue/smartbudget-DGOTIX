@@ -20,6 +20,7 @@ import 'package:smartbudget/features/transactions/presentation/category_picker.d
 import 'package:smartbudget/features/billing/domain/pro_highlights.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
 import 'package:smartbudget/core/money/centimes.dart';
+import 'package:smartbudget/design_system/brand/brand_assets.dart';
 import 'package:smartbudget/core/money/currency.dart';
 import 'package:smartbudget/core/money/number_style.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
@@ -329,8 +330,7 @@ class SettingsPage extends ConsumerWidget {
                 icon: Icons.logout_rounded,
                 variant: DsButtonVariant.secondary,
                 expand: true,
-                onPressed: () =>
-                    ref.read(authControllerProvider.notifier).signOut(),
+                onPressed: () => _confirmSignOut(context, ref),
               ),
               // A lost phone or a shared computer: every session ends.
               if (AppEnv.hasSupabase) ...<Widget>[
@@ -1787,4 +1787,50 @@ class _CurrencyDropdown extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// "Are you sure?" before signing out, with the sad owl: a sign-out is easy
+/// to tap by mistake, and DGO will miss you.
+Future<void> _confirmSignOut(BuildContext context, WidgetRef ref) async {
+  final AppLocalizations l = AppLocalizations.of(context);
+  final DsColors c = context.dsColors;
+  final TextTheme t = Theme.of(context).textTheme;
+  final bool? ok = await showDialog<bool>(
+    context: context,
+    builder: (BuildContext ctx) => AlertDialog(
+      backgroundColor: c.bgElevated,
+      content: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 360),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Image.asset(BrandAssets.owlPose('sad'),
+                height: 110,
+                errorBuilder: (_, __, ___) => const SizedBox.shrink()),
+            const SizedBox(height: DsSpacing.md),
+            Text(l.signOutAskTitle,
+                textAlign: TextAlign.center, style: t.titleMedium),
+            const SizedBox(height: DsSpacing.xs),
+            Text(l.signOutAskBody,
+                textAlign: TextAlign.center,
+                style: t.bodyMedium?.copyWith(color: c.textMuted)),
+          ],
+        ),
+      ),
+      actionsAlignment: MainAxisAlignment.center,
+      actions: <Widget>[
+        TextButton(
+          key: const ValueKey<String>('sign-out-confirm'),
+          onPressed: () => Navigator.of(ctx).pop(true),
+          child: Text(l.authSignOut),
+        ),
+        FilledButton(
+          key: const ValueKey<String>('sign-out-stay'),
+          onPressed: () => Navigator.of(ctx).pop(false),
+          child: Text(l.signOutStay),
+        ),
+      ],
+    ),
+  );
+  if (ok == true) await ref.read(authControllerProvider.notifier).signOut();
 }

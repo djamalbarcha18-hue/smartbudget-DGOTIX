@@ -2597,5 +2597,14 @@
   "creditPaidDone": "{amount} imelipwa kwa {party}",
   "creditPurchases": "Manunuzi",
   "creditNoPurchases": "Bado hakuna manunuzi",
-  "creditPayments": "Malipo"
+  "creditPayments": "Malipo",
+  "wipeTitle": "Futa data zangu za fedha",
+  "wipeBody": "Rekodi zako zote zinafutwa, kwenye kifaa hiki na nakala ya wingu: miamala, bajeti, malengo, madeni na mikopo, pochi, vinavyojirudia, usajili, safari, dhahabu na kripto.",
+  "wipeKeeps": "Akaunti, mpango, mipangilio na kategoria zako zinabaki.",
+  "wipeSnapshots": "Nakala za kila siku za wingu zinabaki hadi zitakapoisha zenyewe, hivyo bado unaweza kurudi kwa muda.",
+  "wipeDone": "Data zako za fedha zimefutwa.",
+  "wipeFailed": "Haikuweza kufuta kila kitu. Jaribu tena.",
+  "signOutAskTitle": "Toka?",
+  "signOutAskBody": "DGO atakukumbuka!",
+  "signOutStay": "Baki"
 }

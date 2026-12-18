@@ -135,7 +135,7 @@ class DsColors extends ThemeExtension<DsColors> {
   );
 
   /// Royal Aurora (Pro): a near-black page under a pattern of money symbols
-  /// and Jo whose lines shift from royal blue through violet to gold (see
+  /// and DGO whose lines shift from royal blue through violet to gold (see
   /// DsBackdrop), with deep graphite cards and a soft royal-blue accent.
   static const DsColors aurora = DsColors(
     brand: Color(0xFF7B86F5),

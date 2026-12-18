@@ -2597,5 +2597,14 @@
   "creditPaidDone": "{amount} an {party} bezahlt",
   "creditPurchases": "Einkäufe",
   "creditNoPurchases": "Noch keine Einkäufe",
-  "creditPayments": "Zahlungen"
+  "creditPayments": "Zahlungen",
+  "wipeTitle": "Meine Finanzdaten löschen",
+  "wipeBody": "Alle Einträge werden gelöscht, auf diesem Gerät und in der Cloud-Kopie: Buchungen, Budgets, Ziele, Schulden und Anschreiben, Geldbörsen, Daueraufträge, Abos, Reisen, Gold und Krypto.",
+  "wipeKeeps": "Konto, Tarif, Einstellungen und eigene Kategorien bleiben.",
+  "wipeSnapshots": "Die täglichen Cloud-Kopien bleiben, bis sie von selbst ablaufen – so kannst du noch eine Weile zurück.",
+  "wipeDone": "Deine Finanzdaten wurden gelöscht.",
+  "wipeFailed": "Nicht alles konnte gelöscht werden. Bitte erneut versuchen.",
+  "signOutAskTitle": "Abmelden?",
+  "signOutAskBody": "DGO wird dich vermissen!",
+  "signOutStay": "Bleiben"
 }

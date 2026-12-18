@@ -2597,5 +2597,14 @@
   "creditPaidDone": "{amount} remboursé à {party}",
   "creditPurchases": "Achats",
   "creditNoPurchases": "Aucun achat pour l’instant",
-  "creditPayments": "Remboursements"
+  "creditPayments": "Remboursements",
+  "wipeTitle": "Effacer mes données financières",
+  "wipeBody": "Tous vos enregistrements sont supprimés, sur cet appareil et dans votre copie cloud : transactions, budgets, objectifs, dettes et crédits, portefeuilles, opérations récurrentes, abonnements, voyages, or et crypto.",
+  "wipeKeeps": "Votre compte, votre formule, vos réglages et vos catégories restent.",
+  "wipeSnapshots": "Les copies quotidiennes du cloud sont gardées jusqu’à leur expiration : vous pouvez encore revenir en arrière un moment.",
+  "wipeDone": "Vos données financières ont été effacées.",
+  "wipeFailed": "Impossible de tout effacer. Réessayez.",
+  "signOutAskTitle": "Se déconnecter ?",
+  "signOutAskBody": "DGO va s’ennuyer de vous !",
+  "signOutStay": "Rester"
 }

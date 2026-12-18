@@ -2597,5 +2597,14 @@
   "creditPaidDone": "{party}に{amount}を支払いました",
   "creditPurchases": "購入",
   "creditNoPurchases": "まだ購入はありません",
-  "creditPayments": "支払い"
+  "creditPayments": "支払い",
+  "wipeTitle": "家計データを消去",
+  "wipeBody": "この端末とクラウドのコピーから、すべての記録が消えます：取引、予算、目標、借金とツケ、財布、定期項目、サブスク、旅行、金、暗号資産。",
+  "wipeKeeps": "アカウント、プラン、設定、独自カテゴリは残ります。",
+  "wipeSnapshots": "クラウドの日次コピーは期限が来るまで残るので、しばらくは元に戻せます。",
+  "wipeDone": "家計データを消去しました。",
+  "wipeFailed": "すべてを消去できませんでした。もう一度お試しください。",
+  "signOutAskTitle": "ログアウトしますか？",
+  "signOutAskBody": "DGOがさみしがります！",
+  "signOutStay": "とどまる"
 }

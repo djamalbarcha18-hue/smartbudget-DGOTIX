@@ -39,7 +39,7 @@ enum OwlPose {
   angry,
   sign;
 
-  /// The bundled picture: Jo as drawn, with no mark on the belly. The
+  /// The bundled picture: DGO as drawn, with no mark on the belly. The
   /// DGOTIX logo is only ever the official one, drawn from its own file
   /// (the brand stickers, the sheet's footer), never painted into the art.
   String get asset => 'assets/brand/owl-pose-$name-plain.png';

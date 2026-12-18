@@ -2597,5 +2597,14 @@
   "creditPaidDone": "{amount} plaćeno {party}",
   "creditPurchases": "Kupovine",
   "creditNoPurchases": "Još nema kupovina",
-  "creditPayments": "Uplate"
+  "creditPayments": "Uplate",
+  "wipeTitle": "Obriši moje finansijske podatke",
+  "wipeBody": "Svi zapisi se brišu, na ovom uređaju i u kopiji u oblaku: transakcije, budžeti, ciljevi, dugovi i krediti, novčanici, ponavljanja, pretplate, putovanja, zlato i kripto.",
+  "wipeKeeps": "Račun, paket, postavke i vlastite kategorije ostaju.",
+  "wipeSnapshots": "Dnevne kopije u oblaku ostaju dok same ne isteknu, pa se još neko vrijeme možeš vratiti.",
+  "wipeDone": "Finansijski podaci su obrisani.",
+  "wipeFailed": "Nije moguće obrisati sve. Pokušaj ponovo.",
+  "signOutAskTitle": "Odjaviti se?",
+  "signOutAskBody": "DGO će ti nedostajati!",
+  "signOutStay": "Ostani"
 }

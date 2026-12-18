@@ -3030,5 +3030,14 @@
   "@creditPaidDone": {"placeholders": {"amount": {"type": "String"}, "party": {"type": "String"}}},
   "creditPurchases": "Purchases",
   "creditNoPurchases": "No purchases yet",
-  "creditPayments": "Payments"
+  "creditPayments": "Payments",
+  "wipeTitle": "Erase my financial data",
+  "wipeBody": "All your records go, on this device and in your cloud copy: transactions, budgets, goals, debts and credit tabs, wallets, recurring items, subscriptions, trips, gold and crypto.",
+  "wipeKeeps": "Your account, your plan, your settings and your own categories stay.",
+  "wipeSnapshots": "Your cloud's daily copies are kept until they expire on their own, so you can still go back for a while.",
+  "wipeDone": "Your financial data was erased.",
+  "wipeFailed": "Couldn't erase everything. Try again.",
+  "signOutAskTitle": "Sign out?",
+  "signOutAskBody": "DGO will miss you!",
+  "signOutStay": "Stay"
 }

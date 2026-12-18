@@ -110,6 +110,16 @@ class SyncController extends Notifier<SyncStatus> {
   static const Duration afterChange = Duration(seconds: 4);
   static const Duration every = Duration(minutes: 10);
 
+  /// Until when emptied lists are taken as the user's own deletions (after
+  /// "Erase my financial data"), not as a storage problem: they reach the
+  /// cloud copy, so the data doesn't come back. Null: the usual guard.
+  DateTime? _trustEmptyingUntil;
+
+  /// The user just erased their financial data on purpose: for the next
+  /// two minutes, emptied lists are sent as deletions.
+  void trustEmptying() => _trustEmptyingUntil =
+      AppClock.now().add(const Duration(minutes: 2));
+
   String? _account;
   Timer? _timer;
   Timer? _periodic;
@@ -281,9 +291,15 @@ class SyncController extends Notifier<SyncStatus> {
     if (stored == null && _ledgerUnreadable(prefs.getString(ledgerKey))) {
       local = SyncGuard.untimed(local);
     }
-    // Only deletions the device can trust are sent to the other devices.
-    local = SyncGuard.withoutSuspectDeletions(ledger, local,
-        readLoss: ReadHealth.lostSomething);
+    // Only deletions the device can trust are sent to the other devices
+    // (all of them right after the user erased their data on purpose).
+    final DateTime? trustUntil = _trustEmptyingUntil;
+    final bool trusted =
+        trustUntil != null && AppClock.now().isBefore(trustUntil);
+    if (!trusted) {
+      local = SyncGuard.withoutSuspectDeletions(ledger, local,
+          readLoss: ReadHealth.lostSomething);
+    }
     await prefs.setString(ledgerKey, jsonEncode(SyncMerge.ledgerToJson(local)));
 
     if (ref.read(isOfflineProvider)) {

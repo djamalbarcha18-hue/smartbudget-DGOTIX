@@ -423,7 +423,7 @@ class _SmartGuideLayerState extends ConsumerState<SmartGuideLayer>
                 ),
               ),
             ),
-          // Jo's celebration: a short burst of confetti over the last card.
+          // DGO's celebration: a short burst of confetti over the last card.
           if (shown == kSmartGuideSteps.length - 1 &&
               _ready &&
               _isLive(context))
@@ -544,7 +544,7 @@ class _SpotlightPainter extends CustomPainter {
       old.dim != dim || old.ring != ring || old.hole != hole;
 }
 
-/// The explanation, said by Jo: his pose for the step, the words in a
+/// The explanation, said by DGO: his pose for the step, the words in a
 /// bubble, a demo of entering a transaction on the "+" step, and the
 /// buttons. In the live tour the card moves on by itself (the bar fills
 /// with the time left); a tap on pause holds it.
@@ -617,7 +617,7 @@ class _GuideCardState extends ConsumerState<_GuideCard>
     final bool timed = widget.live && _time.duration != null;
     final (String title, String body) = guideStepText(l, step.id,
         wide: !context.isMobile);
-    // Jo is bigger on the cards in the middle of the screen.
+    // DGO is bigger on the cards in the middle of the screen.
     final double jo = step.centered ? 88 : 60;
 
     return Semantics(
@@ -687,7 +687,7 @@ class _GuideCardState extends ConsumerState<_GuideCard>
                 ],
               ),
               const SizedBox(height: DsSpacing.sm),
-              // Jo and what he says.
+              // DGO and what he says.
               Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: <Widget>[
@@ -774,7 +774,7 @@ class _GuideCardState extends ConsumerState<_GuideCard>
   }
 }
 
-/// Jo in a pose, popping in with a small bounce in the live tour.
+/// DGO in a pose, popping in with a small bounce in the live tour.
 class _Jo extends StatelessWidget {
   const _Jo({required this.pose, required this.size, required this.live});
 
@@ -805,7 +805,7 @@ class _Jo extends StatelessWidget {
   }
 }
 
-/// Jo's speech bubble.
+/// DGO's speech bubble.
 class _Bubble extends StatelessWidget {
   const _Bubble({required this.child});
   final Widget child;
@@ -818,7 +818,7 @@ class _Bubble extends StatelessWidget {
       decoration: BoxDecoration(
         color: c.brand.withValues(alpha: 0.07),
         border: Border.all(color: c.brand.withValues(alpha: 0.22)),
-        // The corner by Jo stays sharp: the bubble comes from him.
+        // The corner by DGO stays sharp: the bubble comes from him.
         borderRadius: const BorderRadiusDirectional.only(
           topStart: Radius.circular(16),
           topEnd: Radius.circular(16),
@@ -1040,7 +1040,7 @@ class _EntryDemoState extends ConsumerState<_EntryDemo>
                   ),
                 ),
               ),
-              // Jo, pleased: that is all it takes.
+              // DGO, pleased: that is all it takes.
               reveal(
                 happy,
                 Padding(

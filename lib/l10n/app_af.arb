@@ -2597,5 +2597,14 @@
   "creditPaidDone": "{amount} aan {party} betaal",
   "creditPurchases": "Aankope",
   "creditNoPurchases": "Nog geen aankope nie",
-  "creditPayments": "Betalings"
+  "creditPayments": "Betalings",
+  "wipeTitle": "Vee my finansiële data uit",
+  "wipeBody": "Al jou rekords verdwyn, op hierdie toestel en in jou wolkkopie: transaksies, begrotings, doelwitte, skulde en krediet, beursies, herhalende items, intekeninge, reise, goud en kripto.",
+  "wipeKeeps": "Jou rekening, plan, instellings en eie kategorieë bly.",
+  "wipeSnapshots": "Die wolk se daaglikse kopieë bly tot hulle self verval, sodat jy nog 'n ruk kan terugkeer.",
+  "wipeDone": "Jou finansiële data is uitgevee.",
+  "wipeFailed": "Kon nie alles uitvee nie. Probeer weer.",
+  "signOutAskTitle": "Teken uit?",
+  "signOutAskBody": "DGO gaan jou mis!",
+  "signOutStay": "Bly"
 }

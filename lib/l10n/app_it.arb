@@ -2597,5 +2597,14 @@
   "creditPaidDone": "{amount} pagati a {party}",
   "creditPurchases": "Acquisti",
   "creditNoPurchases": "Ancora nessun acquisto",
-  "creditPayments": "Pagamenti"
+  "creditPayments": "Pagamenti",
+  "wipeTitle": "Cancella i miei dati finanziari",
+  "wipeBody": "Tutti i tuoi dati vengono cancellati, su questo dispositivo e nella copia cloud: movimenti, budget, obiettivi, debiti e crediti, portafogli, ricorrenti, abbonamenti, viaggi, oro e cripto.",
+  "wipeKeeps": "Account, piano, impostazioni e categorie restano.",
+  "wipeSnapshots": "Le copie giornaliere nel cloud restano finché scadono da sole: puoi ancora tornare indietro per un po’.",
+  "wipeDone": "I tuoi dati finanziari sono stati cancellati.",
+  "wipeFailed": "Impossibile cancellare tutto. Riprova.",
+  "signOutAskTitle": "Uscire?",
+  "signOutAskBody": "DGO sentirà la tua mancanza!",
+  "signOutStay": "Resta"
 }

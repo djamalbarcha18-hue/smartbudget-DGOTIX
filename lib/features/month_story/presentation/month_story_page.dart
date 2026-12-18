@@ -109,7 +109,7 @@ class _MonthStoryPageState extends ConsumerState<MonthStoryPage> {
         body: Center(child: Text(l.storyTooFew)),
       );
     }
-    // Each page its own colour and its own Jo, like a story should: the
+    // Each page its own colour and its own DGO, like a story should: the
     // eye sees the page change. The brand card stays the same on all.
     final List<_Look> pages = <_Look>[
       _Look(_Tone.blue, 'hello', _Cover(story: s, name: name)),
@@ -254,7 +254,7 @@ enum _Tone {
   final List<Color> colors;
 }
 
-/// A page of the story with its colour and Jo's pose.
+/// A page of the story with its colour and DGO's pose.
 class _Look {
   const _Look(this.tone, this.pose, this.page);
   final _Tone tone;
@@ -262,7 +262,7 @@ class _Look {
   final Widget page;
 }
 
-/// The frame every page shares: its colour with two soft lights, Jo at the
+/// The frame every page shares: its colour with two soft lights, DGO at the
 /// top in the page's pose, the page, and the brand card at the bottom (the
 /// logo and SmartBudget in the logo's own blue on white, dgotix.com and the
 /// QR code).
@@ -304,7 +304,7 @@ class _Canvas extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                // Jo, the face of the brand, in the page's mood.
+                // DGO, the face of the brand, in the page's mood.
                 SizedBox(
                   height: 150,
                   child: Image.asset(BrandAssets.owlPose(pose),

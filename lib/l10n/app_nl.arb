@@ -2597,5 +2597,14 @@
   "creditPaidDone": "{amount} betaald aan {party}",
   "creditPurchases": "Aankopen",
   "creditNoPurchases": "Nog geen aankopen",
-  "creditPayments": "Betalingen"
+  "creditPayments": "Betalingen",
+  "wipeTitle": "Mijn financiële gegevens wissen",
+  "wipeBody": "Al je gegevens verdwijnen, op dit apparaat en in je cloudkopie: transacties, budgetten, doelen, schulden en krediet, portemonnees, terugkerende posten, abonnementen, reizen, goud en crypto.",
+  "wipeKeeps": "Je account, abonnement, instellingen en eigen categorieën blijven.",
+  "wipeSnapshots": "De dagelijkse cloudkopieën blijven tot ze vanzelf verlopen, dus je kunt nog even terug.",
+  "wipeDone": "Je financiële gegevens zijn gewist.",
+  "wipeFailed": "Niet alles kon worden gewist. Probeer opnieuw.",
+  "signOutAskTitle": "Uitloggen?",
+  "signOutAskBody": "DGO gaat je missen!",
+  "signOutStay": "Blijven"
 }

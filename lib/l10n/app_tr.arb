@@ -2597,5 +2597,14 @@
   "creditPaidDone": "{party} için {amount} ödendi",
   "creditPurchases": "Alışverişler",
   "creditNoPurchases": "Henüz alışveriş yok",
-  "creditPayments": "Ödemeler"
+  "creditPayments": "Ödemeler",
+  "wipeTitle": "Finansal verilerimi sil",
+  "wipeBody": "Tüm kayıtların bu cihazdan ve bulut kopyandan silinir: işlemler, bütçeler, hedefler, borçlar ve veresiye, cüzdanlar, tekrarlayanlar, abonelikler, seyahatler, altın ve kripto.",
+  "wipeKeeps": "Hesabın, planın, ayarların ve kendi kategorilerin kalır.",
+  "wipeSnapshots": "Buluttaki günlük kopyalar kendi kendine sona erene kadar saklanır; bir süre daha geri dönebilirsin.",
+  "wipeDone": "Finansal verilerin silindi.",
+  "wipeFailed": "Her şey silinemedi. Tekrar dene.",
+  "signOutAskTitle": "Çıkış yapılsın mı?",
+  "signOutAskBody": "DGO seni özleyecek!",
+  "signOutStay": "Kal"
 }
