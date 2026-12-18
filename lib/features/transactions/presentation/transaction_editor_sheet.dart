@@ -5,6 +5,13 @@ import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/core/l10n/date_text.dart';
 import 'package:smartbudget/core/money/amount_input.dart';
 import 'package:smartbudget/features/calculator/presentation/amount_calculator_sheet.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:smartbudget/core/text/ltr.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
+import 'package:smartbudget/features/goals/application/goals_controller.dart';
+import 'package:smartbudget/features/goals/domain/goal.dart';
+import 'package:smartbudget/features/goals/presentation/goal_editor_sheet.dart';
+import 'package:smartbudget/features/income/domain/income_route.dart';
 import 'package:smartbudget/core/money/centimes.dart';
 import 'package:smartbudget/core/money/currency.dart';
 import 'package:smartbudget/core/money/money.dart';
@@ -183,6 +190,74 @@ class _TransactionEditorSheetState
   /// total. Null when not split.
   List<_SplitLine>? _split;
 
+  /// Where a new extra income goes ([IncomeRoute]); remembered between
+  /// entries, like the goal and the share.
+  IncomeRoute _route = IncomeRoute.keep;
+  String? _routeGoalId;
+  int _routeShare = IncomeRouting.defaultShare;
+
+  static const String _routeKey = 'sb_income_route';
+  static const String _routeGoalKey = 'sb_income_route_goal';
+  static const String _routeShareKey = 'sb_income_route_share';
+
+  Future<void> _loadRoute() async {
+    try {
+      final SharedPreferences p = await SharedPreferences.getInstance();
+      final IncomeRoute r = IncomeRoute.values.firstWhere(
+          (IncomeRoute x) => x.name == p.getString(_routeKey),
+          orElse: () => IncomeRoute.keep);
+      final int share = p.getInt(_routeShareKey) ?? IncomeRouting.defaultShare;
+      if (!mounted) return;
+      setState(() {
+        _route = r;
+        _routeGoalId = p.getString(_routeGoalKey);
+        _routeShare = IncomeRouting.shares.contains(share)
+            ? share
+            : IncomeRouting.defaultShare;
+      });
+    } catch (_) {
+      // Keep the defaults.
+    }
+  }
+
+  Future<void> _saveRouteChoice() async {
+    try {
+      final SharedPreferences p = await SharedPreferences.getInstance();
+      await p.setString(_routeKey, _route.name);
+      await p.setInt(_routeShareKey, _routeShare);
+      if (_routeGoalId != null) await p.setString(_routeGoalKey, _routeGoalId!);
+    } catch (_) {
+      // Non-fatal.
+    }
+  }
+
+  /// True when this entry gets the "where does it go?" choice: a new,
+  /// one-off, extra income (not salary or pension).
+  bool _routeOffered() =>
+      _isIncome &&
+      widget.existing == null &&
+      _repeat == null &&
+      _split == null &&
+      IncomeRouting.isExtra(
+          _category ?? Catalog.categoriesFor(widget.type).last);
+
+  /// The goals the money can go to: those in the entry's currency.
+  List<Goal> _routeGoals(String currency) => <Goal>[
+        for (final Goal g
+            in ref.read(goalsProvider).valueOrNull ?? const <Goal>[])
+          if (g.target.currencyCode == currency) g,
+      ];
+
+  /// The chosen goal (the remembered one, else the first), or null.
+  Goal? _routeGoal(String currency) {
+    final List<Goal> goals = _routeGoals(currency);
+    if (goals.isEmpty) return null;
+    for (final Goal g in goals) {
+      if (g.id == _routeGoalId) return g;
+    }
+    return goals.first;
+  }
+
   /// A new expense, once only, can be split.
   bool get _canSplit =>
       widget.existing == null && !_isIncome && _repeat == null;
@@ -313,6 +388,7 @@ class _TransactionEditorSheetState
     _initialWallet = _walletId;
     // The rest of a split follows the total.
     _amount.addListener(_splitChanged);
+    if (_isIncome && e == null) _loadRoute();
     // A dinar amount starts in centimes when the user typed it that way
     // last time.
     if (Centimes.typing && _centimesOffered()) {
@@ -434,11 +510,66 @@ class _TransactionEditorSheetState
           .startFrom(txn, _repeat!, variableAmount: _variable);
     } else if (widget.existing == null) {
       await actions.add(txn);
+      if (_routeOffered()) await _routeToGoal(txn);
     } else {
       await actions.update(txn);
     }
     await _keepRate();
     if (mounted) Navigator.of(context).pop();
+  }
+
+  /// Puts the chosen part of a new extra income aside for a goal: added to
+  /// the goal and recorded as a "Savings & investment" expense, so the
+  /// month's balance no longer counts it. A notification offers to undo.
+  Future<void> _routeToGoal(Transaction income) async {
+    if (_route == IncomeRoute.keep) {
+      await _saveRouteChoice();
+      return;
+    }
+    final String currency = income.amount.currencyCode;
+    final Goal? goal = _routeGoal(currency);
+    if (goal == null) return;
+    _routeGoalId = goal.id;
+    await _saveRouteChoice();
+    final int minor =
+        IncomeRouting.toGoal(income.amount.minorUnits, _route, _routeShare);
+    if (minor <= 0) return;
+    final Money put = Money(minor, currency);
+    final String base = ref.read(baseCurrencyProvider);
+    if (!mounted) return;
+    final AppLocalizations l = AppLocalizations.of(context);
+    final ProviderContainer container = ProviderScope.containerOf(context);
+    final Transaction saving = Transaction(
+      id: '${income.id}-goal',
+      date: income.date,
+      type: TransactionType.expense,
+      category: IncomeRouting.savingsCategory,
+      amount: put,
+      baseAmount: currency == base ? null : _baseOf(put, base),
+      description: l.incomeRouteSavingDesc(goal.name),
+      walletId: income.walletId,
+      createdAt: AppClock.now(),
+    );
+    final TransactionActions actions = ref.read(transactionActionsProvider);
+    final GoalActions goals = ref.read(goalActionsProvider);
+    await actions.add(saving);
+    await goals.contribute(goal, put);
+    AppNotify.success(
+      l.incomeRouteDone(MoneyFormatter.format(put), goal.name),
+      action: NotifyAction(
+        label: l.quickUndo,
+        onPressed: () async {
+          await actions.delete(saving.id);
+          final Goal? now = (container.read(goalsProvider).valueOrNull ??
+                  const <Goal>[])
+              .where((Goal g) => g.id == goal.id)
+              .firstOrNull;
+          if (now != null) {
+            await goals.contribute(now, Money(-minor, currency));
+          }
+        },
+      ),
+    );
   }
 
   /// Saves a split receipt as one expense per category, sharing a
@@ -759,6 +890,24 @@ class _TransactionEditorSheetState
                                   color: eq == null ? c.warning : c.textMuted),
                         );
                       },
+                    ),
+                  ],
+                  // A new extra income: where it goes (balance or a goal).
+                  if (_routeOffered()) ...<Widget>[
+                    const SizedBox(height: DsSpacing.md),
+                    _IncomeRouteSection(
+                      route: _route,
+                      share: _routeShare,
+                      goals: (ref.watch(goalsProvider).valueOrNull ??
+                              const <Goal>[])
+                          .where((Goal g) => g.target.currencyCode == cur.code)
+                          .toList(),
+                      goal: _routeGoal(cur.code),
+                      amount: Money.fromDouble(_amountValue() ?? 0, cur.code),
+                      onRoute: (IncomeRoute r) => setState(() => _route = r),
+                      onShare: (int v) => setState(() => _routeShare = v),
+                      onGoal: (Goal g) => setState(() => _routeGoalId = g.id),
+                      onNewGoal: () => GoalEditorSheet.show(context),
                     ),
                   ],
                   const SizedBox(height: DsSpacing.lg),
@@ -1510,6 +1659,114 @@ class _CalcFieldButton extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// "Where does it go?" for a new extra income: stays in the balance, all to
+/// a goal, or a share of it to a goal, with what goes where in one line.
+class _IncomeRouteSection extends StatelessWidget {
+  const _IncomeRouteSection({
+    required this.route,
+    required this.share,
+    required this.goals,
+    required this.goal,
+    required this.amount,
+    required this.onRoute,
+    required this.onShare,
+    required this.onGoal,
+    required this.onNewGoal,
+  });
+
+  final IncomeRoute route;
+  final int share;
+  final List<Goal> goals;
+  final Goal? goal;
+  final Money amount;
+  final ValueChanged<IncomeRoute> onRoute;
+  final ValueChanged<int> onShare;
+  final ValueChanged<Goal> onGoal;
+  final VoidCallback onNewGoal;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final DsColors c = context.dsColors;
+    final TextTheme t = Theme.of(context).textTheme;
+    final bool toGoal = route != IncomeRoute.keep;
+    final int minor = goal == null
+        ? 0
+        : IncomeRouting.toGoal(amount.minorUnits, route, share);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Text(l.incomeRouteTitle, style: t.titleSmall),
+        const SizedBox(height: DsSpacing.sm),
+        Wrap(
+          spacing: DsSpacing.sm,
+          runSpacing: DsSpacing.sm,
+          children: <Widget>[
+            for (final (IncomeRoute r, String label) in <(IncomeRoute, String)>[
+              (IncomeRoute.keep, l.incomeRouteKeep),
+              (IncomeRoute.all, l.incomeRouteAll),
+              (IncomeRoute.part, l.incomeRoutePart),
+            ])
+              ChoiceChip(
+                key: Key('income-route-${r.name}'),
+                label: Text(label),
+                selected: route == r,
+                onSelected: (_) => onRoute(r),
+              ),
+          ],
+        ),
+        if (toGoal && goals.isEmpty) ...<Widget>[
+          const SizedBox(height: DsSpacing.sm),
+          TextButton.icon(
+            onPressed: onNewGoal,
+            icon: const Icon(Icons.add_rounded, size: 18),
+            label: Text(l.incomeRouteNewGoal),
+          ),
+        ],
+        if (toGoal && goals.length > 1) ...<Widget>[
+          const SizedBox(height: DsSpacing.sm),
+          Wrap(
+            spacing: DsSpacing.sm,
+            runSpacing: DsSpacing.sm,
+            children: <Widget>[
+              for (final Goal g in goals)
+                ChoiceChip(
+                  label: Text(g.name),
+                  selected: g.id == goal?.id,
+                  onSelected: (_) => onGoal(g),
+                ),
+            ],
+          ),
+        ],
+        if (route == IncomeRoute.part && goals.isNotEmpty) ...<Widget>[
+          const SizedBox(height: DsSpacing.sm),
+          Wrap(
+            spacing: DsSpacing.sm,
+            children: <Widget>[
+              for (final int v in IncomeRouting.shares)
+                ChoiceChip(
+                  label: Text(ltr('$v%')),
+                  selected: v == share,
+                  onSelected: (_) => onShare(v),
+                ),
+            ],
+          ),
+        ],
+        if (toGoal && goal != null && minor > 0) ...<Widget>[
+          const SizedBox(height: DsSpacing.xs),
+          Text(
+            l.incomeRoutePreview(
+                MoneyFormatter.format(Money(minor, amount.currencyCode)),
+                MoneyFormatter.format(
+                    Money(amount.minorUnits - minor, amount.currencyCode))),
+            style: t.labelSmall?.copyWith(color: c.textMuted),
+          ),
+        ],
+      ],
     );
   }
 }

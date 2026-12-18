@@ -2573,5 +2573,15 @@
   "centimesThousand": "{n} Tsd. Centimes",
   "centimesUnit": "Centimes",
   "centimesSettingTitle": "Millionen & Centimes anzeigen",
-  "centimesSettingHint": "Für den algerischen Dinar: 10.000 DA = 1 Million Centimes."
+  "centimesSettingHint": "Für den algerischen Dinar: 10.000 DA = 1 Million Centimes.",
+  "incomeRouteTitle": "Wohin geht der Betrag?",
+  "incomeRouteKeep": "Bleibt im Saldo",
+  "incomeRouteAll": "Alles in ein Ziel",
+  "incomeRoutePart": "Ein Teil in ein Ziel",
+  "incomeRoutePreview": "{toGoal} ins Ziel · {rest} bleibt im Saldo",
+  "incomeRouteNewGoal": "Ziel erstellen",
+  "incomeRouteDone": "{amount} für „{goal}“ zurückgelegt",
+  "incomeRouteSavingDesc": "Zurückgelegt für: {goal}",
+  "dashExtraIncome": "Zusätzliches Einkommen: +{amount}",
+  "dashDaysToSalary": "{n, plural, =1{1 Tag bis zum Gehalt} other{{n} Tage bis zum Gehalt}}"
 }

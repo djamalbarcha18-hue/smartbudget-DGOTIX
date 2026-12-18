@@ -2573,5 +2573,15 @@
   "centimesThousand": "{n}千生丁",
   "centimesUnit": "生丁",
   "centimesSettingTitle": "以百万和生丁显示",
-  "centimesSettingHint": "阿尔及利亚第纳尔：10,000 DA = 100万生丁。"
+  "centimesSettingHint": "阿尔及利亚第纳尔：10,000 DA = 100万生丁。",
+  "incomeRouteTitle": "这笔钱去哪里？",
+  "incomeRouteKeep": "留在余额中",
+  "incomeRouteAll": "全部存入目标",
+  "incomeRoutePart": "部分存入目标",
+  "incomeRoutePreview": "{toGoal} 存入目标 · {rest} 留在余额",
+  "incomeRouteNewGoal": "创建目标",
+  "incomeRouteDone": "已为“{goal}”存下 {amount}",
+  "incomeRouteSavingDesc": "存入：{goal}",
+  "dashExtraIncome": "额外收入：+{amount}",
+  "dashDaysToSalary": "{n, plural, =1{距发薪还有 1 天} other{距发薪还有 {n} 天}}"
 }

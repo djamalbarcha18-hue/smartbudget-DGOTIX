@@ -2772,5 +2772,15 @@
   "centimesThousand": "{n} ألف",
   "centimesUnit": "سنتيم",
   "centimesSettingTitle": "عرض المليون والسنتيم",
-  "centimesSettingHint": "للدينار الجزائري: 10,000 د.ج = مليون سنتيم."
+  "centimesSettingHint": "للدينار الجزائري: 10,000 د.ج = مليون سنتيم.",
+  "incomeRouteTitle": "أين يذهب المبلغ؟",
+  "incomeRouteKeep": "يبقى في الرصيد",
+  "incomeRouteAll": "كله لهدف",
+  "incomeRoutePart": "جزء لهدف",
+  "incomeRoutePreview": "{toGoal} للهدف · {rest} تبقى في الرصيد",
+  "incomeRouteNewGoal": "أنشئ هدفاً",
+  "incomeRouteDone": "وُضع {amount} جانباً لـ«{goal}»",
+  "incomeRouteSavingDesc": "ادخار لهدف: {goal}",
+  "dashExtraIncome": "منها إضافي: +{amount}",
+  "dashDaysToSalary": "{n, plural, =1{يوم واحد للراتب} =2{يومان للراتب} few{{n} أيام للراتب} other{{n} يوماً للراتب}}"
 }

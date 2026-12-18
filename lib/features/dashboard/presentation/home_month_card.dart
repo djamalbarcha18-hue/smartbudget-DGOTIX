@@ -29,6 +29,7 @@ import 'package:smartbudget/features/notifications/application/notifications_con
 import 'package:smartbudget/features/notifications/domain/notification_feed.dart';
 import 'package:smartbudget/features/budget/domain/safe_to_spend.dart';
 import 'package:smartbudget/features/goals/application/goals_controller.dart';
+import 'package:smartbudget/features/dashboard/presentation/home_income_line.dart';
 import 'package:smartbudget/features/goals/domain/goal.dart';
 import 'package:smartbudget/features/transactions/domain/categories.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
@@ -308,6 +309,9 @@ class HomeMonthCard extends ConsumerWidget {
     // the change on the figures card.
     final List<Transaction> all =
         ref.watch(transactionsProvider).valueOrNull ?? const <Transaction>[];
+    // Under the big figure: the month's extra income and days to payday.
+    final String? incomeLine = homeIncomeLine(ref, l,
+        scope: scope, currency: currency, masked: masked);
     final FinanceSummary? before = monthly
         ? FinanceCalculator.summarize(
             FinanceCalculator.forMonth(all, month == 1 ? year - 1 : year,
@@ -498,6 +502,11 @@ class HomeMonthCard extends ConsumerWidget {
               ),
               CentimesHint(head,
                   style: t.labelMedium?.copyWith(color: soft)),
+              if (incomeLine != null)
+                Text(incomeLine,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: t.labelMedium?.copyWith(color: soft)),
               if (safeLine != null) ...<Widget>[
                 const SizedBox(height: 2),
                 Text(safeLine,

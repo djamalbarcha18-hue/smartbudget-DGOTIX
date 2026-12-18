@@ -2573,5 +2573,15 @@
   "centimesThousand": "{n} mil cêntimos",
   "centimesUnit": "cêntimos",
   "centimesSettingTitle": "Mostrar milhões e cêntimos",
-  "centimesSettingHint": "Para o dinar argelino: 10.000 DA = 1 milhão de cêntimos."
+  "centimesSettingHint": "Para o dinar argelino: 10.000 DA = 1 milhão de cêntimos.",
+  "incomeRouteTitle": "Para onde vai?",
+  "incomeRouteKeep": "Fica no saldo",
+  "incomeRouteAll": "Tudo para uma meta",
+  "incomeRoutePart": "Parte para uma meta",
+  "incomeRoutePreview": "{toGoal} para a meta · {rest} fica no saldo",
+  "incomeRouteNewGoal": "Criar meta",
+  "incomeRouteDone": "{amount} reservado para «{goal}»",
+  "incomeRouteSavingDesc": "Reservado para: {goal}",
+  "dashExtraIncome": "Rendimento extra: +{amount}",
+  "dashDaysToSalary": "{n, plural, =1{1 dia para o salário} other{{n} dias para o salário}}"
 }

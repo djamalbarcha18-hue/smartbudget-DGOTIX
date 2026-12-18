@@ -2573,5 +2573,15 @@
   "centimesThousand": "{n} mila centesimi",
   "centimesUnit": "centesimi",
   "centimesSettingTitle": "Mostra milioni e centesimi",
-  "centimesSettingHint": "Per il dinaro algerino: 10.000 DA = 1 milione di centesimi."
+  "centimesSettingHint": "Per il dinaro algerino: 10.000 DA = 1 milione di centesimi.",
+  "incomeRouteTitle": "Dove va questo importo?",
+  "incomeRouteKeep": "Resta nel saldo",
+  "incomeRouteAll": "Tutto a un obiettivo",
+  "incomeRoutePart": "Una parte a un obiettivo",
+  "incomeRoutePreview": "{toGoal} all’obiettivo · {rest} resta nel saldo",
+  "incomeRouteNewGoal": "Crea un obiettivo",
+  "incomeRouteDone": "{amount} messi da parte per «{goal}»",
+  "incomeRouteSavingDesc": "Messo da parte per: {goal}",
+  "dashExtraIncome": "Entrata extra: +{amount}",
+  "dashDaysToSalary": "{n, plural, =1{1 giorno allo stipendio} other{{n} giorni allo stipendio}}"
 }

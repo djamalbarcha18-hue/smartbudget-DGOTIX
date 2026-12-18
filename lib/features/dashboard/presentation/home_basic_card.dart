@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
@@ -11,6 +12,8 @@ import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/design_system/tokens/ds_typography.dart';
 import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
+import 'package:smartbudget/features/dashboard/application/dashboard_controller.dart';
+import 'package:smartbudget/features/dashboard/presentation/home_income_line.dart';
 import 'package:smartbudget/features/billing/presentation/upgrade_prompt.dart';
 import 'package:smartbudget/features/transactions/domain/finance_calculator.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
@@ -19,12 +22,13 @@ import 'package:smartbudget/l10n/gen/app_localizations.dart';
 /// the difference, in the app's plain card. The premium card (dark,
 /// bank-card style, with the pace line and the user's own choice of figures)
 /// is PRO ([Feature.luxuryHome]); the small PRO mark opens its offer.
-class HomeBasicCard extends StatelessWidget {
-  const HomeBasicCard({super.key, required this.summary});
+class HomeBasicCard extends ConsumerWidget {
+  const HomeBasicCard({super.key, required this.scope, required this.summary});
+  final DashboardScope scope;
   final FinanceSummary summary;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l = AppLocalizations.of(context);
     final DsColors c = context.dsColors;
     final TextTheme t = Theme.of(context).textTheme;
@@ -32,6 +36,9 @@ class HomeBasicCard extends StatelessWidget {
     String money(Money m) =>
         ltr(masked ? MoneyPrivacy.mask : MoneyFormatter.format(m));
     final Money net = summary.net;
+    // The month's extra income and days to payday, as on the premium card.
+    final String? incomeLine = homeIncomeLine(ref, l,
+        scope: scope, currency: net.currencyCode, masked: masked);
 
     Widget figure(String label, Money value, Color color) => Expanded(
           child: Column(
@@ -102,6 +109,11 @@ class HomeBasicCard extends StatelessWidget {
           ),
           CentimesHint(net,
               style: t.labelMedium?.copyWith(color: c.textMuted)),
+          if (incomeLine != null)
+            Text(incomeLine,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: t.labelMedium?.copyWith(color: c.textMuted)),
           const SizedBox(height: DsSpacing.md),
           Row(
             children: <Widget>[

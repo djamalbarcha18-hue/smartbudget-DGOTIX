@@ -2573,5 +2573,15 @@
   "centimesThousand": "{n} mijë santimë",
   "centimesUnit": "santimë",
   "centimesSettingTitle": "Shfaq milionë dhe santimë",
-  "centimesSettingHint": "Për dinarin algjerian: 10.000 DA = 1 milion santimë."
+  "centimesSettingHint": "Për dinarin algjerian: 10.000 DA = 1 milion santimë.",
+  "incomeRouteTitle": "Ku shkon kjo shumë?",
+  "incomeRouteKeep": "Mbetet në gjendje",
+  "incomeRouteAll": "Të gjitha te një qëllim",
+  "incomeRoutePart": "Një pjesë te një qëllim",
+  "incomeRoutePreview": "{toGoal} te qëllimi · {rest} mbetet në gjendje",
+  "incomeRouteNewGoal": "Krijo një qëllim",
+  "incomeRouteDone": "{amount} u la mënjanë për “{goal}”",
+  "incomeRouteSavingDesc": "Lënë mënjanë për: {goal}",
+  "dashExtraIncome": "Të ardhura shtesë: +{amount}",
+  "dashDaysToSalary": "{n, plural, =1{1 ditë deri te rroga} other{{n} ditë deri te rroga}}"
 }

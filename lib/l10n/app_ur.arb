@@ -2573,5 +2573,15 @@
   "centimesThousand": "{n} ہزار سینٹیم",
   "centimesUnit": "سینٹیم",
   "centimesSettingTitle": "ملین اور سینٹیم دکھائیں",
-  "centimesSettingHint": "الجزائری دینار کے لیے: 10,000 DA = 1 ملین سینٹیم۔"
+  "centimesSettingHint": "الجزائری دینار کے لیے: 10,000 DA = 1 ملین سینٹیم۔",
+  "incomeRouteTitle": "یہ رقم کہاں جائے؟",
+  "incomeRouteKeep": "بیلنس میں رہے",
+  "incomeRouteAll": "سب ایک ہدف میں",
+  "incomeRoutePart": "کچھ حصہ ہدف میں",
+  "incomeRoutePreview": "{toGoal} ہدف میں · {rest} بیلنس میں",
+  "incomeRouteNewGoal": "ہدف بنائیں",
+  "incomeRouteDone": "“{goal}” کے لیے {amount} الگ رکھا",
+  "incomeRouteSavingDesc": "الگ رکھا: {goal}",
+  "dashExtraIncome": "اضافی آمدنی: +{amount}",
+  "dashDaysToSalary": "{n, plural, =1{تنخواہ میں 1 دن} other{تنخواہ میں {n} دن}}"
 }

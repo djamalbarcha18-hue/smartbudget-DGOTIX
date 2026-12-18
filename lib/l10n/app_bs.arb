@@ -2573,5 +2573,15 @@
   "centimesThousand": "{n} hiljada santima",
   "centimesUnit": "santimi",
   "centimesSettingTitle": "Prikaži milione i santime",
-  "centimesSettingHint": "Za alžirski dinar: 10.000 DA = 1 milion santima."
+  "centimesSettingHint": "Za alžirski dinar: 10.000 DA = 1 milion santima.",
+  "incomeRouteTitle": "Gdje ide ovaj iznos?",
+  "incomeRouteKeep": "Ostaje u stanju",
+  "incomeRouteAll": "Sve za cilj",
+  "incomeRoutePart": "Dio za cilj",
+  "incomeRoutePreview": "{toGoal} za cilj · {rest} ostaje u stanju",
+  "incomeRouteNewGoal": "Napravi cilj",
+  "incomeRouteDone": "{amount} odvojeno za „{goal}”",
+  "incomeRouteSavingDesc": "Odvojeno za: {goal}",
+  "dashExtraIncome": "Dodatni prihod: +{amount}",
+  "dashDaysToSalary": "{n, plural, =1{1 dan do plate} other{{n} dana do plate}}"
 }

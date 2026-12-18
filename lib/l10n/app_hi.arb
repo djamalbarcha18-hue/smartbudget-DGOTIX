@@ -2573,5 +2573,15 @@
   "centimesThousand": "{n} हज़ार सेंटीम",
   "centimesUnit": "सेंटीम",
   "centimesSettingTitle": "मिलियन और सेंटीम दिखाएँ",
-  "centimesSettingHint": "अल्जीरियाई दीनार के लिए: 10,000 DA = 1 मिलियन सेंटीम।"
+  "centimesSettingHint": "अल्जीरियाई दीनार के लिए: 10,000 DA = 1 मिलियन सेंटीम।",
+  "incomeRouteTitle": "यह राशि कहाँ जाए?",
+  "incomeRouteKeep": "बैलेंस में रहे",
+  "incomeRouteAll": "सब एक लक्ष्य में",
+  "incomeRoutePart": "कुछ हिस्सा लक्ष्य में",
+  "incomeRoutePreview": "{toGoal} लक्ष्य में · {rest} बैलेंस में",
+  "incomeRouteNewGoal": "लक्ष्य बनाएँ",
+  "incomeRouteDone": "“{goal}” के लिए {amount} अलग रखा",
+  "incomeRouteSavingDesc": "अलग रखा: {goal}",
+  "dashExtraIncome": "अतिरिक्त आय: +{amount}",
+  "dashDaysToSalary": "{n, plural, =1{वेतन में 1 दिन} other{वेतन में {n} दिन}}"
 }

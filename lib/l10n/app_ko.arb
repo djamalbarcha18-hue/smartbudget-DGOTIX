@@ -2573,5 +2573,15 @@
   "centimesThousand": "{n}천 상팀",
   "centimesUnit": "상팀",
   "centimesSettingTitle": "백만·상팀으로 표시",
-  "centimesSettingHint": "알제리 디나르: 10,000 DA = 100만 상팀."
+  "centimesSettingHint": "알제리 디나르: 10,000 DA = 100만 상팀.",
+  "incomeRouteTitle": "이 금액은 어디로 갈까요?",
+  "incomeRouteKeep": "잔액에 남기기",
+  "incomeRouteAll": "전액 목표로",
+  "incomeRoutePart": "일부 목표로",
+  "incomeRoutePreview": "목표로 {toGoal} · 잔액에 {rest}",
+  "incomeRouteNewGoal": "목표 만들기",
+  "incomeRouteDone": "“{goal}”에 {amount} 모아 둠",
+  "incomeRouteSavingDesc": "모아 둠: {goal}",
+  "dashExtraIncome": "추가 수입: +{amount}",
+  "dashDaysToSalary": "{n, plural, =1{월급까지 1일} other{월급까지 {n}일}}"
 }
