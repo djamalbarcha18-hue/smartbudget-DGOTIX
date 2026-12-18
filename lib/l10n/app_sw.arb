@@ -2603,5 +2603,8 @@
   "wipeKeeps": "Akaunti, mpango, mipangilio na kategoria zako zinabaki.",
   "wipeSnapshots": "Nakala za kila siku za wingu zinabaki hadi zitakapoisha zenyewe, hivyo bado unaweza kurudi kwa muda.",
   "wipeDone": "Data zako za fedha zimefutwa.",
-  "wipeFailed": "Haikuweza kufuta kila kitu. Jaribu tena."
+  "wipeFailed": "Haikuweza kufuta kila kitu. Jaribu tena.",
+  "signOutAskTitle": "Toka?",
+  "signOutAskBody": "DGo atakukumbuka!",
+  "signOutStay": "Baki"
 }

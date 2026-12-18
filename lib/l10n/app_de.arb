@@ -2603,5 +2603,8 @@
   "wipeKeeps": "Konto, Tarif, Einstellungen und eigene Kategorien bleiben.",
   "wipeSnapshots": "Die täglichen Cloud-Kopien bleiben, bis sie von selbst ablaufen – so kannst du noch eine Weile zurück.",
   "wipeDone": "Deine Finanzdaten wurden gelöscht.",
-  "wipeFailed": "Nicht alles konnte gelöscht werden. Bitte erneut versuchen."
+  "wipeFailed": "Nicht alles konnte gelöscht werden. Bitte erneut versuchen.",
+  "signOutAskTitle": "Abmelden?",
+  "signOutAskBody": "DGo wird dich vermissen!",
+  "signOutStay": "Bleiben"
 }

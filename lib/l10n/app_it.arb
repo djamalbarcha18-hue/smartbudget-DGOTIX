@@ -2603,5 +2603,8 @@
   "wipeKeeps": "Account, piano, impostazioni e categorie restano.",
   "wipeSnapshots": "Le copie giornaliere nel cloud restano finché scadono da sole: puoi ancora tornare indietro per un po’.",
   "wipeDone": "I tuoi dati finanziari sono stati cancellati.",
-  "wipeFailed": "Impossibile cancellare tutto. Riprova."
+  "wipeFailed": "Impossibile cancellare tutto. Riprova.",
+  "signOutAskTitle": "Uscire?",
+  "signOutAskBody": "DGo sentirà la tua mancanza!",
+  "signOutStay": "Resta"
 }

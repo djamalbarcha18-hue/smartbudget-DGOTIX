@@ -3036,5 +3036,8 @@
   "wipeKeeps": "Your account, your plan, your settings and your own categories stay.",
   "wipeSnapshots": "Your cloud's daily copies are kept until they expire on their own, so you can still go back for a while.",
   "wipeDone": "Your financial data was erased.",
-  "wipeFailed": "Couldn't erase everything. Try again."
+  "wipeFailed": "Couldn't erase everything. Try again.",
+  "signOutAskTitle": "Sign out?",
+  "signOutAskBody": "DGo will miss you!",
+  "signOutStay": "Stay"
 }

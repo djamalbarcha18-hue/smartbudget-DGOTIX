@@ -2603,5 +2603,8 @@
   "wipeKeeps": "Hesabın, planın, ayarların ve kendi kategorilerin kalır.",
   "wipeSnapshots": "Buluttaki günlük kopyalar kendi kendine sona erene kadar saklanır; bir süre daha geri dönebilirsin.",
   "wipeDone": "Finansal verilerin silindi.",
-  "wipeFailed": "Her şey silinemedi. Tekrar dene."
+  "wipeFailed": "Her şey silinemedi. Tekrar dene.",
+  "signOutAskTitle": "Çıkış yapılsın mı?",
+  "signOutAskBody": "DGo seni özleyecek!",
+  "signOutStay": "Kal"
 }

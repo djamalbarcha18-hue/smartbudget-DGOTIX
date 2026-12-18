@@ -2603,5 +2603,8 @@
   "wipeKeeps": "Je account, abonnement, instellingen en eigen categorieën blijven.",
   "wipeSnapshots": "De dagelijkse cloudkopieën blijven tot ze vanzelf verlopen, dus je kunt nog even terug.",
   "wipeDone": "Je financiële gegevens zijn gewist.",
-  "wipeFailed": "Niet alles kon worden gewist. Probeer opnieuw."
+  "wipeFailed": "Niet alles kon worden gewist. Probeer opnieuw.",
+  "signOutAskTitle": "Uitloggen?",
+  "signOutAskBody": "DGo gaat je missen!",
+  "signOutStay": "Blijven"
 }

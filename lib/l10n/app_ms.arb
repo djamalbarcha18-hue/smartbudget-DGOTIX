@@ -2603,5 +2603,8 @@
   "wipeKeeps": "Akaun, pelan, tetapan dan kategori anda kekal.",
   "wipeSnapshots": "Salinan harian awan disimpan sehingga tamat sendiri, jadi anda masih boleh kembali untuk seketika.",
   "wipeDone": "Data kewangan anda telah dipadam.",
-  "wipeFailed": "Tidak dapat memadam semuanya. Cuba lagi."
+  "wipeFailed": "Tidak dapat memadam semuanya. Cuba lagi.",
+  "signOutAskTitle": "Log keluar?",
+  "signOutAskBody": "DGo akan merindui anda!",
+  "signOutStay": "Kekal"
 }

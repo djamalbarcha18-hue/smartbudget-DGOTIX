@@ -2603,5 +2603,8 @@
   "wipeKeeps": "Tu cuenta, tu plan, tus ajustes y tus categorías se mantienen.",
   "wipeSnapshots": "Las copias diarias en la nube se conservan hasta que caduquen solas, así que aún puedes volver atrás un tiempo.",
   "wipeDone": "Se borraron tus datos financieros.",
-  "wipeFailed": "No se pudo borrar todo. Inténtalo de nuevo."
+  "wipeFailed": "No se pudo borrar todo. Inténtalo de nuevo.",
+  "signOutAskTitle": "¿Cerrar sesión?",
+  "signOutAskBody": "¡DGo te echará de menos!",
+  "signOutStay": "Quedarme"
 }

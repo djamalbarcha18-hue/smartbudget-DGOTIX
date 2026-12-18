@@ -2603,5 +2603,8 @@
   "wipeKeeps": "계정, 요금제, 설정, 내 카테고리는 유지됩니다.",
   "wipeSnapshots": "클라우드의 일일 사본은 스스로 만료될 때까지 남아 있어 한동안 되돌릴 수 있습니다.",
   "wipeDone": "금융 데이터를 지웠습니다.",
-  "wipeFailed": "모두 지우지 못했습니다. 다시 시도하세요."
+  "wipeFailed": "모두 지우지 못했습니다. 다시 시도하세요.",
+  "signOutAskTitle": "로그아웃할까요?",
+  "signOutAskBody": "DGo가 보고 싶어할 거예요!",
+  "signOutStay": "머무르기"
 }

@@ -2603,5 +2603,8 @@
   "wipeKeeps": "Akun, paket, pengaturan, dan kategori Anda tetap ada.",
   "wipeSnapshots": "Salinan harian di cloud disimpan sampai kedaluwarsa sendiri, jadi Anda masih bisa kembali untuk sementara.",
   "wipeDone": "Data keuangan Anda telah dihapus.",
-  "wipeFailed": "Tidak bisa menghapus semuanya. Coba lagi."
+  "wipeFailed": "Tidak bisa menghapus semuanya. Coba lagi.",
+  "signOutAskTitle": "Keluar?",
+  "signOutAskBody": "DGo akan merindukanmu!",
+  "signOutStay": "Tetap di sini"
 }

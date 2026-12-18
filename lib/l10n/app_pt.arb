@@ -2603,5 +2603,8 @@
   "wipeKeeps": "A conta, o plano, as definições e as suas categorias ficam.",
   "wipeSnapshots": "As cópias diárias na nuvem ficam até expirarem sozinhas, por isso ainda pode voltar atrás durante algum tempo.",
   "wipeDone": "Os seus dados financeiros foram apagados.",
-  "wipeFailed": "Não foi possível apagar tudo. Tente novamente."
+  "wipeFailed": "Não foi possível apagar tudo. Tente novamente.",
+  "signOutAskTitle": "Terminar sessão?",
+  "signOutAskBody": "O DGo vai ter saudades suas!",
+  "signOutStay": "Ficar"
 }

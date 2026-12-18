@@ -2603,5 +2603,8 @@
   "wipeKeeps": "Llogaria, plani, cilësimet dhe kategoritë e tua mbeten.",
   "wipeSnapshots": "Kopjet ditore në re mbeten derisa të skadojnë vetë, kështu që mund të kthehesh edhe për pak kohë.",
   "wipeDone": "Të dhënat financiare u fshinë.",
-  "wipeFailed": "Nuk u fshi gjithçka. Provo përsëri."
+  "wipeFailed": "Nuk u fshi gjithçka. Provo përsëri.",
+  "signOutAskTitle": "Të dalësh?",
+  "signOutAskBody": "DGo do të të marrë malli!",
+  "signOutStay": "Qëndro"
 }

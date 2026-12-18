@@ -2603,5 +2603,8 @@
   "wipeKeeps": "Račun, paket, postavke i vlastite kategorije ostaju.",
   "wipeSnapshots": "Dnevne kopije u oblaku ostaju dok same ne isteknu, pa se još neko vrijeme možeš vratiti.",
   "wipeDone": "Finansijski podaci su obrisani.",
-  "wipeFailed": "Nije moguće obrisati sve. Pokušaj ponovo."
+  "wipeFailed": "Nije moguće obrisati sve. Pokušaj ponovo.",
+  "signOutAskTitle": "Odjaviti se?",
+  "signOutAskBody": "DGo će ti nedostajati!",
+  "signOutStay": "Ostani"
 }

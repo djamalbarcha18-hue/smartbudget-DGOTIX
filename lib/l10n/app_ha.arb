@@ -2603,5 +2603,8 @@
   "wipeKeeps": "Asusunka, tsarinka, saitunanka da rukunanka za su zauna.",
   "wipeSnapshots": "Kwafin girgije na kullum za su zauna har su ƙare da kansu, don haka za ka iya komawa na ɗan lokaci.",
   "wipeDone": "An goge bayanan kuɗinka.",
-  "wipeFailed": "Ba a iya goge komai ba. Sake gwadawa."
+  "wipeFailed": "Ba a iya goge komai ba. Sake gwadawa.",
+  "signOutAskTitle": "Fita?",
+  "signOutAskBody": "DGo zai yi kewarka!",
+  "signOutStay": "Zauna"
 }

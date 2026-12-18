@@ -2603,5 +2603,8 @@
   "wipeKeeps": "Jou rekening, plan, instellings en eie kategorieë bly.",
   "wipeSnapshots": "Die wolk se daaglikse kopieë bly tot hulle self verval, sodat jy nog 'n ruk kan terugkeer.",
   "wipeDone": "Jou finansiële data is uitgevee.",
-  "wipeFailed": "Kon nie alles uitvee nie. Probeer weer."
+  "wipeFailed": "Kon nie alles uitvee nie. Probeer weer.",
+  "signOutAskTitle": "Teken uit?",
+  "signOutAskBody": "DGo gaan jou mis!",
+  "signOutStay": "Bly"
 }
