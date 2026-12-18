@@ -146,7 +146,7 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           theme: DsTheme.light(lang: AppLang.fromCode(lang)).copyWith(
               textTheme: DsTheme.light().textTheme.apply(
-                  fontFamily: 'SbTajawal',
+                  fontFamily: 'SbPlexArabic',
                   fontFamilyFallback: <String>['SbInter'])),
           routerConfig: router,
         );

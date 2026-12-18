@@ -379,7 +379,7 @@ class ReportPdfData {
 }
 
 /// Builds a branded (DGOTIX) A4 PDF for a report. The caller supplies an
-/// Arabic-capable font (bundled Tajawal) so Arabic renders and shapes correctly.
+/// Arabic-capable font (bundled IBM Plex Sans Arabic) so Arabic renders and shapes correctly.
 abstract final class ReportPdfBuilder {
   // Const PdfColor(r,g,b) with normalized channels (0xFF1680F7 etc.).
   static const PdfColor _brand = PdfColor(0.08627, 0.50196, 0.96863);
@@ -408,7 +408,7 @@ abstract final class ReportPdfBuilder {
 
   /// [base]/[bold] are Arabic-capable fonts supplied by the caller (bundled
   /// TTFs), so export works fully offline. [fallback] covers letters they
-  /// lack (Turkish ğ ş İ in Tajawal).
+  /// lack (Turkish ğ ş İ in Plex Sans Arabic).
   static Future<Uint8List> build(
     ReportPdfData data, {
     required pw.Font base,

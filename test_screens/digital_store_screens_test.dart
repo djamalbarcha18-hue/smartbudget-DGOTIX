@@ -61,8 +61,8 @@ ThemeData _theme(AppLang lang, {bool dark = false}) {
       dark ? DsTheme.dark(lang: lang) : DsTheme.light(lang: lang);
   return t.copyWith(
     textTheme: t.textTheme.apply(
-        fontFamily: lang.naskh ? 'SbNaskh' : 'SbTajawal',
-        fontFamilyFallback: <String>['SbTajawal', 'SbInter']),
+        fontFamily: lang.naskh ? 'SbNaskh' : 'SbPlexArabic',
+        fontFamilyFallback: <String>['SbPlexArabic', 'SbInter']),
   );
 }
 

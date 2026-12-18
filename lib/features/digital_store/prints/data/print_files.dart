@@ -20,13 +20,14 @@ abstract final class PrintFiles {
 
   /// The app's own font for [lang] (drawing the PNGs and the preview).
   static String drawFont(AppLang lang) => lang == AppLang.ru
-      ? 'SbInter'
-      : (lang.naskh ? 'SbNaskh' : 'SbTajawal');
+      ? 'SbPlexSans'
+      : (lang.naskh ? 'SbNaskh' : 'SbPlexArabic');
 
   /// Fonts named in the SVG files, for whatever opens them.
   static String fileFonts(AppLang lang) => lang.naskh
       ? '"Noto Naskh Arabic", Tahoma, Arial, sans-serif'
-      : 'Tajawal, "Noto Sans Arabic", "Noto Sans", Arial, sans-serif';
+      : '"IBM Plex Sans Arabic", "IBM Plex Sans", "Noto Sans Arabic", '
+          'Arial, sans-serif';
 
   static List<JarTheme> _themes(PrintDesign d, bool allColours) => allColours
       ? JarThemes.all

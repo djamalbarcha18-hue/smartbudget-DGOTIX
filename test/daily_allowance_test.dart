@@ -197,13 +197,13 @@ void main() {
     if (dir.isEmpty) return;
     const String sdk = String.fromEnvironment('ICONS');
     await tester.runAsync(() async {
-      await _loadFont('SbTajawal', <String>[
-        'assets/fonts/Tajawal-Regular.ttf',
-        'assets/fonts/Tajawal-Bold.ttf',
+      await _loadFont('SbPlexArabic', <String>[
+        'assets/fonts/plex/IBMPlexSansArabic-Regular.ttf',
+        'assets/fonts/plex/IBMPlexSansArabic-Bold.ttf',
       ]);
       if (sdk.isNotEmpty) await _loadFont('MaterialIcons', <String>[sdk]);
     });
-    _shotFont = 'SbTajawal';
+    _shotFont = 'SbPlexArabic';
     addTearDown(() => _shotFont = null);
     tester.view.physicalSize = const Size(1200, 600);
     tester.view.devicePixelRatio = 1;

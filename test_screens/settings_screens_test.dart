@@ -77,7 +77,7 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           theme: DsTheme.light(lang: AppLang.ar).copyWith(
               textTheme: DsTheme.light(lang: AppLang.ar).textTheme.apply(
-                  fontFamily: 'SbTajawal',
+                  fontFamily: 'SbPlexArabic',
                   fontFamilyFallback: <String>['SbInter'])),
           home: Scaffold(body: SettingsPage(area: area)),
         ),
@@ -113,7 +113,7 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         theme: DsTheme.light(lang: AppLang.ar).copyWith(
             textTheme: DsTheme.light(lang: AppLang.ar).textTheme.apply(
-                fontFamily: 'SbTajawal',
+                fontFamily: 'SbPlexArabic',
                 fontFamilyFallback: <String>['SbInter'])),
         home: const Scaffold(body: SettingsPage()),
       ),

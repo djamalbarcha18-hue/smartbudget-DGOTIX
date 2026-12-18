@@ -77,7 +77,7 @@ enum AppLang {
 
   bool get isAr => this == AppLang.ar;
 
-  /// Written with letters Tajawal lacks (Urdu ٹ ڈ ں ے, Persian گ چ ژ ی ک):
+  /// Written in the Naskh style (Urdu ٹ ڈ ں ے, Persian گ چ ژ ی ک):
   /// set in Noto Naskh Arabic instead.
   bool get naskh => this == AppLang.ur || this == AppLang.fa;
 

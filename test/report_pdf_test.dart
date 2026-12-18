@@ -43,8 +43,8 @@ void main() {
         footer: 'DGOTIX Analytics · SmartBudget',
         isRtl: true,
       ),
-      base: font('Tajawal-Regular.ttf'),
-      bold: font('Tajawal-Bold.ttf'),
+      base: font('plex/IBMPlexSansArabic-Regular.ttf'),
+      bold: font('plex/IBMPlexSansArabic-Bold.ttf'),
     );
     expect(String.fromCharCodes(bytes.sublist(0, 5)), '%PDF-');
   });
