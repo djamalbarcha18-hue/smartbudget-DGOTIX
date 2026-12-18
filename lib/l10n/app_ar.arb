@@ -2782,5 +2782,19 @@
   "incomeRouteDone": "وُضع {amount} جانباً لـ«{goal}»",
   "incomeRouteSavingDesc": "ادخار لهدف: {goal}",
   "dashExtraIncome": "منها إضافي: +{amount}",
-  "dashDaysToSalary": "{n, plural, =1{يوم واحد للراتب} =2{يومان للراتب} few{{n} أيام للراتب} other{{n} يوماً للراتب}}"
+  "dashDaysToSalary": "{n, plural, =1{يوم واحد للراتب} =2{يومان للراتب} few{{n} أيام للراتب} other{{n} يوماً للراتب}}",
+  "creditPaidNow": "مدفوع الآن",
+  "creditOnCredit": "على الحساب (كريدي)",
+  "creditShop": "اسم المحل أو الجهة",
+  "creditShopRequired": "اكتب اسم المحل",
+  "creditHint": "يُحسب في مصاريفك اليوم، ولا ينقص من المحفظة إلا عند التسديد.",
+  "creditEditHint": "يُحسب تلقائياً من المشتريات والتسديدات.",
+  "creditBadge": "كريدي",
+  "creditPay": "سدّد",
+  "creditPayTitle": "تسديد لـ{party}",
+  "creditPayNote": "تسديد كريدي: {party}",
+  "creditPaidDone": "سُدّد {amount} لـ{party}",
+  "creditPurchases": "المشتريات",
+  "creditNoPurchases": "لا مشتريات بعد",
+  "creditPayments": "التسديدات"
 }

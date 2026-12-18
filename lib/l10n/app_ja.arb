@@ -2583,5 +2583,19 @@
   "incomeRouteDone": "「{goal}」に {amount} を取り分けました",
   "incomeRouteSavingDesc": "取り分け：{goal}",
   "dashExtraIncome": "臨時収入：+{amount}",
-  "dashDaysToSalary": "{n, plural, =1{給料日まであと1日} other{給料日まであと{n}日}}"
+  "dashDaysToSalary": "{n, plural, =1{給料日まであと1日} other{給料日まであと{n}日}}",
+  "creditPaidNow": "今支払い",
+  "creditOnCredit": "ツケ（後払い）",
+  "creditShop": "店名・貸主",
+  "creditShopRequired": "店名を入力してください",
+  "creditHint": "今日の支出に入ります。財布は支払うときだけ減ります。",
+  "creditEditHint": "購入と支払いから自動計算されます。",
+  "creditBadge": "ツケ",
+  "creditPay": "支払う",
+  "creditPayTitle": "{party}に支払う",
+  "creditPayNote": "ツケの支払い：{party}",
+  "creditPaidDone": "{party}に{amount}を支払いました",
+  "creditPurchases": "購入",
+  "creditNoPurchases": "まだ購入はありません",
+  "creditPayments": "支払い"
 }

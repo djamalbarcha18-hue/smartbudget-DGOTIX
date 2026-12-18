@@ -16,6 +16,7 @@ library;
 
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/features/crypto_wallet/domain/crypto_holding.dart';
+import 'package:smartbudget/features/debts/domain/credit_ledger.dart';
 import 'package:smartbudget/features/debts/domain/debt.dart';
 import 'package:smartbudget/features/debts/domain/debt_calculator.dart';
 import 'package:smartbudget/features/goals/domain/goal.dart';
@@ -151,8 +152,12 @@ abstract final class ZakatAssembler {
     if (later > 0) {
       notes.add(AssemblyNote(AssemblyNoteCode.laterEntriesIgnored, count: later));
     }
+    // Purchases on credit left the cash in the wallet until paid.
     final Map<String, int> balances = WalletMath.balances(
-        wallets: sources.wallets, txns: txns, moves: moves);
+        wallets: sources.wallets,
+        txns: txns,
+        moves: moves,
+        creditDebts: CreditLedger.creditIds(sources.debts));
     final List<ZakatCash> cash = <ZakatCash>[
       for (final Wallet w in sources.wallets)
         ZakatCash(

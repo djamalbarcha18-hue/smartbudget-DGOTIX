@@ -2583,5 +2583,19 @@
   "incomeRouteDone": "{amount} mis de côté pour « {goal} »",
   "incomeRouteSavingDesc": "Mis de côté pour : {goal}",
   "dashExtraIncome": "Revenu en plus : +{amount}",
-  "dashDaysToSalary": "{n, plural, =1{1 jour avant la paie} other{{n} jours avant la paie}}"
+  "dashDaysToSalary": "{n, plural, =1{1 jour avant la paie} other{{n} jours avant la paie}}",
+  "creditPaidNow": "Payé maintenant",
+  "creditOnCredit": "À crédit",
+  "creditShop": "Magasin ou prêteur",
+  "creditShopRequired": "Indiquez le nom du magasin",
+  "creditHint": "Compté dans vos dépenses aujourd’hui ; le portefeuille ne change qu’au remboursement.",
+  "creditEditHint": "Calculé d’après ses achats et remboursements.",
+  "creditBadge": "Crédit",
+  "creditPay": "Rembourser",
+  "creditPayTitle": "Rembourser {party}",
+  "creditPayNote": "Remboursement crédit : {party}",
+  "creditPaidDone": "{amount} remboursé à {party}",
+  "creditPurchases": "Achats",
+  "creditNoPurchases": "Aucun achat pour l’instant",
+  "creditPayments": "Remboursements"
 }

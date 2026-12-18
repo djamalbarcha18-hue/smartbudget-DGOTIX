@@ -2583,5 +2583,19 @@
   "incomeRouteDone": "An ajiye {amount} don “{goal}”",
   "incomeRouteSavingDesc": "An ajiye don: {goal}",
   "dashExtraIncome": "Ƙarin kuɗin shiga: +{amount}",
-  "dashDaysToSalary": "{n, plural, =1{Rana 1 zuwa albashi} other{Kwanaki {n} zuwa albashi}}"
+  "dashDaysToSalary": "{n, plural, =1{Rana 1 zuwa albashi} other{Kwanaki {n} zuwa albashi}}",
+  "creditPaidNow": "An biya yanzu",
+  "creditOnCredit": "Bashi",
+  "creditShop": "Shago ko mai bada bashi",
+  "creditShopRequired": "Rubuta sunan shagon",
+  "creditHint": "Ana ƙirga shi cikin kashe kuɗi yau; jakar kuɗi tana canzawa ne kawai idan ka biya.",
+  "creditEditHint": "Ana lissafa shi daga sayayya da biyan kuɗi.",
+  "creditBadge": "Bashi",
+  "creditPay": "Biya",
+  "creditPayTitle": "Biya {party}",
+  "creditPayNote": "Biyan bashi: {party}",
+  "creditPaidDone": "An biya {party} {amount}",
+  "creditPurchases": "Sayayya",
+  "creditNoPurchases": "Babu sayayya tukuna",
+  "creditPayments": "Biyan kuɗi"
 }

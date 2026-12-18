@@ -2583,5 +2583,19 @@
   "incomeRouteDone": "“{goal}” के लिए {amount} अलग रखा",
   "incomeRouteSavingDesc": "अलग रखा: {goal}",
   "dashExtraIncome": "अतिरिक्त आय: +{amount}",
-  "dashDaysToSalary": "{n, plural, =1{वेतन में 1 दिन} other{वेतन में {n} दिन}}"
+  "dashDaysToSalary": "{n, plural, =1{वेतन में 1 दिन} other{वेतन में {n} दिन}}",
+  "creditPaidNow": "अभी भुगतान",
+  "creditOnCredit": "उधार",
+  "creditShop": "दुकान या उधारदाता",
+  "creditShopRequired": "दुकान का नाम लिखें",
+  "creditHint": "आज के खर्च में गिना जाता है; वॉलेट तभी बदलता है जब आप चुकाते हैं।",
+  "creditEditHint": "खरीद और भुगतान से गणना।",
+  "creditBadge": "उधार",
+  "creditPay": "चुकाएँ",
+  "creditPayTitle": "{party} को चुकाएँ",
+  "creditPayNote": "उधार भुगतान: {party}",
+  "creditPaidDone": "{party} को {amount} चुकाया",
+  "creditPurchases": "खरीदारी",
+  "creditNoPurchases": "अभी कोई खरीद नहीं",
+  "creditPayments": "भुगतान"
 }

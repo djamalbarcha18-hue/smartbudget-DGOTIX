@@ -30,7 +30,10 @@ class DebtEditorSheet extends ConsumerStatefulWidget {
             context,
             Feature.debts,
             (ProviderContainer c) =>
-                c.read(debtsProvider).valueOrNull?.length ?? 0)) {
+                // Shop tabs (on credit) don't count toward the limit.
+                (c.read(debtsProvider).valueOrNull ?? const <Debt>[])
+                    .where((Debt d) => !d.credit)
+                    .length)) {
       return;
     }
     return showModalBottomSheet<void>(
@@ -59,6 +62,8 @@ class _DebtEditorSheetState extends ConsumerState<DebtEditorSheet> {
   /// chosen (a friend who borrowed in euros while the app is in dinars), and
   /// the record's own for an edited one.
   String? _currency;
+
+  bool get _credit => widget.existing?.credit ?? false;
 
   @override
   void initState() {
@@ -103,6 +108,9 @@ class _DebtEditorSheetState extends ConsumerState<DebtEditorSheet> {
       dueDate: _dueDate,
       notes: widget.existing?.notes,
       createdAt: widget.existing?.createdAt ?? AppClock.now(),
+      // A shop tab stays one; its amounts come from its purchases and
+      // payments (kept in step right after).
+      credit: widget.existing?.credit ?? false,
     );
     final DebtActions actions = ref.read(debtActionsProvider);
     if (widget.existing == null) {
@@ -154,11 +162,13 @@ class _DebtEditorSheetState extends ConsumerState<DebtEditorSheet> {
                     ],
                   ),
                   const SizedBox(height: DsSpacing.lg),
-                  _TypeSelector(
-                    value: _type,
-                    onChanged: (DebtType v) => setState(() => _type = v),
-                  ),
-                  const SizedBox(height: DsSpacing.lg),
+                  if (!_credit) ...<Widget>[
+                    _TypeSelector(
+                      value: _type,
+                      onChanged: (DebtType v) => setState(() => _type = v),
+                    ),
+                    const SizedBox(height: DsSpacing.lg),
+                  ],
                   DsTextField(
                     label: l.fieldParty,
                     controller: _party,
@@ -166,6 +176,16 @@ class _DebtEditorSheetState extends ConsumerState<DebtEditorSheet> {
                     validator: (String? v) =>
                         (v ?? '').trim().isEmpty ? l.valRequired : null,
                   ),
+                  // A shop tab: its amounts come from its purchases and
+                  // payments, so they aren't typed here.
+                  if (_credit) ...<Widget>[
+                    const SizedBox(height: DsSpacing.sm),
+                    Text(l.creditEditHint,
+                        style: Theme.of(context)
+                            .textTheme
+                            .labelMedium
+                            ?.copyWith(color: c.textMuted)),
+                  ] else ...<Widget>[
                   const SizedBox(height: DsSpacing.lg),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -259,6 +279,7 @@ class _DebtEditorSheetState extends ConsumerState<DebtEditorSheet> {
                     keyboardType:
                         const TextInputType.numberWithOptions(decimal: true),
                   ),
+                  ],
                   const SizedBox(height: DsSpacing.lg),
                   _DueDateField(
                     date: _dueDate,

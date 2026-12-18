@@ -2583,5 +2583,19 @@
   "incomeRouteDone": "{amount} disisihkan untuk “{goal}”",
   "incomeRouteSavingDesc": "Disisihkan untuk: {goal}",
   "dashExtraIncome": "Pemasukan tambahan: +{amount}",
-  "dashDaysToSalary": "{n, plural, =1{1 hari lagi gajian} other{{n} hari lagi gajian}}"
+  "dashDaysToSalary": "{n, plural, =1{1 hari lagi gajian} other{{n} hari lagi gajian}}",
+  "creditPaidNow": "Dibayar sekarang",
+  "creditOnCredit": "Utang (kredit)",
+  "creditShop": "Toko atau pemberi utang",
+  "creditShopRequired": "Tulis nama toko",
+  "creditHint": "Masuk pengeluaran hari ini; dompet baru berubah saat Anda membayar.",
+  "creditEditHint": "Dihitung dari pembelian dan pembayarannya.",
+  "creditBadge": "Kredit",
+  "creditPay": "Bayar",
+  "creditPayTitle": "Bayar {party}",
+  "creditPayNote": "Pembayaran kredit: {party}",
+  "creditPaidDone": "{amount} dibayar ke {party}",
+  "creditPurchases": "Pembelian",
+  "creditNoPurchases": "Belum ada pembelian",
+  "creditPayments": "Pembayaran"
 }

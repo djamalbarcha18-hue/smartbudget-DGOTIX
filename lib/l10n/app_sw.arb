@@ -2583,5 +2583,19 @@
   "incomeRouteDone": "{amount} zimewekwa kando kwa “{goal}”",
   "incomeRouteSavingDesc": "Zimewekwa kando kwa: {goal}",
   "dashExtraIncome": "Mapato ya ziada: +{amount}",
-  "dashDaysToSalary": "{n, plural, =1{Siku 1 hadi mshahara} other{Siku {n} hadi mshahara}}"
+  "dashDaysToSalary": "{n, plural, =1{Siku 1 hadi mshahara} other{Siku {n} hadi mshahara}}",
+  "creditPaidNow": "Imelipwa sasa",
+  "creditOnCredit": "Kwa mkopo",
+  "creditShop": "Duka au mkopeshaji",
+  "creditShopRequired": "Andika jina la duka",
+  "creditHint": "Inahesabiwa katika matumizi leo; pochi hubadilika tu unapolipa.",
+  "creditEditHint": "Inahesabiwa kutoka kwa manunuzi na malipo.",
+  "creditBadge": "Mkopo",
+  "creditPay": "Lipa",
+  "creditPayTitle": "Lipa {party}",
+  "creditPayNote": "Malipo ya mkopo: {party}",
+  "creditPaidDone": "{amount} imelipwa kwa {party}",
+  "creditPurchases": "Manunuzi",
+  "creditNoPurchases": "Bado hakuna manunuzi",
+  "creditPayments": "Malipo"
 }

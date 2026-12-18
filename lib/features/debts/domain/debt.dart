@@ -24,6 +24,7 @@ class Debt {
     this.dueDate,
     this.notes,
     required this.createdAt,
+    this.credit = false,
   });
 
   final String id;
@@ -35,6 +36,11 @@ class Debt {
   final DateTime? dueDate;
   final String? notes;
   final DateTime createdAt;
+
+  /// A shop tab ("on credit"): [original] is the sum of the purchases
+  /// recorded on it and [paid] the sum of its payments, both kept in step
+  /// by [CreditLedger]; they are not typed by hand.
+  final bool credit;
 
   bool get isLent => type == DebtType.lent;
 
@@ -57,6 +63,7 @@ class Debt {
       dueDate: dueDate ?? this.dueDate,
       notes: notes ?? this.notes,
       createdAt: createdAt,
+      credit: credit,
     );
   }
 
@@ -71,6 +78,7 @@ class Debt {
         'dueDate': dueDate?.toIso8601String(),
         'notes': notes,
         'createdAt': createdAt.toIso8601String(),
+        if (credit) 'credit': true,
       };
 
   factory Debt.fromJson(Map<String, dynamic> json) {
@@ -89,6 +97,7 @@ class Debt {
       dueDate: parse(json['dueDate'] as String?),
       notes: json['notes'] as String?,
       createdAt: parse(json['createdAt'] as String?) ?? AppClock.now(),
+      credit: json['credit'] == true,
     );
   }
 }

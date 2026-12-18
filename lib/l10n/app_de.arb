@@ -2583,5 +2583,19 @@
   "incomeRouteDone": "{amount} für „{goal}“ zurückgelegt",
   "incomeRouteSavingDesc": "Zurückgelegt für: {goal}",
   "dashExtraIncome": "Zusätzliches Einkommen: +{amount}",
-  "dashDaysToSalary": "{n, plural, =1{1 Tag bis zum Gehalt} other{{n} Tage bis zum Gehalt}}"
+  "dashDaysToSalary": "{n, plural, =1{1 Tag bis zum Gehalt} other{{n} Tage bis zum Gehalt}}",
+  "creditPaidNow": "Sofort bezahlt",
+  "creditOnCredit": "Auf Kredit",
+  "creditShop": "Geschäft oder Gläubiger",
+  "creditShopRequired": "Name des Geschäfts eingeben",
+  "creditHint": "Zählt heute zu deinen Ausgaben; die Geldbörse ändert sich erst beim Bezahlen.",
+  "creditEditHint": "Aus Einkäufen und Zahlungen berechnet.",
+  "creditBadge": "Kredit",
+  "creditPay": "Bezahlen",
+  "creditPayTitle": "{party} bezahlen",
+  "creditPayNote": "Kreditzahlung: {party}",
+  "creditPaidDone": "{amount} an {party} bezahlt",
+  "creditPurchases": "Einkäufe",
+  "creditNoPurchases": "Noch keine Einkäufe",
+  "creditPayments": "Zahlungen"
 }
