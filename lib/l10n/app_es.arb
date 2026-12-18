@@ -2568,5 +2568,10 @@
   "mfaVerify": "Verificar",
   "mfaWrongCode": "Código incorrecto o caducado. Inténtalo de nuevo.",
   "mfaEnabled": "La verificación en dos pasos está activada",
-  "mfaChallengeBody": "Abre tu app de autenticación y escribe el código de 6 dígitos de SmartBudget."
+  "mfaChallengeBody": "Abre tu app de autenticación y escribe el código de 6 dígitos de SmartBudget.",
+  "centimesMillion": "{n} millones de céntimos",
+  "centimesThousand": "{n} mil céntimos",
+  "centimesUnit": "céntimos",
+  "centimesSettingTitle": "Mostrar millones y céntimos",
+  "centimesSettingHint": "Para el dinar argelino: 10.000 DA = 1 millón de céntimos."
 }

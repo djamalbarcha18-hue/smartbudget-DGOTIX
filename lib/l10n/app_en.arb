@@ -2991,5 +2991,12 @@
   "mfaVerify": "Verify",
   "mfaWrongCode": "Wrong or expired code. Try again.",
   "mfaEnabled": "Two-step verification is on",
-  "mfaChallengeBody": "Open your authenticator app and enter the 6-digit code for SmartBudget."
+  "mfaChallengeBody": "Open your authenticator app and enter the 6-digit code for SmartBudget.",
+  "centimesMillion": "{n} million centimes",
+  "@centimesMillion": {"placeholders": {"n": {"type": "String"}}},
+  "centimesThousand": "{n} thousand centimes",
+  "@centimesThousand": {"placeholders": {"n": {"type": "String"}}},
+  "centimesUnit": "centimes",
+  "centimesSettingTitle": "Show millions & centimes",
+  "centimesSettingHint": "For the Algerian dinar: 10,000 DA = 1 million centimes."
 }

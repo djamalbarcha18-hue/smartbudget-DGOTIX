@@ -2568,5 +2568,10 @@
   "mfaVerify": "सत्यापित करें",
   "mfaWrongCode": "कोड गलत है या उसकी अवधि खत्म हो गई। फिर कोशिश करें।",
   "mfaEnabled": "दो-चरणीय सत्यापन चालू है",
-  "mfaChallengeBody": "अपना ऑथेंटिकेटर ऐप खोलें और SmartBudget का 6 अंकों का कोड डालें।"
+  "mfaChallengeBody": "अपना ऑथेंटिकेटर ऐप खोलें और SmartBudget का 6 अंकों का कोड डालें।",
+  "centimesMillion": "{n} मिलियन सेंटीम",
+  "centimesThousand": "{n} हज़ार सेंटीम",
+  "centimesUnit": "सेंटीम",
+  "centimesSettingTitle": "मिलियन और सेंटीम दिखाएँ",
+  "centimesSettingHint": "अल्जीरियाई दीनार के लिए: 10,000 DA = 1 मिलियन सेंटीम।"
 }

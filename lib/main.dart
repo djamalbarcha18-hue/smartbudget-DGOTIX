@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:smartbudget/core/money/centimes.dart';
 import 'package:smartbudget/core/settings/optional_features.dart';
 import 'package:smartbudget/core/settings/islamic_features.dart';
 import 'package:smartbudget/features/daret/application/daret_import.dart';
@@ -119,6 +120,7 @@ Future<void> _start() async {
   // flickers.
   await IslamicFeatures.load();
   await OptionalFeatures.load();
+  await Centimes.load();
 
   // Read before the first frame so a locked app never shows its content.
   final LockConfig lock = await LockStore.load();

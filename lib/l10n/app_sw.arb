@@ -2568,5 +2568,10 @@
   "mfaVerify": "Thibitisha",
   "mfaWrongCode": "Msimbo si sahihi au umeisha muda. Jaribu tena.",
   "mfaEnabled": "Uthibitishaji wa hatua mbili umewashwa",
-  "mfaChallengeBody": "Fungua programu yako ya uthibitishaji na uweke msimbo wa tarakimu 6 wa SmartBudget."
+  "mfaChallengeBody": "Fungua programu yako ya uthibitishaji na uweke msimbo wa tarakimu 6 wa SmartBudget.",
+  "centimesMillion": "santimu milioni {n}",
+  "centimesThousand": "santimu elfu {n}",
+  "centimesUnit": "santimu",
+  "centimesSettingTitle": "Onyesha milioni na santimu",
+  "centimesSettingHint": "Kwa dinari ya Algeria: DA 10,000 = santimu milioni 1."
 }

@@ -2568,5 +2568,10 @@
   "mfaVerify": "Verifiëren",
   "mfaWrongCode": "Onjuiste of verlopen code. Probeer opnieuw.",
   "mfaEnabled": "Verificatie in twee stappen staat aan",
-  "mfaChallengeBody": "Open je authenticator-app en voer de 6-cijferige code voor SmartBudget in."
+  "mfaChallengeBody": "Open je authenticator-app en voer de 6-cijferige code voor SmartBudget in.",
+  "centimesMillion": "{n} miljoen centiemen",
+  "centimesThousand": "{n} duizend centiemen",
+  "centimesUnit": "centiemen",
+  "centimesSettingTitle": "Toon miljoenen & centiemen",
+  "centimesSettingHint": "Voor de Algerijnse dinar: 10.000 DA = 1 miljoen centiemen."
 }

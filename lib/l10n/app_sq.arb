@@ -2568,5 +2568,10 @@
   "mfaVerify": "Verifiko",
   "mfaWrongCode": "Kodi është i gabuar ose ka skaduar. Provo sërish.",
   "mfaEnabled": "Verifikimi me dy hapa është aktiv",
-  "mfaChallengeBody": "Hap aplikacionin e vërtetimit dhe fut kodin 6-shifror të SmartBudget."
+  "mfaChallengeBody": "Hap aplikacionin e vërtetimit dhe fut kodin 6-shifror të SmartBudget.",
+  "centimesMillion": "{n} milionë santimë",
+  "centimesThousand": "{n} mijë santimë",
+  "centimesUnit": "santimë",
+  "centimesSettingTitle": "Shfaq milionë dhe santimë",
+  "centimesSettingHint": "Për dinarin algjerian: 10.000 DA = 1 milion santimë."
 }

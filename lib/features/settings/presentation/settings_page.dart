@@ -19,6 +19,7 @@ import 'package:smartbudget/features/transactions/domain/category_icon_suggest.d
 import 'package:smartbudget/features/transactions/presentation/category_picker.dart';
 import 'package:smartbudget/features/billing/domain/pro_highlights.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
+import 'package:smartbudget/core/money/centimes.dart';
 import 'package:smartbudget/core/money/currency.dart';
 import 'package:smartbudget/core/money/number_style.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
@@ -225,6 +226,12 @@ class SettingsPage extends ConsumerWidget {
                     ),
                     const SizedBox(height: DsSpacing.lg),
                     const _NumberStyleField(),
+                    // Only for the Algerian dinar: other currencies never
+                    // see it.
+                    if (base == Centimes.dzd) ...<Widget>[
+                      const SizedBox(height: DsSpacing.sm),
+                      const _CentimesField(),
+                    ],
                   ],
                 ),
               ),
@@ -1687,6 +1694,28 @@ class _ActionButton extends StatelessWidget {
 }
 
 
+
+/// "Show millions & centimes" for the Algerian dinar ([Centimes]).
+class _CentimesField extends StatelessWidget {
+  const _CentimesField();
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final TextTheme t = Theme.of(context).textTheme;
+    return ValueListenableBuilder<bool>(
+      valueListenable: Centimes.enabled,
+      builder: (BuildContext context, bool on, Widget? _) =>
+          SwitchListTile.adaptive(
+        contentPadding: EdgeInsets.zero,
+        title: Text(l.centimesSettingTitle, style: t.titleSmall),
+        subtitle: Text(l.centimesSettingHint, style: t.labelMedium),
+        value: on,
+        onChanged: Centimes.set,
+      ),
+    );
+  }
+}
 
 /// The three ways of writing amounts, each shown as it looks.
 class _NumberStyleField extends ConsumerWidget {

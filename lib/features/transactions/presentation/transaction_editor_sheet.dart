@@ -5,11 +5,13 @@ import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/core/l10n/date_text.dart';
 import 'package:smartbudget/core/money/amount_input.dart';
 import 'package:smartbudget/features/calculator/presentation/amount_calculator_sheet.dart';
+import 'package:smartbudget/core/money/centimes.dart';
 import 'package:smartbudget/core/money/currency.dart';
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
+import 'package:smartbudget/design_system/components/centimes_hint.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/components/ds_date_picker.dart';
 import 'package:smartbudget/design_system/components/ds_text_field.dart';
@@ -125,6 +127,34 @@ class _TransactionEditorSheetState
     extends ConsumerState<TransactionEditorSheet> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   late final TextEditingController _amount;
+
+  /// The amount is typed in centimes (Algerian dinar only, [Centimes]); it
+  /// is still saved in dinars.
+  bool _inCentimes = false;
+
+  /// True while the centimes / dinar choice is offered for this amount.
+  bool _centimesOffered() => Centimes.appliesTo(_currency());
+
+  /// The amount in the transaction's own units (dinars when typed in
+  /// centimes).
+  double? _amountValue() {
+    final double? v = AmountInput.parse(_amount.text);
+    if (v == null) return null;
+    return _inCentimes && _centimesOffered() ? v / 100 : v;
+  }
+
+  /// Switches the amount field between dinars and centimes, keeping the
+  /// amount: 3000 DA reads 300000 centimes.
+  void _setCentimes(bool on) {
+    if (on == _inCentimes) return;
+    final double? v = AmountInput.parse(_amount.text);
+    setState(() => _inCentimes = on);
+    if (v != null) {
+      final double next = on ? v * 100 : v / 100;
+      _amount.text = AmountInput.text(double.parse(next.toStringAsFixed(2)));
+    }
+    Centimes.setTyping(on);
+  }
   late final TextEditingController _description;
   late final TextEditingController _notes;
   late DateTime _date;
@@ -283,6 +313,15 @@ class _TransactionEditorSheetState
     _initialWallet = _walletId;
     // The rest of a split follows the total.
     _amount.addListener(_splitChanged);
+    // A dinar amount starts in centimes when the user typed it that way
+    // last time.
+    if (Centimes.typing && _centimesOffered()) {
+      _inCentimes = true;
+      final double? v = AmountInput.parse(_amount.text);
+      if (v != null) {
+        _amount.text = AmountInput.text(double.parse((v * 100).toStringAsFixed(2)));
+      }
+    }
   }
 
   void _splitChanged() {
@@ -304,8 +343,7 @@ class _TransactionEditorSheetState
 
   /// What the first category keeps: the total less the other lines.
   Money _splitRest(String currency) {
-    final Money total =
-        Money.fromDouble(AmountInput.parse(_amount.text) ?? 0, currency);
+    final Money total = Money.fromDouble(_amountValue() ?? 0, currency);
     return (_split ?? const <_SplitLine>[]).fold<Money>(
         total,
         (Money m, _SplitLine line) => m -
@@ -349,8 +387,7 @@ class _TransactionEditorSheetState
   Future<void> _save() async {
     if (_saving) return; // a second tap while saving
     if (!_formKey.currentState!.validate()) return;
-    final double amount =
-        AmountInput.parse(_amount.text) ?? 0;
+    final double amount = _amountValue() ?? 0;
     final List<_SplitLine>? split = _split;
     if (split != null && _splitRest(_currency()).minorUnits <= 0) return;
 
@@ -456,6 +493,21 @@ class _TransactionEditorSheetState
     ref.watch(walletsProvider);
     final String base = ref.watch(baseCurrencyProvider);
     final Currency cur = Currencies.byCode(_currency());
+    final bool centimesOffered = _centimesOffered();
+    final bool centimes = _inCentimes && centimesOffered;
+    // Moved to a wallet in another currency while typing in centimes: back
+    // to the currency's own units, keeping the amount.
+    if (_inCentimes && !centimesOffered) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || !_inCentimes || _centimesOffered()) return;
+        final double? v = AmountInput.parse(_amount.text);
+        setState(() => _inCentimes = false);
+        if (v != null) {
+          _amount.text =
+              AmountInput.text(double.parse((v / 100).toStringAsFixed(2)));
+        }
+      });
+    }
     final Color accent = _isIncome ? c.income : c.expense;
     final String title = widget.existing != null
         ? (_isIncome ? l.editIncome : l.editExpense)
@@ -596,13 +648,37 @@ class _TransactionEditorSheetState
                       ),
                     );
                   }),
+                  // Algerian dinar: type in dinars or in centimes.
+                  if (centimesOffered) ...<Widget>[
+                    Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: SegmentedButton<bool>(
+                        key: const Key('amount-centimes'),
+                        showSelectedIcon: false,
+                        style: const ButtonStyle(
+                          visualDensity: VisualDensity.compact,
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        ),
+                        segments: <ButtonSegment<bool>>[
+                          ButtonSegment<bool>(
+                              value: false, label: Text(cur.symbol)),
+                          ButtonSegment<bool>(
+                              value: true, label: Text(l.centimesUnit)),
+                        ],
+                        selected: <bool>{centimes},
+                        onSelectionChanged: (Set<bool> v) =>
+                            _setCentimes(v.first),
+                      ),
+                    ),
+                    const SizedBox(height: DsSpacing.xs),
+                  ],
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       Expanded(
                         child: DsTextField(
                           label: l.fieldAmount,
-                          suffixText: cur.code,
+                          suffixText: centimes ? l.centimesUnit : cur.code,
                           controller: _amount,
                           // A new entry starts with the amount.
                           autofocus: widget.existing == null &&
@@ -639,13 +715,36 @@ class _TransactionEditorSheetState
                       ),
                     ],
                   ),
+                  // The amount read the other way: dinars when typed in
+                  // centimes, millions / thousands of centimes otherwise.
+                  if (centimesOffered)
+                    ValueListenableBuilder<TextEditingValue>(
+                      valueListenable: _amount,
+                      builder: (BuildContext context, TextEditingValue v, _) {
+                        final double n = _amountValue() ?? 0;
+                        final Money m = Money.fromDouble(n, cur.code);
+                        final String? text = n <= 0
+                            ? null
+                            : centimes
+                                ? '= ${MoneyFormatter.format(m)}'
+                                : centimesText(l, m);
+                        if (text == null) return const SizedBox.shrink();
+                        return Padding(
+                          padding: const EdgeInsets.only(top: DsSpacing.xs),
+                          child: Text(text,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .labelSmall
+                                  ?.copyWith(color: c.textMuted)),
+                        );
+                      },
+                    ),
                   if (cur.code != base) ...<Widget>[
                     const SizedBox(height: DsSpacing.xs),
                     ValueListenableBuilder<TextEditingValue>(
                       valueListenable: _amount,
                       builder: (BuildContext context, TextEditingValue v, _) {
-                        final double n = AmountInput.parse(v.text) ??
-                            0;
+                        final double n = _amountValue() ?? 0;
                         ref.watch(ratesProvider);
                         final Money? eq = _baseOf(
                             Money.fromDouble(n, cur.code), base);

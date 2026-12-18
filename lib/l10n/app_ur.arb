@@ -2568,5 +2568,10 @@
   "mfaVerify": "تصدیق کریں",
   "mfaWrongCode": "کوڈ غلط ہے یا اس کی مدت ختم ہو گئی۔ دوبارہ کوشش کریں۔",
   "mfaEnabled": "دو مرحلہ تصدیق آن ہے",
-  "mfaChallengeBody": "اپنی تصدیقی ایپ کھولیں اور SmartBudget کا 6 ہندسوں کا کوڈ درج کریں۔"
+  "mfaChallengeBody": "اپنی تصدیقی ایپ کھولیں اور SmartBudget کا 6 ہندسوں کا کوڈ درج کریں۔",
+  "centimesMillion": "{n} ملین سینٹیم",
+  "centimesThousand": "{n} ہزار سینٹیم",
+  "centimesUnit": "سینٹیم",
+  "centimesSettingTitle": "ملین اور سینٹیم دکھائیں",
+  "centimesSettingHint": "الجزائری دینار کے لیے: 10,000 DA = 1 ملین سینٹیم۔"
 }

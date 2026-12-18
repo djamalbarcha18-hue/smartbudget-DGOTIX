@@ -2568,5 +2568,10 @@
   "mfaVerify": "Verifieer",
   "mfaWrongCode": "Verkeerde of verstreke kode. Probeer weer.",
   "mfaEnabled": "Tweestap-verifikasie is aan",
-  "mfaChallengeBody": "Maak jou verifikasie-app oop en tik die 6-syferkode vir SmartBudget."
+  "mfaChallengeBody": "Maak jou verifikasie-app oop en tik die 6-syferkode vir SmartBudget.",
+  "centimesMillion": "{n} miljoen sentiem",
+  "centimesThousand": "{n} duisend sentiem",
+  "centimesUnit": "sentiem",
+  "centimesSettingTitle": "Wys miljoene en sentiem",
+  "centimesSettingHint": "Vir die Algerynse dinar: 10 000 DA = 1 miljoen sentiem."
 }

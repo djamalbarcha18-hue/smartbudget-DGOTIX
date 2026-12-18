@@ -2568,5 +2568,10 @@
   "mfaVerify": "Bestätigen",
   "mfaWrongCode": "Falscher oder abgelaufener Code. Versuche es erneut.",
   "mfaEnabled": "Die Bestätigung in zwei Schritten ist an",
-  "mfaChallengeBody": "Öffne deine Authenticator-App und gib den 6-stelligen Code für SmartBudget ein."
+  "mfaChallengeBody": "Öffne deine Authenticator-App und gib den 6-stelligen Code für SmartBudget ein.",
+  "centimesMillion": "{n} Mio. Centimes",
+  "centimesThousand": "{n} Tsd. Centimes",
+  "centimesUnit": "Centimes",
+  "centimesSettingTitle": "Millionen & Centimes anzeigen",
+  "centimesSettingHint": "Für den algerischen Dinar: 10.000 DA = 1 Million Centimes."
 }

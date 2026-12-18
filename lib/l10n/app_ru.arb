@@ -2568,5 +2568,10 @@
   "mfaVerify": "Подтвердить",
   "mfaWrongCode": "Неверный или просроченный код. Попробуйте ещё раз.",
   "mfaEnabled": "Двухэтапная проверка включена",
-  "mfaChallengeBody": "Откройте приложение-аутентификатор и введите 6-значный код SmartBudget."
+  "mfaChallengeBody": "Откройте приложение-аутентификатор и введите 6-значный код SmartBudget.",
+  "centimesMillion": "{n} млн сантимов",
+  "centimesThousand": "{n} тыс. сантимов",
+  "centimesUnit": "сантимы",
+  "centimesSettingTitle": "Показывать миллионы и сантимы",
+  "centimesSettingHint": "Для алжирского динара: 10 000 DA = 1 млн сантимов."
 }

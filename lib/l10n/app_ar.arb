@@ -2767,5 +2767,10 @@
   "mfaVerify": "تحقّق",
   "mfaWrongCode": "الرمز خاطئ أو انتهت صلاحيته. حاول مرة أخرى.",
   "mfaEnabled": "التحقق بخطوتين مفعّل",
-  "mfaChallengeBody": "افتح تطبيق المصادقة وأدخل الرمز المكوّن من 6 أرقام الخاص بـ SmartBudget."
+  "mfaChallengeBody": "افتح تطبيق المصادقة وأدخل الرمز المكوّن من 6 أرقام الخاص بـ SmartBudget.",
+  "centimesMillion": "{n} مليون",
+  "centimesThousand": "{n} ألف",
+  "centimesUnit": "سنتيم",
+  "centimesSettingTitle": "عرض المليون والسنتيم",
+  "centimesSettingHint": "للدينار الجزائري: 10,000 د.ج = مليون سنتيم."
 }

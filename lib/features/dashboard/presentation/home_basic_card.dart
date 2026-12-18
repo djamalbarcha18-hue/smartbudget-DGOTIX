@@ -5,6 +5,7 @@ import 'package:smartbudget/core/money/money_formatter.dart';
 import 'package:smartbudget/core/text/ltr.dart';
 import 'package:smartbudget/design_system/brand/brand_assets.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
+import 'package:smartbudget/design_system/components/centimes_hint.dart';
 import 'package:smartbudget/design_system/components/money_privacy.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
@@ -99,6 +100,8 @@ class HomeBasicCard extends StatelessWidget {
                         color: net.minorUnits < 0 ? c.expense : c.textPrimary,
                         fontWeight: FontWeight.w700)),
           ),
+          CentimesHint(net,
+              style: t.labelMedium?.copyWith(color: c.textMuted)),
           const SizedBox(height: DsSpacing.md),
           Row(
             children: <Widget>[
