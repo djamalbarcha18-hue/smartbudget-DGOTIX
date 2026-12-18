@@ -2573,5 +2573,15 @@
   "centimesThousand": "{n} duizend centiemen",
   "centimesUnit": "centiemen",
   "centimesSettingTitle": "Toon miljoenen & centiemen",
-  "centimesSettingHint": "Voor de Algerijnse dinar: 10.000 DA = 1 miljoen centiemen."
+  "centimesSettingHint": "Voor de Algerijnse dinar: 10.000 DA = 1 miljoen centiemen.",
+  "incomeRouteTitle": "Waar gaat het heen?",
+  "incomeRouteKeep": "Blijft in het saldo",
+  "incomeRouteAll": "Alles naar een doel",
+  "incomeRoutePart": "Deel naar een doel",
+  "incomeRoutePreview": "{toGoal} naar het doel · {rest} blijft in het saldo",
+  "incomeRouteNewGoal": "Doel maken",
+  "incomeRouteDone": "{amount} opzijgezet voor ‘{goal}’",
+  "incomeRouteSavingDesc": "Opzijgezet voor: {goal}",
+  "dashExtraIncome": "Extra inkomen: +{amount}",
+  "dashDaysToSalary": "{n, plural, =1{1 dag tot salaris} other{{n} dagen tot salaris}}"
 }

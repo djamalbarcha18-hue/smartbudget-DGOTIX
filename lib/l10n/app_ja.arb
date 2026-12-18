@@ -2573,5 +2573,15 @@
   "centimesThousand": "{n}千サンチーム",
   "centimesUnit": "サンチーム",
   "centimesSettingTitle": "百万・サンチーム表示",
-  "centimesSettingHint": "アルジェリア・ディナール：10,000 DA = 100万サンチーム。"
+  "centimesSettingHint": "アルジェリア・ディナール：10,000 DA = 100万サンチーム。",
+  "incomeRouteTitle": "このお金の行き先は？",
+  "incomeRouteKeep": "残高に残す",
+  "incomeRouteAll": "全額を目標へ",
+  "incomeRoutePart": "一部を目標へ",
+  "incomeRoutePreview": "目標へ {toGoal} · 残高に {rest}",
+  "incomeRouteNewGoal": "目標を作成",
+  "incomeRouteDone": "「{goal}」に {amount} を取り分けました",
+  "incomeRouteSavingDesc": "取り分け：{goal}",
+  "dashExtraIncome": "臨時収入：+{amount}",
+  "dashDaysToSalary": "{n, plural, =1{給料日まであと1日} other{給料日まであと{n}日}}"
 }

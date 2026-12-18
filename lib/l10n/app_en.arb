@@ -2998,5 +2998,20 @@
   "@centimesThousand": {"placeholders": {"n": {"type": "String"}}},
   "centimesUnit": "centimes",
   "centimesSettingTitle": "Show millions & centimes",
-  "centimesSettingHint": "For the Algerian dinar: 10,000 DA = 1 million centimes."
+  "centimesSettingHint": "For the Algerian dinar: 10,000 DA = 1 million centimes.",
+  "incomeRouteTitle": "Where does it go?",
+  "incomeRouteKeep": "Stays in the balance",
+  "incomeRouteAll": "All to a goal",
+  "incomeRoutePart": "Part to a goal",
+  "incomeRoutePreview": "{toGoal} to the goal · {rest} stays in the balance",
+  "@incomeRoutePreview": {"placeholders": {"toGoal": {"type": "String"}, "rest": {"type": "String"}}},
+  "incomeRouteNewGoal": "Create a goal",
+  "incomeRouteDone": "{amount} put aside for “{goal}”",
+  "@incomeRouteDone": {"placeholders": {"amount": {"type": "String"}, "goal": {"type": "String"}}},
+  "incomeRouteSavingDesc": "Put aside for: {goal}",
+  "@incomeRouteSavingDesc": {"placeholders": {"goal": {"type": "String"}}},
+  "dashExtraIncome": "Extra income: +{amount}",
+  "@dashExtraIncome": {"placeholders": {"amount": {"type": "String"}}},
+  "dashDaysToSalary": "{n, plural, =1{1 day to payday} other{{n} days to payday}}",
+  "@dashDaysToSalary": {"placeholders": {"n": {"type": "int"}}}
 }

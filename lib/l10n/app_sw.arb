@@ -2573,5 +2573,15 @@
   "centimesThousand": "santimu elfu {n}",
   "centimesUnit": "santimu",
   "centimesSettingTitle": "Onyesha milioni na santimu",
-  "centimesSettingHint": "Kwa dinari ya Algeria: DA 10,000 = santimu milioni 1."
+  "centimesSettingHint": "Kwa dinari ya Algeria: DA 10,000 = santimu milioni 1.",
+  "incomeRouteTitle": "Pesa hizi ziende wapi?",
+  "incomeRouteKeep": "Zibaki kwenye salio",
+  "incomeRouteAll": "Zote kwa lengo",
+  "incomeRoutePart": "Sehemu kwa lengo",
+  "incomeRoutePreview": "{toGoal} kwa lengo · {rest} zinabaki kwenye salio",
+  "incomeRouteNewGoal": "Unda lengo",
+  "incomeRouteDone": "{amount} zimewekwa kando kwa “{goal}”",
+  "incomeRouteSavingDesc": "Zimewekwa kando kwa: {goal}",
+  "dashExtraIncome": "Mapato ya ziada: +{amount}",
+  "dashDaysToSalary": "{n, plural, =1{Siku 1 hadi mshahara} other{Siku {n} hadi mshahara}}"
 }

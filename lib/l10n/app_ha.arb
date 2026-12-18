@@ -2573,5 +2573,15 @@
   "centimesThousand": "santim dubu {n}",
   "centimesUnit": "santim",
   "centimesSettingTitle": "Nuna miliyan da santim",
-  "centimesSettingHint": "Don dinar Aljeriya: DA 10,000 = santim miliyan 1."
+  "centimesSettingHint": "Don dinar Aljeriya: DA 10,000 = santim miliyan 1.",
+  "incomeRouteTitle": "Ina kuɗin zai tafi?",
+  "incomeRouteKeep": "Ya zauna a ma'auni",
+  "incomeRouteAll": "Duka zuwa manufa",
+  "incomeRoutePart": "Wani sashe zuwa manufa",
+  "incomeRoutePreview": "{toGoal} zuwa manufa · {rest} ya zauna a ma'auni",
+  "incomeRouteNewGoal": "Ƙirƙiri manufa",
+  "incomeRouteDone": "An ajiye {amount} don “{goal}”",
+  "incomeRouteSavingDesc": "An ajiye don: {goal}",
+  "dashExtraIncome": "Ƙarin kuɗin shiga: +{amount}",
+  "dashDaysToSalary": "{n, plural, =1{Rana 1 zuwa albashi} other{Kwanaki {n} zuwa albashi}}"
 }

@@ -2573,5 +2573,15 @@
   "centimesThousand": "{n} duisend sentiem",
   "centimesUnit": "sentiem",
   "centimesSettingTitle": "Wys miljoene en sentiem",
-  "centimesSettingHint": "Vir die Algerynse dinar: 10 000 DA = 1 miljoen sentiem."
+  "centimesSettingHint": "Vir die Algerynse dinar: 10 000 DA = 1 miljoen sentiem.",
+  "incomeRouteTitle": "Waarheen gaan dit?",
+  "incomeRouteKeep": "Bly in die saldo",
+  "incomeRouteAll": "Alles na 'n doel",
+  "incomeRoutePart": "Deel na 'n doel",
+  "incomeRoutePreview": "{toGoal} na die doel · {rest} bly in die saldo",
+  "incomeRouteNewGoal": "Skep 'n doel",
+  "incomeRouteDone": "{amount} opsy gesit vir “{goal}”",
+  "incomeRouteSavingDesc": "Opsy gesit vir: {goal}",
+  "dashExtraIncome": "Ekstra inkomste: +{amount}",
+  "dashDaysToSalary": "{n, plural, =1{1 dag tot betaaldag} other{{n} dae tot betaaldag}}"
 }

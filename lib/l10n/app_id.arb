@@ -2573,5 +2573,15 @@
   "centimesThousand": "{n} ribu sentim",
   "centimesUnit": "sentim",
   "centimesSettingTitle": "Tampilkan juta & sentim",
-  "centimesSettingHint": "Untuk dinar Aljazair: 10.000 DA = 1 juta sentim."
+  "centimesSettingHint": "Untuk dinar Aljazair: 10.000 DA = 1 juta sentim.",
+  "incomeRouteTitle": "Ke mana uangnya?",
+  "incomeRouteKeep": "Tetap di saldo",
+  "incomeRouteAll": "Semua ke tujuan",
+  "incomeRoutePart": "Sebagian ke tujuan",
+  "incomeRoutePreview": "{toGoal} ke tujuan · {rest} tetap di saldo",
+  "incomeRouteNewGoal": "Buat tujuan",
+  "incomeRouteDone": "{amount} disisihkan untuk “{goal}”",
+  "incomeRouteSavingDesc": "Disisihkan untuk: {goal}",
+  "dashExtraIncome": "Pemasukan tambahan: +{amount}",
+  "dashDaysToSalary": "{n, plural, =1{1 hari lagi gajian} other{{n} hari lagi gajian}}"
 }

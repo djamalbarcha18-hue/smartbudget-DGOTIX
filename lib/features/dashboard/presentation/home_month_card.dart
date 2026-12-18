@@ -29,6 +29,7 @@ import 'package:smartbudget/features/notifications/application/notifications_con
 import 'package:smartbudget/features/notifications/domain/notification_feed.dart';
 import 'package:smartbudget/features/budget/domain/safe_to_spend.dart';
 import 'package:smartbudget/features/goals/application/goals_controller.dart';
+import 'package:smartbudget/features/income/domain/income_route.dart';
 import 'package:smartbudget/features/goals/domain/goal.dart';
 import 'package:smartbudget/features/transactions/domain/categories.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
@@ -308,6 +309,26 @@ class HomeMonthCard extends ConsumerWidget {
     // the change on the figures card.
     final List<Transaction> all =
         ref.watch(transactionsProvider).valueOrNull ?? const <Transaction>[];
+    // Under the big figure: the month's extra income and, with a recurring
+    // salary, the days until it comes (never guessed).
+    final int extraMinor = monthly
+        ? IncomeRouting.extraIncome(all, year, month, currency)
+        : 0;
+    final int? toSalary = current
+        ? IncomeRouting.daysToSalary(
+            ref.watch(recurringRulesProvider).valueOrNull ??
+                const <RecurringRule>[],
+            now)
+        : null;
+    final String? incomeLine = extraMinor > 0 || toSalary != null
+        ? <String>[
+            if (extraMinor > 0)
+              l.dashExtraIncome(masked
+                  ? MoneyPrivacy.mask
+                  : MoneyFormatter.format(Money(extraMinor, currency))),
+            if (toSalary != null) l.dashDaysToSalary(toSalary),
+          ].join(' · ')
+        : null;
     final FinanceSummary? before = monthly
         ? FinanceCalculator.summarize(
             FinanceCalculator.forMonth(all, month == 1 ? year - 1 : year,
@@ -498,6 +519,11 @@ class HomeMonthCard extends ConsumerWidget {
               ),
               CentimesHint(head,
                   style: t.labelMedium?.copyWith(color: soft)),
+              if (incomeLine != null)
+                Text(incomeLine,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: t.labelMedium?.copyWith(color: soft)),
               if (safeLine != null) ...<Widget>[
                 const SizedBox(height: 2),
                 Text(safeLine,

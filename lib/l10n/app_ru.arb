@@ -2573,5 +2573,15 @@
   "centimesThousand": "{n} тыс. сантимов",
   "centimesUnit": "сантимы",
   "centimesSettingTitle": "Показывать миллионы и сантимы",
-  "centimesSettingHint": "Для алжирского динара: 10 000 DA = 1 млн сантимов."
+  "centimesSettingHint": "Для алжирского динара: 10 000 DA = 1 млн сантимов.",
+  "incomeRouteTitle": "Куда пойдут деньги?",
+  "incomeRouteKeep": "Остаются в балансе",
+  "incomeRouteAll": "Всё на цель",
+  "incomeRoutePart": "Часть на цель",
+  "incomeRoutePreview": "{toGoal} на цель · {rest} остаются в балансе",
+  "incomeRouteNewGoal": "Создать цель",
+  "incomeRouteDone": "{amount} отложено на «{goal}»",
+  "incomeRouteSavingDesc": "Отложено на: {goal}",
+  "dashExtraIncome": "Доп. доход: +{amount}",
+  "dashDaysToSalary": "{n, plural, one{{n} день до зарплаты} few{{n} дня до зарплаты} many{{n} дней до зарплаты} other{{n} дня до зарплаты}}"
 }

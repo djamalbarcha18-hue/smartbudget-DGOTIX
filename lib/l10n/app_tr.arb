@@ -2573,5 +2573,15 @@
   "centimesThousand": "{n} bin santim",
   "centimesUnit": "santim",
   "centimesSettingTitle": "Milyon ve santim göster",
-  "centimesSettingHint": "Cezayir dinarı için: 10.000 DA = 1 milyon santim."
+  "centimesSettingHint": "Cezayir dinarı için: 10.000 DA = 1 milyon santim.",
+  "incomeRouteTitle": "Bu tutar nereye gitsin?",
+  "incomeRouteKeep": "Bakiyede kalsın",
+  "incomeRouteAll": "Tamamı hedefe",
+  "incomeRoutePart": "Bir kısmı hedefe",
+  "incomeRoutePreview": "{toGoal} hedefe · {rest} bakiyede kalır",
+  "incomeRouteNewGoal": "Hedef oluştur",
+  "incomeRouteDone": "“{goal}” için {amount} ayrıldı",
+  "incomeRouteSavingDesc": "Ayrıldı: {goal}",
+  "dashExtraIncome": "Ek gelir: +{amount}",
+  "dashDaysToSalary": "{n, plural, =1{Maaşa 1 gün} other{Maaşa {n} gün}}"
 }

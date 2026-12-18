@@ -2573,5 +2573,15 @@
   "centimesThousand": "{n} هزار سانتیم",
   "centimesUnit": "سانتیم",
   "centimesSettingTitle": "نمایش میلیون و سانتیم",
-  "centimesSettingHint": "برای دینار الجزایر: ۱۰٬۰۰۰ دینار = ۱ میلیون سانتیم."
+  "centimesSettingHint": "برای دینار الجزایر: ۱۰٬۰۰۰ دینار = ۱ میلیون سانتیم.",
+  "incomeRouteTitle": "این مبلغ کجا برود؟",
+  "incomeRouteKeep": "در موجودی می‌ماند",
+  "incomeRouteAll": "همه به یک هدف",
+  "incomeRoutePart": "بخشی به یک هدف",
+  "incomeRoutePreview": "{toGoal} به هدف · {rest} در موجودی می‌ماند",
+  "incomeRouteNewGoal": "ساخت هدف",
+  "incomeRouteDone": "{amount} برای «{goal}» کنار گذاشته شد",
+  "incomeRouteSavingDesc": "کنار گذاشته برای: {goal}",
+  "dashExtraIncome": "درآمد اضافه: +{amount}",
+  "dashDaysToSalary": "{n, plural, =1{۱ روز تا حقوق} other{{n} روز تا حقوق}}"
 }
