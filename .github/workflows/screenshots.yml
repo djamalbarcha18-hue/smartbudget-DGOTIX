@@ -5,7 +5,7 @@ name: Screenshots
 # deploys anything. The PNGs are uploaded as the "screenshots" artifact.
 on:
   push:
-    branches: ["feat/subscriptions-**", "feature/digital-store", "feature/store-stickers", "menu-by-frequency", "dashboard-balanced", "smart-focus-events", "performance-tab", "month-story", "category-grid-picker", "more-category-icons", "smart-category-icon", "home-premium-card", "home-calmer-colours", "safe-to-spend-today", "home-card-styles", "home-card-figures", "settings-areas", "settings-search", "settings-tidy", "fix/blush-charts-pro-badge", "fix/notification-center-look", "feature/royal-aurora-theme", "feature/blush-hearts-pattern", "feature/home-card-calm"]
+    branches: ["feat/subscriptions-**", "feature/digital-store", "feature/store-stickers", "menu-by-frequency", "dashboard-balanced", "smart-focus-events", "performance-tab", "month-story", "category-grid-picker", "more-category-icons", "smart-category-icon", "home-premium-card", "home-calmer-colours", "safe-to-spend-today", "home-card-styles", "home-card-figures", "settings-areas", "settings-search", "settings-tidy", "fix/blush-charts-pro-badge", "fix/notification-center-look", "feature/royal-aurora-theme", "feature/blush-hearts-pattern", "feature/home-card-calm", "feature/home-card-calm-all"]
     paths:
       - "lib/**"
       - "test_screens/**"
