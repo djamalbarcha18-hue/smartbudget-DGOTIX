@@ -30,6 +30,7 @@ import 'package:smartbudget/features/billing/application/feature_gate_provider.d
 import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
 import 'package:smartbudget/features/dashboard/presentation/home_basic_card.dart';
 import 'package:smartbudget/features/dashboard/presentation/home_month_card.dart';
+import 'package:smartbudget/features/dashboard/presentation/home_weeks_card.dart';
 import 'package:smartbudget/features/dashboard/presentation/performance_tab.dart';
 import 'package:smartbudget/features/month_story/presentation/month_story_page.dart';
 import 'package:smartbudget/features/onboarding/presentation/welcome_card.dart';
@@ -143,7 +144,11 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
         //    the same alerts as the bell; nothing at all when there is
         //    none.
         const _SmartFocus(),
-        // ③ Health, goals and what is due soon, in quiet rows.
+        // ③ The month as four weeks of spending (a tap on one shows where
+        //    it went). They add up to the month's expenses on the card.
+        const HomeWeeksCard(),
+        // ④ Goals and what is due soon, in quiet rows (the health score is
+        //    on the Performance tab).
         const HomeStatusList(),
         const SizedBox(height: gap),
         // SmartTrip (hidden until it launches): the trip closest in time.

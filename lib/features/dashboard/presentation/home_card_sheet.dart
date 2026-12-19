@@ -77,12 +77,10 @@ class _HomeCardSheetState extends ConsumerState<HomeCardSheet> {
           HomeCardColor.burgundy => l.homeColorBurgundy,
         };
     String rowName(HomeRow r) => switch (r) {
-          HomeRow.health => l.sectionFinancialHealth,
           HomeRow.goals => l.sectionGoals,
           HomeRow.due => l.upcomingTitle,
         };
     IconData rowIcon(HomeRow r) => switch (r) {
-          HomeRow.health => Icons.monitor_heart_outlined,
           HomeRow.goals => Icons.flag_outlined,
           HomeRow.due => Icons.event_repeat_outlined,
         };

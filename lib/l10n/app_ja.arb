@@ -2606,5 +2606,12 @@
   "wipeFailed": "すべてを消去できませんでした。もう一度お試しください。",
   "signOutAskTitle": "ログアウトしますか？",
   "signOutAskBody": "DGOがさみしがります！",
-  "signOutStay": "とどまる"
+  "signOutStay": "とどまる",
+  "homeWeeksTitle": "{month}の週",
+  "homeWeekLabel": "第{n}週",
+  "homeWeekNow": "今週",
+  "homeWeeksHeaviest": "最も支出が多かったのは第{n}週：{amount}、主に{category}",
+  "homeWeekEntries": "{count}件",
+  "homeWeekSeeEntries": "取引を見る",
+  "homeWeekRange": "{from}〜{to}の取引"
 }

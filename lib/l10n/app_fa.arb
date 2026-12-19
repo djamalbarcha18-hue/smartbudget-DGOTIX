@@ -2606,5 +2606,12 @@
   "wipeFailed": "پاک کردن کامل ممکن نشد. دوباره تلاش کنید.",
   "signOutAskTitle": "از حساب خارج می‌شوید؟",
   "signOutAskBody": "DGO دلش برایت تنگ می‌شود!",
-  "signOutStay": "بمان"
+  "signOutStay": "بمان",
+  "homeWeeksTitle": "هفته‌های {month}",
+  "homeWeekLabel": "ه{n}",
+  "homeWeekNow": "اکنون",
+  "homeWeeksHeaviest": "هفتهٔ {n} پرخرج‌ترین بود: {amount}، بیشتر {category}",
+  "homeWeekEntries": "{count} تراکنش",
+  "homeWeekSeeEntries": "دیدن تراکنش‌ها",
+  "homeWeekRange": "تراکنش‌ها از {from} تا {to}"
 }

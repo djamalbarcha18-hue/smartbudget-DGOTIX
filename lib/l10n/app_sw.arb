@@ -2606,5 +2606,12 @@
   "wipeFailed": "Haikuweza kufuta kila kitu. Jaribu tena.",
   "signOutAskTitle": "Toka?",
   "signOutAskBody": "DGO atakukumbuka!",
-  "signOutStay": "Baki"
+  "signOutStay": "Baki",
+  "homeWeeksTitle": "Wiki za {month}",
+  "homeWeekLabel": "W{n}",
+  "homeWeekNow": "Sasa",
+  "homeWeeksHeaviest": "Wiki ya {n} ilikuwa ghali zaidi: {amount}, hasa {category}",
+  "homeWeekEntries": "Miamala {count}",
+  "homeWeekSeeEntries": "Tazama miamala",
+  "homeWeekRange": "Miamala kuanzia {from} hadi {to}"
 }

@@ -18,10 +18,14 @@ import 'package:smartbudget/features/smart_guide/presentation/smart_guide_target
 /// Shared screen for Transactions / Income / Expenses: a title, the add
 /// action(s) and the searchable list below.
 class FinanceScreen extends StatelessWidget {
-  const FinanceScreen({super.key, required this.title, this.type});
+  const FinanceScreen(
+      {super.key, required this.title, this.type, this.range});
 
   final String title;
   final TransactionType? type;
+
+  /// Only these days (both included); null for all.
+  final DateTimeRange? range;
 
   @override
   Widget build(BuildContext context) {
@@ -149,7 +153,7 @@ class FinanceScreen extends StatelessWidget {
               ],
             ),
           const SizedBox(height: DsSpacing.lg),
-          Expanded(child: TransactionsListView(type: type)),
+          Expanded(child: TransactionsListView(type: type, range: range)),
         ],
       ),
     );

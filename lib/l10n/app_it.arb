@@ -2606,5 +2606,12 @@
   "wipeFailed": "Impossibile cancellare tutto. Riprova.",
   "signOutAskTitle": "Uscire?",
   "signOutAskBody": "DGO sentirà la tua mancanza!",
-  "signOutStay": "Resta"
+  "signOutStay": "Resta",
+  "homeWeeksTitle": "Settimane di {month}",
+  "homeWeekLabel": "S{n}",
+  "homeWeekNow": "Ora",
+  "homeWeeksHeaviest": "La settimana {n} è stata la più costosa: {amount}, soprattutto {category}",
+  "homeWeekEntries": "{count} movimenti",
+  "homeWeekSeeEntries": "Vedi movimenti",
+  "homeWeekRange": "Movimenti dal {from} al {to}"
 }

@@ -21,6 +21,7 @@ import 'package:smartbudget/features/daret/presentation/daret_page.dart';
 import 'package:smartbudget/features/debts/presentation/debts_page.dart';
 import 'package:smartbudget/features/exchange_rates/presentation/exchange_rates_page.dart';
 import 'package:smartbudget/features/expenses/presentation/expenses_page.dart';
+import 'package:smartbudget/features/transactions/presentation/transactions_list.dart' show daysFromQuery;
 import 'package:smartbudget/features/financial_health/presentation/financial_health_page.dart';
 import 'package:smartbudget/features/guide/presentation/guide_page.dart';
 import 'package:smartbudget/features/goals/presentation/goals_page.dart';
@@ -151,7 +152,9 @@ GoRouter buildRouter(Ref ref) {
           GoRoute(
             path: '/expenses',
             pageBuilder: (BuildContext context, GoRouterState state) =>
-                const DsPage<void>(child: ExpensesPage()),
+                DsPage<void>(
+                    child: ExpensesPage(
+                        range: daysFromQuery(state.uri.queryParameters))),
           ),
           GoRoute(
             path: '/recurring',

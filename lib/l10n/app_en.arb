@@ -3039,5 +3039,17 @@
   "wipeFailed": "Couldn't erase everything. Try again.",
   "signOutAskTitle": "Sign out?",
   "signOutAskBody": "DGO will miss you!",
-  "signOutStay": "Stay"
+  "signOutStay": "Stay",
+  "homeWeeksTitle": "Weeks of {month}",
+  "@homeWeeksTitle": {"placeholders": {"month": {"type": "String"}}},
+  "homeWeekLabel": "W{n}",
+  "@homeWeekLabel": {"placeholders": {"n": {"type": "int"}}},
+  "homeWeekNow": "Now",
+  "homeWeeksHeaviest": "Week {n} was the heaviest: {amount}, mostly {category}",
+  "@homeWeeksHeaviest": {"placeholders": {"n": {"type": "int"}, "amount": {"type": "String"}, "category": {"type": "String"}}},
+  "homeWeekEntries": "{count} entries",
+  "@homeWeekEntries": {"placeholders": {"count": {"type": "int"}}},
+  "homeWeekSeeEntries": "See entries",
+  "homeWeekRange": "Entries from {from} to {to}",
+  "@homeWeekRange": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}}
 }

@@ -2606,5 +2606,12 @@
   "wipeFailed": "Impossible de tout effacer. Réessayez.",
   "signOutAskTitle": "Se déconnecter ?",
   "signOutAskBody": "DGO va s’ennuyer de vous !",
-  "signOutStay": "Rester"
+  "signOutStay": "Rester",
+  "homeWeeksTitle": "Semaines de {month}",
+  "homeWeekLabel": "S{n}",
+  "homeWeekNow": "Maintenant",
+  "homeWeeksHeaviest": "La semaine {n} a été la plus chargée : {amount}, surtout {category}",
+  "homeWeekEntries": "{count} opérations",
+  "homeWeekSeeEntries": "Voir les opérations",
+  "homeWeekRange": "Opérations du {from} au {to}"
 }

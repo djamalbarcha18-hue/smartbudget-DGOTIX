@@ -31,7 +31,9 @@ enum HomeCardColor {
 }
 
 /// The quiet rows under the home card.
-enum HomeRow { health, goals, due }
+/// The rows under the home card. (The financial health score moved to the
+/// Performance tab; a stored "health" is ignored.)
+enum HomeRow { goals, due }
 
 /// The big figure on the home card.
 enum HomeHead { safeToday, balance, net, budgetLeft }

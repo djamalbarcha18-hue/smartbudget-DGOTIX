@@ -2606,5 +2606,12 @@
   "wipeFailed": "Kon nie alles uitvee nie. Probeer weer.",
   "signOutAskTitle": "Teken uit?",
   "signOutAskBody": "DGO gaan jou mis!",
-  "signOutStay": "Bly"
+  "signOutStay": "Bly",
+  "homeWeeksTitle": "Weke van {month}",
+  "homeWeekLabel": "W{n}",
+  "homeWeekNow": "Nou",
+  "homeWeeksHeaviest": "Week {n} was die duurste: {amount}, meestal {category}",
+  "homeWeekEntries": "{count} inskrywings",
+  "homeWeekSeeEntries": "Sien inskrywings",
+  "homeWeekRange": "Inskrywings van {from} tot {to}"
 }

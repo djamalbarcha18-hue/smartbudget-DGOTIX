@@ -25,7 +25,9 @@ import 'package:smartbudget/design_system/tokens/ds_typography.dart';
 import 'package:smartbudget/features/billing/application/feature_gate_provider.dart';
 import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
 import 'package:smartbudget/features/billing/presentation/upgrade_prompt.dart';
+import 'package:smartbudget/features/dashboard/presentation/dashboard_cards.dart';
 import 'package:smartbudget/features/dashboard/presentation/dashboard_page.dart';
+import 'package:smartbudget/features/financial_health/application/health_controller.dart';
 import 'package:smartbudget/features/dashboard/presentation/income_expense_card.dart';
 import 'package:smartbudget/features/dashboard/presentation/perf_notes.dart';
 import 'package:smartbudget/features/month_story/presentation/month_story_page.dart';
@@ -421,6 +423,9 @@ class PerformanceTab extends ConsumerWidget {
         const SizedBox(height: DsSpacing.md),
         _MetricCards(data: data),
         const SizedBox(height: gap),
+        // The financial health score, one quiet row (moved from home).
+        const HealthRowCard(),
+        if (ref.watch(healthHasDataProvider)) const SizedBox(height: gap),
         _ChartCard(
           title: _metricLabel(l, ref.watch(perfMetricProvider)),
           icon: Icons.show_chart_rounded,
