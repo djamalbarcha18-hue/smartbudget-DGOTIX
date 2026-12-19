@@ -596,8 +596,12 @@ class HomeMonthCard extends ConsumerWidget {
 /// The premium card's status: a soft pill in the colour of what it says.
 class _StatusPill extends StatelessWidget {
   const _StatusPill(
-      {required this.text, required this.color, required this.style});
+      {required this.text,
+      required this.color,
+      required this.style,
+      this.maxLines = 2});
   final String text;
+  final int maxLines;
   final Color color;
   final TextStyle? style;
 
@@ -620,7 +624,7 @@ class _StatusPill extends StatelessWidget {
           const SizedBox(width: 6),
           Flexible(
             child: Text(text,
-                maxLines: 2,
+                maxLines: maxLines,
                 style: style?.copyWith(
                     color: color, fontWeight: FontWeight.w600)),
           ),
@@ -906,7 +910,8 @@ class _RingCard extends StatelessWidget {
                         _StatusPill(
                             text: message!,
                             color: messageColor,
-                            style: t.bodySmall),
+                            style: t.bodySmall,
+                            maxLines: 4),
                         const SizedBox(height: DsSpacing.md),
                       ],
                       // What the rings show, quietly.
