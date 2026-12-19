@@ -2805,5 +2805,12 @@
   "wipeFailed": "تعذّر مسح كل شيء. حاول مرة أخرى.",
   "signOutAskTitle": "هل أنت متأكد من تسجيل الخروج؟",
   "signOutAskBody": "سيفتقدك جو!",
-  "signOutStay": "ابقَ"
+  "signOutStay": "ابقَ",
+  "homeWeeksTitle": "أسابيع {month}",
+  "homeWeekLabel": "أ{n}",
+  "homeWeekNow": "الآن",
+  "homeWeeksHeaviest": "الأسبوع {n} كان الأثقل: {amount}، أغلبه {category}",
+  "homeWeekEntries": "{count} عملية",
+  "homeWeekSeeEntries": "عرض العمليات",
+  "homeWeekRange": "العمليات من {from} إلى {to}"
 }

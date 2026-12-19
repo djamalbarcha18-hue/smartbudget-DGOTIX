@@ -2606,5 +2606,12 @@
   "wipeFailed": "모두 지우지 못했습니다. 다시 시도하세요.",
   "signOutAskTitle": "로그아웃할까요?",
   "signOutAskBody": "DGO가 보고 싶어할 거예요!",
-  "signOutStay": "머무르기"
+  "signOutStay": "머무르기",
+  "homeWeeksTitle": "{month}의 주",
+  "homeWeekLabel": "{n}주",
+  "homeWeekNow": "이번 주",
+  "homeWeeksHeaviest": "가장 많이 쓴 주는 {n}주차: {amount}, 주로 {category}",
+  "homeWeekEntries": "{count}건",
+  "homeWeekSeeEntries": "거래 보기",
+  "homeWeekRange": "{from}~{to} 거래"
 }

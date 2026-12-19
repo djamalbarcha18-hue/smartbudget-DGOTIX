@@ -2606,5 +2606,12 @@
   "wipeFailed": "Ba a iya goge komai ba. Sake gwadawa.",
   "signOutAskTitle": "Fita?",
   "signOutAskBody": "DGO zai yi kewarka!",
-  "signOutStay": "Zauna"
+  "signOutStay": "Zauna",
+  "homeWeeksTitle": "Makonnin {month}",
+  "homeWeekLabel": "M{n}",
+  "homeWeekNow": "Yanzu",
+  "homeWeeksHeaviest": "Mako na {n} ya fi kashe kuɗi: {amount}, galibi {category}",
+  "homeWeekEntries": "Ma'amaloli {count}",
+  "homeWeekSeeEntries": "Duba ma'amaloli",
+  "homeWeekRange": "Ma'amaloli daga {from} zuwa {to}"
 }

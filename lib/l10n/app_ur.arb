@@ -2606,5 +2606,12 @@
   "wipeFailed": "سب کچھ نہیں مٹایا جا سکا۔ دوبارہ کوشش کریں۔",
   "signOutAskTitle": "سائن آؤٹ کریں؟",
   "signOutAskBody": "DGO آپ کو یاد کرے گا!",
-  "signOutStay": "رکیں"
+  "signOutStay": "رکیں",
+  "homeWeeksTitle": "{month} کے ہفتے",
+  "homeWeekLabel": "ہ{n}",
+  "homeWeekNow": "اب",
+  "homeWeeksHeaviest": "ہفتہ {n} سب سے مہنگا رہا: {amount}، زیادہ تر {category}",
+  "homeWeekEntries": "{count} اندراجات",
+  "homeWeekSeeEntries": "اندراجات دیکھیں",
+  "homeWeekRange": "{from} سے {to} تک اندراجات"
 }

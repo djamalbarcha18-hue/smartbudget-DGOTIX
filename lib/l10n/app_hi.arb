@@ -2606,5 +2606,12 @@
   "wipeFailed": "सब कुछ नहीं मिटाया जा सका। फिर कोशिश करें।",
   "signOutAskTitle": "साइन आउट करें?",
   "signOutAskBody": "DGO आपको याद करेगा!",
-  "signOutStay": "रुकें"
+  "signOutStay": "रुकें",
+  "homeWeeksTitle": "{month} के सप्ताह",
+  "homeWeekLabel": "स{n}",
+  "homeWeekNow": "अभी",
+  "homeWeeksHeaviest": "सप्ताह {n} सबसे भारी रहा: {amount}, ज़्यादातर {category}",
+  "homeWeekEntries": "{count} लेन-देन",
+  "homeWeekSeeEntries": "लेन-देन देखें",
+  "homeWeekRange": "{from} से {to} तक के लेन-देन"
 }

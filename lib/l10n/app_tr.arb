@@ -2606,5 +2606,12 @@
   "wipeFailed": "Her şey silinemedi. Tekrar dene.",
   "signOutAskTitle": "Çıkış yapılsın mı?",
   "signOutAskBody": "DGO seni özleyecek!",
-  "signOutStay": "Kal"
+  "signOutStay": "Kal",
+  "homeWeeksTitle": "{month} haftaları",
+  "homeWeekLabel": "H{n}",
+  "homeWeekNow": "Şimdi",
+  "homeWeeksHeaviest": "En ağır hafta {n}. hafta oldu: {amount}, çoğu {category}",
+  "homeWeekEntries": "{count} işlem",
+  "homeWeekSeeEntries": "İşlemleri gör",
+  "homeWeekRange": "{from} – {to} arası işlemler"
 }

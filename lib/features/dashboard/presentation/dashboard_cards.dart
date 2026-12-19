@@ -648,7 +648,7 @@ class GoalsPulseCard extends ConsumerWidget {
   }
 }
 
-/// Under the home card: health, goals and what is due soon, as quiet rows
+/// Under the home card: goals and what is due soon, as quiet rows
 /// that each open their page. A row with nothing to say is left out, and
 /// with no row at all nothing is shown.
 class HomeStatusList extends ConsumerWidget {
@@ -658,82 +658,15 @@ class HomeStatusList extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l = AppLocalizations.of(context);
     final DsColors c = context.dsColors;
-    final TextTheme t = Theme.of(context).textTheme;
     final AppLang lang = appLangOf(context);
-    final bool rtl = Directionality.of(context) == TextDirection.rtl;
 
     final HomeCardPrefs prefs = ref.watch(homeCardPrefsProvider);
     final Map<HomeRow, Widget> byKind = <HomeRow, Widget>{};
     final List<Widget> rows = <Widget>[];
-    // One row: the icon in a soft circle of its colour, the name with one
-    // line under it, the figure, and the way in.
     Widget row(IconData icon, String label, String? sub, String value,
-        Color tone, VoidCallback onTap, {Color? valueColor}) {
-      return InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-              horizontal: DsSpacing.lg, vertical: DsSpacing.md),
-          child: Row(
-            children: <Widget>[
-              Container(
-                width: 38,
-                height: 38,
-                decoration: BoxDecoration(
-                    color: tone.withValues(alpha: 0.12),
-                    shape: BoxShape.circle),
-                child: Icon(icon, size: 19, color: tone),
-              ),
-              const SizedBox(width: DsSpacing.md),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(label,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: t.bodyMedium?.copyWith(
-                            color: c.textPrimary,
-                            fontWeight: FontWeight.w600)),
-                    if (sub != null)
-                      Text(sub,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: t.bodySmall?.copyWith(color: c.textMuted)),
-                  ],
-                ),
-              ),
-              const SizedBox(width: DsSpacing.sm),
-              Text(ltr(value),
-                  style: DsTypography.mono(t.titleSmall ?? const TextStyle())
-                      .copyWith(
-                          color: valueColor ?? c.textPrimary,
-                          fontWeight: FontWeight.w700)),
-              const SizedBox(width: 2),
-              Icon(
-                  rtl
-                      ? Icons.chevron_left_rounded
-                      : Icons.chevron_right_rounded,
-                  size: 20,
-                  color: c.textFaint),
-            ],
-          ),
-        ),
-      );
-    }
-
-    if (ref.watch(healthHasDataProvider)) {
-      final HealthReport r = ref.watch(healthReportProvider);
-      final (String status, Color tone) = _healthMeta(r.status, l, c);
-      // The score keeps its colour only when it needs attention.
-      final bool weak = r.status == HealthStatus.fair ||
-          r.status == HealthStatus.needsWork;
-      byKind[HomeRow.health] = (row(
-          Icons.monitor_heart_outlined, l.sectionFinancialHealth,
-          status, '${r.score.round()}/100', tone,
-          () => HealthDetailsDialog.show(context),
-          valueColor: weak ? tone : null));
-    }
+            Color tone, VoidCallback onTap, {Color? valueColor}) =>
+        _statusRow(context, icon, label, sub, value, tone, onTap,
+            valueColor: valueColor);
 
     final List<Goal> goals =
         ref.watch(goalsProvider).valueOrNull ?? const <Goal>[];
@@ -800,6 +733,92 @@ class HomeStatusList extends ConsumerWidget {
           ],
         ],
       ),
+    );
+  }
+}
+
+
+/// One quiet row: the icon in a soft circle of its colour, the name with one
+/// line under it, the figure, and the way in.
+Widget _statusRow(BuildContext context, IconData icon, String label,
+    String? sub, String value, Color tone, VoidCallback onTap,
+    {Color? valueColor}) {
+  final DsColors c = context.dsColors;
+  final TextTheme t = Theme.of(context).textTheme;
+  final bool rtl = Directionality.of(context) == TextDirection.rtl;
+  return InkWell(
+    onTap: onTap,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(
+          horizontal: DsSpacing.lg, vertical: DsSpacing.md),
+      child: Row(
+        children: <Widget>[
+          Container(
+            width: 38,
+            height: 38,
+            decoration: BoxDecoration(
+                color: tone.withValues(alpha: 0.12), shape: BoxShape.circle),
+            child: Icon(icon, size: 19, color: tone),
+          ),
+          const SizedBox(width: DsSpacing.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: t.bodyMedium?.copyWith(
+                        color: c.textPrimary, fontWeight: FontWeight.w600)),
+                if (sub != null)
+                  Text(sub,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: t.bodySmall?.copyWith(color: c.textMuted)),
+              ],
+            ),
+          ),
+          const SizedBox(width: DsSpacing.sm),
+          Text(ltr(value),
+              style: DsTypography.mono(t.titleSmall ?? const TextStyle())
+                  .copyWith(
+                      color: valueColor ?? c.textPrimary,
+                      fontWeight: FontWeight.w700)),
+          const SizedBox(width: 2),
+          Icon(rtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
+              size: 20, color: c.textFaint),
+        ],
+      ),
+    ),
+  );
+}
+
+/// The financial health score as one quiet row (on the Performance tab);
+/// a tap opens its details. Nothing until there is enough to score.
+class HealthRowCard extends ConsumerWidget {
+  const HealthRowCard({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!ref.watch(healthHasDataProvider)) return const SizedBox.shrink();
+    final AppLocalizations l = AppLocalizations.of(context);
+    final DsColors c = context.dsColors;
+    final HealthReport r = ref.watch(healthReportProvider);
+    final (String status, Color tone) = _healthMeta(r.status, l, c);
+    // The score keeps its colour only when it needs attention.
+    final bool weak = r.status == HealthStatus.fair ||
+        r.status == HealthStatus.needsWork;
+    return GlassCard(
+      padding: EdgeInsets.zero,
+      child: _statusRow(
+          context,
+          Icons.monitor_heart_outlined,
+          l.sectionFinancialHealth,
+          status,
+          '${r.score.round()}/100',
+          tone,
+          () => HealthDetailsDialog.show(context),
+          valueColor: weak ? tone : null),
     );
   }
 }

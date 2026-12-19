@@ -2606,5 +2606,12 @@
   "wipeFailed": "Nije moguće obrisati sve. Pokušaj ponovo.",
   "signOutAskTitle": "Odjaviti se?",
   "signOutAskBody": "DGO će ti nedostajati!",
-  "signOutStay": "Ostani"
+  "signOutStay": "Ostani",
+  "homeWeeksTitle": "Sedmice u mjesecu {month}",
+  "homeWeekLabel": "S{n}",
+  "homeWeekNow": "Sada",
+  "homeWeeksHeaviest": "Sedmica {n} je bila najskuplja: {amount}, uglavnom {category}",
+  "homeWeekEntries": "Unosa: {count}",
+  "homeWeekSeeEntries": "Pogledaj unose",
+  "homeWeekRange": "Unosi od {from} do {to}"
 }

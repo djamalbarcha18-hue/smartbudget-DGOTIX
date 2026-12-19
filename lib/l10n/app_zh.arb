@@ -2606,5 +2606,12 @@
   "wipeFailed": "未能全部清除，请重试。",
   "signOutAskTitle": "要退出登录吗？",
   "signOutAskBody": "DGO 会想你的！",
-  "signOutStay": "留下"
+  "signOutStay": "留下",
+  "homeWeeksTitle": "{month}的各周",
+  "homeWeekLabel": "第{n}周",
+  "homeWeekNow": "本周",
+  "homeWeeksHeaviest": "第{n}周支出最多：{amount}，主要是{category}",
+  "homeWeekEntries": "{count} 笔",
+  "homeWeekSeeEntries": "查看记录",
+  "homeWeekRange": "{from} 至 {to} 的记录"
 }

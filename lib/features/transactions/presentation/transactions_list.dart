@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:smartbudget/core/l10n/date_text.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
@@ -30,9 +31,14 @@ import 'package:smartbudget/core/time/app_clock.dart';
 /// A searchable, filterable list of transactions. When [type] is null it shows
 /// income + expense with filter chips; otherwise it is locked to one kind.
 class TransactionsListView extends ConsumerStatefulWidget {
-  const TransactionsListView({super.key, this.type, this.bottomRoom = 0});
+  const TransactionsListView(
+      {super.key, this.type, this.bottomRoom = 0, this.range});
 
   final TransactionType? type;
+
+  /// Only the entries of these days (both included), shown as a chip that
+  /// clears it; null for all of them.
+  final DateTimeRange? range;
 
   /// Space under the last row (for a floating button over the list).
   final double bottomRoom;
@@ -74,8 +80,13 @@ class _TransactionsListViewState extends ConsumerState<TransactionsListView> {
     final List<Transaction> all = async.valueOrNull ?? const <Transaction>[];
     final TransactionType? effective = widget.type ?? _filter;
     final String q = _search.text.trim().toLowerCase();
+    final DateTimeRange? range = widget.range;
     final List<Transaction> items = all.where((Transaction t) {
       if (effective != null && t.type != effective) return false;
+      if (range != null) {
+        final DateTime d = DateTime(t.date.year, t.date.month, t.date.day);
+        if (d.isBefore(range.start) || d.isAfter(range.end)) return false;
+      }
       if (q.isEmpty) return true;
       return t.description.toLowerCase().contains(q) ||
           t.category.toLowerCase().contains(q);
@@ -85,6 +96,19 @@ class _TransactionsListViewState extends ConsumerState<TransactionsListView> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         _SearchBar(controller: _search, onChanged: (_) => setState(() {})),
+        if (range != null) ...<Widget>[
+          const SizedBox(height: DsSpacing.sm),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: InputChip(
+              label: Text(l.homeWeekRange(
+                  shortDayText(Localizations.localeOf(context), range.start),
+                  shortDayText(Localizations.localeOf(context), range.end))),
+              onDeleted: () => GoRouter.of(context).go(
+                  GoRouterState.of(context).uri.path),
+            ),
+          ),
+        ],
         if (widget.type == null) ...<Widget>[
           const SizedBox(height: DsSpacing.md),
           _FilterChips(
@@ -426,4 +450,15 @@ class TransactionTile extends ConsumerWidget {
       await ref.read(transactionActionsProvider).delete(txn.id);
     }
   }
+}
+
+/// The days asked for in a link (`?from=2026-12-08&to=2026-12-14`, both
+/// included), or null when the link has none or they don't read as days.
+DateTimeRange? daysFromQuery(Map<String, String> q) {
+  final DateTime? from = DateTime.tryParse(q['from'] ?? '');
+  final DateTime? to = DateTime.tryParse(q['to'] ?? '');
+  if (from == null || to == null || to.isBefore(from)) return null;
+  return DateTimeRange(
+      start: DateTime(from.year, from.month, from.day),
+      end: DateTime(to.year, to.month, to.day));
 }

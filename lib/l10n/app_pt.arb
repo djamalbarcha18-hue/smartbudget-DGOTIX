@@ -2606,5 +2606,12 @@
   "wipeFailed": "Não foi possível apagar tudo. Tente novamente.",
   "signOutAskTitle": "Terminar sessão?",
   "signOutAskBody": "O DGO vai ter saudades suas!",
-  "signOutStay": "Ficar"
+  "signOutStay": "Ficar",
+  "homeWeeksTitle": "Semanas de {month}",
+  "homeWeekLabel": "S{n}",
+  "homeWeekNow": "Agora",
+  "homeWeeksHeaviest": "A semana {n} foi a mais pesada: {amount}, sobretudo {category}",
+  "homeWeekEntries": "{count} lançamentos",
+  "homeWeekSeeEntries": "Ver lançamentos",
+  "homeWeekRange": "Lançamentos de {from} a {to}"
 }

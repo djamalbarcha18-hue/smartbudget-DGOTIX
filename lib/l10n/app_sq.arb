@@ -2606,5 +2606,12 @@
   "wipeFailed": "Nuk u fshi gjithçka. Provo përsëri.",
   "signOutAskTitle": "Të dalësh?",
   "signOutAskBody": "DGO do të të marrë malli!",
-  "signOutStay": "Qëndro"
+  "signOutStay": "Qëndro",
+  "homeWeeksTitle": "Javët e {month}",
+  "homeWeekLabel": "J{n}",
+  "homeWeekNow": "Tani",
+  "homeWeeksHeaviest": "Java {n} ishte më e shtrenjta: {amount}, kryesisht {category}",
+  "homeWeekEntries": "{count} veprime",
+  "homeWeekSeeEntries": "Shiko veprimet",
+  "homeWeekRange": "Veprimet nga {from} deri më {to}"
 }

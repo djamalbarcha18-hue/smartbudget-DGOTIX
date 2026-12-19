@@ -7,7 +7,7 @@ void main() {
     const HomeCardPrefs p = HomeCardPrefs(
       style: HomeCardStyle.tiles,
       color: HomeCardColor.gold,
-      rows: <HomeRow>[HomeRow.due, HomeRow.health, HomeRow.goals],
+      rows: <HomeRow>[HomeRow.due, HomeRow.goals],
       hiddenRows: <HomeRow>{HomeRow.goals},
     );
     expect(HomeCardPrefs.decode(p.encode()), p);
@@ -20,7 +20,13 @@ void main() {
     expect(p.style, HomeCardStyle.ring);
     expect(p.color, HomeCardColor.theme);
     // Every row once: the stored ones first, then the missing ones.
-    expect(p.rows, <HomeRow>[HomeRow.goals, HomeRow.health, HomeRow.due]);
+    expect(p.rows, <HomeRow>[HomeRow.goals, HomeRow.due]);
+  });
+
+  test('a stored health row (moved to Performance) is dropped', () {
+    final HomeCardPrefs p = HomeCardPrefs.decode('premium|theme|health,due|health');
+    expect(p.rows, <HomeRow>[HomeRow.due, HomeRow.goals]);
+    expect(p.hiddenRows, isEmpty);
   });
 
   test('big figure and small figures: stored, and always four different', () {

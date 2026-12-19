@@ -2606,5 +2606,12 @@
   "wipeFailed": "Nicht alles konnte gelöscht werden. Bitte erneut versuchen.",
   "signOutAskTitle": "Abmelden?",
   "signOutAskBody": "DGO wird dich vermissen!",
-  "signOutStay": "Bleiben"
+  "signOutStay": "Bleiben",
+  "homeWeeksTitle": "Wochen im {month}",
+  "homeWeekLabel": "W{n}",
+  "homeWeekNow": "Jetzt",
+  "homeWeeksHeaviest": "Woche {n} war die teuerste: {amount}, vor allem {category}",
+  "homeWeekEntries": "{count} Buchungen",
+  "homeWeekSeeEntries": "Buchungen ansehen",
+  "homeWeekRange": "Buchungen vom {from} bis {to}"
 }

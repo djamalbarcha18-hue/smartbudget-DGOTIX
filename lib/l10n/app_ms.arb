@@ -2606,5 +2606,12 @@
   "wipeFailed": "Tidak dapat memadam semuanya. Cuba lagi.",
   "signOutAskTitle": "Log keluar?",
   "signOutAskBody": "DGO akan merindui anda!",
-  "signOutStay": "Kekal"
+  "signOutStay": "Kekal",
+  "homeWeeksTitle": "Minggu-minggu {month}",
+  "homeWeekLabel": "M{n}",
+  "homeWeekNow": "Kini",
+  "homeWeeksHeaviest": "Minggu {n} paling berat: {amount}, kebanyakannya {category}",
+  "homeWeekEntries": "{count} transaksi",
+  "homeWeekSeeEntries": "Lihat transaksi",
+  "homeWeekRange": "Transaksi {from} – {to}"
 }

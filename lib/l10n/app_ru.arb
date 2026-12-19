@@ -2606,5 +2606,12 @@
   "wipeFailed": "Не удалось стереть всё. Попробуйте ещё раз.",
   "signOutAskTitle": "Выйти?",
   "signOutAskBody": "DGO будет скучать!",
-  "signOutStay": "Остаться"
+  "signOutStay": "Остаться",
+  "homeWeeksTitle": "Недели: {month}",
+  "homeWeekLabel": "Н{n}",
+  "homeWeekNow": "Сейчас",
+  "homeWeeksHeaviest": "Неделя {n} была самой затратной: {amount}, в основном {category}",
+  "homeWeekEntries": "Операций: {count}",
+  "homeWeekSeeEntries": "Смотреть операции",
+  "homeWeekRange": "Операции с {from} по {to}"
 }

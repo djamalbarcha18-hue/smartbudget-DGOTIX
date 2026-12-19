@@ -2606,5 +2606,12 @@
   "wipeFailed": "Niet alles kon worden gewist. Probeer opnieuw.",
   "signOutAskTitle": "Uitloggen?",
   "signOutAskBody": "DGO gaat je missen!",
-  "signOutStay": "Blijven"
+  "signOutStay": "Blijven",
+  "homeWeeksTitle": "Weken van {month}",
+  "homeWeekLabel": "W{n}",
+  "homeWeekNow": "Nu",
+  "homeWeeksHeaviest": "Week {n} was de duurste: {amount}, vooral {category}",
+  "homeWeekEntries": "{count} posten",
+  "homeWeekSeeEntries": "Posten bekijken",
+  "homeWeekRange": "Posten van {from} tot {to}"
 }
