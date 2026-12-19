@@ -110,6 +110,7 @@ class _HomeWeeksCardState extends ConsumerState<HomeWeeksCard> {
                                 child: ColoredBox(color: c.surfaceMuted)),
                             FractionallySizedBox(
                               alignment: AlignmentDirectional.centerStart,
+                              heightFactor: 1,
                               widthFactor: most == 0
                                   ? 0
                                   : (w.spentMinor / most).clamp(0.0, 1.0),
