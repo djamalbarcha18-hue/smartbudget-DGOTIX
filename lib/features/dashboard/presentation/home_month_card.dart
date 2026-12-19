@@ -243,6 +243,9 @@ class HomeMonthCard extends ConsumerWidget {
       MonthPace.fast || MonthPace.slightlyFast => amber,
       _ => mixed ? amber : green,
     };
+    // The premium card says one thing: under or on plan reads green even
+    // when a category is past its budget (the alerts tell that one).
+    final Color calmColor = mixed ? green : paceColor;
     String pct(double v) => ltr('${(v * 100).round()}%');
     String gapMoney(int minor) => masked
         ? MoneyPrivacy.mask
@@ -490,59 +493,58 @@ class HomeMonthCard extends ConsumerWidget {
               const SizedBox(height: DsSpacing.sm),
               Text(headLabel, style: t.bodyMedium?.copyWith(color: soft)),
               const SizedBox(height: 2),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerStart,
-                child: masked
-                    ? Text(whole, style: bigStyle)
-                    : DsCountingText(
-                        count: DsCount.money(head),
-                        text: whole,
-                        style: bigStyle),
+              // One big figure. Where it comes from (budget or income, extra
+              // income, bills ahead...) shows on a tap, not as more lines.
+              _FigureDetails(
+                details: <String>[
+                  if (safeLine != null) safeLine,
+                  if (incomeLine != null) incomeLine,
+                ].join('\n'),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: masked
+                      ? Text(whole, style: bigStyle)
+                      : DsCountingText(
+                          count: DsCount.money(head),
+                          text: whole,
+                          style: bigStyle),
+                ),
               ),
               CentimesHint(head,
                   style: t.labelMedium?.copyWith(color: soft)),
-              if (incomeLine != null)
-                Text(incomeLine,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: t.labelMedium?.copyWith(color: soft)),
-              if (safeLine != null) ...<Widget>[
-                const SizedBox(height: 2),
-                Text(safeLine,
-                    maxLines: 2,
-                    style: t.labelMedium?.copyWith(color: softer)),
-              ],
-              const SizedBox(height: DsSpacing.md),
               if (pace != null) ...<Widget>[
+                const SizedBox(height: 6),
+                // One status, in the colour of what it says. Categories
+                // past their budget are told by the alerts, not here.
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: _StatusPill(
+                      text: paceMessage!, color: calmColor, style: t.bodySmall),
+                ),
+                const SizedBox(height: DsSpacing.md),
                 _PaceLine(
                   spentShare: pace.spentShare.clamp(0.0, 1.0),
                   dayShare: dayShare,
-                  color: paceColor,
+                  color: calmColor,
                   track: line,
-                ),
-                const SizedBox(height: DsSpacing.sm),
-                // What the line shows, in words: spent share and month share.
-                Row(
-                  children: <Widget>[
-                    _Legend(
-                        mark: _LegendMark.dot,
-                        color: paceColor,
-                        text: l.dashPaceSpent(pct(pace.spentShare)),
-                        style: t.labelMedium?.copyWith(color: soft)),
-                    const SizedBox(width: DsSpacing.lg),
-                    _Legend(
-                        mark: _LegendMark.tick,
-                        color: Colors.white,
-                        text: l.dashPaceMonth(pct(dayShare)),
-                        style: t.labelMedium?.copyWith(color: soft)),
-                  ],
+                  tick: softer,
                 ),
                 const SizedBox(height: 6),
-                Text(message!,
-                    maxLines: 2,
-                    style: t.bodySmall?.copyWith(
-                        color: paceColor, fontWeight: FontWeight.w600)),
+                // What the line shows, quietly: spent share and month share.
+                Row(
+                  children: <Widget>[
+                    Expanded(
+                      child: Text(l.dashPaceSpent(pct(pace.spentShare)),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: t.labelSmall?.copyWith(color: softer)),
+                    ),
+                    Text(l.dashPaceMonth(pct(dayShare)),
+                        maxLines: 1,
+                        style: t.labelSmall?.copyWith(color: softer)),
+                  ],
+                ),
               ] else if (safe != null && safe.over > 0) ...<Widget>[
                 Text(message!,
                     style: t.bodySmall?.copyWith(
@@ -567,13 +569,70 @@ class HomeMonthCard extends ConsumerWidget {
                 label: softer,
                 income: green,
                 expense: red,
-                plain: Colors.white,
+                plain: soft,
                 line: line,
+                calm: true,
               ),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The premium card's status: a soft pill in the colour of what it says.
+class _StatusPill extends StatelessWidget {
+  const _StatusPill(
+      {required this.text, required this.color, required this.style});
+  final String text;
+  final Color color;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Container(
+            width: 6,
+            height: 6,
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          ),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(text,
+                maxLines: 2,
+                style: style?.copyWith(
+                    color: color, fontWeight: FontWeight.w600)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The big figure; a tap shows where it comes from, when there is more to
+/// say (nothing happens otherwise).
+class _FigureDetails extends StatelessWidget {
+  const _FigureDetails({required this.details, required this.child});
+  final String details;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (details.isEmpty) return child;
+    return Tooltip(
+      message: details,
+      triggerMode: TooltipTriggerMode.tap,
+      showDuration: const Duration(seconds: 4),
+      child: child,
     );
   }
 }
@@ -585,12 +644,16 @@ class _PaceLine extends StatelessWidget {
     required this.dayShare,
     required this.color,
     required this.track,
+    this.tick = Colors.white,
   });
 
   final double spentShare;
   final double dayShare;
   final Color color;
   final Color track;
+
+  /// The mark of today on the line.
+  final Color tick;
 
   @override
   Widget build(BuildContext context) {
@@ -622,10 +685,10 @@ class _PaceLine extends StatelessWidget {
                 PositionedDirectional(
                   start: (w * dayShare - 1).clamp(0.0, w - 2),
                   child: Container(
-                    width: 2.5,
-                    height: 14,
+                    width: 2,
+                    height: 12,
                     decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: tick,
                         borderRadius: BorderRadius.circular(1)),
                   ),
                 ),
@@ -637,16 +700,9 @@ class _PaceLine extends StatelessWidget {
   }
 }
 
-enum _LegendMark { dot, tick }
-
-/// One key under the pace line: a dot (spent) or a tick (today).
+/// One key beside the rings: a coloured dot and its words.
 class _Legend extends StatelessWidget {
-  const _Legend(
-      {required this.mark,
-      required this.color,
-      required this.text,
-      required this.style});
-  final _LegendMark mark;
+  const _Legend({required this.color, required this.text, required this.style});
   final Color color;
   final String text;
   final TextStyle? style;
@@ -657,12 +713,10 @@ class _Legend extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         Container(
-          width: mark == _LegendMark.dot ? 8 : 2.5,
-          height: mark == _LegendMark.dot ? 8 : 12,
+          width: 8,
+          height: 8,
           decoration: BoxDecoration(
-              color: color,
-              borderRadius: BorderRadius.circular(
-                  mark == _LegendMark.dot ? 4 : 1)),
+              color: color, borderRadius: BorderRadius.circular(4)),
         ),
         const SizedBox(width: 6),
         Text(text, style: style),
@@ -670,7 +724,6 @@ class _Legend extends StatelessWidget {
     );
   }
 }
-
 
 /// DGOTIX · SmartBudget, small, at the top of the home card: the official
 /// logo in its own colours (its dark letters lightened on a dark card), and
@@ -834,7 +887,6 @@ class _RingCard extends StatelessWidget {
                     children: <Widget>[
                       if (spentLabel != null)
                         _Legend(
-                            mark: _LegendMark.dot,
                             color: tone,
                             text: spentLabel!,
                             style: t.bodySmall
@@ -842,7 +894,6 @@ class _RingCard extends StatelessWidget {
                       if (monthLabel != null) ...<Widget>[
                         const SizedBox(height: 6),
                         _Legend(
-                            mark: _LegendMark.dot,
                             color: c.brand,
                             text: monthLabel!,
                             style: t.bodySmall
@@ -974,7 +1025,12 @@ class _SlotsRow extends StatelessWidget {
     required this.expense,
     required this.plain,
     required this.line,
+    this.calm = false,
   });
+
+  /// Quieter figures (the premium card): smaller, no icons, so the big
+  /// figure above stays the one that stands out.
+  final bool calm;
 
   final List<_Slot> slots;
   final Color label;
@@ -1002,22 +1058,28 @@ class _SlotsRow extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  if (x.icon != null && x.kind != _Kind.plain) ...<Widget>[
+                  if (!calm && x.icon != null && x.kind != _Kind.plain) ...<Widget>[
                     Icon(x.icon, size: 15, color: color),
                     const SizedBox(width: 3),
                   ],
                   Text(x.label,
                       maxLines: 1,
-                      style: t.bodySmall?.copyWith(color: label)),
+                      style: (calm ? t.labelSmall : t.bodySmall)
+                          ?.copyWith(color: label)),
                 ],
               ),
             ),
-            const SizedBox(height: 6),
+            SizedBox(height: calm ? 4 : 6),
             FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(ltr(x.value),
-                  style: DsTypography.mono(t.titleMedium ?? const TextStyle())
-                      .copyWith(color: color, fontWeight: FontWeight.w700)),
+                  style: DsTypography.mono(
+                          (calm ? t.titleSmall : t.titleMedium) ??
+                              const TextStyle())
+                      .copyWith(
+                          color: color,
+                          fontWeight:
+                              calm ? FontWeight.w600 : FontWeight.w700)),
             ),
           ],
         ),
