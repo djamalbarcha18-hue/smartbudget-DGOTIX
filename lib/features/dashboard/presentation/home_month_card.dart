@@ -700,16 +700,9 @@ class _PaceLine extends StatelessWidget {
   }
 }
 
-enum _LegendMark { dot, tick }
-
-/// One key under the pace line: a dot (spent) or a tick (today).
+/// One key beside the rings: a coloured dot and its words.
 class _Legend extends StatelessWidget {
-  const _Legend(
-      {required this.mark,
-      required this.color,
-      required this.text,
-      required this.style});
-  final _LegendMark mark;
+  const _Legend({required this.color, required this.text, required this.style});
   final Color color;
   final String text;
   final TextStyle? style;
@@ -720,12 +713,10 @@ class _Legend extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         Container(
-          width: mark == _LegendMark.dot ? 8 : 2.5,
-          height: mark == _LegendMark.dot ? 8 : 12,
+          width: 8,
+          height: 8,
           decoration: BoxDecoration(
-              color: color,
-              borderRadius: BorderRadius.circular(
-                  mark == _LegendMark.dot ? 4 : 1)),
+              color: color, borderRadius: BorderRadius.circular(4)),
         ),
         const SizedBox(width: 6),
         Text(text, style: style),
@@ -733,7 +724,6 @@ class _Legend extends StatelessWidget {
     );
   }
 }
-
 
 /// DGOTIX · SmartBudget, small, at the top of the home card: the official
 /// logo in its own colours (its dark letters lightened on a dark card), and
@@ -897,7 +887,6 @@ class _RingCard extends StatelessWidget {
                     children: <Widget>[
                       if (spentLabel != null)
                         _Legend(
-                            mark: _LegendMark.dot,
                             color: tone,
                             text: spentLabel!,
                             style: t.bodySmall
@@ -905,7 +894,6 @@ class _RingCard extends StatelessWidget {
                       if (monthLabel != null) ...<Widget>[
                         const SizedBox(height: 6),
                         _Legend(
-                            mark: _LegendMark.dot,
                             color: c.brand,
                             text: monthLabel!,
                             style: t.bodySmall
