@@ -49,6 +49,13 @@ class RamadanMoment {
     return null;
   }
 
+  /// When Home puts the basket forward: from two weeks before Ramadan until
+  /// the greeting takes its place.
+  static bool basketTime(DateTime start, DateTime today) {
+    final int until = daysBetween(today, start);
+    return until <= 14 && until > 3;
+  }
+
   /// When the Ramadan greeting is offered: its last three days of waiting
   /// and its first day.
   static bool greets(DateTime start, DateTime today) {

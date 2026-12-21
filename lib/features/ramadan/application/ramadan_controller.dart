@@ -6,6 +6,7 @@ import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/core/settings/islamic_features.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/features/exchange_rates/application/rates_controller.dart';
+import 'package:smartbudget/features/ramadan/domain/giving_baskets.dart';
 import 'package:smartbudget/features/ramadan/domain/ramadan_basket.dart';
 import 'package:smartbudget/features/ramadan/domain/ramadan_menu.dart';
 import 'package:smartbudget/features/ramadan/domain/ramadan_plan.dart';
@@ -179,6 +180,31 @@ class RamadanActions {
           planId,
           (RamadanDetails r) => r.copyWith(
               basket: change(r.basket ?? RamadanBasket.start(startWith))));
+
+  Future<void> updateGiving(String planId, BasketRegion region,
+          GivingBaskets Function(GivingBaskets) change) =>
+      _update(
+          planId,
+          (RamadanDetails r) => r.copyWith(
+              giving: change(
+                  r.giving ?? GivingBaskets.start(region, r.basket))));
+
+  /// Baskets given are charity: an expense of the month like any other, left
+  /// out of the Ramadan plan so it stays the budget of the home (the user
+  /// can count it from the plan's list of expenses).
+  Future<void> recordGiving(SeasonPlan plan, BasketRegion region, int minor,
+      String description) async {
+    final String id = '${TransactionActions.newId()}-give';
+    await _update(plan.id, (RamadanDetails r) {
+      final GivingBaskets g =
+          r.giving ?? GivingBaskets.start(region, r.basket);
+      return r.copyWith(
+        excluded: <String>{...r.excluded, id},
+        giving: g.copyWith(txnIds: <String>{...g.txnIds, id}),
+      );
+    });
+    await _expense(plan, id, minor, 'صدقة وتبرّعات', description);
+  }
 
   /// Records what was bought: one expense per kind of item from their prices,
   /// or [receiptMinor] as a single one. Returns how many items it covered.

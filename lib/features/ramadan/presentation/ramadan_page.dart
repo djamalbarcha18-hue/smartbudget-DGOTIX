@@ -421,6 +421,10 @@ class _Body extends ConsumerWidget {
                         style: t.titleSmall
                             ?.copyWith(fontWeight: FontWeight.w700)),
                     Text(r.basketHint, style: muted),
+                    if (details.giving != null)
+                      Text(
+                          '${r.givingBaskets}: ${r.of('${details.giving!.ready}', '${details.giving!.count}')}',
+                          style: muted),
                   ],
                 ),
               ),

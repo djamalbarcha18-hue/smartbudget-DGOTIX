@@ -20,6 +20,7 @@ import 'package:smartbudget/features/ramadan/application/ramadan_controller.dart
 import 'package:smartbudget/features/ramadan/domain/ramadan_basket.dart';
 import 'package:smartbudget/features/ramadan/domain/ramadan_plan.dart';
 import 'package:smartbudget/features/ramadan/presentation/basket_share.dart';
+import 'package:smartbudget/features/ramadan/presentation/giving_baskets_view.dart';
 import 'package:smartbudget/features/ramadan/presentation/ramadan_page.dart';
 import 'package:smartbudget/features/ramadan/presentation/ramadan_text.dart';
 import 'package:smartbudget/features/seasons/application/seasons_controller.dart';
@@ -28,10 +29,90 @@ import 'package:smartbudget/features/transactions/application/transactions_contr
 import 'package:smartbudget/features/transactions/domain/transaction.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
+/// The basket for the home and the baskets to give, one place for both.
+class RamadanBasketPage extends ConsumerStatefulWidget {
+  const RamadanBasketPage({super.key, this.giving = false});
+
+  /// Opens on the baskets to give.
+  final bool giving;
+
+  @override
+  ConsumerState<RamadanBasketPage> createState() => _RamadanBasketPageState();
+}
+
+class _RamadanBasketPageState extends ConsumerState<RamadanBasketPage> {
+  late bool _giving = widget.giving;
+
+  @override
+  Widget build(BuildContext context) {
+    final RamadanText r = RamadanText(appLangOf(context));
+    final SeasonPlan? plan = ref.watch(ramadanMomentProvider).plan;
+    final RamadanDetails? details = plan?.ramadan;
+    final Widget choice = Padding(
+      padding: const EdgeInsets.only(bottom: DsSpacing.gridGap),
+      child: Wrap(
+        spacing: DsSpacing.sm,
+        children: <Widget>[
+          for (final bool g in const <bool>[false, true])
+            ChoiceChip(
+              avatar: Icon(
+                  g ? Icons.volunteer_activism_outlined : Icons.home_outlined,
+                  size: 16),
+              showCheckmark: false,
+              label: Text(g ? r.toGive : r.forHome),
+              selected: _giving == g,
+              onSelected: (_) => setState(() => _giving = g),
+            ),
+        ],
+      ),
+    );
+    if (!_giving || plan == null || details == null) {
+      return _HomeBasket(choice: choice);
+    }
+    final TextTheme t = Theme.of(context).textTheme;
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(DsSpacing.lg),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 640),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  IconButton(
+                    tooltip:
+                        MaterialLocalizations.of(context).backButtonTooltip,
+                    icon: const Icon(Icons.arrow_back_rounded),
+                    onPressed: () => context.canPop()
+                        ? context.pop()
+                        : context.go('/ramadan'),
+                  ),
+                  Expanded(
+                    child: Text(r.givingBaskets,
+                        style: t.titleLarge
+                            ?.copyWith(color: context.dsColors.onPage)),
+                  ),
+                ],
+              ),
+              const SizedBox(height: DsSpacing.sm),
+              choice,
+              GivingBasketsView(plan: plan, details: details),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// The Ramadan basket: tick what is bought, write prices if wanted, record
 /// the purchases once, and send the list to the family.
-class RamadanBasketPage extends ConsumerWidget {
-  const RamadanBasketPage({super.key});
+class _HomeBasket extends ConsumerWidget {
+  const _HomeBasket({required this.choice});
+
+  /// "Home" or "to give".
+  final Widget choice;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -104,7 +185,7 @@ class RamadanBasketPage extends ConsumerWidget {
               borderRadius: BorderRadius.circular(8),
               onTap: recorded
                   ? null
-                  : () => _ItemSheet.show(context, i, cur, change),
+                  : () => BasketItemSheet.show(context, i, cur, change),
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 10),
                 child: Row(
@@ -193,6 +274,7 @@ class RamadanBasketPage extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: DsSpacing.sm),
+              choice,
               GlassCard(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -368,19 +450,27 @@ Future<bool> _confirm(BuildContext context, String title, String body) async {
 }
 
 /// One item: how many, the price of one, or "I have it at home".
-class _ItemSheet extends StatefulWidget {
-  const _ItemSheet(
-      {required this.item, required this.currency, required this.change});
+class BasketItemSheet extends StatefulWidget {
+  const BasketItemSheet(
+      {super.key,
+      required this.item,
+      required this.currency,
+      required this.change,
+      this.states = true});
   final BasketItem item;
   final String currency;
   final void Function(RamadanBasket Function(RamadanBasket)) change;
+
+  /// Whether it can be marked bought or already at home.
+  final bool states;
 
   static Future<void> show(
     BuildContext context,
     BasketItem item,
     String currency,
-    void Function(RamadanBasket Function(RamadanBasket)) change,
-  ) =>
+    void Function(RamadanBasket Function(RamadanBasket)) change, {
+    bool states = true,
+  }) =>
       showModalBottomSheet<void>(
         useRootNavigator: true,
         context: context,
@@ -389,15 +479,19 @@ class _ItemSheet extends StatefulWidget {
         builder: (BuildContext ctx) => Padding(
           padding:
               EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
-          child: _ItemSheet(item: item, currency: currency, change: change),
+          child: BasketItemSheet(
+              item: item,
+              currency: currency,
+              change: change,
+              states: states),
         ),
       );
 
   @override
-  State<_ItemSheet> createState() => _ItemSheetState();
+  State<BasketItemSheet> createState() => _BasketItemSheetState();
 }
 
-class _ItemSheetState extends State<_ItemSheet> {
+class _BasketItemSheetState extends State<BasketItemSheet> {
   late final TextEditingController _quantity =
       TextEditingController(text: AmountInput.text(widget.item.quantity));
   late final TextEditingController _price = TextEditingController(
@@ -462,7 +556,8 @@ class _ItemSheetState extends State<_ItemSheet> {
               ],
             ),
             const SizedBox(height: DsSpacing.sm),
-            Wrap(
+            if (widget.states)
+              Wrap(
               spacing: DsSpacing.sm,
               children: <Widget>[
                 for (final BasketState s in BasketState.values)

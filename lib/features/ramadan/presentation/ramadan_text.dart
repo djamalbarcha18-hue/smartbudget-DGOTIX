@@ -125,6 +125,69 @@ class RamadanText {
       _g.pick('أُعلن العيد اليوم؟', 'Is Eid announced for today?', fr: 'L’Aïd est annoncé pour aujourd’hui ?', id: 'Idulfitri diumumkan hari ini?', es: '¿Se anunció Eid para hoy?', tr: 'Bayram bugün mü ilan edildi?', ms: 'Aidilfitri diumumkan hari ini?', ur: 'کیا آج عید کا اعلان ہوا؟');
   String get eidTodayYes =>
       _g.pick('نعم، اليوم عيد', 'Yes, today is Eid', fr: 'Oui, c’est l’Aïd', id: 'Ya, hari ini Idulfitri', es: 'Sí, hoy es Eid', tr: 'Evet, bugün bayram', ms: 'Ya, hari ini raya', ur: 'جی، آج عید ہے');
+  String get forHome =>
+      _g.pick('لبيتي', 'For home', fr: 'Pour la maison', id: 'Untuk rumah', es: 'Para casa', tr: 'Evim için', ms: 'Untuk rumah', ur: 'گھر کے لیے');
+  String get toGive =>
+      _g.pick('للتوزيع', 'To give', fr: 'À offrir', id: 'Untuk dibagikan', es: 'Para donar', tr: 'Dağıtmak için', ms: 'Untuk diagihkan', ur: 'تقسیم کے لیے');
+  String get givingBaskets =>
+      _g.pick('قفف التوزيع', 'Baskets to give', fr: 'Paniers à offrir', id: 'Paket untuk dibagikan', es: 'Cestas para donar', tr: 'Dağıtılacak koliler', ms: 'Bakul untuk diagihkan', ur: 'تقسیم کے راشن پیکٹ');
+  String get howMany =>
+      _g.pick('كم قفة؟', 'How many?', fr: 'Combien ?', id: 'Berapa paket?', es: '¿Cuántas?', tr: 'Kaç koli?', ms: 'Berapa bakul?', ur: 'کتنے پیکٹ؟');
+  String get oneBasket =>
+      _g.pick('القفة الواحدة', 'One basket', fr: 'Un panier', id: 'Satu paket', es: 'Una cesta', tr: 'Bir koli', ms: 'Satu bakul', ur: 'ایک پیکٹ');
+  String get allBaskets =>
+      _g.pick('كل القفف', 'All of them', fr: 'Tous les paniers', id: 'Semua paket', es: 'Todas las cestas', tr: 'Tüm koliler', ms: 'Semua bakul', ur: 'تمام پیکٹ');
+  String get moneyAtHand =>
+      _g.pick('معي مبلغ', 'Money I have', fr: 'Mon budget', id: 'Uang yang ada', es: 'Dinero que tengo', tr: 'Elimdeki para', ms: 'Wang yang ada', ur: 'میرے پاس رقم');
+  String get priceFirst =>
+      _g.pick('اكتب أسعار المواد أولًا', 'Add item prices first', fr: 'Ajoutez d’abord les prix', id: 'Isi harga barang dulu', es: 'Añade primero los precios', tr: 'Önce fiyatları yaz', ms: 'Isi harga barang dahulu', ur: 'پہلے قیمتیں لکھیں');
+  String get useThisNumber =>
+      _g.pick('اعتمد هذا العدد', 'Use this number', fr: 'Utiliser ce nombre', id: 'Pakai jumlah ini', es: 'Usar este número', tr: 'Bu sayıyı kullan', ms: 'Guna bilangan ini', ur: 'یہ تعداد رکھیں');
+  String get inOneBasket =>
+      _g.pick('محتوى القفة الواحدة', 'In one basket', fr: 'Dans un panier', id: 'Isi satu paket', es: 'En una cesta', tr: 'Bir kolinin içeriği', ms: 'Isi satu bakul', ur: 'ایک پیکٹ میں');
+  String get toBuyInAll =>
+      _g.pick('للشراء لكل القفف', 'To buy in all', fr: 'À acheter en tout', id: 'Total dibeli', es: 'A comprar en total', tr: 'Toplam alınacak', ms: 'Jumlah untuk dibeli', ur: 'کل خریدنا ہے');
+  String get addPrice =>
+      _g.pick('أضف السعر', 'Add price', fr: 'Ajouter le prix', id: 'Isi harga', es: 'Añadir precio', tr: 'Fiyat ekle', ms: 'Isi harga', ur: 'قیمت لکھیں');
+  String get basketsReady =>
+      _g.pick('جاهزة', 'Ready', fr: 'Prêts', id: 'Siap', es: 'Listas', tr: 'Hazır', ms: 'Siap', ur: 'تیار');
+  String get basketsGiven =>
+      _g.pick('وُزّعت', 'Given', fr: 'Distribués', id: 'Dibagikan', es: 'Entregadas', tr: 'Dağıtıldı', ms: 'Diagihkan', ur: 'تقسیم شدہ');
+  String get recordedSoFar =>
+      _g.pick('سُجّل حتى الآن', 'Recorded so far', fr: 'Enregistré jusqu’ici', id: 'Tercatat sejauh ini', es: 'Registrado hasta ahora', tr: 'Şimdiye kadar kaydedilen', ms: 'Direkod setakat ini', ur: 'اب تک درج');
+  String get sendShopping =>
+      _g.pick('أرسل قائمة الشراء', 'Send the shopping list', fr: 'Envoyer la liste d’achats', id: 'Kirim daftar belanja', es: 'Enviar la lista de compra', tr: 'Alışveriş listesini gönder', ms: 'Hantar senarai belian', ur: 'خریداری کی فہرست بھیجیں');
+  String get recordGiving =>
+      _g.pick('سجّلها صدقة', 'Record as charity', fr: 'Enregistrer comme don', id: 'Catat sebagai sedekah', es: 'Registrar como donación', tr: 'Sadaka olarak kaydet', ms: 'Rekod sebagai sedekah', ur: 'صدقہ درج کریں');
+  String get givingNote =>
+      _g.pick('تُسجَّل صدقة في مصاريف شهرك، ولا تنقص من ميزانية رمضان لبيتك. سجّل ما دفعته أنت فقط', 'Counts as charity in your month, not against your home’s Ramadan budget. Record only what you paid yourself', fr: 'Compté comme don dans votre mois, pas dans le budget Ramadan de la maison. N’enregistrez que ce que vous avez payé', id: 'Masuk sebagai sedekah di pengeluaran bulan ini, tidak mengurangi anggaran Ramadan rumah. Catat hanya yang Anda bayar', es: 'Cuenta como donación en tu mes, no en el presupuesto de Ramadán de casa. Registra solo lo que pagaste tú', tr: 'Ayın harcamalarında sadaka sayılır, evin Ramazan bütçesinden düşmez. Yalnızca kendi ödediğini kaydet', ms: 'Dikira sebagai sedekah bulan ini, tidak mengurangkan bajet Ramadan rumah. Rekod hanya yang anda bayar', ur: 'آپ کے ماہانہ اخراجات میں صدقہ شمار ہوگا، گھر کے رمضان بجٹ سے کم نہیں ہوگا۔ صرف وہ درج کریں جو آپ نے ادا کیا');
+  String get prepareBasket =>
+      _g.pick('جهّز القفة وميزانيتها', 'Prepare the basket and its budget', fr: 'Préparez le panier et son budget', id: 'Siapkan belanja dan anggarannya', es: 'Prepara la cesta y su presupuesto', tr: 'Alışverişi ve bütçesini hazırla', ms: 'Sediakan barangan dan bajetnya', ur: 'خریداری اور اس کا بجٹ تیار کریں');
+
+  /// Arabic counts baskets in its own forms.
+  static String _arBaskets(int n) => n == 1
+      ? 'قفة واحدة'
+      : n == 2
+          ? 'قفتين'
+          : n % 100 >= 3 && n % 100 <= 10
+              ? '$n قفف'
+              : '$n قفة';
+
+  String makesBaskets(int n) => _g.pick(
+      n == 0 ? 'لا يكفي لقفة واحدة' : 'يكفي لـ ${_arBaskets(n)}',
+      n == 0 ? 'Not enough for one' : 'Enough for $n',
+      fr: n == 0 ? 'Insuffisant pour un panier' : 'Suffit pour $n',
+      id: n == 0 ? 'Belum cukup untuk satu' : 'Cukup untuk $n',
+      es: n == 0 ? 'No alcanza para una' : 'Alcanza para $n',
+      tr: n == 0 ? 'Bir koliye yetmiyor' : '$n koliye yeter',
+      ms: n == 0 ? 'Tidak cukup untuk satu' : 'Cukup untuk $n',
+      ur: n == 0 ? 'ایک کے لیے بھی کافی نہیں' : '$n کے لیے کافی');
+
+  String shoppingFor(int n) => _g.pick(
+      'مشتريات ${_arBaskets(n)}', 'Shopping for $n baskets',
+      fr: 'Achats pour $n paniers', id: 'Belanja untuk $n paket',
+      es: 'Compra para $n cestas', tr: '$n koli için alışveriş',
+      ms: 'Belian untuk $n bakul', ur: '$n پیکٹوں کی خریداری');
   String get expensesHint =>
       _g.pick('أزل العلامة عمّا لا يخص رمضان، أو أضف ما اشتريته قبله', 'Untick what isn’t for Ramadan, or add what you bought before it', fr: 'Décochez ce qui ne concerne pas Ramadan, ou ajoutez vos achats d’avant', id: 'Hapus centang yang bukan untuk Ramadan, atau tambahkan yang dibeli sebelumnya', es: 'Desmarca lo que no es de Ramadán o añade lo comprado antes', tr: 'Ramazan’a ait olmayanı kaldır ya da önceden aldığını ekle', ms: 'Nyahtanda yang bukan untuk Ramadan, atau tambah yang dibeli sebelumnya', ur: 'جو رمضان کا نہیں اسے ہٹائیں، یا پہلے کی خریداری شامل کریں');
   String get noExpenses =>
