@@ -27,7 +27,20 @@ class RamadanDetails {
     this.giving,
     this.dailyPrices = const <String, int>{},
     this.ownDaily = const <String, String>{},
+    this.eid = 0,
   });
+
+  /// The money set aside for Eid (minor units; 0: none). It is part of the
+  /// season's budget, next to the stages: [shares] plus [eid] make it.
+  /// Clothes and gifts ([eidCategories]) and whatever is spent on the days of
+  /// Eid count here, not in the weeks.
+  final int eid;
+
+  /// What Eid money is for: the children's clothes and the gifts.
+  static const List<String> eidCategories = <String>['الملابس', 'الهدايا'];
+
+  /// The stages and Eid together: the season's budget.
+  int get total => shares.fold(eid, (int a, int b) => a + b);
 
   /// Minor units per stage; they add up to the season's budget.
   final List<int> shares;
@@ -71,6 +84,7 @@ class RamadanDetails {
     GivingBaskets? giving,
     Map<String, int>? dailyPrices,
     Map<String, String>? ownDaily,
+    int? eid,
   }) =>
       RamadanDetails(
         shares: shares ?? this.shares,
@@ -82,6 +96,7 @@ class RamadanDetails {
         giving: giving ?? this.giving,
         dailyPrices: dailyPrices ?? this.dailyPrices,
         ownDaily: ownDaily ?? this.ownDaily,
+        eid: eid ?? this.eid,
       );
 
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -94,6 +109,7 @@ class RamadanDetails {
         if (giving != null) 'giving': giving!.toJson(),
         if (dailyPrices.isNotEmpty) 'daily': dailyPrices,
         if (ownDaily.isNotEmpty) 'ownDaily': ownDaily,
+        if (eid > 0) 'eid': eid,
       };
 
   /// Null when [v] isn't a usable plan.
@@ -125,6 +141,7 @@ class RamadanDetails {
           for (final MapEntry<dynamic, dynamic> e in own.entries)
             '${e.key}': '${e.value}',
       },
+      eid: v['eid'] is num ? (v['eid'] as num).toInt().clamp(0, 1 << 52) : 0,
     );
   }
 }
@@ -308,7 +325,19 @@ class RamadanReport {
     required this.available,
     required this.exhausted,
     required this.counted,
+    required this.eidBudget,
+    required this.eidSpent,
+    required this.byCategory,
   });
+
+  /// The Eid money and what went on it (both 0 without an Eid share).
+  final int eidBudget;
+  final int eidSpent;
+
+  /// Every counted expense by category, largest first.
+  final Map<String, int> byCategory;
+
+  bool get hasEid => eidBudget > 0;
 
   final List<RamadanStage> stages;
 
@@ -335,6 +364,15 @@ class RamadanReport {
   bool get ended => current >= RamadanMath.stages;
   int get left => total - spent;
 
+  /// Whether [t], counted, goes to the Eid money rather than to a week:
+  /// with an Eid share, clothes and gifts, and anything spent on Eid days.
+  static bool forEid(SeasonPlan p, RamadanDetails r, Transaction t) {
+    if (r.eid <= 0) return false;
+    return RamadanMath.dayNumber(p.start, t.date) >
+            RamadanMath.daysOf(p.start, p.end) ||
+        RamadanDetails.eidCategories.contains(t.category);
+  }
+
   /// Whether [t] counts by itself, before the user's own choices.
   static bool countsByDefault(SeasonPlan p, RamadanDetails r, Transaction t) {
     if (!t.isExpense) return false;
@@ -359,15 +397,24 @@ class RamadanReport {
 
     final List<int> spent = List<int>.filled(RamadanMath.stages, 0);
     final Set<String> counted = <String>{};
+    final Map<String, int> byCategory = <String, int>{};
     int spentToday = 0;
+    int eidSpent = 0;
     for (final Transaction t in txns) {
       if (!counts(p, r, t)) continue;
       final Transaction? own = t.inCurrency(p.budget.currencyCode);
       if (own == null) continue;
       counted.add(t.id);
+      final int amount = own.amount.minorUnits;
+      byCategory.update(t.category, (int v) => v + amount,
+          ifAbsent: () => amount);
+      if (forEid(p, r, t)) {
+        eidSpent += amount;
+        continue;
+      }
       final int n = RamadanMath.dayNumber(p.start, t.date);
-      spent[RamadanMath.stageOfDay(n)] += own.amount.minorUnits;
-      if (n == day) spentToday += own.amount.minorUnits;
+      spent[RamadanMath.stageOfDay(n)] += amount;
+      if (n == day) spentToday += amount;
     }
 
     final List<RamadanStage> stages = <RamadanStage>[];
@@ -406,12 +453,107 @@ class RamadanReport {
       current: current,
       day: day,
       days: days,
-      total: r.shares.fold(0, (int a, int b) => a + b),
-      spent: spent.fold(0, (int a, int b) => a + b),
+      total: r.total,
+      spent: spent.fold(eidSpent, (int a, int b) => a + b),
       spentToday: spentToday,
       available: available,
       exhausted: exhausted,
       counted: counted,
+      eidBudget: r.eid,
+      eidSpent: eidSpent,
+      byCategory: Map<String, int>.fromEntries(byCategory.entries.toList()
+        ..sort((MapEntry<String, int> a, MapEntry<String, int> b) =>
+            b.value.compareTo(a.value))),
+    );
+  }
+}
+
+/// Ramadan in one month's budget: the plan's money for that month's days,
+/// and the expenses Ramadan counts that month. Those expenses move out of
+/// their own categories onto this one line, so the monthly budget follows
+/// them once: nothing is stored twice and the month's totals don't change.
+class RamadanMonth {
+  const RamadanMonth._({
+    required this.plan,
+    required this.report,
+    required this.planned,
+    required this.spent,
+    required this.ids,
+    required this.byCategory,
+  });
+
+  /// The key of the line among the budget's categories: not a category name
+  /// anyone can type.
+  static const String budgetKey = '\u0000ramadan';
+
+  /// Days before Ramadan when its preparation is planned: the three weeks
+  /// the feature shows before it.
+  static const int prepDays = 21;
+
+  final SeasonPlan plan;
+
+  /// The whole season, for the line's caption.
+  final RamadanReport report;
+
+  /// This month's share of the plan.
+  final int planned;
+
+  /// What Ramadan counted in this month.
+  final int spent;
+
+  /// The expenses on the line (dated in the month).
+  final Set<String> ids;
+
+  /// How much each category gives up to the line.
+  final Map<String, int> byCategory;
+
+  /// Null when the plan has nothing in [year]/[month].
+  static RamadanMonth? of(SeasonPlan p, RamadanDetails r,
+      List<Transaction> txns, int year, int month, DateTime today) {
+    final DateTime first = DateTime(year, month);
+    final DateTime last = DateTime(year, month + 1, 0);
+    final int days = RamadanMath.daysOf(p.start, p.end);
+    final DateTime start = p.start;
+
+    // A part of [share] spread evenly over [len] days from [from]; summed
+    // over the months it gives back [share] exactly.
+    int part(int share, DateTime from, int len) {
+      if (share == 0 || len <= 0) return 0;
+      final int before = daysBetween(from, first).clamp(0, len);
+      final int through = (daysBetween(from, last) + 1).clamp(0, len);
+      return share * through ~/ len - share * before ~/ len;
+    }
+
+    int planned = part(r.shares[0], addDays(start, -prepDays), prepDays);
+    for (int w = 1; w <= 3; w++) {
+      planned += part(r.shares[w], addDays(start, 7 * (w - 1)), 7);
+    }
+    planned += part(r.shares[4], addDays(start, 21), days - 21);
+    // Eid money: the last week, when Eid clothes are bought, and Eid itself.
+    planned += part(r.eid, addDays(start, days - 7), 7 + RamadanMath.eidDays);
+
+    final RamadanReport report = RamadanReport.of(p, r, txns, today);
+    int spent = 0;
+    final Set<String> ids = <String>{};
+    final Map<String, int> byCategory = <String, int>{};
+    for (final Transaction t in txns) {
+      if (!report.counted.contains(t.id)) continue;
+      if (t.date.year != year || t.date.month != month) continue;
+      final Transaction? own = t.inCurrency(p.budget.currencyCode);
+      if (own == null) continue;
+      spent += own.amount.minorUnits;
+      ids.add(t.id);
+      byCategory.update(t.category, (int v) => v + own.amount.minorUnits,
+          ifAbsent: () => own.amount.minorUnits);
+    }
+    if (planned == 0 && spent == 0) return null;
+    return RamadanMonth._(
+      plan: p,
+      report: report,
+      planned: planned,
+      spent: spent,
+      ids: ids,
+      byCategory: byCategory,
     );
   }
 }

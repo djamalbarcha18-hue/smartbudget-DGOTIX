@@ -18,6 +18,7 @@ import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/design_system/tokens/ds_typography.dart';
 import 'package:smartbudget/features/budget/application/budget_controller.dart';
+import 'package:smartbudget/features/budget/application/budget_month_view.dart';
 import 'package:smartbudget/features/budget/domain/daily_allowance.dart';
 import 'package:smartbudget/features/dashboard/application/home_card_prefs.dart';
 import 'package:smartbudget/features/financial_health/application/health_controller.dart';
@@ -129,7 +130,7 @@ class BudgetPulseCard extends ConsumerWidget {
     final AppLocalizations l = AppLocalizations.of(context);
     final DsColors c = context.dsColors;
     final String currency = ref.watch(baseCurrencyProvider);
-    final Map<String, Money> planned = ref.watch(monthPlannedByCategoryProvider);
+    final Map<String, Money> planned = ref.watch(budgetPlannedViewProvider);
     int plannedMinor = 0;
     final Set<String> budgeted = <String>{};
     for (final MapEntry<String, Money> e in planned.entries) {
@@ -142,8 +143,7 @@ class BudgetPulseCard extends ConsumerWidget {
     // whole month's spending against a budget set for food alone reports an
     // overspend that never happened — the rent was never in that budget.
     int spent = 0;
-    for (final CategoryTotal t
-        in ref.watch(monthExpenseCategoryTotalsProvider)) {
+    for (final CategoryTotal t in ref.watch(budgetActualViewProvider)) {
       if (budgeted.contains(t.category)) spent += t.amount.minorUnits;
     }
 

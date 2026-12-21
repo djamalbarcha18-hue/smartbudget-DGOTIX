@@ -19,6 +19,7 @@ import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/design_system/tokens/ds_typography.dart';
 import 'package:smartbudget/features/budget/application/budget_controller.dart';
+import 'package:smartbudget/features/budget/application/budget_month_view.dart';
 import 'package:smartbudget/features/budget/domain/daily_allowance.dart';
 import 'package:smartbudget/features/dashboard/application/dashboard_controller.dart';
 import 'package:smartbudget/features/analytics/domain/alerts.dart';
@@ -126,19 +127,17 @@ class HomeMonthCard extends ConsumerWidget {
     int planned = 0;
     final Set<String> budgeted = <String>{};
     for (final MapEntry<String, Money> e
-        in ref.watch(monthPlannedByCategoryProvider).entries) {
+        in ref.watch(budgetPlannedViewProvider).entries) {
       if (e.value.currencyCode != currency) continue;
       planned += e.value.minorUnits;
       budgeted.add(e.key);
     }
-    final Map<String, Money> plannedBy =
-        ref.watch(monthPlannedByCategoryProvider);
+    final Map<String, Money> plannedBy = ref.watch(budgetPlannedViewProvider);
     int spent = 0;
     // Categories past their own budget, so the card never says "on pace"
     // without a word while an alert under it says a budget is exceeded.
     int categoriesOver = 0;
-    for (final CategoryTotal ct
-        in ref.watch(monthExpenseCategoryTotalsProvider)) {
+    for (final CategoryTotal ct in ref.watch(budgetActualViewProvider)) {
       if (!budgeted.contains(ct.category)) continue;
       spent += ct.amount.minorUnits;
       final Money? cap = plannedBy[ct.category];
@@ -172,8 +171,8 @@ class HomeMonthCard extends ConsumerWidget {
       final int daysLeft = DailyAllowance.daysLeftInMonth(now);
       if (budget) {
         int spentToday = 0;
-        for (final CategoryTotal ct in FinanceCalculator.categoryTotals(
-            todays, TransactionType.expense, currency)) {
+        for (final CategoryTotal ct in BudgetLines.totals(
+            todays, currency, ref.watch(budgetRamadanIdsProvider))) {
           if (budgeted.contains(ct.category)) {
             spentToday += ct.amount.minorUnits;
           }

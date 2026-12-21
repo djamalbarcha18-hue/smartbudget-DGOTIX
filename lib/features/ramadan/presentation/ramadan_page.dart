@@ -453,9 +453,97 @@ class _Body extends ConsumerWidget {
                 if (i > 0) Divider(height: 1, color: c.border),
                 stageRow(shown[i]),
               ],
+              // Eid money, kept apart from the weeks.
+              if (report.hasEid) ...<Widget>[
+                Divider(height: 1, color: c.border),
+                Padding(
+                  key: const ValueKey<String>('ramadan-eid-line'),
+                  padding: const EdgeInsets.symmetric(vertical: DsSpacing.md),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      Wrap(
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: DsSpacing.sm,
+                        children: <Widget>[
+                          Text(r.eidLine, style: t.bodyMedium),
+                          Text(
+                              r.of(money(report.eidSpent),
+                                  money(report.eidBudget)),
+                              style: report.eidSpent > report.eidBudget
+                                  ? muted?.copyWith(color: c.warning)
+                                  : muted),
+                        ],
+                      ),
+                      const SizedBox(height: DsSpacing.sm),
+                      BudgetProgressBar(
+                          spent: report.eidSpent, budget: report.eidBudget),
+                    ],
+                  ),
+                ),
+              ],
             ],
           ),
         ),
+        // The result: where the season's money went.
+        if (report.ended && report.byCategory.isNotEmpty) ...<Widget>[
+          const SizedBox(height: DsSpacing.gridGap),
+          GlassCard(
+            key: const ValueKey<String>('ramadan-by-category'),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Text(r.byCategory,
+                    style:
+                        t.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+                const SizedBox(height: DsSpacing.sm),
+                for (final MapEntry<String, int> e
+                    in report.byCategory.entries)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        Row(
+                          children: <Widget>[
+                            Expanded(
+                              child: Text(
+                                  Catalog.label(e.key,
+                                      lang: appLangOf(context)),
+                                  style: t.bodyMedium,
+                                  overflow: TextOverflow.ellipsis),
+                            ),
+                            Text(money(e.value), style: muted),
+                            const SizedBox(width: DsSpacing.sm),
+                            SizedBox(
+                              width: 40,
+                              child: Text(
+                                  ltr('${report.spent == 0 ? 0 : (e.value * 100 / report.spent).round()}%'),
+                                  textAlign: TextAlign.end,
+                                  style: t.labelSmall),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 4),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(3),
+                          child: LinearProgressIndicator(
+                            value: report.spent == 0
+                                ? 0
+                                : e.value / report.spent,
+                            minHeight: 5,
+                            color: c.brand,
+                            backgroundColor: c.border,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
         const SizedBox(height: DsSpacing.gridGap),
         GlassCard(
           onTap: () => _CountedSheet.show(context, plan.id),

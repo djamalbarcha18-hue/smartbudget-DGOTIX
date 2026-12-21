@@ -41,9 +41,14 @@ class _RamadanSetupState extends ConsumerState<RamadanSetup> {
   late final SeasonPlan? _plan = widget.moment.plan;
   late final RamadanDetails? _old = _plan?.ramadan;
   late final TextEditingController _total = TextEditingController(
-      text: (_plan?.budget.minorUnits ?? 0) == 0
+      // The weeks' total: Eid money is set on its own line below.
+      text: _stagesTotal == 0
           ? ''
-          : AmountInput.text(_plan?.budget.asDouble ?? 0));
+          : AmountInput.text(
+              Money(_stagesTotal, _plan!.budget.currencyCode).asDouble));
+  late int _eid = _old?.eid ?? 0;
+  int get _stagesTotal =>
+      (_plan?.budget.minorUnits ?? 0) - (_old?.eid ?? 0);
   late final Set<String> _cats =
       (_old?.categories ?? RamadanDetails.defaultCategories).toSet();
   late DateTime _start = widget.moment.start;
@@ -116,6 +121,16 @@ class _RamadanSetupState extends ConsumerState<RamadanSetup> {
     });
   }
 
+  Future<void> _editEid(RamadanText r) async {
+    final double unit = Money.fromDouble(1, _currency).minorUnits.toDouble();
+    final double? v = await showAmountDialog(context,
+        title: r.eidShare,
+        initial: _eid == 0 ? null : _eid / unit,
+        currency: _currency);
+    if (v == null || !mounted) return;
+    setState(() => _eid = Money.fromDouble(v, _currency).minorUnits.clamp(0, 1 << 52));
+  }
+
   Future<void> _save(AppLocalizations l, RamadanText r) async {
     if (_saving) return;
     final int total = _totalMinor;
@@ -139,6 +154,7 @@ class _RamadanSetupState extends ConsumerState<RamadanSetup> {
           categories: _cats.toList(),
           currency: _currency,
           today: ref.read(seasonTodayProvider),
+          eid: _eid,
         );
     if (!mounted) return;
     setState(() => _saving = false);
@@ -220,6 +236,45 @@ class _RamadanSetupState extends ConsumerState<RamadanSetup> {
                       ),
                     ),
                   ),
+                Divider(height: DsSpacing.lg, color: c.border),
+                InkWell(
+                  key: const ValueKey<String>('ramadan-eid'),
+                  borderRadius: BorderRadius.circular(8),
+                  onTap: () => _editEid(r),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    child: Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              Text(r.eidShare, style: t.bodyMedium),
+                              Text(r.eidShareHint, style: hint),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: DsSpacing.sm),
+                        Text(
+                            _eid == 0
+                                ? r.eidAdd
+                                : ltr(MoneyFormatter.format(
+                                    Money(_eid, _currency),
+                                    trimWholeDecimals: true)),
+                            style: _eid == 0
+                                ? head?.copyWith(color: c.brand)
+                                : head),
+                        const SizedBox(width: DsSpacing.xs),
+                        Icon(
+                            _eid == 0
+                                ? Icons.add_rounded
+                                : Icons.edit_outlined,
+                            size: 16,
+                            color: _eid == 0 ? c.brand : c.textFaint),
+                      ],
+                    ),
+                  ),
+                ),
               ],
             ],
           ),

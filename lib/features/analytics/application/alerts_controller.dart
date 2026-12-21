@@ -4,6 +4,7 @@ import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/features/analytics/domain/alerts.dart';
 import 'package:smartbudget/features/budget/application/budget_controller.dart';
+import 'package:smartbudget/features/budget/application/budget_month_view.dart';
 import 'package:smartbudget/features/goals/application/goals_controller.dart';
 import 'package:smartbudget/features/goals/domain/goal.dart';
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
@@ -24,9 +25,12 @@ final alertFocusProvider = StateProvider<AlertFocus?>((ref) => null);
 /// Live, data-backed alerts derived from budgets (selected month), the year's
 /// cash-flow summary and goals. Recomputes automatically as data changes.
 final alertsProvider = Provider<List<AppAlert>>((ref) {
+  // Ramadan's expenses sit on their own line, so they don't make a category
+  // look over its usual budget. That line has no alert here: the Ramadan
+  // page follows it day by day.
   final Map<String, Money> planned = ref.watch(monthPlannedByCategoryProvider);
   final List<CategoryTotal> actual =
-      ref.watch(monthExpenseCategoryTotalsProvider);
+      ref.watch(budgetActualViewProvider);
   final List<Goal> goals =
       ref.watch(goalsProvider).valueOrNull ?? const <Goal>[];
   final FinanceSummary summary = ref.watch(financeSummaryProvider);
