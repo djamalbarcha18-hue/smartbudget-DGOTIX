@@ -200,8 +200,8 @@ class BasketShareCard extends StatelessWidget {
                     ),
                     SvgPicture.string(
                       ShareQr.svg(AppConfig.appShareUrl, size: 256),
-                      width: 76,
-                      height: 76,
+                      width: 92,
+                      height: 92,
                     ),
                   ],
                 ),

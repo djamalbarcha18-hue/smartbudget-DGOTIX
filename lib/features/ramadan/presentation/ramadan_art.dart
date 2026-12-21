@@ -259,21 +259,38 @@ class _PaneLanternPainter extends CustomPainter {
       ..strokeJoin = StrokeJoin.round
       ..color = RamadanColors.gold;
     final Paint solid = Paint()..color = RamadanColors.gold;
-    final Paint glass = Paint()..color = RamadanColors.glow;
+    // Lit from the pane: nearly white beside it, amber at the edges.
+    const Rect light = Rect.fromLTRB(-10, 19, 110, 139);
+    final Paint glass = Paint()
+      ..shader = const RadialGradient(
+        colors: <Color>[
+          Color(0xFFFFF6DC),
+          Color(0xFFFFE09A),
+          Color(0xFFF7B544),
+          Color(0xFFD9861A),
+        ],
+        stops: <double>[0.35, 0.55, 0.75, 1],
+      ).createShader(light);
     void bar(double x, double y, double w, double h) => canvas.drawRRect(
         RRect.fromRectAndRadius(
             Rect.fromLTWH(x, y, w, h), const Radius.circular(2)),
         solid);
 
-    const Rect halo = Rect.fromLTRB(-22, 7, 122, 151);
+    final Rect halo =
+        Rect.fromCircle(center: const Offset(50, 79), radius: 104);
     canvas.drawCircle(
         halo.center,
-        72,
+        104,
         Paint()
-          ..shader = RadialGradient(colors: <Color>[
-            RamadanColors.glow.withValues(alpha: 0.5),
-            RamadanColors.glow.withValues(alpha: 0),
-          ]).createShader(halo));
+          ..shader = RadialGradient(
+            colors: <Color>[
+              const Color(0xFFFFD98A).withValues(alpha: 0.85),
+              RamadanColors.glow.withValues(alpha: 0.5),
+              RamadanColors.glow.withValues(alpha: 0.16),
+              RamadanColors.glow.withValues(alpha: 0),
+            ],
+            stops: const <double>[0.3, 0.5, 0.75, 1],
+          ).createShader(halo));
 
     // Ring, neck and dome.
     canvas.drawCircle(const Offset(50, 6), 4.6, line);
