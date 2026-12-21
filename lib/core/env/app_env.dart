@@ -120,6 +120,13 @@ abstract final class AppEnv {
   static const bool smartTrip =
       kDebugMode || bool.fromEnvironment('SMART_TRIP', defaultValue: false);
 
+  /// The day the Ramadan and seasonal parts take for today (yyyy-MM-dd), to
+  /// look at them out of season in the owner's preview:
+  /// `--dart-define=RAMADAN_TODAY=2027-02-17`. Ignored in the store build.
+  static const String ramadanToday = storeBuild
+      ? ''
+      : String.fromEnvironment('RAMADAN_TODAY', defaultValue: '');
+
   /// DGOTIX Digital Store (Savings Jars and the digital products to come),
   /// not launched: shown in debug builds and in WEB builds made with
   /// `--dart-define=DIGITAL_STORE=true`. Never in the Google Play build

@@ -1,0 +1,525 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import 'package:smartbudget/core/l10n/app_lang_context.dart';
+import 'package:smartbudget/core/money/amount_input.dart';
+import 'package:smartbudget/core/money/money.dart';
+import 'package:smartbudget/core/money/money_formatter.dart';
+import 'package:smartbudget/core/text/ltr.dart';
+import 'package:smartbudget/core/time/app_clock.dart';
+import 'package:smartbudget/design_system/components/amount_dialog.dart';
+import 'package:smartbudget/design_system/components/currency_suffix.dart';
+import 'package:smartbudget/design_system/components/ds_button.dart';
+import 'package:smartbudget/design_system/components/glass_card.dart';
+import 'package:smartbudget/design_system/components/latin_digits_formatter.dart';
+import 'package:smartbudget/design_system/notifications/app_notify.dart';
+import 'package:smartbudget/design_system/tokens/ds_colors.dart';
+import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
+import 'package:smartbudget/features/ramadan/application/ramadan_controller.dart';
+import 'package:smartbudget/features/ramadan/domain/ramadan_basket.dart';
+import 'package:smartbudget/features/ramadan/domain/ramadan_plan.dart';
+import 'package:smartbudget/features/ramadan/presentation/basket_share.dart';
+import 'package:smartbudget/features/ramadan/presentation/ramadan_page.dart';
+import 'package:smartbudget/features/ramadan/presentation/ramadan_text.dart';
+import 'package:smartbudget/features/seasons/application/seasons_controller.dart';
+import 'package:smartbudget/features/seasons/domain/season.dart';
+import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
+import 'package:smartbudget/features/transactions/domain/transaction.dart';
+import 'package:smartbudget/l10n/gen/app_localizations.dart';
+
+/// The Ramadan basket: tick what is bought, write prices if wanted, record
+/// the purchases once, and send the list to the family.
+class RamadanBasketPage extends ConsumerWidget {
+  const RamadanBasketPage({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!ref.watch(seasonPlansProvider).hasValue) {
+      return const SizedBox.shrink();
+    }
+    final RamadanText r = RamadanText(appLangOf(context));
+    final TextTheme t = Theme.of(context).textTheme;
+    final DsColors c = context.dsColors;
+    final SeasonPlan? plan = ref.watch(ramadanMomentProvider).plan;
+    final RamadanDetails? details = plan?.ramadan;
+    if (plan == null || details == null) {
+      // The basket belongs to a plan: that is made first.
+      return Center(
+        child: DsButton(
+            label: r.start, onPressed: () => context.go('/ramadan')),
+      );
+    }
+    final String cur = plan.budget.currencyCode;
+    final BasketRegion suggested = BasketRegion.ofCurrency(cur);
+    final RamadanBasket basket =
+        details.basket ?? RamadanBasket.start(suggested);
+    final List<Transaction> txns =
+        ref.watch(transactionsProvider).valueOrNull ?? const <Transaction>[];
+    final Set<String> known = <String>{for (final Transaction x in txns) x.id};
+    final RamadanReport report = RamadanReport.of(
+        plan, details, txns, ref.watch(seasonTodayProvider));
+    final List<BasketItem> open = basket.unrecorded(known);
+    // What is still to pay for: recorded items are already in the figures.
+    final List<BasketItem> ahead = <BasketItem>[...basket.toBuy, ...open];
+    final ({int minor, int priced}) total = RamadanBasket.total(ahead);
+    final int left = report.ended
+        ? report.left
+        : report.stages[report.current].left;
+    String money(int m) => ltr(
+        MoneyFormatter.format(Money(m, cur), trimWholeDecimals: true));
+
+    void change(RamadanBasket Function(RamadanBasket) f) => ref
+        .read(ramadanActionsProvider)
+        .updateBasket(plan.id, suggested, f);
+
+    Future<void> renew(RamadanBasket Function(RamadanBasket) f) async {
+      if (open.isNotEmpty &&
+          !await _confirm(context, r.record, r.unrecordedAsk)) {
+        return;
+      }
+      change(f);
+    }
+
+    Widget row(BasketItem i) {
+      final bool have = i.state == BasketState.have;
+      final bool bought = i.state == BasketState.bought;
+      final bool recorded = bought && i.txnId != null && known.contains(i.txnId);
+      final int? sum = i.totalMinor;
+      return Row(
+        children: <Widget>[
+          Checkbox(
+            value: bought,
+            onChanged: recorded
+                ? null
+                : (bool? v) => change((RamadanBasket b) => b.withItem(
+                    i.copyWith(
+                        state: v ?? false
+                            ? BasketState.bought
+                            : BasketState.need,
+                        clearTxn: true))),
+          ),
+          Expanded(
+            child: InkWell(
+              borderRadius: BorderRadius.circular(8),
+              onTap: recorded
+                  ? null
+                  : () => _ItemSheet.show(context, i, cur, change),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                child: Row(
+                  children: <Widget>[
+                    Expanded(
+                      child: Text(
+                          i.quantity == 1
+                              ? r.item(i)
+                              : '${r.item(i)} × ${quantityText(i.quantity)}',
+                          style: t.bodyMedium?.copyWith(
+                              color: have || bought ? c.textMuted : null)),
+                    ),
+                    const SizedBox(width: DsSpacing.sm),
+                    Text(
+                        have
+                            ? r.have
+                            : recorded
+                                ? r.recordedTag
+                                : sum == null
+                                    ? ''
+                                    : money(sum),
+                        style: t.bodySmall?.copyWith(color: c.textMuted)),
+                    if (!recorded)
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(
+                            start: DsSpacing.xs),
+                        child: Icon(Icons.more_horiz_rounded,
+                            size: 18, color: c.textFaint),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      );
+    }
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(DsSpacing.lg),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 640),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  IconButton(
+                    tooltip:
+                        MaterialLocalizations.of(context).backButtonTooltip,
+                    icon: const Icon(Icons.arrow_back_rounded),
+                    onPressed: () => context.canPop()
+                        ? context.pop()
+                        : context.go('/ramadan'),
+                  ),
+                  Expanded(
+                    child: Text(r.basketTitle(basket.region),
+                        style:
+                            t.titleLarge?.copyWith(color: c.onPage)),
+                  ),
+                  PopupMenuButton<VoidCallback>(
+                    icon: Icon(Icons.more_vert_rounded, color: c.onPageMuted),
+                    color: c.bgElevated,
+                    onSelected: (VoidCallback f) => f(),
+                    itemBuilder: (_) => <PopupMenuEntry<VoidCallback>>[
+                      for (final BasketRegion g in BasketRegion.values)
+                        CheckedPopupMenuItem<VoidCallback>(
+                          checked: basket.region == g,
+                          value: () =>
+                              change((RamadanBasket b) => b.inRegion(g)),
+                          child: Text(r.region(g)),
+                        ),
+                      const PopupMenuDivider(),
+                      PopupMenuItem<VoidCallback>(
+                        value: () async {
+                          if (await _confirm(
+                              context, r.newList, r.newListAsk)) {
+                            await renew((RamadanBasket b) => b.restarted());
+                          }
+                        },
+                        child: Text(r.newList),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              const SizedBox(height: DsSpacing.sm),
+              GlassCard(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: Text(
+                              total.priced == 0
+                                  ? r.sum
+                                  : r.sumOf(total.priced, ahead.length),
+                              style: t.bodyMedium),
+                        ),
+                        Text(total.priced == 0 ? '—' : money(total.minor),
+                            style: t.titleMedium
+                                ?.copyWith(fontWeight: FontWeight.w700)),
+                      ],
+                    ),
+                    if (total.priced > 0 && total.minor > left)
+                      Text(r.overLeft,
+                          style:
+                              t.bodySmall?.copyWith(color: c.warning)),
+                    const SizedBox(height: DsSpacing.md),
+                    DsButton(
+                      label: r.send,
+                      icon: Icons.ios_share_rounded,
+                      expand: true,
+                      onPressed: () => basket.toBuy.isEmpty
+                          ? AppNotify.info(r.allBought)
+                          : BasketShareSheet.show(context, basket, cur),
+                    ),
+                    const SizedBox(height: DsSpacing.sm),
+                    DsButton(
+                      label: r.record,
+                      icon: Icons.receipt_long_outlined,
+                      variant: DsButtonVariant.secondary,
+                      expand: true,
+                      onPressed: () => open.isEmpty
+                          ? AppNotify.info(r.nothingToRecord)
+                          : _record(context, ref, plan, open, r),
+                    ),
+                  ],
+                ),
+              ),
+              if (report.current >= 1 &&
+                  !report.ended &&
+                  basket.items.any((BasketItem i) =>
+                      RamadanBasket.fresh.contains(i.key) &&
+                      i.state == BasketState.bought)) ...<Widget>[
+                const SizedBox(height: DsSpacing.sm),
+                TextButton.icon(
+                  icon: const Icon(Icons.refresh_rounded, size: 18),
+                  label: Text(r.renewFresh),
+                  onPressed: () => renew((RamadanBasket b) => b.freshAgain()),
+                ),
+              ],
+              for (final BasketGroup g in BasketGroup.values) ...<Widget>[
+                const SizedBox(height: DsSpacing.gridGap),
+                GlassCard(
+                  padding: const EdgeInsetsDirectional.fromSTEB(
+                      DsSpacing.xs, DsSpacing.md, DsSpacing.md, DsSpacing.sm),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(
+                            start: DsSpacing.md),
+                        child: Text(r.group(g),
+                            style: t.titleSmall
+                                ?.copyWith(fontWeight: FontWeight.w700)),
+                      ),
+                      for (final BasketItem i in basket.items)
+                        if (i.group == g) row(i),
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: TextButton.icon(
+                          icon: const Icon(Icons.add_rounded, size: 18),
+                          label: Text(r.add),
+                          onPressed: () async {
+                            final String? name = await askItemName(context);
+                            if (name == null) return;
+                            change((RamadanBasket b) =>
+                                b.withItems(<BasketItem>[
+                                  ...b.items,
+                                  BasketItem(
+                                    key:
+                                        'own-${AppClock.now().microsecondsSinceEpoch.toRadixString(36)}',
+                                    group: g,
+                                    name: name,
+                                  ),
+                                ]));
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _record(BuildContext context, WidgetRef ref, SeasonPlan plan,
+      List<BasketItem> open, RamadanText r) async {
+    final String cur = plan.budget.currencyCode;
+    final RamadanActions actions = ref.read(ramadanActionsProvider);
+    final String description = r.basketTitle(
+        plan.ramadan?.basket?.region ?? BasketRegion.ofCurrency(cur));
+    final ({int minor, int priced}) total = RamadanBasket.total(open);
+    final bool? receipt = await showDialog<bool>(
+      context: context,
+      builder: (BuildContext ctx) => SimpleDialog(
+        title: Text(r.record),
+        children: <Widget>[
+          if (total.minor > 0)
+            SimpleDialogOption(
+              onPressed: () => Navigator.of(ctx).pop(false),
+              child: ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.sell_outlined),
+                title: Text(r.recordPrices),
+                subtitle: Text(
+                    '${r.sumOf(total.priced, open.length)}: ${ltr(MoneyFormatter.format(Money(total.minor, cur), trimWholeDecimals: true))}'),
+              ),
+            ),
+          SimpleDialogOption(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.receipt_long_outlined),
+              title: Text(r.recordReceipt),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (receipt == null || !context.mounted) return;
+    int? amount;
+    if (receipt) {
+      final double? v = await showAmountDialog(context,
+          title: r.receiptTotal, currency: cur);
+      if (v == null) return;
+      amount = Money.fromDouble(v, cur).minorUnits;
+    }
+    final int done = await actions.recordPurchases(plan,
+        description: description, receiptMinor: amount);
+    if (done > 0) AppNotify.success(r.recorded);
+  }
+}
+
+Future<bool> _confirm(BuildContext context, String title, String body) async {
+  if (!context.mounted) return false;
+  final AppLocalizations l = AppLocalizations.of(context);
+  return await showDialog<bool>(
+        context: context,
+        builder: (BuildContext ctx) => AlertDialog(
+          title: Text(title),
+          content: Text(body),
+          actions: <Widget>[
+            TextButton(
+                onPressed: () => Navigator.of(ctx).pop(false),
+                child: Text(l.cancel)),
+            TextButton(
+                onPressed: () => Navigator.of(ctx).pop(true),
+                child: Text(MaterialLocalizations.of(ctx).okButtonLabel)),
+          ],
+        ),
+      ) ??
+      false;
+}
+
+/// One item: how many, the price of one, or "I have it at home".
+class _ItemSheet extends StatefulWidget {
+  const _ItemSheet(
+      {required this.item, required this.currency, required this.change});
+  final BasketItem item;
+  final String currency;
+  final void Function(RamadanBasket Function(RamadanBasket)) change;
+
+  static Future<void> show(
+    BuildContext context,
+    BasketItem item,
+    String currency,
+    void Function(RamadanBasket Function(RamadanBasket)) change,
+  ) =>
+      showModalBottomSheet<void>(
+        useRootNavigator: true,
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: context.dsColors.surface,
+        builder: (BuildContext ctx) => Padding(
+          padding:
+              EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
+          child: _ItemSheet(item: item, currency: currency, change: change),
+        ),
+      );
+
+  @override
+  State<_ItemSheet> createState() => _ItemSheetState();
+}
+
+class _ItemSheetState extends State<_ItemSheet> {
+  late final TextEditingController _quantity =
+      TextEditingController(text: AmountInput.text(widget.item.quantity));
+  late final TextEditingController _price = TextEditingController(
+      text: _amountText(widget.item.priceMinor));
+  late BasketState _state = widget.item.state;
+
+  String _amountText(int? minor) => minor == null
+      ? ''
+      : AmountInput.text(Money(minor, widget.currency).asDouble);
+
+  @override
+  void dispose() {
+    _quantity.dispose();
+    _price.dispose();
+    super.dispose();
+  }
+
+  void _save() {
+    final double? price = parseAmount(_price.text);
+    final BasketItem next = widget.item.copyWith(
+      quantity: parseAmount(_quantity.text) ?? 1,
+      priceMinor: price == null
+          ? null
+          : Money.fromDouble(price, widget.currency).minorUnits,
+      clearPrice: price == null,
+      state: _state,
+      clearTxn: true,
+    );
+    widget.change((RamadanBasket b) => b.withItem(next));
+    Navigator.of(context).pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final RamadanText r = RamadanText(appLangOf(context));
+    final TextTheme t = Theme.of(context).textTheme;
+    final int? last = widget.item.lastPriceMinor;
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(DsSpacing.lg),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Row(
+              children: <Widget>[
+                Expanded(
+                    child: Text(r.item(widget.item), style: t.titleMedium)),
+                IconButton(
+                  tooltip: l.delete,
+                  icon: const Icon(Icons.delete_outline_rounded),
+                  onPressed: () {
+                    widget.change((RamadanBasket b) =>
+                        b.withItems(<BasketItem>[
+                          for (final BasketItem i in b.items)
+                            if (i.key != widget.item.key) i,
+                        ]));
+                    Navigator.of(context).pop();
+                  },
+                ),
+              ],
+            ),
+            const SizedBox(height: DsSpacing.sm),
+            Wrap(
+              spacing: DsSpacing.sm,
+              children: <Widget>[
+                for (final BasketState s in BasketState.values)
+                  ChoiceChip(
+                    label: Text(r.state(s)),
+                    selected: _state == s,
+                    onSelected: (_) => setState(() => _state = s),
+                  ),
+              ],
+            ),
+            const SizedBox(height: DsSpacing.md),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Expanded(
+                  child: TextField(
+                    controller: _quantity,
+                    inputFormatters: LatinDigitsFormatter.only,
+                    keyboardType:
+                        const TextInputType.numberWithOptions(decimal: true),
+                    decoration: InputDecoration(labelText: r.quantity),
+                  ),
+                ),
+                const SizedBox(width: DsSpacing.md),
+                Expanded(
+                  flex: 2,
+                  child: TextField(
+                    controller: _price,
+                    inputFormatters: LatinDigitsFormatter.only,
+                    keyboardType:
+                        const TextInputType.numberWithOptions(decimal: true),
+                    decoration: InputDecoration(
+                      labelText: r.unitPrice,
+                      suffixIcon: CurrencySuffix(widget.currency),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            if (last != null) ...<Widget>[
+              const SizedBox(height: DsSpacing.sm),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: ActionChip(
+                  avatar: const Icon(Icons.history_rounded, size: 16),
+                  label: Text(
+                      '${r.lastPrice}: ${ltr(MoneyFormatter.format(Money(last, widget.currency), trimWholeDecimals: true))}'),
+                  onPressed: () =>
+                      setState(() => _price.text = _amountText(last)),
+                ),
+              ),
+            ],
+            const SizedBox(height: DsSpacing.lg),
+            DsButton(label: l.save, expand: true, onPressed: _save),
+          ],
+        ),
+      ),
+    );
+  }
+}

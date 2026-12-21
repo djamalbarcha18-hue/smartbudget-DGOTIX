@@ -1,0 +1,213 @@
+// ignore_for_file: invalid_use_of_visible_for_testing_member
+// Pictures of the Ramadan page, its basket and its cards, for review before
+// "publish". Run by the Screenshots workflow only.
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:smartbudget/core/l10n/app_lang.dart';
+import 'package:smartbudget/core/l10n/latin_digits.dart';
+import 'package:smartbudget/core/money/money.dart';
+import 'package:smartbudget/core/settings/base_currency_controller.dart';
+import 'package:smartbudget/core/settings/islamic_features.dart';
+import 'package:smartbudget/design_system/theme/ds_theme.dart';
+import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
+import 'package:smartbudget/features/ramadan/application/ramadan_controller.dart';
+import 'package:smartbudget/features/ramadan/domain/ramadan_basket.dart';
+import 'package:smartbudget/features/ramadan/domain/ramadan_plan.dart';
+import 'package:smartbudget/features/ramadan/presentation/basket_share.dart';
+import 'package:smartbudget/features/ramadan/presentation/ramadan_basket_page.dart';
+import 'package:smartbudget/features/ramadan/presentation/ramadan_page.dart';
+import 'package:smartbudget/features/ramadan/presentation/season_home_card.dart';
+import 'package:smartbudget/features/seasons/application/seasons_controller.dart';
+import 'package:smartbudget/features/seasons/domain/season.dart';
+import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
+import 'package:smartbudget/features/transactions/domain/transaction.dart';
+import 'package:smartbudget/l10n/gen/app_localizations.dart';
+
+class _Dzd extends BaseCurrencyController {
+  @override
+  String build() => 'DZD';
+}
+
+Future<void> _loadFonts() async {
+  final List<dynamic> manifest = json.decode(
+      await rootBundle.loadString('FontManifest.json')) as List<dynamic>;
+  for (final dynamic f in manifest) {
+    final FontLoader loader = FontLoader(f['family'] as String);
+    for (final dynamic a in f['fonts'] as List<dynamic>) {
+      loader.addFont(rootBundle.load(a['asset'] as String));
+    }
+    await loader.load();
+  }
+}
+
+final DateTime _start = DateTime(2027, 2, 8);
+
+/// Made-up prices, only to fill the pictures.
+RamadanBasket _basket() {
+  RamadanBasket b = RamadanBasket.start(BasketRegion.algeria);
+  void set(String key, double q, int? da, BasketState s) => b = b.withItem(b
+      .items
+      .firstWhere((BasketItem i) => i.key == key)
+      .copyWith(
+          quantity: q, priceMinor: da == null ? null : da * 100, state: s));
+  set('semolina', 2, 500, BasketState.need);
+  set('frik', 1, 400, BasketState.need);
+  set('dates', 2, 500, BasketState.need);
+  set('oil', 1, 700, BasketState.bought);
+  set('coffee', 1, 800, BasketState.need);
+  set('sugar', 3, null, BasketState.need);
+  set('spices', 1, null, BasketState.have);
+  set('dish', 1, 200, BasketState.need);
+  return b;
+}
+
+Future<ProviderContainer> _container(DateTime today, {bool plan = true}) async {
+  SharedPreferences.setMockInitialValues(<String, Object>{});
+  IslamicFeatures.chosen.value = true;
+  IslamicFeatures.enabled.value = true;
+  final ProviderContainer c = ProviderContainer(overrides: <Override>[
+    baseCurrencyProvider.overrideWith(_Dzd.new),
+    seasonTodayProvider.overrideWithValue(today),
+  ]);
+  if (plan) {
+    await c.read(seasonStoreProvider).upsert(SeasonPlan(
+          id: 'r',
+          kind: SeasonKind.ramadan,
+          start: _start,
+          end: RamadanMath.endOf(_start, 30),
+          budget: const Money(6000000, 'DZD'),
+          saved: Money.zero('DZD'),
+          createdAt: DateTime(2027, 1, 20),
+          ramadan: RamadanDetails(
+            shares: RamadanMath.split(6000000),
+            categories: RamadanDetails.defaultCategories,
+            included: const <String>{'pantry'},
+            basket: _basket(),
+          ),
+        ));
+    int n = 0;
+    Future<void> spend(DateTime d, int da, {String? id}) async {
+      if (d.isAfter(today)) return;
+      await c.read(transactionActionsProvider).add(Transaction(
+            id: id ?? 'x${n++}',
+            date: d,
+            type: TransactionType.expense,
+            category: 'الطعام',
+            amount: Money(da * 100, 'DZD'),
+            createdAt: d,
+          ));
+    }
+
+    await spend(DateTime(2027, 1, 28), 12000, id: 'pantry');
+    await spend(DateTime(2027, 2, 9), 12000);
+    await spend(DateTime(2027, 2, 13), 100, id: 'a-daily-qalb');
+    await spend(DateTime(2027, 2, 15), 3400);
+    await spend(DateTime(2027, 2, 16), 200, id: 'b-daily-zlabia');
+    await spend(DateTime(2027, 2, 17), 120, id: 'c-daily-bread');
+    await spend(DateTime(2027, 2, 17), 500);
+    await spend(DateTime(2027, 2, 24), 11000);
+    await spend(DateTime(2027, 3, 2), 9000);
+  }
+  c.listen(transactionsProvider, (_, __) {});
+  c.listen(seasonPlansProvider, (_, __) {});
+  // Read before the test's fake clock starts, which can't finish it.
+  c.listen(hiddenSeasonCardsProvider, (_, __) {});
+  await Future<void>.delayed(const Duration(milliseconds: 50));
+  await c.read(transactionsProvider.future);
+  await c.read(seasonPlansProvider.future);
+  return c;
+}
+
+void main() {
+  setUpAll(() async {
+    GoogleFonts.config.allowRuntimeFetching = false;
+    LatinDigits.enforce();
+    await _loadFonts();
+  });
+
+  Future<void> shot(WidgetTester tester, String name, DateTime today,
+      Widget child,
+      {bool plan = true,
+      bool dark = false,
+      double height = 2400,
+      AppLang lang = AppLang.ar}) async {
+    tester.view.physicalSize = Size(1170, height);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    final ProviderContainer c =
+        (await tester.runAsync(() => _container(today, plan: plan)))!;
+    addTearDown(c.dispose);
+    final ThemeData t =
+        dark ? DsTheme.dark(lang: lang) : DsTheme.light(lang: lang);
+    await tester.pumpWidget(UncontrolledProviderScope(
+      container: c,
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        locale: Locale(lang.code),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        theme: t.copyWith(
+          textTheme: t.textTheme.apply(
+              fontFamily: 'SbPlexArabic',
+              fontFamilyFallback: <String>['SbInter']),
+        ),
+        home: Scaffold(body: SafeArea(child: child)),
+      ),
+    ));
+    await tester.runAsync(() => precacheImage(
+        const AssetImage('assets/brand/app-icon.png'),
+        tester.element(find.byType(Scaffold))));
+    await tester.pumpAndSettle();
+    await expectLater(find.byType(MaterialApp),
+        matchesGoldenFile('goldens/ramadan_$name.png'));
+  }
+
+  const Widget homeCard = Padding(
+      padding: EdgeInsets.all(DsSpacing.lg),
+      child: SingleChildScrollView(child: SeasonHomeCard()));
+
+  testWidgets('home before', (WidgetTester t) =>
+      shot(t, '1_home_before', DateTime(2027, 1, 18), homeCard,
+          plan: false, height: 700));
+  testWidgets('home during', (WidgetTester t) =>
+      shot(t, '2_home_during', DateTime(2027, 2, 17), homeCard, height: 700));
+  testWidgets('home after: Eid al-Adha', (WidgetTester t) =>
+      shot(t, '3_home_adha', DateTime(2027, 4, 25), homeCard, height: 700));
+  testWidgets('setup', (WidgetTester t) =>
+      shot(t, '4_setup', DateTime(2027, 1, 25), const RamadanPage(),
+          plan: false, height: 3000));
+  testWidgets('day 10', (WidgetTester t) =>
+      shot(t, '5_day10', DateTime(2027, 2, 17), const RamadanPage(),
+          height: 3900));
+  testWidgets('day 10 dark', (WidgetTester t) =>
+      shot(t, '6_day10_dark', DateTime(2027, 2, 17), const RamadanPage(),
+          dark: true, height: 3900));
+  testWidgets('last week', (WidgetTester t) =>
+      shot(t, '7_day25', DateTime(2027, 3, 4), const RamadanPage(),
+          height: 4500));
+  testWidgets('result', (WidgetTester t) =>
+      shot(t, '8_result', DateTime(2027, 3, 11), const RamadanPage(),
+          height: 3000));
+  testWidgets('basket', (WidgetTester t) =>
+      shot(t, '9_basket', DateTime(2027, 1, 25), const RamadanBasketPage(),
+          height: 5400));
+  testWidgets('share card', (WidgetTester t) =>
+      shot(
+          t,
+          '10_share',
+          DateTime(2027, 1, 25),
+          SingleChildScrollView(
+            child: Center(
+              child: BasketShareCard(
+                  basket: _basket(), currency: 'DZD', prices: true),
+            ),
+          ),
+          height: 4500));
+}

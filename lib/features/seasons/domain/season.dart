@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:smartbudget/core/money/money.dart';
+import 'package:smartbudget/features/ramadan/domain/ramadan_plan.dart';
 import 'package:smartbudget/features/transactions/domain/finance_calculator.dart';
 import 'package:smartbudget/features/transactions/domain/transaction.dart';
 import 'package:smartbudget/features/zakat/domain/hijri_date.dart';
@@ -22,6 +23,7 @@ class SeasonPlan {
     required this.saved,
     required this.createdAt,
     this.name = '',
+    this.ramadan,
   });
 
   final String id;
@@ -37,16 +39,26 @@ class SeasonPlan {
   final Money saved;
   final DateTime createdAt;
 
-  SeasonPlan copyWith({Money? budget, Money? saved, String? name}) =>
+  /// The Ramadan page's stages and basket (null: a plain season plan).
+  final RamadanDetails? ramadan;
+
+  SeasonPlan copyWith(
+          {Money? budget,
+          Money? saved,
+          String? name,
+          DateTime? start,
+          DateTime? end,
+          RamadanDetails? ramadan}) =>
       SeasonPlan(
         id: id,
         kind: kind,
         name: name ?? this.name,
-        start: start,
-        end: end,
+        start: start ?? this.start,
+        end: end ?? this.end,
         budget: budget ?? this.budget,
         saved: saved ?? this.saved,
         createdAt: createdAt,
+        ramadan: ramadan ?? this.ramadan,
       );
 
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -59,6 +71,7 @@ class SeasonPlan {
         'savedMinor': saved.minorUnits,
         'currency': budget.currencyCode,
         'createdAt': createdAt.toIso8601String(),
+        if (ramadan != null) 'ramadan': ramadan!.toJson(),
       };
 
   factory SeasonPlan.fromJson(Map<String, dynamic> j) {
@@ -74,6 +87,7 @@ class SeasonPlan {
       saved: Money((j['savedMinor'] as num?)?.toInt() ?? 0, cur),
       createdAt:
           DateTime.tryParse((j['createdAt'] as String?) ?? '') ?? DateTime(2026),
+      ramadan: RamadanDetails.tryParse(j['ramadan']),
     );
   }
 
@@ -190,6 +204,13 @@ abstract final class SeasonMath {
     return FinanceCalculator.summarize(inside, currency).expense;
   }
 
-  static Money spent(SeasonPlan p, List<Transaction> txns, String currency) =>
-      spentIn((start: p.start, end: p.end), txns, currency);
+  /// A Ramadan plan with stages counts only what its page counts, so both
+  /// pages show the same figure.
+  static Money spent(SeasonPlan p, List<Transaction> txns, String currency) {
+    final RamadanDetails? r = p.ramadan;
+    return r == null
+        ? spentIn((start: p.start, end: p.end), txns, currency)
+        : Money(RamadanReport.of(p, r, txns, p.end).spent,
+            p.budget.currencyCode);
+  }
 }

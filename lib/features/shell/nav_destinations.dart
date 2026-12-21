@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:smartbudget/core/settings/optional_features.dart';
 import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/core/settings/islamic_features.dart';
+import 'package:smartbudget/core/l10n/app_lang.dart';
+import 'package:smartbudget/features/ramadan/domain/ramadan_menu.dart';
+import 'package:smartbudget/features/ramadan/presentation/ramadan_text.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
 /// Logical app sections. Order + grouping is a UX decision (not bound to the
@@ -21,6 +24,7 @@ enum AppSection {
   monthlyBudget,
   goals,
   trips,
+  ramadan,
   seasons,
   daret,
   portfolio,
@@ -81,6 +85,8 @@ class NavDestination {
         AppSection.monthlyBudget => l.navMonthlyBudget,
         AppSection.goals => l.navGoals,
         AppSection.trips => l.navTrips,
+        AppSection.ramadan =>
+          RamadanText(AppLang.fromCode(l.localeName)).title,
         AppSection.seasons => l.navSeasons,
         AppSection.daret => l.navDaret,
         AppSection.portfolio => l.navPortfolio,
@@ -111,7 +117,8 @@ abstract final class AppNav {
         for (final NavDestination d in all)
           if ((isLaunched(d) || _inTesting(d)) &&
               (!d.islamic || IslamicFeatures.enabled.value) &&
-              _optionalOn(d.section))
+              _optionalOn(d.section) &&
+              (d.section != AppSection.ramadan || RamadanMenu.visible))
             d,
       ];
 
@@ -240,6 +247,14 @@ abstract final class AppNav {
       icon: Icons.auto_awesome_outlined,
       group: NavGroup.insights,
     ),
+    // Only from three weeks before Ramadan to a week after it.
+    NavDestination(
+      section: AppSection.ramadan,
+      route: '/ramadan',
+      icon: Icons.nightlight_round,
+      group: NavGroup.special,
+      islamic: true,
+    ),
     // Occasional plans: seasons, daret, projects, zakat.
     NavDestination(
       section: AppSection.seasons,
@@ -363,6 +378,8 @@ abstract final class AppMenu {
     AppSection.monthlyBudget,
     // Subscriptions & recurring: close at hand, so a charge isn't missed.
     AppSection.recurring,
+    // In its season only (see RamadanMenu); gone the rest of the year.
+    AppSection.ramadan,
     AppSection.goals,
     AppSection.debts,
     AppSection.reports,

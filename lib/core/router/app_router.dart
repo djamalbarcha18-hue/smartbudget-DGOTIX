@@ -37,6 +37,8 @@ import 'package:smartbudget/features/recurring/presentation/recurring_page.dart'
 import 'package:smartbudget/features/subscriptions/presentation/subscription_reminder_scheduler.dart';
 import 'package:smartbudget/features/reports/presentation/reports_page.dart';
 import 'package:smartbudget/features/sadaqah/presentation/sadaqah_page.dart';
+import 'package:smartbudget/features/ramadan/presentation/ramadan_basket_page.dart';
+import 'package:smartbudget/features/ramadan/presentation/ramadan_page.dart';
 import 'package:smartbudget/features/seasons/presentation/seasons_page.dart';
 import 'package:smartbudget/features/trips/presentation/trip_summary_page.dart';
 import 'package:smartbudget/features/trips/presentation/trips_page.dart';
@@ -183,6 +185,16 @@ GoRouter buildRouter(Ref ref) {
               pageBuilder: (BuildContext context, GoRouterState state) =>
                   const DsPage<void>(child: ChallengesPage()),
             ),
+          GoRoute(
+            path: '/ramadan',
+            pageBuilder: (BuildContext context, GoRouterState state) =>
+                const DsPage<void>(child: RamadanPage()),
+          ),
+          GoRoute(
+            path: '/ramadan/basket',
+            pageBuilder: (BuildContext context, GoRouterState state) =>
+                const DsPage<void>(child: RamadanBasketPage()),
+          ),
           GoRoute(
             path: '/seasons',
             pageBuilder: (BuildContext context, GoRouterState state) =>
@@ -369,6 +381,7 @@ const Set<AppSection> _implementedSections = <AppSection>{
   AppSection.recurring,
   AppSection.monthlyBudget,
   AppSection.goals,
+  AppSection.ramadan,
   AppSection.seasons,
   AppSection.trips,
   AppSection.daret,
