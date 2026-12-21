@@ -236,7 +236,8 @@ class _RamadanCard extends ConsumerWidget {
         r.dayOf(RamadanMath.dayNumber(moment.start, today)),
       _ => r.result,
     };
-    String line = r.prepare;
+    final bool basketTime = RamadanMoment.basketTime(moment.start, today);
+    String line = basketTime ? r.prepareBasket : r.prepare;
     RamadanStage? stage;
     if (report != null) {
       if (report.ended) {
@@ -316,6 +317,18 @@ class _RamadanCard extends ConsumerWidget {
                           spent: stage.spent,
                           budget: stage.budget < 1 ? 1 : stage.budget),
                     ],
+                    if (basketTime && report != null)
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: TextButton.icon(
+                          style: TextButton.styleFrom(
+                              padding: EdgeInsets.zero),
+                          icon: const Icon(Icons.shopping_basket_outlined,
+                              size: 18),
+                          label: Text(r.prepareBasket),
+                          onPressed: () => context.push('/ramadan/basket'),
+                        ),
+                      ),
                     if (RamadanMoment.greets(moment.start, today))
                       Align(
                         alignment: AlignmentDirectional.centerStart,

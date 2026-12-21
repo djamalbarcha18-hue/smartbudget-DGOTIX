@@ -18,6 +18,7 @@ import 'package:smartbudget/core/settings/islamic_features.dart';
 import 'package:smartbudget/design_system/theme/ds_theme.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/features/ramadan/application/ramadan_controller.dart';
+import 'package:smartbudget/features/ramadan/domain/giving_baskets.dart';
 import 'package:smartbudget/features/ramadan/domain/ramadan_basket.dart';
 import 'package:smartbudget/features/ramadan/domain/ramadan_plan.dart';
 import 'package:smartbudget/features/ramadan/presentation/basket_share.dart';
@@ -91,6 +92,28 @@ Future<ProviderContainer> _container(DateTime today, {bool plan = true}) async {
             categories: RamadanDetails.defaultCategories,
             included: const <String>{'pantry'},
             basket: _basket(),
+            giving: GivingBaskets(
+              count: 20,
+              ready: 12,
+              given: 5,
+              fundMinor: 3000000,
+              items: <BasketItem>[
+                for (final (String k, double q, int da)
+                    in const <(String, double, int)>[
+                  ('semolina', 1, 1000),
+                  ('oil', 1, 650),
+                  ('sugar', 2, 100),
+                  ('coffee', 1, 300),
+                  ('tomato', 1, 150),
+                  ('dates', 1, 200),
+                ])
+                  BasketItem(
+                      key: k,
+                      group: BasketGroup.food,
+                      quantity: q,
+                      priceMinor: da * 100),
+              ],
+            ),
           ),
         ));
     int n = 0;
@@ -202,6 +225,14 @@ void main() {
   testWidgets('basket', (WidgetTester t) =>
       shot(t, '9_basket', DateTime(2027, 1, 25), const RamadanBasketPage(),
           height: 5400));
+  testWidgets('baskets to give', (WidgetTester t) =>
+      shot(t, '15_giving', DateTime(2027, 1, 30),
+          const RamadanBasketPage(giving: true), height: 4200));
+  testWidgets('home, basket time', (WidgetTester t) =>
+      shot(t, '16_home_basket', DateTime(2027, 1, 28), homeCard, height: 800));
+  testWidgets('home, basket time, no plan', (WidgetTester t) =>
+      shot(t, '17_home_basket_new', DateTime(2027, 1, 28), homeCard,
+          plan: false, height: 700));
   testWidgets('home, Ramadan coming', (WidgetTester t) =>
       shot(t, '11_home_greeting', DateTime(2027, 2, 6), homeCard, height: 800));
   testWidgets('home, Eid', (WidgetTester t) =>

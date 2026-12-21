@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:smartbudget/features/ramadan/domain/giving_baskets.dart';
 import 'package:smartbudget/features/ramadan/domain/ramadan_basket.dart';
 import 'package:smartbudget/features/seasons/domain/season.dart';
 import 'package:smartbudget/features/transactions/domain/transaction.dart';
@@ -23,6 +24,7 @@ class RamadanDetails {
     this.excluded = const <String>{},
     this.from,
     this.basket,
+    this.giving,
     this.dailyPrices = const <String, int>{},
     this.ownDaily = const <String, String>{},
   });
@@ -40,6 +42,9 @@ class RamadanDetails {
   /// A plan made during Ramadan counts from this day (null: from its start).
   final DateTime? from;
   final RamadanBasket? basket;
+
+  /// Baskets prepared for families (null: none).
+  final GivingBaskets? giving;
 
   /// Small daily buys (bread, qalb el louz…): the last amount typed for
   /// each, and the ones the user added (key -> name).
@@ -63,6 +68,7 @@ class RamadanDetails {
     Set<String>? included,
     Set<String>? excluded,
     RamadanBasket? basket,
+    GivingBaskets? giving,
     Map<String, int>? dailyPrices,
     Map<String, String>? ownDaily,
   }) =>
@@ -73,6 +79,7 @@ class RamadanDetails {
         excluded: excluded ?? this.excluded,
         from: from,
         basket: basket ?? this.basket,
+        giving: giving ?? this.giving,
         dailyPrices: dailyPrices ?? this.dailyPrices,
         ownDaily: ownDaily ?? this.ownDaily,
       );
@@ -84,6 +91,7 @@ class RamadanDetails {
         if (excluded.isNotEmpty) 'out': excluded.toList(),
         if (from != null) 'from': from!.toIso8601String(),
         if (basket != null) 'basket': basket!.toJson(),
+        if (giving != null) 'giving': giving!.toJson(),
         if (dailyPrices.isNotEmpty) 'daily': dailyPrices,
         if (ownDaily.isNotEmpty) 'ownDaily': ownDaily,
       };
@@ -96,6 +104,7 @@ class RamadanDetails {
     Set<String> ids(Object? x) =>
         x is List ? <String>{for (final Object? i in x) '$i'} : <String>{};
     final Object? b = v['basket'];
+    final Object? g = v['giving'];
     final Object? daily = v['daily'];
     final Object? own = v['ownDaily'];
     return RamadanDetails(
@@ -105,6 +114,7 @@ class RamadanDetails {
       excluded: ids(v['out']),
       from: DateTime.tryParse('${v['from']}'),
       basket: b is Map ? RamadanBasket.fromJson(b) : null,
+      giving: g is Map ? GivingBaskets.fromJson(g) : null,
       dailyPrices: <String, int>{
         if (daily is Map)
           for (final MapEntry<dynamic, dynamic> e in daily.entries)

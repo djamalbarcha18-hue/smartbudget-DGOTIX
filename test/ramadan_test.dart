@@ -11,12 +11,14 @@ import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/core/settings/islamic_features.dart';
 import 'package:smartbudget/features/ramadan/application/ramadan_controller.dart';
+import 'package:smartbudget/features/ramadan/domain/giving_baskets.dart';
 import 'package:smartbudget/features/ramadan/domain/ramadan_basket.dart';
 import 'package:smartbudget/features/ramadan/domain/ramadan_menu.dart';
 import 'package:smartbudget/features/ramadan/domain/ramadan_plan.dart';
 import 'package:smartbudget/features/ramadan/domain/season_slot.dart';
 import 'package:smartbudget/features/ramadan/presentation/basket_share.dart';
 import 'package:smartbudget/features/ramadan/presentation/greeting_card.dart';
+import 'package:smartbudget/features/ramadan/presentation/ramadan_basket_page.dart';
 import 'package:smartbudget/features/ramadan/presentation/ramadan_page.dart';
 import 'package:smartbudget/features/ramadan/presentation/ramadan_text.dart';
 import 'package:smartbudget/features/ramadan/presentation/season_home_card.dart';
@@ -386,6 +388,112 @@ void main() {
     expect(await hidden(DateTime(2027, 2, 17), 2, islamic: false), isFalse);
   });
 
+  group('baskets to give', () {
+    // One basket: 2 oil at 700 and 1 semolina at 1,100 = 2,500 DA.
+    const GivingBaskets g = GivingBaskets(count: 20, items: <BasketItem>[
+      BasketItem(
+          key: 'oil', group: BasketGroup.food, quantity: 2, priceMinor: 70000),
+      BasketItem(
+          key: 'semolina', group: BasketGroup.food, priceMinor: 110000),
+    ]);
+
+    test('the worked example: 20 baskets of 2,500 DA', () {
+      expect(g.each.minor, _da(2500));
+      expect(g.totalMinor, _da(50000));
+      expect(g.affordable(_da(30000)), 12);
+      expect(g.affordable(_da(2499)), 0);
+      final RamadanBasket all = g.shopping(BasketRegion.algeria);
+      expect(all.items.first.quantity, 40);
+      expect(RamadanBasket.total(all.toBuy).minor, g.totalMinor);
+      expect(
+          basketAsText(const RamadanText(AppLang.ar), all, 'DZD',
+              prices: false,
+              title: const RamadanText(AppLang.ar).shoppingFor(20)),
+          allOf(contains('مشتريات 20 قفة'), contains('زيت × 40')));
+    });
+
+    test('no figure without a price', () {
+      const GivingBaskets n = GivingBaskets(
+          items: <BasketItem>[BasketItem(key: 'oil', group: BasketGroup.food)]);
+      expect(n.affordable(_da(30000)), isNull);
+      expect(n.allPriced, isFalse);
+    });
+
+    test('given ≤ ready ≤ count, whatever is changed', () {
+      GivingBaskets b = g.copyWith(ready: 12, given: 5);
+      expect((b.ready, b.given), (12, 5));
+      b = b.copyWith(count: 4);
+      expect((b.count, b.ready, b.given), (4, 4, 4));
+      expect(b.copyWith(ready: 2).given, 2);
+      expect(b.copyWith(count: 0).count, 1);
+    });
+
+    test('prices typed for the home basket are offered, not counted', () {
+      final RamadanBasket home = RamadanBasket.start(BasketRegion.algeria)
+          .withItem(const BasketItem(
+              key: 'oil', group: BasketGroup.food, priceMinor: 70000));
+      final GivingBaskets s = GivingBaskets.start(BasketRegion.algeria, home);
+      final BasketItem oil =
+          s.items.firstWhere((BasketItem i) => i.key == 'oil');
+      expect((oil.priceMinor, oil.lastPriceMinor), (null, 70000));
+      expect(s.each.priced, 0);
+    });
+
+    test('they survive saving', () {
+      final SeasonPlan p = _plan(
+          details: _plan().ramadan!.copyWith(
+              giving: g.copyWith(
+                  ready: 12,
+                  given: 5,
+                  fundMinor: _da(30000),
+                  txnIds: <String>{'x'})));
+      expect(SeasonPlan.fromJson(p.toJson()).toJson(), p.toJson());
+      expect(SeasonPlan.fromJson(p.toJson()).ramadan!.giving!.given, 5);
+    });
+
+    for (final DateTime day in <DateTime>[
+      DateTime(2027, 1, 30),
+      DateTime(2027, 2, 10),
+    ]) {
+      test('recorded as charity on ${day.month}/${day.day}, outside the plan',
+          () async {
+        final ProviderContainer c = _container(day);
+        addTearDown(c.dispose);
+        c.listen(transactionsProvider, (_, __) {});
+        final RamadanActions a = c.read(ramadanActionsProvider);
+        await c.read(seasonStoreProvider).upsert(_plan());
+        await c.read(transactionsProvider.future);
+        await a.updateGiving('r', BasketRegion.algeria, (_) => g);
+        await a.recordGiving(
+            _plan(), BasketRegion.algeria, _da(50000), 'قفف التوزيع');
+        await pumpEventQueue();
+        final SeasonPlan p = (await c.read(seasonStoreProvider).all()).single;
+        final List<Transaction> txns =
+            c.read(transactionsProvider).requireValue;
+        expect(txns.single.category, 'صدقة وتبرّعات');
+        expect(p.ramadan!.giving!.recorded(txns, 'DZD'), _da(50000));
+        expect(p.ramadan!.giving!.count, 20);
+        // The home's Ramadan budget is untouched.
+        expect(RamadanReport.of(p, p.ramadan!, txns, day).spent, 0);
+        // Deleted: no longer recorded.
+        await c.read(transactionActionsProvider).delete(txns.single.id);
+        await pumpEventQueue();
+        expect(
+            p.ramadan!.giving!
+                .recorded(c.read(transactionsProvider).requireValue, 'DZD'),
+            0);
+      });
+    }
+
+    test('Home puts the basket forward from 25 January to 4 February', () {
+      expect(RamadanMoment.basketTime(_start, DateTime(2027, 1, 24)), isFalse);
+      expect(RamadanMoment.basketTime(_start, DateTime(2027, 1, 25)), isTrue);
+      expect(RamadanMoment.basketTime(_start, DateTime(2027, 2, 4)), isTrue);
+      expect(RamadanMoment.basketTime(_start, DateTime(2027, 2, 5)), isFalse);
+      expect(RamadanMoment.greets(_start, DateTime(2027, 2, 5)), isTrue);
+    });
+  });
+
   group('the basket', () {
     test('regions add their own items and keep what was touched', () {
       expect(RamadanBasket.start(BasketRegion.common).items, hasLength(20));
@@ -607,6 +715,36 @@ void main() {
           .tap(find.textContaining(const RamadanText(AppLang.ar).sendGreeting));
       await tester.pumpAndSettle();
       expect(find.byType(GreetingCard), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  for (final String lang in <String>['ar', 'fr']) {
+    testWidgets('small phone, $lang: baskets to give, counted and followed',
+        (WidgetTester tester) async {
+      final ProviderContainer c = _container(DateTime(2027, 1, 30));
+      addTearDown(c.dispose);
+      await c.read(seasonStoreProvider).upsert(_plan(
+          details: _plan().ramadan!.copyWith(
+              giving: const GivingBaskets(
+                  count: 20,
+                  ready: 12,
+                  given: 5,
+                  fundMinor: 3000000,
+                  items: <BasketItem>[
+            BasketItem(
+                key: 'oil', group: BasketGroup.food, priceMinor: 250000),
+          ]))));
+      await pump(tester, c, const RamadanBasketPage(), lang: lang);
+      final RamadanText r = RamadanText(AppLang.fromCode(lang));
+      await tester.tap(find.text(r.toGive));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('50,000'), findsOneWidget);
+      expect(find.text(r.makesBaskets(12)), findsOneWidget);
+      await tester.tap(find.text(r.useThisNumber));
+      await tester.pumpAndSettle();
+      expect(find.text(r.of('12', '12')), findsOneWidget);
+      expect(find.text(r.of('5', '12')), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }

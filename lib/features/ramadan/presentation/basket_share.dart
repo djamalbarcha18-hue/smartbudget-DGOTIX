@@ -27,12 +27,12 @@ String quantityText(double q) =>
 
 /// The list as plain text: what is left to buy, prices only when asked for.
 String basketAsText(RamadanText r, RamadanBasket basket, String currency,
-    {required bool prices}) {
+    {required bool prices, String? title}) {
   final List<BasketItem> items = basket.toBuy;
   String money(int m) =>
       MoneyFormatter.format(Money(m, currency), trimWholeDecimals: true);
   final ({int minor, int priced}) total = RamadanBasket.total(items);
-  final StringBuffer out = StringBuffer('${r.basketTitle(basket.region)}\n');
+  final StringBuffer out = StringBuffer('${title ?? r.basketTitle(basket.region)}\n');
   for (final BasketGroup g in BasketGroup.values) {
     final List<BasketItem> of = <BasketItem>[
       for (final BasketItem i in items)
@@ -65,10 +65,14 @@ class BasketShareCard extends StatelessWidget {
     required this.basket,
     required this.currency,
     required this.prices,
+    this.title,
   });
   final RamadanBasket basket;
   final String currency;
   final bool prices;
+
+  /// Null: the basket's own name.
+  final String? title;
 
   /// Drawn at this width and exported three times larger (1080 px). A long
   /// list makes a taller picture, never smaller letters.
@@ -104,7 +108,7 @@ class BasketShareCard extends StatelessWidget {
                   child: Row(
                     children: <Widget>[
                       Expanded(
-                        child: Text(r.basketTitle(basket.region),
+                        child: Text(title ?? r.basketTitle(basket.region),
                             style: base.copyWith(
                                 color: RamadanColors.cream,
                                 fontSize: 24,
@@ -217,12 +221,14 @@ class BasketShareCard extends StatelessWidget {
 /// The preview before sending: with or without prices, as a picture or text.
 class BasketShareSheet extends StatefulWidget {
   const BasketShareSheet(
-      {super.key, required this.basket, required this.currency});
+      {super.key, required this.basket, required this.currency, this.title});
   final RamadanBasket basket;
   final String currency;
+  final String? title;
 
   static Future<void> show(
-          BuildContext context, RamadanBasket basket, String currency) =>
+          BuildContext context, RamadanBasket basket, String currency,
+          {String? title}) =>
       showModalBottomSheet<void>(
         useRootNavigator: true,
         context: context,
@@ -230,7 +236,8 @@ class BasketShareSheet extends StatefulWidget {
         backgroundColor: context.dsColors.surface,
         builder: (_) => FractionallySizedBox(
           heightFactor: 0.92,
-          child: BasketShareSheet(basket: basket, currency: currency),
+          child: BasketShareSheet(
+              basket: basket, currency: currency, title: title),
         ),
       );
 
@@ -271,7 +278,7 @@ class _BasketShareSheetState extends State<BasketShareSheet> {
         ? TripShareOutcome.failed
         : await shareTripImage(png,
             // A link to tap: a phone can't scan a code on its own screen.
-            text: '${r.basketTitle(widget.basket.region)}\n'
+            text: '${widget.title ?? r.basketTitle(widget.basket.region)}\n'
                 '${AppConfig.appName} · ${r.makeYours}\n'
                 '${AppConfig.appShareUrl}',
             filename: 'smartbudget-ramadan.png');
@@ -282,7 +289,8 @@ class _BasketShareSheetState extends State<BasketShareSheet> {
   Future<void> _sendText(RamadanText r) async {
     setState(() => _busy = true);
     final NativeShareResult out = await shareNatively(
-        text: basketAsText(r, widget.basket, widget.currency, prices: _prices));
+        text: basketAsText(r, widget.basket, widget.currency,
+            prices: _prices, title: widget.title));
     if (out == NativeShareResult.unsupported) AppNotify.error(r.shareFailed);
     if (mounted) setState(() => _busy = false);
   }
@@ -324,6 +332,7 @@ class _BasketShareSheetState extends State<BasketShareSheet> {
                       basket: widget.basket,
                       currency: widget.currency,
                       prices: _prices,
+                      title: widget.title,
                     ),
                   ),
                 ),
