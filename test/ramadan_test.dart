@@ -211,6 +211,16 @@ void main() {
     });
   });
 
+  test('a daily figure has no stray cents', () {
+    final SeasonPlan p = _plan(
+        details: RamadanDetails(
+            shares: <int>[0, _da(10000), 0, 0, _da(50000)],
+            categories: const <String>['الطعام']));
+    final RamadanReport r =
+        RamadanReport.of(p, p.ramadan!, const <Transaction>[], _start);
+    expect(r.available, _da(1428)); // 10,000 / 7 = 1,428.57
+  });
+
   group('when it shows', () {
     RamadanPhase? on(int m, int d) =>
         RamadanMoment.of(const <SeasonPlan>[], DateTime(2027, m, d)).phase;
@@ -496,6 +506,13 @@ void main() {
     addTearDown(c.dispose);
     await pump(tester, c, const SeasonHomeCard());
     expect(find.text('رمضان بعد 21 يومًا'), findsOneWidget);
+    // With a plan, during Ramadan: today's figure on the card.
+    final ProviderContainer d = _container(DateTime(2027, 2, 8));
+    addTearDown(d.dispose);
+    await d.read(seasonStoreProvider).upsert(_plan());
+    await pump(tester, d, const SeasonHomeCard());
+    expect(find.text('اليوم 1 من رمضان'), findsOneWidget);
+    expect(find.textContaining('المتاح لك اليوم'), findsOneWidget);
     c = _container(DateTime(2027, 4, 5));
     addTearDown(c.dispose);
     await pump(tester, c, const SeasonHomeCard());

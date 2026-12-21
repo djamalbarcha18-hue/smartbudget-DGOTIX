@@ -113,7 +113,7 @@ class RamadanBasketPage extends ConsumerWidget {
                       child: Text(
                           i.quantity == 1
                               ? r.item(i)
-                              : '${r.item(i)}  ${ltr('× ${quantityText(i.quantity)}')}',
+                              : '${r.item(i)} × ${quantityText(i.quantity)}',
                           style: t.bodyMedium?.copyWith(
                               color: have || bought ? c.textMuted : null)),
                     ),

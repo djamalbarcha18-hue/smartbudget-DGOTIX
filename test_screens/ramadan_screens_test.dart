@@ -117,6 +117,9 @@ Future<ProviderContainer> _container(DateTime today, {bool plan = true}) async {
   }
   c.listen(transactionsProvider, (_, __) {});
   c.listen(seasonPlansProvider, (_, __) {});
+  // Read before the test's fake clock starts, which can't finish it.
+  c.listen(hiddenSeasonCardsProvider, (_, __) {});
+  await Future<void>.delayed(const Duration(milliseconds: 50));
   await c.read(transactionsProvider.future);
   await c.read(seasonPlansProvider.future);
   return c;

@@ -382,7 +382,12 @@ class RamadanReport {
       if (before <= 0) {
         exhausted = true;
       } else {
-        available = before ~/ daysLeft - spentToday;
+        // Rounded down, to whole units once it is a real sum: "1,946", not
+        // "1,946.66".
+        final int unit = p.budget.currency.minorPerUnit;
+        int share = before ~/ daysLeft;
+        if (share >= 100 * unit) share -= share % unit;
+        available = share - spentToday;
       }
     }
 
