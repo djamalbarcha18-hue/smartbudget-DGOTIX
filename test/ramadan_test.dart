@@ -760,8 +760,16 @@ void main() {
         find.byKey(const ValueKey<String>('ramadan-total')), '70000');
     await tester.pumpAndSettle();
     final Finder million =
-        find.textContaining(RegExp(r'^\W*7\W* مليون$', unicode: true));
+        find.textContaining(RegExp(r'^\W*7\W* ملايين$', unicode: true));
     expect(million, findsOneWidget);
+    await tester.enterText(
+        find.byKey(const ValueKey<String>('ramadan-total')), '120000');
+    await tester.pumpAndSettle();
+    expect(find.textContaining(RegExp(r'^\W*12\W* مليون$', unicode: true)),
+        findsOneWidget);
+    await tester.enterText(
+        find.byKey(const ValueKey<String>('ramadan-total')), '70000');
+    await tester.pumpAndSettle();
     Centimes.enabled.value = false;
     await tester.pumpAndSettle();
     expect(million, findsNothing);
