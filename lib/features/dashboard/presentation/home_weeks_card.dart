@@ -18,6 +18,7 @@ import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/design_system/tokens/ds_typography.dart';
 import 'package:smartbudget/features/dashboard/application/dashboard_controller.dart';
 import 'package:smartbudget/features/dashboard/domain/month_weeks.dart';
+import 'package:smartbudget/features/ramadan/application/ramadan_controller.dart';
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
 import 'package:smartbudget/features/transactions/domain/categories.dart';
 import 'package:smartbudget/features/transactions/domain/finance_calculator.dart';
@@ -45,6 +46,10 @@ class _HomeWeeksCardState extends ConsumerState<HomeWeeksCard> {
     }
     final int year = ref.watch(selectedYearProvider);
     final int month = ref.watch(selectedMonthProvider).clamp(1, 12);
+    // During Ramadan its own weeks are followed instead.
+    if (ref.watch(ramadanReplacesWeeksProvider((year: year, month: month)))) {
+      return const SizedBox.shrink();
+    }
     final String currency = ref.watch(baseCurrencyProvider);
     final List<MonthWeek> weeks = MonthWeeks.of(
       monthTxns: ref.watch(monthTransactionsProvider),

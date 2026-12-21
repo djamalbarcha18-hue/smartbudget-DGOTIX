@@ -92,6 +92,39 @@ class RamadanText {
       _g.pick('المصاريف المحسوبة', 'Counted expenses', fr: 'Dépenses comptées', id: 'Pengeluaran yang dihitung', es: 'Gastos contados', tr: 'Sayılan harcamalar', ms: 'Belanja yang dikira', ur: 'شمار شدہ اخراجات');
   String get alsoMonthly =>
       _g.pick('هذه المصاريف محسوبة أيضًا في ميزانيتك الشهرية', 'These expenses also count in your monthly budget', fr: 'Ces dépenses comptent aussi dans votre budget mensuel', id: 'Pengeluaran ini juga dihitung dalam anggaran bulanan Anda', es: 'Estos gastos también cuentan en tu presupuesto mensual', tr: 'Bu harcamalar aylık bütçende de sayılır', ms: 'Belanja ini turut dikira dalam bajet bulanan anda', ur: 'یہ اخراجات آپ کے ماہانہ بجٹ میں بھی شمار ہوتے ہیں');
+  String get ramadanGreeting =>
+      _g.pick('رمضان مبارك', 'Ramadan Mubarak', fr: 'Ramadan Moubarak', id: 'Selamat Ramadan', es: 'Feliz Ramadán', tr: 'Hayırlı Ramazanlar', ms: 'Selamat Ramadan', ur: 'رمضان مبارک');
+  String get ramadanWish =>
+      _g.pick('تقبّل الله منا ومنكم الصيام والقيام', 'May Allah accept our fasting and prayers', fr: 'Qu’Allah accepte notre jeûne et nos prières', id: 'Semoga Allah menerima puasa dan ibadah kita', es: 'Que Allah acepte nuestro ayuno y nuestras oraciones', tr: 'Allah oruçlarımızı ve ibadetlerimizi kabul etsin', ms: 'Semoga Allah menerima puasa dan ibadah kita', ur: 'اللہ ہمارے روزے اور عبادات قبول فرمائے');
+  String get ramadanInvite =>
+      _g.pick('سيّر ميزانية شهر رمضان مع SmartBudget', 'Plan your Ramadan budget with SmartBudget', fr: 'Préparez votre budget du Ramadan avec SmartBudget', id: 'Siapkan anggaran Ramadan dengan SmartBudget', es: 'Prepara tu presupuesto de Ramadán con SmartBudget', tr: 'Ramazan bütçeni SmartBudget ile hazırla', ms: 'Sediakan bajet Ramadan dengan SmartBudget', ur: 'SmartBudget کے ساتھ رمضان کا بجٹ بنائیں');
+  String get scanLantern =>
+      _g.pick('امسح الفانوس واكتشف الميزات', 'Scan the lantern to discover more', fr: 'Scannez la lanterne et découvrez', id: 'Pindai lentera dan jelajahi fiturnya', es: 'Escanea el farol y descubre más', tr: 'Feneri tara, keşfet', ms: 'Imbas tanglung dan terokai cirinya', ur: 'فانوس اسکین کریں اور خصوصیات دیکھیں');
+  /// The last line of the Ramadan card, with the company's site.
+  String together(String site) => _g.pick(
+      'مع $site رمضان يجمعنا', 'Ramadan brings us together · $site',
+      fr: 'Ramadan nous réunit · $site',
+      id: 'Ramadan menyatukan kita · $site',
+      es: 'Ramadán nos une · $site',
+      tr: 'Ramazan bizi buluşturur · $site',
+      ms: 'Ramadan menyatukan kita · $site',
+      ur: 'رمضان ہمیں جوڑتا ہے · $site');
+  String get eidGreeting =>
+      _g.pick('عيدكم مبارك', 'Eid Mubarak', fr: 'Aïd Moubarak', id: 'Selamat Idulfitri', es: 'Feliz Eid', tr: 'Bayramınız mübarek olsun', ms: 'Selamat Hari Raya', ur: 'عید مبارک');
+  String get eidWish =>
+      _g.pick('تقبّل الله منا ومنكم', 'May Allah accept from us and from you', fr: 'Qu’Allah accepte de nous et de vous', id: 'Mohon maaf lahir dan batin', es: 'Que Allah acepte de nosotros y de vosotros', tr: 'Nice mutlu bayramlara', ms: 'Maaf zahir dan batin', ur: 'اللہ ہم سے اور آپ سے قبول فرمائے');
+  String get sendGreeting =>
+      _g.pick('أرسل التهنئة', 'Send the greeting', fr: 'Envoyer les vœux', id: 'Kirim ucapan', es: 'Enviar la felicitación', tr: 'Tebriği gönder', ms: 'Hantar ucapan', ur: 'مبارکباد بھیجیں');
+  String get eidCardBody =>
+      _g.pick('هنّئ أحبابك ببطاقة جاهزة', 'Greet your loved ones with a ready card', fr: 'Souhaitez l’Aïd à vos proches avec une carte prête', id: 'Ucapkan selamat dengan kartu siap kirim', es: 'Felicita a los tuyos con una tarjeta lista', tr: 'Hazır kartla sevdiklerini kutla', ms: 'Ucap selamat dengan kad sedia dihantar', ur: 'تیار کارڈ سے اپنوں کو مبارکباد دیں');
+  String get goodbye =>
+      _g.pick('تقبّل الله طاعتكم. نلتقي في رمضان القادم إن شاء الله', 'May Allah accept your good deeds. See you next Ramadan, God willing', fr: 'Qu’Allah accepte vos bonnes actions. À l’année prochaine, si Dieu le veut', id: 'Semoga Allah menerima amal Anda. Sampai jumpa Ramadan depan, insyaallah', es: 'Que Allah acepte vuestras buenas obras. Hasta el próximo Ramadán, si Dios quiere', tr: 'Allah kabul etsin. Gelecek Ramazan’da görüşmek üzere, inşallah', ms: 'Semoga Allah menerima amalan anda. Jumpa lagi Ramadan depan, insya-Allah', ur: 'اللہ آپ کی عبادات قبول فرمائے۔ اگلے رمضان ملیں گے، ان شاء اللہ');
+  String get goodbyeNext =>
+      _g.pick('تبقى خطتك محفوظة. القادم: ميزانية عيد الأضحى', 'Your plan stays saved. Next: the Eid al-Adha budget', fr: 'Votre plan reste enregistré. Ensuite : le budget de l’Aïd al-Adha', id: 'Rencana Anda tetap tersimpan. Berikutnya: anggaran Iduladha', es: 'Tu plan queda guardado. Lo siguiente: el presupuesto de Eid al-Adha', tr: 'Planın kayıtlı kalır. Sırada: Kurban Bayramı bütçesi', ms: 'Pelan anda kekal disimpan. Seterusnya: bajet Aidiladha', ur: 'آپ کا منصوبہ محفوظ رہے گا۔ اگلا: عید الاضحیٰ کا بجٹ');
+  String get eidToday =>
+      _g.pick('أُعلن العيد اليوم؟', 'Is Eid announced for today?', fr: 'L’Aïd est annoncé pour aujourd’hui ?', id: 'Idulfitri diumumkan hari ini?', es: '¿Se anunció Eid para hoy?', tr: 'Bayram bugün mü ilan edildi?', ms: 'Aidilfitri diumumkan hari ini?', ur: 'کیا آج عید کا اعلان ہوا؟');
+  String get eidTodayYes =>
+      _g.pick('نعم، اليوم عيد', 'Yes, today is Eid', fr: 'Oui, c’est l’Aïd', id: 'Ya, hari ini Idulfitri', es: 'Sí, hoy es Eid', tr: 'Evet, bugün bayram', ms: 'Ya, hari ini raya', ur: 'جی، آج عید ہے');
   String get expensesHint =>
       _g.pick('أزل العلامة عمّا لا يخص رمضان، أو أضف ما اشتريته قبله', 'Untick what isn’t for Ramadan, or add what you bought before it', fr: 'Décochez ce qui ne concerne pas Ramadan, ou ajoutez vos achats d’avant', id: 'Hapus centang yang bukan untuk Ramadan, atau tambahkan yang dibeli sebelumnya', es: 'Desmarca lo que no es de Ramadán o añade lo comprado antes', tr: 'Ramazan’a ait olmayanı kaldır ya da önceden aldığını ekle', ms: 'Nyahtanda yang bukan untuk Ramadan, atau tambah yang dibeli sebelumnya', ur: 'جو رمضان کا نہیں اسے ہٹائیں، یا پہلے کی خریداری شامل کریں');
   String get noExpenses =>

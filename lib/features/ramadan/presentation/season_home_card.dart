@@ -16,6 +16,7 @@ import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/features/ramadan/application/ramadan_controller.dart';
 import 'package:smartbudget/features/ramadan/domain/ramadan_plan.dart';
 import 'package:smartbudget/features/ramadan/domain/season_slot.dart';
+import 'package:smartbudget/features/ramadan/presentation/greeting_card.dart';
 import 'package:smartbudget/features/ramadan/presentation/ramadan_art.dart';
 import 'package:smartbudget/features/ramadan/presentation/ramadan_text.dart';
 import 'package:smartbudget/features/seasons/domain/season.dart';
@@ -64,6 +65,7 @@ class SeasonHomeCard extends ConsumerWidget {
           second: r.notNow,
           onSecond: hide,
         ),
+      EidSlot() => _EidCard(onHide: hide),
       RamadanSlot(phase: RamadanPhase.next) => _Plain(
           icon: Icons.flag_outlined,
           title: r.nextTitle,
@@ -135,6 +137,63 @@ class _Plain extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// The three days of Eid.
+class _EidCard extends StatelessWidget {
+  const _EidCard({required this.onHide});
+  final VoidCallback onHide;
+
+  @override
+  Widget build(BuildContext context) {
+    final RamadanText r = RamadanText(appLangOf(context));
+    final TextTheme t = Theme.of(context).textTheme;
+    return ClipRRect(
+      borderRadius: DsRadius.brLg,
+      child: ZellijPanel(
+        tile: 36,
+        child: Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(
+              DsSpacing.lg, DsSpacing.md, DsSpacing.xs, DsSpacing.md),
+          child: Row(
+            children: <Widget>[
+              const Lantern(state: LanternState.lit, height: 64),
+              const SizedBox(width: DsSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(r.eidGreeting,
+                        style: t.titleMedium?.copyWith(
+                            color: RamadanColors.cream,
+                            fontWeight: FontWeight.w700)),
+                    Text(r.eidCardBody,
+                        style:
+                            t.bodySmall?.copyWith(color: RamadanColors.sky)),
+                    TextButton.icon(
+                      style: TextButton.styleFrom(
+                          foregroundColor: RamadanColors.gold,
+                          padding: EdgeInsets.zero),
+                      icon: const Icon(Icons.ios_share_rounded, size: 18),
+                      label: Text(r.sendGreeting),
+                      onPressed: () =>
+                          GreetingSheet.show(context, Greeting.eid),
+                    ),
+                  ],
+                ),
+              ),
+              IconButton(
+                tooltip: r.notNow,
+                icon: const Icon(Icons.close_rounded,
+                    size: 18, color: RamadanColors.sky),
+                onPressed: onHide,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -257,6 +316,19 @@ class _RamadanCard extends ConsumerWidget {
                           spent: stage.spent,
                           budget: stage.budget < 1 ? 1 : stage.budget),
                     ],
+                    if (RamadanMoment.greets(moment.start, today))
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: TextButton.icon(
+                          style: TextButton.styleFrom(
+                              padding: EdgeInsets.zero),
+                          icon: const Icon(Icons.ios_share_rounded, size: 18),
+                          label:
+                              Text('${r.ramadanGreeting} · ${r.sendGreeting}'),
+                          onPressed: () =>
+                              GreetingSheet.show(context, Greeting.ramadan),
+                        ),
+                      ),
                   ],
                 ),
               ),

@@ -104,6 +104,9 @@ Future<void> _start() async {
     // The app's typeface.
     yield LicenseEntryWithLineBreaks(<String>['IBM Plex'],
         await rootBundle.loadString('assets/fonts/OFL-IBMPlex.txt'));
+    // The Arabic greetings on the Ramadan and Eid cards.
+    yield LicenseEntryWithLineBreaks(<String>['Aref Ruqaa'],
+        await rootBundle.loadString('assets/fonts/ruqaa/OFL-ArefRuqaa.txt'));
     // The trip item icons in SbIcons are Lucide's.
     yield LicenseEntryWithLineBreaks(<String>['Lucide'],
         await rootBundle.loadString('assets/fonts/LICENSE-Lucide.txt'));

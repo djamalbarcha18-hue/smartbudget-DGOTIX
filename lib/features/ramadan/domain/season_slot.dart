@@ -49,6 +49,13 @@ class RamadanMoment {
     return null;
   }
 
+  /// When the Ramadan greeting is offered: its last three days of waiting
+  /// and its first day.
+  static bool greets(DateTime start, DateTime today) {
+    final int day = RamadanMath.dayNumber(start, today);
+    return day >= -2 && day <= 1;
+  }
+
   /// The Ramadan in season on [today], or the next one.
   static RamadanMoment of(List<SeasonPlan> plans, DateTime today) {
     final int year = SeasonCalendar.hijriYear(today);
@@ -104,6 +111,16 @@ sealed class SeasonSlot {
           return const AskIslamicSlot();
         }
       } else if (islamic) {
+        // The three days of Eid: the greeting, whether or not there is a
+        // plan (its result stays on the Ramadan page and comes back after).
+        final int day = RamadanMath.dayNumber(m.start, today);
+        final int days = RamadanMath.daysOf(m.start, m.end);
+        final EidSlot eid = EidSlot(m.start.year);
+        if (day > days &&
+            day <= days + RamadanMath.eidDays &&
+            !hidden.contains(eid.key)) {
+          return eid;
+        }
         final bool planned = m.plan?.ramadan != null;
         final bool late =
             phase == RamadanPhase.after || phase == RamadanPhase.next;
@@ -135,6 +152,11 @@ sealed class SeasonSlot {
 /// "Show Islamic features?", not answered yet.
 class AskIslamicSlot extends SeasonSlot {
   const AskIslamicSlot() : super('ask-islamic');
+}
+
+/// Eid al-Fitr: a greeting to send.
+class EidSlot extends SeasonSlot {
+  EidSlot(int year) : super('eid-$year');
 }
 
 class RamadanSlot extends SeasonSlot {

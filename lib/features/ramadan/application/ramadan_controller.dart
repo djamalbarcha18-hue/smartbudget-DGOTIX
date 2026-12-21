@@ -32,6 +32,22 @@ final ramadanMomentProvider = Provider<RamadanMoment>((ref) => RamadanMoment.of(
     ref.watch(seasonPlansProvider).valueOrNull ?? const <SeasonPlan>[],
     ref.watch(seasonTodayProvider)));
 
+/// Whether Home leaves out the month's weeks for ([year], [month]): only
+/// while Ramadan runs, for a user with a Ramadan plan, and only for the
+/// months it falls in. Its weeks start on other days, and two "week 2" with
+/// different figures would look like a mistake.
+final ramadanReplacesWeeksProvider =
+    Provider.family<bool, ({int year, int month})>((ref, m) {
+  if (!ref.watch(islamicFeaturesProvider)) return false;
+  final RamadanMoment r = ref.watch(ramadanMomentProvider);
+  if (r.phase != RamadanPhase.during || r.plan?.ramadan == null) return false;
+  final DateTime last =
+      addDays(r.start, RamadanMath.daysOf(r.start, r.end) - 1);
+  final int at = m.year * 12 + m.month;
+  return at >= r.start.year * 12 + r.start.month &&
+      at <= last.year * 12 + last.month;
+});
+
 /// Seasonal cards closed by the user (null while they are being read, so a
 /// closed card doesn't flash at start). Kept on the device.
 final hiddenSeasonCardsProvider =
@@ -119,6 +135,18 @@ class RamadanActions {
           createdAt: existing?.createdAt ?? AppClock.now(),
           ramadan: details,
         ));
+  }
+
+  /// Eid was announced after 29 days: today is its first day.
+  Future<void> endAfter29(SeasonPlan plan) async {
+    final List<SeasonPlan> all = await _ref.read(seasonStoreProvider).all();
+    for (final SeasonPlan p in all) {
+      if (p.id != plan.id) continue;
+      await _ref
+          .read(seasonStoreProvider)
+          .upsert(p.copyWith(end: RamadanMath.endOf(p.start, 29)));
+      return;
+    }
   }
 
   /// Changes the plan as it is stored now, so two quick taps both count.
