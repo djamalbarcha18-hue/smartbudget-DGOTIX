@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:smartbudget/core/config/app_config.dart';
 import 'package:smartbudget/core/l10n/app_lang.dart';
+import 'package:smartbudget/core/money/centimes.dart';
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/core/settings/islamic_features.dart';
@@ -748,6 +749,31 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('dinars are also said in millions, unless turned off',
+      (WidgetTester tester) async {
+    addTearDown(() => Centimes.enabled.value = true);
+    final ProviderContainer c = _container(DateTime(2027, 1, 25));
+    addTearDown(c.dispose);
+    await pump(tester, c, const RamadanPage());
+    await tester.enterText(
+        find.byKey(const ValueKey<String>('ramadan-total')), '70000');
+    await tester.pumpAndSettle();
+    final Finder million =
+        find.textContaining(RegExp(r'^\W*7\W* ملايين$', unicode: true));
+    expect(million, findsOneWidget);
+    await tester.enterText(
+        find.byKey(const ValueKey<String>('ramadan-total')), '120000');
+    await tester.pumpAndSettle();
+    expect(find.textContaining(RegExp(r'^\W*12\W* مليون$', unicode: true)),
+        findsOneWidget);
+    await tester.enterText(
+        find.byKey(const ValueKey<String>('ramadan-total')), '70000');
+    await tester.pumpAndSettle();
+    Centimes.enabled.value = false;
+    await tester.pumpAndSettle();
+    expect(million, findsNothing);
+  });
 
   testWidgets('home: the card in season, nothing out of it',
       (WidgetTester tester) async {

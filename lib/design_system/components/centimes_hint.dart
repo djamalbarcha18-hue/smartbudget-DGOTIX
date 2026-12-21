@@ -12,8 +12,15 @@ String? centimesText(AppLocalizations l, Money money) {
   final CentimesReading? r = Centimes.read(money);
   if (r == null) return null;
   final String n = ltr(r.number);
+  // Arabic counts 3 to 10 in the plural: "7 ملايين", but "12 مليون" and
+  // "4.5 مليون".
+  final int? whole = int.tryParse(r.number);
+  final bool few = l.localeName.startsWith('ar') &&
+      whole != null &&
+      whole >= 3 &&
+      whole <= 10;
   final String s = r.unit == CentimesUnit.million
-      ? l.centimesMillion(n)
+      ? (few ? '$n ملايين' : l.centimesMillion(n))
       : l.centimesThousand(n);
   return r.approx ? '≈ $s' : s;
 }

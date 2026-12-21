@@ -9,6 +9,7 @@ import 'package:smartbudget/core/money/money_formatter.dart';
 import 'package:smartbudget/core/text/ltr.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/design_system/components/amount_dialog.dart';
+import 'package:smartbudget/design_system/components/centimes_hint.dart';
 import 'package:smartbudget/design_system/components/currency_suffix.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
@@ -292,6 +293,12 @@ class _HomeBasket extends ConsumerWidget {
                             style: t.titleMedium
                                 ?.copyWith(fontWeight: FontWeight.w700)),
                       ],
+                    ),
+                    Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: CentimesHint(Money(total.minor, cur),
+                          style:
+                              t.bodySmall?.copyWith(color: c.textMuted)),
                     ),
                     if (total.priced > 0 && total.minor > left)
                       Text(r.overLeft,

@@ -210,6 +210,19 @@ void main() {
   testWidgets('setup', (WidgetTester t) =>
       shot(t, '4_setup', DateTime(2027, 1, 25), const RamadanPage(),
           plan: false, height: 3000));
+  testWidgets('setup, total typed', (WidgetTester t) async {
+    await shot(t, '18_setup_blank', DateTime(2027, 1, 25), const RamadanPage(),
+        plan: false, height: 1500);
+    await t.enterText(
+        find.byKey(const ValueKey<String>('ramadan-total')), '70000');
+    FocusManager.instance.primaryFocus?.unfocus();
+    await t.pumpAndSettle();
+    await expectLater(find.byType(MaterialApp),
+        matchesGoldenFile('goldens/ramadan_19_setup_total.png'));
+  });
+  testWidgets('before Ramadan', (WidgetTester t) =>
+      shot(t, '20_before', DateTime(2027, 1, 25), const RamadanPage(),
+          height: 2400));
   testWidgets('day 10', (WidgetTester t) =>
       shot(t, '5_day10', DateTime(2027, 2, 17), const RamadanPage(),
           height: 3900));
