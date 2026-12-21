@@ -249,7 +249,7 @@ void main() {
           plan: false, height: 3000));
   testWidgets('setup, total typed', (WidgetTester t) async {
     await shot(t, '18_setup_blank', DateTime(2027, 1, 25), const RamadanPage(),
-        plan: false, height: 1500);
+        plan: false, height: 2400);
     await t.enterText(
         find.byKey(const ValueKey<String>('ramadan-total')), '70000');
     FocusManager.instance.primaryFocus?.unfocus();

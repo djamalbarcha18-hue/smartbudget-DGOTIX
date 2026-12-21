@@ -220,7 +220,7 @@ class _RamadanSetupState extends ConsumerState<RamadanSetup> {
                       child: Row(
                         children: <Widget>[
                           Expanded(
-                            child: Text('${r.stage(i)} · ${r.topic(i)}',
+                            child: Text('${r.stage(i)} · ${r.topicWith(i, eid: _eid > 0)}',
                                 style: t.bodyMedium),
                           ),
                           const SizedBox(width: DsSpacing.sm),

@@ -321,7 +321,7 @@ class _Body extends ConsumerWidget {
               BudgetProgressBar(
                   spent: s.spent, budget: s.budget < 1 ? 1 : s.budget),
               const SizedBox(height: DsSpacing.xs),
-              Text(r.topic(s.index), style: muted),
+              Text(r.topicWith(s.index, eid: report.hasEid), style: muted),
             ],
           ),
         );
@@ -345,7 +345,7 @@ class _Body extends ConsumerWidget {
                   child: Text(
                       s.done
                           ? r.stage(s.index)
-                          : '${r.stage(s.index)} · ${r.topic(s.index)}',
+                          : '${r.stage(s.index)} · ${r.topicWith(s.index, eid: report.hasEid)}',
                       style: t.bodyMedium),
                 ),
               ],
