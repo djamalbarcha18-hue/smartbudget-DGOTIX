@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:smartbudget/core/config/app_config.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
@@ -13,6 +14,7 @@ import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/features/ramadan/presentation/ramadan_art.dart';
 import 'package:smartbudget/features/ramadan/presentation/ramadan_text.dart';
+import 'package:smartbudget/features/share/domain/share_qr.dart';
 import 'package:smartbudget/features/trips/data/trip_image_share.dart';
 
 enum Greeting {
@@ -45,34 +47,32 @@ class GreetingCard extends StatelessWidget {
         child: ZellijPanel(
           tile: 60,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 36, 24, 28),
+            padding: const EdgeInsets.fromLTRB(24, 30, 24, 24),
             child: Column(
               children: <Widget>[
-                if (eid)
-                  const Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Lantern(state: LanternState.lit, height: 110),
-                      Padding(
-                        padding: EdgeInsets.only(top: 44),
-                        child: Lantern(state: LanternState.lit, height: 110),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.only(top: 44),
-                        child: Lantern(state: LanternState.lit, height: 110),
-                      ),
-                      Lantern(state: LanternState.lit, height: 110),
-                    ],
-                  )
-                else
-                  const Lantern(state: LanternState.lit, height: 190),
+                // The code is the light of the lantern: it opens the app's
+                // site from another phone, or from paper.
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    if (eid)
+                      const Lantern(state: LanternState.lit, height: 86),
+                    PaneLantern(
+                      height: eid ? 280 : 310,
+                      child: SvgPicture.string(
+                          ShareQr.svg(AppConfig.appShareUrl, size: 256)),
+                    ),
+                    if (eid)
+                      const Lantern(state: LanternState.lit, height: 86),
+                  ],
+                ),
                 const Spacer(),
                 // A plain field: the pattern never runs under the words.
                 Container(
                   width: double.infinity,
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
                   decoration: const BoxDecoration(
                       color: RamadanColors.night, borderRadius: DsRadius.brXl),
                   child: Column(
