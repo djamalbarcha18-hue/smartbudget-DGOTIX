@@ -42,8 +42,12 @@ class GreetingCard extends StatelessWidget {
             .copyWith(color: RamadanColors.cream, height: 1.4);
     final bool eid = greeting == Greeting.eid;
     return MediaQuery.withNoTextScaling(
-      child: SizedBox.fromSize(
-        size: size,
+      child: Container(
+        width: size.width,
+        height: size.height,
+        // The light stops at the card's edge.
+        clipBehavior: Clip.hardEdge,
+        decoration: const BoxDecoration(color: RamadanColors.night),
         child: ZellijPanel(
           tile: 60,
           child: Padding(
