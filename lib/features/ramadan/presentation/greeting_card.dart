@@ -6,6 +6,7 @@ import 'package:flutter/rendering.dart';
 
 import 'package:smartbudget/core/config/app_config.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
+import 'package:smartbudget/core/text/ltr.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/notifications/app_notify.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
@@ -59,7 +60,9 @@ class GreetingCard extends StatelessWidget {
             Image.asset(picture, fit: BoxFit.cover),
             beside(
               top: 28,
-              child: Directionality(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Directionality(
                 textDirection: TextDirection.ltr,
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -74,6 +77,7 @@ class GreetingCard extends StatelessWidget {
                         style: base.copyWith(
                             fontSize: 14, fontWeight: FontWeight.w700)),
                   ],
+                ),
                 ),
               ),
             ),
@@ -120,7 +124,7 @@ class GreetingCard extends StatelessWidget {
             // The invitation comes with Ramadan only.
             if (!eid)
               beside(
-                top: 344,
+                top: 334,
                 child: Text(r.ramadanInvite,
                     textAlign: TextAlign.center,
                     style: base.copyWith(
@@ -128,10 +132,19 @@ class GreetingCard extends StatelessWidget {
               ),
             Positioned(
               right: 14,
+              left: 14,
               bottom: 10,
-              child: Text('dgotix.com',
-                  textDirection: TextDirection.ltr,
-                  style: base.copyWith(fontSize: 10)),
+              child: eid
+                  ? Text('dgotix.com',
+                      textAlign: TextAlign.right,
+                      textDirection: TextDirection.ltr,
+                      style: base.copyWith(fontSize: 10))
+                  : Text(r.together(ltr('dgotix.com')),
+                      textAlign: TextAlign.center,
+                      style: base.copyWith(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: RamadanColors.gold)),
             ),
           ],
         ),

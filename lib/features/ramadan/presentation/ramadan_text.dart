@@ -97,7 +97,16 @@ class RamadanText {
   String get ramadanWish =>
       _g.pick('تقبّل الله منا ومنكم الصيام والقيام', 'May Allah accept our fasting and prayers', fr: 'Qu’Allah accepte notre jeûne et nos prières', id: 'Semoga Allah menerima puasa dan ibadah kita', es: 'Que Allah acepte nuestro ayuno y nuestras oraciones', tr: 'Allah oruçlarımızı ve ibadetlerimizi kabul etsin', ms: 'Semoga Allah menerima puasa dan ibadah kita', ur: 'اللہ ہمارے روزے اور عبادات قبول فرمائے');
   String get ramadanInvite =>
-      _g.pick('جهّز ميزانية رمضان مع SmartBudget', 'Plan your Ramadan budget with SmartBudget', fr: 'Préparez votre budget du Ramadan avec SmartBudget', id: 'Siapkan anggaran Ramadan dengan SmartBudget', es: 'Prepara tu presupuesto de Ramadán con SmartBudget', tr: 'Ramazan bütçeni SmartBudget ile hazırla', ms: 'Sediakan bajet Ramadan dengan SmartBudget', ur: 'SmartBudget کے ساتھ رمضان کا بجٹ بنائیں');
+      _g.pick('سيّر ميزانية شهر رمضان مع SmartBudget', 'Plan your Ramadan budget with SmartBudget', fr: 'Préparez votre budget du Ramadan avec SmartBudget', id: 'Siapkan anggaran Ramadan dengan SmartBudget', es: 'Prepara tu presupuesto de Ramadán con SmartBudget', tr: 'Ramazan bütçeni SmartBudget ile hazırla', ms: 'Sediakan bajet Ramadan dengan SmartBudget', ur: 'SmartBudget کے ساتھ رمضان کا بجٹ بنائیں');
+  /// The last line of the Ramadan card, with the company's site.
+  String together(String site) => _g.pick(
+      'مع $site رمضان يجمعنا', 'Ramadan brings us together · $site',
+      fr: 'Ramadan nous réunit · $site',
+      id: 'Ramadan menyatukan kita · $site',
+      es: 'Ramadán nos une · $site',
+      tr: 'Ramazan bizi buluşturur · $site',
+      ms: 'Ramadan menyatukan kita · $site',
+      ur: 'رمضان ہمیں جوڑتا ہے · $site');
   String get eidGreeting =>
       _g.pick('عيدكم مبارك', 'Eid Mubarak', fr: 'Aïd Moubarak', id: 'Selamat Idulfitri', es: 'Feliz Eid', tr: 'Bayramınız mübarek olsun', ms: 'Selamat Hari Raya', ur: 'عید مبارک');
   String get eidWish =>

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -312,6 +314,15 @@ void main() {
 
     test('the code in the greeting picture leads to the app’s address', () {
       expect(GreetingCard.codeUrl, AppConfig.appShareUrl);
+    });
+
+    test('the greeting letters are a font the app can read', () {
+      final List<int> head =
+          File('assets/fonts/ruqaa/ArefRuqaa-Greetings.ttf')
+              .readAsBytesSync()
+              .take(4)
+              .toList();
+      expect(head, <int>[0, 1, 0, 0]);
     });
 
     test('a link goes with the invitation, never with the Eid greeting', () {
