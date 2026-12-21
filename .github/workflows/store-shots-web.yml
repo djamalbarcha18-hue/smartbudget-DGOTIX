@@ -1,0 +1,38 @@
+name: Store pictures web bundle
+
+# Builds the web app with no server (local sign-in, sample data, nothing
+# reaches Supabase) and puts it on the branch store-shots-web, to photograph
+# real screens for the Google Play listing. Never deploys anything.
+on:
+  push:
+    branches: ["tools/store-shots"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          flutter-version: 3.47.5
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - name: Build (no server)
+        run: |
+          flutter build web --release --no-web-resources-cdn --base-href / \
+            --dart-define=BUILD_ID=store-shots
+          tool/finish_web_build.sh store-shots
+          rm -f build/web/sw.js
+          echo '// no offline copy' > build/web/offline.js
+      - name: Push the bundle
+        run: |
+          cd build/web
+          git init -q -b store-shots-web
+          git config user.name "store-shots"; git config user.email "store-shots@users.noreply.github.com"
+          git add -A && git commit -qm "Web bundle for store pictures ($GITHUB_SHA)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" store-shots-web
