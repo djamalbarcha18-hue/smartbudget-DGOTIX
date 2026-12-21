@@ -90,6 +90,8 @@ class RamadanText {
       _g.pick('العيد', 'Eid', fr: 'Aïd', id: 'Idulfitri', es: 'Eid', tr: 'Bayram', ms: 'Raya', ur: 'عید');
   String get expenses =>
       _g.pick('المصاريف المحسوبة', 'Counted expenses', fr: 'Dépenses comptées', id: 'Pengeluaran yang dihitung', es: 'Gastos contados', tr: 'Sayılan harcamalar', ms: 'Belanja yang dikira', ur: 'شمار شدہ اخراجات');
+  String get alsoMonthly =>
+      _g.pick('هذه المصاريف محسوبة أيضًا في ميزانيتك الشهرية', 'These expenses also count in your monthly budget', fr: 'Ces dépenses comptent aussi dans votre budget mensuel', id: 'Pengeluaran ini juga dihitung dalam anggaran bulanan Anda', es: 'Estos gastos también cuentan en tu presupuesto mensual', tr: 'Bu harcamalar aylık bütçende de sayılır', ms: 'Belanja ini turut dikira dalam bajet bulanan anda', ur: 'یہ اخراجات آپ کے ماہانہ بجٹ میں بھی شمار ہوتے ہیں');
   String get expensesHint =>
       _g.pick('أزل العلامة عمّا لا يخص رمضان، أو أضف ما اشتريته قبله', 'Untick what isn’t for Ramadan, or add what you bought before it', fr: 'Décochez ce qui ne concerne pas Ramadan, ou ajoutez vos achats d’avant', id: 'Hapus centang yang bukan untuk Ramadan, atau tambahkan yang dibeli sebelumnya', es: 'Desmarca lo que no es de Ramadán o añade lo comprado antes', tr: 'Ramazan’a ait olmayanı kaldır ya da önceden aldığını ekle', ms: 'Nyahtanda yang bukan untuk Ramadan, atau tambah yang dibeli sebelumnya', ur: 'جو رمضان کا نہیں اسے ہٹائیں، یا پہلے کی خریداری شامل کریں');
   String get noExpenses =>

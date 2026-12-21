@@ -408,7 +408,17 @@ class _Body extends ConsumerWidget {
             children: <Widget>[
               Icon(Icons.checklist_rounded, color: c.brand),
               const SizedBox(width: DsSpacing.md),
-              Expanded(child: Text(r.expenses, style: t.titleSmall)),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(r.expenses, style: t.titleSmall),
+                    // One set of expenses, not a second budget.
+                    Text(r.alsoMonthly, style: muted),
+                  ],
+                ),
+              ),
+              const SizedBox(width: DsSpacing.sm),
               Text('${report.counted.length}', style: muted),
               Icon(Icons.chevron_right_rounded, color: c.textFaint),
             ],

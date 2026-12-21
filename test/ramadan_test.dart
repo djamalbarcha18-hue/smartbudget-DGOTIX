@@ -496,6 +496,7 @@ void main() {
       final RamadanText r = RamadanText(AppLang.fromCode(lang));
       expect(find.text(r.leftToPrepare), findsOneWidget);
       expect(find.text(r.basket), findsOneWidget);
+      expect(find.text(r.alsoMonthly), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }
