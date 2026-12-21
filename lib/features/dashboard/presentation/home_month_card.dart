@@ -18,7 +18,6 @@ import 'package:smartbudget/design_system/motion/ds_counting_text.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/design_system/tokens/ds_typography.dart';
-import 'package:smartbudget/features/budget/application/budget_controller.dart';
 import 'package:smartbudget/features/budget/application/budget_month_view.dart';
 import 'package:smartbudget/features/budget/domain/daily_allowance.dart';
 import 'package:smartbudget/features/dashboard/application/dashboard_controller.dart';

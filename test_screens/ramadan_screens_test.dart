@@ -187,6 +187,7 @@ void main() {
       {bool plan = true,
       int eid = 0,
       bool budgets = false,
+      bool settle = true,
       bool dark = false,
       double height = 2400,
       AppLang lang = AppLang.ar}) async {
@@ -220,7 +221,14 @@ void main() {
     await tester.runAsync(() => precacheImage(
         const AssetImage(GreetingCard.picture),
         tester.element(find.byType(Scaffold))));
-    await tester.pumpAndSettle();
+    if (settle) {
+      await tester.pumpAndSettle();
+    } else {
+      // A page with a running shimmer never settles: let it draw a while.
+      for (int i = 0; i < 8; i++) {
+        await tester.pump(const Duration(milliseconds: 400));
+      }
+    }
     await expectLater(find.byType(MaterialApp),
         matchesGoldenFile('goldens/ramadan_$name.png'));
   }
@@ -273,11 +281,11 @@ void main() {
   testWidgets('monthly budget, Ramadan line', (WidgetTester t) =>
       shot(t, '32_budget_line', DateTime(2027, 2, 17),
           const MonthlyBudgetPage(),
-          budgets: true, height: 3600));
+          budgets: true, settle: false, height: 3600));
   testWidgets('monthly budget, Ramadan line, English', (WidgetTester t) =>
       shot(t, '33_budget_line_en', DateTime(2027, 2, 17),
           const MonthlyBudgetPage(),
-          budgets: true, height: 3600, lang: AppLang.en));
+          budgets: true, settle: false, height: 3600, lang: AppLang.en));
   testWidgets('basket', (WidgetTester t) =>
       shot(t, '9_basket', DateTime(2027, 1, 25), const RamadanBasketPage(),
           height: 5400));
