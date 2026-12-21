@@ -294,13 +294,16 @@ class _Body extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              Row(
+              // The amounts go under the name when a narrow screen can't hold
+              // both.
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: DsSpacing.sm,
                 children: <Widget>[
-                  Expanded(
-                    child: Text('${r.stage(s.index)} · ${r.now}',
-                        style: t.titleSmall
-                            ?.copyWith(fontWeight: FontWeight.w700)),
-                  ),
+                  Text('${r.stage(s.index)} · ${r.now}',
+                      style: t.titleSmall
+                          ?.copyWith(fontWeight: FontWeight.w700)),
                   Text(r.of(money(s.spent), money(s.budget < 0 ? 0 : s.budget)),
                       style: muted),
                 ],
@@ -317,18 +320,26 @@ class _Body extends ConsumerWidget {
       final bool over = s.done && s.left < 0;
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: DsSpacing.md),
-        child: Row(
+        child: Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: DsSpacing.sm,
           children: <Widget>[
-            if (s.done) ...<Widget>[
-              Icon(Icons.check_rounded, size: 18, color: c.textMuted),
-              const SizedBox(width: DsSpacing.xs),
-            ],
-            Expanded(
-              child: Text(
-                  s.done
-                      ? r.stage(s.index)
-                      : '${r.stage(s.index)} · ${r.topic(s.index)}',
-                  style: t.bodyMedium),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                if (s.done) ...<Widget>[
+                  Icon(Icons.check_rounded, size: 18, color: c.textMuted),
+                  const SizedBox(width: DsSpacing.xs),
+                ],
+                Flexible(
+                  child: Text(
+                      s.done
+                          ? r.stage(s.index)
+                          : '${r.stage(s.index)} · ${r.topic(s.index)}',
+                      style: t.bodyMedium),
+                ),
+              ],
             ),
             Text(
                 s.done
