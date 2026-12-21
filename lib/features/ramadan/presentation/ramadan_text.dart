@@ -329,6 +329,18 @@ class RamadanText {
   String topic(int i) =>
       <String>[topic0, topic1, topic2, topic3, topic4][i];
 
+  /// With Eid money set, Eid clothes leave the weeks: week 3 is the home's
+  /// shopping and the last week Zakat al-Fitr.
+  String topicWith(int i, {required bool eid}) => !eid || i < 3
+      ? topic(i)
+      : i == 3
+          ? topic3NoEid
+          : topic4NoEid;
+  String get topic3NoEid =>
+      _g.pick('مشتريات البيت', 'Home shopping', fr: 'Courses de la maison', id: 'Belanja rumah', es: 'Compras de casa', tr: 'Ev alışverişi', ms: 'Belian rumah', ur: 'گھر کی خریداری');
+  String get topic4NoEid =>
+      _g.pick('زكاة الفطر', 'Zakat al-Fitr', fr: 'Zakat al-Fitr', id: 'Zakat fitrah', es: 'Zakat al-Fitr', tr: 'Fitre', ms: 'Zakat fitrah', ur: 'صدقۂ فطر');
+
   /// "Ramadan in 21 days" (Arabic counts days in its own forms).
   String startsIn(String season, int days) => days <= 0
       ? season
