@@ -1,3 +1,4 @@
+// ignore_for_file: invalid_use_of_visible_for_testing_member
 // Pictures of the Ramadan page, its basket and its cards, for review before
 // "publish". Run by the Screenshots workflow only.
 import 'dart:convert';
