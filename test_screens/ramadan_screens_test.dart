@@ -238,6 +238,40 @@ void main() {
   testWidgets('basket', (WidgetTester t) =>
       shot(t, '9_basket', DateTime(2027, 1, 25), const RamadanBasketPage(),
           height: 5400));
+  testWidgets('basket: a price, then all recorded', (WidgetTester t) async {
+    await shot(t, '21_basket_some', DateTime(2027, 2, 17),
+        const RamadanBasketPage(), height: 4800);
+    await t.tap(find.text('فريك'));
+    await t.pumpAndSettle();
+    await expectLater(find.byType(MaterialApp),
+        matchesGoldenFile('goldens/ramadan_22_basket_price.png'));
+    await t.tap(find.text('التالي'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('حفظ'));
+    await t.pumpAndSettle();
+    final ProviderContainer c =
+        ProviderScope.containerOf(t.element(find.byType(RamadanBasketPage)));
+    await t.runAsync(() async {
+      final RamadanActions a = c.read(ramadanActionsProvider);
+      await a.updateBasket(
+          'r',
+          BasketRegion.algeria,
+          (RamadanBasket b) => b.withItems(<BasketItem>[
+                for (final BasketItem i in b.items)
+                  i.state == BasketState.have
+                      ? i
+                      : i.copyWith(state: BasketState.bought),
+              ]));
+      final SeasonPlan p = (await c.read(seasonStoreProvider).all()).single;
+      await a.recordPurchases(p, description: 'قفة رمضان');
+      await a.recordPurchases(p,
+          description: 'قفة رمضان', receiptMinor: 650000);
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    });
+    await t.pumpAndSettle();
+    await expectLater(find.byType(MaterialApp),
+        matchesGoldenFile('goldens/ramadan_23_basket_recorded.png'));
+  });
   testWidgets('baskets to give', (WidgetTester t) =>
       shot(t, '15_giving', DateTime(2027, 1, 30),
           const RamadanBasketPage(giving: true), height: 4200));

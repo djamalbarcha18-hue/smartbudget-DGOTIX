@@ -782,6 +782,90 @@ void main() {
     });
   }
 
+  for (final String lang in <String>['ar', 'fr']) {
+    testWidgets('small phone, $lang: prices one after the other, then what '
+        'was bought and paid', (WidgetTester tester) async {
+      final ProviderContainer c = _container(DateTime(2027, 2, 17));
+      addTearDown(c.dispose);
+      await c.read(seasonStoreProvider).upsert(_plan(
+          details: _plan().ramadan!.copyWith(
+              basket: const RamadanBasket(
+                  region: BasketRegion.algeria,
+                  items: <BasketItem>[
+            BasketItem(key: 'dish', group: BasketGroup.home),
+            BasketItem(key: 'oil', group: BasketGroup.food, quantity: 2),
+            BasketItem(key: 'sugar', group: BasketGroup.food),
+            BasketItem(
+                key: 'tea', group: BasketGroup.food, state: BasketState.have),
+          ]))));
+      await pump(tester, c, const RamadanBasketPage(), lang: lang);
+      final RamadanText r = RamadanText(AppLang.fromCode(lang));
+      Future<List<BasketItem>> items() async =>
+          (await c.read(seasonStoreProvider).all())
+              .single
+              .ramadan!
+              .basket!
+              .items;
+      Finder price() => find.byType(TextField).last;
+
+      // Nothing bought: no button to press, and what is at home is folded.
+      expect(find.text(r.record), findsNothing);
+      expect(find.text(r.nothingToRecord), findsOneWidget);
+      expect(find.text(r.name('tea')), findsNothing);
+      expect(find.text(r.folded(r.have, 1)), findsOneWidget);
+
+      // Oil, sugar, then the cleaning item: the order they are shown in.
+      await tester.tap(find.text('${r.name('oil')} × 2'));
+      await tester.pumpAndSettle();
+      expect(find.text(r.of('1', '3')), findsOneWidget);
+      await tester.enterText(price(), '700');
+      await tester.tap(find.text(r.next));
+      await tester.pumpAndSettle();
+      expect(find.text(r.of('2', '3')), findsOneWidget);
+      expect(tester.widget<TextField>(price()).controller!.text, isEmpty);
+      // The keyboard's own key goes on too.
+      await tester.enterText(price(), '150');
+      await tester.testTextInput.receiveAction(TextInputAction.next);
+      await tester.pumpAndSettle();
+      expect(find.text(r.of('3', '3')), findsOneWidget);
+      expect(find.text(r.next), findsNothing);
+      await tester.enterText(price(), '200');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      expect(find.byType(BasketItemSheet), findsNothing);
+      expect(<String, int?>{
+        for (final BasketItem i in await items()) i.key: i.priceMinor,
+      }, <String, int?>{
+        'dish': 20000,
+        'oil': 70000,
+        'sugar': 15000,
+        'tea': null,
+      });
+      expect(find.textContaining('1,750'), findsOneWidget);
+
+      // A tick takes the item out of the list, into the folded part.
+      await tester.tap(find.byType(Checkbox).first);
+      await tester.pumpAndSettle();
+      expect(find.text('${r.name('oil')} × 2'), findsNothing);
+      expect(find.text(r.folded(r.boughtPart, 1)), findsOneWidget);
+      await tester.tap(find.text(r.folded(r.boughtPart, 1)));
+      await tester.pumpAndSettle();
+      expect(find.text('${r.name('oil')} × 2'), findsOneWidget);
+
+      await tester.tap(find.text(r.record));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(r.recordPrices));
+      await tester.pumpAndSettle();
+      expect(find.text(r.record), findsNothing);
+      expect(find.text(r.allRecorded), findsOneWidget);
+      expect(find.text(r.paid), findsOneWidget);
+      // Paid, and beside the item itself.
+      expect(find.textContaining('1,400'), findsNWidgets(2));
+      expect(tester.takeException(), isNull);
+      await tester.pump(const Duration(seconds: 10));
+    });
+  }
+
   testWidgets('dinars are also said in millions, unless turned off',
       (WidgetTester tester) async {
     addTearDown(() => Centimes.enabled.value = true);
