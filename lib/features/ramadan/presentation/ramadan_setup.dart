@@ -9,6 +9,7 @@ import 'package:smartbudget/core/money/money_formatter.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/core/text/ltr.dart';
 import 'package:smartbudget/design_system/components/amount_dialog.dart';
+import 'package:smartbudget/design_system/components/centimes_hint.dart';
 import 'package:smartbudget/design_system/components/currency_suffix.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
@@ -186,6 +187,11 @@ class _RamadanSetupState extends ConsumerState<RamadanSetup> {
                 onChanged: (_) => setState(_spread),
               ),
               if (_totalMinor > 0) ...<Widget>[
+                // In Algeria the total is said in millions: a zero too many
+                // shows here at once.
+                CentimesHint(Money(_totalMinor, _currency),
+                    style: head?.copyWith(color: c.brand),
+                    padding: const EdgeInsets.only(top: DsSpacing.xs)),
                 const SizedBox(height: DsSpacing.lg),
                 Text(r.suggested, style: hint),
                 const SizedBox(height: DsSpacing.xs),

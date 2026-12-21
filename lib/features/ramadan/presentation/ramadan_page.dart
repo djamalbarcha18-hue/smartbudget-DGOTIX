@@ -9,6 +9,7 @@ import 'package:smartbudget/core/money/money_formatter.dart';
 import 'package:smartbudget/core/text/ltr.dart';
 import 'package:smartbudget/design_system/components/amount_dialog.dart';
 import 'package:smartbudget/design_system/components/budget_progress_bar.dart';
+import 'package:smartbudget/design_system/components/centimes_hint.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
 import 'package:smartbudget/design_system/components/money_privacy.dart';
@@ -143,16 +144,20 @@ class _Header extends StatelessWidget {
     String label = '';
     String figure = '';
     String? under;
+    // The big sums only (before Ramadan and the result), not the daily one.
+    int? big;
     if (rep != null) {
       String money(int m) => _format(context, m, currency!);
       if (rep.ended) {
         label = rep.left >= 0 ? r.savedTotal : r.overTotal;
         figure = money(rep.left.abs());
+        big = rep.left.abs();
         under = r.of(money(rep.spent), money(rep.total));
       } else if (rep.current == 0) {
         final int left = rep.stages.first.left;
         label = left >= 0 ? r.leftToPrepare : r.overTotal;
         figure = money(left.abs());
+        big = left.abs();
       } else if (rep.exhausted) {
         label = r.weekUsedUp;
         figure = money(-rep.stages[rep.current].left);
@@ -244,6 +249,10 @@ class _Header extends StatelessWidget {
                               color: RamadanColors.cream,
                               fontWeight: FontWeight.w700)),
                     ),
+                    if (big != null)
+                      CentimesHint(Money(big, currency!),
+                          style: t.bodyMedium
+                              ?.copyWith(color: RamadanColors.cream)),
                     if (under != null)
                       Text(under,
                           textAlign: TextAlign.center,

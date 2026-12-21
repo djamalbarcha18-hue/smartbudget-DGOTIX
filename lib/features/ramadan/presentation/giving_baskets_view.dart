@@ -7,6 +7,7 @@ import 'package:smartbudget/core/money/money_formatter.dart';
 import 'package:smartbudget/core/text/ltr.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/design_system/components/amount_dialog.dart';
+import 'package:smartbudget/design_system/components/centimes_hint.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
 import 'package:smartbudget/design_system/notifications/app_notify.dart';
@@ -113,6 +114,10 @@ class GivingBasketsView extends ConsumerWidget {
                 value: each.priced == 0 ? '—' : money(g.totalMinor),
                 strong: true,
               ),
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: CentimesHint(Money(g.totalMinor, cur), style: muted),
+              ),
               const SizedBox(height: DsSpacing.md),
               // The other way round: from the money to the number.
               Wrap(
@@ -126,6 +131,8 @@ class GivingBasketsView extends ConsumerWidget {
                         : '${r.moneyAtHand}: ${money(fund)}'),
                     onPressed: askFund,
                   ),
+                  if (fund != null)
+                    CentimesHint(Money(fund, cur), style: muted),
                   if (fund != null)
                     Text(
                         makes == null ? r.priceFirst : r.makesBaskets(makes),
