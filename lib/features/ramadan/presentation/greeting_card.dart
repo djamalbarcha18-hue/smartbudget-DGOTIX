@@ -103,7 +103,11 @@ class GreetingCard extends StatelessWidget {
                             textAlign: TextAlign.center,
                             style: base.copyWith(
                                 fontSize: 15, fontWeight: FontWeight.w600)),
-                      Text('${AppConfig.appName} · dgotix.com',
+                      // The invitation already names the app.
+                      Text(
+                          eid
+                              ? '${AppConfig.appName} · dgotix.com'
+                              : 'dgotix.com',
                           textDirection: TextDirection.ltr,
                           style: base.copyWith(
                               color: RamadanColors.sky, fontSize: 12)),
