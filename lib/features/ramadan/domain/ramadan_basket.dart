@@ -208,6 +208,15 @@ class RamadanBasket {
           if (i.state == BasketState.need) i,
       ];
 
+  /// What is sent to the family: what is left to buy, or, once everything is
+  /// bought, the whole list (empty only when nothing was ever to buy).
+  RamadanBasket get toSend => toBuy.isNotEmpty
+      ? this
+      : withItems(<BasketItem>[
+          for (final BasketItem i in wanted)
+            i.copyWith(state: BasketState.need),
+        ]);
+
   int get boughtCount =>
       items.where((BasketItem i) => i.state == BasketState.bought).length;
 

@@ -260,6 +260,26 @@ void main() {
             Center(child: GreetingCard(greeting: g)),
             height: 1500, lang: AppLang.fr));
   }
+  testWidgets('share card, all bought', (WidgetTester t) {
+    final RamadanBasket b = _basket();
+    return shot(
+        t,
+        '18_share_bought',
+        DateTime(2027, 2, 17),
+        SingleChildScrollView(
+          child: Center(
+            child: BasketShareCard(
+                basket: b.withItems(<BasketItem>[
+                  for (final BasketItem i in b.items)
+                    i.copyWith(state: BasketState.bought),
+                ]).toSend,
+                currency: 'DZD',
+                prices: true,
+                title: 'قفة رمضان: تم الشراء'),
+          ),
+        ),
+        height: 4500);
+  });
   testWidgets('share card', (WidgetTester t) =>
       shot(
           t,

@@ -750,6 +750,38 @@ void main() {
     });
   }
 
+  for (final String lang in <String>['ar', 'fr']) {
+    testWidgets('small phone, $lang: a basket all bought can still be sent',
+        (WidgetTester tester) async {
+      final ProviderContainer c = _container(DateTime(2027, 2, 17));
+      addTearDown(c.dispose);
+      await c.read(seasonStoreProvider).upsert(_plan(
+          details: _plan().ramadan!.copyWith(
+              basket: const RamadanBasket(
+                  region: BasketRegion.algeria,
+                  items: <BasketItem>[
+            BasketItem(
+                key: 'oil',
+                group: BasketGroup.food,
+                state: BasketState.bought),
+            BasketItem(
+                key: 'tea', group: BasketGroup.food, state: BasketState.have),
+          ]))));
+      await pump(tester, c, const RamadanBasketPage(), lang: lang);
+      final RamadanText r = RamadanText(AppLang.fromCode(lang));
+      await tester.tap(find.text(r.send));
+      await tester.pumpAndSettle();
+      final Finder card = find.byType(BasketShareCard);
+      expect(card, findsOneWidget);
+      Finder inCard(String s) =>
+          find.descendant(of: card, matching: find.textContaining(s));
+      expect(inCard(r.boughtTag), findsOneWidget);
+      expect(inCard(r.name('oil')), findsOneWidget);
+      expect(inCard(r.name('tea')), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets('dinars are also said in millions, unless turned off',
       (WidgetTester tester) async {
     addTearDown(() => Centimes.enabled.value = true);
