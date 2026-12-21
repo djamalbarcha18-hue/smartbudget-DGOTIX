@@ -13,6 +13,7 @@ import 'package:smartbudget/features/ramadan/domain/ramadan_menu.dart';
 import 'package:smartbudget/features/ramadan/domain/ramadan_plan.dart';
 import 'package:smartbudget/features/ramadan/domain/season_slot.dart';
 import 'package:smartbudget/features/ramadan/presentation/basket_share.dart';
+import 'package:smartbudget/features/ramadan/presentation/greeting_card.dart';
 import 'package:smartbudget/features/ramadan/presentation/ramadan_page.dart';
 import 'package:smartbudget/features/ramadan/presentation/ramadan_text.dart';
 import 'package:smartbudget/features/ramadan/presentation/season_home_card.dart';
@@ -266,8 +267,8 @@ void main() {
     test('the home place goes round the year', () {
       expect(slot(DateTime(2027, 1, 10)), isNull);
       expect(slot(DateTime(2027, 1, 20)), isA<RamadanSlot>());
-      expect(slot(DateTime(2027, 3, 12)), isNull); // no plan, no result
-      expect(slot(DateTime(2027, 3, 12), plans: <SeasonPlan>[_plan()]),
+      expect(slot(DateTime(2027, 3, 13)), isNull); // no plan, no result
+      expect(slot(DateTime(2027, 3, 13), plans: <SeasonPlan>[_plan()]),
           isA<RamadanSlot>());
       expect(
           (slot(DateTime(2027, 5, 1))! as OtherSeasonSlot).kind,
@@ -278,11 +279,50 @@ void main() {
           SeasonKind.schoolStart);
     });
 
+    test('the Eid greeting: its three days, with or without a plan', () {
+      for (final List<SeasonPlan> plans in <List<SeasonPlan>>[
+        const <SeasonPlan>[],
+        <SeasonPlan>[_plan()],
+      ]) {
+        expect(slot(DateTime(2027, 3, 9), plans: plans), isNot(isA<EidSlot>()));
+        for (int d = 10; d <= 12; d++) {
+          expect(slot(DateTime(2027, 3, d), plans: plans), isA<EidSlot>());
+        }
+        expect(
+            slot(DateTime(2027, 3, 13), plans: plans), isNot(isA<EidSlot>()));
+      }
+      // Closed: the result takes the place back.
+      expect(
+          slot(DateTime(2027, 3, 10),
+              plans: <SeasonPlan>[_plan()], hidden: <String>{'eid-2027'}),
+          isA<RamadanSlot>());
+      // Seen after 29 days: Eid is a day earlier.
+      expect(
+          slot(DateTime(2027, 3, 9), plans: <SeasonPlan>[_plan(days: 29)]),
+          isA<EidSlot>());
+    });
+
+    test('the Ramadan greeting: three days before it and its first day', () {
+      bool on(int d) =>
+          RamadanMoment.greets(_start, DateTime(2027, 2, d));
+      expect(<bool>[for (int d = 4; d <= 9; d++) on(d)],
+          <bool>[false, true, true, true, true, false]);
+    });
+
+    test('a link goes with the invitation, never with the Eid greeting', () {
+      for (final AppLang g in AppLang.offered) {
+        final RamadanText r = RamadanText(g);
+        expect(greetingMessage(r, Greeting.ramadan), contains('https://'));
+        expect(greetingMessage(r, Greeting.eid), isNot(contains('http')));
+      }
+    });
+
     test('nothing of Ramadan with the Islamic features off', () {
       for (int i = 0; i < 365; i++) {
         final SeasonSlot? s =
             slot(addDays(DateTime(2027), i), islamic: false);
-        expect(s is RamadanSlot || s is AskIslamicSlot, isFalse);
+        expect(s is RamadanSlot || s is AskIslamicSlot || s is EidSlot,
+            isFalse);
         if (s is OtherSeasonSlot) expect(s.kind, isNot(SeasonKind.eidAdha));
       }
       IslamicFeatures.enabled.value = false;
@@ -521,6 +561,36 @@ void main() {
       expect(find.text(r.leftToPrepare), findsOneWidget);
       expect(find.text(r.basket), findsOneWidget);
       expect(find.text(r.alsoMonthly), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('small phone: Eid announced after 29 days, from the page',
+      (WidgetTester tester) async {
+    final ProviderContainer c = _container(DateTime(2027, 3, 9));
+    addTearDown(c.dispose);
+    await c.read(seasonStoreProvider).upsert(_plan());
+    await pump(tester, c, const RamadanPage());
+    const RamadanText r = RamadanText(AppLang.ar);
+    expect(find.text(r.goodbye), findsNothing);
+    await tester.tap(find.text(r.eidTodayYes));
+    await tester.pumpAndSettle();
+    expect(find.text(r.goodbye), findsOneWidget);
+    expect(find.text(r.eidTodayYes), findsNothing);
+  });
+
+  for (final Greeting g in Greeting.values) {
+    testWidgets('small phone: the ${g.name} card opens and fits',
+        (WidgetTester tester) async {
+      final ProviderContainer c = _container(g == Greeting.eid
+          ? DateTime(2027, 3, 10)
+          : DateTime(2027, 2, 6));
+      addTearDown(c.dispose);
+      await pump(tester, c, const SeasonHomeCard());
+      await tester
+          .tap(find.textContaining(const RamadanText(AppLang.ar).sendGreeting));
+      await tester.pumpAndSettle();
+      expect(find.byType(GreetingCard), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }

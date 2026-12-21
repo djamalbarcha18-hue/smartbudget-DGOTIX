@@ -352,6 +352,37 @@ class _Body extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
+        // The 30th day, unless the moon was seen the evening before.
+        if (report.day == 30 && report.days == 30) ...<Widget>[
+          GlassCard(
+            child: Row(
+              children: <Widget>[
+                Expanded(child: Text(r.eidToday, style: t.titleSmall)),
+                TextButton(
+                  onPressed: () =>
+                      ref.read(ramadanActionsProvider).endAfter29(plan),
+                  child: Text(r.eidTodayYes),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: DsSpacing.gridGap),
+        ],
+        if (report.ended) ...<Widget>[
+          GlassCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(r.goodbye,
+                    style: t.titleSmall
+                        ?.copyWith(fontWeight: FontWeight.w700)),
+                const SizedBox(height: DsSpacing.xs),
+                Text(r.goodbyeNext, style: muted),
+              ],
+            ),
+          ),
+          const SizedBox(height: DsSpacing.gridGap),
+        ],
         if (report.current >= 1 && !report.ended) ...<Widget>[
           _DailyCard(
               plan: plan,

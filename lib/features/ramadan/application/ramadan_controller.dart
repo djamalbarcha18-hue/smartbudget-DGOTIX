@@ -137,6 +137,18 @@ class RamadanActions {
         ));
   }
 
+  /// Eid was announced after 29 days: today is its first day.
+  Future<void> endAfter29(SeasonPlan plan) async {
+    final List<SeasonPlan> all = await _ref.read(seasonStoreProvider).all();
+    for (final SeasonPlan p in all) {
+      if (p.id != plan.id) continue;
+      await _ref
+          .read(seasonStoreProvider)
+          .upsert(p.copyWith(end: RamadanMath.endOf(p.start, 29)));
+      return;
+    }
+  }
+
   /// Changes the plan as it is stored now, so two quick taps both count.
   Future<void> _update(
       String planId, RamadanDetails Function(RamadanDetails) change) async {
