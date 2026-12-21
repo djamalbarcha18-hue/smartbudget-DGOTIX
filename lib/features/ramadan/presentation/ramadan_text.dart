@@ -264,6 +264,17 @@ class RamadanText {
       _g.pick('مجموع الوصل', 'Receipt total', fr: 'Total du ticket', id: 'Total struk', es: 'Total del recibo', tr: 'Fiş toplamı', ms: 'Jumlah resit', ur: 'رسید کی کل رقم');
   String get nothingToRecord =>
       _g.pick('علّم ما اشتريته أولًا', 'Mark what you bought first', fr: 'Cochez d’abord vos achats', id: 'Tandai yang sudah dibeli dulu', es: 'Marca primero lo comprado', tr: 'Önce aldıklarını işaretle', ms: 'Tanda yang dibeli dahulu', ur: 'پہلے خریدی ہوئی اشیا پر نشان لگائیں');
+  String get allRecorded =>
+      _g.pick('كل المشتريات مسجّلة', 'All purchases are recorded', fr: 'Tous les achats sont enregistrés', id: 'Semua pembelian sudah dicatat', es: 'Todas las compras están registradas', tr: 'Tüm alışverişler kaydedildi', ms: 'Semua pembelian sudah direkod', ur: 'تمام خریداری درج ہو چکی');
+  String get paid =>
+      _g.pick('اشتريت بـ', 'You bought for', fr: 'Achats faits', id: 'Sudah dibelanjakan', es: 'Has comprado por', tr: 'Alışveriş tutarı', ms: 'Sudah dibelanjakan', ur: 'خریداری کی رقم');
+  String get next =>
+      _g.pick('التالي', 'Next', fr: 'Suivant', id: 'Berikutnya', es: 'Siguiente', tr: 'Sonraki', ms: 'Seterusnya', ur: 'اگلا');
+
+  /// "Bought (12)", "I have it (3)": the title of a folded part.
+  String folded(String name, int count) => '$name ($count)';
+  String get boughtPart =>
+      _g.pick('تم شراؤه', 'Bought', fr: 'Déjà acheté', id: 'Sudah dibeli', es: 'Ya comprado', tr: 'Alınanlar', ms: 'Sudah dibeli', ur: 'خرید لیا');
   String get renewFresh =>
       _g.pick('أسبوع جديد: جدّد المواد الطازجة', 'New week: renew fresh items', fr: 'Nouvelle semaine : produits frais', id: 'Minggu baru: perbarui bahan segar', es: 'Semana nueva: renovar frescos', tr: 'Yeni hafta: tazeleri yenile', ms: 'Minggu baharu: bahan segar', ur: 'نیا ہفتہ: تازہ اشیا دوبارہ');
   String get newList =>

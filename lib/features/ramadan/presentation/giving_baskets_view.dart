@@ -160,7 +160,7 @@ class GivingBasketsView extends ConsumerWidget {
                   borderRadius: BorderRadius.circular(8),
                   onTap: () => BasketItemSheet.show(
                       context, i, cur, changeItems,
-                      states: false),
+                      states: false, among: g.items),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 10),
                     child: Row(

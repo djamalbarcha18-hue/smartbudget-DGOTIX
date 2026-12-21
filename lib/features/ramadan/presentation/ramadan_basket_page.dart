@@ -109,14 +109,23 @@ class _RamadanBasketPageState extends ConsumerState<RamadanBasketPage> {
 
 /// The Ramadan basket: tick what is bought, write prices if wanted, record
 /// the purchases once, and send the list to the family.
-class _HomeBasket extends ConsumerWidget {
+class _HomeBasket extends ConsumerStatefulWidget {
   const _HomeBasket({required this.choice});
 
   /// "Home" or "to give".
   final Widget choice;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_HomeBasket> createState() => _HomeBasketState();
+}
+
+class _HomeBasketState extends ConsumerState<_HomeBasket> {
+  /// Null: opened by itself once nothing is left to buy.
+  bool? _boughtOpen;
+  bool _haveOpen = false;
+
+  @override
+  Widget build(BuildContext context) {
     if (!ref.watch(seasonPlansProvider).hasValue) {
       return const SizedBox.shrink();
     }
@@ -145,6 +154,16 @@ class _HomeBasket extends ConsumerWidget {
     // What is still to pay for: recorded items are already in the figures.
     final List<BasketItem> ahead = <BasketItem>[...basket.toBuy, ...open];
     final ({int minor, int priced}) total = RamadanBasket.total(ahead);
+    // What the bought items cost, as it stands in the user's expenses.
+    final Set<String> linked = basket.txnIds;
+    final int paid = <Transaction>[
+      for (final Transaction x in txns)
+        if (linked.contains(x.id) && x.amount.currencyCode == cur) x,
+    ].fold(0, (int a, Transaction x) => a + x.amount.minorUnits);
+    final List<BasketItem> bought = RamadanBasket.shown(basket.items
+        .where((BasketItem i) => i.state == BasketState.bought));
+    final List<BasketItem> atHome = RamadanBasket.shown(
+        basket.items.where((BasketItem i) => i.state == BasketState.have));
     final int left = report.ended
         ? report.left
         : report.stages[report.current].left;
@@ -163,7 +182,8 @@ class _HomeBasket extends ConsumerWidget {
       change(f);
     }
 
-    Widget row(BasketItem i) {
+    /// [among]: the items "Next" goes through from this one.
+    Widget row(BasketItem i, List<BasketItem> among) {
       final bool have = i.state == BasketState.have;
       final bool bought = i.state == BasketState.bought;
       final bool recorded = bought && i.txnId != null && known.contains(i.txnId);
@@ -186,7 +206,8 @@ class _HomeBasket extends ConsumerWidget {
               borderRadius: BorderRadius.circular(8),
               onTap: recorded
                   ? null
-                  : () => BasketItemSheet.show(context, i, cur, change),
+                  : () => BasketItemSheet.show(context, i, cur, change,
+                      among: among),
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 10),
                 child: Row(
@@ -203,12 +224,21 @@ class _HomeBasket extends ConsumerWidget {
                     Text(
                         have
                             ? r.have
-                            : recorded
-                                ? r.recordedTag
-                                : sum == null
-                                    ? ''
-                                    : money(sum),
+                            : sum != null
+                                ? money(sum)
+                                : recorded
+                                    ? r.recordedTag
+                                    : '',
                         style: t.bodySmall?.copyWith(color: c.textMuted)),
+                    if (recorded && sum != null)
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(
+                            start: DsSpacing.xs),
+                        child: Icon(Icons.check_circle_outline_rounded,
+                            size: 18,
+                            color: c.income,
+                            semanticLabel: r.recordedTag),
+                      ),
                     if (!recorded)
                       Padding(
                         padding: const EdgeInsetsDirectional.only(
@@ -224,6 +254,70 @@ class _HomeBasket extends ConsumerWidget {
         ],
       );
     }
+
+    Widget figure(String label, int? minor) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Row(
+              children: <Widget>[
+                Expanded(child: Text(label, style: t.bodyMedium)),
+                Text(minor == null ? '—' : money(minor),
+                    style: t.titleMedium
+                        ?.copyWith(fontWeight: FontWeight.w700)),
+              ],
+            ),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: CentimesHint(Money(minor ?? 0, cur),
+                  style: t.bodySmall?.copyWith(color: c.textMuted)),
+            ),
+          ],
+        );
+
+    Widget fold(String name, List<BasketItem> items, bool isOpen,
+            VoidCallback toggle) =>
+        Padding(
+          padding: const EdgeInsets.only(top: DsSpacing.gridGap),
+          child: GlassCard(
+            padding: const EdgeInsetsDirectional.fromSTEB(
+                DsSpacing.xs, DsSpacing.xs, DsSpacing.md, DsSpacing.xs),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Semantics(
+                  button: true,
+                  expanded: isOpen,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(8),
+                    onTap: toggle,
+                    child: Padding(
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                          DsSpacing.md, DsSpacing.md, 0, DsSpacing.md),
+                      child: Row(
+                        children: <Widget>[
+                          Expanded(
+                            child: Text(r.folded(name, items.length),
+                                style: t.titleSmall
+                                    ?.copyWith(fontWeight: FontWeight.w700)),
+                          ),
+                          Icon(
+                              isOpen
+                                  ? Icons.expand_less_rounded
+                                  : Icons.expand_more_rounded,
+                              color: c.textMuted),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                if (isOpen)
+                  for (final BasketItem i in items)
+                    row(i, RamadanBasket.shown(open)),
+              ],
+            ),
+          ),
+        );
+    final bool boughtOpen = _boughtOpen ?? basket.toBuy.isEmpty;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(DsSpacing.lg),
@@ -275,31 +369,18 @@ class _HomeBasket extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: DsSpacing.sm),
-              choice,
+              widget.choice,
               GlassCard(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    Row(
-                      children: <Widget>[
-                        Expanded(
-                          child: Text(
-                              total.priced == 0
-                                  ? r.sum
-                                  : r.sumOf(total.priced, ahead.length),
-                              style: t.bodyMedium),
-                        ),
-                        Text(total.priced == 0 ? '—' : money(total.minor),
-                            style: t.titleMedium
-                                ?.copyWith(fontWeight: FontWeight.w700)),
-                      ],
-                    ),
-                    Align(
-                      alignment: AlignmentDirectional.centerEnd,
-                      child: CentimesHint(Money(total.minor, cur),
-                          style:
-                              t.bodySmall?.copyWith(color: c.textMuted)),
-                    ),
+                    if (ahead.isNotEmpty || paid == 0)
+                      figure(
+                          total.priced == 0
+                              ? r.sum
+                              : r.sumOf(total.priced, ahead.length),
+                          total.priced == 0 ? null : total.minor),
+                    if (paid > 0) figure(r.paid, paid),
                     if (total.priced > 0 && total.minor > left)
                       Text(r.overLeft,
                           style:
@@ -322,15 +403,37 @@ class _HomeBasket extends ConsumerWidget {
                       },
                     ),
                     const SizedBox(height: DsSpacing.sm),
-                    DsButton(
-                      label: r.record,
-                      icon: Icons.receipt_long_outlined,
-                      variant: DsButtonVariant.secondary,
-                      expand: true,
-                      onPressed: () => open.isEmpty
-                          ? AppNotify.info(r.nothingToRecord)
-                          : _record(context, ref, plan, open, r),
-                    ),
+                    if (open.isNotEmpty)
+                      DsButton(
+                        label: r.record,
+                        icon: Icons.receipt_long_outlined,
+                        variant: DsButtonVariant.secondary,
+                        expand: true,
+                        onPressed: () => _record(context, plan, open, r),
+                      )
+                    else
+                      // Nothing to press: said, not offered as a button.
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: <Widget>[
+                          Icon(
+                              bought.isEmpty
+                                  ? Icons.info_outline_rounded
+                                  : Icons.check_circle_outline_rounded,
+                              size: 18,
+                              color:
+                                  bought.isEmpty ? c.textMuted : c.income),
+                          const SizedBox(width: DsSpacing.xs),
+                          Flexible(
+                            child: Text(
+                                bought.isEmpty
+                                    ? r.nothingToRecord
+                                    : r.allRecorded,
+                                style: t.bodySmall
+                                    ?.copyWith(color: c.textMuted)),
+                          ),
+                        ],
+                      ),
                   ],
                 ),
               ),
@@ -361,8 +464,9 @@ class _HomeBasket extends ConsumerWidget {
                             style: t.titleSmall
                                 ?.copyWith(fontWeight: FontWeight.w700)),
                       ),
-                      for (final BasketItem i in basket.items)
-                        if (i.group == g) row(i),
+                      for (final BasketItem i in basket.toBuy)
+                        if (i.group == g)
+                          row(i, RamadanBasket.shown(basket.toBuy)),
                       Align(
                         alignment: AlignmentDirectional.centerStart,
                         child: TextButton.icon(
@@ -388,6 +492,13 @@ class _HomeBasket extends ConsumerWidget {
                   ),
                 ),
               ],
+              // Out of the way in the shop: only what is left stays above.
+              if (bought.isNotEmpty)
+                fold(r.boughtPart, bought, boughtOpen,
+                    () => setState(() => _boughtOpen = !boughtOpen)),
+              if (atHome.isNotEmpty)
+                fold(r.have, atHome, _haveOpen,
+                    () => setState(() => _haveOpen = !_haveOpen)),
             ],
           ),
         ),
@@ -395,7 +506,7 @@ class _HomeBasket extends ConsumerWidget {
     );
   }
 
-  Future<void> _record(BuildContext context, WidgetRef ref, SeasonPlan plan,
+  Future<void> _record(BuildContext context, SeasonPlan plan,
       List<BasketItem> open, RamadanText r) async {
     final String cur = plan.budget.currencyCode;
     final RamadanActions actions = ref.read(ramadanActionsProvider);
@@ -471,8 +582,13 @@ class BasketItemSheet extends StatefulWidget {
       required this.item,
       required this.currency,
       required this.change,
-      this.states = true});
+      this.states = true,
+      this.among = const <BasketItem>[]});
   final BasketItem item;
+
+  /// The list [item] is in: "Next" saves and goes to the one after it, so
+  /// prices are typed one after the other without closing the sheet.
+  final List<BasketItem> among;
   final String currency;
   final void Function(RamadanBasket Function(RamadanBasket)) change;
 
@@ -485,6 +601,7 @@ class BasketItemSheet extends StatefulWidget {
     String currency,
     void Function(RamadanBasket Function(RamadanBasket)) change, {
     bool states = true,
+    List<BasketItem> among = const <BasketItem>[],
   }) =>
       showModalBottomSheet<void>(
         useRootNavigator: true,
@@ -498,7 +615,8 @@ class BasketItemSheet extends StatefulWidget {
               item: item,
               currency: currency,
               change: change,
-              states: states),
+              states: states,
+              among: among),
         ),
       );
 
@@ -507,11 +625,18 @@ class BasketItemSheet extends StatefulWidget {
 }
 
 class _BasketItemSheetState extends State<BasketItemSheet> {
+  late BasketItem _item = widget.item;
   late final TextEditingController _quantity =
-      TextEditingController(text: AmountInput.text(widget.item.quantity));
-  late final TextEditingController _price = TextEditingController(
-      text: _amountText(widget.item.priceMinor));
-  late BasketState _state = widget.item.state;
+      TextEditingController(text: AmountInput.text(_item.quantity));
+  late final TextEditingController _price =
+      TextEditingController(text: _amountText(_item.priceMinor));
+  final FocusNode _priceFocus = FocusNode();
+  late BasketState _state = _item.state;
+
+  /// Where [_item] is in the list, from 0 (-1: on its own).
+  int get _at =>
+      widget.among.indexWhere((BasketItem i) => i.key == _item.key);
+  bool get _hasNext => _at >= 0 && _at < widget.among.length - 1;
 
   String _amountText(int? minor) => minor == null
       ? ''
@@ -521,12 +646,13 @@ class _BasketItemSheetState extends State<BasketItemSheet> {
   void dispose() {
     _quantity.dispose();
     _price.dispose();
+    _priceFocus.dispose();
     super.dispose();
   }
 
-  void _save() {
+  void _write() {
     final double? price = parseAmount(_price.text);
-    final BasketItem next = widget.item.copyWith(
+    final BasketItem next = _item.copyWith(
       quantity: parseAmount(_quantity.text) ?? 1,
       priceMinor: price == null
           ? null
@@ -536,7 +662,25 @@ class _BasketItemSheetState extends State<BasketItemSheet> {
       clearTxn: true,
     );
     widget.change((RamadanBasket b) => b.withItem(next));
+  }
+
+  void _save() {
+    _write();
     Navigator.of(context).pop();
+  }
+
+  void _next() {
+    _write();
+    setState(() {
+      _item = widget.among[_at + 1];
+      _state = _item.state;
+      _quantity.text = AmountInput.text(_item.quantity);
+      _price.text = _amountText(_item.priceMinor);
+      _price.selection =
+          TextSelection(baseOffset: 0, extentOffset: _price.text.length);
+    });
+    // The keyboard stays up, on the next price.
+    _priceFocus.requestFocus();
   }
 
   @override
@@ -544,7 +688,7 @@ class _BasketItemSheetState extends State<BasketItemSheet> {
     final AppLocalizations l = AppLocalizations.of(context);
     final RamadanText r = RamadanText(appLangOf(context));
     final TextTheme t = Theme.of(context).textTheme;
-    final int? last = widget.item.lastPriceMinor;
+    final int? last = _item.lastPriceMinor;
     return SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(DsSpacing.lg),
@@ -555,7 +699,11 @@ class _BasketItemSheetState extends State<BasketItemSheet> {
             Row(
               children: <Widget>[
                 Expanded(
-                    child: Text(r.item(widget.item), style: t.titleMedium)),
+                    child: Text(r.item(_item), style: t.titleMedium)),
+                if (widget.among.length > 1 && _at >= 0)
+                  Text(r.of('${_at + 1}', '${widget.among.length}'),
+                      style: t.bodySmall
+                          ?.copyWith(color: context.dsColors.textMuted)),
                 IconButton(
                   tooltip: l.delete,
                   icon: const Icon(Icons.delete_outline_rounded),
@@ -563,7 +711,7 @@ class _BasketItemSheetState extends State<BasketItemSheet> {
                     widget.change((RamadanBasket b) =>
                         b.withItems(<BasketItem>[
                           for (final BasketItem i in b.items)
-                            if (i.key != widget.item.key) i,
+                            if (i.key != _item.key) i,
                         ]));
                     Navigator.of(context).pop();
                   },
@@ -601,6 +749,11 @@ class _BasketItemSheetState extends State<BasketItemSheet> {
                   flex: 2,
                   child: TextField(
                     controller: _price,
+                    focusNode: _priceFocus,
+                    textInputAction: _hasNext
+                        ? TextInputAction.next
+                        : TextInputAction.done,
+                    onEditingComplete: _hasNext ? _next : _save,
                     inputFormatters: LatinDigitsFormatter.only,
                     keyboardType:
                         const TextInputType.numberWithOptions(decimal: true),
@@ -626,7 +779,22 @@ class _BasketItemSheetState extends State<BasketItemSheet> {
               ),
             ],
             const SizedBox(height: DsSpacing.lg),
-            DsButton(label: l.save, expand: true, onPressed: _save),
+            if (_hasNext)
+              Row(
+                children: <Widget>[
+                  Expanded(
+                    child: DsButton(
+                        label: l.save,
+                        variant: DsButtonVariant.secondary,
+                        onPressed: _save),
+                  ),
+                  const SizedBox(width: DsSpacing.sm),
+                  Expanded(
+                      child: DsButton(label: r.next, onPressed: _next)),
+                ],
+              )
+            else
+              DsButton(label: l.save, expand: true, onPressed: _save),
           ],
         ),
       ),

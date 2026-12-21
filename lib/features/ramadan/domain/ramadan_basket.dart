@@ -229,6 +229,19 @@ class RamadanBasket {
             i,
       ];
 
+  /// The expenses the bought items were recorded in.
+  Set<String> get txnIds => <String>{
+        for (final BasketItem i in items)
+          if (i.state == BasketState.bought && i.txnId != null) i.txnId!,
+      };
+
+  /// In the order the list is shown: one kind of item after the other.
+  static List<BasketItem> shown(Iterable<BasketItem> of) => <BasketItem>[
+        for (final BasketGroup g in BasketGroup.values)
+          for (final BasketItem i in of)
+            if (i.group == g) i,
+      ];
+
   /// The sum of [of] and how many of them have a price.
   static ({int minor, int priced}) total(Iterable<BasketItem> of) {
     int minor = 0, priced = 0;
