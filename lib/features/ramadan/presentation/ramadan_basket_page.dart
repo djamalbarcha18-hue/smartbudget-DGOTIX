@@ -236,7 +236,7 @@ class _HomeBasketState extends ConsumerState<_HomeBasket> {
                             start: DsSpacing.xs),
                         child: Icon(Icons.check_circle_outline_rounded,
                             size: 18,
-                            color: c.success,
+                            color: c.income,
                             semanticLabel: r.recordedTag),
                       ),
                     if (!recorded)
@@ -422,7 +422,7 @@ class _HomeBasketState extends ConsumerState<_HomeBasket> {
                                   : Icons.check_circle_outline_rounded,
                               size: 18,
                               color:
-                                  bought.isEmpty ? c.textMuted : c.success),
+                                  bought.isEmpty ? c.textMuted : c.income),
                           const SizedBox(width: DsSpacing.xs),
                           Flexible(
                             child: Text(
