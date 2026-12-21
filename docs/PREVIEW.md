@@ -6,6 +6,9 @@ copy of the app with the features that are not launched yet turned on:
 - SmartTrip (`SMART_TRIP=true`)
 - DGOTIX Digital Store (`DIGITAL_STORE=true`)
 - The hidden Pro themes picker (`PRO_THEMES=true`)
+- The Ramadan pages, as if today were 17 Feb 2027 (`RAMADAN_TODAY=2027-02-17`).
+  Purchases recorded there are saved with that date: use a test account.
+  Remove the flag before the real season (18 Jan 2027).
 
 Address: https://smartbudget.dgotix.com/preview-b9x1q2ohwq/
 

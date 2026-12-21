@@ -93,7 +93,8 @@ jobs:
           BUILD_ID="${GITHUB_SHA::12}"
 
           # Hidden owner preview (docs/PREVIEW.md): the same app with the
-          # features that are not launched yet (SmartTrip, DGOTIX Digital
+          # features that are not launched yet, and the seasonal parts set to a
+          # day in Ramadan (RAMADAN_TODAY) (SmartTrip, DGOTIX Digital
           # Store, the hidden Pro themes, Challenges), at an unlisted address: /preview-b9x1q2ohwq/. Nothing links
           # to it, search engines are told not to index it, and it has no
           # offline copy of its own (its service worker would clear the main
@@ -103,6 +104,7 @@ jobs:
           flutter build web --release --no-web-resources-cdn --base-href / $DEFINES \
             --dart-define=SMART_TRIP=true --dart-define=DIGITAL_STORE=true \
             --dart-define=PRO_THEMES=true --dart-define=CHALLENGES=true \
+            --dart-define=RAMADAN_TODAY=2027-02-17 \
             --dart-define=BUILD_ID=$PREVIEW_ID
           tool/finish_web_build.sh "$PREVIEW_ID"
           rm build/web/sw.js
