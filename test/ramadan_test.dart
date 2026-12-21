@@ -306,6 +306,30 @@ void main() {
     });
   });
 
+  test('the month’s weeks leave Home only during Ramadan, with a plan',
+      () async {
+    Future<bool> hidden(DateTime today, int month,
+        {bool plan = true, bool islamic = true}) async {
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      IslamicFeatures.enabled.value = islamic;
+      final ProviderContainer c = _container(today);
+      addTearDown(c.dispose);
+      if (plan) await c.read(seasonStoreProvider).upsert(_plan());
+      c.listen(seasonPlansProvider, (_, __) {});
+      await c.read(seasonPlansProvider.future);
+      return c.read(
+          ramadanReplacesWeeksProvider((year: 2027, month: month)));
+    }
+
+    expect(await hidden(DateTime(2027, 2, 8), 2), isTrue);
+    expect(await hidden(DateTime(2027, 3, 9), 3), isTrue);
+    expect(await hidden(DateTime(2027, 2, 7), 2), isFalse); // not begun
+    expect(await hidden(DateTime(2027, 3, 10), 3), isFalse); // Eid
+    expect(await hidden(DateTime(2027, 2, 17), 1), isFalse); // another month
+    expect(await hidden(DateTime(2027, 2, 17), 2, plan: false), isFalse);
+    expect(await hidden(DateTime(2027, 2, 17), 2, islamic: false), isFalse);
+  });
+
   group('the basket', () {
     test('regions add their own items and keep what was touched', () {
       expect(RamadanBasket.start(BasketRegion.common).items, hasLength(20));
