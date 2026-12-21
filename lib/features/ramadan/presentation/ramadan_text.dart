@@ -45,9 +45,9 @@ class RamadanText {
   String get nextGo =>
       _g.pick('ضع هدفًا', 'Set a goal', fr: 'Créer un objectif', id: 'Buat target', es: 'Crear una meta', tr: 'Hedef koy', ms: 'Tetapkan matlamat', ur: 'ہدف بنائیں');
   String get planIt =>
-      _g.pick('خطّط لها', 'Plan it', fr: 'Planifier', id: 'Rencanakan', es: 'Planificar', tr: 'Planla', ms: 'Rancang', ur: 'منصوبہ بنائیں');
+      _g.pick('ابدأ التخطيط', 'Plan it', fr: 'Planifier', id: 'Rencanakan', es: 'Planificar', tr: 'Planla', ms: 'Rancang', ur: 'منصوبہ بنائیں');
   String get seasonHint =>
-      _g.pick('جهّز ميزانيتها مبكرًا', 'Prepare its budget early', fr: 'Préparez son budget à l’avance', id: 'Siapkan anggarannya lebih awal', es: 'Prepara su presupuesto con tiempo', tr: 'Bütçesini erkenden hazırla', ms: 'Sediakan bajetnya awal', ur: 'اس کا بجٹ پہلے سے تیار کریں');
+      _g.pick('جهّز ميزانية الموسم مبكرًا', 'Prepare its budget early', fr: 'Préparez son budget à l’avance', id: 'Siapkan anggarannya lebih awal', es: 'Prepara su presupuesto con tiempo', tr: 'Bütçesini erkenden hazırla', ms: 'Sediakan bajetnya awal', ur: 'اس کا بجٹ پہلے سے تیار کریں');
   String get total =>
       _g.pick('المبلغ الكلي لرمضان والعيد', 'Total for Ramadan and Eid', fr: 'Total pour Ramadan et l’Aïd', id: 'Total untuk Ramadan dan Idulfitri', es: 'Total para Ramadán y Eid', tr: 'Ramazan ve bayram toplamı', ms: 'Jumlah untuk Ramadan dan Aidilfitri', ur: 'رمضان اور عید کی کل رقم');
   String get countedCats =>
