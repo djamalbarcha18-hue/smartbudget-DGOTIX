@@ -124,11 +124,29 @@ class GreetingCard extends StatelessWidget {
             // The invitation comes with Ramadan only.
             if (!eid)
               beside(
-                top: 334,
-                child: Text(r.ramadanInvite,
-                    textAlign: TextAlign.center,
-                    style: base.copyWith(
-                        fontSize: 13, fontWeight: FontWeight.w600)),
+                top: 326,
+                child: SizedBox(
+                  height: 72,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: SizedBox(
+                      width: 168,
+                      child: Column(
+                        children: <Widget>[
+                          Text(r.ramadanInvite,
+                              textAlign: TextAlign.center,
+                              style: base.copyWith(
+                                  fontSize: 13, fontWeight: FontWeight.w600)),
+                          const SizedBox(height: 3),
+                          Text(r.scanLantern,
+                              textAlign: TextAlign.center,
+                              style: base.copyWith(
+                                  fontSize: 11.5, color: RamadanColors.gold)),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
               ),
             Positioned(
               right: 14,

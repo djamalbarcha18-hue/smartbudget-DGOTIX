@@ -98,6 +98,8 @@ class RamadanText {
       _g.pick('تقبّل الله منا ومنكم الصيام والقيام', 'May Allah accept our fasting and prayers', fr: 'Qu’Allah accepte notre jeûne et nos prières', id: 'Semoga Allah menerima puasa dan ibadah kita', es: 'Que Allah acepte nuestro ayuno y nuestras oraciones', tr: 'Allah oruçlarımızı ve ibadetlerimizi kabul etsin', ms: 'Semoga Allah menerima puasa dan ibadah kita', ur: 'اللہ ہمارے روزے اور عبادات قبول فرمائے');
   String get ramadanInvite =>
       _g.pick('سيّر ميزانية شهر رمضان مع SmartBudget', 'Plan your Ramadan budget with SmartBudget', fr: 'Préparez votre budget du Ramadan avec SmartBudget', id: 'Siapkan anggaran Ramadan dengan SmartBudget', es: 'Prepara tu presupuesto de Ramadán con SmartBudget', tr: 'Ramazan bütçeni SmartBudget ile hazırla', ms: 'Sediakan bajet Ramadan dengan SmartBudget', ur: 'SmartBudget کے ساتھ رمضان کا بجٹ بنائیں');
+  String get scanLantern =>
+      _g.pick('امسح الفانوس واكتشف الميزات', 'Scan the lantern to discover more', fr: 'Scannez la lanterne et découvrez', id: 'Pindai lentera dan jelajahi fiturnya', es: 'Escanea el farol y descubre más', tr: 'Feneri tara, keşfet', ms: 'Imbas tanglung dan terokai cirinya', ur: 'فانوس اسکین کریں اور خصوصیات دیکھیں');
   /// The last line of the Ramadan card, with the company's site.
   String together(String site) => _g.pick(
       'مع $site رمضان يجمعنا', 'Ramadan brings us together · $site',
