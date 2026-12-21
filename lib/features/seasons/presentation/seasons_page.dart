@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:smartbudget/design_system/components/budget_progress_bar.dart';
 import 'package:smartbudget/design_system/motion/ds_motion.dart';
@@ -236,7 +237,9 @@ class _PlanCard extends ConsumerWidget {
                   Icon(Icons.more_vert_rounded, size: 18, color: c.textFaint),
               color: c.bgElevated,
               onSelected: (String v) async {
-                if (v == 'edit') {
+                if (v == 'edit' && p.ramadan != null) {
+                  context.push('/ramadan');
+                } else if (v == 'edit') {
                   await SeasonEditorSheet.show(context, existing: p);
                 } else if (v == 'delete') {
                   await ref.read(seasonActionsProvider).delete(p.id);
@@ -249,7 +252,7 @@ class _PlanCard extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: DsSpacing.lg),
-          if (status == SeasonStatus.upcoming) ...<Widget>[
+          if (status == SeasonStatus.upcoming && p.ramadan == null) ...<Widget>[
             _Line(
               label: l.seasonSaved,
               value:
@@ -298,7 +301,14 @@ class _PlanCard extends ConsumerWidget {
             ),
           ],
           const SizedBox(height: DsSpacing.md),
-          if (status == SeasonStatus.ended)
+          if (p.ramadan != null && status != SeasonStatus.ended)
+            DsButton(
+              label: seasonName(l, p.kind, p.name),
+              icon: seasonIcon(p.kind),
+              variant: DsButtonVariant.secondary,
+              onPressed: () => context.push('/ramadan'),
+            )
+          else if (status == SeasonStatus.ended)
             DsButton(
               label: l.seasonPlanNext,
               icon: Icons.event_repeat_outlined,

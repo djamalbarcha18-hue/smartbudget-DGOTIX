@@ -1,0 +1,504 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:smartbudget/core/l10n/app_lang.dart';
+import 'package:smartbudget/core/money/money.dart';
+import 'package:smartbudget/core/settings/base_currency_controller.dart';
+import 'package:smartbudget/core/settings/islamic_features.dart';
+import 'package:smartbudget/features/ramadan/application/ramadan_controller.dart';
+import 'package:smartbudget/features/ramadan/domain/ramadan_basket.dart';
+import 'package:smartbudget/features/ramadan/domain/ramadan_menu.dart';
+import 'package:smartbudget/features/ramadan/domain/ramadan_plan.dart';
+import 'package:smartbudget/features/ramadan/domain/season_slot.dart';
+import 'package:smartbudget/features/ramadan/presentation/basket_share.dart';
+import 'package:smartbudget/features/ramadan/presentation/ramadan_page.dart';
+import 'package:smartbudget/features/ramadan/presentation/ramadan_text.dart';
+import 'package:smartbudget/features/ramadan/presentation/season_home_card.dart';
+import 'package:smartbudget/features/seasons/application/seasons_controller.dart';
+import 'package:smartbudget/features/seasons/domain/season.dart';
+import 'package:smartbudget/features/seasons/domain/season_alerts.dart';
+import 'package:smartbudget/features/shell/nav_destinations.dart';
+import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
+import 'package:smartbudget/features/transactions/domain/transaction.dart';
+import 'package:smartbudget/l10n/gen/app_localizations.dart';
+import 'package:smartbudget/design_system/theme/ds_theme.dart';
+
+final DateTime _start = DateTime(2027, 2, 8);
+int _da(int v) => v * 100;
+
+SeasonPlan _plan({RamadanDetails? details, int days = 30}) {
+  final RamadanDetails d = details ??
+      RamadanDetails(
+        shares: RamadanMath.split(_da(60000)),
+        categories: RamadanDetails.defaultCategories,
+      );
+  return SeasonPlan(
+    id: 'r',
+    kind: SeasonKind.ramadan,
+    start: _start,
+    end: RamadanMath.endOf(_start, days),
+    budget: Money(_da(60000), 'DZD'),
+    saved: Money.zero('DZD'),
+    createdAt: DateTime(2027, 1, 20),
+    ramadan: d,
+  );
+}
+
+int _n = 0;
+Transaction _tx(DateTime d, int da, {String cat = 'الطعام', String? id}) =>
+    Transaction(
+      id: id ?? 't${_n++}',
+      date: d,
+      type: TransactionType.expense,
+      category: cat,
+      amount: Money(_da(da), 'DZD'),
+      createdAt: d,
+    );
+
+class _Dzd extends BaseCurrencyController {
+  @override
+  String build() => 'DZD';
+}
+
+ProviderContainer _container(DateTime today) =>
+    ProviderContainer(overrides: <Override>[
+      baseCurrencyProvider.overrideWith(_Dzd.new),
+      seasonTodayProvider.overrideWithValue(today),
+    ]);
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUp(() {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    IslamicFeatures.enabled.value = true;
+    IslamicFeatures.chosen.value = true;
+  });
+
+  group('the figures', () {
+    test('the suggested split adds up to the total', () {
+      expect(RamadanMath.split(_da(60000)),
+          <int>[_da(12000), _da(13200), _da(9600), _da(10800), _da(14400)]);
+      for (final int total in <int>[1, 99, 100003]) {
+        for (int from = 0; from < 5; from++) {
+          final List<int> s = RamadanMath.split(total, from: from);
+          expect(s.fold(0, (int a, int b) => a + b), total);
+          expect(s.take(from), everyElement(0));
+        }
+      }
+    });
+
+    test('changing the total or one stage keeps the sum', () {
+      final List<int> s = RamadanMath.split(1000);
+      expect(RamadanMath.rescale(s, 2000)!.fold(0, (int a, int b) => a + b),
+          2000);
+      final List<int> kept = RamadanMath.rescale(s, 2000, from: 2)!;
+      expect(kept.take(2), s.take(2));
+      expect(RamadanMath.rescale(s, 10, from: 2), isNull);
+      final List<int> one = RamadanMath.withShare(s, 1, 500)!;
+      expect(one[1], 500);
+      expect(one.fold(0, (int a, int b) => a + b), 1000);
+      expect(RamadanMath.withShare(s, 1, 5000), isNull);
+    });
+
+    test('available today: the worked example (800 DA)', () {
+      final RamadanReport r = RamadanReport.of(
+          _plan(),
+          _plan().ramadan!,
+          <Transaction>[
+            _tx(DateTime(2027, 2, 10), 12100),
+            _tx(DateTime(2027, 2, 15), 3600),
+            _tx(DateTime(2027, 2, 17, 18, 30), 620),
+          ],
+          DateTime(2027, 2, 17));
+      expect(r.day, 10);
+      // 12,000 of the pantry unspent, so carried too: take it out first.
+      final SeasonPlan p = _plan(
+          details: _plan().ramadan!.copyWith(included: <String>{'pantry'}));
+      final RamadanReport x = RamadanReport.of(
+          p,
+          p.ramadan!,
+          <Transaction>[
+            _tx(DateTime(2027, 1, 25), 12000, id: 'pantry'),
+            _tx(DateTime(2027, 2, 10), 12100),
+            _tx(DateTime(2027, 2, 15), 3600),
+            _tx(DateTime(2027, 2, 17, 18, 30), 620),
+          ],
+          DateTime(2027, 2, 17));
+      expect(x.stages[2].budget, _da(10700));
+      expect(x.spentToday, _da(620));
+      expect(x.available, _da(800));
+    });
+
+    test('over today, and a week used up', () {
+      final SeasonPlan p = _plan(
+          details: RamadanDetails(
+              shares: <int>[0, 7000, 7000, 7000, 9000],
+              categories: const <String>['الطعام']));
+      RamadanReport at(int minor) => RamadanReport.of(
+          p,
+          p.ramadan!,
+          <Transaction>[_tx(_start, minor ~/ 100)],
+          minor == 7000 ? DateTime(2027, 2, 9) : _start);
+      expect(at(1500).available, -500);
+      expect(at(7000).exhausted, isTrue);
+      expect(at(7000).available, isNull);
+    });
+
+    test('what counts: categories, days, and the user’s own choices', () {
+      final SeasonPlan p = _plan();
+      final RamadanDetails d = p.ramadan!;
+      expect(RamadanReport.counts(p, d, _tx(_start, 1)), isTrue);
+      expect(RamadanReport.counts(p, d, _tx(_start, 1, cat: 'السكن')), isFalse);
+      expect(RamadanReport.counts(p, d, _tx(DateTime(2027, 2, 7), 1)), isFalse);
+      // The third day of Eid is in, the next one isn't.
+      expect(RamadanReport.counts(p, d, _tx(DateTime(2027, 3, 12), 1)), isTrue);
+      expect(
+          RamadanReport.counts(p, d, _tx(DateTime(2027, 3, 13), 1)), isFalse);
+      final Transaction rent = _tx(_start, 1, cat: 'السكن', id: 'x');
+      expect(
+          RamadanReport.counts(
+              p, d.copyWith(included: <String>{'x'}), rent),
+          isTrue);
+      expect(
+          RamadanReport.counts(p, d.copyWith(excluded: <String>{'y'}),
+              _tx(_start, 1, id: 'y')),
+          isFalse);
+    });
+
+    test('29 days: the last week is a day shorter and Eid comes earlier', () {
+      final SeasonPlan p = _plan(days: 29);
+      expect(RamadanMath.daysOf(p.start, p.end), 29);
+      final RamadanReport last = RamadanReport.of(
+          p, p.ramadan!, const <Transaction>[], DateTime(2027, 3, 8));
+      expect(last.current, 4);
+      expect(last.available, last.stages[4].budget);
+      expect(
+          RamadanReport.of(p, p.ramadan!, const <Transaction>[],
+                  DateTime(2027, 3, 9))
+              .ended,
+          isTrue);
+    });
+
+    test('the plan and its basket survive saving', () {
+      final SeasonPlan p = _plan(
+          details: _plan().ramadan!.copyWith(
+                included: <String>{'a'},
+                dailyPrices: <String, int>{'bread': 1500},
+                ownDaily: <String, String>{'ownx': 'بوراك'},
+                basket: RamadanBasket.start(BasketRegion.algeria).withItem(
+                    const BasketItem(
+                        key: 'oil',
+                        group: BasketGroup.food,
+                        quantity: 2.5,
+                        priceMinor: 70000,
+                        state: BasketState.bought,
+                        txnId: 't')),
+              ));
+      final SeasonPlan q = SeasonPlan.fromJson(p.toJson());
+      expect(q.toJson(), p.toJson());
+      final BasketItem oil = q.ramadan!.basket!.items
+          .firstWhere((BasketItem i) => i.key == 'oil');
+      expect(oil.totalMinor, 175000);
+      // A plan of the older kind still reads.
+      expect(SeasonPlan.fromJson(p.toJson()..remove('ramadan')).ramadan, isNull);
+    });
+
+    test('it is a budget to spend: no "set aside" alert', () {
+      expect(SeasonAlerts.build(<SeasonPlan>[_plan()], DateTime(2027, 1, 25)),
+          isEmpty);
+    });
+  });
+
+  group('when it shows', () {
+    RamadanPhase? on(int m, int d) =>
+        RamadanMoment.of(const <SeasonPlan>[], DateTime(2027, m, d)).phase;
+
+    test('from 18 January to a week after Eid begins, then gone', () {
+      expect(on(1, 17), isNull);
+      expect(on(1, 18), RamadanPhase.before);
+      expect(on(2, 7), RamadanPhase.before);
+      expect(on(2, 8), RamadanPhase.during);
+      expect(on(3, 9), RamadanPhase.during);
+      expect(on(3, 10), RamadanPhase.after);
+      expect(on(3, 16), RamadanPhase.after);
+      expect(on(3, 17), RamadanPhase.next);
+      expect(on(3, 31), isNull);
+      expect(RamadanMenu.visibleOn(DateTime(2027, 1, 17)), isFalse);
+      expect(RamadanMenu.visibleOn(DateTime(2027, 1, 18)), isTrue);
+      expect(RamadanMenu.visibleOn(DateTime(2027, 3, 16)), isTrue);
+      expect(RamadanMenu.visibleOn(DateTime(2027, 3, 17)), isFalse);
+    });
+
+    test('a first day moved by the user moves the season', () {
+      final SeasonPlan p = _plan().copyWith(
+          start: DateTime(2027, 2, 9),
+          end: RamadanMath.endOf(DateTime(2027, 2, 9), 29));
+      final RamadanMoment m =
+          RamadanMoment.of(<SeasonPlan>[p], DateTime(2027, 2, 8));
+      expect(m.phase, RamadanPhase.before);
+      expect(m.plan?.id, 'r');
+    });
+
+    SeasonSlot? slot(DateTime d,
+            {bool islamic = true,
+            bool chosen = true,
+            List<SeasonPlan> plans = const <SeasonPlan>[],
+            Set<String> hidden = const <String>{}}) =>
+        SeasonSlot.pick(
+            plans: plans,
+            today: d,
+            islamic: islamic,
+            islamicChosen: chosen,
+            hidden: hidden);
+
+    test('the home place goes round the year', () {
+      expect(slot(DateTime(2027, 1, 10)), isNull);
+      expect(slot(DateTime(2027, 1, 20)), isA<RamadanSlot>());
+      expect(slot(DateTime(2027, 3, 12)), isNull); // no plan, no result
+      expect(slot(DateTime(2027, 3, 12), plans: <SeasonPlan>[_plan()]),
+          isA<RamadanSlot>());
+      expect(
+          (slot(DateTime(2027, 5, 1))! as OtherSeasonSlot).kind,
+          SeasonKind.eidAdha);
+      expect((slot(DateTime(2027, 6, 20))! as OtherSeasonSlot).kind,
+          SeasonKind.summer);
+      expect((slot(DateTime(2027, 8, 10))! as OtherSeasonSlot).kind,
+          SeasonKind.schoolStart);
+    });
+
+    test('nothing of Ramadan with the Islamic features off', () {
+      for (int i = 0; i < 365; i++) {
+        final SeasonSlot? s =
+            slot(addDays(DateTime(2027), i), islamic: false);
+        expect(s is RamadanSlot || s is AskIslamicSlot, isFalse);
+        if (s is OtherSeasonSlot) expect(s.kind, isNot(SeasonKind.eidAdha));
+      }
+      IslamicFeatures.enabled.value = false;
+      expect(RamadanMenu.visible, isFalse);
+      expect(
+          AppNav.destinations
+              .any((NavDestination d) => d.section == AppSection.ramadan),
+          isFalse);
+    });
+
+    test('not answered yet: asked, never guessed', () {
+      expect(slot(DateTime(2027, 1, 20), chosen: false), isA<AskIslamicSlot>());
+      expect(slot(DateTime(2027, 1, 10), chosen: false), isNull);
+    });
+
+    test('"not now" hides this season only', () {
+      final SeasonSlot s = slot(DateTime(2027, 1, 20))!;
+      expect(slot(DateTime(2027, 1, 25), hidden: <String>{s.key}), isNull);
+      expect(slot(DateTime(2028, 1, 20), hidden: <String>{s.key}),
+          isA<RamadanSlot>());
+    });
+  });
+
+  group('the basket', () {
+    test('regions add their own items and keep what was touched', () {
+      expect(RamadanBasket.start(BasketRegion.common).items, hasLength(20));
+      RamadanBasket b = RamadanBasket.start(BasketRegion.algeria);
+      b = b.withItem(b.items
+          .firstWhere((BasketItem i) => i.key == 'frik')
+          .copyWith(priceMinor: 40000));
+      final RamadanBasket gulf = b.inRegion(BasketRegion.gulf);
+      final List<String> keys =
+          gulf.items.map((BasketItem i) => i.key).toList();
+      expect(keys, contains('frik'));
+      expect(keys, isNot(contains('diouls')));
+      expect(keys, contains('cardamom'));
+      expect(keys.toSet().length, keys.length);
+    });
+
+    test('a new week renews only the fresh items; prices are remembered', () {
+      const BasketItem meat = BasketItem(
+          key: 'meat',
+          group: BasketGroup.food,
+          priceMinor: 200000,
+          state: BasketState.bought,
+          txnId: 'a');
+      const BasketItem oil = BasketItem(
+          key: 'oil',
+          group: BasketGroup.food,
+          priceMinor: 70000,
+          state: BasketState.bought,
+          txnId: 'a');
+      const RamadanBasket b = RamadanBasket(
+          region: BasketRegion.common, items: <BasketItem>[meat, oil]);
+      final RamadanBasket n = b.freshAgain();
+      expect(n.items.first.state, BasketState.need);
+      expect(n.items.first.priceMinor, isNull);
+      expect(n.items.first.lastPriceMinor, 200000);
+      expect(n.items.last.state, BasketState.bought);
+      expect(
+          b.restarted().items.map((BasketItem i) => i.state).toSet(),
+          <BasketState>{BasketState.need});
+    });
+
+    test('recorded once: one expense per kind, undone when it is deleted',
+        () async {
+      final ProviderContainer c = _container(DateTime(2027, 1, 25));
+      addTearDown(c.dispose);
+      c.listen(transactionsProvider, (_, __) {});
+      c.listen(seasonPlansProvider, (_, __) {});
+      final RamadanActions a = c.read(ramadanActionsProvider);
+      await c.read(seasonStoreProvider).upsert(_plan());
+      await a.updateBasket(
+          'r',
+          BasketRegion.algeria,
+          (RamadanBasket b) => b
+              .withItem(const BasketItem(
+                  key: 'oil',
+                  group: BasketGroup.food,
+                  priceMinor: 70000,
+                  state: BasketState.bought))
+              .withItem(const BasketItem(
+                  key: 'dish',
+                  group: BasketGroup.home,
+                  priceMinor: 20000,
+                  state: BasketState.bought))
+              .withItem(const BasketItem(
+                  key: 'sugar',
+                  group: BasketGroup.food,
+                  state: BasketState.bought)));
+      await c.read(transactionsProvider.future);
+
+      expect(await a.recordPurchases(_plan(), description: 'قفة'), 2);
+      await pumpEventQueue();
+      List<Transaction> txns = c.read(transactionsProvider).requireValue;
+      expect(txns, hasLength(2));
+      expect(txns.map((Transaction t) => t.splitId).toSet(), hasLength(1));
+      // Again: the item without a price is all that is left.
+      expect(await a.recordPurchases(_plan(), description: 'قفة'), 0);
+
+      SeasonPlan p = (await c.read(seasonStoreProvider).all()).single;
+      RamadanReport r =
+          RamadanReport.of(p, p.ramadan!, txns, DateTime(2027, 1, 25));
+      expect(r.stages.first.spent, 90000);
+
+      expect(
+          await a.recordPurchases(_plan(),
+              description: 'قفة', receiptMinor: 30000),
+          1);
+      await c.read(transactionActionsProvider).delete(txns.first.id);
+      await pumpEventQueue();
+      txns = c.read(transactionsProvider).requireValue;
+      expect(txns, hasLength(2));
+      p = (await c.read(seasonStoreProvider).all()).single;
+      expect(
+          p.ramadan!.basket!.unrecorded(<String>{
+            for (final Transaction t in txns) t.id,
+          }),
+          hasLength(1));
+    });
+
+    test('a daily buy counts today and adds up by item', () async {
+      final ProviderContainer c = _container(DateTime(2027, 2, 9));
+      addTearDown(c.dispose);
+      c.listen(transactionsProvider, (_, __) {});
+      final RamadanActions a = c.read(ramadanActionsProvider);
+      await c.read(seasonStoreProvider).upsert(_plan());
+      await c.read(transactionsProvider.future);
+      await a.recordDaily(_plan(), 'zlabia', 'زلابية', 20000);
+      await a.recordDaily(_plan(), 'zlabia', 'زلابية', 25000);
+      await pumpEventQueue();
+      final SeasonPlan p = (await c.read(seasonStoreProvider).all()).single;
+      final List<Transaction> txns = c.read(transactionsProvider).requireValue;
+      final RamadanReport r =
+          RamadanReport.of(p, p.ramadan!, txns, DateTime(2027, 2, 9));
+      expect(r.spentToday, 45000);
+      expect(p.ramadan!.dailyPrices['zlabia'], 25000);
+      expect(RamadanDaily.totals(txns, r.counted, 'DZD'),
+          <String, int>{'zlabia': 45000});
+    });
+
+    test('the text to send: only what is left, prices when asked', () {
+      const RamadanText ar = RamadanText(AppLang.ar);
+      const RamadanBasket b = RamadanBasket(
+          region: BasketRegion.algeria,
+          items: <BasketItem>[
+            BasketItem(
+                key: 'oil', group: BasketGroup.food, quantity: 2, priceMinor: 70000),
+            BasketItem(key: 'sugar', group: BasketGroup.food),
+            BasketItem(
+                key: 'tea', group: BasketGroup.food, state: BasketState.have),
+          ]);
+      final String priced = basketAsText(ar, b, 'DZD', prices: true);
+      expect(priced, contains('زيت × 2'));
+      expect(priced, contains('1,400'));
+      expect(priced, contains('1 من 2'));
+      expect(priced, isNot(contains('شاي')));
+      expect(priced, contains('https://smartbudget.dgotix.com/'));
+      expect(basketAsText(ar, b, 'DZD', prices: false),
+          isNot(contains('1,400')));
+    });
+  });
+
+  test('every ready-made item has a name', () {
+    const RamadanText en = RamadanText(AppLang.en);
+    for (final String k in <String>[
+      ...RamadanBasket.commonFood,
+      ...RamadanBasket.commonHome,
+      ...RamadanBasket.algeriaFood,
+      ...RamadanBasket.gulfFood,
+      for (final BasketRegion r in BasketRegion.values)
+        ...RamadanDaily.keysFor(r),
+    ]) {
+      expect(en.name(k), isNot(k), reason: k);
+    }
+  });
+
+  Future<void> pump(WidgetTester tester, ProviderContainer c, Widget child,
+      {String lang = 'ar'}) async {
+    tester.view.physicalSize = const Size(320, 3000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(UncontrolledProviderScope(
+      container: c,
+      child: MaterialApp(
+        locale: Locale(lang),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        theme: DsTheme.light(lang: AppLang.fromCode(lang)),
+        home: Scaffold(body: child),
+      ),
+    ));
+    await tester.pumpAndSettle();
+  }
+
+  for (final String lang in <String>['ar', 'fr']) {
+    testWidgets('small phone, $lang: set up a plan, then see its stages',
+        (WidgetTester tester) async {
+      final ProviderContainer c = _container(DateTime(2027, 1, 25));
+      addTearDown(c.dispose);
+      await pump(tester, c, const RamadanPage(), lang: lang);
+      await tester.enterText(
+          find.byKey(const ValueKey<String>('ramadan-total')), '60000');
+      await tester.pumpAndSettle();
+      expect(find.textContaining('13,200'), findsOneWidget);
+      final Finder save =
+          find.text(lookupAppLocalizations(Locale(lang)).save);
+      await tester.ensureVisible(save);
+      await tester.tap(save);
+      await tester.pumpAndSettle();
+      final RamadanText r = RamadanText(AppLang.fromCode(lang));
+      expect(find.text(r.leftToPrepare), findsOneWidget);
+      expect(find.text(r.basket), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('home: the card in season, nothing out of it',
+      (WidgetTester tester) async {
+    ProviderContainer c = _container(DateTime(2027, 1, 18));
+    addTearDown(c.dispose);
+    await pump(tester, c, const SeasonHomeCard());
+    expect(find.text('رمضان بعد 21 يومًا'), findsOneWidget);
+    c = _container(DateTime(2027, 4, 5));
+    addTearDown(c.dispose);
+    await pump(tester, c, const SeasonHomeCard());
+    expect(tester.getSize(find.byType(SeasonHomeCard)).height, 0);
+  });
+}

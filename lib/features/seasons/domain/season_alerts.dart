@@ -15,6 +15,8 @@ abstract final class SeasonAlerts {
   static List<AppAlert> build(List<SeasonPlan> plans, DateTime now) {
     final List<AppAlert> out = <AppAlert>[];
     for (final SeasonPlan p in plans) {
+      // Planned on the Ramadan page: a budget to spend, not one to save up.
+      if (p.ramadan != null) continue;
       if (SeasonMath.status(p, now) != SeasonStatus.upcoming) continue;
       final int days = SeasonMath.daysUntil(p, now);
       final Money left = SeasonMath.remainingToSave(p);

@@ -38,13 +38,16 @@ class SeasonEditorSheet extends ConsumerStatefulWidget {
 
   static Future<void> show(BuildContext context,
       {SeasonPlan? existing, SeasonKind? kind, SeasonWindow? window}) async {
-    // Only plans still ahead or running count toward the limit.
+    // Only plans still ahead or running count toward the limit. Ramadan is
+    // free for everyone and never takes the one season of the FREE plan.
     if (existing == null &&
+        kind != SeasonKind.ramadan &&
         !PlanLimits.allowAdd(context, Feature.seasons, (ProviderContainer c) {
           final DateTime now = AppClock.now();
           final DateTime today = DateTime(now.year, now.month, now.day);
           return (c.read(seasonPlansProvider).valueOrNull ?? const <SeasonPlan>[])
-              .where((SeasonPlan p) => !p.end.isBefore(today))
+              .where((SeasonPlan p) =>
+                  p.kind != SeasonKind.ramadan && !p.end.isBefore(today))
               .length;
         })) {
       return;
@@ -168,6 +171,7 @@ class _SeasonEditorSheetState extends ConsumerState<SeasonEditorSheet> {
         budget: Money.fromDouble(budget, currency),
         saved: Money.fromDouble(saved, currency),
         createdAt: widget.existing?.createdAt ?? AppClock.now(),
+        ramadan: widget.existing?.ramadan,
       );
       await ref.read(seasonActionsProvider).save(p);
       if (mounted) Navigator.of(context).pop();

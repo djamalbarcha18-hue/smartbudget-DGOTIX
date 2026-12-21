@@ -34,6 +34,7 @@ import 'package:smartbudget/features/dashboard/presentation/home_weeks_card.dart
 import 'package:smartbudget/features/dashboard/presentation/performance_tab.dart';
 import 'package:smartbudget/features/month_story/presentation/month_story_page.dart';
 import 'package:smartbudget/features/onboarding/presentation/welcome_card.dart';
+import 'package:smartbudget/features/ramadan/presentation/season_home_card.dart';
 import 'package:smartbudget/features/recurring/domain/recurrence_engine.dart';
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
 import 'package:smartbudget/features/transactions/domain/categories.dart';
@@ -119,6 +120,8 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
     // is recorded).
     final List<Widget> home = <Widget>[
       const WelcomeCard(),
+      // The one seasonal place: Ramadan, then the seasons after it.
+      if (nothingYet) const SeasonHomeCard(),
       if (ref.watch(optionalFeaturesProvider).contains(OptionalFeature.giving))
         const SadaqahHomeCard(),
       const BackupReminderCard(),
@@ -138,6 +141,7 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
               : HomeBasicCard(scope: scope, summary: summary),
         ),
         const SizedBox(height: gap),
+        const SeasonHomeCard(),
         // A subscription charge waiting for "was it charged?" (only then).
         const SubscriptionDueBanner(),
         // ② Smart Focus: the one financial event that matters now, from

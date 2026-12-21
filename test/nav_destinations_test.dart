@@ -25,6 +25,8 @@ void main() {
 
   test('every AppSection appears exactly once in the nav', () {
     for (final AppSection s in AppSection.values) {
+      // Only in its season (ramadan_test.dart).
+      if (s == AppSection.ramadan) continue;
       final int count =
           AppNav.destinations.where((NavDestination d) => d.section == s).length;
       expect(count, 1, reason: '$s appears $count times');
