@@ -309,9 +309,17 @@ class _HomeBasket extends ConsumerWidget {
                       label: r.send,
                       icon: Icons.ios_share_rounded,
                       expand: true,
-                      onPressed: () => basket.toBuy.isEmpty
-                          ? AppNotify.info(r.allBought)
-                          : BasketShareSheet.show(context, basket, cur),
+                      onPressed: () {
+                        final RamadanBasket list = basket.toSend;
+                        if (list.toBuy.isEmpty) {
+                          AppNotify.info(r.nothingToSend);
+                          return;
+                        }
+                        BasketShareSheet.show(context, list, cur,
+                            title: basket.toBuy.isEmpty
+                                ? '${r.basketTitle(basket.region)}: ${r.boughtTag}'
+                                : null);
+                      },
                     ),
                     const SizedBox(height: DsSpacing.sm),
                     DsButton(

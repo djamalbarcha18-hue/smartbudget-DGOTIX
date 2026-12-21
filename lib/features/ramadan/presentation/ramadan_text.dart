@@ -280,8 +280,12 @@ class RamadanText {
       _g.pick('إرسال كصورة', 'Send as image', fr: 'Envoyer en image', id: 'Kirim gambar', es: 'Enviar imagen', tr: 'Resim gönder', ms: 'Hantar imej', ur: 'تصویر بھیجیں');
   String get sendText =>
       _g.pick('إرسال كنص', 'Send as text', fr: 'Envoyer en texte', id: 'Kirim teks', es: 'Enviar texto', tr: 'Metin gönder', ms: 'Hantar teks', ur: 'متن بھیجیں');
-  String get allBought =>
-      _g.pick('اشتريت كل شيء', 'Everything is bought', fr: 'Tout est acheté', id: 'Semua sudah dibeli', es: 'Todo comprado', tr: 'Her şey alındı', ms: 'Semua sudah dibeli', ur: 'سب کچھ خرید لیا');
+  String get nothingToSend =>
+      _g.pick('لا شيء في القفة لإرساله', 'Nothing in the list to send', fr: 'Rien à envoyer dans la liste', id: 'Tidak ada yang bisa dikirim dalam daftar', es: 'No hay nada que enviar en la lista', tr: 'Listede gönderilecek bir şey yok', ms: 'Tiada apa untuk dihantar dalam senarai', ur: 'فہرست میں بھیجنے کو کچھ نہیں');
+
+  /// After the list's name, when everything on it is bought.
+  String get boughtTag =>
+      _g.pick('تم الشراء', 'all bought', fr: 'tout est acheté', id: 'semua sudah dibeli', es: 'todo comprado', tr: 'hepsi alındı', ms: 'semua sudah dibeli', ur: 'سب خرید لیا');
   String get shareFailed =>
       _g.pick('تعذّر الإرسال', 'Could not send', fr: 'Envoi impossible', id: 'Gagal mengirim', es: 'No se pudo enviar', tr: 'Gönderilemedi', ms: 'Gagal dihantar', ur: 'بھیجا نہ جا سکا');
   String get makeYours =>
