@@ -7,4 +7,7 @@ library;
 
 /// Where the code closing a report leads. The source tag lets the site
 /// count visits that came from a printed or shared report.
-const String kReportQrLink = 'https://dgotix.com/?utm_source=report';
+// In the Google Play build, the download page: no prices there.
+const String kReportQrLink = bool.fromEnvironment('STORE_BUILD')
+    ? 'https://dgotix.com/get/?utm_source=report'
+    : 'https://dgotix.com/?utm_source=report';

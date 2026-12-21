@@ -34,7 +34,7 @@ class GreetingCard extends StatelessWidget {
 
   /// Where the code drawn in [picture] leads. The picture has to be made
   /// again if the app's address changes (checked in ramadan_test.dart).
-  static const String codeUrl = 'https://smartbudget.dgotix.com/';
+  static const String codeUrl = AppConfig.appShareUrl;
 
   /// Exported three times larger: 1080 x 1350.
   static const Size size = Size(360, 450);

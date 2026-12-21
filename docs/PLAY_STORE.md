@@ -3,7 +3,9 @@
 The Android app is the same Flutter code as the web app, built with
 `--dart-define=STORE_BUILD=true`:
 
-- everything is unlocked and no outside payment is offered (Google Play only
+- it sells nothing (consumption-only): no plans, prices, checkout or upgrade
+  buttons; Pro bought on dgotix.com works after signing in. QR codes and shared
+  links lead to https://dgotix.com/get/, a download page with no prices (Google Play only
   allows Play Billing for digital subscriptions sold in an app);
 - developer tools (sample data) and the web "install" card are hidden.
 

@@ -24,6 +24,8 @@ import 'package:smartbudget/features/billing/domain/plan.dart';
 import 'package:smartbudget/features/billing/presentation/plans_page.dart';
 import 'package:smartbudget/features/billing/presentation/upgrade_popup.dart';
 import 'package:smartbudget/features/billing/presentation/upgrade_prompt.dart';
+import 'package:smartbudget/features/ramadan/presentation/greeting_card.dart';
+import 'package:smartbudget/features/reports/domain/report_links.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
 Widget _app(Widget home, {List<Override> overrides = const <Override>[]}) =>
@@ -51,6 +53,13 @@ void main() {
   }, skip: !AppEnv.storeBuild);
 
   const bool on = AppEnv.storeFreeMode;
+
+  test('QR codes and shared links lead to the download page, not a price',
+      () {
+    expect(AppConfig.appShareUrl, 'https://dgotix.com/get/');
+    expect(GreetingCard.codeUrl, 'https://dgotix.com/get/');
+    expect(Uri.parse(kReportQrLink).path, '/get/');
+  }, skip: !AppEnv.storeBuild);
 
   test('the mode is what the build settings say', () {
     expect(AppEnv.storeFreeMode, AppEnv.storeBuild && !AppEnv.betaAllAccess);

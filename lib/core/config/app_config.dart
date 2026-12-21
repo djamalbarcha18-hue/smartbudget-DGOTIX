@@ -58,7 +58,17 @@ abstract final class AppConfig {
 
   /// APP_SHARE_URL: where the QR code on the SmartTrip share card leads (the
   /// app's page). The one place to change it.
-  static const String appShareUrl = 'https://smartbudget.dgotix.com/';
+  ///
+  /// In the Google Play build it is the download page instead
+  /// ([storeDownloadUrl]): that page has no prices or payment (it sends
+  /// Android to Google Play and others to the web app), because a Play app
+  /// that sells nothing must not lead to an outside payment
+  /// (docs/PLAY_STORE.md).
+  static const String appShareUrl =
+      bool.fromEnvironment('STORE_BUILD') ? storeDownloadUrl : fallbackUrl;
+
+  /// DGOTIX's download page: no prices, no payment.
+  static const String storeDownloadUrl = 'https://dgotix.com/get/';
 
   /// Support/legal destinations. Kept as route/URL placeholders for now; the
   /// support architecture (email / chat / tickets / FAQ) plugs in here later
