@@ -397,6 +397,8 @@ class _HomeBasketState extends ConsumerState<_HomeBasket> {
                           return;
                         }
                         BasketShareSheet.show(context, list, cur,
+                            // Nothing left to tick: a picture or a text.
+                            list: basket.toBuy.isNotEmpty,
                             title: basket.toBuy.isEmpty
                                 ? '${r.basketTitle(basket.region)}: ${r.boughtTag}'
                                 : null);

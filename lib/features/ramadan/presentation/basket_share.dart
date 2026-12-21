@@ -3,9 +3,11 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:smartbudget/core/config/app_config.dart';
+import 'package:smartbudget/core/l10n/app_lang.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
@@ -14,12 +16,14 @@ import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/notifications/app_notify.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
+import 'package:smartbudget/features/ramadan/domain/basket_link.dart';
 import 'package:smartbudget/features/ramadan/domain/ramadan_basket.dart';
 import 'package:smartbudget/features/ramadan/presentation/ramadan_art.dart';
 import 'package:smartbudget/features/ramadan/presentation/ramadan_text.dart';
 import 'package:smartbudget/features/share/data/native_share.dart';
 import 'package:smartbudget/features/share/domain/share_qr.dart';
 import 'package:smartbudget/features/trips/data/trip_image_share.dart';
+import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
 /// "2", "1.5": a quantity without needless zeros.
 String quantityText(double q) =>
@@ -218,17 +222,41 @@ class BasketShareCard extends StatelessWidget {
   }
 }
 
+/// The link message: the list's name, what to do, and the link.
+String basketAsLink(AppLang lang, RamadanBasket basket, String currency,
+    {required bool prices, String? title}) {
+  final RamadanText r = RamadanText(lang);
+  final String name = title ?? r.basketTitle(basket.region);
+  final Money unit = Money(0, currency);
+  return '$name\n${r.openAndTick}:\n${BasketLink.of(
+    basket,
+    lang: lang.code,
+    title: name,
+    symbol: prices && RamadanBasket.total(basket.toBuy).priced > 0
+        ? unit.currency.symbol
+        : null,
+    minorPerUnit: unit.currency.minorPerUnit,
+  )}';
+}
+
 /// The preview before sending: with or without prices, as a picture or text.
 class BasketShareSheet extends StatefulWidget {
   const BasketShareSheet(
-      {super.key, required this.basket, required this.currency, this.title});
+      {super.key,
+      required this.basket,
+      required this.currency,
+      this.title,
+      this.list = true});
+
+  /// Whether it can go as a list to tick.
+  final bool list;
   final RamadanBasket basket;
   final String currency;
   final String? title;
 
   static Future<void> show(
           BuildContext context, RamadanBasket basket, String currency,
-          {String? title}) =>
+          {String? title, bool list = true}) =>
       showModalBottomSheet<void>(
         useRootNavigator: true,
         context: context,
@@ -237,7 +265,7 @@ class BasketShareSheet extends StatefulWidget {
         builder: (_) => FractionallySizedBox(
           heightFactor: 0.92,
           child: BasketShareSheet(
-              basket: basket, currency: currency, title: title),
+              basket: basket, currency: currency, title: title, list: list),
         ),
       );
 
@@ -295,6 +323,25 @@ class _BasketShareSheetState extends State<BasketShareSheet> {
     if (mounted) setState(() => _busy = false);
   }
 
+  Future<void> _sendList() async {
+    final AppLang lang = appLangOf(context);
+    final String copied = AppLocalizations.of(context).shareTextCopied;
+    setState(() => _busy = true);
+    final String text = basketAsLink(lang, widget.basket, widget.currency,
+        prices: _prices, title: widget.title);
+    final NativeShareResult out = await shareNatively(text: text);
+    if (out == NativeShareResult.unsupported) {
+      // A computer with no share sheet: ready to paste.
+      try {
+        await Clipboard.setData(ClipboardData(text: text));
+        AppNotify.success(copied);
+      } catch (_) {
+        AppNotify.error(RamadanText(lang).shareFailed);
+      }
+    }
+    if (mounted) setState(() => _busy = false);
+  }
+
   @override
   Widget build(BuildContext context) {
     final RamadanText r = RamadanText(appLangOf(context));
@@ -345,6 +392,25 @@ class _BasketShareSheetState extends State<BasketShareSheet> {
               value: _prices,
               onChanged: (bool v) => setState(() => _prices = v),
             ),
+          if (widget.list)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                  DsSpacing.lg, DsSpacing.xs, DsSpacing.lg, DsSpacing.xs),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  DsButton(
+                    label: r.sendList,
+                    icon: Icons.checklist_rounded,
+                    expand: true,
+                    onPressed: _busy ? null : _sendList,
+                  ),
+                  const SizedBox(height: DsSpacing.xs),
+                  Text(r.sendListHint,
+                      style: t.bodySmall?.copyWith(color: c.textMuted)),
+                ],
+              ),
+            ),
           Padding(
             padding: const EdgeInsets.fromLTRB(
                 DsSpacing.lg, DsSpacing.xs, DsSpacing.lg, DsSpacing.lg),
@@ -354,6 +420,9 @@ class _BasketShareSheetState extends State<BasketShareSheet> {
                   child: DsButton(
                     label: r.sendImage,
                     icon: Icons.image_outlined,
+                    variant: widget.list
+                        ? DsButtonVariant.secondary
+                        : DsButtonVariant.primary,
                     onPressed: _busy ? null : () => _sendImage(r),
                   ),
                 ),

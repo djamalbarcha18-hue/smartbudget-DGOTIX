@@ -1,0 +1,37 @@
+// The ready-made items of the basket, by key, in the order: ar, en, fr, id,
+// es, tr, ms, ur. The same names as in the app (ramadan_text.dart): a test
+// (test/basket_link_test.dart) fails when they differ.
+var SB_LIST_NAMES = {
+  "dates": ["تمر", "Dates", "Dattes", "Kurma", "Dátiles", "Hurma", "Kurma", "کھجور"],
+  "rice": ["أرز", "Rice", "Riz", "Beras", "Arroz", "Pirinç", "Beras", "چاول"],
+  "flour": ["دقيق", "Flour", "Farine", "Tepung", "Harina", "Un", "Tepung", "آٹا"],
+  "oil": ["زيت", "Oil", "Huile", "Minyak", "Aceite", "Yağ", "Minyak", "تیل"],
+  "sugar": ["سكر", "Sugar", "Sucre", "Gula", "Azúcar", "Şeker", "Gula", "چینی"],
+  "tea": ["شاي", "Tea", "Thé", "Teh", "Té", "Çay", "Teh", "چائے"],
+  "coffee": ["قهوة", "Coffee", "Café", "Kopi", "Café", "Kahve", "Kopi", "کافی"],
+  "lentils": ["عدس", "Lentils", "Lentilles", "Lentil", "Lentejas", "Mercimek", "Lentil", "مسور"],
+  "chickpeas": ["حمص", "Chickpeas", "Pois chiches", "Kacang arab", "Garbanzos", "Nohut", "Kacang kuda", "چنے"],
+  "tomato": ["معجون طماطم", "Tomato paste", "Concentré de tomate", "Pasta tomat", "Tomate concentrado", "Domates salçası", "Pes tomato", "ٹماٹر پیسٹ"],
+  "spices": ["توابل", "Spices", "Épices", "Rempah", "Especias", "Baharat", "Rempah", "مصالحے"],
+  "nuts": ["مكسرات", "Nuts", "Fruits secs", "Kacang-kacangan", "Frutos secos", "Kuruyemiş", "Kekacang", "خشک میوے"],
+  "meat": ["لحم ودجاج", "Meat and chicken", "Viande et poulet", "Daging dan ayam", "Carne y pollo", "Et ve tavuk", "Daging dan ayam", "گوشت اور مرغی"],
+  "milk": ["حليب وبيض", "Milk and eggs", "Lait et œufs", "Susu dan telur", "Leche y huevos", "Süt ve yumurta", "Susu dan telur", "دودھ اور انڈے"],
+  "veg": ["خضر وفواكه", "Vegetables and fruit", "Légumes et fruits", "Sayur dan buah", "Verduras y fruta", "Sebze ve meyve", "Sayur dan buah", "سبزیاں اور پھل"],
+  "dish": ["سائل الأواني", "Dish soap", "Liquide vaisselle", "Sabun cuci piring", "Lavavajillas", "Bulaşık deterjanı", "Sabun pinggan", "برتن دھونے کا صابن"],
+  "laundry": ["مسحوق الغسيل", "Laundry powder", "Lessive", "Deterjen", "Detergente", "Çamaşır deterjanı", "Serbuk pencuci", "کپڑے دھونے کا پاؤڈر"],
+  "floor": ["منظف الأرضيات", "Floor cleaner", "Nettoyant sol", "Pembersih lantai", "Limpiasuelos", "Yer temizleyici", "Pencuci lantai", "فرش کلینر"],
+  "bags": ["أكياس ومناديل", "Bags and tissues", "Sacs et mouchoirs", "Kantong dan tisu", "Bolsas y pañuelos", "Poşet ve mendil", "Beg dan tisu", "تھیلے اور ٹشو"],
+  "boxes": ["علب حفظ وورق ألمنيوم", "Food boxes and foil", "Boîtes et aluminium", "Wadah dan aluminium foil", "Recipientes y aluminio", "Saklama kabı ve folyo", "Bekas dan kerajang", "ڈبے اور فوائل"],
+  "frik": ["فريك", "Frik (green wheat)", "Frik", "Frik (green wheat)", "Frik (green wheat)", "Frik (green wheat)", "Frik (green wheat)", "Frik (green wheat)"],
+  "diouls": ["ديول", "Diouls (brick sheets)", "Diouls", "Diouls (brick sheets)", "Diouls (brick sheets)", "Diouls (brick sheets)", "Diouls (brick sheets)", "Diouls (brick sheets)"],
+  "semolina": ["سميد", "Semolina", "Semoule", "Semolina", "Semolina", "Semolina", "Semolina", "Semolina"],
+  "prunes": ["برقوق مجفف", "Prunes", "Pruneaux", "Prunes", "Prunes", "Prunes", "Prunes", "Prunes"],
+  "blossom": ["ماء زهر", "Orange blossom water", "Eau de fleur d’oranger", "Orange blossom water", "Orange blossom water", "Orange blossom water", "Orange blossom water", "Orange blossom water"],
+  "raselhanout": ["رأس الحانوت", "Ras el hanout", "Ras el hanout", "Ras el hanout", "Ras el hanout", "Ras el hanout", "Ras el hanout", "Ras el hanout"],
+  "cardamom": ["هيل", "Cardamom", "Cardamome", "Cardamom", "Cardamom", "Cardamom", "Cardamom", "Cardamom"],
+  "samosa": ["رقائق السمبوسة", "Samosa sheets", "Feuilles à samoussa", "Samosa sheets", "Samosa sheets", "Samosa sheets", "Samosa sheets", "Samosa sheets"],
+  "harees": ["هريس", "Harees", "Harees", "Harees", "Harees", "Harees", "Harees", "Harees"],
+  "jareesh": ["جريش", "Jareesh", "Jareesh", "Jareesh", "Jareesh", "Jareesh", "Jareesh", "Jareesh"],
+  "laban": ["لبن", "Laban", "Laban", "Laban", "Laban", "Laban", "Laban", "Laban"]
+};
+if (typeof module !== 'undefined') module.exports = SB_LIST_NAMES;
