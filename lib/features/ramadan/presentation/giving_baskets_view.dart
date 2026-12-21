@@ -120,7 +120,7 @@ class GivingBasketsView extends ConsumerWidget {
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: <Widget>[
                   ActionChip(
-                    avatar: const Icon(Icons.savings_outlined, size: 16),
+                    avatar: const Icon(Icons.payments_outlined, size: 16),
                     label: Text(fund == null
                         ? r.moneyAtHand
                         : '${r.moneyAtHand}: ${money(fund)}'),
