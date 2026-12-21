@@ -3,18 +3,15 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:smartbudget/core/config/app_config.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/notifications/app_notify.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
-import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/features/ramadan/presentation/ramadan_art.dart';
 import 'package:smartbudget/features/ramadan/presentation/ramadan_text.dart';
-import 'package:smartbudget/features/share/domain/share_qr.dart';
 import 'package:smartbudget/features/trips/data/trip_image_share.dart';
 
 enum Greeting {
@@ -26,101 +23,117 @@ enum Greeting {
 }
 
 /// A ready greeting, the same for everyone: no name, no e-mail, no figure
-/// from the account. The app's name is small, at the bottom.
+/// from the account. One picture for both occasions, the words over it in
+/// the user's language; its lantern holds a QR code to the app's site.
 class GreetingCard extends StatelessWidget {
   const GreetingCard({super.key, required this.greeting});
   final Greeting greeting;
 
-  /// Exported three times larger: 1080 x 1920, a story.
-  static const Size size = Size(360, 640);
+  static const String picture = 'assets/images/greetings/lantern.webp';
+
+  /// Where the code drawn in [picture] leads. The picture has to be made
+  /// again if the app's address changes (checked in ramadan_test.dart).
+  static const String codeUrl = 'https://smartbudget.dgotix.com/';
+
+  /// Exported three times larger: 1080 x 1350.
+  static const Size size = Size(360, 450);
 
   @override
   Widget build(BuildContext context) {
-    final RamadanText r = RamadanText(appLangOf(context));
+    final AppLang lang = appLangOf(context);
+    final RamadanText r = RamadanText(lang);
     final TextStyle base =
         (Theme.of(context).textTheme.bodyMedium ?? const TextStyle())
-            .copyWith(color: RamadanColors.cream, height: 1.4);
+            .copyWith(color: RamadanColors.cream, height: 1.45);
     final bool eid = greeting == Greeting.eid;
+    final String words = eid ? r.eidGreeting : r.ramadanGreeting;
+    // The sky and the water beside the lantern: the only places for words.
+    Widget beside({required double top, required Widget child}) => Positioned(
+        left: 178, width: 168, top: top, child: Center(child: child));
     return MediaQuery.withNoTextScaling(
-      child: Container(
-        width: size.width,
-        height: size.height,
-        // The light stops at the card's edge.
-        clipBehavior: Clip.hardEdge,
-        decoration: const BoxDecoration(color: RamadanColors.night),
-        child: ZellijPanel(
-          tile: 60,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 30, 24, 24),
-            child: Column(
-              children: <Widget>[
-                // The code is the light of the lantern: it opens the app's
-                // site from another phone, or from paper.
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
+      child: SizedBox.fromSize(
+        size: size,
+        child: Stack(
+          fit: StackFit.expand,
+          children: <Widget>[
+            Image.asset(picture, fit: BoxFit.cover),
+            beside(
+              top: 28,
+              child: Directionality(
+                textDirection: TextDirection.ltr,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
-                    if (eid)
-                      const Lantern(state: LanternState.lit, height: 86),
-                    PaneLantern(
-                      height: eid ? 280 : 310,
-                      child: SvgPicture.string(
-                          ShareQr.svg(AppConfig.appShareUrl, size: 256)),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(5),
+                      child: Image.asset('assets/brand/app-icon.png',
+                          width: 20, height: 20),
                     ),
-                    if (eid)
-                      const Lantern(state: LanternState.lit, height: 86),
+                    const SizedBox(width: 6),
+                    Text(AppConfig.appName,
+                        style: base.copyWith(
+                            fontSize: 14, fontWeight: FontWeight.w700)),
                   ],
                 ),
-                const Spacer(),
-                // A plain field: the pattern never runs under the words.
-                Container(
-                  width: double.infinity,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-                  decoration: const BoxDecoration(
-                      color: RamadanColors.night, borderRadius: DsRadius.brXl),
-                  child: Column(
-                    children: <Widget>[
-                      FittedBox(
-                        child: Text(eid ? r.eidGreeting : r.ramadanGreeting,
-                            style: base.copyWith(
-                                fontSize: 42, fontWeight: FontWeight.w700)),
-                      ),
-                      const SizedBox(height: 10),
-                      Text(eid ? r.eidWish : r.ramadanWish,
-                          textAlign: TextAlign.center,
-                          style: base.copyWith(
-                              color: RamadanColors.gold, fontSize: 18)),
-                    ],
-                  ),
-                ),
-                const Spacer(),
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                  decoration: const BoxDecoration(
-                      color: RamadanColors.night, borderRadius: DsRadius.brMd),
-                  child: Column(
-                    children: <Widget>[
-                      if (!eid)
-                        Text(r.ramadanInvite,
-                            textAlign: TextAlign.center,
-                            style: base.copyWith(
-                                fontSize: 15, fontWeight: FontWeight.w600)),
-                      // The invitation already names the app.
-                      Text(
-                          eid
-                              ? '${AppConfig.appName} · dgotix.com'
-                              : 'dgotix.com',
-                          textDirection: TextDirection.ltr,
-                          style: base.copyWith(
-                              color: RamadanColors.sky, fontSize: 12)),
-                    ],
-                  ),
-                ),
-              ],
+              ),
             ),
-          ),
+            beside(
+              top: 62,
+              child: Column(
+                children: <Widget>[
+                  ShaderMask(
+                    blendMode: BlendMode.srcIn,
+                    shaderCallback: (Rect b) => const LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: <Color>[
+                        Color(0xFFFFF3CF),
+                        Color(0xFFF8CF7C),
+                        Color(0xFFE3A548),
+                      ],
+                    ).createShader(b),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        words,
+                        maxLines: 1,
+                        style: lang.isAr
+                            ? const TextStyle(
+                                fontFamily: 'SbRuqaa',
+                                fontSize: 40,
+                                height: 1.6,
+                                color: Colors.white)
+                            : base.copyWith(
+                                fontSize: 27,
+                                fontWeight: FontWeight.w700,
+                                color: Colors.white),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(eid ? r.eidWish : r.ramadanWish,
+                      textAlign: TextAlign.center,
+                      style: base.copyWith(fontSize: 11.5)),
+                ],
+              ),
+            ),
+            // The invitation comes with Ramadan only.
+            if (!eid)
+              beside(
+                top: 344,
+                child: Text(r.ramadanInvite,
+                    textAlign: TextAlign.center,
+                    style: base.copyWith(
+                        fontSize: 13, fontWeight: FontWeight.w600)),
+              ),
+            Positioned(
+              right: 14,
+              bottom: 10,
+              child: Text('dgotix.com',
+                  textDirection: TextDirection.ltr,
+                  style: base.copyWith(fontSize: 10)),
+            ),
+          ],
         ),
       ),
     );
@@ -155,6 +168,23 @@ class GreetingSheet extends StatefulWidget {
 class _GreetingSheetState extends State<GreetingSheet> {
   final GlobalKey _card = GlobalKey();
   bool _busy = false;
+
+  /// The picture is drawn: only then can the card be sent.
+  bool _ready = false;
+  bool _asked = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_asked) return;
+    _asked = true;
+    Future.wait(<Future<void>>[
+      precacheImage(const AssetImage(GreetingCard.picture), context),
+      precacheImage(const AssetImage('assets/brand/app-icon.png'), context),
+    ]).then((_) {
+      if (mounted) setState(() => _ready = true);
+    });
+  }
 
   @override
   void dispose() {
@@ -219,7 +249,7 @@ class _GreetingSheetState extends State<GreetingSheet> {
               label: r.sendGreeting,
               icon: Icons.ios_share_rounded,
               expand: true,
-              onPressed: _busy ? null : () => _send(r),
+              onPressed: _busy || !_ready ? null : () => _send(r),
             ),
           ],
         ),

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:smartbudget/core/config/app_config.dart';
 import 'package:smartbudget/core/l10n/app_lang.dart';
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
@@ -307,6 +308,10 @@ void main() {
           RamadanMoment.greets(_start, DateTime(2027, 2, d));
       expect(<bool>[for (int d = 4; d <= 9; d++) on(d)],
           <bool>[false, true, true, true, true, false]);
+    });
+
+    test('the code in the greeting picture leads to the app’s address', () {
+      expect(GreetingCard.codeUrl, AppConfig.appShareUrl);
     });
 
     test('a link goes with the invitation, never with the Eid greeting', () {

@@ -62,6 +62,16 @@ the Google Fonts variable font, subset to the Arabic script (Arabic and Urdu).
   (also shown in the app's licenses page).
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)
 
+## Greeting letters (`assets/fonts/ruqaa/ArefRuqaa-Greetings.ttf`)
+
+**Aref Ruqaa** Bold by the Aref Ruqaa Project, subset to the letters of the
+two Arabic greetings on the Ramadan and Eid cards.
+
+- Source: https://github.com/alif-type/aref-ruqaa
+- License: SIL Open Font License 1.1: `assets/fonts/ruqaa/OFL-ArefRuqaa.txt`
+  (also shown in the app's licenses page).
+Copyright 2015-2021 The Aref Ruqaa Project Authors, Reserved Font Name EURM10
+
 ## Trip item icons (in `assets/fonts/icons/SbIcons.ttf`)
 
 The SmartTrip item icons (plane, bed, utensils, bus, ticket, gift,

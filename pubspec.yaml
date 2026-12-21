@@ -134,6 +134,9 @@ flutter:
     - assets/crypto/
     - assets/data/
     - assets/images/destinations/
+    # The Ramadan and Eid greeting card (one picture for both).
+    - assets/images/greetings/
+    - assets/fonts/ruqaa/OFL-ArefRuqaa.txt
     - assets/flags/
     # Fonts for offline PDF export and the app's licenses (IBM Plex and Noto
     # Naskh, OFL). See docs/THIRD_PARTY_LICENSES.md.
@@ -171,6 +174,10 @@ flutter:
           weight: 600
         - asset: assets/fonts/plex/IBMPlexSans-Bold.ttf
           weight: 700
+    # Only the letters of the two Arabic greetings (Aref Ruqaa, OFL).
+    - family: SbRuqaa
+      fonts:
+        - asset: assets/fonts/ruqaa/ArefRuqaa-Greetings.ttf
     - family: SbIcons
       fonts:
         - asset: assets/fonts/icons/SbIcons.ttf

@@ -165,6 +165,9 @@ void main() {
     await tester.runAsync(() => precacheImage(
         const AssetImage('assets/brand/app-icon.png'),
         tester.element(find.byType(Scaffold))));
+    await tester.runAsync(() => precacheImage(
+        const AssetImage(GreetingCard.picture),
+        tester.element(find.byType(Scaffold))));
     await tester.pumpAndSettle();
     await expectLater(find.byType(MaterialApp),
         matchesGoldenFile('goldens/ramadan_$name.png'));
@@ -207,7 +210,11 @@ void main() {
     testWidgets('greeting ${g.name}', (WidgetTester t) =>
         shot(t, '13_card_${g.name}', DateTime(2027, 2, 6),
             Center(child: GreetingCard(greeting: g)),
-            height: 2000));
+            height: 1500));
+    testWidgets('greeting ${g.name} in French', (WidgetTester t) =>
+        shot(t, '14_card_${g.name}_fr', DateTime(2027, 2, 6),
+            Center(child: GreetingCard(greeting: g)),
+            height: 1500, lang: AppLang.fr));
   }
   testWidgets('share card', (WidgetTester t) =>
       shot(
