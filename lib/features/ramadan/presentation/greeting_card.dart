@@ -58,6 +58,28 @@ class GreetingCard extends StatelessWidget {
           fit: StackFit.expand,
           children: <Widget>[
             Image.asset(picture, fit: BoxFit.cover),
+            // Dark behind the last line: it runs over the lantern's gold.
+            if (!eid)
+              const Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                height: 62,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: <Color>[
+                        Color(0x00020822),
+                        Color(0xE6020822),
+                        Color(0xFA020822),
+                      ],
+                      stops: <double>[0, 0.5, 1],
+                    ),
+                  ),
+                ),
+              ),
             beside(
               top: 28,
               child: FittedBox(
@@ -162,7 +184,7 @@ class GreetingCard extends StatelessWidget {
                       style: base.copyWith(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
-                          color: RamadanColors.gold)),
+                          color: const Color(0xFFFFE2A6))),
             ),
           ],
         ),
