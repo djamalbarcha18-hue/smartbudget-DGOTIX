@@ -778,6 +778,8 @@ void main() {
       expect(inCard(r.boughtTag), findsOneWidget);
       expect(inCard(r.name('oil')), findsOneWidget);
       expect(inCard(r.name('tea')), findsNothing);
+      // Nothing left to tick: no list to send.
+      expect(find.text(r.sendList), findsNothing);
       expect(tester.takeException(), isNull);
     });
   }
@@ -863,6 +865,22 @@ void main() {
       expect(find.textContaining('1,400'), findsNWidgets(2));
       expect(tester.takeException(), isNull);
       await tester.pump(const Duration(seconds: 10));
+    });
+  }
+
+  for (final String lang in <String>['ar', 'fr', 'id']) {
+    testWidgets('small phone, $lang: a basket can go as a list to tick',
+        (WidgetTester tester) async {
+      final ProviderContainer c = _container(DateTime(2027, 2, 17));
+      addTearDown(c.dispose);
+      await c.read(seasonStoreProvider).upsert(_plan());
+      await pump(tester, c, const RamadanBasketPage(), lang: lang);
+      final RamadanText r = RamadanText(AppLang.fromCode(lang));
+      await tester.tap(find.text(r.send));
+      await tester.pumpAndSettle();
+      expect(find.text(r.sendList), findsOneWidget);
+      expect(find.text(r.sendListHint), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
   }
 

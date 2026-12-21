@@ -272,6 +272,14 @@ void main() {
     await expectLater(find.byType(MaterialApp),
         matchesGoldenFile('goldens/ramadan_23_basket_recorded.png'));
   });
+  testWidgets('basket: ways to send it', (WidgetTester t) async {
+    await shot(t, '24_basket_send_from', DateTime(2027, 2, 17),
+        const RamadanBasketPage(), height: 2532);
+    await t.tap(find.text('أرسل القفة للعائلة'));
+    await t.pumpAndSettle();
+    await expectLater(find.byType(MaterialApp),
+        matchesGoldenFile('goldens/ramadan_25_basket_send.png'));
+  });
   testWidgets('baskets to give', (WidgetTester t) =>
       shot(t, '15_giving', DateTime(2027, 1, 30),
           const RamadanBasketPage(giving: true), height: 4200));

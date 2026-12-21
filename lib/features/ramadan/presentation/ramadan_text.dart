@@ -291,6 +291,12 @@ class RamadanText {
       _g.pick('إرسال كصورة', 'Send as image', fr: 'Envoyer en image', id: 'Kirim gambar', es: 'Enviar imagen', tr: 'Resim gönder', ms: 'Hantar imej', ur: 'تصویر بھیجیں');
   String get sendText =>
       _g.pick('إرسال كنص', 'Send as text', fr: 'Envoyer en texte', id: 'Kirim teks', es: 'Enviar texto', tr: 'Metin gönder', ms: 'Hantar teks', ur: 'متن بھیجیں');
+  String get sendList =>
+      _g.pick('إرسال كقائمة', 'Send as a list', fr: 'Envoyer en liste', id: 'Kirim sebagai daftar', es: 'Enviar como lista', tr: 'Liste olarak gönder', ms: 'Hantar sebagai senarai', ur: 'فہرست کے طور پر بھیجیں');
+  String get sendListHint =>
+      _g.pick('رابط يفتحه المستلم ويعلّم ما يشتريه، بلا حساب. من لديه الرابط يرى القائمة', 'A link the receiver opens to tick what they buy, no account needed. Anyone with the link sees the list', fr: 'Un lien à ouvrir pour cocher ses achats, sans compte. Qui a le lien voit la liste', id: 'Tautan untuk dibuka dan dicentang penerima, tanpa akun. Siapa pun yang punya tautan bisa melihat daftar', es: 'Un enlace para abrir y marcar lo comprado, sin cuenta. Quien tenga el enlace ve la lista', tr: 'Alıcının açıp aldıklarını işaretlediği bir bağlantı, hesap gerekmez. Bağlantıya sahip olan listeyi görür', ms: 'Pautan untuk dibuka dan ditanda penerima, tanpa akaun. Sesiapa yang ada pautan nampak senarai', ur: 'ایک لنک جسے وصول کنندہ کھول کر خریدی چیزوں پر نشان لگائے، اکاؤنٹ کے بغیر۔ جس کے پاس لنک ہو وہ فہرست دیکھ سکتا ہے');
+  String get openAndTick =>
+      _g.pick('افتحها وعلّم ما تشتريه', 'Open it and tick as you shop', fr: 'Ouvrez-la et cochez vos achats', id: 'Buka dan centang saat belanja', es: 'Ábrela y marca lo que compres', tr: 'Aç ve aldıklarını işaretle', ms: 'Buka dan tanda semasa membeli', ur: 'اسے کھولیں اور خریدتے ہوئے نشان لگائیں');
   String get nothingToSend =>
       _g.pick('لا شيء في القفة لإرساله', 'Nothing in the list to send', fr: 'Rien à envoyer dans la liste', id: 'Tidak ada yang bisa dikirim dalam daftar', es: 'No hay nada que enviar en la lista', tr: 'Listede gönderilecek bir şey yok', ms: 'Tiada apa untuk dihantar dalam senarai', ur: 'فہرست میں بھیجنے کو کچھ نہیں');
 
