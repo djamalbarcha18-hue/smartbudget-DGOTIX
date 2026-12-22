@@ -77,6 +77,10 @@ abstract final class AppEnv {
   /// reads the account's plan from the server, so a subscription bought on the
   /// website works there, but it never offers or links to a payment (see
   /// [storeFreeMode]).
+  /// Store-shots builds only: canned AI and receipt answers, so the real
+  /// screens can be filmed without a server. Never set in a release.
+  static const bool demoAi = bool.fromEnvironment('DEMO_AI');
+
   static const bool betaAllAccess =
       bool.fromEnvironment('BETA_ALL_ACCESS', defaultValue: true);
 

@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:smartbudget/core/env/app_env.dart';
+
 import 'package:smartbudget/features/assistant/domain/ai_conversation.dart';
 import 'package:smartbudget/features/ai/application/ai_server_quota.dart';
 import 'package:smartbudget/features/ai/domain/ai_errors.dart';
@@ -41,6 +43,7 @@ class AiGatewayService {
   /// Asks only for the allowance (no model call, nothing counted). Null when
   /// the server can't say; never an error for the caller.
   Future<AiQuotaInfo?> status() async {
+    if (AppEnv.demoAi) return null;
     try {
       final FunctionResponse res = await Supabase.instance.client.functions
           .invoke('ai-gateway', body: <String, dynamic>{'task': 'status'});
@@ -60,6 +63,12 @@ class AiGatewayService {
     required String context,
     List<ChatMessage> history = const <ChatMessage>[],
   }) async {
+    if (AppEnv.demoAi) {
+      await Future<void>.delayed(const Duration(milliseconds: 1500));
+      return GatewayAnswer(
+          text: _demoAnswer(task), model: 'demo', inputTokens: 0,
+          outputTokens: 0, fallbackUsed: false);
+    }
     late final FunctionResponse res;
     try {
       res = await Supabase.instance.client.functions.invoke(
@@ -106,6 +115,15 @@ class AiGatewayService {
       fallbackUsed: m['fallbackUsed'] == true,
     );
   }
+
+  static String _demoAnswer(AiTaskType task) => task.name.contains('report')
+      ? 'شهر متوازن: ادّخرت 20% من دخلك. أكبر بند كان الطعام، والمطاعم أقل من الميزانية. اقتراح الشهر القادم: حوّل 5,000 د.ج إضافية إلى صندوق الطوارئ مباشرة بعد الراتب.'
+      : 'حسب مصاريفك في ديسمبر، يمكنك توفير نحو 10,000 د.ج شهرياً:\n\n'
+          '• **الطعام (29,220 د.ج):** قائمة مشتريات أسبوعية تخفّضه 10% ← توفير 2,900 د.ج\n'
+          '• **المطاعم (4,330 د.ج):** وجبتان أقل في الشهر ← 2,100 د.ج\n'
+          '• **الوقود (5,630 د.ج):** اجمع مشاويرك في رحلة واحدة ← 1,000 د.ج\n'
+          '• **ادّخر أولاً:** حوّل 4,000 د.ج إلى «صندوق الطوارئ» يوم الراتب\n\n'
+          'بهذا تصل إلى هدفك قبل موعده بثلاثة أشهر 🎯';
 
   AiFailure _mapFunctionError(int? status, Object? details) {
     final String code =

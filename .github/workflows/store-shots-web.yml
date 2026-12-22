@@ -25,7 +25,7 @@ jobs:
       - name: Build (no server)
         run: |
           flutter build web --release --no-web-resources-cdn --base-href / \
-            --dart-define=BUILD_ID=store-shots
+            --dart-define=BUILD_ID=store-shots --dart-define=DEMO_AI=true
           tool/finish_web_build.sh store-shots
           rm -f build/web/sw.js
           echo '// no offline copy' > build/web/offline.js

@@ -29,7 +29,7 @@ final offlineReceiptEngineProvider =
 /// True when the cloud scanner CAN run: a real backend is configured and a user
 /// is signed in (the scan itself uses DGOTIX's server key and the plan quota).
 final receiptScanEnabledProvider = Provider<bool>((ref) {
-  return AppEnv.hasSupabase &&
+  return (AppEnv.hasSupabase || AppEnv.demoAi) &&
       ref.watch(authControllerProvider).isAuthenticated;
 });
 

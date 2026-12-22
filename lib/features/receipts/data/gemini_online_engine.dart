@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:smartbudget/core/env/app_env.dart';
+
 import 'package:smartbudget/features/receipts/domain/receipt_ocr_engine.dart';
 import 'package:smartbudget/features/receipts/domain/scanned_receipt.dart';
 
@@ -29,7 +31,32 @@ class GeminiOnlineEngine implements ReceiptOcrEngine {
 
   Future<FunctionResponse> _invoke(Map<String, dynamic> body) =>
       invoke?.call(body) ??
-      Supabase.instance.client.functions.invoke('receipt-scan', body: body);
+      (AppEnv.demoAi
+          ? Future<FunctionResponse>.delayed(
+              const Duration(milliseconds: 1800),
+              () => FunctionResponse(status: 200, data: _demoReading))
+          : Supabase.instance.client.functions
+              .invoke('receipt-scan', body: body));
+
+  static const Map<String, dynamic> _demoReading = <String, dynamic>{
+    'ok': true,
+    'v': 2,
+    'data': <String, dynamic>{
+      'sup': 'سوبرماركت النخيل',
+      'inv': 'F-20481',
+      'cur': 'DZD',
+      'sym': 'DA',
+      'cat': 'الطعام',
+      'it': <Map<String, dynamic>>[
+        <String, dynamic>{'n': 'حليب 1 لتر', 'q': '4', 'u': '120', 't': '480', 'c': 0.95},
+        <String, dynamic>{'n': 'زيت 2 لتر', 'q': '1', 'u': '650', 't': '650', 'c': 0.95},
+        <String, dynamic>{'n': 'سميد 5 كغ', 'q': '1', 'u': '900', 't': '900', 'c': 0.95},
+        <String, dynamic>{'n': 'قهوة 250 غ', 'q': '2', 'u': '380', 't': '760', 'c': 0.95},
+        <String, dynamic>{'n': 'تمر دقلة نور', 'q': '1', 'u': '1100', 't': '1100', 'c': 0.95},
+      ],
+      'tot': '3890',
+    },
+  };
 
   @override
   bool get isAvailable => true;

@@ -10,7 +10,7 @@ import 'package:smartbudget/features/auth/application/auth_controller.dart';
 /// The gateway can serve a request when a real backend is configured and the
 /// user is signed in.
 final aiGatewayAvailableProvider = Provider<bool>((ref) {
-  return AppEnv.hasSupabase &&
+  return (AppEnv.hasSupabase || AppEnv.demoAi) &&
       ref.watch(authControllerProvider).isAuthenticated;
 });
 
