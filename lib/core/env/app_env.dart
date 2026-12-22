@@ -127,9 +127,12 @@ abstract final class AppEnv {
   /// The day the Ramadan and seasonal parts take for today (yyyy-MM-dd), to
   /// look at them out of season in the owner's preview:
   /// `--dart-define=RAMADAN_TODAY=2027-02-17`. Ignored in the store build.
-  static const String ramadanToday = storeBuild
+  // tools/store-shots only: `?rt=yyyy-MM-dd` in the page address picks the
+  // day, so one demo build can film before, during and after Ramadan.
+  static final String ramadanToday = storeBuild
       ? ''
-      : String.fromEnvironment('RAMADAN_TODAY', defaultValue: '');
+      : (Uri.base.queryParameters['rt'] ??
+          const String.fromEnvironment('RAMADAN_TODAY', defaultValue: ''));
 
   /// DGOTIX Digital Store (Savings Jars and the digital products to come),
   /// not launched: shown in debug builds and in WEB builds made with
