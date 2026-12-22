@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:smartbudget/core/budget/budget_alert.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
@@ -21,6 +22,9 @@ import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/features/analytics/application/alerts_controller.dart';
 import 'package:smartbudget/features/budget/application/budget_controller.dart';
+import 'package:smartbudget/features/budget/application/budget_month_view.dart';
+import 'package:smartbudget/features/ramadan/domain/ramadan_plan.dart';
+import 'package:smartbudget/features/ramadan/presentation/ramadan_text.dart';
 import 'package:smartbudget/features/salary_split/presentation/salary_split_card.dart';
 import 'package:smartbudget/features/transactions/application/custom_categories_controller.dart';
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
@@ -132,10 +136,10 @@ class _BudgetSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l = AppLocalizations.of(context);
     final String currency = ref.watch(baseCurrencyProvider);
-    final Map<String, Money> planned =
-        ref.watch(monthPlannedByCategoryProvider);
-    final List<CategoryTotal> actualList =
-        ref.watch(monthExpenseCategoryTotalsProvider);
+    final Map<String, Money> planned = ref.watch(budgetPlannedViewProvider);
+    final List<CategoryTotal> actualList = ref.watch(budgetActualViewProvider);
+    // Ramadan's own line, for the months it falls in (see budget_month_view).
+    final RamadanMonth? ramadan = ref.watch(budgetRamadanMonthProvider);
     final Map<String, int> actual = <String, int>{
       for (final CategoryTotal t in actualList) t.category: t.amount.minorUnits,
     };
@@ -199,6 +203,16 @@ class _BudgetSection extends ConsumerWidget {
                 style: Theme.of(context).textTheme.labelSmall),
           ],
           const SizedBox(height: DsSpacing.lg),
+          if (ramadan != null)
+            _BudgetRow(
+              category: RamadanMonth.budgetKey,
+              label: RamadanText(appLangOf(context)).title,
+              caption: RamadanText(appLangOf(context)).monthLine,
+              plannedMinor: ramadan.planned,
+              actualMinor: ramadan.spent,
+              currency: currency,
+              onOpen: () => context.push('/ramadan'),
+            ),
           for (final String cat in shown) row(cat),
           if (more.isNotEmpty)
             Theme(
@@ -226,7 +240,16 @@ class _BudgetRow extends ConsumerWidget {
     required this.currency,
     this.pace,
     this.highlighted = false,
+    this.label,
+    this.caption,
+    this.onOpen,
   });
+
+  /// A line that isn't a category (Ramadan): its own name, a line under it,
+  /// and a tap that opens its page instead of setting a budget.
+  final String? label;
+  final String? caption;
+  final VoidCallback? onOpen;
 
   final String category;
   final int plannedMinor;
@@ -242,12 +265,16 @@ class _BudgetRow extends ConsumerWidget {
     final bool over = plannedMinor > 0 && actualMinor > plannedMinor;
     // How far over, so 101% and 300% don't read the same ("+35%").
     final int? overPct = BudgetAlert.overPercent(actualMinor, plannedMinor);
-    final String catLabel = Catalog.label(category,
-        lang: appLangOf(context));
+    final String catLabel =
+        label ?? Catalog.label(category, lang: appLangOf(context));
 
     return Padding(
       padding: const EdgeInsets.only(bottom: DsSpacing.md),
-      child: AnimatedContainer(
+      child: InkWell(
+        // The whole Ramadan line opens its page.
+        onTap: onOpen,
+        borderRadius: DsRadius.brMd,
+        child: AnimatedContainer(
         duration: const Duration(milliseconds: 250),
         padding: highlighted
             ? const EdgeInsets.all(DsSpacing.sm)
@@ -289,7 +316,7 @@ class _BudgetRow extends ConsumerWidget {
               ],
               Text('  /  ', style: Theme.of(context).textTheme.labelSmall),
               InkWell(
-                onTap: () => _setPlanned(context, ref, l),
+                onTap: onOpen ?? () => _setPlanned(context, ref, l),
                 borderRadius: DsRadius.brSm,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
@@ -306,7 +333,12 @@ class _BudgetRow extends ConsumerWidget {
                             ),
                       ),
                       const SizedBox(width: 3),
-                      Icon(Icons.edit_outlined, size: 13, color: c.brand),
+                      Icon(
+                          onOpen == null
+                              ? Icons.edit_outlined
+                              : Icons.chevron_right_rounded,
+                          size: onOpen == null ? 13 : 16,
+                          color: c.brand),
                     ],
                   ),
                 ),
@@ -319,8 +351,17 @@ class _BudgetRow extends ConsumerWidget {
           // ended); a small mark shows today on steady categories.
           BudgetProgressBar(
               spent: actualMinor, budget: plannedMinor, pace: pace),
+          if (caption != null) ...<Widget>[
+            const SizedBox(height: 4),
+            Text(caption!,
+                style: Theme.of(context)
+                    .textTheme
+                    .labelSmall
+                    ?.copyWith(color: c.textMuted)),
+          ],
         ],
         ),
+      ),
       ),
     );
   }

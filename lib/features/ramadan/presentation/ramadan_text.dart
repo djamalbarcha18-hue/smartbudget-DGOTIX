@@ -91,7 +91,19 @@ class RamadanText {
   String get expenses =>
       _g.pick('المصاريف المحسوبة', 'Counted expenses', fr: 'Dépenses comptées', id: 'Pengeluaran yang dihitung', es: 'Gastos contados', tr: 'Sayılan harcamalar', ms: 'Belanja yang dikira', ur: 'شمار شدہ اخراجات');
   String get alsoMonthly =>
-      _g.pick('هذه المصاريف محسوبة أيضًا في ميزانيتك الشهرية', 'These expenses also count in your monthly budget', fr: 'Ces dépenses comptent aussi dans votre budget mensuel', id: 'Pengeluaran ini juga dihitung dalam anggaran bulanan Anda', es: 'Estos gastos también cuentan en tu presupuesto mensual', tr: 'Bu harcamalar aylık bütçende de sayılır', ms: 'Belanja ini turut dikira dalam bajet bulanan anda', ur: 'یہ اخراجات آپ کے ماہانہ بجٹ میں بھی شمار ہوتے ہیں');
+      _g.pick('في ميزانيتك الشهرية تظهر هذه المصاريف في سطر رمضان، لا في فئاتها', 'In your monthly budget these expenses sit on the Ramadan line, not in their categories', fr: 'Dans votre budget mensuel, ces dépenses figurent sur la ligne Ramadan, pas dans leurs catégories', id: 'Di anggaran bulanan, pengeluaran ini ada di baris Ramadan, bukan di kategorinya', es: 'En tu presupuesto mensual estos gastos van en la línea de Ramadán, no en sus categorías', tr: 'Aylık bütçende bu harcamalar kendi kategorilerinde değil, Ramazan satırında yer alır', ms: 'Dalam bajet bulanan, belanja ini berada pada baris Ramadan, bukan dalam kategorinya', ur: 'ماہانہ بجٹ میں یہ اخراجات اپنی کیٹیگری میں نہیں بلکہ رمضان کی لائن میں آتے ہیں');
+  String get monthLine =>
+      _g.pick('حصة هذا الشهر من خطة رمضان · مصاريفه هنا لا في فئاتها', 'This month’s share of your Ramadan plan · its expenses count here, not in their categories', fr: 'La part de ce mois dans votre plan Ramadan · ses dépenses comptent ici', id: 'Bagian bulan ini dari rencana Ramadan · pengeluarannya dihitung di sini', es: 'La parte de este mes de tu plan de Ramadán · sus gastos cuentan aquí', tr: 'Ramazan planının bu aya düşen payı · harcamaları burada sayılır', ms: 'Bahagian bulan ini daripada pelan Ramadan · belanjanya dikira di sini', ur: 'رمضان منصوبے میں اس مہینے کا حصہ · اس کے اخراجات یہاں شمار ہوتے ہیں');
+  String get eidShare =>
+      _g.pick('مال العيد (اختياري)', 'Eid money (optional)', fr: 'Budget de l’Aïd (facultatif)', id: 'Dana Lebaran (opsional)', es: 'Dinero del Eid (opcional)', tr: 'Bayram parası (isteğe bağlı)', ms: 'Wang Raya (pilihan)', ur: 'عید کی رقم (اختیاری)');
+  String get eidShareHint =>
+      _g.pick('ملابس العيد والهدايا وما يُصرف أيام العيد تُحسب هنا، ويُضاف إلى المجموع', 'Eid clothes, gifts and what you spend on the days of Eid count here, on top of the total', fr: 'Vêtements, cadeaux et dépenses des jours de l’Aïd comptent ici, en plus du total', id: 'Baju Lebaran, hadiah, dan belanja di hari raya dihitung di sini, di luar total', es: 'La ropa, los regalos y lo que gastes los días del Eid cuentan aquí, aparte del total', tr: 'Bayramlık, hediyeler ve bayram günlerindeki harcamalar burada sayılır, toplamın üstüne', ms: 'Baju raya, hadiah dan belanja hari raya dikira di sini, tambahan kepada jumlah', ur: 'عید کے کپڑے، تحفے اور عید کے دنوں کا خرچ یہاں شمار ہوتا ہے، کل رقم کے علاوہ');
+  String get eidAdd =>
+      _g.pick('أضف', 'Add', fr: 'Ajouter', id: 'Tambah', es: 'Añadir', tr: 'Ekle', ms: 'Tambah', ur: 'شامل کریں');
+  String get eidLine =>
+      _g.pick('العيد · الملابس والهدايا', 'Eid · clothes and gifts', fr: 'Aïd · vêtements et cadeaux', id: 'Lebaran · baju dan hadiah', es: 'Eid · ropa y regalos', tr: 'Bayram · kıyafet ve hediyeler', ms: 'Raya · pakaian dan hadiah', ur: 'عید · کپڑے اور تحفے');
+  String get byCategory =>
+      _g.pick('أين ذهب مال رمضان', 'Where Ramadan’s money went', fr: 'Où est allé l’argent du Ramadan', id: 'Ke mana uang Ramadan pergi', es: 'A dónde fue el dinero de Ramadán', tr: 'Ramazan parası nereye gitti', ms: 'Ke mana wang Ramadan pergi', ur: 'رمضان کی رقم کہاں گئی');
   String get ramadanGreeting =>
       _g.pick('رمضان مبارك', 'Ramadan Mubarak', fr: 'Ramadan Moubarak', id: 'Selamat Ramadan', es: 'Feliz Ramadán', tr: 'Hayırlı Ramazanlar', ms: 'Selamat Ramadan', ur: 'رمضان مبارک');
   String get ramadanWish =>
@@ -316,6 +328,18 @@ class RamadanText {
       <String>[stage0, stage1, stage2, stage3, stage4][i];
   String topic(int i) =>
       <String>[topic0, topic1, topic2, topic3, topic4][i];
+
+  /// With Eid money set, Eid clothes leave the weeks: week 3 is the home's
+  /// shopping and the last week Zakat al-Fitr.
+  String topicWith(int i, {required bool eid}) => !eid || i < 3
+      ? topic(i)
+      : i == 3
+          ? topic3NoEid
+          : topic4NoEid;
+  String get topic3NoEid =>
+      _g.pick('مشتريات البيت', 'Home shopping', fr: 'Courses de la maison', id: 'Belanja rumah', es: 'Compras de casa', tr: 'Ev alışverişi', ms: 'Belian rumah', ur: 'گھر کی خریداری');
+  String get topic4NoEid =>
+      _g.pick('زكاة الفطر', 'Zakat al-Fitr', fr: 'Zakat al-Fitr', id: 'Zakat fitrah', es: 'Zakat al-Fitr', tr: 'Fitre', ms: 'Zakat fitrah', ur: 'صدقۂ فطر');
 
   /// "Ramadan in 21 days" (Arabic counts days in its own forms).
   String startsIn(String season, int days) => days <= 0

@@ -112,8 +112,9 @@ class RamadanActions {
     required List<String> categories,
     required String currency,
     required DateTime today,
+    int eid = 0,
   }) async {
-    final int total = shares.fold(0, (int a, int b) => a + b);
+    final int total = shares.fold(eid, (int a, int b) => a + b);
     final RamadanDetails? old = existing?.ramadan;
     final int day = RamadanMath.dayNumber(start, today);
     final RamadanDetails details = old == null
@@ -122,8 +123,9 @@ class RamadanActions {
             categories: categories,
             // Begun during Ramadan: only what is spent from today.
             from: day > 1 ? today : null,
+            eid: eid,
           )
-        : old.copyWith(shares: shares, categories: categories);
+        : old.copyWith(shares: shares, categories: categories, eid: eid);
     await _ref.read(seasonStoreProvider).upsert(SeasonPlan(
           id: existing?.id ?? SeasonActions.newId(),
           kind: SeasonKind.ramadan,
