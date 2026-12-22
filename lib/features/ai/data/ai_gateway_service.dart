@@ -66,7 +66,7 @@ class AiGatewayService {
     if (AppEnv.demoAi) {
       await Future<void>.delayed(const Duration(milliseconds: 2600));
       return GatewayAnswer(
-          text: _demoAnswer(task), model: 'demo', inputTokens: 0,
+          text: prompt.contains('ريال') ? _demoAnswerSar : _demoAnswer(task), model: 'demo', inputTokens: 0,
           outputTokens: 0, fallbackUsed: false);
     }
     late final FunctionResponse res;
@@ -115,6 +115,14 @@ class AiGatewayService {
       fallbackUsed: m['fallbackUsed'] == true,
     );
   }
+
+  static const String _demoAnswerSar =
+      'حسب مصاريفك هذا الشهر، يمكنك توفير نحو 1,000 ر.س:\n\n'
+      '• **المطاعم والتوصيل (1,450 ر.س):** وجبتان أقل في الأسبوع ← توفير 400 ر.س\n'
+      '• **البقالة (2,300 ر.س):** قائمة أسبوعية تخفّضها 10% ← 230 ر.س\n'
+      '• **الاشتراكات (310 ر.س):** اشتراكان لا تستعملهما ← 120 ر.س\n'
+      '• **ادّخر أولاً:** حوّل 250 ر.س إلى «صندوق الطوارئ» يوم الراتب\n\n'
+      'بهذا تصل إلى هدفك قبل موعده بشهرين';
 
   static String _demoAnswer(AiTaskType task) => task.name.contains('report')
       ? 'شهر متوازن: ادّخرت 20% من دخلك. أكبر بند كان الطعام، والمطاعم أقل من الميزانية. اقتراح الشهر القادم: حوّل 5,000 د.ج إضافية إلى صندوق الطوارئ مباشرة بعد الراتب.'
