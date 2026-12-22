@@ -64,7 +64,7 @@ class AiGatewayService {
     List<ChatMessage> history = const <ChatMessage>[],
   }) async {
     if (AppEnv.demoAi) {
-      await Future<void>.delayed(const Duration(milliseconds: 1500));
+      await Future<void>.delayed(const Duration(milliseconds: 2600));
       return GatewayAnswer(
           text: _demoAnswer(task), model: 'demo', inputTokens: 0,
           outputTokens: 0, fallbackUsed: false);
@@ -123,7 +123,7 @@ class AiGatewayService {
           '• **المطاعم (4,330 د.ج):** وجبتان أقل في الشهر ← 2,100 د.ج\n'
           '• **الوقود (5,630 د.ج):** اجمع مشاويرك في رحلة واحدة ← 1,000 د.ج\n'
           '• **ادّخر أولاً:** حوّل 4,000 د.ج إلى «صندوق الطوارئ» يوم الراتب\n\n'
-          'بهذا تصل إلى هدفك قبل موعده بثلاثة أشهر 🎯';
+          'بهذا تصل إلى هدفك قبل موعده بثلاثة أشهر';
 
   AiFailure _mapFunctionError(int? status, Object? details) {
     final String code =

@@ -44,6 +44,7 @@ class GeminiOnlineEngine implements ReceiptOcrEngine {
     'data': <String, dynamic>{
       'sup': 'سوبرماركت النخيل',
       'inv': 'F-20481',
+      'dt': '2026-12-22',
       'cur': 'DZD',
       'sym': 'DA',
       'cat': 'الطعام',
