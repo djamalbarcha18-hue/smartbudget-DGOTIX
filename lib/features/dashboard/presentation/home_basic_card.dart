@@ -14,14 +14,13 @@ import 'package:smartbudget/design_system/components/money_privacy.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/design_system/tokens/ds_typography.dart';
-import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
 import 'package:smartbudget/features/dashboard/application/dashboard_controller.dart';
+import 'package:smartbudget/features/dashboard/presentation/home_card_sheet.dart';
 import 'package:smartbudget/features/dashboard/presentation/home_income_line.dart';
 import 'package:smartbudget/features/dashboard/presentation/home_month_card.dart'
     show BrandMark;
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
 import 'package:smartbudget/features/transactions/domain/transaction.dart';
-import 'package:smartbudget/features/billing/presentation/upgrade_prompt.dart';
 import 'package:smartbudget/features/transactions/domain/finance_calculator.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
@@ -29,7 +28,7 @@ import 'package:smartbudget/l10n/gen/app_localizations.dart';
 /// premium one is dark, bank-card style). The period's net, how much of the
 /// income is spent, then income, expenses and today's spending. What can be
 /// spent today, the pace, the comparison and the user's own choice of style
-/// and figures are PRO ([Feature.luxuryHome]); the PRO mark opens its offer.
+/// and figures are PRO; the PRO mark opens them to try.
 class HomeBasicCard extends ConsumerWidget {
   const HomeBasicCard({super.key, required this.scope, required this.summary});
   final DashboardScope scope;
@@ -112,7 +111,7 @@ class HomeBasicCard extends ConsumerWidget {
                 ),
                 PrivacyEyeButton.of(context, color: c.textMuted),
                 const SizedBox(width: DsSpacing.xs),
-                const _ProMark(),
+                _ProMark(scope: scope, summary: summary),
               ],
             ),
             const SizedBox(height: DsSpacing.md),
@@ -200,14 +199,17 @@ class HomeBasicCard extends ConsumerWidget {
   }
 }
 
-/// The small PRO mark; opens what the premium card brings.
+/// The small PRO mark: opens the customise sheet, to try the PRO card's
+/// styles and colours on one's own figures (keeping them is PRO).
 class _ProMark extends StatelessWidget {
-  const _ProMark();
+  const _ProMark({required this.scope, required this.summary});
+  final DashboardScope scope;
+  final FinanceSummary summary;
 
   @override
   Widget build(BuildContext context) => InkWell(
         borderRadius: BorderRadius.circular(8),
-        onTap: () => PlanLimits.allow(context, Feature.luxuryHome),
+        onTap: () => HomeCardSheet.show(context, scope, summary),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
           decoration: BoxDecoration(

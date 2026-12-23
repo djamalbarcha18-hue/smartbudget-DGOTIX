@@ -2629,5 +2629,6 @@
   "storeProGroupLook": "Une interface à votre goût",
   "storeProHomeCardHint": "Choisissez son style, sa couleur et les chiffres affichés",
   "storeProColoursHint": "Choisissez chaque couleur vous-même",
-  "homeColorForest": "Forêt"
+  "homeColorForest": "Forêt",
+  "homeMoreOptions": "Plus d'options"
 }
