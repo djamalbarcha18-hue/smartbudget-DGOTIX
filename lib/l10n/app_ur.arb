@@ -2628,5 +2628,6 @@
   "storeProWhere": "آپ ہماری ویب سائٹ پر Pro کی رکنیت لے سکتے ہیں: {site}",
   "storeProGroupLook": "آپ کی پسند کا انداز",
   "storeProHomeCardHint": "اس کا انداز، رنگ اور دکھائے جانے والے اعداد چنیں",
-  "storeProColoursHint": "ہر رنگ خود چنیں"
+  "storeProColoursHint": "ہر رنگ خود چنیں",
+  "homeColorForest": "جنگلی سبز"
 }

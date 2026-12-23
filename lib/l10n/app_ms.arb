@@ -2628,5 +2628,6 @@
   "storeProWhere": "Anda boleh melanggan Pro di laman web kami: {site}",
   "storeProGroupLook": "Paparan ikut cita rasa anda",
   "storeProHomeCardHint": "Pilih gaya, warna dan angka yang dipaparkan",
-  "storeProColoursHint": "Pilih setiap warna sendiri"
+  "storeProColoursHint": "Pilih setiap warna sendiri",
+  "homeColorForest": "Hijau hutan"
 }

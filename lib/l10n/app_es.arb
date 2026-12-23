@@ -2628,5 +2628,6 @@
   "storeProWhere": "Puedes suscribirte a Pro en nuestro sitio web: {site}",
   "storeProGroupLook": "Una interfaz a tu gusto",
   "storeProHomeCardHint": "Elige su estilo, su color y las cifras que muestra",
-  "storeProColoursHint": "Elige cada color a mano"
+  "storeProColoursHint": "Elige cada color a mano",
+  "homeColorForest": "Bosque"
 }

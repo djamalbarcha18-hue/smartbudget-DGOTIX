@@ -2628,5 +2628,6 @@
   "storeProWhere": "आप हमारी वेबसाइट पर Pro की सदस्यता ले सकते हैं: {site}",
   "storeProGroupLook": "आपकी पसंद का रूप",
   "storeProHomeCardHint": "इसका स्टाइल, रंग और दिखने वाले आँकड़े चुनें",
-  "storeProColoursHint": "हर रंग खुद चुनें"
+  "storeProColoursHint": "हर रंग खुद चुनें",
+  "homeColorForest": "वन हरा"
 }

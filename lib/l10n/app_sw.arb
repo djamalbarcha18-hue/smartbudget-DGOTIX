@@ -2628,5 +2628,6 @@
   "storeProWhere": "Unaweza kujiunga na Pro kwenye tovuti yetu: {site}",
   "storeProGroupLook": "Mwonekano upendao",
   "storeProHomeCardHint": "Chagua mtindo, rangi na takwimu zinazoonyeshwa",
-  "storeProColoursHint": "Chagua kila rangi mwenyewe"
+  "storeProColoursHint": "Chagua kila rangi mwenyewe",
+  "homeColorForest": "Kijani cha msitu"
 }

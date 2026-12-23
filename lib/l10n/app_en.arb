@@ -3069,5 +3069,6 @@
   "@storeProWhere": {"placeholders": {"site": {"type": "String"}}},
   "storeProGroupLook": "Your look, your way",
   "storeProHomeCardHint": "Choose its style, its colour and the figures it shows",
-  "storeProColoursHint": "Pick each colour by hand"
+  "storeProColoursHint": "Pick each colour by hand",
+  "homeColorForest": "Forest"
 }

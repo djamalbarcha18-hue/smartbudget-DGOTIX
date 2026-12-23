@@ -2628,5 +2628,6 @@
   "storeProWhere": "Proは公式サイトで登録できます:{site}",
   "storeProGroupLook": "自分好みの見た目に",
   "storeProHomeCardHint": "スタイル、色、表示する数字を選べます",
-  "storeProColoursHint": "色はすべて自分で選べます"
+  "storeProColoursHint": "色はすべて自分で選べます",
+  "homeColorForest": "フォレスト"
 }

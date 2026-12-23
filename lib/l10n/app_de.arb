@@ -2628,5 +2628,6 @@
   "storeProWhere": "Du kannst Pro auf unserer Website abonnieren: {site}",
   "storeProGroupLook": "Ganz nach deinem Geschmack",
   "storeProHomeCardHint": "Stil, Farbe und gezeigte Zahlen selbst wählen",
-  "storeProColoursHint": "Jede Farbe selbst auswählen"
+  "storeProColoursHint": "Jede Farbe selbst auswählen",
+  "homeColorForest": "Waldgrün"
 }

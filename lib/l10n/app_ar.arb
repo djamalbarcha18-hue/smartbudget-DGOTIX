@@ -2827,5 +2827,6 @@
   "storeProWhere": "يمكنك الاشتراك في Pro من موقعنا: {site}",
   "storeProGroupLook": "واجهة على ذوقك",
   "storeProHomeCardHint": "اختر شكلها ولونها والأرقام التي تظهر عليها",
-  "storeProColoursHint": "اختر كل لون بنفسك"
+  "storeProColoursHint": "اختر كل لون بنفسك",
+  "homeColorForest": "أخضر الغابة"
 }

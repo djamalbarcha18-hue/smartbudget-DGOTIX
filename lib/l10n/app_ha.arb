@@ -2628,5 +2628,6 @@
   "storeProWhere": "Za ka iya yin rajistar Pro a shafinmu: {site}",
   "storeProGroupLook": "Fuska yadda kake so",
   "storeProHomeCardHint": "Zaɓi salo, launi da lambobin da yake nunawa",
-  "storeProColoursHint": "Zaɓi kowane launi da kanka"
+  "storeProColoursHint": "Zaɓi kowane launi da kanka",
+  "homeColorForest": "Koren daji"
 }

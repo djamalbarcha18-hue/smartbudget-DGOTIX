@@ -2628,5 +2628,6 @@
   "storeProWhere": "Puoi abbonarti a Pro sul nostro sito: {site}",
   "storeProGroupLook": "Un aspetto su misura",
   "storeProHomeCardHint": "Scegli stile, colore e cifre da mostrare",
-  "storeProColoursHint": "Scegli ogni colore a mano"
+  "storeProColoursHint": "Scegli ogni colore a mano",
+  "homeColorForest": "Foresta"
 }

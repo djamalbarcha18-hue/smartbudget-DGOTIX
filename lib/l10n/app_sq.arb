@@ -2628,5 +2628,6 @@
   "storeProWhere": "Mund të abonohesh në Pro në faqen tonë: {site}",
   "storeProGroupLook": "Pamja sipas shijes sate",
   "storeProHomeCardHint": "Zgjidh stilin, ngjyrën dhe shifrat që tregon",
-  "storeProColoursHint": "Zgjidh vetë çdo ngjyrë"
+  "storeProColoursHint": "Zgjidh vetë çdo ngjyrë",
+  "homeColorForest": "E gjelbër pylli"
 }
