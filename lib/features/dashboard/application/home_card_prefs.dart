@@ -16,19 +16,9 @@ enum HomeCardStyle {
   tiles,
 }
 
-/// The premium card's colour. [theme] follows the app theme; the others are
-/// deep solid colours, the same in light and dark mode.
-enum HomeCardColor {
-  theme(null),
-  midnight(Color(0xFF14161B)),
-  emerald(Color(0xFF0B3B2E)),
-  amethyst(Color(0xFF2B1D4E)),
-  gold(Color(0xFF3A2C12)),
-  burgundy(Color(0xFF4A1426));
-
-  const HomeCardColor(this.base);
-  final Color? base;
-}
+/// The home card's colour (HomeCardPalette draws it). [theme] follows the app
+/// theme; the others are deep colours, the same in light and dark mode.
+enum HomeCardColor { theme, midnight, forest, emerald, amethyst, gold, burgundy }
 
 /// The quiet rows under the home card.
 /// The rows under the home card. (The financial health score moved to the

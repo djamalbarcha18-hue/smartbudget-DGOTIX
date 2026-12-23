@@ -2628,5 +2628,6 @@
   "storeProWhere": "你可以在我们的网站订阅 Pro:{site}",
   "storeProGroupLook": "界面随你定制",
   "storeProHomeCardHint": "自选样式、颜色和显示的数字",
-  "storeProColoursHint": "每种颜色都由你挑选"
+  "storeProColoursHint": "每种颜色都由你挑选",
+  "homeColorForest": "森林绿"
 }

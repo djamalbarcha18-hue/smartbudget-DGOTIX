@@ -2628,5 +2628,6 @@
   "storeProWhere": "می‌توانید در وب‌سایت ما مشترک Pro شوید: {site}",
   "storeProGroupLook": "ظاهری به سلیقه شما",
   "storeProHomeCardHint": "سبک، رنگ و رقم‌هایی را که نشان می‌دهد انتخاب کنید",
-  "storeProColoursHint": "هر رنگ را خودتان انتخاب کنید"
+  "storeProColoursHint": "هر رنگ را خودتان انتخاب کنید",
+  "homeColorForest": "سبز جنگلی"
 }

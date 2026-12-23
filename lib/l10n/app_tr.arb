@@ -2628,5 +2628,6 @@
   "storeProWhere": "Pro aboneliğini web sitemizden alabilirsin: {site}",
   "storeProGroupLook": "Zevkine göre bir görünüm",
   "storeProHomeCardHint": "Stilini, rengini ve gösterdiği rakamları seç",
-  "storeProColoursHint": "Her rengi kendin seç"
+  "storeProColoursHint": "Her rengi kendin seç",
+  "homeColorForest": "Orman yeşili"
 }

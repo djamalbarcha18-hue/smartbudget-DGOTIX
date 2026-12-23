@@ -24,6 +24,7 @@ import 'package:smartbudget/features/dashboard/application/dashboard_controller.
 import 'package:smartbudget/features/analytics/domain/alerts.dart';
 import 'package:smartbudget/features/dashboard/application/focus_hidden.dart';
 import 'package:smartbudget/features/dashboard/application/home_card_prefs.dart';
+import 'package:smartbudget/features/dashboard/presentation/home_card_palette.dart';
 import 'package:smartbudget/features/dashboard/presentation/home_card_sheet.dart';
 import 'package:smartbudget/features/notifications/application/notifications_controller.dart';
 import 'package:smartbudget/features/notifications/domain/notification_feed.dart';
@@ -100,19 +101,19 @@ class HomeMonthCard extends ConsumerWidget {
 
     final HomeCardPrefs prefs = preview ?? ref.watch(homeCardPrefsProvider);
 
-    // The premium card's colours: the theme's brand colour made deep, or a
-    // deep solid colour the user picked; lines and labels are lighter
-    // shades of the same colour.
-    final Color? fixed = prefs.color.base;
-    final Color bg = fixed ?? Color.lerp(c.brand, Colors.black, 0.62)!;
-    final Color line = fixed == null
-        ? Color.lerp(c.brand, Colors.black, 0.35)!
-        : Color.lerp(fixed, Colors.white, 0.16)!;
-    final Color soft = Color.lerp(fixed ?? c.brand, Colors.white, 0.62)!;
-    final Color softer = Color.lerp(fixed ?? c.brand, Colors.white, 0.42)!;
-    const Color green = Color(0xFF5DCAA5);
-    const Color amber = Color(0xFFF2B35B);
-    const Color red = Color(0xFFF09595);
+    // The card's colours: the app's own colour made deep, or the one the
+    // user picked; lines and labels are lighter shades of the same colour.
+    final HomeCardPalette p = HomeCardPalette.of(prefs.color, c.brand);
+    final Color line = p.line;
+    final Color soft = p.soft;
+    final Color softer = p.softer;
+    final Color green = p.good;
+    const Color amber = HomeCardPalette.amber;
+    const Color red = HomeCardPalette.red;
+    // The ring and figures cards are the app's plain cards until a colour is
+    // picked for them.
+    final bool tinted = prefs.color != HomeCardColor.theme;
+    final DsColors on = tinted ? p.colors : c;
 
     final DateTime now = AppClock.now();
     final int year = ref.watch(selectedYearProvider);
@@ -426,10 +427,10 @@ class HomeMonthCard extends ConsumerWidget {
             ? l.safeOverIncome(money(Money(safe.over, currency)))
             : null);
     final Color statusTone = switch (pace?.pace) {
-      MonthPace.over => c.expense,
-      MonthPace.fast || MonthPace.slightlyFast => c.warning,
-      null => c.expense,
-      _ => c.income,
+      MonthPace.over => on.expense,
+      MonthPace.fast || MonthPace.slightlyFast => on.warning,
+      null => on.expense,
+      _ => on.income,
     };
     final String details = <String>[
       if (safeLine != null) safeLine,
@@ -437,7 +438,7 @@ class HomeMonthCard extends ConsumerWidget {
     ].join('\n');
 
     if (prefs.style == HomeCardStyle.ring) {
-      return _RingCard(
+      final Widget card = _RingCard(
         headLabel: headLabel,
         head: whole,
         headNegative: head.minorUnits < 0,
@@ -447,7 +448,7 @@ class HomeMonthCard extends ConsumerWidget {
                 ? summary.expense.minorUnits / summary.income.minorUnits
                 : null),
         dayShare: monthly ? dayShare : null,
-        tone: pace == null ? c.income : statusTone,
+        tone: pace == null ? on.income : statusTone,
         spentLabel: pace != null
             ? l.dashPaceSpent(pct(pace.spentShare))
             : (summary.income.minorUnits > 0
@@ -461,9 +462,10 @@ class HomeMonthCard extends ConsumerWidget {
         slots: slots,
         onCustomise: customise,
       );
+      return tinted ? p.wrap(context, card) : card;
     }
     if (prefs.style == HomeCardStyle.tiles) {
-      return _TilesCard(
+      final Widget card = _TilesCard(
         headLabel: headIsNet ? null : headLabel,
         head: headIsNet ? null : whole,
         details: details,
@@ -472,10 +474,16 @@ class HomeMonthCard extends ConsumerWidget {
         slots: slots,
         onCustomise: customise,
       );
+      return tinted ? p.wrap(context, Padding(
+              padding: const EdgeInsets.all(DsSpacing.lg), child: card)) : card;
     }
 
-    return Material(
-      color: bg,
+    return DecoratedBox(
+      decoration: p.decoration(),
+      child: DecoratedBox(
+        decoration: p.light(),
+        child: Material(
+      type: MaterialType.transparency,
       borderRadius: BorderRadius.circular(22),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -592,6 +600,8 @@ class HomeMonthCard extends ConsumerWidget {
             ],
           ),
         ),
+      ),
+    ),
       ),
     );
   }
