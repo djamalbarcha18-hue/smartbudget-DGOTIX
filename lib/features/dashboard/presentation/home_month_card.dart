@@ -247,7 +247,7 @@ class HomeMonthCard extends ConsumerWidget {
     String pct(double v) => ltr('${(v * 100).round()}%');
     String gapMoney(int minor) => masked
         ? MoneyPrivacy.mask
-        : MoneyFormatter.format(Money(minor.abs(), currency));
+        : ltr(MoneyFormatter.format(Money(minor.abs(), currency)));
     final String? paceMessage = pace == null
         ? null
         : switch (pace.pace) {
@@ -513,12 +513,18 @@ class HomeMonthCard extends ConsumerWidget {
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   alignment: AlignmentDirectional.centerStart,
-                  child: masked
-                      ? Text(whole, style: bigStyle)
-                      : DsCountingText(
-                          count: DsCount.money(head),
-                          text: whole,
-                          style: bigStyle),
+                  // Left to right like every other figure on the card: in an
+                  // Arabic line the symbol would lose its space and change
+                  // sides.
+                  child: Directionality(
+                    textDirection: TextDirection.ltr,
+                    child: masked
+                        ? Text(whole, style: bigStyle)
+                        : DsCountingText(
+                            count: DsCount.money(head),
+                            text: whole,
+                            style: bigStyle),
+                  ),
                 ),
               ),
               CentimesHint(head,
