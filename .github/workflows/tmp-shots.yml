@@ -18,10 +18,12 @@ jobs:
       - run: flutter analyze --no-fatal-infos
       - run: flutter test test/theme_styles_test.dart test/store_free_mode_test.dart --dart-define=STORE_BUILD=true --dart-define=BETA_ALL_ACCESS=false
         if: always()
+      - run: flutter test test_screens/dashboard_screens_test.dart --plain-name dashboard_ar --update-goldens
+        if: always()
       - run: flutter test test_screens/store_pro_screens_test.dart --update-goldens --dart-define=STORE_BUILD=true --dart-define=BETA_ALL_ACCESS=false
         if: always()
       - if: always()
         run: |
-          for f in test_screens/goldens/store_pro*.png; do
+          for f in test_screens/goldens/store_pro*.png test_screens/goldens/dashboard_ar*.png; do
             echo "SHOT-BEGIN $(basename "$f")"; base64 -w 76 "$f"; echo "SHOT-END"
           done

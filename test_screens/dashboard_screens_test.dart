@@ -62,7 +62,7 @@ List<Transaction> _txns() {
         date: d(back),
         type: type,
         category: cat,
-        amount: Money(cents, 'EUR'),
+        amount: Money(cents, 'DZD'),
         description: desc,
         createdAt: d(back),
       );
@@ -96,10 +96,10 @@ void main() {
         // One home card style per shot: ar light premium (app colour),
         // ar dark ring, en light figures, en dark premium in gold.
         final String card = locale.languageCode == 'ar'
-            ? (dark ? 'ring|theme' : 'premium|theme')
+            ? (dark ? 'tiles|theme' : 'premium|theme')
             : (dark ? 'premium|gold' : 'tiles|theme');
         SharedPreferences.setMockInitialValues(<String, Object>{
-          'sb_base_currency': 'EUR',
+          'sb_base_currency': 'DZD',
           'sb_home_card_guest': card,
         });
         final DateTime now = AppClock.now();
@@ -121,7 +121,7 @@ void main() {
                               ? AlertSeverity.medium
                               : AlertSeverity.high,
                           subject: 'الصحة',
-                          amount: const Money(20518, 'EUR'),
+                          amount: const Money(20518, 'DZD'),
                           ratio: 0.9,
                           route: '/budget')),
                 ]),
@@ -136,7 +136,7 @@ void main() {
                       year: now.year,
                       month: now.month,
                       category: 'الطعام',
-                      planned: const Money(50000, 'EUR'),
+                      planned: const Money(50000, 'DZD'),
                       createdAt: now),
                 ])),
             goalsProvider.overrideWith((Ref ref) =>
@@ -144,8 +144,8 @@ void main() {
                   Goal(
                       id: 'g1',
                       name: 'Car',
-                      target: const Money(300000, 'EUR'),
-                      saved: const Money(192000, 'EUR'),
+                      target: const Money(300000, 'DZD'),
+                      saved: const Money(192000, 'DZD'),
                       createdAt: now),
                 ])),
           ],
