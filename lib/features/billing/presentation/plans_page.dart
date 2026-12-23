@@ -883,12 +883,12 @@ class _StorePlansNote extends StatelessWidget {
   const _StorePlansNote();
 
   @override
-  Widget build(BuildContext context) => const SingleChildScrollView(
-        padding: EdgeInsets.all(DsSpacing.lg),
+  Widget build(BuildContext context) => SingleChildScrollView(
+        padding: const EdgeInsets.all(DsSpacing.lg),
         child: Center(
           child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: 640),
-            child: Column(
+            constraints: const BoxConstraints(maxWidth: 640),
+            child: const Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
                 _CurrentPlanCard(),

@@ -1,3 +1,4 @@
+// ignore_for_file: invalid_use_of_visible_for_testing_member
 // Screenshots of what the Google Play app shows about Pro, for review. The
 // locked-feature sheet needs the store build settings:
 //   flutter test test_screens/store_pro_screens_test.dart --update-goldens \
