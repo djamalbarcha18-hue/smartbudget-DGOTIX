@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:smartbudget/core/text/ltr.dart';
 import 'package:smartbudget/design_system/motion/ds_counting_text.dart';
 import 'package:smartbudget/design_system/motion/ds_motion.dart';
 import 'package:smartbudget/core/money/amount_input.dart';
@@ -234,10 +235,10 @@ class _GoalCard extends ConsumerWidget {
             children: <Widget>[
               _Metric(
                   label: l.goalSaved,
-                  value: MoneyFormatter.format(goal.saved),
+                  value: ltr(MoneyFormatter.format(goal.saved)),
                   count: DsCount.money(goal.saved)),
-              _Metric(label: l.fieldTarget, value: MoneyFormatter.format(goal.target)),
-              _Metric(label: l.goalMonthly, value: MoneyFormatter.format(installment)),
+              _Metric(label: l.fieldTarget, value: ltr(MoneyFormatter.format(goal.target))),
+              _Metric(label: l.goalMonthly, value: ltr(MoneyFormatter.format(installment))),
               if (months != null)
                 _Metric(label: l.goalMonthsLeft(months), value: ''),
             ],
@@ -282,7 +283,7 @@ class _GoalCard extends ConsumerWidget {
 
   String _recommendation(Goal g, AppLocalizations l) {
     final String amount =
-        MoneyFormatter.format(GoalCalculator.monthlyInstallment(g));
+        ltr(MoneyFormatter.format(GoalCalculator.monthlyInstallment(g)));
     return switch (GoalCalculator.urgency(g)) {
       GoalUrgency.achieved => l.recoAchieved,
       GoalUrgency.expired => l.recoExpired,
@@ -427,7 +428,7 @@ class _MonthlySaveDueCard extends ConsumerWidget {
                 onSaved: (Money m) async {
                   await actions.confirmMonthlySave(g, m, now);
                   AppNotify.success(
-                      l.goalSavingDone(MoneyFormatter.format(m), g.name));
+                      l.goalSavingDone(ltr(MoneyFormatter.format(m)), g.name));
                 },
                 onSkip: () => actions.skipMonthlySave(g, now),
               ),
@@ -468,7 +469,7 @@ class _DueRow extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: t.bodyMedium?.copyWith(color: c.textPrimary)),
             ),
-            Text(MoneyFormatter.format(amount),
+            Text(ltr(MoneyFormatter.format(amount)),
                 style: t.titleSmall?.copyWith(
                     color: c.textPrimary, fontWeight: FontWeight.w700)),
           ],
@@ -615,7 +616,7 @@ class _GoalDoneFace extends StatelessWidget {
               const SizedBox(height: DsSpacing.xs),
               Text(
                   l.goalDoneBody(
-                      goal.name, MoneyFormatter.format(goal.saved)),
+                      goal.name, ltr(MoneyFormatter.format(goal.saved))),
                   textAlign: TextAlign.center,
                   style: t.bodyMedium?.copyWith(color: c.textMuted)),
               const SizedBox(height: DsSpacing.md),
