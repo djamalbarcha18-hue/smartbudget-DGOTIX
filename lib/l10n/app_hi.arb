@@ -2630,5 +2630,12 @@
   "storeProHomeCardHint": "इसका स्टाइल, रंग और दिखने वाले आँकड़े चुनें",
   "storeProColoursHint": "हर रंग खुद चुनें",
   "homeColorForest": "वन हरा",
-  "homeMoreOptions": "और विकल्प"
+  "homeMoreOptions": "और विकल्प",
+  "authErrRateLimit": "कम समय में बहुत अधिक प्रयास हुए। एक मिनट रुकें, फिर कोशिश करें।",
+  "authConfirmTitle": "अपना ईमेल देखें",
+  "authConfirmTip": "नहीं मिला? स्पैम फ़ोल्डर देखें, या फिर से भेजें।",
+  "authResendEmail": "ईमेल फिर से भेजें",
+  "authResentEmail": "फिर से भेज दिया। पहुंचने में एक मिनट लग सकता है।",
+  "authGoogleHint": "क्या आपने वेबसाइट पर Google से खाता बनाया था? हमारे भेजे कोड से उसी ईमेल के लिए पासवर्ड सेट करें, फिर यहां साइन इन करें।",
+  "authGoogleHintAction": "पासवर्ड सेट करें"
 }

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -18,6 +19,8 @@ import 'package:smartbudget/features/auth/domain/auth_failure.dart';
 import 'package:smartbudget/features/auth/presentation/auth_helpers.dart';
 import 'package:smartbudget/features/auth/presentation/widgets/auth_scaffold.dart';
 import 'package:smartbudget/features/auth/presentation/captcha/captcha.dart';
+import 'package:smartbudget/features/auth/presentation/widgets/confirm_email_panel.dart';
+import 'package:smartbudget/features/auth/presentation/widgets/google_account_hint.dart';
 import 'package:smartbudget/features/auth/presentation/widgets/google_sign_in_button.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 import 'package:smartbudget/design_system/notifications/app_notify.dart';
@@ -35,6 +38,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   final TextEditingController _password = TextEditingController();
   bool _loading = false;
 
+  /// The last try had a wrong password: maybe a Google account without one.
+  bool _wrongLogin = false;
+
+  /// The account exists but its e-mail isn't confirmed: offer the link again.
+  bool _unconfirmed = false;
+
   // The owl beside the title: it reads along while the user types, dances
   // while signing in, and frowns at a wrong password (or tilts its head,
   // puzzled, at any other failure) until the user tries again.
@@ -45,6 +54,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   @override
   void initState() {
     super.initState();
+    _email.text = ref.read(authEmailDraftProvider);
     _password.addListener(_calmDown);
     _resumeReset();
   }
@@ -80,6 +90,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     return OwlMood.idle;
   }
 
+  /// To the sign-up or reset screen, with the address already typed.
+  void _leave(String to) {
+    ref.read(authEmailDraftProvider.notifier).state = _email.text.trim();
+    context.go(to);
+  }
+
   @override
   void dispose() {
     _upsetTimer?.cancel();
@@ -89,8 +105,15 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   }
 
   Future<void> _submit() async {
+    if (_loading || !_formKey.currentState!.validate()) return;
+    await _signIn();
+  }
+
+  /// From «Check your email»: the address and password are still here.
+  void _submitAgain() => _signIn().ignore();
+
+  Future<void> _signIn() async {
     final AppLocalizations l = AppLocalizations.of(context);
-    if (!_formKey.currentState!.validate()) return;
     _upsetTimer?.cancel();
     setState(() {
       _loading = true;
@@ -103,8 +126,11 @@ class _LoginPageState extends ConsumerState<LoginPage> {
             password: _password.text,
             captchaToken: captcha,
           );
+      // Offer to save the password only now that it is the right one.
+      TextInput.finishAutofillContext();
       // Navigation is handled by the router's auth guard.
     } catch (error) {
+      if (isAuthCancelled(error)) return;
       final bool wrongLogin = error is AuthFailure &&
           error.kind == AuthFailureKind.invalidCredentials;
       // Accounts made before real sign-in lived on the device only: their
@@ -114,6 +140,14 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           hasDeviceOnlyData(await SharedPreferences.getInstance(), _email.text);
       if (!mounted) return;
       _upsetFor(wrongLogin ? OwlMood.angry : OwlMood.confused);
+      final bool wasUnconfirmed = _unconfirmed;
+      setState(() {
+        _wrongLogin = wrongLogin && !deviceOnly;
+        _unconfirmed = error is AuthFailure &&
+            error.kind == AuthFailureKind.emailNotConfirmed;
+      });
+      // «Check your email» replaces the form and says it all the first time.
+      if (_unconfirmed && !wasUnconfirmed) return;
       final GoRouter? router = GoRouter.maybeOf(context);
       AppNotify.error(
         deviceOnly ? l.authDeviceAccountHint : authFailureMessage(error, l),
@@ -121,7 +155,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         action: wrongLogin && router != null
             ? NotifyAction(
                 label: l.authCreateAccountAction,
-                onPressed: () => router.go('/signup'),
+                onPressed: () {
+                  if (mounted) _leave('/signup');
+                },
               )
             : null,
       );
@@ -135,6 +171,26 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     final AppLocalizations l = AppLocalizations.of(context);
     final DsColors c = context.dsColors;
 
+    if (_unconfirmed) {
+      return AuthScaffold(
+        title: l.authConfirmTitle,
+        subtitle: l.authErrNotConfirmed,
+        children: <Widget>[
+          ConfirmEmailPanel(
+            email: _email.text.trim(),
+            justSent: false,
+            signingIn: _loading,
+            onSignIn: _submitAgain,
+          ),
+          TextButton(
+            onPressed:
+                _loading ? null : () => setState(() => _unconfirmed = false),
+            child: Text(l.authBackToLogin),
+          ),
+        ],
+      );
+    }
+
     return AuthScaffold(
       title: l.authSignInTitle,
       subtitle: l.authSignInSubtitle,
@@ -146,47 +202,55 @@ class _LoginPageState extends ConsumerState<LoginPage> {
             canRequestFocus: false,
             skipTraversal: true,
             onFocusChange: (bool f) => setState(() => _typing = f),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                DsTextField(
-                  label: l.authEmail,
-                  controller: _email,
-                  prefixIcon: Icons.mail_outline_rounded,
-                  keyboardType: TextInputType.emailAddress,
-                  textInputAction: TextInputAction.next,
-                  autofillHints: const <String>[AutofillHints.email],
-                  validator: (String? v) => AuthValidators.email(v, l),
-                ),
-                const SizedBox(height: DsSpacing.lg),
-                DsTextField(
-                  label: l.authPassword,
-                  controller: _password,
-                  prefixIcon: Icons.lock_outline_rounded,
-                  obscure: true,
-                  textInputAction: TextInputAction.done,
-                  autofillHints: const <String>[AutofillHints.password],
-                  validator: (String? v) => AuthValidators.password(v, l),
-                  onSubmitted: (_) => _submit(),
-                ),
-                const SizedBox(height: DsSpacing.sm),
-                Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: TextButton(
-                    onPressed: () => context.go('/forgot'),
-                    child: Text(l.authForgotPassword),
+            child: AutofillGroup(
+              onDisposeAction: AutofillContextAction.cancel,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  DsTextField(
+                    label: l.authEmail,
+                    controller: _email,
+                    prefixIcon: Icons.mail_outline_rounded,
+                    keyboardType: TextInputType.emailAddress,
+                    textInputAction: TextInputAction.next,
+                    autofillHints: const <String>[
+                      AutofillHints.username,
+                      AutofillHints.email,
+                    ],
+                    validator: (String? v) => AuthValidators.email(v, l),
                   ),
-                ),
-                const SizedBox(height: DsSpacing.md),
-                DsButton(
-                  label: l.authSignIn,
-                  expand: true,
-                  onPressed: _loading ? null : _submit,
-                ),
-              ],
+                  const SizedBox(height: DsSpacing.lg),
+                  DsTextField(
+                    label: l.authPassword,
+                    controller: _password,
+                    prefixIcon: Icons.lock_outline_rounded,
+                    obscure: true,
+                    textInputAction: TextInputAction.done,
+                    autofillHints: const <String>[AutofillHints.password],
+                    validator: (String? v) => AuthValidators.password(v, l),
+                    onSubmitted: (_) => _submit(),
+                  ),
+                  const SizedBox(height: DsSpacing.sm),
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: TextButton(
+                      onPressed: () => _leave('/forgot'),
+                      child: Text(l.authForgotPassword),
+                    ),
+                  ),
+                  const SizedBox(height: DsSpacing.md),
+                  DsButton(
+                    label: l.authSignIn,
+                    expand: true,
+                    loading: _loading,
+                    onPressed: _loading ? null : _submit,
+                  ),
+                ],
+              ),
             ),
           ),
         ),
+        if (_wrongLogin) GoogleAccountHint(email: _email),
         const GoogleSignInSection(),
         const SizedBox(height: DsSpacing.lg),
         Row(
@@ -194,7 +258,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           children: <Widget>[
             Text(l.authNoAccount, style: Theme.of(context).textTheme.bodySmall),
             TextButton(
-              onPressed: () => context.go('/signup'),
+              onPressed: () => _leave('/signup'),
               child: Text(l.authCreateOne, style: TextStyle(color: c.brand)),
             ),
           ],

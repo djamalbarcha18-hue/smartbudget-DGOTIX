@@ -17,7 +17,19 @@
     }
   }
 
+  // Cloudflare's script never came (no connection, or blocked): say so,
+  // instead of leaving an empty check on the screen.
+  var ready = false;
+  function unreachable() {
+    if (!ready) send({ type: 'unreachable' });
+  }
+  window.addEventListener('error', function (e) {
+    if (e.target && e.target.tagName === 'SCRIPT') unreachable();
+  }, true);
+  setTimeout(unreachable, 20000);
+
   window.sbTurnstileReady = function () {
+    ready = true;
     if (!siteKey) {
       send({ type: 'error' });
       return;

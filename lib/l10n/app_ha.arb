@@ -2630,5 +2630,12 @@
   "storeProHomeCardHint": "Zaɓi salo, launi da lambobin da yake nunawa",
   "storeProColoursHint": "Zaɓi kowane launi da kanka",
   "homeColorForest": "Koren daji",
-  "homeMoreOptions": "Ƙarin zaɓuɓɓuka"
+  "homeMoreOptions": "Ƙarin zaɓuɓɓuka",
+  "authErrRateLimit": "An yi ƙoƙari da yawa cikin ɗan lokaci. Jira minti ɗaya, sannan a sake gwadawa.",
+  "authConfirmTitle": "Duba imel ɗinka",
+  "authConfirmTip": "Bai zo ba? Duba babban fayil na spam, ko a sake aikawa.",
+  "authResendEmail": "Sake aika imel",
+  "authResentEmail": "An sake aikawa. Yana iya ɗaukar minti ɗaya.",
+  "authGoogleHint": "Ka buɗe asusunka a shafin yanar gizo da Google? Saita kalmar sirri don imel ɗin da lambar da za mu aiko maka, sannan ka shiga a nan.",
+  "authGoogleHintAction": "Saita kalmar sirri"
 }

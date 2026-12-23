@@ -51,6 +51,11 @@ class AuthState {
 final googleSignInEnabledProvider =
     Provider<bool>((ref) => AppEnv.googleSignIn);
 
+/// The e-mail address typed on one of the sign-in, sign-up and reset screens,
+/// so moving to another doesn't ask for it again. In memory only, and forgotten
+/// once somebody is signed in.
+final authEmailDraftProvider = StateProvider<String>((ref) => '');
+
 final authControllerProvider =
     NotifierProvider<AuthController, AuthState>(AuthController.new);
 
@@ -68,6 +73,12 @@ class AuthController extends Notifier<AuthState> {
         .asyncMap(_adoptDeviceData)
         .listen((AuthUser? user) {
       state = state._resolved(user);
+      if (user != null && ref.read(authEmailDraftProvider).isNotEmpty) {
+        ref.read(authEmailDraftProvider.notifier).state = '';
+      }
+    }, onError: (Object _) {
+      // The session couldn't be refreshed (no connection): it is tried again,
+      // and whoever is signed in stays signed in.
     });
     ref.onDispose(sub.cancel);
     return const AuthState.unknown();
@@ -122,6 +133,9 @@ class AuthController extends Notifier<AuthState> {
 
   Future<void> sendPasswordReset({required String email, String? captchaToken}) =>
       _repo.sendPasswordReset(email: email, captchaToken: captchaToken);
+
+  Future<void> resendConfirmation({required String email, String? captchaToken}) =>
+      _repo.resendConfirmation(email: email, captchaToken: captchaToken);
 
   Future<void> resetPasswordWithCode({
     required String email,

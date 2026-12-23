@@ -15,6 +15,7 @@ class DsButton extends StatelessWidget {
     this.icon,
     this.variant = DsButtonVariant.primary,
     this.expand = false,
+    this.loading = false,
   });
 
   final String label;
@@ -22,6 +23,9 @@ class DsButton extends StatelessWidget {
   final IconData? icon;
   final DsButtonVariant variant;
   final bool expand;
+
+  /// The action is under way: a small spinner before the label.
+  final bool loading;
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +67,14 @@ class DsButton extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          if (icon != null) ...<Widget>[
+          if (loading) ...<Widget>[
+            const SizedBox(
+              width: 16,
+              height: 16,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            ),
+            const SizedBox(width: 8)
+          ] else if (icon != null) ...<Widget>[
             Icon(icon, size: 18),
             const SizedBox(width: 8)
           ],
