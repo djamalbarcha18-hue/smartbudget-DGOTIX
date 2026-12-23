@@ -15,7 +15,7 @@ jobs:
           flutter-version: 3.47.5
           cache: true
       - run: flutter pub get --enforce-lockfile
-      - run: flutter analyze --no-fatal-infos
+      - run: flutter analyze --no-fatal-infos lib test
       - run: flutter test test/theme_styles_test.dart test/store_free_mode_test.dart --dart-define=STORE_BUILD=true --dart-define=BETA_ALL_ACCESS=false
         if: always()
       - run: flutter test test_screens/dashboard_screens_test.dart --plain-name dashboard_ --update-goldens

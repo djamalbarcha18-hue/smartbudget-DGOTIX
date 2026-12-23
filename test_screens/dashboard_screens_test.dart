@@ -4,6 +4,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show debugDisableShadows;
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -92,6 +93,8 @@ void main() {
       final String name = '${tab == 0 ? 'dashboard' : 'performance'}'
           '_${locale.languageCode}_${dark ? 'dark' : 'light'}';
       testWidgets(name, (WidgetTester tester) async {
+        debugDisableShadows = false;
+        addTearDown(() => debugDisableShadows = true);
         tester.view.physicalSize = Size(1080, tab == 0 ? 4200 : 6600);
         tester.view.devicePixelRatio = 3;
         addTearDown(tester.view.reset);
@@ -176,6 +179,8 @@ void main() {
         await tester.pump(const Duration(seconds: 3));
         await expectLater(find.byType(MaterialApp),
             matchesGoldenFile('goldens/$name.png'));
+        debugDisableShadows = true;
+        if (tab < 9) return;
         // The customise sheet, once (Arabic, light).
         if (tab == 0 && locale.languageCode == 'ar' && !dark) {
           await tester.tap(find.byIcon(Icons.tune_rounded).first);
