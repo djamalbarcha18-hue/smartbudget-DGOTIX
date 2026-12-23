@@ -185,12 +185,13 @@ class _HomeCardSheetState extends ConsumerState<HomeCardSheet> {
                   // Every style takes the colour.
                   ...<Widget>[
                     section(l.homeColor),
-                    Wrap(
-                      spacing: 12,
-                      runSpacing: 10,
+                    // All in one row, whatever the phone's width.
+                    Row(
                       children: <Widget>[
                         for (final HomeCardColor x in HomeCardColor.values)
-                          Tooltip(
+                          Expanded(
+                              child: Center(
+                                  child: Tooltip(
                             message: colorName(x),
                             child: Semantics(
                               button: true,
@@ -211,7 +212,8 @@ class _HomeCardSheetState extends ConsumerState<HomeCardSheet> {
                                         begin: Alignment.topRight,
                                         end: Alignment.bottomLeft,
                                         colors: <Color>[
-                                          Color.lerp(p.top, p.glow, 0.45)!,
+                                          Color.lerp(
+                                              p.top, p.glow, p.sheen * 2.2)!,
                                           p.mid,
                                         ],
                                       );
@@ -229,7 +231,7 @@ class _HomeCardSheetState extends ConsumerState<HomeCardSheet> {
                                 ),
                               ),
                             ),
-                          ),
+                          ))),
                       ],
                     ),
                   ],
