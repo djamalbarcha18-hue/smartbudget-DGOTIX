@@ -148,7 +148,6 @@ class HomeCardPalette {
             colorScheme:
                 base.colorScheme.copyWith(brightness: Brightness.dark),
             extensions: <ThemeExtension<dynamic>>[
-              ...base.extensions.values,
               colors,
               DsGlass(
                 blurSigma: 0,
