@@ -88,7 +88,7 @@ void main() {
   });
 
   const int tab = 0;
-  for (final String card in const <String>['free','premium|theme','ring|theme','tiles|theme','premium|forest'])
+  for (final String card in const <String>['free','premium|theme','ring|theme','tiles|theme','tiles|forest'])
   for (final Locale locale in const <Locale>[Locale('ar')]) {
     for (final bool dark in const <bool>[false, true]) {
       final String name = 'dashboard_${dark ? 'emerald' : 'aurora'}_${card.replaceAll('|', '_')}';
