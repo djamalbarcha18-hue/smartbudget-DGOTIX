@@ -2621,7 +2621,7 @@
   "storeProAiHint": "Interrogez vos dépenses : {count} réponses par mois",
   "storeProOcrHint": "Lecture plus précise : {count} tickets par mois",
   "storeProAlertsHint": "Soyez prévenu avant de dépasser votre budget",
-  "storeProReportsHint": "Toutes les périodes, avec comparaisons",
+  "storeProReportsHint": "Trimestre, semestre et année, avec comparaisons",
   "storeProHealthHint": "Ce qui aide, ce qui pèse et que faire ensuite",
   "storeProCurrencyHint": "Pour ceux qui vivent ou travaillent entre deux pays",
   "storeProNoLimit": "Sans limite",

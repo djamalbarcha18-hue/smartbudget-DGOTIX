@@ -2621,7 +2621,7 @@
   "storeProAiHint": "Pitaj o svojim troškovima: {count} odgovora mjesečno",
   "storeProOcrHint": "Preciznije čitanje: {count} računa mjesečno",
   "storeProAlertsHint": "Saznaj prije nego što prekoračiš budžet",
-  "storeProReportsHint": "Svi periodi, uz poređenja",
+  "storeProReportsHint": "Kvartal, polugodište i godina, uz poređenja",
   "storeProHealthHint": "Šta pomaže, šta šteti i šta dalje",
   "storeProCurrencyHint": "Za one koji žive ili rade između dvije zemlje",
   "storeProNoLimit": "Bez ograničenja",

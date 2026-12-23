@@ -230,7 +230,7 @@ class _ReceiptScanButtonState extends ConsumerState<ReceiptScanButton> {
         return ref.read(effectivePlanProvider) == Plan.free
             ? (AppEnv.storeFreeMode
                 // No trial to offer here in words that lead nowhere.
-                ? l.upgradeLockedBody(l.featCloudOcr, l.planPro)
+                ? l.upgradeLockedBody(l.featCloudOcr, 'Pro')
                 : l.receiptErrProOnly)
             : l.receiptErrQuota;
       case ReceiptScanError.offlineUnsupported:

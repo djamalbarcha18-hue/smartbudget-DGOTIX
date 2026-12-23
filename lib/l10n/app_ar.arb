@@ -2820,7 +2820,7 @@
   "storeProAiHint": "اسأل عن مصاريفك: {count} إجابة كل شهر",
   "storeProOcrHint": "قراءة أدق: {count} فاتورة كل شهر",
   "storeProAlertsHint": "تعرف قبل أن تتجاوز ميزانيتك",
-  "storeProReportsHint": "كل الفترات، مع المقارنة بينها",
+  "storeProReportsHint": "ربع سنوية ونصف سنوية وسنوية، مع المقارنة",
   "storeProHealthHint": "ما يساعدك وما يضرّك وما تفعله بعد ذلك",
   "storeProCurrencyHint": "لمن يعيش أو يعمل بين بلدين",
   "storeProNoLimit": "بلا حدّ",

@@ -2621,7 +2621,7 @@
   "storeProAiHint": "Harcamalarını sor: ayda {count} yanıt",
   "storeProOcrHint": "Daha doğru okuma: ayda {count} fiş",
   "storeProAlertsHint": "Bütçeni aşmadan önce haberin olsun",
-  "storeProReportsHint": "Tüm dönemler, karşılaştırmalarla",
+  "storeProReportsHint": "Üç aylık, altı aylık ve yıllık, karşılaştırmalarla",
   "storeProHealthHint": "Ne yardımcı oluyor, ne zarar veriyor, sırada ne var",
   "storeProCurrencyHint": "İki ülke arasında yaşayan veya çalışanlar için",
   "storeProNoLimit": "Sınırsız",

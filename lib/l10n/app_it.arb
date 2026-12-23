@@ -2621,7 +2621,7 @@
   "storeProAiHint": "Chiedi delle tue spese: {count} risposte al mese",
   "storeProOcrHint": "Lettura più precisa: {count} scontrini al mese",
   "storeProAlertsHint": "Lo sai prima di superare il budget",
-  "storeProReportsHint": "Tutti i periodi, con confronti",
+  "storeProReportsHint": "Trimestre, semestre e anno, con confronti",
   "storeProHealthHint": "Cosa aiuta, cosa pesa e cosa fare dopo",
   "storeProCurrencyHint": "Per chi vive o lavora tra due paesi",
   "storeProNoLimit": "Senza limiti",

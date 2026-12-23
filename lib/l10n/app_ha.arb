@@ -2621,7 +2621,7 @@
   "storeProAiHint": "Tambayi kashe kuɗinka: amsoshi {count} a wata",
   "storeProOcrHint": "Karatu mafi daidaito: rasiti {count} a wata",
   "storeProAlertsHint": "Ka sani kafin ka wuce kasafin kuɗi",
-  "storeProReportsHint": "Duk lokuta, tare da kwatance",
+  "storeProReportsHint": "Kwata, rabin shekara da shekara, tare da kwatance",
   "storeProHealthHint": "Abin da ke taimako, mai cutarwa da mataki na gaba",
   "storeProCurrencyHint": "Ga masu zama ko aiki tsakanin ƙasashe biyu",
   "storeProNoLimit": "Babu iyaka",

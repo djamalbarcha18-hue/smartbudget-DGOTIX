@@ -2621,7 +2621,7 @@
   "storeProAiHint": "Pyet për shpenzimet e tua: {count} përgjigje në muaj",
   "storeProOcrHint": "Lexim më i saktë: {count} fatura në muaj",
   "storeProAlertsHint": "Mëso para se të kalosh buxhetin",
-  "storeProReportsHint": "Të gjitha periudhat, me krahasime",
+  "storeProReportsHint": "Tremujor, gjashtëmujor dhe vit, me krahasime",
   "storeProHealthHint": "Çfarë ndihmon, çfarë dëmton dhe çfarë të bësh më pas",
   "storeProCurrencyHint": "Për këdo që jeton ose punon mes dy vendeve",
   "storeProNoLimit": "Pa kufi",

@@ -109,6 +109,11 @@ abstract final class PlanLimits {
       allowAdd(context, feature, (_) => 0);
 }
 
+/// The plan as it is written in these prompts: the store app calls it "Pro"
+/// everywhere, like its Pro page.
+String _tierName(AppLocalizations l, Plan tier) =>
+    AppEnv.storeFreeMode && tier == Plan.pro ? 'Pro' : planName(l, tier);
+
 /// The sheet shown when a plan limit is reached or a feature is locked.
 class UpgradeSheet extends ConsumerWidget {
   const UpgradeSheet({
@@ -153,8 +158,8 @@ class UpgradeSheet extends ConsumerWidget {
     final String body = counted && decision.limit != null
         ? (AppEnv.storeFreeMode
             ? l.storeLimitBody(name, decision.limit!)
-            : l.upgradeLimitBody(name, decision.limit!, planName(l, tier)))
-        : l.upgradeLockedBody(name, planName(l, tier));
+            : l.upgradeLimitBody(name, decision.limit!, _tierName(l, tier)))
+        : l.upgradeLockedBody(name, _tierName(l, tier));
 
     return Container(
       decoration: BoxDecoration(
@@ -186,7 +191,7 @@ class UpgradeSheet extends ConsumerWidget {
             Text(
               counted
                   ? l.upgradeLimitTitle
-                  : l.upgradeLockedTitle(planName(l, tier)),
+                  : l.upgradeLockedTitle(_tierName(l, tier)),
               textAlign: TextAlign.center,
               style: t.titleMedium?.copyWith(fontWeight: FontWeight.w700),
             ),
@@ -290,7 +295,7 @@ class LockedFeatureCard extends ConsumerWidget {
                 const SizedBox(height: 2),
                 Text(
                     l.upgradeLockedBody(
-                        featureTitle(l, feature), planName(l, tier)),
+                        featureTitle(l, feature), _tierName(l, tier)),
                     style: t.bodySmall?.copyWith(color: c.textMuted)),
                 if (invite) ...<Widget>[
                   const SizedBox(height: DsSpacing.xs),

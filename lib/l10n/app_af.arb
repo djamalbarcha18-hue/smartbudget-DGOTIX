@@ -2621,7 +2621,7 @@
   "storeProAiHint": "Vra oor jou uitgawes: {count} antwoorde per maand",
   "storeProOcrHint": "Akkurater gelees: {count} strokies per maand",
   "storeProAlertsHint": "Weet voordat jy jou begroting oorskry",
-  "storeProReportsHint": "Alle tydperke, met vergelykings",
+  "storeProReportsHint": "Kwartaal, halfjaar en jaar, met vergelykings",
   "storeProHealthHint": "Wat help, wat skade doen en wat om volgende te doen",
   "storeProCurrencyHint": "Vir wie tussen twee lande woon of werk",
   "storeProNoLimit": "Geen limiet",

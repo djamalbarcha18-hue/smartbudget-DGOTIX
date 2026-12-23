@@ -2621,7 +2621,7 @@
   "storeProAiHint": "Frag nach deinen Ausgaben: {count} Antworten im Monat",
   "storeProOcrHint": "Genauer gelesen: {count} Belege im Monat",
   "storeProAlertsHint": "Bescheid wissen, bevor das Budget überschritten ist",
-  "storeProReportsHint": "Alle Zeiträume, mit Vergleichen",
+  "storeProReportsHint": "Quartal, Halbjahr und Jahr, mit Vergleichen",
   "storeProHealthHint": "Was hilft, was schadet und was du tun kannst",
   "storeProCurrencyHint": "Für alle, die zwischen zwei Ländern leben oder arbeiten",
   "storeProNoLimit": "Unbegrenzt",

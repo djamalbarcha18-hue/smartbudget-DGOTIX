@@ -2621,7 +2621,7 @@
   "storeProAiHint": "Vraag naar je uitgaven: {count} antwoorden per maand",
   "storeProOcrHint": "Nauwkeuriger gelezen: {count} bonnen per maand",
   "storeProAlertsHint": "Weet het voordat je over je budget gaat",
-  "storeProReportsHint": "Alle periodes, met vergelijkingen",
+  "storeProReportsHint": "Kwartaal, halfjaar en jaar, met vergelijkingen",
   "storeProHealthHint": "Wat helpt, wat schaadt en wat je kunt doen",
   "storeProCurrencyHint": "Voor wie tussen twee landen woont of werkt",
   "storeProNoLimit": "Geen limiet",

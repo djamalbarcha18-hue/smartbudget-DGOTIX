@@ -2621,7 +2621,7 @@
   "storeProAiHint": "支出について質問:月{count}回まで回答",
   "storeProOcrHint": "より正確な読み取り:月{count}枚のレシート",
   "storeProAlertsHint": "予算を超える前にわかる",
-  "storeProReportsHint": "すべての期間を比較つきで",
+  "storeProReportsHint": "四半期・半期・年間を比較つきで",
   "storeProHealthHint": "役立つ点、悪影響、次にすべきこと",
   "storeProCurrencyHint": "2つの国で暮らす人、働く人に",
   "storeProNoLimit": "無制限",

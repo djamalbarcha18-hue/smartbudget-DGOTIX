@@ -2621,7 +2621,7 @@
   "storeProAiHint": "Pregunta por tus gastos: {count} respuestas al mes",
   "storeProOcrHint": "Lectura más precisa: {count} recibos al mes",
   "storeProAlertsHint": "Entérate antes de pasarte del presupuesto",
-  "storeProReportsHint": "Todos los períodos, con comparaciones",
+  "storeProReportsHint": "Trimestre, semestre y año, con comparaciones",
   "storeProHealthHint": "Qué ayuda, qué perjudica y qué hacer después",
   "storeProCurrencyHint": "Para quien vive o trabaja entre dos países",
   "storeProNoLimit": "Sin límite",

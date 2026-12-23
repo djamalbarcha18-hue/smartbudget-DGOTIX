@@ -6,6 +6,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show debugDisableShadows;
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -80,7 +81,9 @@ void main() {
     ('store_pro_page_de', false, AppLang.de),
   ]) {
     testWidgets(name, (WidgetTester tester) async {
-      tester.view.physicalSize = const Size(1080, 3300);
+      // Real, soft shadows (tests draw them as solid blocks).
+      debugDisableShadows = false;
+      tester.view.physicalSize = const Size(1080, 3120);
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
       SharedPreferences.setMockInitialValues(<String, Object>{});
@@ -92,6 +95,7 @@ void main() {
       await tester.pumpAndSettle();
       await expectLater(
           find.byType(MaterialApp), matchesGoldenFile('goldens/$name.png'));
+      debugDisableShadows = true;
     });
   }
 
