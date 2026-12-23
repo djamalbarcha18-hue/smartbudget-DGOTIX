@@ -2613,5 +2613,22 @@
   "homeWeeksHeaviest": "ہفتہ {n} سب سے مہنگا رہا: {amount}، زیادہ تر {category}",
   "homeWeekEntries": "{count} اندراجات",
   "homeWeekSeeEntries": "اندراجات دیکھیں",
-  "homeWeekRange": "{from} سے {to} تک اندراجات"
+  "homeWeekRange": "{from} سے {to} تک اندراجات",
+  "storeProDiscover": "Pro فیچرز دیکھیں",
+  "storeProGroupSmart": "ذہین مدد",
+  "storeProGroupInsight": "گہرا تجزیہ",
+  "storeProCompare": "مفت اور Pro",
+  "storeProAiHint": "اپنے خرچ کے بارے میں پوچھیں: ہر ماہ {count} جوابات",
+  "storeProOcrHint": "زیادہ درست پڑھائی: ہر ماہ {count} رسیدیں",
+  "storeProAlertsHint": "بجٹ سے بڑھنے سے پہلے جان لیں",
+  "storeProReportsHint": "سہ ماہی، ششماہی اور سالانہ، موازنے کے ساتھ",
+  "storeProHealthHint": "کیا مددگار ہے، کیا نقصان دہ اور آگے کیا کریں",
+  "storeProCurrencyHint": "ان کے لیے جو دو ملکوں کے درمیان رہتے یا کام کرتے ہیں",
+  "storeProNoLimit": "کوئی حد نہیں",
+  "storeProWhere": "آپ ہماری ویب سائٹ پر Pro کی رکنیت لے سکتے ہیں: {site}",
+  "storeProGroupLook": "آپ کی پسند کا انداز",
+  "storeProHomeCardHint": "اس کا انداز، رنگ اور دکھائے جانے والے اعداد چنیں",
+  "storeProColoursHint": "ہر رنگ خود چنیں",
+  "homeColorForest": "جنگلی سبز",
+  "homeMoreOptions": "مزید اختیارات"
 }

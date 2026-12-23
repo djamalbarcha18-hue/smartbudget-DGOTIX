@@ -213,7 +213,14 @@ class _KpiCardState extends State<KpiCard> {
               ],
             )
           else
-          _maybePeekable(
+          // On the large tiles the figure's line keeps one height, so a long
+          // amount that had to shrink doesn't leave its tile shorter than the
+          // one beside it.
+          SizedBox(
+            height: widget.large
+                ? MediaQuery.textScalerOf(context).scale(36)
+                : null,
+            child: _maybePeekable(
             privacy,
             FittedBox(
               fit: BoxFit.scaleDown,
@@ -266,6 +273,7 @@ class _KpiCardState extends State<KpiCard> {
                 ),
               ),
             ),
+          ),
           ),
           // Side by side there's no room for both: the comparison goes under
           // the change.

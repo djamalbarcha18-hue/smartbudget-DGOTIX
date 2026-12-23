@@ -2613,5 +2613,22 @@
   "homeWeeksHeaviest": "Mako na {n} ya fi kashe kuɗi: {amount}, galibi {category}",
   "homeWeekEntries": "Ma'amaloli {count}",
   "homeWeekSeeEntries": "Duba ma'amaloli",
-  "homeWeekRange": "Ma'amaloli daga {from} zuwa {to}"
+  "homeWeekRange": "Ma'amaloli daga {from} zuwa {to}",
+  "storeProDiscover": "Gano siffofin Pro",
+  "storeProGroupSmart": "Taimako mai wayo",
+  "storeProGroupInsight": "Nazari mai zurfi",
+  "storeProCompare": "Kyauta da Pro",
+  "storeProAiHint": "Tambayi kashe kuɗinka: amsoshi {count} a wata",
+  "storeProOcrHint": "Karatu mafi daidaito: rasiti {count} a wata",
+  "storeProAlertsHint": "Ka sani kafin ka wuce kasafin kuɗi",
+  "storeProReportsHint": "Kwata, rabin shekara da shekara, tare da kwatance",
+  "storeProHealthHint": "Abin da ke taimako, mai cutarwa da mataki na gaba",
+  "storeProCurrencyHint": "Ga masu zama ko aiki tsakanin ƙasashe biyu",
+  "storeProNoLimit": "Babu iyaka",
+  "storeProWhere": "Za ka iya yin rajistar Pro a shafinmu: {site}",
+  "storeProGroupLook": "Fuska yadda kake so",
+  "storeProHomeCardHint": "Zaɓi salo, launi da lambobin da yake nunawa",
+  "storeProColoursHint": "Zaɓi kowane launi da kanka",
+  "homeColorForest": "Koren daji",
+  "homeMoreOptions": "Ƙarin zaɓuɓɓuka"
 }

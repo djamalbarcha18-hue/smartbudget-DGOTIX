@@ -3,8 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
+import 'package:smartbudget/features/billing/application/feature_gate_provider.dart';
+import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
+import 'package:smartbudget/features/billing/presentation/upgrade_prompt.dart';
 import 'package:smartbudget/features/dashboard/application/dashboard_controller.dart';
 import 'package:smartbudget/features/dashboard/application/home_card_prefs.dart';
+import 'package:smartbudget/features/dashboard/presentation/home_card_palette.dart';
 import 'package:smartbudget/features/dashboard/presentation/home_month_card.dart';
 import 'package:smartbudget/features/transactions/domain/finance_calculator.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
@@ -36,6 +40,18 @@ class _HomeCardSheetState extends ConsumerState<HomeCardSheet> {
 
   /// The small-figure slot a tap on a figure fills.
   int _slot = 0;
+
+  /// The figures and rows: folded until asked for, so the sheet opens on what
+  /// most people change (style and colour).
+  bool _more = false;
+
+  /// Anyone can try the card on their own figures; keeping it is PRO. A free
+  /// draft is remembered, ready for when the account has PRO.
+  void _save() {
+    ref.read(homeCardPrefsProvider.notifier).set(_draft);
+    if (!PlanLimits.allow(context, Feature.luxuryHome)) return;
+    Navigator.of(context).pop();
+  }
 
   /// Puts [f] in the chosen slot; if it is in another slot already, the two
   /// swap, so a figure is never on the card twice.
@@ -71,6 +87,7 @@ class _HomeCardSheetState extends ConsumerState<HomeCardSheet> {
     String colorName(HomeCardColor x) => switch (x) {
           HomeCardColor.theme => l.homeColorTheme,
           HomeCardColor.midnight => l.homeColorMidnight,
+          HomeCardColor.forest => l.homeColorForest,
           HomeCardColor.emerald => l.homeColorEmerald,
           HomeCardColor.amethyst => l.homeColorAmethyst,
           HomeCardColor.gold => l.homeColorGold,
@@ -165,14 +182,16 @@ class _HomeCardSheetState extends ConsumerState<HomeCardSheet> {
                         ),
                     ],
                   ),
-                  if (_draft.style == HomeCardStyle.premium) ...<Widget>[
+                  // Every style takes the colour.
+                  ...<Widget>[
                     section(l.homeColor),
-                    Wrap(
-                      spacing: 12,
-                      runSpacing: 10,
+                    // All in one row, whatever the phone's width.
+                    Row(
                       children: <Widget>[
                         for (final HomeCardColor x in HomeCardColor.values)
-                          Tooltip(
+                          Expanded(
+                              child: Center(
+                                  child: Tooltip(
                             message: colorName(x),
                             child: Semantics(
                               button: true,
@@ -186,9 +205,19 @@ class _HomeCardSheetState extends ConsumerState<HomeCardSheet> {
                                   height: 38,
                                   decoration: BoxDecoration(
                                     shape: BoxShape.circle,
-                                    color: x.base ??
-                                        Color.lerp(
-                                            c.brand, Colors.black, 0.62),
+                                    gradient: () {
+                                      final HomeCardPalette p =
+                                          HomeCardPalette.of(x, c.brand);
+                                      return LinearGradient(
+                                        begin: Alignment.topRight,
+                                        end: Alignment.bottomLeft,
+                                        colors: <Color>[
+                                          Color.lerp(
+                                              p.top, p.glow, p.sheen * 2.2)!,
+                                          p.mid,
+                                        ],
+                                      );
+                                    }(),
                                     border: Border.all(
                                         color: _draft.color == x
                                             ? c.brand
@@ -202,10 +231,36 @@ class _HomeCardSheetState extends ConsumerState<HomeCardSheet> {
                                 ),
                               ),
                             ),
-                          ),
+                          ))),
                       ],
                     ),
                   ],
+                  const SizedBox(height: DsSpacing.md),
+                  InkWell(
+                    borderRadius: BorderRadius.circular(12),
+                    onTap: () => setState(() => _more = !_more),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      child: Row(
+                        children: <Widget>[
+                          Icon(Icons.tune_rounded, size: 20, color: c.brand),
+                          const SizedBox(width: DsSpacing.sm),
+                          Expanded(
+                            child: Text(l.homeMoreOptions,
+                                style: t.titleSmall?.copyWith(
+                                    color: c.brand,
+                                    fontWeight: FontWeight.w700)),
+                          ),
+                          Icon(
+                              _more
+                                  ? Icons.expand_less_rounded
+                                  : Icons.expand_more_rounded,
+                              color: c.brand),
+                        ],
+                      ),
+                    ),
+                  ),
+                  if (_more) ...<Widget>[
                   // The big figure: one of four, the recommended one marked.
                   section(l.homeHead),
                   for (final HomeHead h in HomeHead.values)
@@ -320,6 +375,7 @@ class _HomeCardSheetState extends ConsumerState<HomeCardSheet> {
                         ),
                     ],
                   ),
+                  ],
                   const SizedBox(height: DsSpacing.lg),
                 ],
               ),
@@ -339,11 +395,35 @@ class _HomeCardSheetState extends ConsumerState<HomeCardSheet> {
                   const SizedBox(width: DsSpacing.sm),
                   Expanded(
                     child: FilledButton(
-                      onPressed: () {
-                        ref.read(homeCardPrefsProvider.notifier).set(_draft);
-                        Navigator.of(context).pop();
-                      },
-                      child: Text(l.save),
+                      onPressed: _save,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          Flexible(
+                              child: Text(l.save,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis)),
+                          // Said before the tap: keeping it is PRO.
+                          if (!ref
+                              .watch(featureGateProvider(Feature.luxuryHome))
+                              .allowed) ...<Widget>[
+                            const SizedBox(width: 8),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 6, vertical: 1),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withValues(alpha: 0.22),
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                              child: Text('PRO',
+                                  style: t.labelSmall?.copyWith(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.w800)),
+                            ),
+                          ],
+                        ],
+                      ),
                     ),
                   ),
                 ],

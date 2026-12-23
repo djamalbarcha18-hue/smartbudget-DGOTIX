@@ -4,18 +4,20 @@ CE QUE VOUS POUVEZ FAIRE
 • Saisissez revenus et dépenses en quelques secondes, ou écrivez-les comme vous les diriez : « café 3,5 ; taxi 15 hier ; salaire 3400 ».
 • Scannez un ticket : l'app lit le commerce, la date, le montant et les articles, et vous vérifiez avant d'enregistrer.
 • Fixez un budget mensuel par catégorie et suivez ce qui reste.
-• Portefeuilles pour les espèces, les comptes bancaires et les portefeuilles mobiles, dans toute devise, avec virements et contrôle du solde.
+• Portefeuilles pour les espèces, les comptes bancaires et les portefeuilles mobiles, avec virements et contrôle du solde, et portefeuilles en d'autres devises (Pro).
 • Objectifs d'épargne, dettes et prêts, factures et salaires récurrents ajoutés à leur date.
 • Budgets de saison : Ramadan, Aïd, rentrée scolaire et vacances.
 • Tontines : qui reçoit quand, ce que vous avez payé, ce qui est en retard.
-• Un score de santé financière qui explique ce qui aide et ce qui pèse.
-• Rapports mensuels, trimestriels et annuels, et export PDF.
+• Un score de santé financière, avec l'explication de ce qui aide et de ce qui pèse (Pro).
+• Rapport mensuel avec export PDF, et rapports trimestriels et annuels (Pro).
 • Calcul de la zakat avec le compte à rebours de l'année lunaire.
-• Taux de change en direct, cours de l'or et des cryptomonnaies.
-• DGOTIX AI : posez vos questions sur vos dépenses en langage courant.
+• Taux de change en direct et cours de l'or, et marchés des cryptomonnaies (Pro).
+• DGOTIX AI : posez vos questions sur vos dépenses en langage courant (Pro).
+
+Les fonctions marquées Pro nécessitent un compte avec l'offre Pro payante. L'offre gratuite limite le nombre de certains éléments, comme les portefeuilles et les objectifs.
 
 VOS DONNÉES VOUS APPARTIENNENT
-Tout est enregistré d'abord sur votre téléphone. Connectez-vous pour synchroniser téléphone et ordinateur, ou gardez tout sur cet appareil. Sans publicité, sans revente de données. Verrouillez l'app avec un code ou votre empreinte, et exportez une sauvegarde complète à tout moment.
+Tout est enregistré d'abord sur votre téléphone. Votre compte synchronise téléphone et ordinateur ; désactivez la synchronisation dans les paramètres pour garder vos données sur cet appareil uniquement. Sans publicité, sans revente de données. Verrouillez l'app avec un code ou votre empreinte, et exportez une sauvegarde complète à tout moment.
 
 DANS VOTRE LANGUE ET VOTRE DEVISE
 Arabe, anglais, français, indonésien, espagnol, turc, malais et ourdou, avec plus de 40 devises. Mode sombre et clair.

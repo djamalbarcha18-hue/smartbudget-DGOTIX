@@ -1,8 +1,30 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:smartbudget/features/dashboard/application/home_card_prefs.dart';
+import 'package:smartbudget/features/dashboard/presentation/home_card_palette.dart';
+
+/// WCAG contrast of two solid colours.
+double _contrast(Color a, Color b) {
+  final double x = a.computeLuminance(), y = b.computeLuminance();
+  return ((x > y ? x : y) + 0.05) / ((x > y ? y : x) + 0.05);
+}
 
 void main() {
+  test('every card colour: words read on its lightest part', () {
+    for (final HomeCardColor x in HomeCardColor.values) {
+      final HomeCardPalette p =
+          HomeCardPalette.of(x, const Color(0xFF1680F7));
+      expect(_contrast(Colors.white, p.top), greaterThan(7), reason: x.name);
+      expect(_contrast(p.soft, p.top), greaterThan(4.5), reason: x.name);
+      expect(_contrast(p.softer, p.mid), greaterThan(4.5), reason: x.name);
+      expect(_contrast(p.good, p.bottom), greaterThan(4.5), reason: x.name);
+      expect(_contrast(HomeCardPalette.red, p.mid), greaterThan(4.5),
+          reason: x.name);
+    }
+    expect(HomeCardPrefs.decode('ring|forest').color, HomeCardColor.forest);
+  });
+
   test('round trip', () {
     const HomeCardPrefs p = HomeCardPrefs(
       style: HomeCardStyle.tiles,

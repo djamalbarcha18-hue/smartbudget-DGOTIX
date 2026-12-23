@@ -4,18 +4,20 @@ LO QUE PUEDES HACER
 • Registra ingresos y gastos en segundos, o escríbelos como los dirías: "café 45; taxi 120 ayer; sueldo 28000".
 • Escanea un ticket: la app lee el comercio, la fecha, el importe y los artículos, y lo revisas antes de guardar.
 • Fija un presupuesto mensual por categoría y ve cuánto te queda.
-• Billeteras para efectivo, cuentas bancarias y billeteras digitales, en cualquier moneda, con transferencias y cuadre de saldo.
+• Billeteras para efectivo, cuentas bancarias y billeteras digitales, con transferencias y cuadre de saldo, y billeteras en otras monedas (Pro).
 • Metas de ahorro, deudas y préstamos, recibos y sueldos recurrentes que se añaden en su fecha.
 • Presupuestos de temporada: Ramadán, Eid, regreso a clases y vacaciones.
 • Tandas: quién cobra cuándo, lo que pagaste y lo que está atrasado.
-• Una puntuación de salud financiera que explica qué te ayuda y qué te perjudica.
-• Informes mensuales, trimestrales y anuales, y exportación a PDF.
+• Una puntuación de salud financiera, con la explicación de qué te ayuda y qué te perjudica (Pro).
+• Informe mensual con exportación a PDF, e informes trimestrales y anuales (Pro).
 • Calculadora de zakat con la cuenta regresiva del año lunar.
-• Tipos de cambio en vivo, precios del oro y de criptomonedas.
-• DGOTIX AI: pregunta por tus gastos con tus propias palabras.
+• Tipos de cambio en vivo y precios del oro, y mercados de criptomonedas (Pro).
+• DGOTIX AI: pregunta por tus gastos con tus propias palabras (Pro).
+
+Las funciones marcadas como Pro requieren una cuenta con el plan Pro de pago. El plan gratuito limita la cantidad de algunos elementos, como billeteras y metas.
 
 TUS DATOS SON TUYOS
-Todo se guarda primero en tu teléfono. Inicia sesión para sincronizar teléfono y computadora, o mantenlo solo en este dispositivo. Sin anuncios y sin vender datos. Bloquea la app con un PIN o tu huella, y exporta una copia completa cuando quieras.
+Todo se guarda primero en tu teléfono. Tu cuenta sincroniza teléfono y computadora; desactiva la sincronización en los ajustes para mantener tus datos solo en este dispositivo. Sin anuncios y sin vender datos. Bloquea la app con un PIN o tu huella, y exporta una copia completa cuando quieras.
 
 EN TU IDIOMA Y TU MONEDA
 Árabe, inglés, francés, indonesio, español, turco, malayo y urdu, con más de 40 monedas. Modo oscuro y claro.

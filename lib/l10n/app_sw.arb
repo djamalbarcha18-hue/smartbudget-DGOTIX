@@ -2613,5 +2613,22 @@
   "homeWeeksHeaviest": "Wiki ya {n} ilikuwa ghali zaidi: {amount}, hasa {category}",
   "homeWeekEntries": "Miamala {count}",
   "homeWeekSeeEntries": "Tazama miamala",
-  "homeWeekRange": "Miamala kuanzia {from} hadi {to}"
+  "homeWeekRange": "Miamala kuanzia {from} hadi {to}",
+  "storeProDiscover": "Gundua vipengele vya Pro",
+  "storeProGroupSmart": "Msaada mahiri",
+  "storeProGroupInsight": "Uchambuzi wa kina",
+  "storeProCompare": "Bure na Pro",
+  "storeProAiHint": "Uliza kuhusu matumizi yako: majibu {count} kwa mwezi",
+  "storeProOcrHint": "Usomaji sahihi zaidi: risiti {count} kwa mwezi",
+  "storeProAlertsHint": "Jua kabla ya kuvuka bajeti",
+  "storeProReportsHint": "Robo mwaka, nusu mwaka na mwaka, pamoja na ulinganisho",
+  "storeProHealthHint": "Kinachosaidia, kinachodhuru na hatua inayofuata",
+  "storeProCurrencyHint": "Kwa wanaoishi au kufanya kazi kati ya nchi mbili",
+  "storeProNoLimit": "Bila kikomo",
+  "storeProWhere": "Unaweza kujiunga na Pro kwenye tovuti yetu: {site}",
+  "storeProGroupLook": "Mwonekano upendao",
+  "storeProHomeCardHint": "Chagua mtindo, rangi na takwimu zinazoonyeshwa",
+  "storeProColoursHint": "Chagua kila rangi mwenyewe",
+  "homeColorForest": "Kijani cha msitu",
+  "homeMoreOptions": "Chaguo zaidi"
 }

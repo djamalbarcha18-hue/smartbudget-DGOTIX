@@ -13,6 +13,17 @@ import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 /// The colours of the light theme: Classic (free) or a Pro theme.
 enum AppThemeStyle { classic, beige, aurora, blush, emerald }
 
+/// The themes people can choose, in the picker's order: Classic is free, the
+/// others are Pro (all four launched together, the owner's decision of
+/// 2026-12-23). A theme that is not ready stays off this list.
+const List<AppThemeStyle> launchedThemeStyles = <AppThemeStyle>[
+  AppThemeStyle.classic,
+  AppThemeStyle.beige,
+  AppThemeStyle.blush,
+  AppThemeStyle.emerald,
+  AppThemeStyle.aurora,
+];
+
 /// Whether a theme is one of the dark Pro themes (Emerald Night, Royal
 /// Aurora): choosing it switches the app to the dark mode.
 bool isDarkProTheme(AppThemeStyle style) =>
@@ -64,7 +75,7 @@ class ThemeStyleController extends Notifier<AppThemeStyle> {
         _ => stored,
       };
       if (name != null) {
-        state = AppThemeStyle.values.firstWhere(
+        state = launchedThemeStyles.firstWhere(
             (AppThemeStyle s) => s.name == name,
             orElse: () => AppThemeStyle.classic);
       } else if (prefs.getBool(_oldKey) ?? false) {

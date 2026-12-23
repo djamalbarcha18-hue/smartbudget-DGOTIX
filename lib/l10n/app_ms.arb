@@ -2613,5 +2613,22 @@
   "homeWeeksHeaviest": "Minggu {n} paling berat: {amount}, kebanyakannya {category}",
   "homeWeekEntries": "{count} transaksi",
   "homeWeekSeeEntries": "Lihat transaksi",
-  "homeWeekRange": "Transaksi {from} – {to}"
+  "homeWeekRange": "Transaksi {from} – {to}",
+  "storeProDiscover": "Terokai ciri Pro",
+  "storeProGroupSmart": "Bantuan pintar",
+  "storeProGroupInsight": "Analisis lebih mendalam",
+  "storeProCompare": "Percuma dan Pro",
+  "storeProAiHint": "Tanya tentang perbelanjaan anda: {count} jawapan sebulan",
+  "storeProOcrHint": "Bacaan lebih tepat: {count} resit sebulan",
+  "storeProAlertsHint": "Tahu sebelum bajet terlebih",
+  "storeProReportsHint": "Suku tahun, setengah tahun dan setahun, dengan perbandingan",
+  "storeProHealthHint": "Apa yang membantu, menjejaskan dan langkah seterusnya",
+  "storeProCurrencyHint": "Untuk yang tinggal atau bekerja di dua negara",
+  "storeProNoLimit": "Tanpa had",
+  "storeProWhere": "Anda boleh melanggan Pro di laman web kami: {site}",
+  "storeProGroupLook": "Paparan ikut cita rasa anda",
+  "storeProHomeCardHint": "Pilih gaya, warna dan angka yang dipaparkan",
+  "storeProColoursHint": "Pilih setiap warna sendiri",
+  "homeColorForest": "Hijau hutan",
+  "homeMoreOptions": "Lagi pilihan"
 }
