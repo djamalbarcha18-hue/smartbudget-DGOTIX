@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import 'package:smartbudget/core/text/ltr.dart';
 import 'package:smartbudget/core/l10n/date_text.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
@@ -55,7 +56,7 @@ AlertView describeAlert(BuildContext context, AppAlert a) {
               ? MetalText.name(
                   l, MetalX.byName(a.subject.substring(6)) ?? Metal.gold)
               : Catalog.label(a.subject, lang: lang);
-  final String amount = MoneyFormatter.format(a.amount);
+  final String amount = ltr(MoneyFormatter.format(a.amount));
   final DateTime now = AppClock.now();
   final DateTime? when = a.date;
   final bool tomorrow = when != null &&
@@ -63,7 +64,7 @@ AlertView describeAlert(BuildContext context, AppAlert a) {
           DateTime(now.year, now.month, now.day + 1);
   final String date = when == null ? '' : isoDate(when);
   final String typical =
-      a.compareAmount == null ? '' : MoneyFormatter.format(a.compareAmount!);
+      a.compareAmount == null ? '' : ltr(MoneyFormatter.format(a.compareAmount!));
   final String top = subject.isEmpty ? '' : ' ${l.digestTopCategory(subject)}';
 
   final String title = switch (a.kind) {
