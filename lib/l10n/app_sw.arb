@@ -2625,5 +2625,8 @@
   "storeProHealthHint": "Kinachosaidia, kinachodhuru na hatua inayofuata",
   "storeProCurrencyHint": "Kwa wanaoishi au kufanya kazi kati ya nchi mbili",
   "storeProNoLimit": "Bila kikomo",
-  "storeProWhere": "Unaweza kujiunga na Pro kwenye tovuti yetu: {site}"
+  "storeProWhere": "Unaweza kujiunga na Pro kwenye tovuti yetu: {site}",
+  "storeProGroupLook": "Mwonekano upendao",
+  "storeProHomeCardHint": "Chagua mtindo, rangi na takwimu zinazoonyeshwa",
+  "storeProColoursHint": "Chagua kila rangi mwenyewe"
 }

@@ -2625,5 +2625,8 @@
   "storeProHealthHint": "Was hilft, was schadet und was du tun kannst",
   "storeProCurrencyHint": "Für alle, die zwischen zwei Ländern leben oder arbeiten",
   "storeProNoLimit": "Unbegrenzt",
-  "storeProWhere": "Du kannst Pro auf unserer Website abonnieren: {site}"
+  "storeProWhere": "Du kannst Pro auf unserer Website abonnieren: {site}",
+  "storeProGroupLook": "Ganz nach deinem Geschmack",
+  "storeProHomeCardHint": "Stil, Farbe und gezeigte Zahlen selbst wählen",
+  "storeProColoursHint": "Jede Farbe selbst auswählen"
 }

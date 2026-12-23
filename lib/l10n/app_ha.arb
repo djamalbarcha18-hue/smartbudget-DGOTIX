@@ -2625,5 +2625,8 @@
   "storeProHealthHint": "Abin da ke taimako, mai cutarwa da mataki na gaba",
   "storeProCurrencyHint": "Ga masu zama ko aiki tsakanin ƙasashe biyu",
   "storeProNoLimit": "Babu iyaka",
-  "storeProWhere": "Za ka iya yin rajistar Pro a shafinmu: {site}"
+  "storeProWhere": "Za ka iya yin rajistar Pro a shafinmu: {site}",
+  "storeProGroupLook": "Fuska yadda kake so",
+  "storeProHomeCardHint": "Zaɓi salo, launi da lambobin da yake nunawa",
+  "storeProColoursHint": "Zaɓi kowane launi da kanka"
 }

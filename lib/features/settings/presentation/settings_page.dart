@@ -62,6 +62,7 @@ import 'package:smartbudget/features/settings/presentation/base_currency_change.
 import 'package:smartbudget/features/settings/presentation/clock_section.dart';
 import 'package:smartbudget/features/transactions/application/category_icon_style.dart';
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
+import 'package:smartbudget/features/settings/presentation/theme_style_name.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 import 'package:smartbudget/features/billing/application/feature_gate_provider.dart';
 import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
@@ -467,11 +468,8 @@ class _SettingsHomeState extends ConsumerState<_SettingsHome> {
           l.themeSystem,
           l.homeCustomize,
           if (AppEnv.proThemes) ...<String>[
-            l.themeClassic,
-            l.themeBeige,
-            l.themeAurora,
-            l.themeBlush,
-            l.themeEmerald,
+            for (final AppThemeStyle s in availableThemeStyles)
+              themeStyleName(l, s),
           ],
         ])
           (w, SettingsArea.appearance),
@@ -539,7 +537,7 @@ class _SettingsHomeState extends ConsumerState<_SettingsHome> {
       ThemeMode.system => l.themeSystem,
     };
     final String appearanceSub = AppEnv.proThemes
-        ? '$modeName · ${_ThemeStylePicker._label(l, ref.watch(themeStyleProvider))}'
+        ? '$modeName · ${themeStyleName(l, ref.watch(themeStyleProvider))}'
         : modeName;
 
     final List<(SettingsArea, IconData, String)> rows =
@@ -890,14 +888,6 @@ class _ThemeStylePicker extends ConsumerWidget {
         AppThemeStyle.emerald => DsColors.emerald,
       };
 
-  static String _label(AppLocalizations l, AppThemeStyle s) => switch (s) {
-        AppThemeStyle.classic => l.themeClassic,
-        AppThemeStyle.beige => l.themeBeige,
-        AppThemeStyle.aurora => l.themeAurora,
-        AppThemeStyle.blush => l.themeBlush,
-        AppThemeStyle.emerald => l.themeEmerald,
-      };
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l = AppLocalizations.of(context);
@@ -933,7 +923,7 @@ class _ThemeStylePicker extends ConsumerWidget {
         // One row when there is room, otherwise three per row.
         LayoutBuilder(
           builder: (BuildContext context, BoxConstraints box) {
-            final int count = AppThemeStyle.values.length;
+            final int count = availableThemeStyles.length;
             final int cols = box.maxWidth >= 480 ? count : 3;
             final double width =
                 (box.maxWidth - DsSpacing.sm * (cols - 1)) / cols;
@@ -941,12 +931,12 @@ class _ThemeStylePicker extends ConsumerWidget {
               spacing: DsSpacing.sm,
               runSpacing: DsSpacing.md,
               children: <Widget>[
-                for (final AppThemeStyle s in AppThemeStyle.values)
+                for (final AppThemeStyle s in availableThemeStyles)
                   SizedBox(
                     width: width,
                     child: _ThemeOption(
                       preview: _preview(s),
-                      label: _label(l, s),
+                      label: themeStyleName(l, s),
                       pro: s != AppThemeStyle.classic,
                       selected: s == current,
                       onTap: (BuildContext from) => choose(s, from),
