@@ -87,22 +87,20 @@ void main() {
     await _loadFonts();
   });
 
-  for (final int tab in const <int>[0, 1])
-  for (final Locale locale in const <Locale>[Locale('ar'), Locale('en')]) {
-    for (final bool dark in const <bool>[false, true]) {
-      final String name = '${tab == 0 ? 'dashboard' : 'performance'}'
-          '_${locale.languageCode}_${dark ? 'dark' : 'light'}';
+  const int tab = 0;
+  for (final String card in const <String>['premium|forest','ring|forest','tiles|forest','premium|theme','premium|midnight','premium|emerald','premium|amethyst','premium|gold','premium|burgundy','ring|burgundy'])
+  for (final Locale locale in const <Locale>[Locale('ar')]) {
+    for (final bool dark in <bool>[card == 'tiles|forest']) {
+      final String name = 'dashboard_${card.replaceAll('|', '_')}';
       testWidgets(name, (WidgetTester tester) async {
         debugDisableShadows = false;
         addTearDown(() => debugDisableShadows = true);
-        tester.view.physicalSize = Size(1080, tab == 0 ? 4200 : 6600);
+        tester.view.physicalSize = const Size(1080, 1500);
         tester.view.devicePixelRatio = 3;
         addTearDown(tester.view.reset);
         // One home card style per shot: ar light premium (app colour),
         // ar dark ring, en light figures, en dark premium in gold.
-        final String card = locale.languageCode == 'ar'
-            ? (dark ? 'tiles|theme' : 'premium|theme')
-            : (dark ? 'premium|gold' : 'tiles|theme');
+
         SharedPreferences.setMockInitialValues(<String, Object>{
           'sb_base_currency': 'DZD',
           'sb_home_card_guest': card,
@@ -112,7 +110,7 @@ void main() {
           overrides: <Override>[
             currentAccountIdProvider.overrideWithValue('preview'),
             firstCloudCopyPendingProvider.overrideWithValue(false),
-            effectivePlanProvider.overrideWithValue(Plan.free),
+            effectivePlanProvider.overrideWithValue(Plan.pro),
             dashboardTabProvider.overrideWith((Ref ref) => tab),
             // One alert, to see how the Smart Focus line looks.
             // A high alert in light mode, a medium one in dark mode.
