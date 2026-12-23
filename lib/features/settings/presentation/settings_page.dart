@@ -468,7 +468,7 @@ class _SettingsHomeState extends ConsumerState<_SettingsHome> {
           l.themeSystem,
           l.homeCustomize,
           if (AppEnv.proThemes) ...<String>[
-            for (final AppThemeStyle s in availableThemeStyles)
+            for (final AppThemeStyle s in launchedThemeStyles)
               themeStyleName(l, s),
           ],
         ])
@@ -923,7 +923,7 @@ class _ThemeStylePicker extends ConsumerWidget {
         // One row when there is room, otherwise three per row.
         LayoutBuilder(
           builder: (BuildContext context, BoxConstraints box) {
-            final int count = availableThemeStyles.length;
+            final int count = launchedThemeStyles.length;
             final int cols = box.maxWidth >= 480 ? count : 3;
             final double width =
                 (box.maxWidth - DsSpacing.sm * (cols - 1)) / cols;
@@ -931,7 +931,7 @@ class _ThemeStylePicker extends ConsumerWidget {
               spacing: DsSpacing.sm,
               runSpacing: DsSpacing.md,
               children: <Widget>[
-                for (final AppThemeStyle s in availableThemeStyles)
+                for (final AppThemeStyle s in launchedThemeStyles)
                   SizedBox(
                     width: width,
                     child: _ThemeOption(

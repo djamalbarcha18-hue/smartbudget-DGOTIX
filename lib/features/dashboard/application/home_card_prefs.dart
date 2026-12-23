@@ -179,8 +179,13 @@ final homeCardPrefsProvider =
 class HomeCardPrefsController extends Notifier<HomeCardPrefs> {
   late String _key;
 
+  /// Goes up with every choice and every account: a read from storage that
+  /// started before one never writes over it.
+  int _turn = 0;
+
   @override
   HomeCardPrefs build() {
+    _turn++;
     final String userId = ref.watch(authControllerProvider).user?.id ?? 'guest';
     _key = 'sb_home_card_$userId';
     _load();
@@ -188,8 +193,10 @@ class HomeCardPrefsController extends Notifier<HomeCardPrefs> {
   }
 
   Future<void> _load() async {
+    final int turn = _turn;
     try {
       final SharedPreferences p = await SharedPreferences.getInstance();
+      if (turn != _turn) return;
       state = HomeCardPrefs.decode(p.getString(_key));
     } catch (_) {
       // Unavailable storage: the defaults.
@@ -197,6 +204,7 @@ class HomeCardPrefsController extends Notifier<HomeCardPrefs> {
   }
 
   Future<void> set(HomeCardPrefs next) async {
+    _turn++;
     state = next;
     try {
       final SharedPreferences p = await SharedPreferences.getInstance();
