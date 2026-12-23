@@ -1160,6 +1160,18 @@ class _TilesCard extends StatelessWidget {
     final TextTheme t = Theme.of(context).textTheme;
     final AppLocalizations l = AppLocalizations.of(context);
 
+    // The big figure and its line sit on the page, not on a card: on a dark
+    // page with white cards (Emerald Night) they take the light tones.
+    final bool darkPage = c.bgPage.computeLuminance() < 0.18;
+    final bool lightCards = c.surface.computeLuminance() > 0.5;
+    final Color tone = darkPage && lightCards
+        ? (messageColor == c.income
+            ? const Color(0xFF5DCAA5)
+            : messageColor == c.warning
+                ? HomeCardPalette.amber
+                : HomeCardPalette.red)
+        : messageColor;
+
     // Each figure is its own card, as the first home page had it: a big
     // figure, an icon chip and a border in the figure's colour (green for
     // income, red for expenses, blue for the rest). One eye, at the top.
@@ -1210,13 +1222,11 @@ class _TilesCard extends StatelessWidget {
                 Expanded(
                   child: Align(
                     alignment: AlignmentDirectional.centerStart,
-                    child: BrandMark(
-                        onDark:
-                            Theme.of(context).brightness == Brightness.dark),
+                    child: BrandMark(onDark: darkPage),
                   ),
                 ),
-                PrivacyEyeButton.of(context),
-                _CustomiseButton(color: c.textMuted, onTap: onCustomise),
+                PrivacyEyeButton.of(context, color: c.onPageMuted),
+                _CustomiseButton(color: c.onPageMuted, onTap: onCustomise),
               ],
             ),
             if (head != null) ...<Widget>[
@@ -1228,7 +1238,7 @@ class _TilesCard extends StatelessWidget {
                   textBaseline: TextBaseline.alphabetic,
                   children: <Widget>[
                     Text(headLabel!,
-                        style: t.bodyMedium?.copyWith(color: c.textMuted)),
+                        style: t.bodyMedium?.copyWith(color: c.onPageMuted)),
                     const SizedBox(width: DsSpacing.sm),
                     Flexible(
                       child: _FigureDetails(
@@ -1240,7 +1250,7 @@ class _TilesCard extends StatelessWidget {
                             style: DsTypography.mono(
                                     t.headlineSmall ?? const TextStyle())
                                 .copyWith(
-                                    color: c.textPrimary,
+                                    color: c.onPage,
                                     fontWeight: FontWeight.w800)),
                       ),
                       ),
@@ -1254,7 +1264,7 @@ class _TilesCard extends StatelessWidget {
               Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: _StatusPill(
-                    text: message!, color: messageColor, style: t.bodySmall),
+                    text: message!, color: tone, style: t.bodySmall),
               ),
             ],
             const SizedBox(height: DsSpacing.md),
