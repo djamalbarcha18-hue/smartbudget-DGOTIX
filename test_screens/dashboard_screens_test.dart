@@ -88,14 +88,14 @@ void main() {
   });
 
   const int tab = 0;
-  for (final String card in const <String>['premium|forest','ring|forest','tiles|forest','premium|theme','premium|midnight','premium|emerald','premium|amethyst','premium|gold','premium|burgundy','ring|midnight','tiles|midnight'])
+  for (final String card in const <String>['premium|theme'])
   for (final Locale locale in const <Locale>[Locale('ar')]) {
     for (final bool dark in <bool>[card.startsWith('tiles')]) {
       final String name = 'dashboard_${card.replaceAll('|', '_')}';
       testWidgets(name, (WidgetTester tester) async {
         debugDisableShadows = false;
         addTearDown(() => debugDisableShadows = true);
-        tester.view.physicalSize = const Size(1080, 1500);
+        tester.view.physicalSize = const Size(1080, 2340);
         tester.view.devicePixelRatio = 3;
         addTearDown(tester.view.reset);
         // One home card style per shot: ar light premium (app colour),
@@ -110,7 +110,7 @@ void main() {
           overrides: <Override>[
             currentAccountIdProvider.overrideWithValue('preview'),
             firstCloudCopyPendingProvider.overrideWithValue(false),
-            effectivePlanProvider.overrideWithValue(Plan.pro),
+            effectivePlanProvider.overrideWithValue(Plan.free),
             dashboardTabProvider.overrideWith((Ref ref) => tab),
             // One alert, to see how the Smart Focus line looks.
             // A high alert in light mode, a medium one in dark mode.
@@ -177,6 +177,17 @@ void main() {
         await tester.pump(const Duration(seconds: 3));
         await expectLater(find.byType(MaterialApp),
             matchesGoldenFile('goldens/$name.png'));
+        await tester.tap(find.text('PRO').first);
+        await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip('أخضر الغابة'));
+        await tester.pump(const Duration(seconds: 1));
+        await tester.pumpAndSettle();
+        await expectLater(find.byType(MaterialApp),
+            matchesGoldenFile('goldens/dashboard_sheet.png'));
+        await tester.tap(find.text('حفظ'));
+        await tester.pumpAndSettle();
+        await expectLater(find.byType(MaterialApp),
+            matchesGoldenFile('goldens/dashboard_save.png'));
         debugDisableShadows = true;
         if (tab < 9) return;
         // The customise sheet, once (Arabic, light).
