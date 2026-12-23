@@ -4,18 +4,20 @@ NELER YAPABİLİRSİN
 • Gelir ve giderlerini saniyeler içinde kaydet ya da söyler gibi yaz: "kahve 85; taksi 250 dün; maaş 45000".
 • Fiş tara: uygulama işletmeyi, tarihi, tutarı ve kalemleri okur, kaydetmeden önce kontrol edersin.
 • Her kategori için aylık bütçe belirle ve kalanı takip et.
-• Nakit, banka hesapları ve dijital cüzdanlar için her para biriminde cüzdanlar; transfer ve bakiye kontrolü.
+• Nakit, banka hesapları ve dijital cüzdanlar için cüzdanlar; transfer ve bakiye kontrolü, ayrıca başka para birimlerinde cüzdanlar (Pro).
 • Birikim hedefleri, borçlar ve krediler, tarihinde otomatik eklenen faturalar ve maaşlar.
 • Sezon bütçeleri: Ramazan, bayram, okula dönüş ve tatil.
 • Altın günü ve para günleri: kim ne zaman alıyor, ne ödedin, ne gecikti.
-• Neyin yardımcı olduğunu ve neyin zarar verdiğini açıklayan finansal sağlık puanı.
-• Aylık, üç aylık ve yıllık raporlar, PDF olarak dışa aktarma.
+• Finansal sağlık puanı; neyin yardımcı olduğunun ve neyin zarar verdiğinin açıklaması (Pro).
+• PDF olarak dışa aktarılabilen aylık rapor; üç aylık ve yıllık raporlar (Pro).
 • Havl geri sayımlı zekât hesaplayıcı.
-• Canlı döviz kurları, altın ve kripto fiyatları.
-• DGOTIX AI: harcamalarını sade bir dille sor.
+• Canlı döviz kurları ve altın fiyatları; kripto piyasaları (Pro).
+• DGOTIX AI: harcamalarını sade bir dille sor (Pro).
+
+Pro olarak işaretlenen özellikler, Pro planında bir hesap gerektirir. Ücretsiz planda cüzdan ve hedef gibi bazı öğelerin sayısı sınırlıdır.
 
 VERİLERİN SANA AİT
-Her şey önce telefonuna kaydedilir. Telefon ve bilgisayar arasında senkronize etmek için giriş yap ya da yalnızca bu cihazda tut. Reklam yok, veri satışı yok. Uygulamayı PIN veya parmak iziyle kilitle, istediğin zaman tam yedek al.
+Her şey önce telefonuna kaydedilir. Hesabın telefon ve bilgisayarını senkronize eder; verilerinin yalnızca bu cihazda kalması için senkronizasyonu ayarlardan kapatabilirsin. Reklam yok, veri satışı yok. Uygulamayı PIN veya parmak iziyle kilitle, istediğin zaman tam yedek al.
 
 KENDİ DİLİNDE VE PARA BİRİMİNDE
 Arapça, İngilizce, Fransızca, Endonezce, İspanyolca, Türkçe, Malayca ve Urduca; 40'tan fazla para birimi. Koyu ve açık tema.
