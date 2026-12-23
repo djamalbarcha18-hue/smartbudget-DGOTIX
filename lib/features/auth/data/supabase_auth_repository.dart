@@ -1,9 +1,11 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 
+import 'package:smartbudget/features/auth/data/google_native.dart';
 import 'package:smartbudget/features/auth/domain/auth_failure.dart';
 import 'package:smartbudget/features/auth/domain/auth_repository.dart';
 import 'package:smartbudget/features/auth/domain/auth_user.dart';
+import 'package:smartbudget/features/auth/domain/google_nonce.dart';
 
 /// Real authentication backed by Supabase.
 ///
@@ -83,6 +85,11 @@ class SupabaseAuthRepository implements AuthRepository {
 
   @override
   Future<void> signInWithGoogle() async {
+    if (GoogleNative.supported) {
+      final GoogleNonce nonce = GoogleNonce.create();
+      final String token = await GoogleNative.idToken(nonce.hashed);
+      return signInWithGoogleIdToken(idToken: token, nonce: nonce.raw);
+    }
     try {
       final bool opened = await _client.auth.signInWithOAuth(
         sb.OAuthProvider.google,
@@ -120,11 +127,16 @@ class SupabaseAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<void> signOut() => _client.auth.signOut();
+  Future<void> signOut() async {
+    await GoogleNative.forget();
+    await _client.auth.signOut();
+  }
 
   @override
-  Future<void> signOutEverywhere() =>
-      _client.auth.signOut(scope: sb.SignOutScope.global);
+  Future<void> signOutEverywhere() async {
+    await GoogleNative.forget();
+    await _client.auth.signOut(scope: sb.SignOutScope.global);
+  }
 
   @override
   Future<void> sendPasswordReset(

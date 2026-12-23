@@ -21,7 +21,8 @@ import 'package:smartbudget/design_system/notifications/app_notify.dart';
 ///
 /// On the website with [AppEnv.googleWebClientId] set, it is Google's own
 /// button on this site: Google answers here with an ID token, which goes to
-/// Supabase. Elsewhere it opens the Supabase redirect.
+/// Supabase. In the Android app it opens Google's account window
+/// (GoogleNative). Elsewhere it opens the Supabase redirect.
 class GoogleSignInSection extends ConsumerStatefulWidget {
   const GoogleSignInSection({super.key});
 
@@ -49,7 +50,7 @@ class _GoogleSignInSectionState extends ConsumerState<GoogleSignInSection> {
           .signInWithGoogleIdToken(idToken: idToken, nonce: _nonce.raw);
       // The router follows once the session arrives.
     } catch (error) {
-      if (!mounted) return;
+      if (!mounted || isAuthCancelled(error)) return;
       AppNotify.error(authFailureMessage(error, l));
     } finally {
       if (mounted) setState(() => _opening = false);
@@ -105,7 +106,7 @@ class _GoogleSignInSectionState extends ConsumerState<GoogleSignInSection> {
       await ref.read(authControllerProvider.notifier).signInWithGoogle();
       // The router follows once the session arrives.
     } catch (error) {
-      if (!mounted) return;
+      if (!mounted || isAuthCancelled(error)) return;
       AppNotify.error(authFailureMessage(error, l));
     } finally {
       if (mounted) setState(() => _opening = false);
