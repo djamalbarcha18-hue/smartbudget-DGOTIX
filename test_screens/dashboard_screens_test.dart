@@ -88,9 +88,9 @@ void main() {
   });
 
   const int tab = 0;
-  for (final String card in const <String>['premium|forest','ring|forest','tiles|forest','premium|theme','premium|midnight','premium|emerald','premium|amethyst','premium|gold','premium|burgundy','ring|burgundy'])
+  for (final String card in const <String>['premium|forest','ring|forest','tiles|forest','premium|theme','premium|midnight','premium|emerald','premium|amethyst','premium|gold','premium|burgundy','ring|midnight','tiles|midnight'])
   for (final Locale locale in const <Locale>[Locale('ar')]) {
-    for (final bool dark in <bool>[card == 'tiles|forest']) {
+    for (final bool dark in <bool>[card.startsWith('tiles')]) {
       final String name = 'dashboard_${card.replaceAll('|', '_')}';
       testWidgets(name, (WidgetTester tester) async {
         debugDisableShadows = false;
