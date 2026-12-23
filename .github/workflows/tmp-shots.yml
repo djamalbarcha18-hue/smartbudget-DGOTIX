@@ -16,7 +16,11 @@ jobs:
           cache: true
       - run: flutter pub get --enforce-lockfile
       - run: flutter analyze --no-fatal-infos lib test
-      - run: flutter test test/home_card_sheet_test.dart test/store_free_mode_test.dart --dart-define=STORE_BUILD=true --dart-define=BETA_ALL_ACCESS=false
+      - run: flutter test test/theme_styles_test.dart test/home_card_sheet_test.dart test/store_free_mode_test.dart --dart-define=STORE_BUILD=true --dart-define=BETA_ALL_ACCESS=false
+        if: always()
+      - run: flutter test test_theme_pages --update-goldens || true
+        if: always()
+      - run: flutter test test_screens/settings_screens_test.dart --plain-name settings_appearance --update-goldens || true
         if: always()
       - run: flutter test test_screens/dashboard_screens_test.dart --plain-name dashboard_ --update-goldens --dart-define=STORE_BUILD=true --dart-define=BETA_ALL_ACCESS=false
         if: always()
@@ -24,6 +28,6 @@ jobs:
         if: always()
       - if: always()
         run: |
-          for f in test_screens/goldens/store_pro*.png test_screens/goldens/dashboard_*.png; do
+          for f in test_screens/goldens/store_pro*.png test_screens/goldens/dashboard_*.png test_screens/goldens/settings_*.png test_theme_pages/goldens/*.png; do
             echo "SHOT-BEGIN $(basename "$f")"; base64 -w 76 "$f"; echo "SHOT-END"
           done

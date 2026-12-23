@@ -60,7 +60,7 @@ Future<void> _loadFonts() async {
 ThemeData _theme(Locale locale, {required bool dark}) {
   final AppLang lang = locale.languageCode == 'ar' ? AppLang.ar : AppLang.en;
   final ThemeData t =
-      dark ? DsTheme.blush(lang: lang) : DsTheme.aurora(lang: lang);
+      dark ? DsTheme.emerald(lang: lang) : DsTheme.aurora(lang: lang);
   return t.copyWith(
     textTheme: t.textTheme
         .apply(fontFamily: 'SbPlexArabic', fontFamilyFallback: <String>['SbInter']),
