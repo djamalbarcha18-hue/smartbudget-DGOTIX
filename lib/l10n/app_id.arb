@@ -2621,7 +2621,7 @@
   "storeProAiHint": "Tanyakan pengeluaranmu: {count} jawaban per bulan",
   "storeProOcrHint": "Pembacaan lebih akurat: {count} struk per bulan",
   "storeProAlertsHint": "Tahu sebelum anggaran terlampaui",
-  "storeProReportsHint": "Semua periode, dengan perbandingan",
+  "storeProReportsHint": "Kuartal, semester, dan tahun, dengan perbandingan",
   "storeProHealthHint": "Yang membantu, yang merugikan, dan langkah berikutnya",
   "storeProCurrencyHint": "Untuk yang tinggal atau bekerja di dua negara",
   "storeProNoLimit": "Tanpa batas",

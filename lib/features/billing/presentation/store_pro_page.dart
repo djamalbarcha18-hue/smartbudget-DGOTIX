@@ -208,8 +208,9 @@ class _Group extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         Text(featureTitle(l, f),
-                            style: t.titleSmall
-                                ?.copyWith(fontWeight: FontWeight.w700)),
+                            style: t.titleSmall?.copyWith(
+                                color: c.textPrimary,
+                                fontWeight: FontWeight.w700)),
                         if (proBenefit(l, f) case final String hint) ...<Widget>[
                           const SizedBox(height: 2),
                           Text(hint,

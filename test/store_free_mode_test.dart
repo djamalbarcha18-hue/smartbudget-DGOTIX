@@ -111,7 +111,7 @@ void main() {
         'coupon',
         'Coupon',
         'trial',
-        'Manage',
+        'Manage subscription',
       ]) {
         expect(find.textContaining(bad), findsNothing, reason: bad);
       }

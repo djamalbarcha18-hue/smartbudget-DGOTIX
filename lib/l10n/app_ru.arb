@@ -2621,7 +2621,7 @@
   "storeProAiHint": "Спросите о своих расходах: ответов в месяц — {count}",
   "storeProOcrHint": "Более точное распознавание: чеков в месяц — {count}",
   "storeProAlertsHint": "Узнайте до того, как превысите бюджет",
-  "storeProReportsHint": "Все периоды, со сравнением",
+  "storeProReportsHint": "Квартал, полугодие и год, со сравнением",
   "storeProHealthHint": "Что помогает, что вредит и что делать дальше",
   "storeProCurrencyHint": "Для тех, кто живёт или работает между двумя странами",
   "storeProNoLimit": "Без ограничений",

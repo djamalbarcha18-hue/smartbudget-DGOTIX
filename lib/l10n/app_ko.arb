@@ -2621,7 +2621,7 @@
   "storeProAiHint": "지출에 대해 물어보세요: 매달 답변 {count}회",
   "storeProOcrHint": "더 정확한 인식: 매달 영수증 {count}장",
   "storeProAlertsHint": "예산을 넘기 전에 알려 드려요",
-  "storeProReportsHint": "모든 기간을 비교와 함께",
+  "storeProReportsHint": "분기, 반기, 연간을 비교와 함께",
   "storeProHealthHint": "도움이 되는 점, 해가 되는 점, 다음 할 일",
   "storeProCurrencyHint": "두 나라를 오가며 살거나 일하는 분께",
   "storeProNoLimit": "제한 없음",

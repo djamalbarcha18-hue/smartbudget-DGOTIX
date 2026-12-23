@@ -2621,7 +2621,7 @@
   "storeProAiHint": "Uliza kuhusu matumizi yako: majibu {count} kwa mwezi",
   "storeProOcrHint": "Usomaji sahihi zaidi: risiti {count} kwa mwezi",
   "storeProAlertsHint": "Jua kabla ya kuvuka bajeti",
-  "storeProReportsHint": "Vipindi vyote, pamoja na ulinganisho",
+  "storeProReportsHint": "Robo mwaka, nusu mwaka na mwaka, pamoja na ulinganisho",
   "storeProHealthHint": "Kinachosaidia, kinachodhuru na hatua inayofuata",
   "storeProCurrencyHint": "Kwa wanaoishi au kufanya kazi kati ya nchi mbili",
   "storeProNoLimit": "Bila kikomo",

@@ -3061,7 +3061,7 @@
   "storeProOcrHint": "Sharper reading: {count} receipts a month",
   "@storeProOcrHint": {"placeholders": {"count": {"type": "int"}}},
   "storeProAlertsHint": "Know before you go over budget",
-  "storeProReportsHint": "Every period, with comparisons",
+  "storeProReportsHint": "Quarterly, half-year and yearly, with comparisons",
   "storeProHealthHint": "What helps, what hurts and what to do next",
   "storeProCurrencyHint": "For anyone living or working between two countries",
   "storeProNoLimit": "No limit",

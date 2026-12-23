@@ -2621,7 +2621,7 @@
   "storeProAiHint": "询问你的支出:每月 {count} 次回答",
   "storeProOcrHint": "识别更准确:每月 {count} 张小票",
   "storeProAlertsHint": "超出预算前就知道",
-  "storeProReportsHint": "所有时段,并可对比",
+  "storeProReportsHint": "季度、半年和全年,并可对比",
   "storeProHealthHint": "哪些有帮助、哪些有影响、下一步怎么做",
   "storeProCurrencyHint": "适合在两个国家之间生活或工作的人",
   "storeProNoLimit": "不限",

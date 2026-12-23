@@ -166,7 +166,7 @@ class _AskDgotixCardState extends ConsumerState<AskDgotixCard> {
 
   /// The store app never says "subscribe": it only names the plan.
   static String _proOnly(AppLocalizations l) => AppEnv.storeFreeMode
-      ? l.upgradeLockedBody(l.featAi, l.planPro)
+      ? l.upgradeLockedBody(l.featAi, 'Pro')
       : l.askAiProOnly;
 
   String _gatewayError(AppLocalizations l, AiFailure e) => switch (e.kind) {
