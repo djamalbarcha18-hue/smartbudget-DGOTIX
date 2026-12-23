@@ -209,6 +209,8 @@ class EntitlementRefresher extends Notifier<int> {
 /// (which defaults to FREE) so the UI is correct offline and at startup.
 /// During the beta ([AppEnv.betaAllAccess]) everyone is on PRO.
 final effectivePlanProvider = Provider<Plan>((ref) {
+  // tools/store-shots only: ?plan=free pictures the free plan.
+  if (Uri.base.queryParameters['plan'] == 'free') return Plan.free;
   if (AppEnv.betaAllAccess) return Plan.pro;
   final Entitlement e =
       ref.watch(remoteEntitlementProvider).valueOrNull ??
