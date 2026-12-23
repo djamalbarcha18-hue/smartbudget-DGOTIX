@@ -165,8 +165,9 @@ class HomeBasicCard extends ConsumerWidget {
               ),
             ],
             const SizedBox(height: DsSpacing.lg),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            IntrinsicHeight(
+                child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
                 _Figure(
                     icon: Icons.south_west_rounded,
@@ -191,7 +192,7 @@ class HomeBasicCard extends ConsumerWidget {
                       route: '/expenses'),
                 ],
               ],
-            ),
+            )),
           ],
         ),
       ),
@@ -217,9 +218,9 @@ class _ProMark extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              const Icon(Icons.auto_awesome_rounded,
-                  size: 12, color: Colors.white),
-              const SizedBox(width: 3),
+              // "Make it yours" is what is PRO, not this card.
+              const Icon(Icons.tune_rounded, size: 13, color: Colors.white),
+              const SizedBox(width: 4),
               Text('PRO',
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
                       color: Colors.white, fontWeight: FontWeight.w800)),
@@ -302,22 +303,31 @@ class _Figure extends StatelessWidget {
                   child: Icon(icon, size: 16, color: color),
                 ),
                 const SizedBox(height: 8),
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: AlignmentDirectional.centerStart,
-                  child: Text(label,
-                      maxLines: 1,
-                      style: t.labelSmall?.copyWith(color: c.textMuted)),
+                // One line height in every tile, however much a long label or
+                // amount has to shrink.
+                SizedBox(
+                  height: MediaQuery.textScalerOf(context).scale(16),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(label,
+                        maxLines: 1,
+                        style: t.labelSmall?.copyWith(color: c.textMuted)),
+                  ),
                 ),
                 const SizedBox(height: 2),
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: AlignmentDirectional.centerStart,
-                  child: Text(value,
-                      style:
-                          DsTypography.mono(t.titleSmall ?? const TextStyle())
-                              .copyWith(
-                                  color: color, fontWeight: FontWeight.w700)),
+                SizedBox(
+                  height: MediaQuery.textScalerOf(context).scale(20),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(value,
+                        style:
+                            DsTypography.mono(t.titleSmall ?? const TextStyle())
+                                .copyWith(
+                                    color: color,
+                                    fontWeight: FontWeight.w700)),
+                  ),
                 ),
               ],
             ),
