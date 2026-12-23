@@ -2613,5 +2613,17 @@
   "homeWeeksHeaviest": "Sedmica {n} je bila najskuplja: {amount}, uglavnom {category}",
   "homeWeekEntries": "Unosa: {count}",
   "homeWeekSeeEntries": "Pogledaj unose",
-  "homeWeekRange": "Unosi od {from} do {to}"
+  "homeWeekRange": "Unosi od {from} do {to}",
+  "storeProDiscover": "Otkrij Pro funkcije",
+  "storeProGroupSmart": "Pametna pomoć",
+  "storeProGroupInsight": "Dublji uvid",
+  "storeProCompare": "Besplatno i Pro",
+  "storeProAiHint": "Pitaj o svojim troškovima: {count} odgovora mjesečno",
+  "storeProOcrHint": "Preciznije čitanje: {count} računa mjesečno",
+  "storeProAlertsHint": "Saznaj prije nego što prekoračiš budžet",
+  "storeProReportsHint": "Svi periodi, uz poređenja",
+  "storeProHealthHint": "Šta pomaže, šta šteti i šta dalje",
+  "storeProCurrencyHint": "Za one koji žive ili rade između dvije zemlje",
+  "storeProNoLimit": "Bez ograničenja",
+  "storeProWhere": "Na Pro se možeš pretplatiti na našoj web stranici: {site}"
 }

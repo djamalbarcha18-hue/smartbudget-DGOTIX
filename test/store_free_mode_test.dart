@@ -22,6 +22,7 @@ import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
 import 'package:smartbudget/features/billing/domain/feature_gate.dart';
 import 'package:smartbudget/features/billing/domain/plan.dart';
 import 'package:smartbudget/features/billing/presentation/plans_page.dart';
+import 'package:smartbudget/features/billing/presentation/store_pro_page.dart';
 import 'package:smartbudget/features/billing/presentation/upgrade_popup.dart';
 import 'package:smartbudget/features/billing/presentation/upgrade_prompt.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
@@ -87,7 +88,7 @@ void main() {
   });
 
   group('nothing sells', () {
-    testWidgets('the plans page is a plain note: no price, no buy button',
+    testWidgets('the plans page says what Pro adds: no price, no buy button',
         (WidgetTester tester) async {
       tester.view.physicalSize = const Size(900, 1800);
       tester.view.devicePixelRatio = 2;
@@ -116,9 +117,57 @@ void main() {
       }
       expect(find.byType(FilledButton), findsNothing);
       expect(find.byType(ElevatedButton), findsNothing);
+      // What it adds, and in words only where it is bought.
+      expect(find.text('Smart help'), findsOneWidget);
+      expect(find.textContaining('80 answers a month'), findsOneWidget);
+      expect(find.text('No limit'), findsWidgets);
+      final Finder where = find.textContaining(kStoreProSite);
+      expect(where, findsOneWidget);
+      // Google Play allows the words, not a direct link.
+      expect(find.ancestor(of: where, matching: find.byType(InkWell)),
+          findsNothing);
+      expect(tester.widget<Text>(where).textSpan, isNull);
     }, skip: !on);
 
-    testWidgets('the upgrade pop-up is a note with one way out',
+    testWidgets('an account with Pro is not told where to subscribe',
+        (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(900, 1800);
+      tester.view.devicePixelRatio = 2;
+      addTearDown(tester.view.reset);
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      await tester.pumpWidget(_app(const PlansPage(), overrides: <Override>[
+        remoteEntitlementProvider.overrideWith(
+            (Ref ref) async => const Entitlement(plan: Plan.pro)),
+      ]));
+      await tester.pumpAndSettle();
+      expect(find.text("You're on Pro"), findsOneWidget);
+      expect(find.textContaining(kStoreProSite), findsNothing);
+    }, skip: !on);
+
+    testWidgets('a locked feature says what it brings and opens the Pro page',
+        (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(900, 1800);
+      tester.view.devicePixelRatio = 2;
+      addTearDown(tester.view.reset);
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      await tester.pumpWidget(_app(Builder(
+          builder: (BuildContext context) => TextButton(
+              onPressed: () => UpgradeSheet.show(
+                  context,
+                  FeatureGate.evaluate(Feature.healthDetails,
+                      plan: Plan.free)),
+              child: const Text('open')))));
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      expect(find.text('What helps, what hurts and what to do next'),
+          findsOneWidget);
+      await tester.tap(find.text('Discover Pro features'));
+      await tester.pumpAndSettle();
+      expect(find.text('Pro features'), findsOneWidget);
+      expect(find.text('Smart help'), findsOneWidget);
+    }, skip: !on);
+
+    testWidgets('the upgrade pop-up is what Pro adds, with one way out',
         (WidgetTester tester) async {
       SharedPreferences.setMockInitialValues(<String, Object>{});
       await tester.pumpWidget(_app(Builder(

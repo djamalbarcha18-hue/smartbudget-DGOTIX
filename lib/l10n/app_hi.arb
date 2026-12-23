@@ -2613,5 +2613,17 @@
   "homeWeeksHeaviest": "सप्ताह {n} सबसे भारी रहा: {amount}, ज़्यादातर {category}",
   "homeWeekEntries": "{count} लेन-देन",
   "homeWeekSeeEntries": "लेन-देन देखें",
-  "homeWeekRange": "{from} से {to} तक के लेन-देन"
+  "homeWeekRange": "{from} से {to} तक के लेन-देन",
+  "storeProDiscover": "Pro सुविधाएँ देखें",
+  "storeProGroupSmart": "स्मार्ट मदद",
+  "storeProGroupInsight": "गहरा विश्लेषण",
+  "storeProCompare": "मुफ़्त और Pro",
+  "storeProAiHint": "अपने खर्च के बारे में पूछें: हर महीने {count} जवाब",
+  "storeProOcrHint": "ज़्यादा सटीक पढ़ाई: हर महीने {count} रसीदें",
+  "storeProAlertsHint": "बजट पार होने से पहले जानें",
+  "storeProReportsHint": "सभी अवधियाँ, तुलना के साथ",
+  "storeProHealthHint": "क्या मदद करता है, क्या नुकसान और आगे क्या करें",
+  "storeProCurrencyHint": "दो देशों के बीच रहने या काम करने वालों के लिए",
+  "storeProNoLimit": "कोई सीमा नहीं",
+  "storeProWhere": "आप हमारी वेबसाइट पर Pro की सदस्यता ले सकते हैं: {site}"
 }

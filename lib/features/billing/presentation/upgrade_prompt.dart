@@ -16,6 +16,7 @@ import 'package:smartbudget/features/referrals/domain/referral_reward.dart';
 import 'package:smartbudget/features/share/presentation/share_app_sheet.dart';
 import 'package:smartbudget/features/billing/domain/plan.dart';
 import 'package:smartbudget/features/billing/presentation/plan_labels.dart';
+import 'package:smartbudget/features/billing/presentation/store_pro_page.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
 /// What a gated feature is called in the upgrade prompts.
@@ -193,11 +194,21 @@ class UpgradeSheet extends ConsumerWidget {
             Text(body,
                 textAlign: TextAlign.center,
                 style: t.bodyMedium?.copyWith(color: c.textMuted)),
+            // The store app says what this very feature brings.
+            if (AppEnv.storeFreeMode && !counted)
+              if (proBenefit(l, decision.feature) case final String hint)
+                Padding(
+                  padding: const EdgeInsets.only(top: DsSpacing.xs),
+                  child: Text(hint,
+                      textAlign: TextAlign.center,
+                      style: t.bodyMedium?.copyWith(color: c.textPrimary)),
+                ),
             const SizedBox(height: DsSpacing.xl),
-            // The store app does not sell: no button to plans.
-            if (!AppEnv.storeFreeMode)
+            // The store app does not sell: there it opens what Pro adds.
             DsButton(
-              label: l.upgradeSeePlans,
+              label: AppEnv.storeFreeMode
+                  ? l.storeProDiscover
+                  : l.upgradeSeePlans,
               icon: Icons.workspace_premium_outlined,
               onPressed: () {
                 final NavigatorState nav = Navigator.of(context);
@@ -299,7 +310,9 @@ class LockedFeatureCard extends ConsumerWidget {
           ),
           const SizedBox(width: DsSpacing.sm),
           DsButton(
-            label: l.upgradeSeePlans,
+            label: AppEnv.storeFreeMode
+                ? l.storePlanTitle
+                : l.upgradeSeePlans,
             variant: DsButtonVariant.secondary,
             onPressed: () => UpgradePopup.show(context),
           ),

@@ -2613,5 +2613,17 @@
   "homeWeeksHeaviest": "Woche {n} war die teuerste: {amount}, vor allem {category}",
   "homeWeekEntries": "{count} Buchungen",
   "homeWeekSeeEntries": "Buchungen ansehen",
-  "homeWeekRange": "Buchungen vom {from} bis {to}"
+  "homeWeekRange": "Buchungen vom {from} bis {to}",
+  "storeProDiscover": "Pro-Funktionen entdecken",
+  "storeProGroupSmart": "Intelligente Hilfe",
+  "storeProGroupInsight": "Tiefere Einblicke",
+  "storeProCompare": "Kostenlos und Pro",
+  "storeProAiHint": "Frag nach deinen Ausgaben: {count} Antworten im Monat",
+  "storeProOcrHint": "Genauer gelesen: {count} Belege im Monat",
+  "storeProAlertsHint": "Bescheid wissen, bevor das Budget überschritten ist",
+  "storeProReportsHint": "Alle Zeiträume, mit Vergleichen",
+  "storeProHealthHint": "Was hilft, was schadet und was du tun kannst",
+  "storeProCurrencyHint": "Für alle, die zwischen zwei Ländern leben oder arbeiten",
+  "storeProNoLimit": "Unbegrenzt",
+  "storeProWhere": "Du kannst Pro auf unserer Website abonnieren: {site}"
 }

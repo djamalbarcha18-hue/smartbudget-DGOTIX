@@ -2613,5 +2613,17 @@
   "homeWeeksHeaviest": "第{n}周支出最多：{amount}，主要是{category}",
   "homeWeekEntries": "{count} 笔",
   "homeWeekSeeEntries": "查看记录",
-  "homeWeekRange": "{from} 至 {to} 的记录"
+  "homeWeekRange": "{from} 至 {to} 的记录",
+  "storeProDiscover": "了解 Pro 功能",
+  "storeProGroupSmart": "智能助手",
+  "storeProGroupInsight": "更深入的分析",
+  "storeProCompare": "免费版与 Pro",
+  "storeProAiHint": "询问你的支出:每月 {count} 次回答",
+  "storeProOcrHint": "识别更准确:每月 {count} 张小票",
+  "storeProAlertsHint": "超出预算前就知道",
+  "storeProReportsHint": "所有时段,并可对比",
+  "storeProHealthHint": "哪些有帮助、哪些有影响、下一步怎么做",
+  "storeProCurrencyHint": "适合在两个国家之间生活或工作的人",
+  "storeProNoLimit": "不限",
+  "storeProWhere": "你可以在我们的网站订阅 Pro:{site}"
 }

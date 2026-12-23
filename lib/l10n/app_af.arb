@@ -2613,5 +2613,17 @@
   "homeWeeksHeaviest": "Week {n} was die duurste: {amount}, meestal {category}",
   "homeWeekEntries": "{count} inskrywings",
   "homeWeekSeeEntries": "Sien inskrywings",
-  "homeWeekRange": "Inskrywings van {from} tot {to}"
+  "homeWeekRange": "Inskrywings van {from} tot {to}",
+  "storeProDiscover": "Ontdek Pro-kenmerke",
+  "storeProGroupSmart": "Slim hulp",
+  "storeProGroupInsight": "Dieper insig",
+  "storeProCompare": "Gratis en Pro",
+  "storeProAiHint": "Vra oor jou uitgawes: {count} antwoorde per maand",
+  "storeProOcrHint": "Akkurater gelees: {count} strokies per maand",
+  "storeProAlertsHint": "Weet voordat jy jou begroting oorskry",
+  "storeProReportsHint": "Alle tydperke, met vergelykings",
+  "storeProHealthHint": "Wat help, wat skade doen en wat om volgende te doen",
+  "storeProCurrencyHint": "Vir wie tussen twee lande woon of werk",
+  "storeProNoLimit": "Geen limiet",
+  "storeProWhere": "Jy kan op ons webwerf op Pro inteken: {site}"
 }
