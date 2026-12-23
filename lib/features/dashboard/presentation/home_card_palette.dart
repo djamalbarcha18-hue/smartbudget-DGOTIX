@@ -17,12 +17,16 @@ class HomeCardPalette {
     required this.bottom,
     required this.glow,
     this.good = _green,
+    this.sheen = 0.20,
   });
 
   final Color top;
   final Color mid;
   final Color bottom;
   final Color glow;
+
+  /// How strong the light in the corner is.
+  final double sheen;
 
   /// Income, savings, on or under plan.
   final Color good;
@@ -41,10 +45,12 @@ class HomeCardPalette {
             glow: Color.lerp(brand, Colors.white, 0.25)!,
           ),
         HomeCardColor.midnight => const HomeCardPalette(
-            top: Color(0xFF2A303C),
-            mid: Color(0xFF171A21),
-            bottom: Color(0xFF0B0D11),
-            glow: Color(0xFF9DB2D6),
+            // Pure black (the owner's choice), with a breath of light.
+            top: Color(0xFF000000),
+            mid: Color(0xFF000000),
+            bottom: Color(0xFF000000),
+            glow: Color(0xFFDCE3EE),
+            sheen: 0.07,
           ),
         HomeCardColor.forest => const HomeCardPalette(
             top: Color(0xFF29452A),
@@ -114,7 +120,7 @@ class HomeCardPalette {
           center: const AlignmentDirectional(0.95, -1.1),
           radius: 1.25,
           colors: <Color>[
-            glow.withValues(alpha: 0.20),
+            glow.withValues(alpha: sheen),
             glow.withValues(alpha: 0),
           ],
         ),
