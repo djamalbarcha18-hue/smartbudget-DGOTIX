@@ -136,8 +136,9 @@ class HomeCardPalette {
       );
 
   /// [child] drawn on this palette: the card's gradient behind it, and the
-  /// tiles inside as light glass.
-  Widget wrap(BuildContext context, Widget child) {
+  /// tiles inside as light glass ([clear]: no glass, for a single card that
+  /// fills it).
+  Widget wrap(BuildContext context, Widget child, {bool clear = false}) {
     final ThemeData base = Theme.of(context);
     return DecoratedBox(
       decoration: decoration(),
@@ -151,10 +152,11 @@ class HomeCardPalette {
               colors,
               DsGlass(
                 blurSigma: 0,
-                fill: Colors.white.withValues(alpha: 0.045),
-                fillTop: Colors.white.withValues(alpha: 0.10),
+                fill: Colors.white.withValues(alpha: clear ? 0 : 0.045),
+                fillTop: Colors.white.withValues(alpha: clear ? 0 : 0.10),
                 fillStrong: mid,
-                borderColor: Colors.white.withValues(alpha: 0.12),
+                borderColor:
+                    Colors.white.withValues(alpha: clear ? 0 : 0.12),
                 hoverBorder: glow.withValues(alpha: 0.4),
                 highlight: Colors.white.withValues(alpha: 0.12),
                 glow: glow.withValues(alpha: 0.15),
