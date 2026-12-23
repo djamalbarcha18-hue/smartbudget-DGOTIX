@@ -33,7 +33,6 @@ Future<ProviderContainer> _open(WidgetTester tester, Plan plan) async {
   final ProviderContainer c = ProviderContainer(overrides: <Override>[
     effectivePlanProvider.overrideWithValue(plan),
   ]);
-  addTearDown(c.dispose);
   await tester.pumpWidget(UncontrolledProviderScope(
     container: c,
     child: MaterialApp(
@@ -58,6 +57,12 @@ Future<ProviderContainer> _open(WidgetTester tester, Plan plan) async {
   return c;
 }
 
+/// Ends the page and its background timers before the test does.
+Future<void> _close(WidgetTester tester, ProviderContainer c) async {
+  await tester.pumpWidget(const SizedBox());
+  c.dispose();
+}
+
 void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
@@ -73,6 +78,7 @@ void main() {
     expect(find.byType(UpgradeSheet), findsOneWidget);
     // The draft waits for the day the account has PRO.
     expect(c.read(homeCardPrefsProvider).style, HomeCardStyle.ring);
+    await _close(tester, c);
   });
 
   testWidgets('PRO: saves and closes; the figures are under More options',
@@ -93,5 +99,6 @@ void main() {
     expect(find.byType(HomeCardSheet), findsNothing);
     expect(find.byType(UpgradeSheet), findsNothing);
     expect(c.read(homeCardPrefsProvider), HomeCardPrefs.defaults);
+    await _close(tester, c);
   });
 }
