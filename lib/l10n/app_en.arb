@@ -3070,5 +3070,6 @@
   "storeProGroupLook": "Your look, your way",
   "storeProHomeCardHint": "Choose its style, its colour and the figures it shows",
   "storeProColoursHint": "Pick each colour by hand",
-  "homeColorForest": "Forest"
+  "homeColorForest": "Forest",
+  "homeMoreOptions": "More options"
 }

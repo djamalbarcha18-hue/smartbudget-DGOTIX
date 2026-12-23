@@ -2629,5 +2629,6 @@
   "storeProGroupLook": "Оформление на ваш вкус",
   "storeProHomeCardHint": "Выберите стиль, цвет и показатели на ней",
   "storeProColoursHint": "Выбирайте каждый цвет сами",
-  "homeColorForest": "Лесной"
+  "homeColorForest": "Лесной",
+  "homeMoreOptions": "Ещё параметры"
 }
