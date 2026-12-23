@@ -105,6 +105,6 @@ void main() {
     final String s = MoneyFormatter.format(const Money(-33646792, 'DZD'));
     // A left-to-right mark between the symbol and the number keeps the
     // digits (and their sign) out of the symbol's right-to-left run.
-    expect(s, contains('\u200e\u00a0-336,467.92'));
+    expect(s, contains('\u00a0\u200e-336,467.92'));
   });
 }

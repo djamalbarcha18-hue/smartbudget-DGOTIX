@@ -30,14 +30,17 @@ abstract final class MoneyFormatter {
     // symbol: after an Arabic symbol ("د.ج") the digits would otherwise be
     // read as Arabic numbers and a minus would jump to their far side
     // ("336,467.92-" instead of "-336,467.92").
-    return withSymbol ? '‎${c.symbol}‎ $number' : number;
+    // The space comes BEFORE that second mark: after it, the space belongs to
+    // the number's run and an Arabic line pushes it to the far side, leaving
+    // the symbol stuck to the digits.
+    return withSymbol ? '‎${c.symbol} ‎$number' : number;
   }
 
   /// Compact form for tight KPI tiles (e.g. 1.2K, 3.4M) with the symbol in front.
   static String compact(Money money) {
     final Currency c = money.currency;
     final NumberFormat f = NumberFormat.compact(locale: 'en');
-    return '‎${c.symbol}‎ ${style.apply(f.format(money.asDouble))}';
+    return '‎${c.symbol} ‎${style.apply(f.format(money.asDouble))}';
   }
 
   /// Formats a ratio (0..1) as a Latin-digit percentage, e.g. 0.158 -> "15.8%".
