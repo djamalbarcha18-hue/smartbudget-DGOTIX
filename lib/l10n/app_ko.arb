@@ -2613,5 +2613,17 @@
   "homeWeeksHeaviest": "가장 많이 쓴 주는 {n}주차: {amount}, 주로 {category}",
   "homeWeekEntries": "{count}건",
   "homeWeekSeeEntries": "거래 보기",
-  "homeWeekRange": "{from}~{to} 거래"
+  "homeWeekRange": "{from}~{to} 거래",
+  "storeProDiscover": "Pro 기능 알아보기",
+  "storeProGroupSmart": "똑똑한 도움",
+  "storeProGroupInsight": "더 깊은 분석",
+  "storeProCompare": "무료와 Pro",
+  "storeProAiHint": "지출에 대해 물어보세요: 매달 답변 {count}회",
+  "storeProOcrHint": "더 정확한 인식: 매달 영수증 {count}장",
+  "storeProAlertsHint": "예산을 넘기 전에 알려 드려요",
+  "storeProReportsHint": "분기, 반기, 연간을 비교와 함께",
+  "storeProHealthHint": "도움이 되는 점, 해가 되는 점, 다음 할 일",
+  "storeProCurrencyHint": "두 나라를 오가며 살거나 일하는 분께",
+  "storeProNoLimit": "제한 없음",
+  "storeProWhere": "Pro는 웹사이트에서 구독할 수 있어요: {site}"
 }

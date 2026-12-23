@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/features/ai/application/ai_consent.dart';
 import 'package:smartbudget/features/billing/presentation/plan_labels.dart';
 import 'package:flutter/services.dart';
@@ -115,7 +116,7 @@ class _AskDgotixCardState extends ConsumerState<AskDgotixCard> {
       if (!mounted) return;
       if (!started) {
         setState(() {
-          _error = l.askAiProOnly;
+          _error = _proOnly(l);
           _errorIsQuota = true;
         });
         return;
@@ -163,10 +164,15 @@ class _AskDgotixCardState extends ConsumerState<AskDgotixCard> {
     }
   }
 
+  /// The store app never says "subscribe": it only names the plan.
+  static String _proOnly(AppLocalizations l) => AppEnv.storeFreeMode
+      ? l.upgradeLockedBody(l.featAi, 'Pro')
+      : l.askAiProOnly;
+
   String _gatewayError(AppLocalizations l, AiFailure e) => switch (e.kind) {
         // No allowance at all (FREE, outside the trial): the PRO wording.
         AiErrorKind.quotaExceeded => e.quota?.limit == 0
-            ? l.askAiProOnly
+            ? _proOnly(l)
             : (_spentText(l, e.quota) ?? l.askAiErrQuota),
         AiErrorKind.rateLimited => l.askAiErrRate,
         _ => l.askAiUnavailable,

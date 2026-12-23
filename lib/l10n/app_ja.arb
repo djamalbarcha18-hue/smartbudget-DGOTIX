@@ -2613,5 +2613,17 @@
   "homeWeeksHeaviest": "最も支出が多かったのは第{n}週：{amount}、主に{category}",
   "homeWeekEntries": "{count}件",
   "homeWeekSeeEntries": "取引を見る",
-  "homeWeekRange": "{from}〜{to}の取引"
+  "homeWeekRange": "{from}〜{to}の取引",
+  "storeProDiscover": "Pro機能を見る",
+  "storeProGroupSmart": "スマートなサポート",
+  "storeProGroupInsight": "より深い分析",
+  "storeProCompare": "無料とPro",
+  "storeProAiHint": "支出について質問:月{count}回まで回答",
+  "storeProOcrHint": "より正確な読み取り:月{count}枚のレシート",
+  "storeProAlertsHint": "予算を超える前にわかる",
+  "storeProReportsHint": "四半期・半期・年間を比較つきで",
+  "storeProHealthHint": "役立つ点、悪影響、次にすべきこと",
+  "storeProCurrencyHint": "2つの国で暮らす人、働く人に",
+  "storeProNoLimit": "無制限",
+  "storeProWhere": "Proは公式サイトで登録できます:{site}"
 }

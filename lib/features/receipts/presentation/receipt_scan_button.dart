@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/features/ai/application/ai_consent.dart';
 import 'package:smartbudget/features/billing/application/entitlement_controller.dart';
 import 'package:smartbudget/features/billing/domain/plan.dart';
@@ -227,7 +228,10 @@ class _ReceiptScanButtonState extends ConsumerState<ReceiptScanButton> {
         // FREE has no cloud scans at all: it's a Pro feature, not a used-up
         // monthly allowance.
         return ref.read(effectivePlanProvider) == Plan.free
-            ? l.receiptErrProOnly
+            ? (AppEnv.storeFreeMode
+                // No trial to offer here in words that lead nowhere.
+                ? l.upgradeLockedBody(l.featCloudOcr, 'Pro')
+                : l.receiptErrProOnly)
             : l.receiptErrQuota;
       case ReceiptScanError.offlineUnsupported:
         return l.receiptErrOffline;

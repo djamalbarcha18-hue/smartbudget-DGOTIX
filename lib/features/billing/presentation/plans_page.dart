@@ -26,6 +26,7 @@ import 'package:smartbudget/features/billing/domain/user_subscription.dart';
 import 'package:smartbudget/features/billing/domain/payment_links.dart';
 import 'package:smartbudget/features/billing/presentation/checkout_flow.dart';
 import 'package:smartbudget/features/billing/presentation/plan_labels.dart';
+import 'package:smartbudget/features/billing/presentation/store_pro_page.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
@@ -877,42 +878,24 @@ class _Pill extends StatelessWidget {
   }
 }
 
-/// The plans page in the store app: what Pro is for and that it works with
-/// the account that has it. No prices, no purchase, no link (Google Play's
-/// payment policy).
+/// The store app's page: what Pro adds, with nothing on sale.
 class _StorePlansNote extends StatelessWidget {
   const _StorePlansNote();
 
   @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l = AppLocalizations.of(context);
-    final DsColors c = context.dsColors;
-    final TextTheme t = Theme.of(context).textTheme;
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(DsSpacing.pageGutter),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 640),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              Row(
-                children: <Widget>[
-                  Icon(Icons.workspace_premium_outlined, color: c.brand),
-                  const SizedBox(width: DsSpacing.sm),
-                  BrandedTitle(l.storePlanTitle, style: t.headlineSmall),
-                ],
-              ),
-              const SizedBox(height: DsSpacing.md),
-              const _CurrentPlanCard(),
-              GlassCard(
-                child: Text(l.storePlanBody,
-                    style: t.bodyMedium?.copyWith(color: c.textMuted)),
-              ),
-            ],
+  Widget build(BuildContext context) => SingleChildScrollView(
+        padding: const EdgeInsets.all(DsSpacing.lg),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 640),
+            child: const Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                _CurrentPlanCard(),
+                StoreProContent(),
+              ],
+            ),
           ),
         ),
-      ),
-    );
-  }
+      );
 }

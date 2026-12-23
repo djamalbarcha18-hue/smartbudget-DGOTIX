@@ -2613,5 +2613,17 @@
   "homeWeeksHeaviest": "Неделя {n} была самой затратной: {amount}, в основном {category}",
   "homeWeekEntries": "Операций: {count}",
   "homeWeekSeeEntries": "Смотреть операции",
-  "homeWeekRange": "Операции с {from} по {to}"
+  "homeWeekRange": "Операции с {from} по {to}",
+  "storeProDiscover": "Узнать о функциях Pro",
+  "storeProGroupSmart": "Умная помощь",
+  "storeProGroupInsight": "Глубокий анализ",
+  "storeProCompare": "Бесплатный и Pro",
+  "storeProAiHint": "Спросите о своих расходах: ответов в месяц — {count}",
+  "storeProOcrHint": "Более точное распознавание: чеков в месяц — {count}",
+  "storeProAlertsHint": "Узнайте до того, как превысите бюджет",
+  "storeProReportsHint": "Квартал, полугодие и год, со сравнением",
+  "storeProHealthHint": "Что помогает, что вредит и что делать дальше",
+  "storeProCurrencyHint": "Для тех, кто живёт или работает между двумя странами",
+  "storeProNoLimit": "Без ограничений",
+  "storeProWhere": "Подписаться на Pro можно на нашем сайте: {site}"
 }

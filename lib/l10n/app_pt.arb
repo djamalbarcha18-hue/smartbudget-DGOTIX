@@ -2613,5 +2613,17 @@
   "homeWeeksHeaviest": "A semana {n} foi a mais pesada: {amount}, sobretudo {category}",
   "homeWeekEntries": "{count} lançamentos",
   "homeWeekSeeEntries": "Ver lançamentos",
-  "homeWeekRange": "Lançamentos de {from} a {to}"
+  "homeWeekRange": "Lançamentos de {from} a {to}",
+  "storeProDiscover": "Descobrir as funcionalidades Pro",
+  "storeProGroupSmart": "Ajuda inteligente",
+  "storeProGroupInsight": "Análise mais profunda",
+  "storeProCompare": "Grátis e Pro",
+  "storeProAiHint": "Pergunte sobre os seus gastos: {count} respostas por mês",
+  "storeProOcrHint": "Leitura mais precisa: {count} recibos por mês",
+  "storeProAlertsHint": "Saiba antes de ultrapassar o orçamento",
+  "storeProReportsHint": "Trimestre, semestre e ano, com comparações",
+  "storeProHealthHint": "O que ajuda, o que prejudica e o que fazer a seguir",
+  "storeProCurrencyHint": "Para quem vive ou trabalha entre dois países",
+  "storeProNoLimit": "Sem limite",
+  "storeProWhere": "Pode subscrever o Pro no nosso site: {site}"
 }

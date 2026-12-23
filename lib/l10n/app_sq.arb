@@ -2613,5 +2613,17 @@
   "homeWeeksHeaviest": "Java {n} ishte më e shtrenjta: {amount}, kryesisht {category}",
   "homeWeekEntries": "{count} veprime",
   "homeWeekSeeEntries": "Shiko veprimet",
-  "homeWeekRange": "Veprimet nga {from} deri më {to}"
+  "homeWeekRange": "Veprimet nga {from} deri më {to}",
+  "storeProDiscover": "Zbulo funksionet Pro",
+  "storeProGroupSmart": "Ndihmë e zgjuar",
+  "storeProGroupInsight": "Analizë më e thellë",
+  "storeProCompare": "Falas dhe Pro",
+  "storeProAiHint": "Pyet për shpenzimet e tua: {count} përgjigje në muaj",
+  "storeProOcrHint": "Lexim më i saktë: {count} fatura në muaj",
+  "storeProAlertsHint": "Mëso para se të kalosh buxhetin",
+  "storeProReportsHint": "Tremujor, gjashtëmujor dhe vit, me krahasime",
+  "storeProHealthHint": "Çfarë ndihmon, çfarë dëmton dhe çfarë të bësh më pas",
+  "storeProCurrencyHint": "Për këdo që jeton ose punon mes dy vendeve",
+  "storeProNoLimit": "Pa kufi",
+  "storeProWhere": "Mund të abonohesh në Pro në faqen tonë: {site}"
 }

@@ -2613,5 +2613,17 @@
   "homeWeeksHeaviest": "Minggu {n} paling boros: {amount}, sebagian besar {category}",
   "homeWeekEntries": "{count} transaksi",
   "homeWeekSeeEntries": "Lihat transaksi",
-  "homeWeekRange": "Transaksi {from} – {to}"
+  "homeWeekRange": "Transaksi {from} – {to}",
+  "storeProDiscover": "Jelajahi fitur Pro",
+  "storeProGroupSmart": "Bantuan cerdas",
+  "storeProGroupInsight": "Analisis lebih dalam",
+  "storeProCompare": "Gratis dan Pro",
+  "storeProAiHint": "Tanyakan pengeluaranmu: {count} jawaban per bulan",
+  "storeProOcrHint": "Pembacaan lebih akurat: {count} struk per bulan",
+  "storeProAlertsHint": "Tahu sebelum anggaran terlampaui",
+  "storeProReportsHint": "Kuartal, semester, dan tahun, dengan perbandingan",
+  "storeProHealthHint": "Yang membantu, yang merugikan, dan langkah berikutnya",
+  "storeProCurrencyHint": "Untuk yang tinggal atau bekerja di dua negara",
+  "storeProNoLimit": "Tanpa batas",
+  "storeProWhere": "Kamu bisa berlangganan Pro di situs web kami: {site}"
 }
