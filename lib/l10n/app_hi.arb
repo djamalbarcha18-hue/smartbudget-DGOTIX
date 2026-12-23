@@ -2625,5 +2625,9 @@
   "storeProHealthHint": "क्या मदद करता है, क्या नुकसान और आगे क्या करें",
   "storeProCurrencyHint": "दो देशों के बीच रहने या काम करने वालों के लिए",
   "storeProNoLimit": "कोई सीमा नहीं",
-  "storeProWhere": "आप हमारी वेबसाइट पर Pro की सदस्यता ले सकते हैं: {site}"
+  "storeProWhere": "आप हमारी वेबसाइट पर Pro की सदस्यता ले सकते हैं: {site}",
+  "storeProGroupLook": "आपकी पसंद का रूप",
+  "storeProHomeCardHint": "इसका स्टाइल, रंग और दिखने वाले आँकड़े चुनें",
+  "storeProColoursHint": "हर रंग खुद चुनें",
+  "homeColorForest": "वन हरा"
 }

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/core/text/ltr.dart';
+import 'package:smartbudget/core/theme/theme_controller.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
@@ -10,6 +12,7 @@ import 'package:smartbudget/features/billing/application/entitlement_controller.
 import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
 import 'package:smartbudget/features/billing/domain/plan.dart';
 import 'package:smartbudget/features/billing/presentation/plan_labels.dart';
+import 'package:smartbudget/features/settings/presentation/theme_style_name.dart';
 import 'package:smartbudget/features/billing/presentation/upgrade_prompt.dart'
     show featureTitle;
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
@@ -30,6 +33,13 @@ String? proBenefit(AppLocalizations l, Feature f) => switch (f) {
       Feature.advancedReports => l.storeProReportsHint,
       Feature.healthDetails => l.storeProHealthHint,
       Feature.multiCurrency => l.storeProCurrencyHint,
+      // The launched themes, by name.
+      Feature.proThemes => <String>[
+          for (final AppThemeStyle s in launchedThemeStyles)
+            if (s != AppThemeStyle.classic) themeStyleName(l, s),
+        ].join(' · '),
+      Feature.luxuryHome => l.storeProHomeCardHint,
+      Feature.categoryIcons => l.storeProColoursHint,
       _ => null,
     };
 
@@ -49,6 +59,12 @@ class StoreProContent extends ConsumerWidget {
     (Feature.advancedReports, Icons.bar_chart_rounded),
     (Feature.healthDetails, Icons.monitor_heart_outlined),
     (Feature.multiCurrency, Icons.currency_exchange_rounded),
+  ];
+
+  static const List<(Feature, IconData)> _look = <(Feature, IconData)>[
+    if (AppEnv.proThemes) (Feature.proThemes, Icons.palette_outlined),
+    (Feature.luxuryHome, Icons.dashboard_customize_outlined),
+    (Feature.categoryIcons, Icons.color_lens_outlined),
   ];
 
   static const List<Feature> _counted = <Feature>[
@@ -105,6 +121,8 @@ class StoreProContent extends ConsumerWidget {
         _Group(title: l.storeProGroupSmart, features: _smart),
         const SizedBox(height: DsSpacing.md),
         _Group(title: l.storeProGroupInsight, features: _insight),
+        const SizedBox(height: DsSpacing.md),
+        _Group(title: l.storeProGroupLook, features: _look),
         const SizedBox(height: DsSpacing.md),
         GlassCard(
           child: Column(

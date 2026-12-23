@@ -2625,5 +2625,9 @@
   "storeProHealthHint": "Wat helpt, wat schaadt en wat je kunt doen",
   "storeProCurrencyHint": "Voor wie tussen twee landen woont of werkt",
   "storeProNoLimit": "Geen limiet",
-  "storeProWhere": "Je kunt je op Pro abonneren via onze website: {site}"
+  "storeProWhere": "Je kunt je op Pro abonneren via onze website: {site}",
+  "storeProGroupLook": "Helemaal jouw stijl",
+  "storeProHomeCardHint": "Kies de stijl, de kleur en de cijfers",
+  "storeProColoursHint": "Kies elke kleur zelf",
+  "homeColorForest": "Bosgroen"
 }

@@ -2625,5 +2625,9 @@
   "storeProHealthHint": "Çfarë ndihmon, çfarë dëmton dhe çfarë të bësh më pas",
   "storeProCurrencyHint": "Për këdo që jeton ose punon mes dy vendeve",
   "storeProNoLimit": "Pa kufi",
-  "storeProWhere": "Mund të abonohesh në Pro në faqen tonë: {site}"
+  "storeProWhere": "Mund të abonohesh në Pro në faqen tonë: {site}",
+  "storeProGroupLook": "Pamja sipas shijes sate",
+  "storeProHomeCardHint": "Zgjidh stilin, ngjyrën dhe shifrat që tregon",
+  "storeProColoursHint": "Zgjidh vetë çdo ngjyrë",
+  "homeColorForest": "E gjelbër pylli"
 }

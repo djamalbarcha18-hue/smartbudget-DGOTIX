@@ -2625,5 +2625,9 @@
   "storeProHealthHint": "哪些有帮助、哪些有影响、下一步怎么做",
   "storeProCurrencyHint": "适合在两个国家之间生活或工作的人",
   "storeProNoLimit": "不限",
-  "storeProWhere": "你可以在我们的网站订阅 Pro:{site}"
+  "storeProWhere": "你可以在我们的网站订阅 Pro:{site}",
+  "storeProGroupLook": "界面随你定制",
+  "storeProHomeCardHint": "自选样式、颜色和显示的数字",
+  "storeProColoursHint": "每种颜色都由你挑选",
+  "homeColorForest": "森林绿"
 }

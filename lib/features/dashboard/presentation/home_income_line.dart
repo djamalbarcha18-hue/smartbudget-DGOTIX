@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:smartbudget/core/text/ltr.dart';
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
@@ -41,7 +42,7 @@ String? homeIncomeLine(
     if (extra > 0)
       l.dashExtraIncome(masked
           ? MoneyPrivacy.mask
-          : MoneyFormatter.format(Money(extra, currency))),
+          : ltr(MoneyFormatter.format(Money(extra, currency)))),
     if (toSalary != null) l.dashDaysToSalary(toSalary),
   ].join(' · ');
 }

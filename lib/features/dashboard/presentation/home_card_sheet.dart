@@ -5,6 +5,7 @@ import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/features/dashboard/application/dashboard_controller.dart';
 import 'package:smartbudget/features/dashboard/application/home_card_prefs.dart';
+import 'package:smartbudget/features/dashboard/presentation/home_card_palette.dart';
 import 'package:smartbudget/features/dashboard/presentation/home_month_card.dart';
 import 'package:smartbudget/features/transactions/domain/finance_calculator.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
@@ -71,6 +72,7 @@ class _HomeCardSheetState extends ConsumerState<HomeCardSheet> {
     String colorName(HomeCardColor x) => switch (x) {
           HomeCardColor.theme => l.homeColorTheme,
           HomeCardColor.midnight => l.homeColorMidnight,
+          HomeCardColor.forest => l.homeColorForest,
           HomeCardColor.emerald => l.homeColorEmerald,
           HomeCardColor.amethyst => l.homeColorAmethyst,
           HomeCardColor.gold => l.homeColorGold,
@@ -165,7 +167,8 @@ class _HomeCardSheetState extends ConsumerState<HomeCardSheet> {
                         ),
                     ],
                   ),
-                  if (_draft.style == HomeCardStyle.premium) ...<Widget>[
+                  // Every style takes the colour.
+                  ...<Widget>[
                     section(l.homeColor),
                     Wrap(
                       spacing: 12,
@@ -186,9 +189,18 @@ class _HomeCardSheetState extends ConsumerState<HomeCardSheet> {
                                   height: 38,
                                   decoration: BoxDecoration(
                                     shape: BoxShape.circle,
-                                    color: x.base ??
-                                        Color.lerp(
-                                            c.brand, Colors.black, 0.62),
+                                    gradient: () {
+                                      final HomeCardPalette p =
+                                          HomeCardPalette.of(x, c.brand);
+                                      return LinearGradient(
+                                        begin: Alignment.topRight,
+                                        end: Alignment.bottomLeft,
+                                        colors: <Color>[
+                                          Color.lerp(p.top, p.glow, 0.45)!,
+                                          p.mid,
+                                        ],
+                                      );
+                                    }(),
                                     border: Border.all(
                                         color: _draft.color == x
                                             ? c.brand

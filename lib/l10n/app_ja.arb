@@ -2625,5 +2625,9 @@
   "storeProHealthHint": "役立つ点、悪影響、次にすべきこと",
   "storeProCurrencyHint": "2つの国で暮らす人、働く人に",
   "storeProNoLimit": "無制限",
-  "storeProWhere": "Proは公式サイトで登録できます:{site}"
+  "storeProWhere": "Proは公式サイトで登録できます:{site}",
+  "storeProGroupLook": "自分好みの見た目に",
+  "storeProHomeCardHint": "スタイル、色、表示する数字を選べます",
+  "storeProColoursHint": "色はすべて自分で選べます",
+  "homeColorForest": "フォレスト"
 }

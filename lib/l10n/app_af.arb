@@ -2625,5 +2625,9 @@
   "storeProHealthHint": "Wat help, wat skade doen en wat om volgende te doen",
   "storeProCurrencyHint": "Vir wie tussen twee lande woon of werk",
   "storeProNoLimit": "Geen limiet",
-  "storeProWhere": "Jy kan op ons webwerf op Pro inteken: {site}"
+  "storeProWhere": "Jy kan op ons webwerf op Pro inteken: {site}",
+  "storeProGroupLook": "Jou eie styl",
+  "storeProHomeCardHint": "Kies die styl, die kleur en die syfers wat dit wys",
+  "storeProColoursHint": "Kies elke kleur self",
+  "homeColorForest": "Woudgroen"
 }

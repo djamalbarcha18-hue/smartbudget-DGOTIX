@@ -2625,5 +2625,9 @@
   "storeProHealthHint": "Ce qui aide, ce qui pèse et que faire ensuite",
   "storeProCurrencyHint": "Pour ceux qui vivent ou travaillent entre deux pays",
   "storeProNoLimit": "Sans limite",
-  "storeProWhere": "Vous pouvez vous abonner à Pro sur notre site : {site}"
+  "storeProWhere": "Vous pouvez vous abonner à Pro sur notre site : {site}",
+  "storeProGroupLook": "Une interface à votre goût",
+  "storeProHomeCardHint": "Choisissez son style, sa couleur et les chiffres affichés",
+  "storeProColoursHint": "Choisissez chaque couleur vous-même",
+  "homeColorForest": "Forêt"
 }

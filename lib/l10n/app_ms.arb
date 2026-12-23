@@ -2625,5 +2625,9 @@
   "storeProHealthHint": "Apa yang membantu, menjejaskan dan langkah seterusnya",
   "storeProCurrencyHint": "Untuk yang tinggal atau bekerja di dua negara",
   "storeProNoLimit": "Tanpa had",
-  "storeProWhere": "Anda boleh melanggan Pro di laman web kami: {site}"
+  "storeProWhere": "Anda boleh melanggan Pro di laman web kami: {site}",
+  "storeProGroupLook": "Paparan ikut cita rasa anda",
+  "storeProHomeCardHint": "Pilih gaya, warna dan angka yang dipaparkan",
+  "storeProColoursHint": "Pilih setiap warna sendiri",
+  "homeColorForest": "Hijau hutan"
 }

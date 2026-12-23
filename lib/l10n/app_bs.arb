@@ -2625,5 +2625,9 @@
   "storeProHealthHint": "Šta pomaže, šta šteti i šta dalje",
   "storeProCurrencyHint": "Za one koji žive ili rade između dvije zemlje",
   "storeProNoLimit": "Bez ograničenja",
-  "storeProWhere": "Na Pro se možeš pretplatiti na našoj web stranici: {site}"
+  "storeProWhere": "Na Pro se možeš pretplatiti na našoj web stranici: {site}",
+  "storeProGroupLook": "Izgled po tvom ukusu",
+  "storeProHomeCardHint": "Izaberi stil, boju i brojke koje prikazuje",
+  "storeProColoursHint": "Izaberi svaku boju ručno",
+  "homeColorForest": "Šumska zelena"
 }
