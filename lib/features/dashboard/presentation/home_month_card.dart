@@ -462,7 +462,7 @@ class HomeMonthCard extends ConsumerWidget {
         slots: slots,
         onCustomise: customise,
       );
-      return tinted ? p.wrap(context, card) : card;
+      return tinted ? p.wrap(context, card, clear: true) : card;
     }
     if (prefs.style == HomeCardStyle.tiles) {
       final Widget card = _TilesCard(
