@@ -3066,5 +3066,8 @@
   "storeProCurrencyHint": "For anyone living or working between two countries",
   "storeProNoLimit": "No limit",
   "storeProWhere": "You can subscribe to Pro on our website: {site}",
-  "@storeProWhere": {"placeholders": {"site": {"type": "String"}}}
+  "@storeProWhere": {"placeholders": {"site": {"type": "String"}}},
+  "storeProGroupLook": "Your look, your way",
+  "storeProHomeCardHint": "Choose its style, its colour and the figures it shows",
+  "storeProColoursHint": "Pick each colour by hand"
 }

@@ -27,6 +27,16 @@ double contrast(Color a, Color b) {
 }
 
 void main() {
+  test('only Beige and Blush are launched; the others stay for the preview',
+      () {
+    expect(launchedThemeStyles, <AppThemeStyle>[
+      AppThemeStyle.classic,
+      AppThemeStyle.beige,
+      AppThemeStyle.blush,
+    ]);
+    expect(launchedThemeStyles.where(isDarkProTheme), isEmpty);
+  });
+
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
   group('Pro theme palettes', () {

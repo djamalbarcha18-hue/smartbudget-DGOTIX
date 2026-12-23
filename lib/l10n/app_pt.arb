@@ -2625,5 +2625,8 @@
   "storeProHealthHint": "O que ajuda, o que prejudica e o que fazer a seguir",
   "storeProCurrencyHint": "Para quem vive ou trabalha entre dois países",
   "storeProNoLimit": "Sem limite",
-  "storeProWhere": "Pode subscrever o Pro no nosso site: {site}"
+  "storeProWhere": "Pode subscrever o Pro no nosso site: {site}",
+  "storeProGroupLook": "Um visual à sua medida",
+  "storeProHomeCardHint": "Escolha o estilo, a cor e os valores que mostra",
+  "storeProColoursHint": "Escolha cada cor à mão"
 }

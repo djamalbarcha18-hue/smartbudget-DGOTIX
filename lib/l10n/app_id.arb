@@ -2625,5 +2625,8 @@
   "storeProHealthHint": "Yang membantu, yang merugikan, dan langkah berikutnya",
   "storeProCurrencyHint": "Untuk yang tinggal atau bekerja di dua negara",
   "storeProNoLimit": "Tanpa batas",
-  "storeProWhere": "Kamu bisa berlangganan Pro di situs web kami: {site}"
+  "storeProWhere": "Kamu bisa berlangganan Pro di situs web kami: {site}",
+  "storeProGroupLook": "Tampilan sesuai seleramu",
+  "storeProHomeCardHint": "Pilih gaya, warna, dan angka yang ditampilkan",
+  "storeProColoursHint": "Pilih setiap warna sendiri"
 }

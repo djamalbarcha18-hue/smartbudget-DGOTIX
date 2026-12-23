@@ -2625,5 +2625,8 @@
   "storeProHealthHint": "Ne yardımcı oluyor, ne zarar veriyor, sırada ne var",
   "storeProCurrencyHint": "İki ülke arasında yaşayan veya çalışanlar için",
   "storeProNoLimit": "Sınırsız",
-  "storeProWhere": "Pro aboneliğini web sitemizden alabilirsin: {site}"
+  "storeProWhere": "Pro aboneliğini web sitemizden alabilirsin: {site}",
+  "storeProGroupLook": "Zevkine göre bir görünüm",
+  "storeProHomeCardHint": "Stilini, rengini ve gösterdiği rakamları seç",
+  "storeProColoursHint": "Her rengi kendin seç"
 }

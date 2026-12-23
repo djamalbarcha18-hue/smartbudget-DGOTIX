@@ -2824,5 +2824,8 @@
   "storeProHealthHint": "ما يساعدك وما يضرّك وما تفعله بعد ذلك",
   "storeProCurrencyHint": "لمن يعيش أو يعمل بين بلدين",
   "storeProNoLimit": "بلا حدّ",
-  "storeProWhere": "يمكنك الاشتراك في Pro من موقعنا: {site}"
+  "storeProWhere": "يمكنك الاشتراك في Pro من موقعنا: {site}",
+  "storeProGroupLook": "واجهة على ذوقك",
+  "storeProHomeCardHint": "اختر شكلها ولونها والأرقام التي تظهر عليها",
+  "storeProColoursHint": "اختر كل لون بنفسك"
 }

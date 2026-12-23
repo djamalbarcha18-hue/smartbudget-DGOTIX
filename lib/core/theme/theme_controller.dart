@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 
 /// Controls the active [ThemeMode] and persists it per viewer.
@@ -12,6 +13,18 @@ import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 /// every read/write is guarded so a storage failure can never break the app.
 /// The colours of the light theme: Classic (free) or a Pro theme.
 enum AppThemeStyle { classic, beige, aurora, blush, emerald }
+
+/// The themes people can choose now. Emerald Night and Royal Aurora come later
+/// (owner's plan: about six months and a year after the launch).
+const List<AppThemeStyle> launchedThemeStyles = <AppThemeStyle>[
+  AppThemeStyle.classic,
+  AppThemeStyle.beige,
+  AppThemeStyle.blush,
+];
+
+/// The themes this build offers.
+const List<AppThemeStyle> availableThemeStyles =
+    AppEnv.allProThemes ? AppThemeStyle.values : launchedThemeStyles;
 
 /// Whether a theme is one of the dark Pro themes (Emerald Night, Royal
 /// Aurora): choosing it switches the app to the dark mode.
@@ -64,7 +77,7 @@ class ThemeStyleController extends Notifier<AppThemeStyle> {
         _ => stored,
       };
       if (name != null) {
-        state = AppThemeStyle.values.firstWhere(
+        state = availableThemeStyles.firstWhere(
             (AppThemeStyle s) => s.name == name,
             orElse: () => AppThemeStyle.classic);
       } else if (prefs.getBool(_oldKey) ?? false) {

@@ -83,7 +83,7 @@ void main() {
     testWidgets(name, (WidgetTester tester) async {
       // Real, soft shadows (tests draw them as solid blocks).
       debugDisableShadows = false;
-      tester.view.physicalSize = const Size(1080, 3120);
+      tester.view.physicalSize = const Size(1080, 3780);
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
       SharedPreferences.setMockInitialValues(<String, Object>{});

@@ -2625,5 +2625,8 @@
   "storeProHealthHint": "도움이 되는 점, 해가 되는 점, 다음 할 일",
   "storeProCurrencyHint": "두 나라를 오가며 살거나 일하는 분께",
   "storeProNoLimit": "제한 없음",
-  "storeProWhere": "Pro는 웹사이트에서 구독할 수 있어요: {site}"
+  "storeProWhere": "Pro는 웹사이트에서 구독할 수 있어요: {site}",
+  "storeProGroupLook": "내 취향대로 꾸미는 화면",
+  "storeProHomeCardHint": "스타일, 색상, 표시할 숫자를 골라요",
+  "storeProColoursHint": "모든 색을 직접 골라요"
 }
