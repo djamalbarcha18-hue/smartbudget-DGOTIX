@@ -14,7 +14,7 @@ WHAT YOU CAN DO
 • Live exchange rates and gold prices, plus crypto markets (Pro).
 • DGOTIX AI: ask about your spending in plain language (Pro).
 
-Features marked Pro need an account on the Pro plan. The free plan limits how many of some items, such as wallets and goals, you can have.
+Features marked Pro need an account on the paid Pro plan. The free plan limits how many of some items, such as wallets and goals, you can have.
 
 YOUR DATA STAYS YOURS
 Everything is saved on your phone first. Your account syncs your phone and computer; turn sync off in Settings to keep your data on this device only. No ads, no selling data. Add an app lock with a PIN or your fingerprint, and export a full backup any time.
