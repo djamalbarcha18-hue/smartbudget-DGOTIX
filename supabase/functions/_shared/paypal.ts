@@ -164,6 +164,30 @@ export async function paypalNextBilling(
   return typeof next === "string" && next ? next : null;
 }
 
+/**
+ * Until when a cancelled subscription is still paid for, or null when nothing
+ * paid is left. PayPal ends a subscription the moment the buyer cancels it and
+ * its event carries no next billing date, so the end is the one already stored
+ * ([storedEnd]) or, when none was, the last payment plus one billing period.
+ */
+export function paypalPaidUntil(
+  storedEnd: string | null | undefined,
+  lastPaymentAt: string | null | undefined,
+  period: "monthly" | "yearly" | null | undefined,
+  now: Date = new Date(),
+): string | null {
+  let end = new Date(storedEnd ?? "");
+  if (isNaN(end.getTime())) {
+    end = new Date(lastPaymentAt ?? "");
+    if (isNaN(end.getTime()) || !period) return null;
+    const day = end.getUTCDate();
+    end.setUTCMonth(end.getUTCMonth() + (period === "yearly" ? 12 : 1));
+    // Jan 31 + 1 month is the last day of February, not early March.
+    if (end.getUTCDate() !== day) end.setUTCDate(0);
+  }
+  return end > now ? end.toISOString() : null;
+}
+
 /** A captured payment (sale): its subscription and amount, or throws. */
 export async function paypalSale(
   token: string,

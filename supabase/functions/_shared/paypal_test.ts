@@ -1,4 +1,4 @@
-import { plausiblePaypalSignature, tokenLifetimeS } from "./paypal.ts";
+import { paypalPaidUntil, plausiblePaypalSignature, tokenLifetimeS } from "./paypal.ts";
 
 function eq(a: unknown, b: unknown) {
   if (a !== b) throw new Error(`expected ${String(b)}, got ${String(a)}`);
@@ -47,4 +47,21 @@ Deno.test("tokenLifetimeS: reused until a minute before expiry, never when unkno
   eq(tokenLifetimeS(undefined), 0);
   eq(tokenLifetimeS("soon"), 0);
   eq(tokenLifetimeS(-5), 0);
+});
+
+Deno.test("paypalPaidUntil: what is left of the paid period after a cancellation", () => {
+  const now = new Date("2026-12-23T12:00:00Z");
+  const until = (end: string | null, last?: string, period: "monthly" | "yearly" | null = null) =>
+    paypalPaidUntil(end, last, period, now);
+  eq(until("2027-06-01T00:00:00+00:00"), "2027-06-01T00:00:00.000Z");
+  // The stored end wins over a guess from the last payment.
+  eq(until("2026-12-01T00:00:00Z", "2026-12-20T00:00:00Z", "yearly"), null);
+  eq(until(null, "2026-12-10T08:00:00Z", "monthly"), "2027-01-10T08:00:00.000Z");
+  eq(until(null, "2026-12-10T08:00:00Z", "yearly"), "2027-12-10T08:00:00.000Z");
+  eq(until(null, "2026-11-01T08:00:00Z", "monthly"), null);
+  eq(until(null, "2026-12-10T08:00:00Z", null), null);
+  eq(until(null, undefined, "monthly"), null);
+  eq(until("soon", "never", "monthly"), null);
+  // Month ends: Jan 31 + 1 month is Feb 28.
+  eq(paypalPaidUntil(null, "2027-01-31T08:00:00Z", "monthly", new Date("2027-02-01T00:00:00Z")), "2027-02-28T08:00:00.000Z");
 });
