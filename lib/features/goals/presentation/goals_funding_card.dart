@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:smartbudget/core/text/ltr.dart';
 import 'package:smartbudget/core/money/amount_input.dart';
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
@@ -28,7 +29,7 @@ class GoalsFundingCard extends ConsumerWidget {
     final TextTheme t = Theme.of(context).textTheme;
     final PortfolioPlan plan = ref.watch(portfolioPlanProvider);
     final Money suggested = ref.watch(suggestedCapacityProvider);
-    String money(Money m) => MoneyFormatter.format(m);
+    String money(Money m) => ltr(MoneyFormatter.format(m));
     final bool unset = plan.capacity.minorUnits == 0;
 
     final (IconData icon, Color tone, String text) = unset

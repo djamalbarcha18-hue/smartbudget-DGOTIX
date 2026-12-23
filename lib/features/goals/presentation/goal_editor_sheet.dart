@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:smartbudget/core/text/ltr.dart';
 import 'package:smartbudget/core/l10n/date_text.dart';
 import 'package:smartbudget/core/money/amount_input.dart';
 import 'package:smartbudget/core/money/currency.dart';
@@ -167,7 +168,7 @@ class _GoalEditorSheetState extends ConsumerState<GoalEditorSheet> {
         ? l.goalMonthlySaveHint
         : amount == null
             ? l.goalMonthlySaveNeedAmount
-            : l.goalMonthlySaveSummary(_day, MoneyFormatter.format(amount));
+            : l.goalMonthlySaveSummary(_day, ltr(MoneyFormatter.format(amount)));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
