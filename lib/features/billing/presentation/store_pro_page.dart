@@ -33,9 +33,9 @@ String? proBenefit(AppLocalizations l, Feature f) => switch (f) {
       Feature.advancedReports => l.storeProReportsHint,
       Feature.healthDetails => l.storeProHealthHint,
       Feature.multiCurrency => l.storeProCurrencyHint,
-      // The themes this build has, by name.
+      // The launched themes, by name.
       Feature.proThemes => <String>[
-          for (final AppThemeStyle s in availableThemeStyles)
+          for (final AppThemeStyle s in launchedThemeStyles)
             if (s != AppThemeStyle.classic) themeStyleName(l, s),
         ].join(' · '),
       Feature.luxuryHome => l.storeProHomeCardHint,
