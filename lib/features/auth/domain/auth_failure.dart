@@ -13,6 +13,12 @@ enum AuthFailureKind {
 
   /// The human check (Turnstile) wasn't passed.
   captchaFailed,
+
+  /// Too many tries (or e-mails) in a short time.
+  rateLimited,
+
+  /// The user closed the human check: nothing to report.
+  cancelled,
   unknown,
 }
 

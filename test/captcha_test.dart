@@ -10,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_glass.dart';
 import 'package:smartbudget/features/auth/application/auth_controller.dart';
+import 'package:smartbudget/features/auth/domain/auth_failure.dart';
 import 'package:smartbudget/features/auth/domain/auth_repository.dart';
 import 'package:smartbudget/features/auth/domain/auth_user.dart';
 import 'package:smartbudget/features/auth/presentation/captcha/captcha.dart';
@@ -22,6 +23,9 @@ import 'package:smartbudget/design_system/notifications/app_notification_host.da
 /// Records what reaches the auth backend.
 class RecordingAuth implements AuthRepository {
   final List<String> calls = <String>[];
+
+  /// What the next sign-in or sign-up throws.
+  AuthFailureKind? fails;
   final StreamController<AuthUser?> _users = StreamController<AuthUser?>.broadcast();
 
   @override
@@ -32,6 +36,7 @@ class RecordingAuth implements AuthRepository {
   Future<AuthUser> signIn(
       {required String email, required String password, String? captchaToken}) async {
     calls.add('signIn:$captchaToken');
+    if (fails != null) throw AuthFailure(fails!);
     return AuthUser(id: 'u', email: email);
   }
 
@@ -42,8 +47,13 @@ class RecordingAuth implements AuthRepository {
       String? displayName,
       String? captchaToken}) async {
     calls.add('signUp:$captchaToken');
+    if (fails != null) throw AuthFailure(fails!);
     return null;
   }
+
+  @override
+  Future<void> resendConfirmation({required String email, String? captchaToken}) async =>
+      calls.add('resend:$email:$captchaToken');
 
   @override
   Future<void> sendPasswordReset({required String email, String? captchaToken}) async =>
@@ -74,6 +84,16 @@ class FakeSolver extends CaptchaSolver {
   bool get enabled => on;
   @override
   Future<String?> solve(BuildContext context) async => token;
+}
+
+/// A check that throws [kind]: closed by the user, or never loaded.
+class ThrowingSolver extends CaptchaSolver {
+  const ThrowingSolver(this.kind);
+  final AuthFailureKind kind;
+  @override
+  bool get enabled => true;
+  @override
+  Future<String?> solve(BuildContext context) async => throw AuthFailure(kind);
 }
 
 Future<RecordingAuth> pump(WidgetTester tester, Widget page, CaptchaSolver solver) async {
@@ -163,5 +183,86 @@ void main() {
     await fill(tester, <String>['a@b.co']);
     await submit(tester, 'Send code');
     expect(auth.calls, <String>['reset:tok-3']);
+  });
+
+  testWidgets('closing the check says nothing; no connection says so', (WidgetTester tester) async {
+    RecordingAuth auth =
+        await pump(tester, const LoginPage(), const ThrowingSolver(AuthFailureKind.cancelled));
+    await fill(tester, <String>['a@b.co', 'Passw0rd!']);
+    await submit(tester, 'Sign in');
+    expect(auth.calls, isEmpty);
+    expect(find.text("Couldn't confirm you're a person. Please try again."), findsNothing);
+    expect(find.text('Something went wrong. Please try again'), findsNothing);
+
+    await tester.pumpWidget(const SizedBox());
+    auth = await pump(tester, const LoginPage(), const ThrowingSolver(AuthFailureKind.network));
+    await fill(tester, <String>['a@b.co', 'Passw0rd!']);
+    await submit(tester, 'Sign in');
+    expect(auth.calls, isEmpty);
+    expect(find.text('Network error. Please try again'), findsOneWidget);
+  });
+
+  test('the check page: a token, a failure, or never loaded', () {
+    CaptchaAnswer of(Map<Object?, Object?> m) => CaptchaAnswer.fromMessage(m);
+    expect(of(<Object?, Object?>{'type': 'token', 'token': 'x'}).token, 'x');
+    expect(of(<Object?, Object?>{'type': 'token', 'token': ''}).failure, AuthFailureKind.captchaFailed);
+    expect(of(<Object?, Object?>{'type': 'error'}).failure, AuthFailureKind.captchaFailed);
+    expect(of(<Object?, Object?>{'type': 'unreachable'}).failure, AuthFailureKind.network);
+  });
+
+  testWidgets('after sign-up: check your e-mail, send it again after a minute, sign in from there',
+      (WidgetTester tester) async {
+    final RecordingAuth auth = await pump(tester, const SignupPage(), const FakeSolver('t'));
+    await fill(tester, <String>['Sam', 'a@b.co', 'Passw0rd!x']);
+    await submit(tester, 'Create account');
+    expect(find.text('Check your email'), findsOneWidget);
+    final Finder again = find.byKey(const Key('auth-resend-confirmation'));
+    expect(tester.widget<TextButton>(again).onPressed, isNull);
+    for (int i = 0; i < 61; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+    await tester.tap(again);
+    await tester.pumpAndSettle();
+    expect(auth.calls.last, 'resend:a@b.co:t');
+    expect(tester.widget<TextButton>(again).onPressed, isNull);
+    await submit(tester, 'Sign in');
+    expect(auth.calls.last, 'signIn:t');
+    await tester.pump(const Duration(seconds: 15)); // the notifications leave
+  });
+
+  testWidgets('sign-in before confirming offers the e-mail again at once',
+      (WidgetTester tester) async {
+    final RecordingAuth auth = await pump(tester, const LoginPage(), const FakeSolver('t'));
+    auth.fails = AuthFailureKind.emailNotConfirmed;
+    await fill(tester, <String>['a@b.co', 'Passw0rd!']);
+    await submit(tester, 'Sign in');
+    expect(find.text('Check your email'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('auth-resend-confirmation')));
+    await tester.pumpAndSettle();
+    expect(auth.calls.last, 'resend:a@b.co:t');
+    auth.fails = null;
+    await submit(tester, 'Sign in');
+    expect(auth.calls.last, 'signIn:t');
+    await tester.pump(const Duration(seconds: 15));
+  });
+
+  testWidgets('a wrong password, or an address in use, helps a Google account in',
+      (WidgetTester tester) async {
+    final Finder hint = find.byKey(const Key('auth-google-hint'));
+    RecordingAuth auth = await pump(tester, const LoginPage(), const FakeSolver('t'));
+    expect(hint, findsNothing);
+    auth.fails = AuthFailureKind.invalidCredentials;
+    await fill(tester, <String>['a@b.co', 'Passw0rd!']);
+    await submit(tester, 'Sign in');
+    expect(hint, findsOneWidget);
+    await tester.pump(const Duration(seconds: 15));
+
+    await tester.pumpWidget(const SizedBox());
+    auth = await pump(tester, const SignupPage(), const FakeSolver('t'));
+    auth.fails = AuthFailureKind.emailAlreadyInUse;
+    await fill(tester, <String>['Sam', 'a@b.co', 'Passw0rd!x']);
+    await submit(tester, 'Create account');
+    expect(hint, findsOneWidget);
+    await tester.pump(const Duration(seconds: 15));
   });
 }

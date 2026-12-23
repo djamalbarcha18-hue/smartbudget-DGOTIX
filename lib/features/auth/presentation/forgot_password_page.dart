@@ -47,6 +47,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
   @override
   void initState() {
     super.initState();
+    _email.text = ref.read(authEmailDraftProvider);
     _restore();
   }
 
@@ -100,7 +101,9 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
       _startCooldown();
       AppNotify.success(l.authResetSent);
     } catch (error) {
-      if (mounted) AppNotify.error(authFailureMessage(error, l));
+      if (mounted && !isAuthCancelled(error)) {
+        AppNotify.error(authFailureMessage(error, l));
+      }
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -120,6 +123,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
             newPassword: _password.text,
           );
       await PendingReset.clear();
+      TextInput.finishAutofillContext();
       AppNotify.success(l.authPasswordUpdated);
     } catch (error) {
       AppNotify.error(authFailureMessage(error, l));
@@ -167,6 +171,8 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
             // screen would send the user straight back here.
             onPressed: () {
               PendingReset.clear();
+              ref.read(authEmailDraftProvider.notifier).state =
+                  _email.text.trim();
               context.go('/login');
             },
             icon: const Icon(Icons.arrow_back_rounded, size: 16),
@@ -197,6 +203,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
           DsButton(
             label: l.authSendReset,
             expand: true,
+            loading: _loading,
             onPressed: _loading ? null : _sendCode,
           ),
           const SizedBox(height: DsSpacing.sm),
@@ -262,6 +269,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
             DsButton(
               label: l.authResetPassword,
               expand: true,
+              loading: _loading,
               onPressed: _loading ? null : _resetPassword,
             ),
             const SizedBox(height: DsSpacing.sm),
