@@ -11,6 +11,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:smartbudget/features/billing/domain/plan.dart';
+import 'package:smartbudget/features/billing/application/entitlement_controller.dart';
 import 'package:smartbudget/core/l10n/app_lang.dart';
 import 'package:smartbudget/core/l10n/latin_digits.dart';
 import 'package:smartbudget/core/money/money.dart';
@@ -107,6 +109,7 @@ void main() {
           overrides: <Override>[
             currentAccountIdProvider.overrideWithValue('preview'),
             firstCloudCopyPendingProvider.overrideWithValue(false),
+            effectivePlanProvider.overrideWithValue(Plan.free),
             dashboardTabProvider.overrideWith((Ref ref) => tab),
             // One alert, to see how the Smart Focus line looks.
             // A high alert in light mode, a medium one in dark mode.
