@@ -122,6 +122,7 @@ class CategoryPickerSheet extends ConsumerStatefulWidget {
         useRootNavigator: true,
         context: context,
         isScrollControlled: true,
+        useSafeArea: true,
         showDragHandle: true,
         builder: (_) => CategoryPickerSheet(type: type, selected: selected),
       );

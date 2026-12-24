@@ -116,6 +116,7 @@ abstract final class RecoveryCodeSheet {
       useRootNavigator: true,
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       isDismissible: false,
       enableDrag: false,
       backgroundColor: Colors.transparent,

@@ -135,6 +135,7 @@ class UpgradeSheet extends ConsumerWidget {
         // The default caps a sheet at 9/16 of the screen, which cuts the
         // buttons off on a short phone once the invitation is shown.
         isScrollControlled: true,
+        useSafeArea: true,
         backgroundColor: Colors.transparent,
         builder: (_) => UpgradeSheet(
             decision: decision,

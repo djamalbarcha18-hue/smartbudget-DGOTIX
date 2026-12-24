@@ -33,6 +33,7 @@ class MetalEditorSheet extends ConsumerStatefulWidget {
         useRootNavigator: true,
         context: context,
         isScrollControlled: true,
+        useSafeArea: true,
         backgroundColor: Colors.transparent,
         builder: (BuildContext ctx) => MetalEditorSheet(existing: existing),
       );

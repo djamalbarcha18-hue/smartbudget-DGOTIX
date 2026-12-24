@@ -32,6 +32,7 @@ class CryptoEditorSheet extends ConsumerStatefulWidget {
         useRootNavigator: true,
         context: context,
         isScrollControlled: true,
+        useSafeArea: true,
         backgroundColor: Colors.transparent,
         builder: (BuildContext ctx) => CryptoEditorSheet(existing: existing),
       );

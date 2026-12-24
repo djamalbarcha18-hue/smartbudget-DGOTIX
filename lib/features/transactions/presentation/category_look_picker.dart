@@ -211,6 +211,7 @@ class CategoryLookSheet extends ConsumerStatefulWidget {
         useRootNavigator: true,
         context: context,
         isScrollControlled: true,
+        useSafeArea: true,
         showDragHandle: true,
         builder: (_) => CategoryLookSheet(type: type, look: look),
       );

@@ -37,6 +37,7 @@ class GoalEditorSheet extends ConsumerStatefulWidget {
       useRootNavigator: true,
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       backgroundColor: Colors.transparent,
       builder: (BuildContext ctx) => GoalEditorSheet(existing: existing),
     );

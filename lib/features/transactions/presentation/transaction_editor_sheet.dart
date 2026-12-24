@@ -116,6 +116,7 @@ class TransactionEditorSheet extends ConsumerStatefulWidget {
         useRootNavigator: true,
         context: context,
         isScrollControlled: true,
+        useSafeArea: true,
         backgroundColor: Colors.transparent,
         builder: (BuildContext ctx) => TransactionEditorSheet(
           type: type,

@@ -59,7 +59,16 @@ class AppShell extends StatelessWidget {
             ),
           ),
         ),
-        Expanded(child: page),
+        // A page's route silences, for screen readers, whatever was painted
+        // before it. Its own semantics container keeps that inside the page;
+        // without it the top bar and the side menu did not exist for them.
+        Expanded(
+          child: Semantics(
+            container: true,
+            explicitChildNodes: true,
+            child: page,
+          ),
+        ),
         _MarkSeen(route: route),
         // Phones keep the whole screen for the page; the legal and help
         // links are in Support, in the menu.

@@ -70,6 +70,7 @@ class CreditHistorySheet extends ConsumerWidget {
         useRootNavigator: true,
         context: context,
         isScrollControlled: true,
+        useSafeArea: true,
         builder: (BuildContext ctx) => CreditHistorySheet(debt: debt),
       );
 

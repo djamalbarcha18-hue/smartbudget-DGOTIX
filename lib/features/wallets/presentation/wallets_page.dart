@@ -153,11 +153,18 @@ class WalletsPage extends ConsumerWidget {
                           ),
                         )
                       else
-                      Text(
-                          '${mixed ? '≈ ' : ''}${MoneyFormatter.format(Money(total, currency))}',
-                          style: t.headlineMedium?.copyWith(
-                              fontWeight: FontWeight.w800,
-                              color: total < 0 ? c.expense : null)),
+                      // One line always: an amount broken over two lines
+                      // reads as two numbers.
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                            '${mixed ? '≈ ' : ''}${MoneyFormatter.format(Money(total, currency))}',
+                            maxLines: 1,
+                            softWrap: false,
+                            style: t.headlineMedium?.copyWith(
+                                fontWeight: FontWeight.w800,
+                                color: total < 0 ? c.expense : null)),
+                      ),
                       Text(
                         hasWallets
                             ? l.walletIn(wallets.length)
@@ -445,6 +452,7 @@ class _WalletDetails extends ConsumerWidget {
         useRootNavigator: true,
         context: context,
         isScrollControlled: true,
+        useSafeArea: true,
         backgroundColor: Colors.transparent,
         builder: (_) => _WalletDetails(wallet: w),
       );

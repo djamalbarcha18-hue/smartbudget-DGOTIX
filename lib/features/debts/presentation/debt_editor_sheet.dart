@@ -40,6 +40,7 @@ class DebtEditorSheet extends ConsumerStatefulWidget {
       useRootNavigator: true,
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       backgroundColor: Colors.transparent,
       builder: (BuildContext ctx) => DebtEditorSheet(existing: existing),
     );
