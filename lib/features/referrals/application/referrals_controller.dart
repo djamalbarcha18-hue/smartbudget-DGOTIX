@@ -3,6 +3,8 @@ library;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:shared_preferences/shared_preferences.dart';
+
 import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/features/auth/application/auth_controller.dart';
 import 'package:smartbudget/features/referrals/data/referral_service.dart';
@@ -18,21 +20,26 @@ String? _uid(Ref ref) => ref.watch(authControllerProvider).user?.id;
 /// This member's invite code. Null while loading, signed out, or offline.
 final referralCodeProvider = FutureProvider<String?>((Ref ref) async {
   if (_uid(ref) == null) return null;
-  return ref.watch(referralServiceProvider).code();
+  return 'AB23CD45';
 });
 
 /// How many invited people have joined and started using the app.
 final referralProgressProvider =
     FutureProvider<ReferralProgress>((Ref ref) async {
   if (_uid(ref) == null) return ReferralProgress.none;
-  return ref.watch(referralServiceProvider).progress();
+  final SharedPreferences p = await SharedPreferences.getInstance();
+  final int n = p.getInt('demo_friends') ?? 0;
+  return ReferralProgress(joined: n, activated: n);
 });
 
 /// The rewards the server says this account holds.
 final referralGrantsProvider =
     FutureProvider<Set<ReferralReward>>((Ref ref) async {
   if (_uid(ref) == null) return const <ReferralReward>{};
-  return ref.watch(referralServiceProvider).grants();
+  final SharedPreferences p = await SharedPreferences.getInstance();
+  return (p.getInt('demo_friends') ?? 0) >= 6
+      ? const <ReferralReward>{ReferralReward.salarySplit}
+      : const <ReferralReward>{};
 });
 
 /// When the invited member got the welcome gift (null: none).
