@@ -284,9 +284,19 @@ class LockedFeatureCard extends ConsumerWidget {
     final ReferralReward? opener = ReferralRewards.opensWith(feature);
     final bool invite =
         opener != null && !ref.watch(activeRewardsProvider).contains(opener);
+    final Widget plans = DsButton(
+      label: AppEnv.storeFreeMode ? l.storePlanTitle : l.upgradeSeePlans,
+      variant: DsButtonVariant.secondary,
+      onPressed: () => UpgradePopup.show(context),
+    );
+    // On a phone the button goes under the text: beside it, the text is left
+    // a few letters wide.
+    final bool narrow = MediaQuery.sizeOf(context).width < 480;
     return GlassCard(
       accent: c.brand,
       child: Row(
+        crossAxisAlignment:
+            narrow ? CrossAxisAlignment.start : CrossAxisAlignment.center,
         children: <Widget>[
           Container(
             width: 40,
@@ -324,17 +334,17 @@ class LockedFeatureCard extends ConsumerWidget {
                     ),
                   ),
                 ],
+                if (narrow) ...<Widget>[
+                  const SizedBox(height: DsSpacing.sm),
+                  plans,
+                ],
               ],
             ),
           ),
-          const SizedBox(width: DsSpacing.sm),
-          DsButton(
-            label: AppEnv.storeFreeMode
-                ? l.storePlanTitle
-                : l.upgradeSeePlans,
-            variant: DsButtonVariant.secondary,
-            onPressed: () => UpgradePopup.show(context),
-          ),
+          if (!narrow) ...<Widget>[
+            const SizedBox(width: DsSpacing.sm),
+            plans,
+          ],
         ],
       ),
     );

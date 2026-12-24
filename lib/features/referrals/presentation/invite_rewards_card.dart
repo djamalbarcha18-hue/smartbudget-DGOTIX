@@ -78,7 +78,7 @@ class InviteRewardsCard extends ConsumerWidget {
           if (journey.activated < 1 ||
               (journey.picked.isEmpty && journey.picksAvailable == 0)) ...<Widget>[
             const SizedBox(height: DsSpacing.md),
-            const _RewardChips(),
+            _RewardChips(firstOpen: journey.activated >= 1),
           ],
           if (giftEnds != null) ...<Widget>[
             const SizedBox(height: DsSpacing.sm),
@@ -742,7 +742,10 @@ class _Progress extends StatelessWidget {
 
 /// The three rewards, visible before any is earned: what the ladder opens.
 class _RewardChips extends StatelessWidget {
-  const _RewardChips();
+  const _RewardChips({required this.firstOpen});
+
+  /// The first friend already joined: the comparison is open, not ahead.
+  final bool firstOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -761,7 +764,7 @@ class _RewardChips extends StatelessWidget {
           runSpacing: DsSpacing.sm,
           children: <Widget>[
             for (final ReferralReward r in <ReferralReward>[
-              ReferralReward.monthsCompare,
+              if (!firstOpen) ReferralReward.monthsCompare,
               ...ReferralRewards.picks,
             ])
               Container(
