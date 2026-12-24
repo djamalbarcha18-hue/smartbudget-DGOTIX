@@ -226,12 +226,12 @@ abstract final class FeatureCatalog {
       feature: Feature.projects,
       minTier: Plan.pro,
     ),
-    // Wallets (the General one is the free one), budgets, debts and recurring
-    // rules: owner's decision 2026-12-24 (were 2, 5, 2 and 4).
+    // Two wallets (General and one more) stay free; budgets, debts and
+    // recurring rules: owner's decision 2026-12-24 (were 5, 2 and 4).
     Feature.wallets: FeatureRule(
       feature: Feature.wallets,
       minTier: Plan.free,
-      quotas: _freeItems1,
+      quotas: _freeItems2,
     ),
     Feature.categoryIcons: FeatureRule(
       feature: Feature.categoryIcons,
@@ -336,6 +336,10 @@ abstract final class FeatureCatalog {
   // Counted features: FREE gets a few, the paid plans as many as they like.
   static const Map<Plan, Quota> _freeItems1 = <Plan, Quota>{
     Plan.free: Quota(1, QuotaWindow.items),
+    Plan.pro: _unlimitedItems,
+  };
+  static const Map<Plan, Quota> _freeItems2 = <Plan, Quota>{
+    Plan.free: Quota(2, QuotaWindow.items),
     Plan.pro: _unlimitedItems,
   };
   static const Map<Plan, Quota> _freeItems3 = <Plan, Quota>{

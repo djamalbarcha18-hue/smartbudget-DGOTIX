@@ -54,7 +54,7 @@ is what caps the damage.
 | Category budgets | 3 | 10 — nothing |
 | Goals | 1 | 4 — nothing |
 | Debts | 1 | 5 — nothing |
-| Wallets | 1 | 4 — nothing |
+| Wallets | 2 | 4 — nothing |
 | Recurring rules | 3 | 10 — nothing |
 | Darets · seasons | 1 each | 3 each — nothing |
 | Subscriptions (renewal reminders) | 1 | 2 — nothing |

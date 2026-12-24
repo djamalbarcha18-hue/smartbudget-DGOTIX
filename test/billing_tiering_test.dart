@@ -108,7 +108,7 @@ void main() {
   group('Counted features (FREE limits)', () {
     test('FREE has a few, then is asked to upgrade to Pro', () {
       const Map<Feature, int> freeLimits = <Feature, int>{
-        Feature.wallets: 1,
+        Feature.wallets: 2,
         Feature.categoryBudgets: 3,
         Feature.goals: 1,
         Feature.debts: 1,

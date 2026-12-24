@@ -180,7 +180,7 @@ The catalog is the source of truth; this is the intended shape:
 | Performance tab | one month at a time (any month, from the top bar), no comparison, no notes | + week, 30 days, 3/6/12 months, custom dates, comparison with the period before, the 12 months side by side, notes, month-end forecast |
 | Zakat calculator, app lock, challenges and badges | ✅ | ✅ |
 | On-device receipt OCR | ✅ unlimited | ✅ |
-| Wallets | 1 (General), base currency only | unlimited, any currency |
+| Wallets | 2 (incl. General), base currency only | unlimited, any currency |
 | Category budgets (per month) | 3 | unlimited |
 | Goals / debts / darets | 1 / 1 / 1 | unlimited |
 | Members in one daret (building it; joining a shared one is free at any size) | 12 | unlimited |
