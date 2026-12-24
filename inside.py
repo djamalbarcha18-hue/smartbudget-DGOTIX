@@ -4,10 +4,9 @@ sh(f'monkey -p {P} 1'); time.sleep(12); shot('first')
 press('Create one'); time.sleep(1); tap(edits()[0]); time.sleep(1.5)
 for v in ('Test','qa@example.com','Qa-test-9x!'):
     sh("input text '"+v+"'"); time.sleep(.8); sh('input keyevent 66'); time.sleep(1.2)
-time.sleep(7); shot('after_signup')
-for _ in range(8):
-    if not find('Skip','Start now'): break
-    press('Skip','Start now',t=3,wait=1)
+time.sleep(3)
+sh('for i in $(seq 1 45); do input tap 920 430; sleep 0.5; done',90)
+press('Start now',t=3)
 time.sleep(2); shot('home'); print('TOP',[x for x in nodes() if x[2][3]<340])
 def add(btn,amount):
     if not press(btn,t=10,wait=3): return
