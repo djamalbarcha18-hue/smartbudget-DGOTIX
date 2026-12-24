@@ -53,6 +53,7 @@ class SubscriptionEditorSheet extends ConsumerStatefulWidget {
       useRootNavigator: true,
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       backgroundColor: Colors.transparent,
       builder: (BuildContext ctx) =>
           SubscriptionEditorSheet(existing: existing, startCancel: startCancel),

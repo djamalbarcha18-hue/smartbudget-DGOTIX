@@ -74,9 +74,15 @@ class _DsTextFieldState extends State<DsTextField> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Text(widget.label, style: t.labelMedium?.copyWith(color: c.textMuted)),
+        // Screen readers get the label on the field itself.
+        ExcludeSemantics(
+          child: Text(widget.label,
+              style: t.labelMedium?.copyWith(color: c.textMuted)),
+        ),
         const SizedBox(height: 6),
-        TextFormField(
+        Semantics(
+          label: widget.label,
+          child: TextFormField(
           controller: widget.controller,
           autofocus: widget.autofocus,
           obscureText: _obscured,
@@ -128,6 +134,7 @@ class _DsTextFieldState extends State<DsTextField> {
             contentPadding:
                 const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
           ),
+        ),
         ),
       ],
     );

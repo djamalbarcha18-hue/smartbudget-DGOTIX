@@ -42,6 +42,7 @@ class ShareAppSheet extends ConsumerStatefulWidget {
       useRootNavigator: true,
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       backgroundColor: Colors.transparent,
       builder: (_) => ShareAppSheet(initialTab: tab),
     );

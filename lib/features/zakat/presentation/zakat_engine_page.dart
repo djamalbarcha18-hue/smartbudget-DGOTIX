@@ -167,6 +167,7 @@ class _ZakatEnginePageState extends ConsumerState<ZakatEnginePage> {
       useRootNavigator: true,
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       builder: (BuildContext _) => _MethodSheet(onSave: (ZakatSettings next) {
         _edited = true;
         return _save(next);
@@ -1070,6 +1071,7 @@ class _HistoryCard extends ConsumerWidget {
       useRootNavigator: true,
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       builder: (BuildContext ctx) => SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(DsSpacing.pageGutter),

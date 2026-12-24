@@ -109,13 +109,13 @@ void main() {
     test('FREE has a few, then is asked to upgrade to Pro', () {
       const Map<Feature, int> freeLimits = <Feature, int>{
         Feature.wallets: 2,
-        Feature.categoryBudgets: 5,
+        Feature.categoryBudgets: 3,
         Feature.goals: 1,
-        Feature.debts: 2,
+        Feature.debts: 1,
         Feature.darets: 1,
         Feature.daretMembers: 12,
         Feature.seasons: 1,
-        Feature.recurringRules: 4,
+        Feature.recurringRules: 3,
         Feature.subscriptions: 1,
       };
       freeLimits.forEach((Feature f, int limit) {

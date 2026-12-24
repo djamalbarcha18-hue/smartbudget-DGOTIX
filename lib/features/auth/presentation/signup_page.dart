@@ -117,6 +117,7 @@ class _SignupPageState extends ConsumerState<SignupPage> {
 
     if (_sent) {
       return AuthScaffold(
+        onBack: _toLogin,
         title: l.authConfirmTitle,
         subtitle: l.authConfirmEmailSent(_email.text.trim()),
         children: <Widget>[
@@ -134,6 +135,7 @@ class _SignupPageState extends ConsumerState<SignupPage> {
     }
 
     return AuthScaffold(
+      onBack: _toLogin,
       title: l.authSignUpTitle,
       subtitle: l.authSignUpSubtitle,
       children: <Widget>[

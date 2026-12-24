@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 
 import 'package:smartbudget/design_system/brand/dgotix_brand_lockup.dart';
@@ -16,6 +17,7 @@ class AuthScaffold extends StatelessWidget {
     required this.subtitle,
     required this.children,
     this.mascot,
+    this.onBack,
   });
 
   final String title;
@@ -25,13 +27,23 @@ class AuthScaffold extends StatelessWidget {
   /// Shown beside the title (the DGOTIX owl on the sign-in screen).
   final Widget? mascot;
 
+  /// What the phone's back button does here: the sign-up and reset screens go
+  /// back to signing in. Null (the sign-in screen): it leaves the app.
+  final VoidCallback? onBack;
+
   @override
   Widget build(BuildContext context) {
     final DsColors c = context.dsColors;
     final TextTheme t = Theme.of(context).textTheme;
     final AppLocalizations l = AppLocalizations.of(context);
 
-    return Scaffold(
+    // The browser has its own back button and history.
+    return PopScope(
+      canPop: kIsWeb || onBack == null,
+      onPopInvokedWithResult: (bool didPop, Object? _) {
+        if (!didPop) onBack?.call();
+      },
+      child: Scaffold(
       backgroundColor: c.bgPage,
       body: SafeArea(
         // The language/theme toggles sit in their own fixed row above the
@@ -106,6 +118,7 @@ class AuthScaffold extends StatelessWidget {
           ],
         ),
       ),
+    ),
     );
   }
 }

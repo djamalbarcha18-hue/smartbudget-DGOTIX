@@ -29,25 +29,16 @@ void main() {
       }
     });
 
-    test('budgets stop being rationed', () {
-      // The free allowance is five; the sixth is refused.
-      expect(_gate(Feature.categoryBudgets, used: 5).allowed, isFalse);
-      expect(_gate(Feature.categoryBudgets, used: 5, rewards: _all).allowed,
-          isTrue);
-      expect(_gate(Feature.categoryBudgets, used: 999, rewards: _all).allowed,
-          isTrue,
-          reason: 'unlimited, since this feeds "safe to spend today"');
-    });
-
-    test('the other counted features get more room, not unlimited', () {
+    test('the counted features get more room, not unlimited', () {
       const Map<Feature, int> expected = <Feature, int>{
+        Feature.categoryBudgets: 10,
         Feature.goals: 4,
         Feature.debts: 5,
         Feature.wallets: 4,
-        Feature.recurringRules: 8,
+        Feature.recurringRules: 10,
         Feature.darets: 3,
         Feature.seasons: 3,
-        Feature.subscriptions: 2,
+        Feature.subscriptions: 4,
       };
       expected.forEach((Feature f, int limit) {
         expect(_gate(f, used: limit - 1, rewards: _all).allowed, isTrue,

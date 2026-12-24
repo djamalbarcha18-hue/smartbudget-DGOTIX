@@ -648,6 +648,7 @@ class _CryptoSection extends ConsumerWidget {
                   context: context,
                   backgroundColor: Colors.transparent,
                   isScrollControlled: true,
+                  useSafeArea: true,
                   builder: (BuildContext _) => const CryptoWatchlistSheet(),
                 ),
                 icon: Icon(Icons.tune_rounded, size: 20, color: c.textMuted),

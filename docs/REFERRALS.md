@@ -51,13 +51,13 @@ is what caps the damage.
 |---|---|---|
 | Smart salary split | PRO | nothing (local maths) |
 | Financial-health breakdown and advice | PRO | nothing (local maths) |
-| Category budgets | 5 | unlimited — nothing |
+| Category budgets | 3 | 10 — nothing |
 | Goals | 1 | 4 — nothing |
-| Debts | 2 | 5 — nothing |
+| Debts | 1 | 5 — nothing |
 | Wallets | 2 | 4 — nothing |
-| Recurring rules | 4 | 8 — nothing |
+| Recurring rules | 3 | 10 — nothing |
 | Darets · seasons | 1 each | 3 each — nothing |
-| Subscriptions (renewal reminders) | 1 | 2 — nothing |
+| Subscriptions (renewal reminders) | 1 | 4 — nothing |
 
 When someone reaches a counted free limit (recurring items, goals, debts,
 wallets, budgets, darets, seasons) the upgrade sheet also offers "Invite 3

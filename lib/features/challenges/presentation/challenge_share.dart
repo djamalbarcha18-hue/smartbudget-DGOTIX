@@ -246,6 +246,7 @@ class ChallengeShareSheet extends ConsumerStatefulWidget {
       useRootNavigator: true,
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       backgroundColor: Colors.transparent,
       builder: (_) =>
           ChallengeShareSheet(challenge: challenge, progress: progress),

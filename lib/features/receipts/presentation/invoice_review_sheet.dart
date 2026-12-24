@@ -74,6 +74,7 @@ class InvoiceReviewSheet extends StatefulWidget {
         useRootNavigator: true,
         context: context,
         isScrollControlled: true,
+        useSafeArea: true,
         backgroundColor: Colors.transparent,
         builder: (BuildContext ctx) => InvoiceReviewSheet(
           reading: reading,
