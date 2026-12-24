@@ -175,12 +175,12 @@ abstract final class AppEnv {
   static const bool errorReports =
       bool.fromEnvironment('ERROR_REPORTS', defaultValue: false);
 
-  /// The theme colours picker with the Pro themes (Beige, Blush, Royal Aurora,
-  /// Emerald Night), not
-  /// launched yet: shown in debug builds and with
-  /// `--dart-define=PRO_THEMES=true`.
-  static const bool proThemes =
-      kDebugMode || bool.fromEnvironment('PRO_THEMES', defaultValue: false);
+  /// The theme colours picker with the Pro themes (launchedThemeStyles):
+  /// `--dart-define=PRO_THEMES_LAUNCH=true`, set in the website's and the
+  /// Google Play builds (the owner's preview uses the older PRO_THEMES).
+  static const bool proThemes = kDebugMode ||
+      bool.fromEnvironment('PRO_THEMES', defaultValue: false) ||
+      bool.fromEnvironment('PRO_THEMES_LAUNCH', defaultValue: false);
 
   /// The Google Play / App Store build (`--dart-define=STORE_BUILD=true`):
   /// no outside payment, no developer tools.

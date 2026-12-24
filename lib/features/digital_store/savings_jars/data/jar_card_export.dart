@@ -61,7 +61,7 @@ abstract final class JarCardExport {
         logoSvg: await svg(BrandAssets.dgotixColored),
         logoMonoSvg: await svg(BrandAssets.dgotixMono),
         owlPng: owl,
-        qrSvg: ShareQr.svg(AppConfig.appShareUrl),
+        qrSvg: ShareQr.svg(AppConfig.appShareUrl, branded: false),
       ),
     );
   }

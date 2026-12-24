@@ -16,19 +16,9 @@ enum HomeCardStyle {
   tiles,
 }
 
-/// The premium card's colour. [theme] follows the app theme; the others are
-/// deep solid colours, the same in light and dark mode.
-enum HomeCardColor {
-  theme(null),
-  midnight(Color(0xFF14161B)),
-  emerald(Color(0xFF0B3B2E)),
-  amethyst(Color(0xFF2B1D4E)),
-  gold(Color(0xFF3A2C12)),
-  burgundy(Color(0xFF4A1426));
-
-  const HomeCardColor(this.base);
-  final Color? base;
-}
+/// The home card's colour (HomeCardPalette draws it). [theme] follows the app
+/// theme; the others are deep colours, the same in light and dark mode.
+enum HomeCardColor { theme, midnight, forest, emerald, amethyst, gold, burgundy }
 
 /// The quiet rows under the home card.
 /// The rows under the home card. (The financial health score moved to the
@@ -189,8 +179,13 @@ final homeCardPrefsProvider =
 class HomeCardPrefsController extends Notifier<HomeCardPrefs> {
   late String _key;
 
+  /// Goes up with every choice and every account: a read from storage that
+  /// started before one never writes over it.
+  int _turn = 0;
+
   @override
   HomeCardPrefs build() {
+    _turn++;
     final String userId = ref.watch(authControllerProvider).user?.id ?? 'guest';
     _key = 'sb_home_card_$userId';
     _load();
@@ -198,8 +193,10 @@ class HomeCardPrefsController extends Notifier<HomeCardPrefs> {
   }
 
   Future<void> _load() async {
+    final int turn = _turn;
     try {
       final SharedPreferences p = await SharedPreferences.getInstance();
+      if (turn != _turn) return;
       state = HomeCardPrefs.decode(p.getString(_key));
     } catch (_) {
       // Unavailable storage: the defaults.
@@ -207,6 +204,7 @@ class HomeCardPrefsController extends Notifier<HomeCardPrefs> {
   }
 
   Future<void> set(HomeCardPrefs next) async {
+    _turn++;
     state = next;
     try {
       final SharedPreferences p = await SharedPreferences.getInstance();

@@ -174,6 +174,9 @@ instead of) Whop:
 screen only offers the payment methods that actually work. Grant/revoke is
 identical to Whop: an active subscription sets the paid plan, a
 cancelled/expired/suspended one returns to `free`, every event deduped by id.
+A subscription the buyer cancels keeps Pro until the end of the period already
+paid for (PayPal ends it at once, so the webhook keeps it running to its stored
+period end and the hourly expiry closes it). A refund takes Pro away at once.
 
 ## Payment test mode (during the beta)
 

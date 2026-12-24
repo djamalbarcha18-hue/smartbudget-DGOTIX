@@ -65,6 +65,10 @@ abstract interface class AuthRepository {
     required String newPassword,
   });
 
+  /// Sends the sign-up confirmation e-mail to [email] again. Throws
+  /// [AuthFailure] on error.
+  Future<void> resendConfirmation({required String email, String? captchaToken});
+
   /// Release resources (close streams). Called on provider dispose.
   void dispose();
 }

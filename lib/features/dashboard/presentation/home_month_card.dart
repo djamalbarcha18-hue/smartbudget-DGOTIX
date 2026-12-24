@@ -24,6 +24,7 @@ import 'package:smartbudget/features/dashboard/application/dashboard_controller.
 import 'package:smartbudget/features/analytics/domain/alerts.dart';
 import 'package:smartbudget/features/dashboard/application/focus_hidden.dart';
 import 'package:smartbudget/features/dashboard/application/home_card_prefs.dart';
+import 'package:smartbudget/features/dashboard/presentation/home_card_palette.dart';
 import 'package:smartbudget/features/dashboard/presentation/home_card_sheet.dart';
 import 'package:smartbudget/features/notifications/application/notifications_controller.dart';
 import 'package:smartbudget/features/notifications/domain/notification_feed.dart';
@@ -100,19 +101,19 @@ class HomeMonthCard extends ConsumerWidget {
 
     final HomeCardPrefs prefs = preview ?? ref.watch(homeCardPrefsProvider);
 
-    // The premium card's colours: the theme's brand colour made deep, or a
-    // deep solid colour the user picked; lines and labels are lighter
-    // shades of the same colour.
-    final Color? fixed = prefs.color.base;
-    final Color bg = fixed ?? Color.lerp(c.brand, Colors.black, 0.62)!;
-    final Color line = fixed == null
-        ? Color.lerp(c.brand, Colors.black, 0.35)!
-        : Color.lerp(fixed, Colors.white, 0.16)!;
-    final Color soft = Color.lerp(fixed ?? c.brand, Colors.white, 0.62)!;
-    final Color softer = Color.lerp(fixed ?? c.brand, Colors.white, 0.42)!;
-    const Color green = Color(0xFF5DCAA5);
-    const Color amber = Color(0xFFF2B35B);
-    const Color red = Color(0xFFF09595);
+    // The card's colours: the app's own colour made deep, or the one the
+    // user picked; lines and labels are lighter shades of the same colour.
+    final HomeCardPalette p = HomeCardPalette.of(prefs.color, c.brand);
+    final Color line = p.line;
+    final Color soft = p.soft;
+    final Color softer = p.softer;
+    final Color green = p.good;
+    const Color amber = HomeCardPalette.amber;
+    const Color red = HomeCardPalette.red;
+    // The ring and figures cards are the app's plain cards until a colour is
+    // picked for them.
+    final bool tinted = prefs.color != HomeCardColor.theme;
+    final DsColors on = tinted ? p.colors : c;
 
     final DateTime now = AppClock.now();
     final int year = ref.watch(selectedYearProvider);
@@ -247,7 +248,7 @@ class HomeMonthCard extends ConsumerWidget {
     String pct(double v) => ltr('${(v * 100).round()}%');
     String gapMoney(int minor) => masked
         ? MoneyPrivacy.mask
-        : MoneyFormatter.format(Money(minor.abs(), currency));
+        : ltr(MoneyFormatter.format(Money(minor.abs(), currency)));
     final String? paceMessage = pace == null
         ? null
         : switch (pace.pace) {
@@ -426,10 +427,10 @@ class HomeMonthCard extends ConsumerWidget {
             ? l.safeOverIncome(money(Money(safe.over, currency)))
             : null);
     final Color statusTone = switch (pace?.pace) {
-      MonthPace.over => c.expense,
-      MonthPace.fast || MonthPace.slightlyFast => c.warning,
-      null => c.expense,
-      _ => c.income,
+      MonthPace.over => on.expense,
+      MonthPace.fast || MonthPace.slightlyFast => on.warning,
+      null => on.expense,
+      _ => on.income,
     };
     final String details = <String>[
       if (safeLine != null) safeLine,
@@ -437,7 +438,7 @@ class HomeMonthCard extends ConsumerWidget {
     ].join('\n');
 
     if (prefs.style == HomeCardStyle.ring) {
-      return _RingCard(
+      final Widget card = _RingCard(
         headLabel: headLabel,
         head: whole,
         headNegative: head.minorUnits < 0,
@@ -447,7 +448,7 @@ class HomeMonthCard extends ConsumerWidget {
                 ? summary.expense.minorUnits / summary.income.minorUnits
                 : null),
         dayShare: monthly ? dayShare : null,
-        tone: pace == null ? c.income : statusTone,
+        tone: pace == null ? on.income : statusTone,
         spentLabel: pace != null
             ? l.dashPaceSpent(pct(pace.spentShare))
             : (summary.income.minorUnits > 0
@@ -461,9 +462,10 @@ class HomeMonthCard extends ConsumerWidget {
         slots: slots,
         onCustomise: customise,
       );
+      return tinted ? p.wrap(context, card, clear: true) : card;
     }
     if (prefs.style == HomeCardStyle.tiles) {
-      return _TilesCard(
+      final Widget card = _TilesCard(
         headLabel: headIsNet ? null : headLabel,
         head: headIsNet ? null : whole,
         details: details,
@@ -472,10 +474,16 @@ class HomeMonthCard extends ConsumerWidget {
         slots: slots,
         onCustomise: customise,
       );
+      return tinted ? p.wrap(context, Padding(
+              padding: const EdgeInsets.all(DsSpacing.lg), child: card)) : card;
     }
 
-    return Material(
-      color: bg,
+    return DecoratedBox(
+      decoration: p.decoration(),
+      child: DecoratedBox(
+        decoration: p.light(),
+        child: Material(
+      type: MaterialType.transparency,
       borderRadius: BorderRadius.circular(22),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -513,12 +521,18 @@ class HomeMonthCard extends ConsumerWidget {
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   alignment: AlignmentDirectional.centerStart,
-                  child: masked
-                      ? Text(whole, style: bigStyle)
-                      : DsCountingText(
-                          count: DsCount.money(head),
-                          text: whole,
-                          style: bigStyle),
+                  // Left to right like every other figure on the card: in an
+                  // Arabic line the symbol would lose its space and change
+                  // sides.
+                  child: Directionality(
+                    textDirection: TextDirection.ltr,
+                    child: masked
+                        ? Text(whole, style: bigStyle)
+                        : DsCountingText(
+                            count: DsCount.money(head),
+                            text: whole,
+                            style: bigStyle),
+                  ),
                 ),
               ),
               CentimesHint(head,
@@ -586,6 +600,8 @@ class HomeMonthCard extends ConsumerWidget {
             ],
           ),
         ),
+      ),
+    ),
       ),
     );
   }
@@ -1144,6 +1160,18 @@ class _TilesCard extends StatelessWidget {
     final TextTheme t = Theme.of(context).textTheme;
     final AppLocalizations l = AppLocalizations.of(context);
 
+    // The big figure and its line sit on the page, not on a card: on a dark
+    // page with white cards (Emerald Night) they take the light tones.
+    final bool darkPage = c.bgPage.computeLuminance() < 0.18;
+    final bool lightCards = c.surface.computeLuminance() > 0.5;
+    final Color tone = darkPage && lightCards
+        ? (messageColor == c.income
+            ? const Color(0xFF5DCAA5)
+            : messageColor == c.warning
+                ? HomeCardPalette.amber
+                : HomeCardPalette.red)
+        : messageColor;
+
     // Each figure is its own card, as the first home page had it: a big
     // figure, an icon chip and a border in the figure's colour (green for
     // income, red for expenses, blue for the rest). One eye, at the top.
@@ -1194,13 +1222,11 @@ class _TilesCard extends StatelessWidget {
                 Expanded(
                   child: Align(
                     alignment: AlignmentDirectional.centerStart,
-                    child: BrandMark(
-                        onDark:
-                            Theme.of(context).brightness == Brightness.dark),
+                    child: BrandMark(onDark: darkPage),
                   ),
                 ),
-                PrivacyEyeButton.of(context),
-                _CustomiseButton(color: c.textMuted, onTap: onCustomise),
+                PrivacyEyeButton.of(context, color: c.onPageMuted),
+                _CustomiseButton(color: c.onPageMuted, onTap: onCustomise),
               ],
             ),
             if (head != null) ...<Widget>[
@@ -1212,7 +1238,7 @@ class _TilesCard extends StatelessWidget {
                   textBaseline: TextBaseline.alphabetic,
                   children: <Widget>[
                     Text(headLabel!,
-                        style: t.bodyMedium?.copyWith(color: c.textMuted)),
+                        style: t.bodyMedium?.copyWith(color: c.onPageMuted)),
                     const SizedBox(width: DsSpacing.sm),
                     Flexible(
                       child: _FigureDetails(
@@ -1224,7 +1250,7 @@ class _TilesCard extends StatelessWidget {
                             style: DsTypography.mono(
                                     t.headlineSmall ?? const TextStyle())
                                 .copyWith(
-                                    color: c.textPrimary,
+                                    color: c.onPage,
                                     fontWeight: FontWeight.w800)),
                       ),
                       ),
@@ -1238,7 +1264,7 @@ class _TilesCard extends StatelessWidget {
               Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: _StatusPill(
-                    text: message!, color: messageColor, style: t.bodySmall),
+                    text: message!, color: tone, style: t.bodySmall),
               ),
             ],
             const SizedBox(height: DsSpacing.md),

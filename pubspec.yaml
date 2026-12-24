@@ -48,6 +48,12 @@ dependencies:
   # otherwise, so the free web demo keeps working with zero credentials.
   supabase_flutter: ^2.5.6
 
+  # «Continue with Google» in the Android app (Credential Manager). Only the
+  # Android half of google_sign_in: its web half would load Google's script on
+  # every page, and the website has its own button (web/google_signin.html).
+  google_sign_in_android: ^7.2.12
+  google_sign_in_platform_interface: ^3.1.0
+
   # Camera / gallery capture for the Receipt Scanner (works on web + mobile).
   # The captured bytes are sent to the receipt-scan Edge Function (Gemini).
   image_picker: ^1.1.2

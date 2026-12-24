@@ -130,12 +130,17 @@ in.
 - When the beta ends, build **both** workflows with
   `--dart-define=BETA_ALL_ACCESS=false` (deploy-web.yml and android.yml
   both have it now). The store build then (`AppEnv.storeFreeMode`):
-  applies the free plan's limits, takes the plan from the server, shows a
-  plain note ("Some features are part of the Pro plan…") instead of plans,
+  applies the free plan's limits, takes the plan from the server, shows
+  what Pro adds (`StoreProContent`) instead of plans,
   prices, coupons, trial, manage-subscription or an upgrade card, and the
   locked/limit sheets say what Pro lifts without a button to plans.
-- Do **not** put prices, a payment link, "subscribe on our website" or
-  "write to us to upgrade" anywhere in the store app or in the Play listing.
+- The Pro page and the locked-feature sheet (`store_pro_page.dart`) say what
+  Pro adds and, in plain words, that it can be subscribed to on dgotix.com.
+  Google lets an app that sells nothing say where to buy **without a direct
+  link** (Play Console Help, "Understanding Google Play's Payments policy",
+  answer 10281818; read December 2026, check it again before changing this).
+- Do **not** make those words tappable, add a QR code or a copy button to
+  them, or put prices or a payment link anywhere in the store app.
   The website, e-mail, social media and ads may say all of it.
 - A support link (social account, e-mail) is fine on the Support page, worded
   as help, never next to a locked feature.

@@ -21,6 +21,7 @@ import { markEventOnce, priceToPlan, unmarkEvent } from "../_shared/billing.ts";
 import {
   paypalAccessToken,
   paypalNextBilling,
+  paypalPaidUntil,
   paypalSale,
   plausiblePaypalSignature,
   verifyPaypalWebhook,
@@ -152,6 +153,26 @@ async function apply(
     // The plan comes only from our own price map: a plan we don't sell grants
     // nothing (and doesn't take a paid plan away either).
     if (ENTITLING.has(status) && !mapped) return ok({ ignored: "unknown_plan" });
+    // Cancelled by the buyer: no more payments, but the period already paid
+    // for stays theirs (the terms promise it). The hourly expiry ends it.
+    const paidUntil = status === "canceled"
+      ? await cancelledPaidUntil(db, subscriptionId, resource)
+      : null;
+    if (paidUntil) {
+      return result(
+        await applySubscriptionEvent(db, {
+          provider: "paypal",
+          subscriptionId,
+          userId: userIdOrNull(resource?.custom_id),
+          plan: null,
+          period: null,
+          status: "active",
+          periodEnd: paidUntil,
+          cancelAtPeriodEnd: true,
+          eventAt,
+        }),
+      );
+    }
     return result(
       await applySubscriptionEvent(db, {
         provider: "paypal",
@@ -217,6 +238,29 @@ async function apply(
   }
 
   return ok({ ignored: type });
+}
+
+/** Until when a subscription being cancelled keeps its access: only one in
+ * good standing (not refunded, suspended or with a failed payment) that still
+ * has paid time left; null ends it now. */
+async function cancelledPaidUntil(
+  db: Json,
+  subscriptionId: string,
+  resource: Json,
+): Promise<string | null> {
+  const { data, error } = await db.from("billing_subscriptions")
+    .select("status, period, current_period_end")
+    .eq("provider", "paypal")
+    .eq("provider_subscription_id", subscriptionId)
+    .maybeSingle();
+  // Unknown is not "ended": PayPal delivers the event again.
+  if (error) throw new HttpError(500, "subscription_read_failed");
+  if (!data || data.status !== "active") return null;
+  return paypalPaidUntil(
+    data.current_period_end,
+    resource?.billing_info?.last_payment?.time,
+    data.period,
+  );
 }
 
 function result(outcome: ApplyOutcome): Response {

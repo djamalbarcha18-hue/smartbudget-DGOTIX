@@ -245,7 +245,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'DGOTIX AI',
-          'Only your question and a summary of your figures go to an AI provider (Google, OpenAI or Anthropic). Nothing is kept or used for training.',
+          'Only your question and a summary of your figures go to an AI provider (Google, OpenAI or Anthropic).',
         ),
         LegalSection(
           'Voice entry',
@@ -281,7 +281,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'DGOTIX AI',
-          'يُرسَل سؤالك وملخّص لأرقامك فقط إلى مزوّد ذكاء اصطناعي (Google أو OpenAI أو Anthropic)، ولا يُحفظ شيء ولا يُستخدم للتدريب.',
+          'يُرسَل سؤالك وملخّص لأرقامك فقط إلى مزوّد ذكاء اصطناعي (Google أو OpenAI أو Anthropic).',
         ),
         LegalSection(
           'الإدخال الصوتي',
@@ -540,7 +540,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'DGOTIX AI',
-          'Seuls votre question et un résumé de vos chiffres sont envoyés à un fournisseur d\'IA (Google, OpenAI ou Anthropic). Rien n\'est conservé ni utilisé pour l\'entraînement.',
+          'Seuls votre question et un résumé de vos chiffres sont envoyés à un fournisseur d\'IA (Google, OpenAI ou Anthropic).',
         ),
         LegalSection(
           'Saisie vocale',
@@ -707,7 +707,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'DGOTIX AI',
-          'Hanya pertanyaan dan ringkasan angka Anda yang dikirim ke penyedia AI (Google, OpenAI, atau Anthropic). Tidak ada yang disimpan atau dipakai untuk pelatihan.',
+          'Hanya pertanyaan dan ringkasan angka Anda yang dikirim ke penyedia AI (Google, OpenAI, atau Anthropic).',
         ),
         LegalSection(
           'Input suara',
@@ -864,7 +864,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'DGOTIX AI',
-          'Solo tu pregunta y un resumen de tus cifras van a un proveedor de IA (Google, OpenAI o Anthropic). No se guarda nada ni se usa para entrenar.',
+          'Solo tu pregunta y un resumen de tus cifras van a un proveedor de IA (Google, OpenAI o Anthropic).',
         ),
         LegalSection(
           'Entrada por voz',
@@ -1021,7 +1021,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'DGOTIX AI',
-          'Yalnızca sorunuz ve rakamlarınızın bir özeti bir yapay zekâ sağlayıcısına (Google, OpenAI veya Anthropic) gider. Hiçbir şey saklanmaz veya eğitimde kullanılmaz.',
+          'Yalnızca sorunuz ve rakamlarınızın bir özeti bir yapay zekâ sağlayıcısına (Google, OpenAI veya Anthropic) gider.',
         ),
         LegalSection(
           'Sesle giriş',
@@ -1175,7 +1175,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'DGOTIX AI',
-          'Hanya soalan dan ringkasan angka anda dihantar kepada penyedia AI (Google, OpenAI atau Anthropic). Tiada apa disimpan atau digunakan untuk latihan.',
+          'Hanya soalan dan ringkasan angka anda dihantar kepada penyedia AI (Google, OpenAI atau Anthropic).',
         ),
         LegalSection(
           'Input suara',
@@ -1334,7 +1334,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'DGOTIX AI',
-          'صرف آپ کا سوال اور اعداد کا خلاصہ ایک AI فراہم کنندہ (Google، OpenAI یا Anthropic) کو جاتا ہے۔ کچھ محفوظ نہیں ہوتا اور نہ تربیت میں استعمال ہوتا ہے۔',
+          'صرف آپ کا سوال اور اعداد کا خلاصہ ایک AI فراہم کنندہ (Google، OpenAI یا Anthropic) کو جاتا ہے۔',
         ),
         LegalSection(
           'آواز سے اندراج',
@@ -1486,7 +1486,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'DGOTIX AI',
-          'Nur Ihre Frage und eine Zusammenfassung Ihrer Zahlen gehen an einen KI-Anbieter (Google, OpenAI oder Anthropic). Nichts wird gespeichert oder zum Training genutzt.',
+          'Nur Ihre Frage und eine Zusammenfassung Ihrer Zahlen gehen an einen KI-Anbieter (Google, OpenAI oder Anthropic).',
         ),
         LegalSection(
           'Spracheingabe',
@@ -1646,7 +1646,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'DGOTIX AI',
-          'Só a sua pergunta e um resumo dos seus números vão para um fornecedor de IA (Google, OpenAI ou Anthropic). Nada é guardado nem usado para treino.',
+          'Só a sua pergunta e um resumo dos seus números vão para um fornecedor de IA (Google, OpenAI ou Anthropic).',
         ),
         LegalSection(
           'Entrada por voz',
@@ -1801,7 +1801,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'DGOTIX AI',
-          'Solo la tua domanda e un riepilogo delle tue cifre vanno a un fornitore di IA (Google, OpenAI o Anthropic). Nulla viene conservato o usato per l\'addestramento.',
+          'Solo la tua domanda e un riepilogo delle tue cifre vanno a un fornitore di IA (Google, OpenAI o Anthropic).',
         ),
         LegalSection(
           'Inserimento vocale',
@@ -1957,7 +1957,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'DGOTIX AI',
-          'Alleen je vraag en een samenvatting van je cijfers gaan naar een AI-aanbieder (Google, OpenAI of Anthropic). Niets wordt bewaard of gebruikt voor training.',
+          'Alleen je vraag en een samenvatting van je cijfers gaan naar een AI-aanbieder (Google, OpenAI of Anthropic).',
         ),
         LegalSection(
           'Spraakinvoer',
@@ -2118,7 +2118,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'DGOTIX AI',
-          'Samo tvoje pitanje i sažetak brojki idu AI pružaocu (Google, OpenAI ili Anthropic). Ništa se ne čuva niti koristi za treniranje.',
+          'Samo tvoje pitanje i sažetak brojki idu AI pružaocu (Google, OpenAI ili Anthropic).',
         ),
         LegalSection(
           'Glasovni unos',
@@ -2269,7 +2269,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'DGOTIX AI',
-          'Vetëm pyetja dhe një përmbledhje e shifrave të tua shkojnë te një ofrues AI (Google, OpenAI ose Anthropic). Asgjë nuk ruhet as përdoret për trajnim.',
+          'Vetëm pyetja dhe një përmbledhje e shifrave të tua shkojnë te një ofrues AI (Google, OpenAI ose Anthropic).',
         ),
         LegalSection(
           'Hyrja me zë',
@@ -2423,7 +2423,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'DGOTIX AI',
-          'Поставщику ИИ (Google, OpenAI или Anthropic) передаются только ваш вопрос и сводка цифр. Ничего не хранится и не используется для обучения.',
+          'Поставщику ИИ (Google, OpenAI или Anthropic) передаются только ваш вопрос и сводка цифр.',
         ),
         LegalSection(
           'Голосовой ввод',
@@ -2579,7 +2579,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'DGOTIX AI',
-          'Swali lako na muhtasari wa takwimu zako tu hutumwa kwa mtoa huduma wa AI (Google, OpenAI au Anthropic). Hakuna kinachohifadhiwa wala kutumika kufunza.',
+          'Swali lako na muhtasari wa takwimu zako tu hutumwa kwa mtoa huduma wa AI (Google, OpenAI au Anthropic).',
         ),
         LegalSection(
           'Uingizaji wa sauti',
@@ -2734,7 +2734,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'DGOTIX AI',
-          'Tambayarka da taƙaitaccen lambobinka kawai ake aikawa ga mai samar da AI (Google, OpenAI ko Anthropic). Ba a adana komai ko amfani da shi wajen horo.',
+          'Tambayarka da taƙaitaccen lambobinka kawai ake aikawa ga mai samar da AI (Google, OpenAI ko Anthropic).',
         ),
         LegalSection(
           'Shigar da murya',
@@ -2886,7 +2886,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'DGOTIX AI',
-          'Net jou vraag en ’n opsomming van jou syfers gaan na ’n KI-verskaffer (Google, OpenAI of Anthropic). Niks word bewaar of vir opleiding gebruik nie.',
+          'Net jou vraag en ’n opsomming van jou syfers gaan na ’n KI-verskaffer (Google, OpenAI of Anthropic).',
         ),
         LegalSection(
           'Steminvoer',
@@ -3041,7 +3041,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'DGOTIX AI',
-          'فقط پرسش شما و خلاصه‌ای از ارقامتان به یک ارائه‌دهندهٔ هوش مصنوعی (Google، OpenAI یا Anthropic) فرستاده می‌شود. چیزی نگه داشته نمی‌شود و برای آموزش استفاده نمی‌شود.',
+          'فقط پرسش شما و خلاصه‌ای از ارقامتان به یک ارائه‌دهندهٔ هوش مصنوعی (Google، OpenAI یا Anthropic) فرستاده می‌شود.',
         ),
         LegalSection(
           'ورود صوتی',
@@ -3188,7 +3188,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'DGOTIX AI',
-          'केवल आपका प्रश्न और आंकड़ों का सारांश एक AI प्रदाता (Google, OpenAI या Anthropic) को जाता है। कुछ भी रखा नहीं जाता और न प्रशिक्षण में उपयोग होता है।',
+          'केवल आपका प्रश्न और आंकड़ों का सारांश एक AI प्रदाता (Google, OpenAI या Anthropic) को जाता है।',
         ),
         LegalSection(
           'आवाज़ से प्रविष्टि',
@@ -3333,7 +3333,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'DGOTIX AI',
-          '只有你的问题和数字摘要会发送给 AI 服务商（Google、OpenAI 或 Anthropic）。不会保存，也不会用于训练。',
+          '只有你的问题和数字摘要会发送给 AI 服务商（Google、OpenAI 或 Anthropic）。',
         ),
         LegalSection(
           '语音输入',
@@ -3466,7 +3466,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'DGOTIX AI',
-          '質問と数字の要約だけが AI 事業者（Google、OpenAI または Anthropic）に送られます。保存も学習への利用もしません。',
+          '質問と数字の要約だけが AI 事業者（Google、OpenAI または Anthropic）に送られます。',
         ),
         LegalSection(
           '音声入力',
@@ -3614,7 +3614,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'DGOTIX AI',
-          '질문과 숫자 요약만 AI 제공업체(Google, OpenAI 또는 Anthropic)로 전송됩니다. 보관하거나 학습에 쓰지 않습니다.',
+          '질문과 숫자 요약만 AI 제공업체(Google, OpenAI 또는 Anthropic)로 전송됩니다.',
         ),
         LegalSection(
           '음성 입력',

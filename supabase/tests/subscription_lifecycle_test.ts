@@ -194,6 +194,40 @@ const ev = () => "evt_" + (++seq);
   await sql(`insert into ai_entitlements (user_id, plan) values ('${z}', 'pro')`);
   check("Expiry: a plan set by hand (no subscription) is never touched", await refresh(z) === "unchanged" && await plan(z) === "pro", await plan(z));
 
+  // Cancelled on PayPal: Pro stays until the end of the period paid for.
+  const state = (id: string) => sql(`select status || ',' || cancel_at_period_end from billing_subscriptions where provider_subscription_id = '${id}'`);
+  const buy = async (id: string, start: number, end: number | null, p = "P-PRO") => {
+    const b = await user();
+    await paypal(paypalSub(ev(), "BILLING.SUBSCRIPTION.ACTIVATED", b, id, p, "ACTIVE", at(start * day), end === null ? {} : { billing_info: { next_billing_time: at(end * day) } }));
+    return b;
+  };
+  const cancel = (id: string, who: string, extra: Record<string, unknown> = {}, p = "P-PRO", when = -60_000) =>
+    paypal(paypalSub(ev(), "BILLING.SUBSCRIPTION.CANCELLED", who, id, p, "CANCELLED", at(when), extra));
+  const y = await buy("I-CY", -10, 355, "P-PRO-YEAR");
+  await cancel("I-CY", y, {}, "P-PRO-YEAR");
+  check("PayPal cancel: a yearly subscriber keeps Pro for the year paid", await plan(y) === "pro" && await state("I-CY") === "active,true", await plan(y) + " " + await state("I-CY"));
+  check("PayPal cancel: the app is told it ends, and when", (await sql(`select plan || ',' || cancel_at_period_end || ',' || (current_period_end > now() + interval '350 days') from subscriptions where user_id = '${y}'`)) === "pro,true,true", await summary(y));
+  await sql(`update billing_subscriptions set current_period_end = now() - interval '3 days' where provider_subscription_id = 'I-CY'`);
+  await refresh(y);
+  check("PayPal cancel: Free once the paid period is over", await plan(y) === "free" && (await summary(y)).startsWith("free,"), await plan(y) + " " + await summary(y));
+  const over = await buy("I-CO", -40, -9);
+  await cancel("I-CO", over);
+  check("PayPal cancel: with no paid time left it ends at once", await plan(over) === "free" && await state("I-CO") === "canceled,false", await state("I-CO"));
+  const nodate = await buy("I-CN", -3, null);
+  await cancel("I-CN", nodate, { billing_info: { last_payment: { time: at(-3 * day) } } });
+  check("PayPal cancel: no stored date, the last payment gives the end", await plan(nodate) === "pro" && await state("I-CN") === "active,true", await state("I-CN"));
+  const failed = await buy("I-CF", -10, 20);
+  await paypal(paypalSub(ev(), "BILLING.SUBSCRIPTION.PAYMENT.FAILED", failed, "I-CF", "P-PRO", "ACTIVE", at(-2 * day)));
+  await cancel("I-CF", failed);
+  check("PayPal cancel: after a failed payment it gives nothing back", await plan(failed) === "free" && await state("I-CF") === "canceled,false", await state("I-CF"));
+  const back = await buy("I-CR", -3, 27);
+  await cancel("I-CR", back);
+  paypalSales["S-CR"] = { id: "S-CR", billing_agreement_id: "I-CR", amount: { total: "9.99" } };
+  await paypal({ id: ev(), event_type: "PAYMENT.SALE.REFUNDED", create_time: at(-1000), resource: { id: "R-CR", sale_id: "S-CR", amount: { total: "9.99" } } });
+  check("PayPal cancel then full refund: Pro is taken away", await plan(back) === "free", await plan(back));
+  await cancel("I-CR", back, {}, "P-PRO", 0);
+  check("PayPal refund then cancel: still Free", await plan(back) === "free", await plan(back));
+
   // A PayPal renewal: the payment event carries no date, the new period's
   // end is read back from PayPal, so the expiry keeps the paying subscriber
   // on Pro (security audit 2026-12, H-2).

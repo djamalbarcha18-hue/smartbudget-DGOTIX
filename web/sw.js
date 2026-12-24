@@ -19,6 +19,10 @@ const ENGINE = 'dev';
 // the deploy; each is stored once and refreshed in the background.
 const ASSETS = [];
 
+// This build's code parts fetched when first opened (the calculator...), named
+// with the build id and written by the deploy.
+const PARTS = [];
+
 const SHELL = 'sb-shell-' + BUILD;
 const ENGINE_CACHE = 'sb-engine-' + ENGINE;
 const RUNTIME = 'sb-runtime-v1';
@@ -30,6 +34,7 @@ const SHELL_FILES = [
   './',
   versioned('flutter_bootstrap.js'),
   versioned('main.dart.js'),
+  ...PARTS,
   versioned('install_prompt.js'),
   versioned('offline.js'),
   'manifest.json',
@@ -105,6 +110,13 @@ self.addEventListener('fetch', (event) => {
   if (url.searchParams.has('v')) {
     // A versioned file: only this build's is kept (older ones just pass).
     event.respondWith(url.searchParams.get('v') === BUILD
+      ? cacheFirst(req, SHELL)
+      : fetch(req));
+    return;
+  }
+  if (path.endsWith('.part.js')) {
+    // Only this build's parts are kept; another build's must never answer.
+    event.respondWith(PARTS.includes(path)
       ? cacheFirst(req, SHELL)
       : fetch(req));
     return;

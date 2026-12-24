@@ -4,18 +4,20 @@ YANG BISA ANDA LAKUKAN
 • Catat pemasukan dan pengeluaran dalam hitungan detik, atau ketik seperti Anda mengucapkannya: "kopi 25rb; ojek 18rb kemarin; gaji 12jt".
 • Pindai struk: aplikasi membaca toko, tanggal, jumlah, dan item, lalu Anda periksa sebelum menyimpan.
 • Atur anggaran bulanan per kategori dan pantau sisanya.
-• Dompet untuk tunai, rekening bank, dan dompet digital, dalam mata uang apa pun, dengan transfer dan cek saldo.
+• Dompet untuk tunai, rekening bank, dan dompet digital, dengan transfer dan cek saldo, serta dompet dalam mata uang lain (Pro).
 • Target tabungan, utang dan pinjaman, tagihan dan gaji rutin yang tercatat otomatis pada tanggalnya.
 • Anggaran musiman: Ramadan, Lebaran, tahun ajaran baru, dan liburan.
 • Arisan: siapa dapat kapan, apa yang sudah dibayar, apa yang terlambat.
-• Skor kesehatan keuangan yang menjelaskan apa yang membantu dan apa yang merugikan.
-• Laporan bulanan, kuartalan, dan tahunan, serta ekspor PDF.
+• Skor kesehatan keuangan, dengan penjelasan apa yang membantu dan apa yang merugikan (Pro).
+• Laporan bulanan dengan ekspor PDF, serta laporan kuartalan dan tahunan (Pro).
 • Kalkulator zakat dengan hitung mundur haul.
-• Kurs langsung, harga emas, dan kripto.
-• DGOTIX AI: tanyakan pengeluaran Anda dengan bahasa sehari-hari.
+• Kurs langsung dan harga emas, serta pasar kripto (Pro).
+• DGOTIX AI: tanyakan pengeluaran Anda dengan bahasa sehari-hari (Pro).
+
+Fitur bertanda Pro memerlukan akun dengan paket Pro berbayar. Paket gratis membatasi jumlah beberapa item, seperti dompet dan target.
 
 DATA ANDA MILIK ANDA
-Semua disimpan di ponsel Anda terlebih dahulu. Masuk untuk sinkron antara ponsel dan komputer, atau simpan hanya di perangkat ini. Tanpa iklan, tanpa menjual data. Kunci aplikasi dengan PIN atau sidik jari, dan ekspor cadangan lengkap kapan saja.
+Semua disimpan di ponsel Anda terlebih dahulu. Akun Anda menyinkronkan ponsel dan komputer; matikan sinkronisasi di Pengaturan agar data hanya tersimpan di perangkat ini. Tanpa iklan, tanpa menjual data. Kunci aplikasi dengan PIN atau sidik jari, dan ekspor cadangan lengkap kapan saja.
 
 DALAM BAHASA DAN MATA UANG ANDA
 Arab, Inggris, Prancis, Indonesia, Spanyol, Turki, Melayu, dan Urdu, dengan lebih dari 40 mata uang. Mode gelap dan terang.

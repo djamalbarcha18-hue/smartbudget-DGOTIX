@@ -119,7 +119,7 @@ account_tombstones، maintenance، search_path_hardening. آمن للتكرار�
   - `STORE_BUILD=true` (أندرويد فقط) مع `BETA_ALL_ACCESS=false` ⇒ **`AppEnv.storeFreeMode`**: تُطبَّق حدود
     المجاني، والخطة تُقرأ من الخادم (من اشترك من الويب يعمل عنده Pro بالحساب نفسه)، وصفحة الخطط ملاحظة
     نصية فقط، بلا أسعار ولا كوبون ولا تجربة ولا «إدارة الاشتراك» ولا بطاقة ترقية
-    (`upgrade_popup.dart: StorePlanNotice`، `plans_page.dart: _StorePlansNote`). اختباراته:
+    (`store_pro_page.dart: StoreProContent` و`StoreProSheet`). اختباراته:
     `test/store_free_mode_test.dart` (تُشغَّل في CI بإعدادات المتجر).
   - الكوبونات مخفية حتى `--dart-define=COUPONS=true` (لا يطبّقها `create-checkout` بعد).
 - **بوابات الدفع:**

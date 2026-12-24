@@ -41,7 +41,11 @@ class Q {
       if (this.name === "subscriptions" && this.cols.includes("provider_event_at") && Deno.env.get("NO_EVENT_COL")) {
         return { data: null, error: { code: "42703", message: "column does not exist" } };
       }
-      const hit = rows.filter((r) => this.match(r));
+      // The lifecycle tests keep subscriptions on the real Postgres.
+      const real = this.name === "billing_subscriptions" && g.__pg
+        ? JSON.parse(await g.__pg("select coalesce(json_agg(b), '[]') from billing_subscriptions b"))
+        : [];
+      const hit = [...rows, ...real].filter((r) => this.match(r));
       return { data: hit, error: null, count: hit.length };
     }
     if (fail(this.name)) return { data: null, error: { code: "XX000", message: "write failed" } };

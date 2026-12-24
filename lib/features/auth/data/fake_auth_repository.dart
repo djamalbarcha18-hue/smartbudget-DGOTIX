@@ -138,6 +138,12 @@ class FakeAuthRepository implements AuthRepository {
     _pendingResetEmail = email.trim().toLowerCase();
   }
 
+  /// Development stand-in: there is no e-mail to send.
+  @override
+  Future<void> resendConfirmation(
+          {required String email, String? captchaToken}) =>
+      Future<void>.delayed(const Duration(milliseconds: 350));
+
   String? _pendingResetEmail;
 
   @override
