@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -44,6 +47,8 @@ import 'package:smartbudget/features/trips/presentation/trip_summary_page.dart';
 import 'package:smartbudget/features/trips/presentation/trips_page.dart';
 import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/core/router/ds_page.dart';
+import 'package:smartbudget/core/update/page_reload.dart';
+import 'package:smartbudget/features/sync/presentation/page_skeleton.dart';
 import 'package:smartbudget/features/settings/presentation/settings_page.dart';
 import 'package:smartbudget/features/shell/app_shell.dart';
 import 'package:smartbudget/features/shell/nav_destinations.dart';
@@ -73,6 +78,13 @@ const Set<String> _publicRoutes = <String>{'/privacy', '/terms'};
 GoRouter buildRouter(Ref ref) {
   // Bridge Riverpod auth changes to go_router's refresh mechanism.
   final ValueNotifier<int> refresh = ValueNotifier<int>(0);
+  if (kIsWeb) {
+    // Fetched quietly once the app has started, so the calculator opens at
+    // once, and still opens after the site was updated under an open app.
+    final Timer early = Timer(const Duration(seconds: 8),
+        () => calculator.loadLibrary().then((_) {}, onError: (_) {}));
+    ref.onDispose(early.cancel);
+  }
   ref.listen(authControllerProvider, (_, __) => refresh.value++);
   // Two-step verification owed (or just given): the guard decides again.
   ref.listen(mfaRequiredProvider, (_, __) => refresh.value++);
@@ -448,10 +460,21 @@ class _DeferredCalculatorState extends State<_DeferredCalculator> {
   Widget build(BuildContext context) => FutureBuilder<void>(
         future: _load,
         builder: (BuildContext context, AsyncSnapshot<void> snap) =>
-            snap.connectionState == ConnectionState.done && !snap.hasError
-                ? calculator.CalculatorPage()
-                : const SizedBox.shrink(),
+            deferredPage(snap, () => calculator.CalculatorPage()),
       );
+}
+
+/// A page whose code is fetched when first opened: the loading look meanwhile, and
+/// when it can't come (no connection, or the site was updated while the app
+/// was open) a message with a button that reloads the app, never a blank page.
+@visibleForTesting
+Widget deferredPage(AsyncSnapshot<void> snap, Widget Function() page,
+    {VoidCallback onReload = reloadPage}) {
+  if (snap.connectionState != ConnectionState.done) {
+    return const PageSkeleton(child: SizedBox.expand());
+  }
+  if (snap.hasError) return PageLoadError(onRetry: onReload);
+  return page();
 }
 
 enum _StoreRoute { home, jarCards, jarStudio, prints }
@@ -473,10 +496,7 @@ class _DeferredStoreState extends State<_DeferredStore> {
   Widget build(BuildContext context) => FutureBuilder<void>(
         future: _load,
         builder: (BuildContext context, AsyncSnapshot<void> snap) {
-          if (snap.connectionState != ConnectionState.done || snap.hasError) {
-            return const SizedBox.shrink();
-          }
-          return store.storePage(
+          return deferredPage(snap, () => store.storePage(
             switch (widget.route) {
               _StoreRoute.home => store.StorePage.home,
               _StoreRoute.jarCards => store.StorePage.jarCards,
@@ -484,7 +504,7 @@ class _DeferredStoreState extends State<_DeferredStore> {
               _StoreRoute.prints => store.StorePage.prints,
             },
             id: widget.id,
-          );
+          ));
         },
       );
 }
