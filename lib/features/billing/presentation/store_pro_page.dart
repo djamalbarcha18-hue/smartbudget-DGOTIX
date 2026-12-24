@@ -117,6 +117,25 @@ class StoreProContent extends ConsumerWidget {
             ],
           ),
         ),
+        // Near the top: many never scroll to the end of the page.
+        if (!paid) ...<Widget>[
+          const SizedBox(height: DsSpacing.md),
+          GlassCard(
+            accent: c.brand,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                // Words only: see [kStoreProSite].
+                Text(l.storeProWhere(ltr(kStoreProSite)),
+                    style: t.bodyMedium?.copyWith(
+                        color: c.textPrimary, fontWeight: FontWeight.w600)),
+                const SizedBox(height: DsSpacing.xs),
+                Text(l.storePlanBody,
+                    style: t.bodySmall?.copyWith(color: c.textMuted)),
+              ],
+            ),
+          ),
+        ],
         const SizedBox(height: DsSpacing.md),
         _Group(title: l.storeProGroupSmart, features: _smart),
         const SizedBox(height: DsSpacing.md),
@@ -139,23 +158,6 @@ class StoreProContent extends ConsumerWidget {
             ],
           ),
         ),
-        if (!paid) ...<Widget>[
-          const SizedBox(height: DsSpacing.md),
-          GlassCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                // Words only: see [kStoreProSite].
-                Text(l.storeProWhere(ltr(kStoreProSite)),
-                    style: t.bodyMedium?.copyWith(
-                        color: c.textPrimary, fontWeight: FontWeight.w600)),
-                const SizedBox(height: DsSpacing.xs),
-                Text(l.storePlanBody,
-                    style: t.bodySmall?.copyWith(color: c.textMuted)),
-              ],
-            ),
-          ),
-        ],
       ],
     );
   }
