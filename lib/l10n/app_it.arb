@@ -2637,5 +2637,10 @@
   "authResendEmail": "Invia di nuovo l’e-mail",
   "authResentEmail": "Inviata di nuovo. Può impiegare un minuto ad arrivare.",
   "authGoogleHint": "Hai creato l’account sul sito con Google? Imposta una password per la stessa e-mail con un codice che ti inviamo, poi accedi qui.",
-  "authGoogleHintAction": "Imposta una password"
+  "authGoogleHintAction": "Imposta una password",
+  "featMonthChart": "Curva del mese: spese, entrate e saldo",
+  "upgradeInviteBodyOne": "Oppure invita un amico: quando si unisce e conferma l'e-mail, si apre “{feature}”.",
+  "inviteFirstFriend": "Il tuo primo amico sblocca: {feature}.",
+  "journeyStepOneFriend": "1 amico",
+  "passwordToggle": "Mostra o nascondi la password"
 }

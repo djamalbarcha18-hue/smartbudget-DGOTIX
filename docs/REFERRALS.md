@@ -1,10 +1,16 @@
 # Invite friends & unlock rewards
 
-Every three people who join through a member's link, confirm their mailbox and
+**The first friend opens the monthly comparison** (the twelve months side by
+side on the Performance tab) by itself, nothing to choose (owner, 2026-12-25,
+`ReferralRewards.milestones`; read from the activated count the server keeps,
+no SQL). PRO opens it too. The curve of the month (`Feature.monthChart`) is PRO
+only; the daily spending calendar is free.
+
+Then every three people who join through a member's link, confirm their mailbox and
 start using the app earn the member **one reward of their choice**, kept for
 good: at 3 friends the first pick, at 6 the second, at 9 the last (there are
-three rewards). The Settings card is a small journey: a ladder of the three
-steps, the progress to the next, the pick, a one-tap share and the link; a
+three rewards). The Settings card is a small journey: a ladder of the four
+steps (1, 3, 6, 9), the progress to the next, the pick, a one-tap share and the link; a
 short celebration shows when a pick is made, and a note over the app when
 another friend joins (the count is read again every five minutes and when the
 app comes back to the screen).
@@ -51,6 +57,7 @@ is what caps the damage.
 |---|---|---|
 | Smart salary split | PRO | nothing (local maths) |
 | Financial-health breakdown and advice | PRO | nothing (local maths) |
+| Monthly comparison (first friend) | PRO | nothing (local maths) |
 | Category budgets | 3 | 10 — nothing |
 | Goals | 1 | 4 — nothing |
 | Debts | 1 | 5 — nothing |

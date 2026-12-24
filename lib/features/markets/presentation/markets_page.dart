@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/features/markets/presentation/market_attribution.dart';
 import 'package:smartbudget/core/money/amount_input.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
@@ -74,8 +75,10 @@ class MarketsPage extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: DsSpacing.xs),
-              Text(l.marketsSubtitle,
-                  style: Theme.of(context).textTheme.bodySmall),
+              // The line names crypto too.
+              if (AppEnv.crypto)
+                Text(l.marketsSubtitle,
+                    style: Theme.of(context).textTheme.bodySmall),
               const SizedBox(height: DsSpacing.lg),
 
               const MarketCategoryTabs(),

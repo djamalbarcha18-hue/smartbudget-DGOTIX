@@ -57,6 +57,7 @@ class StoreProContent extends ConsumerWidget {
 
   static const List<(Feature, IconData)> _insight = <(Feature, IconData)>[
     (Feature.advancedReports, Icons.bar_chart_rounded),
+    (Feature.monthChart, Icons.show_chart_rounded),
     (Feature.healthDetails, Icons.monitor_heart_outlined),
     (Feature.multiCurrency, Icons.currency_exchange_rounded),
   ];

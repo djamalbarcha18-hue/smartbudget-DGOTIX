@@ -24,7 +24,11 @@ enum ReferralReward {
   /// More of the things a free account is rationed on: budgets,
   /// goals, debts, wallets, recurring rules, darets, seasons and
   /// subscriptions each get more room.
-  higherLimits('higher_limits');
+  higherLimits('higher_limits'),
+
+  /// The twelve months side by side (Performance tab). Not a pick: the first
+  /// friend opens it by itself ([ReferralRewards.milestones]).
+  monthsCompare('months_compare');
 
   const ReferralReward(this.id);
 
@@ -32,7 +36,8 @@ enum ReferralReward {
   final String id;
 
   static ReferralReward? byId(String id) {
-    for (final ReferralReward r in values) {
+    // Only the picks are granted by the server; the others follow the count.
+    for (final ReferralReward r in ReferralRewards.picks) {
       if (r.id == id) return r;
     }
     return null; // A reward this build doesn't know about is simply ignored.
@@ -41,8 +46,30 @@ enum ReferralReward {
 
 /// How a set of granted rewards changes what a feature allows.
 abstract final class ReferralRewards {
-  /// How many referrals earn the set above.
+  /// How many referrals earn one pick.
   static const int needed = 3;
+
+  /// The rewards the member chooses from, one for every [needed] friends.
+  static const List<ReferralReward> picks = <ReferralReward>[
+    ReferralReward.salarySplit,
+    ReferralReward.healthDetails,
+    ReferralReward.higherLimits,
+  ];
+
+  /// What a number of friends opens by itself, nothing to choose (owner's
+  /// decision 2026-12-25). Read from the count the server keeps.
+  static const Map<ReferralReward, int> milestones = <ReferralReward, int>{
+    ReferralReward.monthsCompare: 1,
+  };
+
+  /// The milestones [activated] friends have reached.
+  static Set<ReferralReward> reachedBy(int activated) => <ReferralReward>{
+        for (final MapEntry<ReferralReward, int> e in milestones.entries)
+          if (activated >= e.value) e.key,
+      };
+
+  /// How many friends open [reward] (a pick: the next [needed]).
+  static int friendsFor(ReferralReward reward) => milestones[reward] ?? needed;
 
   /// The welcome gift of an invited person: the smart salary split, free for
   /// [welcomeGiftDays] days once there is a month of entries to split from
@@ -87,6 +114,7 @@ abstract final class ReferralRewards {
   static const Map<ReferralReward, Feature> _opens = <ReferralReward, Feature>{
     ReferralReward.salarySplit: Feature.salarySplit,
     ReferralReward.healthDetails: Feature.healthDetails,
+    ReferralReward.monthsCompare: Feature.monthsCompare,
   };
 
   /// The raised allowance for a counted feature, for someone holding

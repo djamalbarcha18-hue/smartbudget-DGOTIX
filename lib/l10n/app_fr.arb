@@ -2637,5 +2637,10 @@
   "authResendEmail": "Renvoyer l’e-mail",
   "authResentEmail": "E-mail renvoyé. Il peut mettre une minute à arriver.",
   "authGoogleHint": "Vous avez créé votre compte sur le site avec Google ? Définissez un mot de passe pour la même adresse grâce à un code reçu par e-mail, puis connectez-vous ici.",
-  "authGoogleHintAction": "Définir un mot de passe"
+  "authGoogleHintAction": "Définir un mot de passe",
+  "featMonthChart": "Courbe du mois : dépenses, revenus et net",
+  "upgradeInviteBodyOne": "Ou invitez un ami : dès qu'il rejoint et confirme son e-mail, « {feature} » s'ouvre pour vous.",
+  "inviteFirstFriend": "Votre premier ami ouvre : {feature}.",
+  "journeyStepOneFriend": "1 ami",
+  "passwordToggle": "Afficher ou masquer le mot de passe"
 }

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/features/markets/presentation/market_attribution.dart';
 import 'package:smartbudget/core/l10n/date_text.dart';
 import 'package:smartbudget/core/money/money.dart';
@@ -49,6 +50,7 @@ class MarketCategoryTabs extends ConsumerWidget {
       child: Row(
         children: <Widget>[
           for (final MarketCategory cat in MarketCategory.values)
+            if (AppEnv.crypto || cat != MarketCategory.crypto)
             Padding(
               padding: const EdgeInsetsDirectional.only(end: DsSpacing.sm),
               child: Material(

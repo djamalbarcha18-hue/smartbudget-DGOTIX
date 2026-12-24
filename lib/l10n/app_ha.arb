@@ -2637,5 +2637,10 @@
   "authResendEmail": "Sake aika imel",
   "authResentEmail": "An sake aikawa. Yana iya ɗaukar minti ɗaya.",
   "authGoogleHint": "Ka buɗe asusunka a shafin yanar gizo da Google? Saita kalmar sirri don imel ɗin da lambar da za mu aiko maka, sannan ka shiga a nan.",
-  "authGoogleHintAction": "Saita kalmar sirri"
+  "authGoogleHintAction": "Saita kalmar sirri",
+  "featMonthChart": "Layin wata: kashewa, shiga da ragowa",
+  "upgradeInviteBodyOne": "Ko kuma ka gayyaci aboki ɗaya: idan ya shiga ya tabbatar da imel ɗinsa, “{feature}” zai buɗe maka.",
+  "inviteFirstFriend": "Abokinka na farko yana buɗe: {feature}.",
+  "journeyStepOneFriend": "Aboki 1",
+  "passwordToggle": "Nuna ko ɓoye kalmar sirri"
 }

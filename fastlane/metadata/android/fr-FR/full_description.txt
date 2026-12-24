@@ -11,7 +11,7 @@ CE QUE VOUS POUVEZ FAIRE
 • Un score de santé financière, avec l'explication de ce qui aide et de ce qui pèse (Pro).
 • Rapport mensuel avec export PDF, et rapports trimestriels et annuels (Pro).
 • Calcul de la zakat avec le compte à rebours de l'année lunaire.
-• Taux de change en direct et cours de l'or, et marchés des cryptomonnaies (Pro).
+• Taux de change en direct et cours de l'or, et marchés des matières premières (Pro).
 • DGOTIX AI : posez vos questions sur vos dépenses en langage courant (Pro).
 
 Les fonctions marquées Pro nécessitent un compte avec l'offre Pro payante. L'offre gratuite limite le nombre de certains éléments, comme les portefeuilles et les objectifs.

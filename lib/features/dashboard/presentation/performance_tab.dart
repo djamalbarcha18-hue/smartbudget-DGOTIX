@@ -426,12 +426,16 @@ class PerformanceTab extends ConsumerWidget {
         // The financial health score, one quiet row (moved from home).
         const HealthRowCard(),
         if (ref.watch(healthHasDataProvider)) const SizedBox(height: gap),
-        _ChartCard(
-          title: _metricLabel(l, ref.watch(perfMetricProvider)),
-          icon: Icons.show_chart_rounded,
-          builder: (BuildContext context, bool large) =>
-              _TrendChart(data: data, height: large ? 340 : 170),
-        ),
+        // The month's curve: PRO.
+        if (ref.watch(featureGateProvider(Feature.monthChart)).allowed)
+          _ChartCard(
+            title: _metricLabel(l, ref.watch(perfMetricProvider)),
+            icon: Icons.show_chart_rounded,
+            builder: (BuildContext context, bool large) =>
+                _TrendChart(data: data, height: large ? 340 : 170),
+          )
+        else
+          const LockedFeatureCard(feature: Feature.monthChart),
         const SizedBox(height: gap),
         _ChartCard(
           title: l.perfExpenseSplit,
@@ -454,8 +458,8 @@ class PerformanceTab extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: gap),
-        // The twelve months side by side compare months: PRO.
-        if (ref.watch(perfFullProvider))
+        // The twelve months side by side: PRO, or the first invited friend.
+        if (ref.watch(featureGateProvider(Feature.monthsCompare)).allowed)
           _ChartCard(
             title: null,
             icon: null,
@@ -466,7 +470,7 @@ class PerformanceTab extends ConsumerWidget {
             ),
           )
         else
-          const LockedFeatureCard(feature: Feature.performanceFull),
+          const LockedFeatureCard(feature: Feature.monthsCompare),
         const SizedBox(height: gap),
         _ChartCard(
           title: l.perfHeatmapTitle,

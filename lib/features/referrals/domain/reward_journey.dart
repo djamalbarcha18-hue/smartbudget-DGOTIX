@@ -1,5 +1,6 @@
-/// The rewards journey: every three friends who join and start using the app
-/// earn the inviter one reward of their choice, up to all three.
+/// The rewards journey: the first friend who joins and starts using the app
+/// opens the monthly comparison, and every three earn the inviter one reward of
+/// their choice, up to all three.
 ///
 /// Pure: the step a person is on, how many picks are waiting and how far the
 /// next milestone is, from the count of activated friends and the rewards
@@ -28,7 +29,7 @@ class JourneyStep {
     this.reward,
   });
 
-  /// How many friends this step needs in total (3, 6, 9).
+  /// How many friends this step needs in total (1, 3, 6, 9).
   final int friends;
   final JourneyStepState state;
 
@@ -52,7 +53,7 @@ class RewardJourney {
   static const int friendsPerPick = ReferralRewards.needed;
 
   /// Picks there are in all: one per reward.
-  static int get maxPicks => ReferralReward.values.length;
+  static int get maxPicks => ReferralRewards.picks.length;
 
   /// Picks the friends so far have earned.
   int get picksEarned {
@@ -75,13 +76,14 @@ class RewardJourney {
 
   /// Rewards still to pick, in their usual order.
   List<ReferralReward> get remaining => <ReferralReward>[
-        for (final ReferralReward r in ReferralReward.values)
+        for (final ReferralReward r in ReferralRewards.picks)
           if (!picked.contains(r)) r,
       ];
 
   /// The friend count of the next milestone: where the progress bar is
   /// heading (the last one once everything is earned).
   int get nextMilestone {
+    if (activated < 1) return 1; // the first friend opens the monthly comparison
     final int step = picksEarned >= maxPicks ? maxPicks : picksEarned + 1;
     return step * friendsPerPick;
   }
@@ -102,8 +104,16 @@ class RewardJourney {
     return f < 0 ? 0 : (f > 1 ? 1 : f);
   }
 
-  /// The three steps, in order.
+  /// The four steps, in order: the first friend (nothing to choose), then
+  /// the three picks.
   List<JourneyStep> get steps => <JourneyStep>[
+        JourneyStep(
+          friends: 1,
+          state: activated >= 1
+              ? JourneyStepState.picked
+              : JourneyStepState.locked,
+          reward: activated >= 1 ? ReferralReward.monthsCompare : null,
+        ),
         for (int i = 0; i < maxPicks; i++)
           JourneyStep(
             friends: (i + 1) * friendsPerPick,
