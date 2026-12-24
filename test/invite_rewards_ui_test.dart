@@ -97,7 +97,7 @@ void main() {
     expect(find.text(l.journeyPickTitle), findsNothing);
   });
 
-  testWidgets('a picked reward is marked on its step, beside the first friend's',
+  testWidgets('a picked reward is marked on its step, beside the first friend one',
       (WidgetTester tester) async {
     await tester.pumpWidget(_host(
       code: 'AB23CD45',
