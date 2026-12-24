@@ -2638,7 +2638,7 @@
   "authResentEmail": "Sudah dikirim ulang. Mungkin perlu satu menit untuk sampai.",
   "authGoogleHint": "Membuat akun di situs web dengan Google? Buat kata sandi untuk email yang sama dengan kode yang kami kirim, lalu masuk di sini.",
   "authGoogleHintAction": "Buat kata sandi",
-  "featMonthChart": "Kurva bulanan: pengeluaran, pemasukan, dan selisih",
+  "featMonthChart": "Kurva bulanan",
   "upgradeInviteBodyOne": "Atau undang satu teman: setelah ia bergabung dan mengonfirmasi email, “{feature}” terbuka untukmu.",
   "inviteFirstFriend": "Teman pertamamu membuka: {feature}.",
   "journeyStepOneFriend": "1 teman",

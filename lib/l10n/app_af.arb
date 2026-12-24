@@ -2638,7 +2638,7 @@
   "authResentEmail": "Weer gestuur. Dit kan ’n minuut neem om aan te kom.",
   "authGoogleHint": "Het jy jou rekening op die webwerf met Google geskep? Stel ’n wagwoord vir dieselfde e-pos met ’n kode wat ons stuur, en meld dan hier aan.",
   "authGoogleHintAction": "Stel ’n wagwoord",
-  "featMonthChart": "Maandkurwe: uitgawes, inkomste en netto",
+  "featMonthChart": "Maandkurwe",
   "upgradeInviteBodyOne": "Of nooi een vriend: sodra hy aansluit en sy e-pos bevestig, gaan “{feature}” vir jou oop.",
   "inviteFirstFriend": "Jou eerste vriend ontsluit: {feature}.",
   "journeyStepOneFriend": "1 vriend",

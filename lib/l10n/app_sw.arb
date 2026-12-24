@@ -2638,7 +2638,7 @@
   "authResentEmail": "Imetumwa tena. Inaweza kuchukua dakika moja kufika.",
   "authGoogleHint": "Je, ulifungua akaunti kwenye tovuti kwa Google? Weka nenosiri la barua pepe hiyo hiyo kwa msimbo tutakaokutumia, kisha uingie hapa.",
   "authGoogleHintAction": "Weka nenosiri",
-  "featMonthChart": "Mchoro wa mwezi: matumizi, mapato na salio",
+  "featMonthChart": "Mchoro wa mwezi",
   "upgradeInviteBodyOne": "Au alika rafiki mmoja: akijiunga na kuthibitisha barua pepe, “{feature}” itafunguka kwako.",
   "inviteFirstFriend": "Rafiki yako wa kwanza anafungua: {feature}.",
   "journeyStepOneFriend": "Rafiki 1",
