@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   bundle:
@@ -25,7 +26,7 @@ jobs:
       - name: Build (no server)
         run: |
           flutter build web --release --no-web-resources-cdn --base-href / \
-            --dart-define=BUILD_ID=store-shots --dart-define=DEMO_AI=true --dart-define=PRO_THEMES_LAUNCH=true --dart-define=INDEXED_DB=false
+            --dart-define=BUILD_ID=store-shots --dart-define=DEMO_AI=true --dart-define=PRO_THEMES_LAUNCH=true --dart-define=INDEXED_DB=false --dart-define=STORE_BUILD=true --dart-define=BETA_ALL_ACCESS=false
           tool/finish_web_build.sh store-shots
           rm -f build/web/sw.js
           echo '// no offline copy' > build/web/offline.js
@@ -36,3 +37,21 @@ jobs:
           git config user.name "store-shots"; git config user.email "store-shots@users.noreply.github.com"
           git add -A && git commit -qm "Web bundle for store pictures ($GITHUB_SHA)"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" store-shots-web
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Look inside the real store build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh run download 51638055503 -R ${{ github.repository }} -n smartbudget-android -D a
+          find a -type f | xargs ls -la
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          APK=$(find a -name 'app-release.apk')
+          AAB=$(find a -name '*.aab')
+          echo "@@ badging"; $BT/aapt2 dump badging "$APK" | grep -E "^package|Sdk|permission|^application:|debuggable|native-code|uses-feature"
+          echo "@@ manifest"; $BT/aapt2 dump xmltree "$APK" --file AndroidManifest.xml | grep -iE "AD_ID|usesCleartext|allowBackup|debuggable|android:name.*(Receiver|Service|Provider|Activity)" | cut -c1-170
+          echo "@@ 16kb"; $BT/zipalign -c -P 16 -v 4 "$APK" | grep -E "lib/(arm64|x86_64)|Verif" | grep -v "(OK" || echo aligned
+          mkdir x; cd x; unzip -q ../"$APK" 'lib/arm64-v8a/*' ; for f in lib/arm64-v8a/*.so; do echo "$(basename $f) $(readelf -lW $f | awk '/LOAD/{print $NF}' | sort -u | tr '\n' ' ')"; done; cd ..
+          echo "@@ aab signer"; keytool -printcert -jarfile "$AAB" | grep -E "SHA1|Valid"
+          echo "@@ leftovers"; mkdir y; cd y; unzip -q ../"$APK" 'lib/arm64-v8a/libapp.so' 'assets/*'; strings lib/arm64-v8a/libapp.so | grep -E "whop.com|paypal.com|example.com|localhost|sk_live|service_role|AIza" | cut -c1-140 | sort -u | head -30
