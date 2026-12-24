@@ -66,6 +66,10 @@ class FakeAuthRepository implements AuthRepository {
   }) async {
     await Future<void>.delayed(const Duration(milliseconds: 350));
     _validate(email, password);
+    // Pictures only.
+    if (email.startsWith('wrong')) {
+      throw const AuthFailure(AuthFailureKind.invalidCredentials);
+    }
     final AuthUser user = AuthUser(id: idFor(email), email: email.trim());
     await _persist(user);
     return user;
@@ -97,6 +101,7 @@ class FakeAuthRepository implements AuthRepository {
   }) async {
     await Future<void>.delayed(const Duration(milliseconds: 400));
     _validate(email, password);
+    if (email.startsWith('new')) return null; // pictures only
     if (!PasswordPolicy.check(password).isStrong) {
       throw const AuthFailure(AuthFailureKind.weakPassword);
     }
