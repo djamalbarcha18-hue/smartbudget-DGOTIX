@@ -226,6 +226,8 @@ abstract final class FeatureCatalog {
       feature: Feature.projects,
       minTier: Plan.pro,
     ),
+    // Two wallets (General and one more) stay free; budgets, debts and
+    // recurring rules: owner's decision 2026-12-24 (were 5, 2 and 4).
     Feature.wallets: FeatureRule(
       feature: Feature.wallets,
       minTier: Plan.free,
@@ -250,7 +252,7 @@ abstract final class FeatureCatalog {
     Feature.categoryBudgets: FeatureRule(
       feature: Feature.categoryBudgets,
       minTier: Plan.free,
-      quotas: _freeItems5,
+      quotas: _freeItems3,
     ),
     // One goal free (owner's decision 2026-12-16; was two); more on Pro.
     Feature.goals: FeatureRule(
@@ -261,7 +263,7 @@ abstract final class FeatureCatalog {
     Feature.debts: FeatureRule(
       feature: Feature.debts,
       minTier: Plan.free,
-      quotas: _freeItems2,
+      quotas: _freeItems1,
     ),
     Feature.darets: FeatureRule(
       feature: Feature.darets,
@@ -282,12 +284,11 @@ abstract final class FeatureCatalog {
       minTier: Plan.free,
       quotas: _freeItems1,
     ),
-    // Four recurring rules and one subscription free (owner's decision
-    // 2026-12-16; were five and five).
+    // Three recurring rules and one subscription free.
     Feature.recurringRules: FeatureRule(
       feature: Feature.recurringRules,
       minTier: Plan.free,
-      quotas: _freeItems4,
+      quotas: _freeItems3,
     ),
     Feature.subscriptions: FeatureRule(
       feature: Feature.subscriptions,
@@ -341,12 +342,8 @@ abstract final class FeatureCatalog {
     Plan.free: Quota(2, QuotaWindow.items),
     Plan.pro: _unlimitedItems,
   };
-  static const Map<Plan, Quota> _freeItems4 = <Plan, Quota>{
-    Plan.free: Quota(4, QuotaWindow.items),
-    Plan.pro: _unlimitedItems,
-  };
-  static const Map<Plan, Quota> _freeItems5 = <Plan, Quota>{
-    Plan.free: Quota(5, QuotaWindow.items),
+  static const Map<Plan, Quota> _freeItems3 = <Plan, Quota>{
+    Plan.free: Quota(3, QuotaWindow.items),
     Plan.pro: _unlimitedItems,
   };
   static const Map<Plan, Quota> _freeItems12 = <Plan, Quota>{

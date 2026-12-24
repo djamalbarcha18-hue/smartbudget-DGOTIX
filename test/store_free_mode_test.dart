@@ -16,6 +16,7 @@ import 'package:smartbudget/core/config/app_config.dart';
 import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_glass.dart';
+import 'package:smartbudget/features/assistant/presentation/ai_usage_card.dart';
 import 'package:smartbudget/features/billing/application/entitlement_controller.dart';
 import 'package:smartbudget/features/billing/domain/entitlement.dart';
 import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
@@ -127,6 +128,20 @@ void main() {
       expect(find.ancestor(of: where, matching: find.byType(InkWell)),
           findsNothing);
       expect(tester.widget<Text>(where).textSpan, isNull);
+    }, skip: !on);
+
+    testWidgets('DGOTIX AI on Free says it is in Pro, not "0 of 0 used"',
+        (WidgetTester tester) async {
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      await tester.pumpWidget(_app(const AiUsageCard(), overrides: <Override>[
+        remoteEntitlementProvider
+            .overrideWith((Ref ref) async => Entitlement.free),
+      ]));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('0 of 0'), findsNothing);
+      expect(find.byType(LinearProgressIndicator), findsNothing);
+      expect(find.textContaining('80 answers a month'), findsOneWidget);
+      expect(find.text('Pro features'), findsOneWidget);
     }, skip: !on);
 
     testWidgets('an account with Pro is not told where to subscribe',

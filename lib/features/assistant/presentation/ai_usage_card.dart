@@ -11,6 +11,8 @@ import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/features/billing/application/feature_gate_provider.dart';
 import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
 import 'package:smartbudget/features/billing/domain/feature_gate.dart';
+import 'package:smartbudget/features/billing/domain/plan.dart';
+import 'package:smartbudget/features/billing/presentation/store_pro_page.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
 /// DGOTIX AI usage as the user thinks about it: answers used out of the plan's
@@ -49,7 +51,22 @@ class AiUsageCard extends ConsumerWidget {
           const SizedBox(height: DsSpacing.md),
           if (limit == null)
             Text(l.usageEmpty, style: t.bodySmall)
-          else ...<Widget>[
+          else if (limit == 0) ...<Widget>[
+            // Nothing to count on FREE: say where the answers are, instead
+            // of "0 of 0 used".
+            Text(l.upgradeLockedBody('DGOTIX AI', lockTierName(l, Plan.pro)),
+                style: t.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
+            if (proBenefit(l, Feature.dgotixAi) case final String hint) ...<Widget>[
+              const SizedBox(height: DsSpacing.xs),
+              Text(hint, style: t.bodySmall?.copyWith(color: c.textMuted)),
+            ],
+            const SizedBox(height: DsSpacing.md),
+            DsButton(
+              label: upgradeLabel(l),
+              icon: Icons.workspace_premium_outlined,
+              onPressed: () => UpgradePopup.show(context),
+            ),
+          ] else ...<Widget>[
             Text(l.usageQuotaUsed(used, limit),
                 style: t.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
             const SizedBox(height: DsSpacing.sm),

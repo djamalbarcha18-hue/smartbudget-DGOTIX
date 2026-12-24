@@ -21,9 +21,9 @@ enum ReferralReward {
   /// otherwise a PRO feature.
   healthDetails('health_details'),
 
-  /// More of the things a free account is rationed on: budgets become
-  /// unlimited, and goals, debts, wallets, recurring rules, darets and
-  /// seasons each get more room.
+  /// More of the things a free account is rationed on: budgets,
+  /// goals, debts, wallets, recurring rules, darets, seasons and
+  /// subscriptions each get more room.
   higherLimits('higher_limits');
 
   const ReferralReward(this.id);
@@ -95,11 +95,11 @@ abstract final class ReferralRewards {
   /// These sit above the free allowances in [FeatureCatalog] and below what
   /// PRO gives, so a reward never overtakes a subscription.
   static const Map<Feature, int> _raised = <Feature, int>{
-    Feature.categoryBudgets: -1, // unlimited: this feeds "safe to spend today"
+    Feature.categoryBudgets: 10, // no limit is PRO's (owner, 2026-12-24)
     Feature.goals: 4,
     Feature.debts: 5,
     Feature.wallets: 4,
-    Feature.recurringRules: 8,
+    Feature.recurringRules: 10,
     Feature.darets: 3,
     Feature.seasons: 3,
     Feature.subscriptions: 2, // one more than FREE; the rest is PRO
