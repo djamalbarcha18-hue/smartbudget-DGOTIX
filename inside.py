@@ -13,8 +13,10 @@ def add(btn,amount,cat,kind=None):
     if kind: press(kind,t=3)
     e=edits(); tap(e[0]); time.sleep(1); sh('input text '+amount); time.sleep(1); sh('input keyevent 4'); time.sleep(1.5)
     press('Select a category',t=5,wait=2.5); shot('categories_'+amount); press(cat,t=5,wait=2); shot('ready_'+amount)
-    press('Save',last=True,t=5,wait=3); shot('saved_'+amount)
-add('Add your income','3000.50','Salary'); add('Quick entry','125.25','Groceries'); 
+    if not find('Save'): sh('input keyevent 4'); time.sleep(1.5)
+    if not find('Save'): sh('input swipe 500 1500 500 700 300'); time.sleep(1.5)
+    press('Save',last=True,t=5,wait=4); shot('saved_'+amount)
+add('Add your income','3000.50','Base salary'); add('Quick entry','125.25','Groceries'); 
 if find('Close'): shot('still_open'); sh('input keyevent 4'); time.sleep(1)
 sh(f'am force-stop {P}'); time.sleep(2); sh(f'monkey -p {P} 1'); time.sleep(9); shot('after_restart')
 def menu(): sh('input tap 120 215'); time.sleep(2.5)
