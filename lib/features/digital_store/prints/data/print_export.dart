@@ -42,7 +42,7 @@ abstract final class PrintExport {
         logoSvg: await svg(BrandAssets.dgotixColored),
         logoMonoSvg: await svg(BrandAssets.dgotixMono),
         owlPng: owl,
-        qrSvg: ShareQr.svg(AppConfig.appShareUrl),
+        qrSvg: ShareQr.svg(AppConfig.appShareUrl, branded: false),
         poses: design.kinds.contains(StickerKind.owls)
             ? await poses(design)
             : const <OwlPose, Uint8List>{},
@@ -77,7 +77,7 @@ abstract final class PrintExport {
     return out;
   }
 
-  static String qr() => ShareQr.svg(AppConfig.appShareUrl);
+  static String qr() => ShareQr.svg(AppConfig.appShareUrl, branded: false);
 
   static Future<void> printNow(Uint8List data, PrintDesign d) =>
       Printing.layoutPdf(
