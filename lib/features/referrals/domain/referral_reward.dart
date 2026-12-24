@@ -102,7 +102,7 @@ abstract final class ReferralRewards {
     Feature.recurringRules: 10,
     Feature.darets: 3,
     Feature.seasons: 3,
-    Feature.subscriptions: 2, // one more than FREE; the rest is PRO
+    Feature.subscriptions: 4, // owner, 2026-12-24 (was 2)
   };
 
   /// The reward that opens [feature] outright (a locked one), or null.
