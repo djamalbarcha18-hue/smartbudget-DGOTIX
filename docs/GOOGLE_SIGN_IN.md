@@ -34,10 +34,21 @@ Google Cloud, on that web client:
 Supabase › Google: the web client id in **Client IDs** (it is the token's
 audience), with **Skip nonce checks** off.
 
-The Android build has no Google button for now (`GOOGLE_SIGN_IN` is not set in
-android.yml): its version is Google's native sign-in (Credential Manager), for
-the Play Store build. It needs an Android OAuth client (package name + SHA-1 of
-the signing key) and the same `signInWithIdToken`.
+## The Android app: Google's account window (no browser)
+
+android.yml passes both flags. The button opens Google's own window
+(Credential Manager, `lib/features/auth/data/google_native.dart`); the ID token
+is made for the **website's** client id, so nothing changes in Supabase and the
+same Google account opens the same SmartBudget account.
+
+Google Cloud, in the same project as that web client: two **Android** OAuth
+clients, both with the package `com.dgotix.smartbudget`, one for each SHA-1:
+- the **app signing key** (the app installed from Google Play);
+- the **upload key** (the APK installed from GitHub Actions).
+
+Both are in Play Console > the app > App integrity > App signing. Without them
+Google answers "[16] Account reauth failed" or "[28444] Developer console is
+not set up correctly".
 
 ## Turning it on (the owner, once)
 
