@@ -1,0 +1,20 @@
+name: Known vulnerabilities in the packages
+on:
+  push:
+    branches: ["tools/deps-check"]
+permissions: {contents: read}
+jobs:
+  osv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: |
+          python3 - <<'P'
+          import re,json,urllib.request
+          s=open('pubspec.lock').read()
+          pk=re.findall(r'^  (\S+):\n(?:    .*\n)*?    source: hosted\n    version: "([^"]+)"',s,re.M)
+          q=[{"package":{"name":n,"ecosystem":"Pub"},"version":v} for n,v in pk]+[{"package":{"name":"@supabase/supabase-js","ecosystem":"npm"},"version":"2.117.2"}]
+          r=json.load(urllib.request.urlopen(urllib.request.Request('https://api.osv.dev/v1/querybatch',json.dumps({"queries":q}).encode(),{'Content-Type':'application/json'})))
+          print('CHECKED',len(q)); print('VULNERABLE',[(a['package']['name'],a['version'],[v['id'] for v in b['vulns']]) for a,b in zip(q,r['results']) if b.get('vulns')])
+          P
