@@ -109,11 +109,12 @@ jobs:
           # store app itself never sells or links to a payment
           # (AppEnv.storeFreeMode, docs/PLAY_STORE.md).
           DEFINES="$DEFINES --dart-define=BETA_ALL_ACCESS=false"
-          # «Continue with Google»: Google's own account window. The client id
-          # is the website's (public by design); Google knows the app by its
-          # package name and signing key (docs/GOOGLE_SIGN_IN.md).
-          DEFINES="$DEFINES --dart-define=GOOGLE_SIGN_IN=true"
-          DEFINES="$DEFINES --dart-define=GOOGLE_WEB_CLIENT_ID=688334531633-tdfockk2pe1a5vr4v7gu5577qcp2a2hm.apps.googleusercontent.com"
+          # «Continue with Google» is ready but OFF: an app installed from
+          # Google Play needs its app signing key (SHA-1) registered as an
+          # Android OAuth client first (docs/GOOGLE_SIGN_IN.md); without it
+          # the button only fails. Then uncomment both lines:
+          # DEFINES="$DEFINES --dart-define=GOOGLE_SIGN_IN=true"
+          # DEFINES="$DEFINES --dart-define=GOOGLE_WEB_CLIENT_ID=688334531633-tdfockk2pe1a5vr4v7gu5577qcp2a2hm.apps.googleusercontent.com"
           if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_ANON_KEY" ]; then
             DEFINES="$DEFINES --dart-define=SUPABASE_URL=$SUPABASE_URL --dart-define=SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY"
             # Commodity prices (industrial metals, steel & iron, energy,
