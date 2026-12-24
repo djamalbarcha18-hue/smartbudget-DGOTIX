@@ -13,18 +13,8 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with: {ref: main, path: app}
-      - uses: actions/setup-java@v4
-        with: {distribution: temurin, java-version: "17"}
-      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
-        with: {flutter-version: "3.47.5"}
-      - run: |
-          cd app; flutter pub get --enforce-lockfile >/dev/null
-          flutter build apk --release --target-platform android-x64 --dart-define=STORE_BUILD=true --dart-define=BETA_ALL_ACCESS=false --dart-define=INDEXED_DB=true --dart-define=PRO_THEMES_LAUNCH=true | tail -3
-          cp build/app/outputs/flutter-apk/app-release.apk /tmp/app.apk
-      - uses: actions/upload-artifact@v4
-        with: {name: local-apk, path: /tmp/app.apk, retention-days: 1}
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh run download 51673613066 -R ${{ github.repository }} -n local-apk -D /tmp
       - run: |
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL; df -h / | tail -1
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules >/dev/null
