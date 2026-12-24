@@ -2630,5 +2630,12 @@
   "storeProHomeCardHint": "Chagua mtindo, rangi na takwimu zinazoonyeshwa",
   "storeProColoursHint": "Chagua kila rangi mwenyewe",
   "homeColorForest": "Kijani cha msitu",
-  "homeMoreOptions": "Chaguo zaidi"
+  "homeMoreOptions": "Chaguo zaidi",
+  "authErrRateLimit": "Umejaribu mara nyingi kwa muda mfupi. Subiri dakika moja, kisha ujaribu tena.",
+  "authConfirmTitle": "Angalia barua pepe yako",
+  "authConfirmTip": "Hujaipata? Angalia folda ya spam, au itume tena.",
+  "authResendEmail": "Tuma barua pepe tena",
+  "authResentEmail": "Imetumwa tena. Inaweza kuchukua dakika moja kufika.",
+  "authGoogleHint": "Je, ulifungua akaunti kwenye tovuti kwa Google? Weka nenosiri la barua pepe hiyo hiyo kwa msimbo tutakaokutumia, kisha uingie hapa.",
+  "authGoogleHintAction": "Weka nenosiri"
 }

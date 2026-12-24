@@ -2630,5 +2630,12 @@
   "storeProHomeCardHint": "스타일, 색상, 표시할 숫자를 골라요",
   "storeProColoursHint": "모든 색을 직접 골라요",
   "homeColorForest": "포레스트 그린",
-  "homeMoreOptions": "옵션 더 보기"
+  "homeMoreOptions": "옵션 더 보기",
+  "authErrRateLimit": "짧은 시간에 너무 많이 시도했어요. 1분 뒤에 다시 시도하세요.",
+  "authConfirmTitle": "이메일을 확인하세요",
+  "authConfirmTip": "받지 못했나요? 스팸함을 확인하거나 다시 보내세요.",
+  "authResendEmail": "이메일 다시 보내기",
+  "authResentEmail": "다시 보냈어요. 도착하는 데 1분쯤 걸릴 수 있어요.",
+  "authGoogleHint": "웹사이트에서 Google로 계정을 만들었나요? 보내 드리는 코드로 같은 이메일의 비밀번호를 설정한 뒤 여기서 로그인하세요.",
+  "authGoogleHintAction": "비밀번호 설정"
 }

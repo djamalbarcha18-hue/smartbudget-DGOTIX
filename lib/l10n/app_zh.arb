@@ -2630,5 +2630,12 @@
   "storeProHomeCardHint": "自选样式、颜色和显示的数字",
   "storeProColoursHint": "每种颜色都由你挑选",
   "homeColorForest": "森林绿",
-  "homeMoreOptions": "更多选项"
+  "homeMoreOptions": "更多选项",
+  "authErrRateLimit": "短时间内尝试次数过多。请等一分钟再试。",
+  "authConfirmTitle": "查看你的邮箱",
+  "authConfirmTip": "没收到？请查看垃圾邮件文件夹，或重新发送。",
+  "authResendEmail": "重新发送邮件",
+  "authResentEmail": "已重新发送，可能需要一分钟才能收到。",
+  "authGoogleHint": "你是在网站上用 Google 创建的账户吗？用我们发送的验证码为同一邮箱设置密码，然后在这里登录。",
+  "authGoogleHintAction": "设置密码"
 }

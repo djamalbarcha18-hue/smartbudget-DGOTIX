@@ -3071,5 +3071,12 @@
   "storeProHomeCardHint": "Choose its style, its colour and the figures it shows",
   "storeProColoursHint": "Pick each colour by hand",
   "homeColorForest": "Forest",
-  "homeMoreOptions": "More options"
+  "homeMoreOptions": "More options",
+  "authErrRateLimit": "Too many attempts in a short time. Wait a minute, then try again.",
+  "authConfirmTitle": "Check your email",
+  "authConfirmTip": "Didn't get it? Look in the spam folder, or send it again.",
+  "authResendEmail": "Send the email again",
+  "authResentEmail": "Sent again. It can take a minute to arrive.",
+  "authGoogleHint": "Did you create your account on the website with Google? Set a password for the same email with a code we send you, then sign in here.",
+  "authGoogleHintAction": "Set a password"
 }

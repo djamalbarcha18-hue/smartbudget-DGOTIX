@@ -2630,5 +2630,12 @@
   "storeProHomeCardHint": "Zgjidh stilin, ngjyrën dhe shifrat që tregon",
   "storeProColoursHint": "Zgjidh vetë çdo ngjyrë",
   "homeColorForest": "E gjelbër pylli",
-  "homeMoreOptions": "Më shumë opsione"
+  "homeMoreOptions": "Më shumë opsione",
+  "authErrRateLimit": "Shumë përpjekje në pak kohë. Prit një minutë, pastaj provo përsëri.",
+  "authConfirmTitle": "Shiko email-in",
+  "authConfirmTip": "Nuk të erdhi? Shiko te dosja spam ose dërgoje përsëri.",
+  "authResendEmail": "Ridërgo email-in",
+  "authResentEmail": "U dërgua përsëri. Mund të duhet një minutë.",
+  "authGoogleHint": "E krijove llogarinë në faqen e internetit me Google? Vendos një fjalëkalim për të njëjtin email me një kod që të dërgojmë, pastaj hyr këtu.",
+  "authGoogleHintAction": "Vendos fjalëkalim"
 }

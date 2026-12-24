@@ -1,9 +1,11 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 
+import 'package:smartbudget/features/auth/data/google_native.dart';
 import 'package:smartbudget/features/auth/domain/auth_failure.dart';
 import 'package:smartbudget/features/auth/domain/auth_repository.dart';
 import 'package:smartbudget/features/auth/domain/auth_user.dart';
+import 'package:smartbudget/features/auth/domain/google_nonce.dart';
 
 /// Real authentication backed by Supabase.
 ///
@@ -35,7 +37,7 @@ class SupabaseAuthRepository implements AuthRepository {
       if (user == null) throw const AuthFailure(AuthFailureKind.unknown);
       return user;
     } on sb.AuthException catch (e) {
-      throw _failure(e);
+      throw authFailureOf(e);
     } catch (e) {
       throw AuthFailure(AuthFailureKind.unknown, e.toString());
     }
@@ -69,7 +71,7 @@ class SupabaseAuthRepository implements AuthRepository {
       if (res.session == null) return null;
       return _map(created);
     } on sb.AuthException catch (e) {
-      throw _failure(e);
+      throw authFailureOf(e);
     } catch (e) {
       throw AuthFailure(AuthFailureKind.unknown, e.toString());
     }
@@ -83,6 +85,11 @@ class SupabaseAuthRepository implements AuthRepository {
 
   @override
   Future<void> signInWithGoogle() async {
+    if (GoogleNative.supported) {
+      final GoogleNonce nonce = GoogleNonce.create();
+      final String token = await GoogleNative.idToken(nonce.hashed);
+      return signInWithGoogleIdToken(idToken: token, nonce: nonce.raw);
+    }
     try {
       final bool opened = await _client.auth.signInWithOAuth(
         sb.OAuthProvider.google,
@@ -93,7 +100,7 @@ class SupabaseAuthRepository implements AuthRepository {
       );
       if (!opened) throw const AuthFailure(AuthFailureKind.network);
     } on sb.AuthException catch (e) {
-      throw _failure(e);
+      throw authFailureOf(e);
     } on AuthFailure {
       rethrow;
     } catch (e) {
@@ -113,18 +120,23 @@ class SupabaseAuthRepository implements AuthRepository {
         nonce: nonce,
       );
     } on sb.AuthException catch (e) {
-      throw _failure(e);
+      throw authFailureOf(e);
     } catch (e) {
       throw AuthFailure(AuthFailureKind.unknown, e.toString());
     }
   }
 
   @override
-  Future<void> signOut() => _client.auth.signOut();
+  Future<void> signOut() async {
+    await GoogleNative.forget();
+    await _client.auth.signOut();
+  }
 
   @override
-  Future<void> signOutEverywhere() =>
-      _client.auth.signOut(scope: sb.SignOutScope.global);
+  Future<void> signOutEverywhere() async {
+    await GoogleNative.forget();
+    await _client.auth.signOut(scope: sb.SignOutScope.global);
+  }
 
   @override
   Future<void> sendPasswordReset(
@@ -133,7 +145,7 @@ class SupabaseAuthRepository implements AuthRepository {
       await _client.auth
           .resetPasswordForEmail(email.trim(), captchaToken: captchaToken);
     } on sb.AuthException catch (e) {
-      throw _failure(e);
+      throw authFailureOf(e);
     } catch (e) {
       throw AuthFailure(AuthFailureKind.unknown, e.toString());
     }
@@ -153,8 +165,14 @@ class SupabaseAuthRepository implements AuthRepository {
         email: email.trim(),
         token: code.trim(),
       );
+    } on sb.AuthRetryableFetchException catch (e) {
+      // Not sent: the code is still good.
+      throw authFailureOf(e);
     } on sb.AuthException catch (e) {
-      throw AuthFailure(AuthFailureKind.invalidCode, e.message);
+      final AuthFailure f = authFailureOf(e);
+      throw f.kind == AuthFailureKind.rateLimited
+          ? f
+          : AuthFailure(AuthFailureKind.invalidCode, e.message);
     } catch (e) {
       throw AuthFailure(AuthFailureKind.network, e.toString());
     }
@@ -163,9 +181,16 @@ class SupabaseAuthRepository implements AuthRepository {
     try {
       await _client.auth.updateUser(sb.UserAttributes(password: newPassword));
     } on sb.AuthException catch (e) {
-      // Don't leave a half-finished recovery session signed in.
-      await _safeSignOut();
-      throw AuthFailure(AuthFailureKind.weakPassword, e.message);
+      // The password they "forgot", typed again: it is already the account's
+      // password, and the code proved the e-mail is theirs. Signed in.
+      if (!isSamePassword(e)) {
+        // Don't leave a half-finished recovery session signed in.
+        await _safeSignOut();
+        final AuthFailure f = authFailureOf(e);
+        throw f.kind == AuthFailureKind.network
+            ? f
+            : AuthFailure(AuthFailureKind.weakPassword, e.message);
+      }
     } catch (e) {
       await _safeSignOut();
       throw AuthFailure(AuthFailureKind.unknown, e.toString());
@@ -178,6 +203,21 @@ class SupabaseAuthRepository implements AuthRepository {
       await _client.auth.signOut(scope: sb.SignOutScope.others);
     } catch (_) {
       // The other sessions still expire with their refresh tokens.
+    }
+  }
+
+  @override
+  Future<void> resendConfirmation(
+      {required String email, String? captchaToken}) async {
+    try {
+      await _client.auth.resend(
+          type: sb.OtpType.signup,
+          email: email.trim(),
+          captchaToken: captchaToken);
+    } on sb.AuthException catch (e) {
+      throw authFailureOf(e);
+    } catch (e) {
+      throw AuthFailure(AuthFailureKind.unknown, e.toString());
     }
   }
 
@@ -212,33 +252,64 @@ class SupabaseAuthRepository implements AuthRepository {
           u.userMetadata?['avatar_url'] ?? u.userMetadata?['picture']),
     );
   }
-
-  AuthFailure _failure(sb.AuthException e) {
-    final String msg = e.message.toLowerCase();
-    if (msg.contains('captcha')) {
-      return AuthFailure(AuthFailureKind.captchaFailed, e.message);
-    }
-    if (msg.contains('already registered') || msg.contains('already in use')) {
-      return AuthFailure(AuthFailureKind.emailAlreadyInUse, e.message);
-    }
-    if (msg.contains('not confirmed')) {
-      return AuthFailure(AuthFailureKind.emailNotConfirmed, e.message);
-    }
-    if (msg.contains('invalid login') || msg.contains('invalid credentials')) {
-      return AuthFailure(AuthFailureKind.invalidCredentials, e.message);
-    }
-    if (msg.contains('token') || msg.contains('otp') || msg.contains('expired')) {
-      return AuthFailure(AuthFailureKind.invalidCode, e.message);
-    }
-    if (msg.contains('password')) {
-      return AuthFailure(AuthFailureKind.weakPassword, e.message);
-    }
-    if (msg.contains('not found')) {
-      return AuthFailure(AuthFailureKind.userNotFound, e.message);
-    }
-    if (msg.contains('network') || msg.contains('timeout')) {
-      return AuthFailure(AuthFailureKind.network, e.message);
-    }
-    return AuthFailure(AuthFailureKind.unknown, e.message);
-  }
 }
+
+/// What an error from Supabase Auth means for the user. Its error code decides
+/// when there is one; the wording only for older answers without a code.
+AuthFailure authFailureOf(sb.AuthException e) {
+  // The request never got an answer (no connection, the server out of reach).
+  // Checked first: the library quotes the failed address in the message, and
+  // ".../token?grant_type=password" would read as a wrong code or password.
+  if (e is sb.AuthRetryableFetchException) {
+    return AuthFailure(
+        e.statusCode == null ? AuthFailureKind.network : AuthFailureKind.unknown,
+        e.message);
+  }
+  final AuthFailureKind? byCode = switch (e.code) {
+    'over_request_rate_limit' ||
+    'over_email_send_rate_limit' =>
+      AuthFailureKind.rateLimited,
+    'captcha_failed' => AuthFailureKind.captchaFailed,
+    'user_already_exists' || 'email_exists' => AuthFailureKind.emailAlreadyInUse,
+    'email_not_confirmed' => AuthFailureKind.emailNotConfirmed,
+    'invalid_credentials' => AuthFailureKind.invalidCredentials,
+    'otp_expired' => AuthFailureKind.invalidCode,
+    'weak_password' => AuthFailureKind.weakPassword,
+    _ => null,
+  };
+  if (byCode != null) return AuthFailure(byCode, e.message);
+  if (e.statusCode == '429') {
+    return AuthFailure(AuthFailureKind.rateLimited, e.message);
+  }
+  final String msg = e.message.toLowerCase();
+  if (msg.contains('captcha')) {
+    return AuthFailure(AuthFailureKind.captchaFailed, e.message);
+  }
+  if (msg.contains('already registered') || msg.contains('already in use')) {
+    return AuthFailure(AuthFailureKind.emailAlreadyInUse, e.message);
+  }
+  if (msg.contains('not confirmed')) {
+    return AuthFailure(AuthFailureKind.emailNotConfirmed, e.message);
+  }
+  if (msg.contains('invalid login') || msg.contains('invalid credentials')) {
+    return AuthFailure(AuthFailureKind.invalidCredentials, e.message);
+  }
+  if (msg.contains('token') || msg.contains('otp') || msg.contains('expired')) {
+    return AuthFailure(AuthFailureKind.invalidCode, e.message);
+  }
+  if (msg.contains('password')) {
+    return AuthFailure(AuthFailureKind.weakPassword, e.message);
+  }
+  if (msg.contains('not found')) {
+    return AuthFailure(AuthFailureKind.userNotFound, e.message);
+  }
+  if (msg.contains('network') || msg.contains('timeout')) {
+    return AuthFailure(AuthFailureKind.network, e.message);
+  }
+  return AuthFailure(AuthFailureKind.unknown, e.message);
+}
+
+/// The new password equals the current one.
+bool isSamePassword(sb.AuthException e) =>
+    e.code == 'same_password' ||
+    e.message.toLowerCase().contains('should be different from the old');

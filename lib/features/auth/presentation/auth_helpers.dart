@@ -50,6 +50,10 @@ abstract final class AuthValidators {
   }
 }
 
+/// Whether [error] is only the user closing the human check: say nothing.
+bool isAuthCancelled(Object error) =>
+    error is AuthFailure && error.kind == AuthFailureKind.cancelled;
+
 /// Maps a backend-agnostic [AuthFailure] to a localized, user-facing message.
 String authFailureMessage(Object error, AppLocalizations l) {
   if (error is! AuthFailure) return l.authErrUnknown;
@@ -62,6 +66,7 @@ String authFailureMessage(Object error, AppLocalizations l) {
     AuthFailureKind.emailNotConfirmed => l.authErrNotConfirmed,
     AuthFailureKind.network => l.authErrNetwork,
     AuthFailureKind.captchaFailed => l.authErrCaptcha,
-    AuthFailureKind.unknown => l.authErrUnknown,
+    AuthFailureKind.rateLimited => l.authErrRateLimit,
+    AuthFailureKind.cancelled || AuthFailureKind.unknown => l.authErrUnknown,
   };
 }

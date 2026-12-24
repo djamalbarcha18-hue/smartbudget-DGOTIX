@@ -4,11 +4,11 @@ import 'package:flutter/widgets.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import 'package:smartbudget/core/env/app_env.dart';
+import 'package:smartbudget/features/auth/presentation/captcha/captcha.dart';
 
 /// The Turnstile check page (web/turnstile.html on the app's site) in a
 /// WebView; it reports back through the `TurnstileBridge` channel. The
-/// WebView stays on that page. [onResult] gets the token, or null when the
-/// check failed.
+/// WebView stays on that page. [onResult] gets how the check ended.
 class TurnstileView extends StatefulWidget {
   const TurnstileView({
     super.key,
@@ -17,7 +17,7 @@ class TurnstileView extends StatefulWidget {
   });
 
   final Map<String, String> query;
-  final ValueChanged<String?> onResult;
+  final ValueChanged<CaptchaAnswer> onResult;
 
   @override
   State<TurnstileView> createState() => _TurnstileViewState();
@@ -43,7 +43,9 @@ class _TurnstileViewState extends State<TurnstileView> {
             : NavigationDecision.prevent;
       },
       onWebResourceError: (WebResourceError e) {
-        if (e.isForMainFrame ?? true) _finish(null);
+        if (e.isForMainFrame ?? true) {
+          _finish(const CaptchaAnswer.unreachable());
+        }
       },
     ))
     ..loadRequest(_page);
@@ -57,16 +59,13 @@ class _TurnstileViewState extends State<TurnstileView> {
       return;
     }
     if (data is! Map) return;
-    final Object? token = data['token'];
-    _finish(data['type'] == 'token' && token is String && token.isNotEmpty
-        ? token
-        : null);
+    _finish(CaptchaAnswer.fromMessage(data));
   }
 
-  void _finish(String? token) {
+  void _finish(CaptchaAnswer answer) {
     if (_done) return;
     _done = true;
-    widget.onResult(token);
+    widget.onResult(answer);
   }
 
   @override

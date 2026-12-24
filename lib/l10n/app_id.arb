@@ -2630,5 +2630,12 @@
   "storeProHomeCardHint": "Pilih gaya, warna, dan angka yang ditampilkan",
   "storeProColoursHint": "Pilih setiap warna sendiri",
   "homeColorForest": "Hijau hutan",
-  "homeMoreOptions": "Opsi lainnya"
+  "homeMoreOptions": "Opsi lainnya",
+  "authErrRateLimit": "Terlalu banyak percobaan dalam waktu singkat. Tunggu satu menit, lalu coba lagi.",
+  "authConfirmTitle": "Periksa email Anda",
+  "authConfirmTip": "Belum menerimanya? Lihat folder spam, atau kirim ulang.",
+  "authResendEmail": "Kirim ulang email",
+  "authResentEmail": "Sudah dikirim ulang. Mungkin perlu satu menit untuk sampai.",
+  "authGoogleHint": "Membuat akun di situs web dengan Google? Buat kata sandi untuk email yang sama dengan kode yang kami kirim, lalu masuk di sini.",
+  "authGoogleHintAction": "Buat kata sandi"
 }

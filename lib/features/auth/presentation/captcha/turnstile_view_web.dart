@@ -4,9 +4,11 @@ import 'dart:ui_web' as ui_web;
 import 'package:flutter/widgets.dart';
 import 'package:web/web.dart' as web;
 
+import 'package:smartbudget/features/auth/presentation/captcha/captcha.dart';
+
 /// The Turnstile check page (web/turnstile.html) framed from this same site.
 /// It reports back with postMessage; only messages from that frame and this
-/// origin are read. [onResult] gets the token, or null when the check failed.
+/// origin are read. [onResult] gets how the check ended.
 class TurnstileView extends StatefulWidget {
   const TurnstileView({
     super.key,
@@ -15,7 +17,7 @@ class TurnstileView extends StatefulWidget {
   });
 
   final Map<String, String> query;
-  final ValueChanged<String?> onResult;
+  final ValueChanged<CaptchaAnswer> onResult;
 
   @override
   State<TurnstileView> createState() => _TurnstileViewState();
@@ -50,12 +52,8 @@ class _TurnstileViewState extends State<TurnstileView> {
     if (!e.source.strictEquals(_frame.contentWindow).toDart) return;
     final Object? data = e.data.dartify();
     if (data is! Map || data['source'] != 'sb-turnstile') return;
-    final Object? token = data['token'];
     _done = true;
-    widget.onResult(
-        data['type'] == 'token' && token is String && token.isNotEmpty
-            ? token
-            : null);
+    widget.onResult(CaptchaAnswer.fromMessage(data));
   }
 
   @override

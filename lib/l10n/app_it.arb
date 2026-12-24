@@ -2630,5 +2630,12 @@
   "storeProHomeCardHint": "Scegli stile, colore e cifre da mostrare",
   "storeProColoursHint": "Scegli ogni colore a mano",
   "homeColorForest": "Foresta",
-  "homeMoreOptions": "Altre opzioni"
+  "homeMoreOptions": "Altre opzioni",
+  "authErrRateLimit": "Troppi tentativi in poco tempo. Aspetta un minuto e riprova.",
+  "authConfirmTitle": "Controlla la tua e-mail",
+  "authConfirmTip": "Non è arrivata? Guarda nella cartella spam oppure inviala di nuovo.",
+  "authResendEmail": "Invia di nuovo l’e-mail",
+  "authResentEmail": "Inviata di nuovo. Può impiegare un minuto ad arrivare.",
+  "authGoogleHint": "Hai creato l’account sul sito con Google? Imposta una password per la stessa e-mail con un codice che ti inviamo, poi accedi qui.",
+  "authGoogleHintAction": "Imposta una password"
 }

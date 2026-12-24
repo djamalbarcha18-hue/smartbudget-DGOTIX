@@ -2630,5 +2630,12 @@
   "storeProHomeCardHint": "Stilini, rengini ve gösterdiği rakamları seç",
   "storeProColoursHint": "Her rengi kendin seç",
   "homeColorForest": "Orman yeşili",
-  "homeMoreOptions": "Daha fazla seçenek"
+  "homeMoreOptions": "Daha fazla seçenek",
+  "authErrRateLimit": "Kısa sürede çok fazla deneme yapıldı. Bir dakika bekleyip tekrar dene.",
+  "authConfirmTitle": "E-postanı kontrol et",
+  "authConfirmTip": "Gelmedi mi? Spam klasörüne bak ya da yeniden gönder.",
+  "authResendEmail": "E-postayı yeniden gönder",
+  "authResentEmail": "Yeniden gönderildi. Ulaşması bir dakika sürebilir.",
+  "authGoogleHint": "Hesabını web sitesinde Google ile mi oluşturdun? Sana göndereceğimiz kodla aynı e-posta için bir şifre belirle, sonra buradan giriş yap.",
+  "authGoogleHintAction": "Şifre belirle"
 }

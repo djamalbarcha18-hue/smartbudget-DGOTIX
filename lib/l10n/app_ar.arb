@@ -2829,5 +2829,12 @@
   "storeProHomeCardHint": "اختر شكلها ولونها والأرقام التي تظهر عليها",
   "storeProColoursHint": "اختر كل لون بنفسك",
   "homeColorForest": "أخضر الغابة",
-  "homeMoreOptions": "خيارات أكثر"
+  "homeMoreOptions": "خيارات أكثر",
+  "authErrRateLimit": "محاولات كثيرة في وقت قصير. انتظر دقيقة ثم حاول مرة أخرى.",
+  "authConfirmTitle": "افتح بريدك",
+  "authConfirmTip": "لم تصلك الرسالة؟ ابحث في مجلد الرسائل غير المرغوبة (Spam)، أو أعد إرسالها.",
+  "authResendEmail": "أعد إرسال الرسالة",
+  "authResentEmail": "أرسلناها مرة أخرى. قد تصل خلال دقيقة.",
+  "authGoogleHint": "هل أنشأت حسابك في الموقع بزر Google؟ أنشئ كلمة مرور للبريد نفسه برمز يصلك عليه، ثم ادخل بها هنا.",
+  "authGoogleHintAction": "أنشئ كلمة مرور"
 }

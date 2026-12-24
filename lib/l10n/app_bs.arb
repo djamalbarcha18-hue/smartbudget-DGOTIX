@@ -2630,5 +2630,12 @@
   "storeProHomeCardHint": "Izaberi stil, boju i brojke koje prikazuje",
   "storeProColoursHint": "Izaberi svaku boju ručno",
   "homeColorForest": "Šumska zelena",
-  "homeMoreOptions": "Više opcija"
+  "homeMoreOptions": "Više opcija",
+  "authErrRateLimit": "Previše pokušaja za kratko vrijeme. Sačekaj minutu, pa pokušaj ponovo.",
+  "authConfirmTitle": "Provjeri e-poštu",
+  "authConfirmTip": "Nije stigla? Pogledaj u neželjenoj pošti ili je pošalji ponovo.",
+  "authResendEmail": "Ponovo pošalji poruku",
+  "authResentEmail": "Ponovo poslano. Može potrajati minutu.",
+  "authGoogleHint": "Jesi li račun napravio na web stranici preko Googlea? Postavi lozinku za istu e-poštu pomoću koda koji ti šaljemo, pa se prijavi ovdje.",
+  "authGoogleHintAction": "Postavi lozinku"
 }

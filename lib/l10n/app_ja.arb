@@ -2630,5 +2630,12 @@
   "storeProHomeCardHint": "スタイル、色、表示する数字を選べます",
   "storeProColoursHint": "色はすべて自分で選べます",
   "homeColorForest": "フォレスト",
-  "homeMoreOptions": "その他のオプション"
+  "homeMoreOptions": "その他のオプション",
+  "authErrRateLimit": "短時間に試行回数が多すぎます。1分待ってからもう一度お試しください。",
+  "authConfirmTitle": "メールを確認してください",
+  "authConfirmTip": "届きませんか？迷惑メールフォルダを確認するか、再送信してください。",
+  "authResendEmail": "メールを再送信",
+  "authResentEmail": "再送信しました。届くまで1分ほどかかることがあります。",
+  "authGoogleHint": "ウェブサイトで Google を使ってアカウントを作成しましたか？お送りするコードで同じメールアドレスのパスワードを設定し、ここでログインしてください。",
+  "authGoogleHintAction": "パスワードを設定"
 }

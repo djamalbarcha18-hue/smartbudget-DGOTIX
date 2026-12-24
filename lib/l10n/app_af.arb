@@ -2630,5 +2630,12 @@
   "storeProHomeCardHint": "Kies die styl, die kleur en die syfers wat dit wys",
   "storeProColoursHint": "Kies elke kleur self",
   "homeColorForest": "Woudgroen",
-  "homeMoreOptions": "Meer opsies"
+  "homeMoreOptions": "Meer opsies",
+  "authErrRateLimit": "Te veel pogings in ’n kort tyd. Wag ’n minuut en probeer dan weer.",
+  "authConfirmTitle": "Kyk na jou e-pos",
+  "authConfirmTip": "Nie ontvang nie? Kyk in die gemorsposvouer, of stuur dit weer.",
+  "authResendEmail": "Stuur die e-pos weer",
+  "authResentEmail": "Weer gestuur. Dit kan ’n minuut neem om aan te kom.",
+  "authGoogleHint": "Het jy jou rekening op die webwerf met Google geskep? Stel ’n wagwoord vir dieselfde e-pos met ’n kode wat ons stuur, en meld dan hier aan.",
+  "authGoogleHintAction": "Stel ’n wagwoord"
 }
