@@ -21,7 +21,9 @@ void main() {
   });
 
   test('the next milestone and what is left to reach it', () {
-    expect(j(0).nextMilestone, 3);
+    expect(j(0).nextMilestone, 1);
+    expect(j(0).friendsToNext, 1);
+    expect(j(1).nextMilestone, 3);
     expect(j(2).friendsToNext, 1);
     expect(j(4, <ReferralReward>[ReferralReward.higherLimits]).nextMilestone,
         6);
@@ -38,20 +40,23 @@ void main() {
     expect(j(12).fractionToNext, 1);
   });
 
-  test('the three steps show picked, pickable and locked in order', () {
+  test('the first friend, then the three picks show picked, pickable and locked in order', () {
     final List<JourneyStep> s =
         j(7, <ReferralReward>[ReferralReward.salarySplit]).steps;
-    expect(s.map((JourneyStep e) => e.friends), <int>[3, 6, 9]);
+    expect(s.map((JourneyStep e) => e.friends), <int>[1, 3, 6, 9]);
     expect(s.map((JourneyStep e) => e.state), <JourneyStepState>[
+      JourneyStepState.picked,
       JourneyStepState.picked,
       JourneyStepState.pickable,
       JourneyStepState.locked,
     ]);
-    expect(s.first.reward, ReferralReward.salarySplit);
+    expect(s.first.reward, ReferralReward.monthsCompare);
+    expect(s[1].reward, ReferralReward.salarySplit);
+    expect(j(0).steps.first.state, JourneyStepState.locked);
   });
 
   test('what is left to pick, and when it is all done', () {
-    final RewardJourney done = j(9, ReferralReward.values);
+    final RewardJourney done = j(9, ReferralRewards.picks);
     expect(done.complete, isTrue);
     expect(done.remaining, isEmpty);
     expect(

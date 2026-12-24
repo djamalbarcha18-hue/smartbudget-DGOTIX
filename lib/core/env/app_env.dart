@@ -136,6 +136,15 @@ abstract final class AppEnv {
   static const bool digitalStore = !storeBuild &&
       (kDebugMode || bool.fromEnvironment('DIGITAL_STORE', defaultValue: false));
 
+  /// Crypto (holdings, prices, USDT in the converter): on the website, not in
+  /// the Google Play build for now. Google asks an organization account of
+  /// apps with crypto wallets; this one only notes amounts, and leaving it
+  /// out avoids the question at the first review (owner, 2026-12-25). Data
+  /// already saved is kept, synced and counted in the zakat. Back with
+  /// `--dart-define=CRYPTO=true`.
+  static const bool crypto =
+      !storeBuild || bool.fromEnvironment('CRYPTO', defaultValue: false);
+
   /// Challenges (no-side-spending runs), put aside for a later update: not
   /// every user wants behaviour challenges, so they are hidden in every
   /// published build. Shown in debug builds and with

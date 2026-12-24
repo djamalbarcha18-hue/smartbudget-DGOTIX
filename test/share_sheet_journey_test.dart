@@ -43,7 +43,7 @@ void main() {
   testWidgets('the share sheet shows the ladder and the progress',
       (WidgetTester tester) async {
     await _pump(tester, activated: 1);
-    for (final String s in <String>['3 friends', '6 friends', '9 friends']) {
+    for (final String s in <String>['1 friend', '3 friends', '6 friends', '9 friends']) {
       expect(find.text(s), findsOneWidget);
     }
     expect(find.text('2 more friends to your next reward'), findsOneWidget);

@@ -252,6 +252,7 @@ GoRouter buildRouter(Ref ref) {
             pageBuilder: (BuildContext context, GoRouterState state) =>
                 const DsPage<void>(child: MetalsPage()),
           ),
+          if (AppEnv.crypto)
           GoRoute(
             path: '/crypto',
             pageBuilder: (BuildContext context, GoRouterState state) =>

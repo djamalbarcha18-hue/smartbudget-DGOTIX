@@ -161,24 +161,31 @@ class _LengthChips extends ConsumerWidget {
                 borderRadius: DsRadius.brSm,
                 border: Border.all(color: on ? c.brand : Colors.transparent),
               ),
-              child: Row(
+              // The whole name always: smaller on a narrow phone, with the
+              // lock over it, never cut ("Quarte…").
+              child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  Flexible(
-                    child: Text(
-                      _lengthLabel(p, l),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          color: on ? c.brand : c.textMuted,
-                          fontWeight: on ? FontWeight.w800 : FontWeight.w600),
+                  if (!full)
+                    Icon(
+                        locked
+                            ? Icons.lock_outline_rounded
+                            : Icons.check_rounded,
+                        size: 13,
+                        color: locked ? c.textFaint : c.brand),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        _lengthLabel(p, l),
+                        maxLines: 1,
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                            color: on ? c.brand : c.textMuted,
+                            fontWeight: on ? FontWeight.w800 : FontWeight.w600),
+                      ),
                     ),
                   ),
-                  if (locked) ...<Widget>[
-                    const SizedBox(width: 3),
-                    Icon(Icons.lock_outline_rounded,
-                        size: 13, color: c.textFaint),
-                  ],
                 ],
               ),
             ),

@@ -2637,5 +2637,10 @@
   "authResendEmail": "重新发送邮件",
   "authResentEmail": "已重新发送，可能需要一分钟才能收到。",
   "authGoogleHint": "你是在网站上用 Google 创建的账户吗？用我们发送的验证码为同一邮箱设置密码，然后在这里登录。",
-  "authGoogleHintAction": "设置密码"
+  "authGoogleHintAction": "设置密码",
+  "featMonthChart": "月度曲线：支出、收入与结余",
+  "upgradeInviteBodyOne": "或邀请一位朋友：对方加入并确认邮箱后，“{feature}”就会为你开放。",
+  "inviteFirstFriend": "第一位朋友为你开放：{feature}。",
+  "journeyStepOneFriend": "1 位朋友",
+  "passwordToggle": "显示或隐藏密码"
 }

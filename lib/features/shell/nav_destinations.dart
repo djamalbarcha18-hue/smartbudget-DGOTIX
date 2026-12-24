@@ -118,6 +118,7 @@ abstract final class AppNav {
           if ((isLaunched(d) || _inTesting(d)) &&
               (!d.islamic || IslamicFeatures.enabled.value) &&
               _optionalOn(d.section) &&
+              (AppEnv.crypto || d.section != AppSection.crypto) &&
               (d.section != AppSection.ramadan || RamadanMenu.visible))
             d,
       ];

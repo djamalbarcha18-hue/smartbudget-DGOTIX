@@ -177,7 +177,7 @@ The catalog is the source of truth; this is the intended shape:
 |---|---|---|
 | Transactions, categories, dashboard, quick entry | ✅ unlimited | ✅ |
 | Home card | plain card: net, income, expenses, difference | premium card (pace line, own figures and colour) |
-| Performance tab | one month at a time (any month, from the top bar), no comparison, no notes | + week, 30 days, 3/6/12 months, custom dates, comparison with the period before, the 12 months side by side, notes, month-end forecast |
+| Performance tab | one month at a time (any month, from the top bar), no comparison, no notes; the 12 months side by side open with the first invited friend | + the curve of the month, week, 30 days, 3/6/12 months, custom dates, comparison with the period before, the 12 months side by side, notes, month-end forecast |
 | Zakat calculator, app lock, challenges and badges | ✅ | ✅ |
 | On-device receipt OCR | ✅ unlimited | ✅ |
 | Wallets | 2 (incl. General), base currency only | unlimited, any currency |

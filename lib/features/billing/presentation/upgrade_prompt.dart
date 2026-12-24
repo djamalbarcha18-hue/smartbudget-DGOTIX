@@ -25,7 +25,8 @@ String featureTitle(AppLocalizations l, Feature f) => switch (f) {
       Feature.cloudOcr => l.featCloudOcr,
       Feature.advancedReports => l.featAdvancedReports,
       Feature.cloudSyncFull => l.featSync,
-      Feature.portfolioFull => l.featMarkets,
+      // Its name mentions crypto, which this build may leave out.
+      Feature.portfolioFull => AppEnv.crypto ? l.featMarkets : l.navMarkets,
       Feature.parallelRates => l.featParallelRates,
       Feature.reportPdf => l.featReportPdf,
       Feature.reportTrends => l.featReportTrends,
@@ -52,7 +53,20 @@ String featureTitle(AppLocalizations l, Feature f) => switch (f) {
       Feature.metalsAdvanced => l.featMetalsAdvanced,
       Feature.luxuryHome => l.featLuxuryHome,
       Feature.performanceFull => l.featPerformanceFull,
+      Feature.monthChart => l.featMonthChart,
+      Feature.monthsCompare => l.sectionMonthlyComparison,
     };
+
+/// Whether a single friend opens [f] (a milestone, not a pick).
+bool _byOneFriend(Feature f) {
+  final ReferralReward? r = ReferralRewards.opensWith(f);
+  return r != null && ReferralRewards.friendsFor(r) == 1;
+}
+
+/// How inviting friends opens the locked feature [f].
+String inviteUnlockText(AppLocalizations l, Feature f) => _byOneFriend(f)
+    ? l.upgradeInviteBodyOne(featureTitle(l, f))
+    : l.upgradeInviteBodyUnlock(featureTitle(l, f));
 
 /// One tap to invite: opens the app's own share sheet (branded card, progress
 /// to the reward, a button per channel, the personal invite link and QR), so
@@ -223,7 +237,7 @@ class UpgradeSheet extends ConsumerWidget {
               const SizedBox(height: DsSpacing.md),
               Text(
                   inviteUnlock
-                      ? l.upgradeInviteBodyUnlock(name)
+                      ? inviteUnlockText(l, decision.feature)
                       : inviteLimit! < 0
                           ? l.upgradeInviteBodyUnlimited(name)
                           : l.upgradeInviteBody(name, inviteLimit!),
@@ -231,7 +245,9 @@ class UpgradeSheet extends ConsumerWidget {
                   style: t.bodySmall?.copyWith(color: c.textMuted)),
               const SizedBox(height: DsSpacing.sm),
               DsButton(
-                label: l.upgradeInviteCta,
+                label: inviteUnlock && _byOneFriend(decision.feature)
+                    ? l.shareTabInvite
+                    : l.upgradeInviteCta,
                 icon: Icons.card_giftcard_rounded,
                 variant: DsButtonVariant.secondary,
                 onPressed: () =>
@@ -295,14 +311,16 @@ class LockedFeatureCard extends ConsumerWidget {
                     style: t.bodySmall?.copyWith(color: c.textMuted)),
                 if (invite) ...<Widget>[
                   const SizedBox(height: DsSpacing.xs),
-                  Text(l.upgradeInviteBodyUnlock(featureTitle(l, feature)),
+                  Text(inviteUnlockText(l, feature),
                       style: t.bodySmall?.copyWith(color: c.textMuted)),
                   Align(
                     alignment: AlignmentDirectional.centerStart,
                     child: TextButton.icon(
                       onPressed: () => shareInviteLink(context, ref),
                       icon: const Icon(Icons.card_giftcard_rounded, size: 16),
-                      label: Text(l.upgradeInviteCta),
+                      label: Text(_byOneFriend(feature)
+                          ? l.shareTabInvite
+                          : l.upgradeInviteCta),
                     ),
                   ),
                 ],

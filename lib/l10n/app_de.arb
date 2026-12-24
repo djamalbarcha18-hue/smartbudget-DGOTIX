@@ -2637,5 +2637,10 @@
   "authResendEmail": "E-Mail erneut senden",
   "authResentEmail": "Erneut gesendet. Es kann eine Minute dauern.",
   "authGoogleHint": "Hast du dein Konto auf der Website mit Google erstellt? Lege mit einem Code, den wir dir schicken, ein Passwort für dieselbe E-Mail-Adresse fest und melde dich dann hier an.",
-  "authGoogleHintAction": "Passwort festlegen"
+  "authGoogleHintAction": "Passwort festlegen",
+  "featMonthChart": "Monatskurve: Ausgaben, Einnahmen und Saldo",
+  "upgradeInviteBodyOne": "Oder lade einen Freund ein: Sobald er beitritt und seine E-Mail bestätigt, wird „{feature}“ für dich freigeschaltet.",
+  "inviteFirstFriend": "Dein erster Freund schaltet frei: {feature}.",
+  "journeyStepOneFriend": "1 Freund",
+  "passwordToggle": "Passwort anzeigen oder verbergen"
 }

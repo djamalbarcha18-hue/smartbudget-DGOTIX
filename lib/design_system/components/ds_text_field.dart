@@ -5,6 +5,7 @@ import 'package:smartbudget/design_system/components/currency_suffix.dart';
 import 'package:smartbudget/design_system/components/latin_digits_formatter.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
+import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
 /// Standardized text input for the DGOTIX design system.
 class DsTextField extends StatefulWidget {
@@ -108,6 +109,8 @@ class _DsTextFieldState extends State<DsTextField> {
                 : Icon(widget.prefixIcon, size: 18, color: c.textMuted),
             suffixIcon: widget.obscure
                 ? IconButton(
+                    tooltip:
+                        AppLocalizations.of(context).passwordToggle,
                     onPressed: () => setState(() => _obscured = !_obscured),
                     icon: Icon(
                       _obscured

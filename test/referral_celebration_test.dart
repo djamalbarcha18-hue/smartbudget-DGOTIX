@@ -72,6 +72,15 @@ void main() {
     expect(find.byIcon(Icons.celebration_rounded), findsNothing);
   });
 
+  testWidgets('the first friend: the note names what opened',
+      (WidgetTester tester) async {
+    final ProviderContainer c = await _pump(tester, seen: 0);
+    await _settle(tester);
+    expect(c.read(_count), 1);
+    expect(find.text('Unlocked: Monthly comparison'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 10));
+  });
+
   testWidgets('three friends: the note says the reward is ready',
       (WidgetTester tester) async {
     final ProviderContainer c = await _pump(tester, seen: 2);

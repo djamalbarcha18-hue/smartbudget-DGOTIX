@@ -203,7 +203,10 @@ class _ReferralCelebrationState extends ConsumerState<ReferralCelebration> {
       final AppLocalizations l = AppLocalizations.of(context);
       _show(j.picksAvailable > 0
           ? l.journeyCelebrateReady
-          : l.journeyCelebrateJoined(j.friendsToNext));
+          : seen < 1
+              // The first friend: the monthly comparison is open now.
+              ? '${l.inviteUnlocked}: ${l.sectionMonthlyComparison}'
+              : l.journeyCelebrateJoined(j.friendsToNext));
     } catch (_) {
       // A note is a nicety: never let it break anything.
     }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/features/markets/presentation/market_attribution.dart';
 import 'package:smartbudget/core/money/amount_input.dart';
 import 'package:smartbudget/core/money/currency.dart';
@@ -93,7 +94,7 @@ class _ExchangeRatesPageState extends ConsumerState<ExchangeRatesPage> {
     final List<Currency> choices = <Currency>[
       for (final Currency cur in currencies) ...<Currency>[
         cur,
-        if (cur.code == 'USD') _usdt,
+        if (AppEnv.crypto && cur.code == 'USD') _usdt,
       ],
     ];
     final Map<String, double> convRates = <String, double>{
@@ -325,11 +326,14 @@ class _ExchangeRatesPageState extends ConsumerState<ExchangeRatesPage> {
       context: context,
       builder: (BuildContext ctx) => AlertDialog(
         title: Text('${cur.code} · ${l.rateVsUsd}'),
-        content: TextField(
-          inputFormatters: LatinDigitsFormatter.only,
-          controller: ctrl,
-          autofocus: true,
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        content: Semantics(
+          label: '${cur.code} · ${l.rateVsUsd}',
+          child: TextField(
+            inputFormatters: LatinDigitsFormatter.only,
+            controller: ctrl,
+            autofocus: true,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          ),
         ),
         actions: <Widget>[
           TextButton(

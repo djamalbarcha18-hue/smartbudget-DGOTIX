@@ -11,7 +11,7 @@ YANG BISA ANDA LAKUKAN
 • Skor kesehatan keuangan, dengan penjelasan apa yang membantu dan apa yang merugikan (Pro).
 • Laporan bulanan dengan ekspor PDF, serta laporan kuartalan dan tahunan (Pro).
 • Kalkulator zakat dengan hitung mundur haul.
-• Kurs langsung dan harga emas, serta pasar kripto (Pro).
+• Kurs langsung dan harga emas, serta pasar komoditas (Pro).
 • DGOTIX AI: tanyakan pengeluaran Anda dengan bahasa sehari-hari (Pro).
 
 Fitur bertanda Pro memerlukan akun dengan paket Pro berbayar. Paket gratis membatasi jumlah beberapa item, seperti dompet dan target.

@@ -82,21 +82,22 @@ void main() {
     expect(bar.value, closeTo(2 / 3, 0.001));
   });
 
-  testWidgets('the three steps are locked until the friends are there',
+  testWidgets('the four steps are locked until the friends are there',
       (WidgetTester tester) async {
     await tester.pumpWidget(_host(code: 'AB23CD45'));
     await tester.pumpAndSettle();
     final AppLocalizations l = await _l();
     expect(find.byIcon(Icons.lock_outline_rounded),
-        findsNWidgets(ReferralReward.values.length));
+        findsNWidgets(ReferralRewards.picks.length + 1));
     expect(find.byIcon(Icons.check_circle_rounded), findsNothing);
+    expect(find.text(l.journeyStepOneFriend), findsOneWidget);
     for (final int n in <int>[3, 6, 9]) {
       expect(find.text(l.journeyStepFriends(n)), findsOneWidget);
     }
     expect(find.text(l.journeyPickTitle), findsNothing);
   });
 
-  testWidgets('a picked reward is marked on its step, and only that one',
+  testWidgets('a picked reward is marked on its step, beside the first friend's',
       (WidgetTester tester) async {
     await tester.pumpWidget(_host(
       code: 'AB23CD45',
@@ -105,9 +106,9 @@ void main() {
     ));
     await tester.pumpAndSettle();
     final AppLocalizations l = await _l();
-    expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.check_circle_rounded), findsNWidgets(2));
     expect(find.byIcon(Icons.lock_outline_rounded),
-        findsNWidgets(ReferralReward.values.length - 1));
+        findsNWidgets(ReferralRewards.picks.length - 1));
     expect(find.text(l.planFeatSalarySplit), findsOneWidget);
     // The one pick is used: nothing is waiting.
     expect(find.text(l.journeyPickTitle), findsNothing);
@@ -155,6 +156,10 @@ void main() {
         l.journeyAllDone,
         l.journeyCelebrateReady,
         l.journeyStepFriends(3),
+        l.journeyStepOneFriend,
+        l.inviteFirstFriend('x'),
+        l.upgradeInviteBodyOne('x'),
+        l.featMonthChart,
         l.journeyCelebrateJoined(2),
         l.inviteBody,
         l.inviteLink,
