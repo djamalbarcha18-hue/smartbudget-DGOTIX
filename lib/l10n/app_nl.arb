@@ -2638,7 +2638,7 @@
   "authResentEmail": "Opnieuw verstuurd. Het kan een minuut duren.",
   "authGoogleHint": "Heb je je account op de website met Google gemaakt? Stel met een code die we je sturen een wachtwoord in voor hetzelfde e-mailadres en log dan hier in.",
   "authGoogleHintAction": "Wachtwoord instellen",
-  "featMonthChart": "Maandcurve: uitgaven, inkomsten en saldo",
+  "featMonthChart": "Maandcurve",
   "upgradeInviteBodyOne": "Of nodig één vriend uit: zodra die meedoet en het e-mailadres bevestigt, gaat “{feature}” voor je open.",
   "inviteFirstFriend": "Je eerste vriend opent: {feature}.",
   "journeyStepOneFriend": "1 vriend",

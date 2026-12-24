@@ -2837,7 +2837,7 @@
   "authResentEmail": "أرسلناها مرة أخرى. قد تصل خلال دقيقة.",
   "authGoogleHint": "هل أنشأت حسابك في الموقع بزر Google؟ أنشئ كلمة مرور للبريد نفسه برمز يصلك عليه، ثم ادخل بها هنا.",
   "authGoogleHintAction": "أنشئ كلمة مرور",
-  "featMonthChart": "المنحنى الشهري: المصروفات والدخل والصافي",
+  "featMonthChart": "لوحة المنحنى الشهري",
   "upgradeInviteBodyOne": "أو ادعُ صديقًا واحدًا: عندما ينضم ويؤكد بريده، تُفتح لك «{feature}».",
   "inviteFirstFriend": "أول صديق يفتح لك: {feature}.",
   "journeyStepOneFriend": "صديق واحد",

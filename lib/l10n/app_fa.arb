@@ -2638,7 +2638,7 @@
   "authResentEmail": "دوباره فرستاده شد. ممکن است یک دقیقه طول بکشد.",
   "authGoogleHint": "حساب خود را در وب‌سایت با Google ساخته‌اید؟ با کدی که می‌فرستیم برای همان ایمیل رمز عبور بگذارید و سپس اینجا وارد شوید.",
   "authGoogleHintAction": "تعیین رمز عبور",
-  "featMonthChart": "منحنی ماه: هزینه‌ها، درآمد و خالص",
+  "featMonthChart": "منحنی ماه",
   "upgradeInviteBodyOne": "یا یک دوست را دعوت کنید: وقتی بپیوندد و ایمیلش را تأیید کند، «{feature}» برای شما باز می‌شود.",
   "inviteFirstFriend": "نخستین دوست شما این را باز می‌کند: {feature}.",
   "journeyStepOneFriend": "۱ دوست",

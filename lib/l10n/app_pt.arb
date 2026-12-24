@@ -2638,7 +2638,7 @@
   "authResentEmail": "Enviado de novo. Pode levar um minuto para chegar.",
   "authGoogleHint": "Criou sua conta no site com o Google? Defina uma senha para o mesmo e-mail com um código que enviamos e entre aqui.",
   "authGoogleHintAction": "Definir uma senha",
-  "featMonthChart": "Curva do mês: despesas, receitas e saldo",
+  "featMonthChart": "Curva do mês",
   "upgradeInviteBodyOne": "Ou convide um amigo: quando ele entrar e confirmar o e-mail, “{feature}” abre para você.",
   "inviteFirstFriend": "O seu primeiro amigo abre: {feature}.",
   "journeyStepOneFriend": "1 amigo",
