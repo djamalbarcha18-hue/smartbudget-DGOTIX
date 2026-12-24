@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
@@ -70,7 +71,7 @@ class SalarySplitCard extends ConsumerWidget {
                             Icon(Icons.lock_outline_rounded,
                                 size: 12, color: c.brand),
                             const SizedBox(width: 3),
-                            Text(planName(l, tier),
+                            Text(lockTierName(l, tier),
                                 style: t.labelSmall?.copyWith(
                                     color: c.brand,
                                     fontWeight: FontWeight.w700)),
@@ -86,10 +87,14 @@ class SalarySplitCard extends ConsumerWidget {
                 DsButton(
                   label: gate.allowed
                       ? l.splitSuggest
-                      : l.splitUnlock(planName(l, tier)),
+                      : (AppEnv.storeFreeMode
+                          ? l.storePlanTitle
+                          : l.splitUnlock(planName(l, tier))),
                   icon: gate.allowed
                       ? Icons.auto_awesome_outlined
-                      : Icons.arrow_upward_rounded,
+                      : AppEnv.storeFreeMode
+                          ? Icons.workspace_premium_outlined
+                          : Icons.arrow_upward_rounded,
                   variant: gate.allowed
                       ? DsButtonVariant.primary
                       : DsButtonVariant.secondary,
