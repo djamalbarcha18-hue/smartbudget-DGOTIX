@@ -405,9 +405,16 @@ class PerformanceTab extends ConsumerWidget {
         Row(
           children: <Widget>[
             Expanded(
-              child: Text(l.dashTabPerformance,
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                // One line on the smallest phones too.
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(l.dashTabPerformance,
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.w700, color: context.inkPrimary)),
+                ),
+              ),
             ),
             const _PeriodPicker(),
             // The PDF is made on the reports page (its rules per report
