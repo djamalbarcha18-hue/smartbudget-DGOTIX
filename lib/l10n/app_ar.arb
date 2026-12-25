@@ -2841,5 +2841,8 @@
   "upgradeInviteBodyOne": "أو ادعُ صديقًا واحدًا: عندما ينضم ويؤكد بريده، تُفتح لك «{feature}».",
   "inviteFirstFriend": "أول صديق يفتح لك: {feature}.",
   "journeyStepOneFriend": "صديق واحد",
-  "passwordToggle": "إظهار كلمة المرور أو إخفاؤها"
+  "passwordToggle": "إظهار كلمة المرور أو إخفاؤها",
+  "authProSameEmail": "لتفعيل Pro، سجّل الدخول بنفس البريد الذي تستخدمه في تطبيق SmartBudget.",
+  "subSameAccount": "يعمل Pro أيضًا في تطبيق الهاتف: سجّل الدخول فيه بالبريد {email}.",
+  "@subSameAccount": { "placeholders": { "email": { "type": "String" } } }
 }

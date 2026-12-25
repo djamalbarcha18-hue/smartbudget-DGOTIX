@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -10,6 +11,7 @@ import 'package:smartbudget/design_system/components/latin_digits_formatter.dart
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
+import 'package:smartbudget/features/auth/application/auth_controller.dart';
 import 'package:smartbudget/features/billing/application/entitlement_controller.dart';
 import 'package:smartbudget/features/billing/data/checkout_service.dart';
 import 'package:smartbudget/features/billing/data/coupon_service.dart';
@@ -219,6 +221,7 @@ class _CurrentPlanCard extends ConsumerWidget {
     final DsColors c = context.dsColors;
     final TextTheme t = Theme.of(context).textTheme;
     final String? date = _fmtDate(sub.currentPeriodEnd);
+    final String? email = ref.watch(authControllerProvider).user?.email;
 
     return Padding(
       padding: const EdgeInsets.only(bottom: DsSpacing.md),
@@ -254,6 +257,13 @@ class _CurrentPlanCard extends ConsumerWidget {
                           : l.subRenews(date),
                       style: t.labelSmall?.copyWith(color: c.textMuted),
                     ),
+                  ],
+                  // Bought on the website: where else it works, and with
+                  // which account (the address kept left to right).
+                  if (kIsWeb && sub.isPaidActive && email != null) ...<Widget>[
+                    const SizedBox(height: DsSpacing.xs),
+                    Text(l.subSameAccount('\u2066$email\u2069'),
+                        style: t.bodySmall),
                   ],
                 ],
               ),

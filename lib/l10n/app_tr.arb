@@ -2642,5 +2642,7 @@
   "upgradeInviteBodyOne": "Ya da bir arkadaşını davet et: katılıp e-postasını doğruladığında “{feature}” sana açılır.",
   "inviteFirstFriend": "İlk arkadaşın şunu açar: {feature}.",
   "journeyStepOneFriend": "1 arkadaş",
-  "passwordToggle": "Şifreyi göster veya gizle"
+  "passwordToggle": "Şifreyi göster veya gizle",
+  "authProSameEmail": "Pro’yu etkinleştirmek için SmartBudget uygulamasında kullandığınız e-postayla giriş yapın.",
+  "subSameAccount": "Pro telefon uygulamasında da çalışır: orada {email} ile giriş yapın."
 }

@@ -2642,5 +2642,7 @@
   "upgradeInviteBodyOne": "یا یک دوست را دعوت کنید: وقتی بپیوندد و ایمیلش را تأیید کند، «{feature}» برای شما باز می‌شود.",
   "inviteFirstFriend": "نخستین دوست شما این را باز می‌کند: {feature}.",
   "journeyStepOneFriend": "۱ دوست",
-  "passwordToggle": "نمایش یا پنهان کردن گذرواژه"
+  "passwordToggle": "نمایش یا پنهان کردن گذرواژه",
+  "authProSameEmail": "برای فعال کردن Pro، با همان ایمیلی وارد شوید که در برنامهٔ SmartBudget استفاده می‌کنید.",
+  "subSameAccount": "Pro در برنامهٔ تلفن هم کار می‌کند: آنجا با {email} وارد شوید."
 }

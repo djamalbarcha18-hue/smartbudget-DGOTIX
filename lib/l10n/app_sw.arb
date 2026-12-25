@@ -2642,5 +2642,7 @@
   "upgradeInviteBodyOne": "Au alika rafiki mmoja: akijiunga na kuthibitisha barua pepe, “{feature}” itafunguka kwako.",
   "inviteFirstFriend": "Rafiki yako wa kwanza anafungua: {feature}.",
   "journeyStepOneFriend": "Rafiki 1",
-  "passwordToggle": "Onyesha au ficha nenosiri"
+  "passwordToggle": "Onyesha au ficha nenosiri",
+  "authProSameEmail": "Ili kuwasha Pro, ingia kwa barua pepe ile ile unayotumia kwenye programu ya SmartBudget.",
+  "subSameAccount": "Pro inafanya kazi pia kwenye programu ya simu: ingia huko kwa {email}."
 }

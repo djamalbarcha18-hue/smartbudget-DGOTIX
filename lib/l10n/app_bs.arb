@@ -2642,5 +2642,7 @@
   "upgradeInviteBodyOne": "Ili pozovite jednog prijatelja: kad se pridruži i potvrdi e-poštu, otvara vam se „{feature}“.",
   "inviteFirstFriend": "Prvi prijatelj vam otvara: {feature}.",
   "journeyStepOneFriend": "1 prijatelj",
-  "passwordToggle": "Prikaži ili sakrij lozinku"
+  "passwordToggle": "Prikaži ili sakrij lozinku",
+  "authProSameEmail": "Da aktiviraš Pro, prijavi se istim e-mailom koji koristiš u aplikaciji SmartBudget.",
+  "subSameAccount": "Pro radi i u aplikaciji na telefonu: tamo se prijavi sa {email}."
 }

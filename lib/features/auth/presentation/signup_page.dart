@@ -19,11 +19,19 @@ import 'package:smartbudget/features/auth/presentation/captcha/captcha.dart';
 import 'package:smartbudget/features/auth/presentation/widgets/confirm_email_panel.dart';
 import 'package:smartbudget/features/auth/presentation/widgets/google_account_hint.dart';
 import 'package:smartbudget/features/auth/presentation/widgets/google_sign_in_button.dart';
+import 'package:smartbudget/features/auth/presentation/widgets/pro_visitor_note.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 class SignupPage extends ConsumerStatefulWidget {
-  const SignupPage({super.key});
+  const SignupPage({super.key, this.from, this.forPro = false});
+
+  /// The page asked for before signing in (`?from=`), opened afterwards.
+  final String? from;
+
+  /// Came to the website for Pro (dgotix.com/pro): says which account to use,
+  /// with «Continue with Google» first (one tap, no password).
+  final bool forPro;
 
   @override
   ConsumerState<SignupPage> createState() => _SignupPageState();
@@ -50,7 +58,7 @@ class _SignupPageState extends ConsumerState<SignupPage> {
 
   void _toLogin() {
     ref.read(authEmailDraftProvider.notifier).state = _email.text.trim();
-    context.go('/login');
+    context.go(keepingFrom('/login', widget.from));
   }
 
   /// From «Check your email», once the link was opened.
@@ -165,6 +173,10 @@ class _SignupPageState extends ConsumerState<SignupPage> {
           ),
           const SizedBox(height: DsSpacing.lg),
         ],
+        if (widget.forPro) ...<Widget>[
+          const ProVisitorNote(),
+          const GoogleSignInSection(first: true),
+        ],
         Form(
           key: _formKey,
           child: AutofillGroup(
@@ -216,8 +228,8 @@ class _SignupPageState extends ConsumerState<SignupPage> {
             ),
           ),
         ),
-        if (_inUse) GoogleAccountHint(email: _email),
-        const GoogleSignInSection(),
+        if (_inUse) GoogleAccountHint(email: _email, from: widget.from),
+        if (!widget.forPro) const GoogleSignInSection(),
         const SizedBox(height: DsSpacing.lg),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,

@@ -2642,5 +2642,7 @@
   "upgradeInviteBodyOne": "یا ایک دوست کو مدعو کریں: جب وہ شامل ہو کر اپنا ای میل تصدیق کر لے تو “{feature}” آپ کے لیے کھل جائے گا۔",
   "inviteFirstFriend": "آپ کا پہلا دوست یہ کھولتا ہے: {feature}۔",
   "journeyStepOneFriend": "1 دوست",
-  "passwordToggle": "پاس ورڈ دکھائیں یا چھپائیں"
+  "passwordToggle": "پاس ورڈ دکھائیں یا چھپائیں",
+  "authProSameEmail": "Pro فعال کرنے کے لیے اسی ای میل سے سائن ان کریں جو آپ SmartBudget ایپ میں استعمال کرتے ہیں۔",
+  "subSameAccount": "Pro فون ایپ میں بھی کام کرتا ہے: وہاں {email} سے سائن ان کریں۔"
 }

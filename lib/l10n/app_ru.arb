@@ -2642,5 +2642,7 @@
   "upgradeInviteBodyOne": "Или пригласите одного друга: когда он присоединится и подтвердит почту, вам откроется «{feature}».",
   "inviteFirstFriend": "Первый друг открывает: {feature}.",
   "journeyStepOneFriend": "1 друг",
-  "passwordToggle": "Показать или скрыть пароль"
+  "passwordToggle": "Показать или скрыть пароль",
+  "authProSameEmail": "Чтобы подключить Pro, войдите с тем же адресом почты, что и в приложении SmartBudget.",
+  "subSameAccount": "Pro работает и в приложении на телефоне: войдите там с адресом {email}."
 }

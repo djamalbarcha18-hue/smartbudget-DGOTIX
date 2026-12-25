@@ -2642,5 +2642,7 @@
   "upgradeInviteBodyOne": "Ose ftoni një mik: kur të bashkohet dhe të konfirmojë email-in, hapet “{feature}” për ju.",
   "inviteFirstFriend": "Miku juaj i parë hap: {feature}.",
   "journeyStepOneFriend": "1 mik",
-  "passwordToggle": "Shfaq ose fshih fjalëkalimin"
+  "passwordToggle": "Shfaq ose fshih fjalëkalimin",
+  "authProSameEmail": "Për të aktivizuar Pro, hyr me të njëjtin email që përdor në aplikacionin SmartBudget.",
+  "subSameAccount": "Pro funksionon edhe në aplikacionin e telefonit: hyr atje me {email}."
 }

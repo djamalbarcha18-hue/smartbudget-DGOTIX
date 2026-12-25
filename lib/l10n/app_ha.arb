@@ -2642,5 +2642,7 @@
   "upgradeInviteBodyOne": "Ko kuma ka gayyaci aboki ɗaya: idan ya shiga ya tabbatar da imel ɗinsa, “{feature}” zai buɗe maka.",
   "inviteFirstFriend": "Abokinka na farko yana buɗe: {feature}.",
   "journeyStepOneFriend": "Aboki 1",
-  "passwordToggle": "Nuna ko ɓoye kalmar sirri"
+  "passwordToggle": "Nuna ko ɓoye kalmar sirri",
+  "authProSameEmail": "Don kunna Pro, shiga da imel ɗin da kake amfani da shi a manhajar SmartBudget.",
+  "subSameAccount": "Pro yana aiki a manhajar waya ma: shiga can da {email}."
 }

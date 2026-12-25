@@ -24,7 +24,10 @@ import 'package:smartbudget/design_system/notifications/app_notify.dart';
 /// Supabase. In the Android app it opens Google's account window
 /// (GoogleNative). Elsewhere it opens the Supabase redirect.
 class GoogleSignInSection extends ConsumerStatefulWidget {
-  const GoogleSignInSection({super.key});
+  const GoogleSignInSection({super.key, this.first = false});
+
+  /// Above the e-mail form («or» then comes after the button).
+  final bool first;
 
   @override
   ConsumerState<GoogleSignInSection> createState() =>
@@ -119,22 +122,25 @@ class _GoogleSignInSectionState extends ConsumerState<GoogleSignInSection> {
     final AppLocalizations l = AppLocalizations.of(context);
     final DsColors c = context.dsColors;
     final TextTheme t = Theme.of(context).textTheme;
+    final List<Widget> or = <Widget>[
+      const SizedBox(height: DsSpacing.lg),
+      Row(
+        children: <Widget>[
+          Expanded(child: Divider(color: c.border)),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: DsSpacing.md),
+            child: Text(l.authOr,
+                style: t.labelMedium?.copyWith(color: c.textMuted)),
+          ),
+          Expanded(child: Divider(color: c.border)),
+        ],
+      ),
+      const SizedBox(height: DsSpacing.lg),
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        const SizedBox(height: DsSpacing.lg),
-        Row(
-          children: <Widget>[
-            Expanded(child: Divider(color: c.border)),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: DsSpacing.md),
-              child: Text(l.authOr,
-                  style: t.labelMedium?.copyWith(color: c.textMuted)),
-            ),
-            Expanded(child: Divider(color: c.border)),
-          ],
-        ),
-        const SizedBox(height: DsSpacing.lg),
+        if (!widget.first) ...or,
         if (_direct)
           _googleButton(context)
         else
@@ -174,6 +180,7 @@ class _GoogleSignInSectionState extends ConsumerState<GoogleSignInSection> {
             ),
           ),
         ),
+        if (widget.first) ...or,
       ],
     );
   }

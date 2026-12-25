@@ -2642,5 +2642,7 @@
   "upgradeInviteBodyOne": "또는 친구 한 명을 초대하세요: 가입하고 이메일을 확인하면 “{feature}” 기능이 열려요.",
   "inviteFirstFriend": "첫 친구가 여는 기능: {feature}.",
   "journeyStepOneFriend": "친구 1명",
-  "passwordToggle": "비밀번호 표시 또는 숨기기"
+  "passwordToggle": "비밀번호 표시 또는 숨기기",
+  "authProSameEmail": "Pro를 사용하려면 SmartBudget 앱에서 쓰는 것과 같은 이메일로 로그인하세요.",
+  "subSameAccount": "Pro는 휴대폰 앱에서도 작동합니다. 앱에서 {email}(으)로 로그인하세요."
 }

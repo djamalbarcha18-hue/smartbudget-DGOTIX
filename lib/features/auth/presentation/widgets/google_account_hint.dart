@@ -6,6 +6,7 @@ import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/features/auth/application/auth_controller.dart';
+import 'package:smartbudget/features/auth/presentation/auth_helpers.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
 /// For somebody who made their account on the website with Google and opens an
@@ -13,7 +14,10 @@ import 'package:smartbudget/l10n/gen/app_localizations.dart';
 /// them one. Shown after a wrong password or an address already in use;
 /// nothing where the Google button is on the page.
 class GoogleAccountHint extends ConsumerWidget {
-  const GoogleAccountHint({super.key, required this.email});
+  const GoogleAccountHint({super.key, required this.email, this.from});
+
+  /// The page asked for before signing in, kept through the reset.
+  final String? from;
 
   /// Carried to the reset screen.
   final TextEditingController email;
@@ -41,7 +45,7 @@ class GoogleAccountHint extends ConsumerWidget {
             onPressed: () {
               ref.read(authEmailDraftProvider.notifier).state =
                   email.text.trim();
-              context.go('/forgot');
+              context.go(keepingFrom('/forgot', from));
             },
             child: Text(l.authGoogleHintAction),
           ),

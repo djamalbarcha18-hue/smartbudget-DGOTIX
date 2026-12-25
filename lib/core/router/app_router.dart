@@ -127,9 +127,25 @@ GoRouter buildRouter(Ref ref) {
     },
     routes: <RouteBase>[
       GoRoute(path: '/', builder: (_, __) => const SplashPage()),
-      GoRoute(path: '/login', builder: (_, __) => const LoginPage()),
-      GoRoute(path: '/signup', builder: (_, __) => const SignupPage()),
-      GoRoute(path: '/forgot', builder: (_, __) => const ForgotPasswordPage()),
+      GoRoute(
+        path: '/login',
+        builder: (_, GoRouterState s) {
+          final String? from = safeReturnPath(s.uri.queryParameters['from']);
+          return LoginPage(from: from, forPro: cameForPro(from));
+        },
+      ),
+      GoRoute(
+        path: '/signup',
+        builder: (_, GoRouterState s) {
+          final String? from = safeReturnPath(s.uri.queryParameters['from']);
+          return SignupPage(from: from, forPro: cameForPro(from));
+        },
+      ),
+      GoRoute(
+        path: '/forgot',
+        builder: (_, GoRouterState s) => ForgotPasswordPage(
+            from: safeReturnPath(s.uri.queryParameters['from'])),
+      ),
       GoRoute(path: '/mfa', builder: (_, __) => const MfaChallengePage()),
       GoRoute(
         path: '/privacy',
@@ -445,6 +461,12 @@ String? safeReturnPath(String? path) {
   if (u.path == '/' || _authRoutes.contains(u.path)) return null;
   return path;
 }
+
+/// Whether someone signing in to open [from] came for Pro: the website's plans
+/// page (dgotix.com/pro leads there). Never in the store app, which sells
+/// nothing.
+bool cameForPro(String? from, {bool website = kIsWeb && !AppEnv.storeBuild}) =>
+    website && from != null && Uri.parse(from).path == '/plans';
 
 /// The calculator's code is fetched the first time it is opened.
 class _DeferredCalculator extends StatefulWidget {
