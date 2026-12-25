@@ -231,6 +231,7 @@ class UpgradeSheet extends ConsumerWidget {
                 UpgradePopup.show(nav.context);
               },
             ),
+            const StoreProWhere(),
             if (inviteLimit != null || inviteUnlock) ...<Widget>[
               const SizedBox(height: DsSpacing.lg),
               Divider(color: c.border, height: 1),
@@ -338,6 +339,7 @@ class LockedFeatureCard extends ConsumerWidget {
                   const SizedBox(height: DsSpacing.sm),
                   plans,
                 ],
+                const StoreProWhere(align: TextAlign.start),
               ],
             ),
           ),

@@ -44,6 +44,36 @@ String? proBenefit(AppLocalizations l, Feature f) => switch (f) {
       _ => null,
     };
 
+/// "You can subscribe to Pro on our website: dgotix.com", as plain words.
+String storeProWhereText(AppLocalizations l) =>
+    l.storeProWhere(ltr(kStoreProSite));
+
+/// The same words under a button that opens what Pro adds, everywhere the
+/// store app has one (owner's decision, 25 December 2026). Nothing on the
+/// website, and nothing for an account that already pays for Pro. Never make
+/// it tappable: see [kStoreProSite].
+class StoreProWhere extends ConsumerWidget {
+  const StoreProWhere({super.key, this.align = TextAlign.center});
+
+  final TextAlign align;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!AppEnv.storeFreeMode) return const SizedBox.shrink();
+    final Plan plan = ref.watch(remoteEntitlementProvider).valueOrNull?.plan ??
+        ref.watch(effectivePlanProvider);
+    if (plan == Plan.pro) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: DsSpacing.sm),
+      child: Text(storeProWhereText(AppLocalizations.of(context)),
+          textAlign: align,
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: context.dsColors.textPrimary,
+              fontWeight: FontWeight.w600)),
+    );
+  }
+}
+
 /// What Pro adds, in the Google Play app: features, the free plan's limits
 /// next to Pro's, and in words where to subscribe. No price, no button to
 /// buy, no link.
@@ -130,7 +160,7 @@ class StoreProContent extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 // Words only: see [kStoreProSite].
-                Text(l.storeProWhere(ltr(kStoreProSite)),
+                Text(storeProWhereText(l),
                     style: t.bodyMedium?.copyWith(
                         color: c.textPrimary, fontWeight: FontWeight.w600)),
                 const SizedBox(height: DsSpacing.xs),
@@ -162,14 +192,8 @@ class StoreProContent extends ConsumerWidget {
             ],
           ),
         ),
-        // Again at the end, for who read it all. Words only, as above.
-        if (!paid) ...<Widget>[
-          const SizedBox(height: DsSpacing.md),
-          Text(l.storeProWhere(ltr(kStoreProSite)),
-              textAlign: TextAlign.center,
-              style: t.bodyMedium?.copyWith(
-                  color: c.textPrimary, fontWeight: FontWeight.w600)),
-        ],
+        // Again at the end, for who read it all.
+        const StoreProWhere(),
       ],
     );
   }
