@@ -2,10 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:smartbudget/core/money/money.dart';
-import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/core/settings/islamic_features.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
-import 'package:smartbudget/features/exchange_rates/application/rates_controller.dart';
 import 'package:smartbudget/features/ramadan/domain/giving_baskets.dart';
 import 'package:smartbudget/features/ramadan/domain/ramadan_basket.dart';
 import 'package:smartbudget/features/ramadan/domain/ramadan_menu.dart';
@@ -15,6 +13,7 @@ import 'package:smartbudget/features/seasons/application/seasons_controller.dart
 import 'package:smartbudget/features/seasons/domain/season.dart';
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
 import 'package:smartbudget/features/transactions/domain/transaction.dart';
+import 'package:smartbudget/features/wallets/application/base_value.dart';
 import 'package:smartbudget/features/wallets/application/wallets_controller.dart';
 import 'package:smartbudget/features/wallets/domain/wallet.dart';
 
@@ -270,7 +269,6 @@ class RamadanActions {
             ));
 
     final String currency = plan.budget.currencyCode;
-    final String base = _ref.read(baseCurrencyProvider);
     final DateTime now = AppClock.now();
     for (final (String id, String category, int minor) in parts) {
       final Money amount = Money(minor, currency);
@@ -280,8 +278,7 @@ class RamadanActions {
             type: TransactionType.expense,
             category: category,
             amount: amount,
-            baseAmount:
-                WalletMath.baseValue(amount, base, _ref.read(ratesProvider)),
+            baseAmount: _ref.read(baseValueProvider)(amount),
             description: description,
             walletId: _wallet(currency),
             splitId: parts.length > 1 ? group : null,
@@ -312,8 +309,7 @@ class RamadanActions {
           type: TransactionType.expense,
           category: category,
           amount: amount,
-          baseAmount: WalletMath.baseValue(amount,
-              _ref.read(baseCurrencyProvider), _ref.read(ratesProvider)),
+          baseAmount: _ref.read(baseValueProvider)(amount),
           description: description,
           walletId: wallet,
           createdAt: now,

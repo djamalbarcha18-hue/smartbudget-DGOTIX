@@ -272,6 +272,69 @@ void main() {
       expect(b['general'], 10000000);
     });
 
+    group('a deleted foreign-currency wallet', () {
+      WalletMove move(String from, String to, Money sent, Money got) =>
+          WalletMove(
+            id: '$from-$to',
+            kind: MoveKind.transfer,
+            date: DateTime(2026, 9, 20),
+            amount: sent,
+            toAmount: got,
+            fromId: from,
+            toId: to,
+            createdAt: DateTime(2026, 9, 20),
+          );
+      final Wallet general =
+          Wallet.general('DZD', opening: const Money(10000000, 'DZD'));
+
+      test('the money sent to it comes back to General', () {
+        // 100,000 DA; 30,000 DA sent, 200 € received; the € wallet deleted.
+        final Map<String, int> b = WalletMath.balances(
+          wallets: <Wallet>[general],
+          txns: const <Transaction>[],
+          moves: <WalletMove>[
+            move('general', 'gone', const Money(3000000, 'DZD'),
+                const Money(20000, 'EUR')),
+          ],
+        );
+        expect(b['general'], 10000000);
+      });
+
+      test('sent there and back again adds nothing', () {
+        final Map<String, int> b = WalletMath.balances(
+          wallets: <Wallet>[general],
+          txns: const <Transaction>[],
+          moves: <WalletMove>[
+            move('general', 'gone', const Money(3000000, 'DZD'),
+                const Money(20000, 'EUR')),
+            move('gone', 'general', const Money(20000, 'EUR'),
+                const Money(3100000, 'DZD')),
+          ],
+        );
+        expect(b['general'], 10000000);
+      });
+
+      test('what another wallet sent it goes to General, the total stays', () {
+        final Wallet ccp = Wallet(
+          id: 'ccp',
+          name: 'CCP',
+          type: WalletType.bank,
+          opening: const Money(5000000, 'DZD'),
+          createdAt: DateTime(2026),
+        );
+        final Map<String, int> b = WalletMath.balances(
+          wallets: <Wallet>[general, ccp],
+          txns: const <Transaction>[],
+          moves: <WalletMove>[
+            move('ccp', 'gone', const Money(3000000, 'DZD'),
+                const Money(20000, 'EUR')),
+          ],
+        );
+        expect(b['ccp'], 2000000);
+        expect(b['general'], 13000000);
+      });
+    });
+
     test('the total converts to the base currency', () {
       final ({int total, List<String> missing}) t = WalletMath.totalIn(
         base: 'DZD',

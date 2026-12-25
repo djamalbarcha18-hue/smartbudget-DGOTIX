@@ -10,7 +10,6 @@ import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
-import 'package:smartbudget/features/exchange_rates/application/rates_controller.dart';
 import 'package:smartbudget/features/quick_entry/domain/bank_message.dart';
 import 'package:smartbudget/features/quick_entry/domain/quick_entry_parser.dart';
 import 'package:smartbudget/features/quick_entry/presentation/shared_text_listener.dart';
@@ -22,6 +21,7 @@ import 'package:smartbudget/features/transactions/application/transactions_contr
 import 'package:smartbudget/features/transactions/domain/categories.dart';
 import 'package:smartbudget/features/transactions/domain/transaction.dart';
 import 'package:smartbudget/features/transactions/presentation/transaction_editor_sheet.dart';
+import 'package:smartbudget/features/wallets/application/base_value.dart';
 import 'package:smartbudget/features/wallets/application/wallets_controller.dart';
 import 'package:smartbudget/features/wallets/domain/wallet.dart';
 import 'package:smartbudget/features/wallets/presentation/wallet_text.dart';
@@ -166,8 +166,7 @@ class _QuickEntrySheetState extends ConsumerState<QuickEntrySheet> {
           type: e.type,
           category: e.category,
           amount: money,
-          baseAmount: WalletMath.baseValue(
-              money, ref.read(baseCurrencyProvider), ref.read(ratesProvider)),
+          baseAmount: ref.read(baseValueProvider)(money),
           description: e.description,
           walletId: wallet == Wallet.generalId ? null : wallet,
           createdAt: AppClock.now(),
