@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:smartbudget/core/storage/record_lists.dart';
 import 'package:smartbudget/features/app_lock/domain/lock_config.dart';
 
 /// Wrong PIN / recovery attempts and the wait they impose, kept on the device
@@ -73,9 +74,12 @@ abstract final class LockStore {
     }
   }
 
-  /// "Forgot PIN": wipes everything this app stored on the device.
+  /// "Forgot PIN": wipes everything this app stored on the device; throws
+  /// when it couldn't. The PIN is in the part that goes last, so the lock
+  /// only comes off once the records behind it are gone.
   static Future<void> eraseDevice() async {
+    await RecordLists.current.eraseAll();
     final SharedPreferences p = await SharedPreferences.getInstance();
-    await p.clear();
+    if (!await p.clear()) throw StateError('not erased');
   }
 }

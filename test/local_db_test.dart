@@ -51,6 +51,12 @@ Future<Map<String, Map<String, dynamic>>> _rows(
   };
 }
 
+/// A device where the database can be neither opened nor removed.
+class _BrokenFactory implements idb.IdbFactory {
+  @override
+  dynamic noSuchMethod(Invocation invocation) => throw StateError('broken');
+}
+
 Future<String?> _pref(String key) async {
   final SharedPreferences p = await SharedPreferences.getInstance();
   return p.getString(key);
@@ -401,6 +407,33 @@ void main() {
       seed(<String, Object>{});
       await chooseRecordLists(enabled: false, factory: factory);
       expect(RecordLists.current, isA<PrefsRecordLists>());
+    });
+  });
+
+  group('erasing the device', () {
+    test('no record of any account is left', () async {
+      seed(<String, Object>{
+        'sb_txns_$_u1': jsonEncode(<Object>[_t('a', 1)]),
+        'sb_txns_$_u2': jsonEncode(<Object>[_t('x', 9)]),
+      });
+      await _ids(_u1);
+      await _ids(_u2);
+      await db.eraseAll();
+      expect(await _rows(factory, 'sb_txns_$_u1'), isEmpty);
+      expect(await _rows(factory, 'sb_txns_$_u2'), isEmpty);
+      // Nothing comes back either once the other copy is gone too.
+      final SharedPreferences p = await SharedPreferences.getInstance();
+      await p.clear();
+      expect(await _ids(_u1), isEmpty);
+    });
+
+    test('a database that held records and cannot be erased is said', () async {
+      seed(<String, Object>{LocalDbRecordLists.usedKey: true});
+      await expectLater(
+          LocalDbRecordLists(_BrokenFactory()).eraseAll(), throwsStateError);
+      // One never used here (a private window) holds nothing to erase.
+      seed(<String, Object>{});
+      await LocalDbRecordLists(_BrokenFactory()).eraseAll();
     });
   });
 

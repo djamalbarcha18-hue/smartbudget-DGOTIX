@@ -401,6 +401,31 @@ class LocalDbRecordLists implements RecordLists {
   }
 
   @override
+  Future<void> eraseAll() async {
+    final Database? db = await _open();
+    if (db != null && !_closed) {
+      final Transaction txn = db.transactionList(
+          <String>[_records, _meta, _quarantine], idbModeReadWrite);
+      await _finish(txn, <Future<Object?>>[
+        for (final String store in <String>[_records, _meta, _quarantine])
+          txn.objectStore(store).clear(),
+      ]);
+    } else {
+      // It can't be read here, but may still hold records: the whole
+      // database goes.
+      try {
+        await _factory.deleteDatabase(name).timeout(const Duration(seconds: 8));
+      } catch (_) {
+        final SharedPreferences p = await SharedPreferences.getInstance();
+        // Never used on this device (e.g. a private window): nothing in it.
+        if (p.getBool(usedKey) == true) rethrow;
+      }
+    }
+    _known.clear();
+    _mirrored.clear();
+  }
+
+  @override
   Future<void> move(String from, String to) async {
     final Database? db = await _open();
     if (db == null || _closed) return;
