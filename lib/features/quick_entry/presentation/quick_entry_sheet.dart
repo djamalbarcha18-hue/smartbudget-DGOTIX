@@ -6,6 +6,7 @@ import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
+import 'package:smartbudget/design_system/components/above_keyboard.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
@@ -48,9 +49,7 @@ class QuickEntrySheet extends ConsumerStatefulWidget {
         isScrollControlled: true,
         useSafeArea: true,
         backgroundColor: Colors.transparent,
-        builder: (_) => Padding(
-          padding:
-              EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+        builder: (_) => AboveKeyboard(
           child: QuickEntrySheet(date: date),
         ),
       ),
@@ -230,6 +229,8 @@ class _QuickEntrySheetState extends ConsumerState<QuickEntrySheet> {
         wallets.firstWhere((Wallet w) => w.id == (id ?? defaultWallet),
             orElse: () => wallets.first);
     final bool blocked = _entries.any(_noWallet);
+    final bool typing =
+        _entries.isNotEmpty && MediaQuery.viewInsetsOf(context).bottom > 0;
 
     String dayLabel(DateTime d) {
       final int diff =
@@ -296,16 +297,29 @@ class _QuickEntrySheetState extends ConsumerState<QuickEntrySheet> {
                   ),
                 ],
               ),
-              const SizedBox(height: DsSpacing.md),
-              Text(l.quickHint,
-                  style: t.bodySmall?.copyWith(color: c.textMuted)),
-              // Sharing a bank message is the Android app's share sheet.
-              if (!kIsWeb &&
-                  defaultTargetPlatform == TargetPlatform.android) ...<Widget>[
-                const SizedBox(height: DsSpacing.xs),
-                Text(l.shareSmsTip,
-                    style: t.bodySmall?.copyWith(color: c.textMuted)),
-              ],
+              // Once something is typed the tips give their room to what was
+              // read and to Save: on a small phone the keyboard takes half
+              // the screen. One child either way, so the field below keeps
+              // its place, its focus and the keyboard.
+              Visibility(
+                visible: !typing,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    const SizedBox(height: DsSpacing.md),
+                    Text(l.quickHint,
+                        style: t.bodySmall?.copyWith(color: c.textMuted)),
+                    // Sharing a bank message is the Android app's share sheet.
+                    if (!kIsWeb &&
+                        defaultTargetPlatform ==
+                            TargetPlatform.android) ...<Widget>[
+                      const SizedBox(height: DsSpacing.xs),
+                      Text(l.shareSmsTip,
+                          style: t.bodySmall?.copyWith(color: c.textMuted)),
+                    ],
+                  ],
+                ),
+              ),
               const SizedBox(height: DsSpacing.md),
               TextField(
                 controller: _text,
