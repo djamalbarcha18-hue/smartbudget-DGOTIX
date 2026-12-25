@@ -150,6 +150,8 @@ class EntitlementController extends Notifier<Entitlement> {
 /// shows the last-known plan instantly; a failed one returns null and leaves
 /// the cache as it was.
 final remoteEntitlementProvider = FutureProvider<Entitlement?>((ref) async {
+  // tools/store-shots only: ?plan=free is an account that never tried Pro.
+  if (Uri.base.queryParameters['plan'] == 'free') return Entitlement.free;
   if (!AppEnv.hasSupabase) return null;
   if (!ref.watch(authControllerProvider).isAuthenticated) {
     return Entitlement.free;
