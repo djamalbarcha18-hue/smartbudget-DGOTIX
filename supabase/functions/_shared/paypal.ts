@@ -93,6 +93,8 @@ export async function createPaypalSubscription(
       plan_id: planId,
       custom_id: userId,
       application_context: {
+        // Shown to the buyer instead of the PayPal account holder's own name.
+        brand_name: "SmartBudget by DGOTIX",
         user_action: "SUBSCRIBE_NOW",
         shipping_preference: "NO_SHIPPING",
         ...(returnUrl ? { return_url: returnUrl } : {}),

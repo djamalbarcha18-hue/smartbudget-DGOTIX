@@ -1,4 +1,4 @@
-import { paypalPaidUntil, plausiblePaypalSignature, tokenLifetimeS } from "./paypal.ts";
+import { createPaypalSubscription, paypalPaidUntil, plausiblePaypalSignature, tokenLifetimeS } from "./paypal.ts";
 
 function eq(a: unknown, b: unknown) {
   if (a !== b) throw new Error(`expected ${String(b)}, got ${String(a)}`);
@@ -64,4 +64,28 @@ Deno.test("paypalPaidUntil: what is left of the paid period after a cancellation
   eq(until("soon", "never", "monthly"), null);
   // Month ends: Jan 31 + 1 month is Feb 28.
   eq(paypalPaidUntil(null, "2027-01-31T08:00:00Z", "monthly", new Date("2027-02-01T00:00:00Z")), "2027-02-28T08:00:00.000Z");
+});
+
+Deno.test("the buyer sees the brand, not the account holder's name", async () => {
+  const realFetch = globalThis.fetch;
+  // deno-lint-ignore no-explicit-any
+  let sent: any;
+  globalThis.fetch = (_url: string | URL | Request, init?: RequestInit) => {
+    sent = JSON.parse(String(init?.body));
+    return Promise.resolve(
+      new Response(JSON.stringify({
+        links: [{ rel: "approve", href: "https://www.paypal.com/x" }],
+      })),
+    );
+  };
+  try {
+    const url = await createPaypalSubscription("t", "P-PRO", "user-1");
+    if (url !== "https://www.paypal.com/x") throw new Error(`url: ${url}`);
+    if (sent.application_context.brand_name !== "SmartBudget by DGOTIX") {
+      throw new Error("brand_name missing");
+    }
+    if (sent.custom_id !== "user-1") throw new Error("custom_id lost");
+  } finally {
+    globalThis.fetch = realFetch;
+  }
 });
