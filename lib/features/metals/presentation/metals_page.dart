@@ -422,14 +422,19 @@ class _SummaryCard extends ConsumerWidget {
                             ),
                           ),
                           Flexible(
-                            child: Text(
-                              summary.byMetal[m] == null
-                                  ? '—'
-                                  : _money(context, summary.byMetal[m]!),
-                              textAlign: TextAlign.end,
-                              style: t.titleMedium?.copyWith(
-                                  color: MetalPalette.of(m).ink,
-                                  fontWeight: FontWeight.w800),
+                            // One line on a phone too: smaller, never cut in two.
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: AlignmentDirectional.centerEnd,
+                              child: Text(
+                                summary.byMetal[m] == null
+                                    ? '—'
+                                    : _money(context, summary.byMetal[m]!),
+                                maxLines: 1,
+                                style: t.titleMedium?.copyWith(
+                                    color: MetalPalette.of(m).ink,
+                                    fontWeight: FontWeight.w800),
+                              ),
                             ),
                           ),
                         ],
@@ -535,10 +540,13 @@ class _HoldingTile extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: <Widget>[
-                    Text(value == null ? '—' : _money(context, value),
-                        textAlign: TextAlign.end,
-                        style: t.titleSmall
-                            ?.copyWith(fontWeight: FontWeight.w700)),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(value == null ? '—' : _money(context, value),
+                          maxLines: 1,
+                          style: t.titleSmall
+                              ?.copyWith(fontWeight: FontWeight.w700)),
+                    ),
                     if (gain != null)
                       _GainText(gain, (String amount, String _) => amount,
                           style: t.labelSmall),
