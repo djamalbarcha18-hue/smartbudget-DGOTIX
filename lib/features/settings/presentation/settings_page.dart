@@ -38,6 +38,7 @@ import 'package:smartbudget/features/backup/application/backup_export.dart';
 import 'package:smartbudget/features/backup/application/backup_status_controller.dart';
 import 'package:smartbudget/features/backup/domain/backup_reminder.dart';
 import 'package:smartbudget/features/backup/data/file_io.dart';
+import 'package:smartbudget/features/support/presentation/rate_app_tile.dart';
 import 'package:smartbudget/features/sync/application/sync_controller.dart';
 import 'package:smartbudget/features/sync/domain/sync_scope.dart';
 import 'package:smartbudget/features/auth/application/auth_controller.dart';
@@ -727,7 +728,8 @@ class _SettingsHomeState extends ConsumerState<_SettingsHome> {
                 color: c.surface,
                 borderRadius: BorderRadius.circular(18),
                 clipBehavior: Clip.antiAlias,
-                child: ListTile(
+                child: Column(children: <Widget>[
+                  ListTile(
                   key: const ValueKey<String>('settings-support'),
                   contentPadding: const EdgeInsets.symmetric(
                       horizontal: DsSpacing.lg, vertical: 4),
@@ -738,7 +740,12 @@ class _SettingsHomeState extends ConsumerState<_SettingsHome> {
                   subtitle: Text(l.setHelpSub,
                       style: t.bodySmall?.copyWith(color: c.textMuted)),
                   onTap: () => context.go('/support'),
-                ),
+                  ),
+                  if (RateAppTile.available) ...<Widget>[
+                    Divider(height: 1, indent: 64, color: c.border),
+                    const RateAppTile(),
+                  ],
+                ]),
               ),
               ],
             ],

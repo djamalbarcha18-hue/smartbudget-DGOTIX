@@ -2490,6 +2490,8 @@
   "setDataSub": "Sauvegarde, synchronisation, export",
   "setAccountSub": "Votre abonnement, invitations",
   "setHelpSub": "Contact, guide, questions, à propos",
+  "rateAppTitle": "Noter SmartBudget sur Google Play",
+  "rateAppSub": "Votre avis aide d’autres personnes à découvrir l’application",
   "setSearchHint": "Rechercher dans les paramètres",
   "setSearchNone": "Aucun paramètre de ce nom",
   "setManagePlan": "Gérer l'abonnement",

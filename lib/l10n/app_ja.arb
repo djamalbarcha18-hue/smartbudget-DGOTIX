@@ -2490,6 +2490,8 @@
   "setDataSub": "バックアップ、同期、書き出し",
   "setAccountSub": "プラン、招待",
   "setHelpSub": "お問い合わせ、ガイド、質問、情報",
+  "rateAppTitle": "Google PlayでSmartBudgetを評価",
+  "rateAppSub": "あなたのレビューが、ほかの人がアプリを見つける助けになります",
   "setSearchHint": "設定を検索",
   "setSearchNone": "その名前の設定はありません",
   "setManagePlan": "サブスクリプション管理",
