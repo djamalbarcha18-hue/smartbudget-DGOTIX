@@ -132,8 +132,11 @@ in.
   both have it now). The store build then (`AppEnv.storeFreeMode`):
   applies the free plan's limits, takes the plan from the server, shows
   what Pro adds (`StoreProContent`) instead of plans,
-  prices, coupons, trial, manage-subscription or an upgrade card, and the
+  prices, coupons, manage-subscription or an upgrade card, and the
   locked/limit sheets say what Pro lifts without a button to plans.
+- The free 14-day trial can be started there (`ProTrialCard`, owner's
+  decision, 25 December 2026): no card, no price, nothing bought, once per
+  account; the server decides.
 - The Pro page and the locked-feature sheet (`store_pro_page.dart`) say what
   Pro adds and, in plain words, that it can be subscribed to on dgotix.com.
   Google lets an app that sells nothing say where to buy **without a direct

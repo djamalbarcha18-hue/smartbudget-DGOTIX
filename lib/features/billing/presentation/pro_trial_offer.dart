@@ -51,7 +51,13 @@ abstract final class ProTrialOffer {
         ],
       ),
     );
-    if (yes != true) return false;
+    if (yes != true || !context.mounted) return false;
+    return start(context, ref);
+  }
+
+  /// Starts the trial and tells the user how it went. True once it runs.
+  static Future<bool> start(BuildContext context, WidgetRef ref) async {
+    final AppLocalizations l = AppLocalizations.of(context);
     final TrialStart r = await ref.read(trialServiceProvider).start();
     ref.invalidate(remoteEntitlementProvider);
     switch (r.error) {

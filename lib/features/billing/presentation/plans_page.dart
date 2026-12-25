@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:smartbudget/core/env/app_env.dart';
-import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/design_system/brand/branded_title.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
@@ -11,14 +10,11 @@ import 'package:smartbudget/design_system/components/latin_digits_formatter.dart
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
-import 'package:smartbudget/features/auth/application/auth_controller.dart';
 import 'package:smartbudget/features/billing/application/entitlement_controller.dart';
 import 'package:smartbudget/features/billing/data/checkout_service.dart';
 import 'package:smartbudget/features/billing/data/coupon_service.dart';
 import 'package:smartbudget/features/billing/data/subscription_service.dart';
-import 'package:smartbudget/features/billing/data/trial_service.dart';
 import 'package:smartbudget/features/billing/domain/coupon.dart';
-import 'package:smartbudget/features/billing/domain/entitlement.dart';
 import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
 import 'package:smartbudget/features/billing/domain/founding_offer.dart';
 import 'package:smartbudget/features/billing/domain/plan.dart';
@@ -26,6 +22,7 @@ import 'package:smartbudget/features/billing/domain/user_subscription.dart';
 import 'package:smartbudget/features/billing/domain/payment_links.dart';
 import 'package:smartbudget/features/billing/presentation/checkout_flow.dart';
 import 'package:smartbudget/features/billing/presentation/plan_labels.dart';
+import 'package:smartbudget/features/billing/presentation/pro_trial_card.dart';
 import 'package:smartbudget/features/billing/presentation/store_pro_page.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 import 'package:smartbudget/design_system/notifications/app_notify.dart';
@@ -42,7 +39,7 @@ class PlansPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l = AppLocalizations.of(context);
-    // The store app does not sell: no plans, prices, coupons or trial here.
+    // The store app does not sell: no plans, prices or coupons here.
     if (AppEnv.storeFreeMode) return const _StorePlansNote();
     // Payment test mode (beta, sandbox only): plans are offered from FREE up.
     final bool payTest =
@@ -96,7 +93,7 @@ class PlansPage extends ConsumerWidget {
               if (payTest) const _PayTestBanner(),
               if (AppEnv.betaAllAccess) const _BetaBanner(),
               const _CurrentPlanCard(),
-              if (selling) const _TrialCard(),
+              if (selling) const ProTrialCard(),
               if (wide)
                 IntrinsicHeight(
                   child: Row(
@@ -264,95 +261,6 @@ class _CurrentPlanCard extends ConsumerWidget {
             const SizedBox(width: DsSpacing.sm),
             // The provider's portal is a payment page: not in the store app.
             if (!AppEnv.storeFreeMode) const _ManageButton(),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// The one free PRO trial: offered to a FREE account that hasn't had it, then
-/// shows until when it runs. The server decides who may start one.
-class _TrialCard extends ConsumerStatefulWidget {
-  const _TrialCard();
-
-  @override
-  ConsumerState<_TrialCard> createState() => _TrialCardState();
-}
-
-class _TrialCardState extends ConsumerState<_TrialCard> {
-  bool _busy = false;
-
-  Future<void> _start() async {
-    final AppLocalizations l = AppLocalizations.of(context);
-    setState(() => _busy = true);
-    final TrialStart r = await ref.read(trialServiceProvider).start();
-    if (!mounted) return;
-    setState(() => _busy = false);
-    ref.invalidate(remoteEntitlementProvider);
-    switch (r.error) {
-      case null:
-        AppNotify.success(l.trialActive(_ltr(_fmtDate(r.endsAt) ?? '')));
-      case TrialError.used || TrialError.paid:
-        AppNotify.info(l.trialUsed);
-      case TrialError.emailNotConfirmed:
-        AppNotify.warning(l.trialConfirmEmail);
-      case TrialError.network:
-        AppNotify.error(l.trialFailed);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    if (!ref.watch(authControllerProvider).isAuthenticated) {
-      return const SizedBox.shrink();
-    }
-    final Entitlement? e = ref.watch(remoteEntitlementProvider).valueOrNull;
-    if (e == null) return const SizedBox.shrink();
-    final bool running = e.trialActiveAt(AppClock.now());
-    if (!running && (e.plan != Plan.free || e.trialUsed)) {
-      return const SizedBox.shrink();
-    }
-
-    final AppLocalizations l = AppLocalizations.of(context);
-    final DsColors c = context.dsColors;
-    final TextTheme t = Theme.of(context).textTheme;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: DsSpacing.md),
-      child: GlassCard(
-        accent: c.brand,
-        child: Row(
-          children: <Widget>[
-            Icon(running ? Icons.hourglass_top_rounded : Icons.redeem_outlined,
-                size: 20, color: c.brand),
-            const SizedBox(width: DsSpacing.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                      running
-                          ? l.trialActive(
-                              _ltr(_fmtDate(e.trialExpiresAt) ?? ''))
-                          : l.trialTitle(kProTrialDays),
-                      style:
-                          t.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
-                  const SizedBox(height: 2),
-                  Text(
-                      running
-                          ? l.trialActiveBody
-                          : '${l.trialBody} ${l.trialLimits(kProTrialAi, kProTrialScans)}',
-                      style: t.labelSmall?.copyWith(color: c.textMuted)),
-                ],
-              ),
-            ),
-            if (!running) ...<Widget>[
-              const SizedBox(width: DsSpacing.sm),
-              DsButton(
-                label: _busy ? l.trialStarting : l.trialStart,
-                onPressed: _busy ? null : _start,
-              ),
-            ],
           ],
         ),
       ),
