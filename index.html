@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <base href="./">
+  <meta charset="UTF-8">
+  <!-- Content Security Policy: the page may load code only from itself (the
+       Flutter engine is served by this site, so it works offline), and talk
+       only to the services the app uses (Supabase,
+       Google Fonts, the exchange-rate, gold and parallel-market sources).
+       Injected code could not send data anywhere else. A service missing
+       here is blocked: add any new one the app calls. blob: lets the app
+       read a photo the user picked (receipt scanner); it never leaves the
+       browser. lh3.googleusercontent.com serves the Google account picture
+       shown in the top bar (read only, nothing is sent to it). Frames: only this site's own turnstile.html (the sign-in
+       check). test/web_csp_test.dart checks this list. -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self' 'wasm-unsafe-eval';
+    style-src 'self' 'unsafe-inline';
+    font-src 'self' data: https://fonts.gstatic.com;
+    img-src 'self' data: blob: https://lh3.googleusercontent.com;
+    connect-src 'self' blob: https://fconhnyognxcpvmwobus.supabase.co https://fonts.gstatic.com https://fonts.googleapis.com https://open.er-api.com https://dolarapi.com https://api.gold-api.com https://api.coingecko.com https://squarealgerie.com https://lh3.googleusercontent.com;
+    worker-src 'self' blob:;
+    manifest-src 'self';
+    frame-src 'self';
+    object-src 'none';
+    base-uri 'self';
+    form-action 'self'">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="سمارت بدجت من DGOTIX: تطبيق ميزانية لتتبّع الدخل والمصاريف بكل العملات، محوّل العملات، حاسبة الزكاة، ميزانيات رمضان والأعياد والمناسبات، ماسح الفواتير، تقارير PDF ومستشار مالي ذكي. SmartBudget: budget planner and expense tracker in Arabic, English, French, Indonesian, Spanish, Turkish, Malay &amp; Urdu — 30+ currencies, currency converter, zakat calculator, Ramadan, Eid and holiday budgets, receipt scanner, PDF reports and an AI money advisor.">
+  <link rel="canonical" href="https://smartbudget.dgotix.com/">
+  <!-- Link previews (WhatsApp, Facebook, X, LinkedIn). -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SmartBudget by DGOTIX">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:url" content="https://smartbudget.dgotix.com/">
+  <meta property="og:title" content="SmartBudget — ميزانيتك بوضوح، بكل العملات | Your budget, clear — in every currency">
+  <meta property="og:description" content="تتبّع الدخل والمصاريف بأكثر من 30 عملة، محوّل العملات، حاسبة الزكاة، ميزانيات رمضان والأعياد، ماسح الفواتير ومستشار مالي ذكي. Track income and expenses in 30+ currencies, convert currencies, calculate zakat, plan Ramadan and Eid budgets, scan receipts and ask an AI advisor — in 8 languages.">
+  <meta property="og:image" content="https://smartbudget.dgotix.com/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SmartBudget — ميزانيتك بوضوح، بكل العملات | Your budget, clear — in every currency">
+  <meta name="twitter:description" content="تتبّع الدخل والمصاريف بأكثر من 30 عملة، محوّل العملات، حاسبة الزكاة، ميزانيات رمضان والأعياد، ماسح الفواتير ومستشار مالي ذكي. Track income and expenses in 30+ currencies, convert currencies, calculate zakat, plan Ramadan and Eid budgets, scan receipts and ask an AI advisor — in 8 languages.">
+  <meta name="twitter:image" content="https://smartbudget.dgotix.com/og-image.jpg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="SmartBudget">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <title>SmartBudget — تطبيق الميزانية الذكي | Smart Budget Planner · DGOTIX</title>
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    /* Prevent white flash before Flutter paints (dark-first premium experience). */
+    html, body { margin: 0; padding: 0; height: 100%; background-color: #0B1120; }
+  </style>
+</head>
+<body>
+  <script src="install_prompt.js?v=store-shots"></script>
+  <script src="offline.js?v=store-shots"></script>
+  <script src="flutter_bootstrap.js?v=store-shots" async></script>
+</body>
+</html>

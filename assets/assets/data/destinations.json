@@ -1,0 +1,301 @@
+[
+  {
+    "id": "mecca",
+    "names": {
+      "ar": "مكة المكرمة",
+      "en": "Mecca",
+      "fr": "La Mecque",
+      "id": "Mekah",
+      "es": "La Meca",
+      "tr": "Mekke",
+      "ms": "Makkah",
+      "ur": "مکہ مکرمہ"
+    },
+    "country": "SA",
+    "lat": 21.3891,
+    "lng": 39.8579,
+    "icon": "mosque",
+    "order": 1,
+    "image": "assets/images/destinations/mecca.webp",
+    "aliases": [
+      "Makka",
+      "مكة"
+    ]
+  },
+  {
+    "id": "medina",
+    "names": {
+      "ar": "المدينة المنورة",
+      "en": "Medina",
+      "fr": "Médine",
+      "id": "Madinah",
+      "es": "Medina",
+      "tr": "Medine",
+      "ms": "Madinah",
+      "ur": "مدینہ منورہ"
+    },
+    "country": "SA",
+    "lat": 24.4709,
+    "lng": 39.6122,
+    "icon": "mosque",
+    "order": 2,
+    "image": "assets/images/destinations/medina.webp",
+    "aliases": [
+      "المدينة"
+    ]
+  },
+  {
+    "id": "bangkok",
+    "names": {
+      "ar": "بانكوك",
+      "en": "Bangkok",
+      "fr": "Bangkok",
+      "id": "Bangkok",
+      "es": "Bangkok",
+      "tr": "Bangkok",
+      "ms": "Bangkok",
+      "ur": "بینکاک"
+    },
+    "country": "TH",
+    "lat": 13.7563,
+    "lng": 100.5018,
+    "icon": "city",
+    "order": 3,
+    "image": "assets/images/destinations/bangkok.webp"
+  },
+  {
+    "id": "london",
+    "names": {
+      "ar": "لندن",
+      "en": "London",
+      "fr": "Londres",
+      "id": "London",
+      "es": "Londres",
+      "tr": "Londra",
+      "ms": "London",
+      "ur": "لندن"
+    },
+    "country": "GB",
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "icon": "city",
+    "order": 4,
+    "image": "assets/images/destinations/london.webp"
+  },
+  {
+    "id": "istanbul",
+    "names": {
+      "ar": "إسطنبول",
+      "en": "Istanbul",
+      "fr": "Istanbul",
+      "id": "Istanbul",
+      "es": "Estambul",
+      "tr": "İstanbul",
+      "ms": "Istanbul",
+      "ur": "استنبول"
+    },
+    "country": "TR",
+    "lat": 41.0082,
+    "lng": 28.9784,
+    "icon": "mosque",
+    "order": 5,
+    "image": "assets/images/destinations/istanbul.webp",
+    "aliases": [
+      "اسطنبول"
+    ]
+  },
+  {
+    "id": "dubai",
+    "names": {
+      "ar": "دبي",
+      "en": "Dubai",
+      "fr": "Dubaï",
+      "id": "Dubai",
+      "es": "Dubái",
+      "tr": "Dubai",
+      "ms": "Dubai",
+      "ur": "دبئی"
+    },
+    "country": "AE",
+    "lat": 25.2048,
+    "lng": 55.2708,
+    "icon": "skyscraper",
+    "order": 6,
+    "image": "assets/images/destinations/dubai.webp"
+  },
+  {
+    "id": "paris",
+    "names": {
+      "ar": "باريس",
+      "en": "Paris",
+      "fr": "Paris",
+      "id": "Paris",
+      "es": "París",
+      "tr": "Paris",
+      "ms": "Paris",
+      "ur": "پیرس"
+    },
+    "country": "FR",
+    "lat": 48.8566,
+    "lng": 2.3522,
+    "icon": "city",
+    "order": 7,
+    "image": "assets/images/destinations/paris.webp"
+  },
+  {
+    "id": "kuala_lumpur",
+    "names": {
+      "ar": "كوالالمبور",
+      "en": "Kuala Lumpur",
+      "fr": "Kuala Lumpur",
+      "id": "Kuala Lumpur",
+      "es": "Kuala Lumpur",
+      "tr": "Kuala Lumpur",
+      "ms": "Kuala Lumpur",
+      "ur": "کوالالمپور"
+    },
+    "country": "MY",
+    "lat": 3.139,
+    "lng": 101.6869,
+    "icon": "skyscraper",
+    "order": 8,
+    "image": "assets/images/destinations/kuala_lumpur.webp",
+    "aliases": [
+      "KL",
+      "كوالا لمبور"
+    ]
+  },
+  {
+    "id": "rome",
+    "names": {
+      "ar": "روما",
+      "en": "Rome",
+      "fr": "Rome",
+      "id": "Roma",
+      "es": "Roma",
+      "tr": "Roma",
+      "ms": "Rom",
+      "ur": "روم"
+    },
+    "country": "IT",
+    "lat": 41.9028,
+    "lng": 12.4964,
+    "icon": "city",
+    "order": 9,
+    "image": "assets/images/destinations/rome.webp"
+  },
+  {
+    "id": "barcelona",
+    "names": {
+      "ar": "برشلونة",
+      "en": "Barcelona",
+      "fr": "Barcelone",
+      "id": "Barcelona",
+      "es": "Barcelona",
+      "tr": "Barselona",
+      "ms": "Barcelona",
+      "ur": "بارسلونا"
+    },
+    "country": "ES",
+    "lat": 41.3874,
+    "lng": 2.1686,
+    "icon": "city",
+    "order": 10,
+    "image": "assets/images/destinations/barcelona.webp"
+  },
+  {
+    "id": "marrakech",
+    "names": {
+      "ar": "مراكش",
+      "en": "Marrakech",
+      "fr": "Marrakech",
+      "id": "Marrakesh",
+      "es": "Marrakech",
+      "tr": "Marakeş",
+      "ms": "Marrakesh",
+      "ur": "مراکش"
+    },
+    "country": "MA",
+    "lat": 31.6295,
+    "lng": -7.9811,
+    "icon": "city",
+    "order": 11,
+    "image": "assets/images/destinations/marrakech.webp"
+  },
+  {
+    "id": "cairo",
+    "names": {
+      "ar": "القاهرة",
+      "en": "Cairo",
+      "fr": "Le Caire",
+      "id": "Kairo",
+      "es": "El Cairo",
+      "tr": "Kahire",
+      "ms": "Kaherah",
+      "ur": "قاہرہ"
+    },
+    "country": "EG",
+    "lat": 30.0444,
+    "lng": 31.2357,
+    "icon": "city",
+    "order": 12,
+    "image": "assets/images/destinations/cairo.webp"
+  },
+  {
+    "id": "bali",
+    "names": {
+      "ar": "بالي",
+      "en": "Bali",
+      "fr": "Bali",
+      "id": "Bali",
+      "es": "Bali",
+      "tr": "Bali",
+      "ms": "Bali",
+      "ur": "بالی"
+    },
+    "country": "ID",
+    "lat": -8.4095,
+    "lng": 115.1889,
+    "icon": "beach",
+    "order": 13,
+    "image": "assets/images/destinations/bali.webp"
+  },
+  {
+    "id": "tunis",
+    "names": {
+      "ar": "تونس",
+      "en": "Tunis",
+      "fr": "Tunis",
+      "id": "Tunis",
+      "es": "Túnez",
+      "tr": "Tunus",
+      "ms": "Tunis",
+      "ur": "تیونس"
+    },
+    "country": "TN",
+    "lat": 36.8065,
+    "lng": 10.1815,
+    "icon": "city",
+    "order": 14,
+    "image": "assets/images/destinations/tunis.webp"
+  },
+  {
+    "id": "tbilisi",
+    "names": {
+      "ar": "تبليسي",
+      "en": "Tbilisi",
+      "fr": "Tbilissi",
+      "id": "Tbilisi",
+      "es": "Tiflis",
+      "tr": "Tiflis",
+      "ms": "Tbilisi",
+      "ur": "تبلیسی"
+    },
+    "country": "GE",
+    "lat": 41.7151,
+    "lng": 44.8271,
+    "icon": "city",
+    "order": 15,
+    "image": "assets/images/destinations/tbilisi.webp"
+  }
+]
