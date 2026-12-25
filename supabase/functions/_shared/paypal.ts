@@ -72,6 +72,27 @@ export function plausiblePaypalSignature(headers: Headers): boolean {
     PAYPAL_CERT_URL.test(headers.get("paypal-cert-url") ?? "");
 }
 
+/** What is asked of PayPal for a new subscription. */
+export function paypalSubscriptionRequest(
+  planId: string,
+  userId: string,
+  returnUrl?: string,
+  cancelUrl?: string,
+) {
+  return {
+    plan_id: planId,
+    custom_id: userId,
+    application_context: {
+      // Shown to the buyer instead of the PayPal account holder's own name.
+      brand_name: "SmartBudget by DGOTIX",
+      user_action: "SUBSCRIBE_NOW",
+      shipping_preference: "NO_SHIPPING",
+      ...(returnUrl ? { return_url: returnUrl } : {}),
+      ...(cancelUrl ? { cancel_url: cancelUrl } : {}),
+    },
+  };
+}
+
 /**
  * Create a subscription for a billing plan and return the approval URL the user
  * must visit, or null. custom_id carries our user id back on the webhook.
@@ -89,18 +110,9 @@ export async function createPaypalSubscription(
       "Authorization": `Bearer ${token}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({
-      plan_id: planId,
-      custom_id: userId,
-      application_context: {
-        // Shown to the buyer instead of the PayPal account holder's own name.
-        brand_name: "SmartBudget by DGOTIX",
-        user_action: "SUBSCRIBE_NOW",
-        shipping_preference: "NO_SHIPPING",
-        ...(returnUrl ? { return_url: returnUrl } : {}),
-        ...(cancelUrl ? { cancel_url: cancelUrl } : {}),
-      },
-    }),
+    body: JSON.stringify(
+      paypalSubscriptionRequest(planId, userId, returnUrl, cancelUrl),
+    ),
   });
   if (!res.ok) return null;
   const j = await res.json();
