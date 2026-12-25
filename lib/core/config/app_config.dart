@@ -60,6 +60,10 @@ abstract final class AppConfig {
   /// app's page). The one place to change it.
   static const String appShareUrl = 'https://smartbudget.dgotix.com/';
 
+  /// The app's page on Google Play (where it is rated).
+  static const String playStoreUrl =
+      'https://play.google.com/store/apps/details?id=com.dgotix.smartbudget';
+
   /// Support/legal destinations. Kept as route/URL placeholders for now; the
   /// support architecture (email / chat / tickets / FAQ) plugs in here later
   /// without touching the footer or sidebar widgets.

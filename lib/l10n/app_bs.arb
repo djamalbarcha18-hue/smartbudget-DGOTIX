@@ -2490,6 +2490,8 @@
   "setDataSub": "Sigurnosna kopija, sinhronizacija, izvoz",
   "setAccountSub": "Tvoj paket, pozivnice",
   "setHelpSub": "Kontakt, vodič, pitanja, o aplikaciji",
+  "rateAppTitle": "Ocijeni SmartBudget na Google Playu",
+  "rateAppSub": "Tvoja ocjena pomaže drugima da pronađu aplikaciju",
   "setSearchHint": "Pretraži postavke",
   "setSearchNone": "Nema postavke s tim imenom",
   "setManagePlan": "Upravljaj pretplatom",

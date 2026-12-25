@@ -2490,6 +2490,8 @@
   "setDataSub": "Резервная копия, синхронизация, экспорт",
   "setAccountSub": "Ваш тариф, приглашения",
   "setHelpSub": "Связь, руководство, вопросы, о приложении",
+  "rateAppTitle": "Оценить SmartBudget в Google Play",
+  "rateAppSub": "Ваш отзыв помогает другим найти приложение",
   "setSearchHint": "Поиск в настройках",
   "setSearchNone": "Нет настройки с таким названием",
   "setManagePlan": "Управлять подпиской",
