@@ -302,6 +302,17 @@ check("Pay test: in sandbox the list changes nothing", sandboxOwner.sandbox === 
   db.tables.subscriptions.push({ user_id: D(3), plan: "pro", status: "active", cancel_at_period_end: true });
   d = await del(jwt(D(3), 60 * 1000));
   check("Delete: a cancelled subscription running to its end doesn't block it", d.status === 200 && d.body.deleted === true, JSON.stringify(d));
+
+  db.tables.billing_subscriptions.push({ provider: "paypal", provider_subscription_id: "del_3", user_id: D(4), plan: "pro", status: "paused", cancel_at_period_end: false });
+  d = await del(jwt(D(4), 60 * 1000));
+  check("Delete: a paused subscription, which can bill again, blocks it", d.status === 409 && d.body.error === "active_subscription", JSON.stringify(d));
+
+  for (const table of ["billing_subscriptions", "subscriptions"]) {
+    db.failRead = table;
+    d = await del(jwt(D(5), 60 * 1000));
+    db.failRead = "";
+    check(`Delete: ${table} unreadable, the account is kept (try again)`, d.status === 503 && d.body.error === "try_again", JSON.stringify(d));
+  }
 }
 
 // ---- Coupon checks: an atomic hourly limit (audit L-8) ----

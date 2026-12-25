@@ -1,6 +1,7 @@
 // In-memory stand-in for supabase-js, enough for functions_test.ts. State is
 // shared through globalThis.__db so the test can seed and inspect it.
-// db.failTable (or FAIL_TABLE) makes writes to that table fail, db.failRpc
+// db.failTable (or FAIL_TABLE) makes writes to that table fail, db.failRead
+// makes reads of it fail, db.failRpc
 // makes that database function fail; NO_EVENT_COL hides
 // subscriptions.provider_event_at and NO_RPC removes the database functions,
 // as in a database without supabase/security_hardening.sql.
@@ -38,6 +39,7 @@ class Q {
   async run(): Promise<any> {
     const rows = t(this.name);
     if (this.op === "select") {
+      if (db.failRead === this.name) return { data: null, error: { code: "XX000", message: "read failed" } };
       if (this.name === "subscriptions" && this.cols.includes("provider_event_at") && Deno.env.get("NO_EVENT_COL")) {
         return { data: null, error: { code: "42703", message: "column does not exist" } };
       }
