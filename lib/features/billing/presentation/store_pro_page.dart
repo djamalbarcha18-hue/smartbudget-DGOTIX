@@ -12,6 +12,7 @@ import 'package:smartbudget/features/billing/application/entitlement_controller.
 import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
 import 'package:smartbudget/features/billing/domain/plan.dart';
 import 'package:smartbudget/features/billing/presentation/plan_labels.dart';
+import 'package:smartbudget/features/billing/presentation/pro_trial_card.dart';
 import 'package:smartbudget/features/settings/presentation/theme_style_name.dart';
 import 'package:smartbudget/features/billing/presentation/upgrade_prompt.dart'
     show featureTitle;
@@ -118,9 +119,11 @@ class StoreProContent extends ConsumerWidget {
             ],
           ),
         ),
+        const SizedBox(height: DsSpacing.md),
+        // Free, once per account, no card: nothing is sold here.
+        const ProTrialCard(),
         // Near the top: many never scroll to the end of the page.
         if (!paid) ...<Widget>[
-          const SizedBox(height: DsSpacing.md),
           GlassCard(
             accent: c.brand,
             child: Column(
@@ -136,8 +139,8 @@ class StoreProContent extends ConsumerWidget {
               ],
             ),
           ),
+          const SizedBox(height: DsSpacing.md),
         ],
-        const SizedBox(height: DsSpacing.md),
         _Group(title: l.storeProGroupSmart, features: _smart),
         const SizedBox(height: DsSpacing.md),
         _Group(title: l.storeProGroupInsight, features: _insight),
@@ -159,6 +162,14 @@ class StoreProContent extends ConsumerWidget {
             ],
           ),
         ),
+        // Again at the end, for who read it all. Words only, as above.
+        if (!paid) ...<Widget>[
+          const SizedBox(height: DsSpacing.md),
+          Text(l.storeProWhere(ltr(kStoreProSite)),
+              textAlign: TextAlign.center,
+              style: t.bodyMedium?.copyWith(
+                  color: c.textPrimary, fontWeight: FontWeight.w600)),
+        ],
       ],
     );
   }
