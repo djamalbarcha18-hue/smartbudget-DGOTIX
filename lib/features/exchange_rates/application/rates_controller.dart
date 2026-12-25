@@ -245,7 +245,10 @@ class RatesController extends Notifier<Map<String, double>> {
       if (raw == null || raw.isEmpty) return;
       final Map<String, dynamic> m = jsonDecode(raw) as Map<String, dynamic>;
       _live = _parseRates(m['rates']);
+      if (_gone) return;
       if (_live.isNotEmpty) {
+        // The rates first, then "live": never the built-in ones as live.
+        _recompute();
         _publishStatus((FxStatus s) => s.copyWith(
               live: true,
               asOf: DateTime.tryParse('${m['asOf']}'),
@@ -275,6 +278,7 @@ class RatesController extends Notifier<Map<String, double>> {
         ..removeWhere((String k, double v) => v <= 0);
       await _persistLive(snap);
       if (_gone) return;
+      _recompute(); // before they are announced as live
       _publishStatus((FxStatus s) => s.copyWith(
             loading: false,
             live: _live.isNotEmpty,
@@ -284,7 +288,6 @@ class RatesController extends Notifier<Map<String, double>> {
             liveCodes: _live.keys.toSet(),
             manualCodes: _overrides.keys.toSet(),
           ));
-      _recompute();
     } catch (_) {
       // Keep whatever we have (cached live or indicative); flag the error.
       _publishStatus((FxStatus s) => s.copyWith(loading: false, error: true));

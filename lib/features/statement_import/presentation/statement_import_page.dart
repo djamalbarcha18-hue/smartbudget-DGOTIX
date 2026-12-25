@@ -8,7 +8,6 @@ import 'package:smartbudget/core/l10n/app_lang_context.dart';
 import 'package:smartbudget/core/l10n/date_text.dart';
 import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
-import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
@@ -16,7 +15,6 @@ import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/features/backup/data/file_io.dart';
-import 'package:smartbudget/features/exchange_rates/application/rates_controller.dart';
 import 'package:smartbudget/features/statement_import/domain/statement_parser.dart';
 import 'package:smartbudget/features/statement_import/domain/table_reader.dart';
 import 'package:smartbudget/features/transactions/application/custom_categories_controller.dart';
@@ -24,6 +22,7 @@ import 'package:smartbudget/features/transactions/application/transactions_contr
 import 'package:smartbudget/features/transactions/domain/categories.dart';
 import 'package:smartbudget/features/transactions/domain/transaction.dart';
 import 'package:smartbudget/features/transactions/domain/transaction_repository.dart';
+import 'package:smartbudget/features/wallets/application/base_value.dart';
 import 'package:smartbudget/features/wallets/application/wallets_controller.dart';
 import 'package:smartbudget/features/wallets/domain/wallet.dart';
 import 'package:smartbudget/features/wallets/presentation/wallet_text.dart';
@@ -134,8 +133,7 @@ class _StatementImportPageState extends ConsumerState<StatementImportPage> {
     final AppLocalizations l = AppLocalizations.of(context);
     final GoRouter router = GoRouter.of(context);
     setState(() => _busy = true);
-    final String base = ref.read(baseCurrencyProvider);
-    final Map<String, double> rates = ref.read(ratesProvider);
+    final Money? Function(Money) baseValue = ref.read(baseValueProvider);
     final DateTime now = AppClock.now();
     final List<Transaction> txns = <Transaction>[
       for (final (StatementRow r, String wallet) in rows)
@@ -148,7 +146,7 @@ class _StatementImportPageState extends ConsumerState<StatementImportPage> {
             type: r.type,
             category: r.category,
             amount: money,
-            baseAmount: WalletMath.baseValue(money, base, rates),
+            baseAmount: baseValue(money),
             description: r.description,
             notes: r.notes,
             walletId: wallet == Wallet.generalId ? null : wallet,

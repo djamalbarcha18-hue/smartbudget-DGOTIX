@@ -414,13 +414,8 @@ abstract final class ZakatAssembler {
       final DateTime d = _day(m.date);
       if (!d.isAfter(start) || d.isAfter(end)) continue;
       on(d, () {
-        final String dest = WalletMath.resolve(m.toId, known);
-        if (m.kind == MoveKind.transfer) {
-          addTo(WalletMath.resolve(m.fromId, known),
-              Money(-m.amount.minorUnits, m.amount.currencyCode));
-          addTo(dest, m.received);
-        } else {
-          addTo(dest, m.amount);
+        for (final (String id, Money v) in WalletMath.legs(m, byId)) {
+          addTo(id, v);
         }
       });
     }

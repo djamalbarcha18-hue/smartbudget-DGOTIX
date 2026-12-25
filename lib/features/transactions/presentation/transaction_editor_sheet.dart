@@ -41,6 +41,7 @@ import 'package:smartbudget/features/trips/application/trips_controller.dart';
 import 'package:smartbudget/features/trips/domain/trip.dart';
 import 'package:smartbudget/features/trips/domain/trip_item.dart';
 import 'package:smartbudget/features/trips/presentation/trip_text.dart';
+import 'package:smartbudget/features/wallets/application/base_value.dart';
 import 'package:smartbudget/features/wallets/application/wallets_controller.dart';
 import 'package:smartbudget/features/wallets/domain/wallet.dart';
 import 'package:smartbudget/features/wallets/presentation/wallet_text.dart';
@@ -344,9 +345,12 @@ class _TransactionEditorSheetState
     if (_rateFilled) return;
     _rateFilled = true;
     final double? mine = trip.rateFor(base);
-    final double? market = WalletMath.convert(
-            Money.fromDouble(1, base), local, ref.read(ratesProvider))
-        ?.asDouble;
+    final FxStatus fx = ref.read(fxStatusProvider);
+    final double? market = !fx.trusts(base) || !fx.trusts(local)
+        ? null
+        : WalletMath.convert(
+                Money.fromDouble(1, base), local, ref.read(ratesProvider))
+            ?.asDouble;
     final double? r = mine ?? market;
     if (r == null || r <= 0) return;
     // A market rate to 4 decimals (39.8123), the user's own as typed.
@@ -356,7 +360,8 @@ class _TransactionEditorSheetState
   }
 
   /// What [money] is worth in [base]: at the rate the user got for the
-  /// trip's currency, else the day's market rate.
+  /// trip's currency, else the day's market rate (null while only a rough
+  /// built-in rate is known: it is filled in once a real one is).
   Money? _baseOf(Money money, String base) {
     final List<Trip> trips =
         ref.read(tripsProvider).valueOrNull ?? const <Trip>[];
@@ -365,7 +370,8 @@ class _TransactionEditorSheetState
         r != null) {
       return Money.fromDouble(money.asDouble / r, base);
     }
-    return WalletMath.baseValue(money, base, ref.read(ratesProvider));
+    return trustedBaseValue(
+        money, base, ref.read(ratesProvider), ref.read(fxStatusProvider));
   }
 
   /// Keeps the rate the user typed on the trip, for its next expenses.
@@ -929,6 +935,7 @@ class _TransactionEditorSheetState
                       builder: (BuildContext context, TextEditingValue v, _) {
                         final double n = _amountValue() ?? 0;
                         ref.watch(ratesProvider);
+                        ref.watch(fxStatusProvider);
                         final Money? eq = _baseOf(
                             Money.fromDouble(n, cur.code), base);
                         return Text(

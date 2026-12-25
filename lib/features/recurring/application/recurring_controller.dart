@@ -4,14 +4,13 @@ import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/settings/base_currency_controller.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/features/auth/application/auth_controller.dart';
-import 'package:smartbudget/features/exchange_rates/application/rates_controller.dart';
 import 'package:smartbudget/features/recurring/data/fake_recurring_repository.dart';
 import 'package:smartbudget/features/recurring/domain/recurrence_engine.dart';
 import 'package:smartbudget/features/recurring/domain/recurring_repository.dart';
 import 'package:smartbudget/features/recurring/domain/recurring_rule.dart';
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
 import 'package:smartbudget/features/transactions/domain/transaction.dart';
-import 'package:smartbudget/features/wallets/domain/wallet.dart';
+import 'package:smartbudget/features/wallets/application/base_value.dart';
 
 /// The active rules store, scoped to the signed-in user.
 final recurringRepositoryProvider = Provider<RecurringRepository>((ref) {
@@ -128,8 +127,7 @@ class RecurringActions {
     final String base = _ref.read(baseCurrencyProvider);
     if (amount.currencyCode != base) {
       txn = txn.copyWith(
-        baseAmount:
-            WalletMath.baseValue(amount, base, _ref.read(ratesProvider)),
+        baseAmount: _ref.read(baseValueProvider)(amount),
       );
     }
     await _ref.read(financeRepositoryProvider).importMany(<Transaction>[txn]);
@@ -162,15 +160,15 @@ class RecurringActions {
         await _ref.read(recurringRulesProvider.future);
     final PostingPlan plan = RecurrenceEngine.plan(rules, now);
     if (plan.isEmpty) return 0;
-    // Foreign-currency occurrences get their base value at today's rate.
+    // Foreign-currency occurrences get their base value at today's rate (when
+    // it can be trusted; otherwise it is filled in later).
     final String base = _ref.read(baseCurrencyProvider);
-    final Map<String, double> rates = _ref.read(ratesProvider);
+    final Money? Function(Money) baseValue = _ref.read(baseValueProvider);
     final List<Transaction> txns = <Transaction>[
       for (final Transaction t in plan.transactions)
         t.amount.currencyCode == base
             ? t
-            : t.copyWith(
-                baseAmount: WalletMath.baseValue(t.amount, base, rates)),
+            : t.copyWith(baseAmount: baseValue(t.amount)),
     ];
     final int added =
         await _ref.read(financeRepositoryProvider).importMany(txns);

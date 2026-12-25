@@ -186,16 +186,35 @@ abstract final class WalletMath {
       add(id, t.isIncome ? v : Money(-v.minorUnits, v.currencyCode));
     }
     for (final WalletMove m in moves) {
-      final String to = resolve(m.toId, known);
-      if (m.kind == MoveKind.transfer) {
-        final String from = resolve(m.fromId, known);
-        add(from, Money(-m.amount.minorUnits, m.amount.currencyCode));
-        add(to, m.received);
-      } else {
-        add(to, m.amount);
+      for (final (String id, Money v) in legs(m, byId)) {
+        add(id, v);
       }
     }
     return out;
+  }
+
+  /// What [m] adds to each wallet it touches (negative: takes from it).
+  ///
+  /// A side in another currency than its wallet's counts by the transfer's
+  /// other side when that one is in the wallet's currency. This happens once
+  /// a foreign-currency wallet is deleted and its side falls to General:
+  /// sent 30,000 DA, received 200 €, both sides are then General's and cancel
+  /// out, instead of the 30,000 DA disappearing.
+  static List<(String, Money)> legs(WalletMove m, Map<String, Wallet> byId) {
+    final Set<String> known = byId.keys.toSet();
+    final String to = resolve(m.toId, known);
+    if (m.kind != MoveKind.transfer) return <(String, Money)>[(to, m.amount)];
+    final String from = resolve(m.fromId, known);
+    Money side(String id, Money own, Money other) {
+      final String? cur = byId[id]?.currency;
+      return own.currencyCode != cur && other.currencyCode == cur ? other : own;
+    }
+
+    final Money out = side(from, m.amount, m.received);
+    return <(String, Money)>[
+      (from, Money(-out.minorUnits, out.currencyCode)),
+      (to, side(to, m.received, m.amount)),
+    ];
   }
 
   /// [m] in [to] at the app's rates (units per 1 USD), or null when a rate

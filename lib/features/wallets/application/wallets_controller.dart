@@ -15,6 +15,7 @@ import 'package:smartbudget/features/auth/application/auth_controller.dart';
 import 'package:smartbudget/features/exchange_rates/application/rates_controller.dart';
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
 import 'package:smartbudget/features/transactions/domain/transaction.dart';
+import 'package:smartbudget/features/wallets/application/base_value.dart';
 import 'package:smartbudget/features/wallets/domain/wallet.dart';
 
 String _uid(Ref ref) => ref.watch(authControllerProvider).user?.id ?? 'guest';
@@ -170,7 +171,8 @@ class WalletActions {
   Future<void> save(Wallet w) => _ref.read(walletStoreProvider).upsert(w);
 
   /// Removes a wallet. Its transactions and transfers then count toward
-  /// General (nothing is lost from the total).
+  /// General, also when the wallet held another currency (see
+  /// [WalletMath.legs]): the total only loses its opening balance.
   Future<void> delete(String id) async {
     if (id == Wallet.generalId) return;
     await _ref.read(walletStoreProvider).delete(id);
@@ -244,8 +246,7 @@ class WalletActions {
           type: extra ? TransactionType.income : TransactionType.expense,
           category: 'أخرى',
           amount: amount,
-          baseAmount: WalletMath.baseValue(amount,
-              _ref.read(baseCurrencyProvider), _ref.read(ratesProvider)),
+          baseAmount: _ref.read(baseValueProvider)(amount),
           description: description,
           walletId: walletId == Wallet.generalId ? null : walletId,
           createdAt: AppClock.now(),

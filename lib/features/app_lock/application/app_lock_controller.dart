@@ -1,9 +1,14 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/features/app_lock/data/device_auth.dart';
 import 'package:smartbudget/features/app_lock/data/lock_store.dart';
 import 'package:smartbudget/features/app_lock/domain/lock_config.dart';
+import 'package:smartbudget/features/auth/application/auth_controller.dart';
+import 'package:smartbudget/features/reminders/data/reminder_notifications.dart';
+import 'package:smartbudget/features/sadaqah/data/sadaqah_notifications.dart';
+import 'package:smartbudget/features/subscriptions/data/subscription_notifications.dart';
 
 /// The settings read at startup (overridden in main) so a locked app never
 /// flashes its content before the lock screen.
@@ -184,10 +189,55 @@ class AppLockController extends Notifier<AppLockState> {
   Future<void> disableDeviceUnlock() =>
       _save(state.config.copyWith(clearCredential: true));
 
-  /// "Forgot PIN": erase this device's data and start over.
-  Future<void> eraseAndRestart() async {
-    await LockStore.eraseDevice();
+  /// "Forgot PIN": signs out, erases this device's data and starts over.
+  /// False when that couldn't be done; the app then stays locked.
+  Future<bool> eraseAndRestart() async {
+    if (!await eraseDevice()) return false;
     reloadApp();
+    return true;
+  }
+
+  /// Signs out, then erases this device's data (the PIN last).
+  ///
+  /// Signed out first: on Android the app restarts in place, so an account
+  /// left signed in would open again without the PIN and bring its records
+  /// back from the cloud. It also ends sync, so what is erased here is never
+  /// taken for deletions in the cloud copy.
+  @visibleForTesting
+  Future<bool> eraseDevice() async {
+    try {
+      await ref
+          .read(authControllerProvider.notifier)
+          .signOut()
+          .timeout(const Duration(seconds: 6));
+    } catch (_) {
+      // Offline: the server isn't told, but the session is gone here (checked
+      // next).
+    }
+    if (ref.read(authRepositoryProvider).currentUser != null) return false;
+    try {
+      await LockStore.eraseDevice();
+    } catch (_) {
+      return false;
+    }
+    await _cancelReminders();
+    return true;
+  }
+
+  /// Reminders already handed to the phone name subscriptions and would still
+  /// show after the erase.
+  static Future<void> _cancelReminders() async {
+    for (final Future<void> Function() cancel in <Future<void> Function()>[
+      () => ReminderNotifications.instance.cancel(),
+      () => SubscriptionNotifications.instance.cancel(),
+      () => SadaqahNotifications.instance.cancel(),
+    ]) {
+      try {
+        await cancel().timeout(const Duration(seconds: 3));
+      } catch (_) {
+        // Best effort: the data itself is gone.
+      }
+    }
   }
 
   Future<void> _save(LockConfig c, {bool locked = false}) async {

@@ -37,6 +37,9 @@ class _LockScreenState extends ConsumerState<LockScreen> {
   String? _newCode;
   Timer? _tick;
 
+  /// Set while the erase runs: a second tap can't start it again.
+  bool _erasing = false;
+
   @override
   void initState() {
     super.initState();
@@ -112,6 +115,19 @@ class _LockScreenState extends ConsumerState<LockScreen> {
       _newCode = fresh;
       _view = _View.newCode;
       _error = null;
+    });
+  }
+
+  Future<void> _erase(AppLocalizations l) async {
+    setState(() {
+      _erasing = true;
+      _error = null;
+    });
+    final bool ok = await ref.read(appLockProvider.notifier).eraseAndRestart();
+    if (ok || !mounted) return;
+    setState(() {
+      _erasing = false;
+      _error = l.wipeFailed;
     });
   }
 
@@ -388,12 +404,14 @@ class _LockScreenState extends ConsumerState<LockScreen> {
           minimumSize: const Size.fromHeight(48),
           shape: const RoundedRectangleBorder(borderRadius: DsRadius.brMd),
         ),
-        onPressed: confirmed
-            ? () => ref.read(appLockProvider.notifier).eraseAndRestart()
-            : null,
+        onPressed: confirmed && !_erasing ? () => _erase(l) : null,
         icon: const Icon(Icons.delete_forever_outlined, size: 18),
         label: Text(l.lockEraseNow),
       ),
+      if (_error != null) ...<Widget>[
+        const SizedBox(height: DsSpacing.sm),
+        _status(_error!, c.expense, t),
+      ],
       const SizedBox(height: DsSpacing.sm),
       _backButton(l, _View.forgot),
     ];

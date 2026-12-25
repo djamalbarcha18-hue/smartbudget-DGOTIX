@@ -19,7 +19,11 @@ class SupabaseAuthRepository implements AuthRepository {
 
   @override
   Stream<AuthUser?> authStateChanges() =>
-      _client.auth.onAuthStateChange.map((sb.AuthState s) => _map(s.session?.user));
+      // The library replays every past event to a new listener. After the app
+      // restarts in place (AppRestart) that includes the sign-in of an account
+      // signed out since: without a session now, nobody is signed in.
+      _client.auth.onAuthStateChange.map((sb.AuthState s) =>
+          _client.auth.currentSession == null ? null : _map(s.session?.user));
 
   @override
   AuthUser? get currentUser => _map(_client.auth.currentUser);

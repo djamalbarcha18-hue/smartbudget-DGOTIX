@@ -12,10 +12,9 @@ import 'package:smartbudget/features/recurring/domain/recurrence_engine.dart';
 import 'package:smartbudget/features/subscriptions/domain/subscription.dart';
 import 'package:smartbudget/features/subscriptions/domain/subscription_cancel.dart';
 import 'package:smartbudget/features/subscriptions/domain/subscription_payments.dart';
-import 'package:smartbudget/features/exchange_rates/application/rates_controller.dart';
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
 import 'package:smartbudget/features/transactions/domain/transaction.dart';
-import 'package:smartbudget/features/wallets/domain/wallet.dart';
+import 'package:smartbudget/features/wallets/application/base_value.dart';
 import 'package:smartbudget/features/subscriptions/domain/subscription_schedule.dart';
 
 /// The user's subscriptions, on the device (synced and backed up with the
@@ -176,9 +175,7 @@ class SubscriptionActions {
         createdAt: AppClock.now());
     final String base = _ref.read(baseCurrencyProvider);
     if (amount.currencyCode != base) {
-      txn = txn.copyWith(
-          baseAmount:
-              WalletMath.baseValue(amount, base, _ref.read(ratesProvider)));
+      txn = txn.copyWith(baseAmount: _ref.read(baseValueProvider)(amount));
     }
     await _ref.read(financeRepositoryProvider).importMany(<Transaction>[txn]);
     await _answered(item, day,

@@ -30,6 +30,10 @@ abstract interface class RecordLists {
 
   /// Moves the list [from] to [to] when [to] has none yet.
   Future<void> move(String from, String to);
+
+  /// Removes every record of every account, also ones set aside; throws when
+  /// it couldn't ("erase this device's data").
+  Future<void> eraseAll();
 }
 
 /// The lists as JSON texts in SharedPreferences.
@@ -54,10 +58,13 @@ class PrefsRecordLists implements RecordLists {
   }
 
   // SharedPreferences keys are removed and moved by their owners
-  // (AccountDeletion.wipeLocal, adoptDeviceData).
+  // (AccountDeletion.wipeLocal, LockStore.eraseDevice, adoptDeviceData).
   @override
   Future<void> forget(bool Function(String key) which) async {}
 
   @override
   Future<void> move(String from, String to) async {}
+
+  @override
+  Future<void> eraseAll() async {}
 }
