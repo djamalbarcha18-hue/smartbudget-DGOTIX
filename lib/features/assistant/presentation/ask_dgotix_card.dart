@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:smartbudget/features/billing/presentation/pro_trial_offer.dart';
+import 'package:smartbudget/features/billing/presentation/store_pro_page.dart';
 import 'package:smartbudget/features/billing/presentation/upgrade_popup.dart';
 import 'package:smartbudget/core/l10n/date_text.dart';
 import 'package:smartbudget/core/network/connectivity.dart';
@@ -164,9 +165,9 @@ class _AskDgotixCardState extends ConsumerState<AskDgotixCard> {
     }
   }
 
-  /// The store app never says "subscribe": it only names the plan.
+  /// The store app names the plan and, in plain words, where to subscribe.
   static String _proOnly(AppLocalizations l) => AppEnv.storeFreeMode
-      ? l.upgradeLockedBody(l.featAi, 'Pro')
+      ? '${l.upgradeLockedBody(l.featAi, 'Pro')} ${storeProWhereText(l)}'
       : l.askAiProOnly;
 
   String _gatewayError(AppLocalizations l, AiFailure e) => switch (e.kind) {

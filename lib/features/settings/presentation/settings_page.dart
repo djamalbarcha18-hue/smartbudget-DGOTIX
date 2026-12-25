@@ -45,6 +45,7 @@ import 'package:smartbudget/features/billing/application/entitlement_controller.
 import 'package:smartbudget/features/billing/domain/entitlement.dart';
 import 'package:smartbudget/features/billing/domain/plan.dart';
 import 'package:smartbudget/features/billing/presentation/plan_labels.dart';
+import 'package:smartbudget/features/billing/presentation/store_pro_page.dart';
 import 'package:smartbudget/features/budget/application/budget_controller.dart';
 import 'package:smartbudget/features/dev/sample_data_controller.dart';
 import 'package:smartbudget/features/exchange_rates/application/rates_controller.dart';
@@ -812,6 +813,7 @@ class _PlanCard extends ConsumerWidget {
             expand: true,
             onPressed: () => context.go('/plans'),
           ),
+          if (!pro) const StoreProWhere(align: TextAlign.start),
         ],
       ),
     );

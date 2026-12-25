@@ -4,6 +4,7 @@ import 'package:smartbudget/features/ai/application/ai_consent.dart';
 import 'package:smartbudget/features/billing/application/entitlement_controller.dart';
 import 'package:smartbudget/features/billing/domain/plan.dart';
 import 'package:smartbudget/features/billing/presentation/plan_labels.dart';
+import 'package:smartbudget/features/billing/presentation/store_pro_page.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
@@ -229,8 +230,7 @@ class _ReceiptScanButtonState extends ConsumerState<ReceiptScanButton> {
         // monthly allowance.
         return ref.read(effectivePlanProvider) == Plan.free
             ? (AppEnv.storeFreeMode
-                // No trial to offer here in words that lead nowhere.
-                ? l.upgradeLockedBody(l.featCloudOcr, 'Pro')
+                ? '${l.upgradeLockedBody(l.featCloudOcr, 'Pro')} ${storeProWhereText(l)}'
                 : l.receiptErrProOnly)
             : l.receiptErrQuota;
       case ReceiptScanError.offlineUnsupported:

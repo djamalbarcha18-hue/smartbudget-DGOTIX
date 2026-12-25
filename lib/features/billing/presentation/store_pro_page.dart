@@ -12,6 +12,7 @@ import 'package:smartbudget/features/billing/application/entitlement_controller.
 import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
 import 'package:smartbudget/features/billing/domain/plan.dart';
 import 'package:smartbudget/features/billing/presentation/plan_labels.dart';
+import 'package:smartbudget/features/billing/presentation/pro_trial_card.dart';
 import 'package:smartbudget/features/settings/presentation/theme_style_name.dart';
 import 'package:smartbudget/features/billing/presentation/upgrade_prompt.dart'
     show featureTitle;
@@ -42,6 +43,36 @@ String? proBenefit(AppLocalizations l, Feature f) => switch (f) {
       Feature.categoryIcons => l.storeProColoursHint,
       _ => null,
     };
+
+/// "You can subscribe to Pro on our website: dgotix.com", as plain words.
+String storeProWhereText(AppLocalizations l) =>
+    l.storeProWhere(ltr(kStoreProSite));
+
+/// The same words under a button that opens what Pro adds, everywhere the
+/// store app has one (owner's decision, 25 December 2026). Nothing on the
+/// website, and nothing for an account that already pays for Pro. Never make
+/// it tappable: see [kStoreProSite].
+class StoreProWhere extends ConsumerWidget {
+  const StoreProWhere({super.key, this.align = TextAlign.center});
+
+  final TextAlign align;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!AppEnv.storeFreeMode) return const SizedBox.shrink();
+    final Plan plan = ref.watch(remoteEntitlementProvider).valueOrNull?.plan ??
+        ref.watch(effectivePlanProvider);
+    if (plan == Plan.pro) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: DsSpacing.sm),
+      child: Text(storeProWhereText(AppLocalizations.of(context)),
+          textAlign: align,
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: context.dsColors.textPrimary,
+              fontWeight: FontWeight.w600)),
+    );
+  }
+}
 
 /// What Pro adds, in the Google Play app: features, the free plan's limits
 /// next to Pro's, and in words where to subscribe. No price, no button to
@@ -118,16 +149,18 @@ class StoreProContent extends ConsumerWidget {
             ],
           ),
         ),
+        const SizedBox(height: DsSpacing.md),
+        // Free, once per account, no card: nothing is sold here.
+        const ProTrialCard(),
         // Near the top: many never scroll to the end of the page.
         if (!paid) ...<Widget>[
-          const SizedBox(height: DsSpacing.md),
           GlassCard(
             accent: c.brand,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 // Words only: see [kStoreProSite].
-                Text(l.storeProWhere(ltr(kStoreProSite)),
+                Text(storeProWhereText(l),
                     style: t.bodyMedium?.copyWith(
                         color: c.textPrimary, fontWeight: FontWeight.w600)),
                 const SizedBox(height: DsSpacing.xs),
@@ -136,8 +169,8 @@ class StoreProContent extends ConsumerWidget {
               ],
             ),
           ),
+          const SizedBox(height: DsSpacing.md),
         ],
-        const SizedBox(height: DsSpacing.md),
         _Group(title: l.storeProGroupSmart, features: _smart),
         const SizedBox(height: DsSpacing.md),
         _Group(title: l.storeProGroupInsight, features: _insight),
@@ -159,6 +192,8 @@ class StoreProContent extends ConsumerWidget {
             ],
           ),
         ),
+        // Again at the end, for who read it all.
+        const StoreProWhere(),
       ],
     );
   }

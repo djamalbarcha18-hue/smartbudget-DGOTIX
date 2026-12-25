@@ -17,7 +17,10 @@ import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_glass.dart';
 import 'package:smartbudget/features/assistant/presentation/ai_usage_card.dart';
+import 'package:smartbudget/features/auth/application/auth_controller.dart';
+import 'package:smartbudget/features/auth/domain/auth_user.dart';
 import 'package:smartbudget/features/billing/application/entitlement_controller.dart';
+import 'package:smartbudget/features/billing/data/trial_service.dart';
 import 'package:smartbudget/features/billing/domain/entitlement.dart';
 import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
 import 'package:smartbudget/features/billing/domain/feature_gate.dart';
@@ -28,6 +31,24 @@ import 'package:smartbudget/features/billing/presentation/upgrade_popup.dart';
 import 'package:smartbudget/features/billing/presentation/upgrade_prompt.dart';
 import 'package:smartbudget/features/shell/nav_destinations.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
+
+class _SignedIn extends AuthController {
+  @override
+  AuthState build() => const AuthState(
+      status: AuthStatus.authenticated,
+      user: AuthUser(id: 'u1', email: 'a@test'));
+}
+
+/// A server that says yes.
+class _Trial implements TrialService {
+  bool started = false;
+
+  @override
+  Future<TrialStart> start() async {
+    started = true;
+    return TrialStart.ok(DateTime.utc(2099, 1, 15, 12));
+  }
+}
 
 Widget _app(Widget home, {List<Override> overrides = const <Override>[]}) =>
     ProviderScope(
@@ -136,12 +157,61 @@ void main() {
       expect(find.text('Smart help'), findsOneWidget);
       expect(find.textContaining('80 answers a month'), findsOneWidget);
       expect(find.text('No limit'), findsWidgets);
+      // Near the top and again at the end.
       final Finder where = find.textContaining(kStoreProSite);
-      expect(where, findsOneWidget);
+      expect(where, findsNWidgets(2));
       // Google Play allows the words, not a direct link.
       expect(find.ancestor(of: where, matching: find.byType(InkWell)),
           findsNothing);
-      expect(tester.widget<Text>(where).textSpan, isNull);
+      for (final Text w in tester.widgetList<Text>(where)) {
+        expect(w.textSpan, isNull);
+      }
+    }, skip: !on);
+
+    testWidgets('a FREE account can start its free trial from the Pro page',
+        (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(780, 1800);
+      tester.view.devicePixelRatio = 2;
+      addTearDown(tester.view.reset);
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      final _Trial trial = _Trial();
+      await tester.pumpWidget(_app(const PlansPage(), overrides: <Override>[
+        authControllerProvider.overrideWith(_SignedIn.new),
+        remoteEntitlementProvider.overrideWith((Ref ref) async => trial.started
+            ? Entitlement(
+                trialPlan: Plan.pro,
+                trialExpiresAt: DateTime.utc(2099, 1, 15, 12),
+                trialUsed: true)
+            : Entitlement.free),
+        trialServiceProvider.overrideWithValue(trial),
+      ]));
+      await tester.pumpAndSettle();
+      expect(find.text('Try Pro free for 14 days'), findsOneWidget);
+      expect(find.textContaining('No card needed'), findsOneWidget);
+      expect(find.textContaining(r'$'), findsNothing);
+      await tester.tap(find.text('Start free trial'));
+      await tester.pumpAndSettle();
+      expect(trial.started, isTrue);
+      expect(find.text('Start free trial'), findsNothing);
+      expect(find.textContaining("You're trying Pro until"), findsWidgets);
+      await tester.pump(const Duration(seconds: 6)); // the notice goes away
+      await tester.pumpAndSettle();
+    }, skip: !on);
+
+    testWidgets('a used trial is not offered again',
+        (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(780, 1800);
+      tester.view.devicePixelRatio = 2;
+      addTearDown(tester.view.reset);
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      await tester.pumpWidget(_app(const PlansPage(), overrides: <Override>[
+        authControllerProvider.overrideWith(_SignedIn.new),
+        remoteEntitlementProvider.overrideWith(
+            (Ref ref) async => const Entitlement(trialUsed: true)),
+      ]));
+      await tester.pumpAndSettle();
+      expect(find.text('Start free trial'), findsNothing);
+      expect(find.textContaining(kStoreProSite), findsNWidgets(2));
     }, skip: !on);
 
     testWidgets('DGOTIX AI on Free says it is in Pro, not "0 of 0 used"',
@@ -156,6 +226,7 @@ void main() {
       expect(find.byType(LinearProgressIndicator), findsNothing);
       expect(find.textContaining('80 answers a month'), findsOneWidget);
       expect(find.text('Pro features'), findsOneWidget);
+      expect(find.textContaining(kStoreProSite), findsOneWidget);
     }, skip: !on);
 
     testWidgets('an account with Pro is not told where to subscribe',
@@ -190,6 +261,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('What helps, what hurts and what to do next'),
           findsOneWidget);
+      // Where Pro is bought, in words that can't be pressed.
+      final Finder where = find.textContaining(kStoreProSite);
+      expect(where, findsOneWidget);
+      expect(tester.widget<Text>(where).textSpan, isNull);
       await tester.tap(find.text('Discover Pro features'));
       await tester.pumpAndSettle();
       expect(find.text('Pro features'), findsOneWidget);
@@ -226,6 +301,7 @@ void main() {
           findsOneWidget);
       expect(find.text('See plans'), findsNothing);
       expect(find.textContaining('Upgrade to'), findsNothing);
+      expect(find.textContaining(kStoreProSite), findsOneWidget);
       expect(find.text('Not now'), findsOneWidget);
     }, skip: !on);
   });

@@ -12,6 +12,7 @@ import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
 import 'package:smartbudget/features/billing/domain/feature_gate.dart';
 import 'package:smartbudget/features/billing/domain/plan.dart';
 import 'package:smartbudget/features/billing/presentation/plan_labels.dart';
+import 'package:smartbudget/features/billing/presentation/store_pro_page.dart';
 import 'package:smartbudget/features/billing/presentation/upgrade_prompt.dart';
 import 'package:smartbudget/features/salary_split/presentation/salary_split_sheet.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
@@ -102,6 +103,8 @@ class SalarySplitCard extends ConsumerWidget {
                       ? SalarySplitSheet.show(context)
                       : PlanLimits.allow(context, Feature.salarySplit),
                 ),
+                if (!gate.allowed)
+                  const StoreProWhere(align: TextAlign.start),
               ],
             ),
           ),
