@@ -173,6 +173,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
     if (_unconfirmed) {
       return AuthScaffold(
+        onBack: () => setState(() => _unconfirmed = false),
         title: l.authConfirmTitle,
         subtitle: l.authErrNotConfirmed,
         children: <Widget>[

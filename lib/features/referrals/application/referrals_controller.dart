@@ -69,16 +69,21 @@ final welcomeGiftActiveProvider = Provider<bool>((Ref ref) {
       firstEntry: ref.watch(firstEntryDateProvider));
 });
 
-/// The rewards in force right now, for the feature gate: the picks, plus the
-/// smart salary split while the welcome gift runs.
+/// The rewards in force right now, for the feature gate: the picks, what the
+/// number of friends opens by itself, and the smart salary split while the
+/// welcome gift runs.
 ///
 /// Synchronous and never null: while the answer is in flight, or when it
 /// failed, this is empty — which withholds the extras and changes nothing
 /// else. A reward only ever adds, so an empty set is always the safe guess.
 final activeRewardsProvider = Provider<Set<ReferralReward>>((Ref ref) {
-  final Set<ReferralReward> picks =
-      ref.watch(referralGrantsProvider).valueOrNull ??
-          const <ReferralReward>{};
+  final Set<ReferralReward> picks = <ReferralReward>{
+    ...?ref.watch(referralGrantsProvider).valueOrNull,
+    // What the number of friends opens by itself (the first one: the
+    // twelve months side by side).
+    ...ReferralRewards.reachedBy(
+        ref.watch(referralProgressProvider).valueOrNull?.activated ?? 0),
+  };
   if (ref.watch(welcomeGiftActiveProvider)) {
     return <ReferralReward>{...picks, ReferralReward.salarySplit};
   }

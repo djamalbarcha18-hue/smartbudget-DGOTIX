@@ -11,7 +11,7 @@ WHAT YOU CAN DO
 • A financial health score, with what helps and what hurts explained (Pro).
 • A monthly report with PDF export, plus quarterly and yearly reports (Pro).
 • Zakat calculator with the lunar-year countdown.
-• Live exchange rates and gold prices, plus crypto markets (Pro).
+• Live exchange rates and gold prices, plus commodity markets (Pro).
 • DGOTIX AI: ask about your spending in plain language (Pro).
 
 Features marked Pro need an account on the paid Pro plan. The free plan limits how many of some items, such as wallets and goals, you can have.

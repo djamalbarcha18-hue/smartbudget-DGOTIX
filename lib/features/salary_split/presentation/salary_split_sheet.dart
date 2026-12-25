@@ -27,6 +27,7 @@ class SalarySplitSheet extends ConsumerStatefulWidget {
       useRootNavigator: true,
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       backgroundColor: Colors.transparent,
       builder: (_) => const SalarySplitSheet(),
     );
@@ -117,10 +118,14 @@ class _SalarySplitSheetState extends ConsumerState<SalarySplitSheet> {
               const SizedBox(height: DsSpacing.md),
 
               // Income to split (editable).
-              Text(l.splitIncome,
-                  style: t.labelMedium?.copyWith(color: c.textMuted)),
+              ExcludeSemantics(
+                child: Text(l.splitIncome,
+                    style: t.labelMedium?.copyWith(color: c.textMuted)),
+              ),
               const SizedBox(height: DsSpacing.xs),
-              TextField(
+              Semantics(
+                label: l.splitIncome,
+                child: TextField(
                 controller: _income,
                 keyboardType:
                     const TextInputType.numberWithOptions(decimal: true),
@@ -144,6 +149,7 @@ class _SalarySplitSheetState extends ConsumerState<SalarySplitSheet> {
                     borderSide: BorderSide(color: c.brand),
                   ),
                 ),
+              ),
               ),
               const SizedBox(height: DsSpacing.sm),
               _Note(

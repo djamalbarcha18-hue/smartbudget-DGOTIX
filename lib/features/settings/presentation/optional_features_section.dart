@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/core/settings/islamic_features.dart';
 import 'package:smartbudget/core/settings/optional_features.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
@@ -38,7 +39,7 @@ class OptionalFeaturesSection extends StatelessWidget {
             Text(l.settingsFeaturesHint,
                 style: t.bodySmall?.copyWith(color: c.textMuted)),
             sw(OptionalFeature.metals, l.navMetals),
-            sw(OptionalFeature.crypto, l.navCrypto),
+            if (AppEnv.crypto) sw(OptionalFeature.crypto, l.navCrypto),
             sw(OptionalFeature.giving,
                 IslamicFeatures.enabled.value ? l.navSadaqah : l.navGiving),
             sw(OptionalFeature.seasons, l.navSeasons),

@@ -33,6 +33,7 @@ class DaretShareSheet extends ConsumerStatefulWidget {
         useRootNavigator: true,
         context: context,
         isScrollControlled: true,
+        useSafeArea: true,
         backgroundColor: Colors.transparent,
         builder: (_) => DaretShareSheet(daret: daret),
       );

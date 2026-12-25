@@ -2637,5 +2637,10 @@
   "authResendEmail": "Ridërgo email-in",
   "authResentEmail": "U dërgua përsëri. Mund të duhet një minutë.",
   "authGoogleHint": "E krijove llogarinë në faqen e internetit me Google? Vendos një fjalëkalim për të njëjtin email me një kod që të dërgojmë, pastaj hyr këtu.",
-  "authGoogleHintAction": "Vendos fjalëkalim"
+  "authGoogleHintAction": "Vendos fjalëkalim",
+  "featMonthChart": "Kurba e muajit",
+  "upgradeInviteBodyOne": "Ose ftoni një mik: kur të bashkohet dhe të konfirmojë email-in, hapet “{feature}” për ju.",
+  "inviteFirstFriend": "Miku juaj i parë hap: {feature}.",
+  "journeyStepOneFriend": "1 mik",
+  "passwordToggle": "Shfaq ose fshih fjalëkalimin"
 }

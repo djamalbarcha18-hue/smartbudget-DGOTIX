@@ -2637,5 +2637,10 @@
   "authResendEmail": "メールを再送信",
   "authResentEmail": "再送信しました。届くまで1分ほどかかることがあります。",
   "authGoogleHint": "ウェブサイトで Google を使ってアカウントを作成しましたか？お送りするコードで同じメールアドレスのパスワードを設定し、ここでログインしてください。",
-  "authGoogleHintAction": "パスワードを設定"
+  "authGoogleHintAction": "パスワードを設定",
+  "featMonthChart": "月間グラフ",
+  "upgradeInviteBodyOne": "または友だちを1人招待：参加してメールを確認すると「{feature}」が使えるようになります。",
+  "inviteFirstFriend": "最初の友だちで開く機能：{feature}。",
+  "journeyStepOneFriend": "友だち1人",
+  "passwordToggle": "パスワードを表示または非表示"
 }

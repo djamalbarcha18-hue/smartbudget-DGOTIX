@@ -281,7 +281,9 @@ class _LockScreenState extends ConsumerState<LockScreen> {
       const SizedBox(height: DsSpacing.lg),
       Directionality(
         textDirection: TextDirection.ltr,
-        child: TextField(
+        child: Semantics(
+          label: l.lockEnterRecovery,
+          child: TextField(
           controller: _code,
           enabled: !waiting,
           autofocus: true,
@@ -292,6 +294,7 @@ class _LockScreenState extends ConsumerState<LockScreen> {
           style: t.titleMedium?.copyWith(letterSpacing: 2),
           decoration: _fieldDecoration(c, 'XXXX-XXXX-XXXX'),
           onSubmitted: (_) => _checkRecovery(l),
+        ),
         ),
       ),
       const SizedBox(height: DsSpacing.lg),

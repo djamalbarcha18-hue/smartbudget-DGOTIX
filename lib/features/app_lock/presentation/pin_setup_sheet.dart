@@ -29,6 +29,7 @@ class PinSetupSheet extends ConsumerStatefulWidget {
       useRootNavigator: true,
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       backgroundColor: Colors.transparent,
       builder: (_) => PinSetupSheet(mode: mode),
     );

@@ -3078,5 +3078,12 @@
   "authResendEmail": "Send the email again",
   "authResentEmail": "Sent again. It can take a minute to arrive.",
   "authGoogleHint": "Did you create your account on the website with Google? Set a password for the same email with a code we send you, then sign in here.",
-  "authGoogleHintAction": "Set a password"
+  "authGoogleHintAction": "Set a password",
+  "featMonthChart": "Monthly curve",
+  "upgradeInviteBodyOne": "Or invite one friend: once they join and confirm their email, “{feature}” opens for you.",
+  "@upgradeInviteBodyOne": { "placeholders": { "feature": { "type": "String" } } },
+  "inviteFirstFriend": "Your first friend opens: {feature}.",
+  "@inviteFirstFriend": { "placeholders": { "feature": { "type": "String" } } },
+  "journeyStepOneFriend": "1 friend",
+  "passwordToggle": "Show or hide the password"
 }

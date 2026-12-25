@@ -26,6 +26,7 @@ import 'package:smartbudget/features/billing/presentation/plans_page.dart';
 import 'package:smartbudget/features/billing/presentation/store_pro_page.dart';
 import 'package:smartbudget/features/billing/presentation/upgrade_popup.dart';
 import 'package:smartbudget/features/billing/presentation/upgrade_prompt.dart';
+import 'package:smartbudget/features/shell/nav_destinations.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
 Widget _app(Widget home, {List<Override> overrides = const <Override>[]}) =>
@@ -50,6 +51,19 @@ void main() {
     expect(AppConfig.supportEmails,
         <String>['support@dgotix.com', 'contactdgotix@gmail.com']);
     expect(AppConfig.supportEmail, 'support@dgotix.com');
+  }, skip: !AppEnv.storeBuild);
+
+  test('no crypto page in the Google Play build', () {
+    expect(AppEnv.crypto, isFalse);
+    expect(
+        AppNav.destinations
+            .where((NavDestination d) => d.section == AppSection.crypto),
+        isEmpty);
+    // The other holdings stay.
+    expect(
+        AppNav.destinations
+            .where((NavDestination d) => d.section == AppSection.metals),
+        isNotEmpty);
   }, skip: !AppEnv.storeBuild);
 
   const bool on = AppEnv.storeFreeMode;

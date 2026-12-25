@@ -11,7 +11,7 @@ NELER YAPABİLİRSİN
 • Finansal sağlık puanı; neyin yardımcı olduğunun ve neyin zarar verdiğinin açıklaması (Pro).
 • PDF olarak dışa aktarılabilen aylık rapor; üç aylık ve yıllık raporlar (Pro).
 • Havl geri sayımlı zekât hesaplayıcı.
-• Canlı döviz kurları ve altın fiyatları; kripto piyasaları (Pro).
+• Canlı döviz kurları ve altın fiyatları; emtia piyasaları (Pro).
 • DGOTIX AI: harcamalarını sade bir dille sor (Pro).
 
 Pro olarak işaretlenen özellikler, ücretli Pro planında bir hesap gerektirir. Ücretsiz planda cüzdan ve hedef gibi bazı öğelerin sayısı sınırlıdır.

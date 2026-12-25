@@ -122,6 +122,14 @@ enum Feature {
   /// before (on the Performance tab and in the PDF report) and the notes.
   /// FREE follows one month at a time, any month.
   performanceFull,
+
+  /// The curve of the month on the Performance tab. PRO only, no reward
+  /// opens it (owner, 2026-12-25; was free).
+  monthChart,
+
+  /// The twelve months side by side on the Performance tab. PRO, or the
+  /// first friend who joins through the invite link (owner, 2026-12-25).
+  monthsCompare,
 }
 
 /// How a metered quota resets.
@@ -329,6 +337,14 @@ abstract final class FeatureCatalog {
     ),
     Feature.performanceFull: FeatureRule(
       feature: Feature.performanceFull,
+      minTier: Plan.pro,
+    ),
+    Feature.monthChart: FeatureRule(
+      feature: Feature.monthChart,
+      minTier: Plan.pro,
+    ),
+    Feature.monthsCompare: FeatureRule(
+      feature: Feature.monthsCompare,
       minTier: Plan.pro,
     ),
   };

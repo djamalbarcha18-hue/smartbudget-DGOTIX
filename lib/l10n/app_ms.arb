@@ -2637,5 +2637,10 @@
   "authResendEmail": "Hantar semula e-mel",
   "authResentEmail": "Telah dihantar semula. Mungkin mengambil masa seminit untuk sampai.",
   "authGoogleHint": "Anda mencipta akaun di laman web dengan Google? Tetapkan kata laluan untuk e-mel yang sama dengan kod yang kami hantar, kemudian log masuk di sini.",
-  "authGoogleHintAction": "Tetapkan kata laluan"
+  "authGoogleHintAction": "Tetapkan kata laluan",
+  "featMonthChart": "Lengkung bulanan",
+  "upgradeInviteBodyOne": "Atau jemput seorang rakan: apabila dia menyertai dan mengesahkan e-mel, “{feature}” dibuka untuk anda.",
+  "inviteFirstFriend": "Rakan pertama anda membuka: {feature}.",
+  "journeyStepOneFriend": "1 rakan",
+  "passwordToggle": "Tunjukkan atau sembunyikan kata laluan"
 }

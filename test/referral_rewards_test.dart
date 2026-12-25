@@ -49,6 +49,29 @@ void main() {
     });
   });
 
+  group('what one friend opens (owner, 2026-12-25)', () {
+    test('the monthly comparison, with nothing to pick', () {
+      expect(ReferralRewards.reachedBy(0), isEmpty);
+      final Set<ReferralReward> one = ReferralRewards.reachedBy(1);
+      expect(one, <ReferralReward>{ReferralReward.monthsCompare});
+      expect(_gate(Feature.monthsCompare).allowed, isFalse);
+      expect(_gate(Feature.monthsCompare, rewards: one).allowed, isTrue);
+      expect(_gate(Feature.monthsCompare, plan: Plan.pro).allowed, isTrue);
+    });
+
+    test('the curve of the month is PRO only, whoever is invited', () {
+      expect(
+          _gate(Feature.monthChart,
+              rewards: ReferralReward.values.toSet()).allowed,
+          isFalse);
+      expect(_gate(Feature.monthChart, plan: Plan.pro).allowed, isTrue);
+    });
+
+    test('the server cannot be asked for it as a pick', () {
+      expect(ReferralReward.byId('months_compare'), isNull);
+    });
+  });
+
   group('what it must never open', () {
     test('nothing the server pays for', () {
       for (final Feature f in <Feature>[

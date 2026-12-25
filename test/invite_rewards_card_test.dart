@@ -80,11 +80,15 @@ void main() {
       (WidgetTester tester) async {
     await _pump(tester, activated: 0);
     expect(find.text('Share the app and get Pro features free'), findsOneWidget);
-    expect(find.text('3 more friends to your next reward'), findsOneWidget);
+    expect(find.text('1 more friend to your next reward'), findsOneWidget);
     // What sharing opens is named from the start.
     expect(find.text('What you unlock'), findsOneWidget);
     expect(find.text('Smart salary split'), findsOneWidget);
     expect(find.text('Higher limits'), findsOneWidget);
+    expect(find.text('Your first friend opens: Monthly comparison.'),
+        findsOneWidget);
+    expect(find.text('Monthly comparison'), findsOneWidget);
+    expect(find.text('1 friend'), findsOneWidget);
     expect(find.text('3 friends'), findsOneWidget);
     expect(find.text('6 friends'), findsOneWidget);
     expect(find.text('9 friends'), findsOneWidget);
@@ -106,6 +110,21 @@ void main() {
     expect(find.text('Unlocked'), findsWidgets);
   });
 
+  testWidgets('one friend: the monthly comparison is open, nothing to pick',
+      (WidgetTester tester) async {
+    await _pump(tester, activated: 1);
+    expect(find.text('Monthly comparison'), findsOneWidget);
+    expect(find.text('Your reward is ready: pick it'), findsNothing);
+    expect(find.text('2 more friends to your next reward'), findsOneWidget);
+  });
+
+  testWidgets('the four steps fit a narrow phone', (WidgetTester tester) async {
+    await _pump(tester, activated: 4);
+    tester.view.physicalSize = const Size(640, 1500);
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('a pick the server refuses says so and unlocks nothing',
       (WidgetTester tester) async {
     final _Service s = await _pump(tester, activated: 3);
@@ -119,7 +138,7 @@ void main() {
 
   testWidgets('everything picked: the thank-you replaces the progress',
       (WidgetTester tester) async {
-    await _pump(tester, activated: 9, picked: ReferralReward.values);
+    await _pump(tester, activated: 9, picked: ReferralRewards.picks);
     expect(find.text('You unlocked every reward. Thank you for spreading the word!'),
         findsOneWidget);
     expect(find.text('Your reward is ready: pick it'), findsNothing);
@@ -141,7 +160,7 @@ void main() {
 
   testWidgets('nine friends: the ambassador badge and its share button',
       (WidgetTester tester) async {
-    await _pump(tester, activated: 9, picked: ReferralReward.values);
+    await _pump(tester, activated: 9, picked: ReferralRewards.picks);
     expect(find.text('DGOTIX Ambassador'), findsOneWidget);
     expect(find.textContaining('9 friends joined through your link'),
         findsOneWidget);

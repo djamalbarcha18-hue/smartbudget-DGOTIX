@@ -194,7 +194,7 @@ abstract final class GuideContent {
     GuideTopic(
       route: '/markets',
       title: 'Exchange rates & markets',
-      summary: 'Live currency rates and crypto prices from public sources.',
+      summary: 'Live currency rates from public sources.',
       steps: <String>[
         'Rates are fetched live; each row shows how it was sourced.',
         'When a market has no reliable source it reads "unavailable" — never '
@@ -367,7 +367,7 @@ abstract final class GuideContent {
     GuideTopic(
       route: '/markets',
       title: 'أسعار الصرف والأسواق',
-      summary: 'أسعار عملات وعملات رقمية حيّة من مصادر عامة.',
+      summary: 'أسعار عملات حيّة من مصادر عامة.',
       steps: <String>[
         'تُجلب الأسعار مباشرة، ويبيّن كل سطر مصدره.',
         'حين لا يوجد مصدر موثوق لسوقٍ ما يظهر "غير متاح" — ولا رقم مختلق أبداً.',
@@ -576,8 +576,7 @@ abstract final class GuideContent {
     GuideTopic(
       route: '/markets',
       title: 'Taux de change et marchés',
-      summary: 'Taux de change et cours des cryptomonnaies en direct, depuis '
-          'des sources publiques.',
+      summary: 'Taux de change en direct, depuis des sources publiques.',
       steps: <String>[
         'Les taux sont récupérés en direct ; chaque ligne indique sa source.',
         'Quand un marché n\'a pas de source fiable, il est marqué « '
@@ -781,7 +780,7 @@ abstract final class GuideContent {
     GuideTopic(
       route: '/markets',
       title: 'Kurs & pasar',
-      summary: 'Kurs mata uang dan harga kripto langsung dari sumber publik.',
+      summary: 'Kurs mata uang langsung dari sumber publik.',
       steps: <String>[
         'Kurs diambil langsung; setiap baris menunjukkan sumbernya.',
         'Jika suatu pasar tidak punya sumber tepercaya, tertulis "tidak '
@@ -978,8 +977,7 @@ abstract final class GuideContent {
     GuideTopic(
       route: '/markets',
       title: 'Tipos de cambio y mercados',
-      summary: 'Tipos de cambio y precios cripto en directo de fuentes '
-          'públicas.',
+      summary: 'Tipos de cambio en directo de fuentes públicas.',
       steps: <String>[
         'Los tipos se obtienen en directo; cada fila indica su origen.',
         'Cuando un mercado no tiene una fuente fiable, pone "no disponible": '
@@ -1175,8 +1173,7 @@ abstract final class GuideContent {
     GuideTopic(
       route: '/markets',
       title: 'Döviz kurları ve piyasalar',
-      summary: 'Herkese açık kaynaklardan canlı döviz kurları ve kripto '
-          'fiyatları.',
+      summary: 'Herkese açık kaynaklardan canlı döviz kurları.',
       steps: <String>[
         'Kurlar canlı olarak alınır; her satır kaynağını gösterir.',
         'Bir piyasanın güvenilir kaynağı yoksa "veri yok" yazar — asla '
@@ -1388,8 +1385,7 @@ abstract final class GuideContent {
     GuideTopic(
       route: '/markets',
       title: 'Kadar pertukaran & pasaran',
-      summary: 'Kadar mata wang dan harga kripto langsung daripada sumber '
-          'awam.',
+      summary: 'Kadar mata wang langsung daripada sumber awam.',
       steps: <String>[
         'Kadar diambil secara langsung; setiap baris menunjukkan sumbernya.',
         'Apabila pasaran tiada sumber yang boleh dipercayai, ia tertulis '
@@ -1586,7 +1582,7 @@ abstract final class GuideContent {
     GuideTopic(
       route: '/markets',
       title: 'ایکسچینج ریٹس اور مارکیٹیں',
-      summary: 'عوامی ذرائع سے لائیو کرنسی ریٹس اور کرپٹو قیمتیں۔',
+      summary: 'عوامی ذرائع سے لائیو کرنسی ریٹس۔',
       steps: <String>[
         'ریٹس لائیو حاصل کیے جاتے ہیں؛ ہر قطار اپنا ذریعہ دکھاتی ہے۔',
         'جب کسی مارکیٹ کا قابلِ اعتماد ذریعہ نہ ہو تو "دستیاب نہیں" لکھا آتا '
@@ -1798,8 +1794,7 @@ abstract final class GuideContent {
     GuideTopic(
       route: '/markets',
       title: 'Wechselkurse & Märkte',
-      summary: 'Aktuelle Wechselkurse und Kryptopreise aus öffentlichen '
-          'Quellen.',
+      summary: 'Aktuelle Wechselkurse aus öffentlichen Quellen.',
       steps: <String>[
         'Kurse werden live abgerufen; jede Zeile zeigt ihre Quelle.',
         'Hat ein Markt keine verlässliche Quelle, steht dort „nicht verfügbar“ '
@@ -2006,7 +2001,7 @@ abstract final class GuideContent {
     GuideTopic(
       route: '/markets',
       title: 'Câmbio e mercados',
-      summary: 'Cotações e preços de cripto ao vivo, de fontes públicas.',
+      summary: 'Cotações ao vivo, de fontes públicas.',
       steps: <String>[
         'As cotações são buscadas ao vivo; cada linha mostra de onde veio.',
         'Quando um mercado não tem fonte confiável, aparece “indisponível” — '
@@ -2211,8 +2206,7 @@ abstract final class GuideContent {
     GuideTopic(
       route: '/markets',
       title: 'Cambi e mercati',
-      summary: 'Cambi valute e prezzi delle cripto in tempo reale da fonti '
-          'pubbliche.',
+      summary: 'Cambi valute in tempo reale da fonti pubbliche.',
       steps: <String>[
         'I cambi vengono scaricati in tempo reale; ogni riga indica la fonte.',
         'Quando un mercato non ha una fonte affidabile, si legge “non '
@@ -2416,7 +2410,7 @@ abstract final class GuideContent {
     GuideTopic(
       route: '/markets',
       title: 'Wisselkoersen en markten',
-      summary: 'Actuele wisselkoersen en cryptoprijzen uit openbare bronnen.',
+      summary: 'Actuele wisselkoersen uit openbare bronnen.',
       steps: <String>[
         'Koersen worden live opgehaald; elke regel toont de bron.',
         'Als een markt geen betrouwbare bron heeft, staat er “niet '
@@ -2613,7 +2607,7 @@ abstract final class GuideContent {
     GuideTopic(
       route: '/markets',
       title: 'Kursevi i tržišta',
-      summary: 'Aktuelni kursevi i cijene kripta iz javnih izvora.',
+      summary: 'Aktuelni kursevi iz javnih izvora.',
       steps: <String>[
         'Kursevi se preuzimaju uživo; svaki red pokazuje izvor.',
         'Kad tržište nema pouzdan izvor, piše „nije dostupno“ — nikad '
@@ -2815,8 +2809,7 @@ abstract final class GuideContent {
     GuideTopic(
       route: '/markets',
       title: 'Kurset dhe tregjet',
-      summary: 'Kurse këmbimi dhe çmime kripto në kohë reale nga burime '
-          'publike.',
+      summary: 'Kurse këmbimi në kohë reale nga burime publike.',
       steps: <String>[
         'Kurset merren në kohë reale; çdo rresht tregon burimin.',
         'Kur një treg nuk ka burim të besueshëm, shkruhet “nuk është i '
@@ -3016,8 +3009,7 @@ abstract final class GuideContent {
     GuideTopic(
       route: '/markets',
       title: 'Курсы и рынки',
-      summary: 'Актуальные курсы валют и цены криптовалют из открытых '
-          'источников.',
+      summary: 'Актуальные курсы валют из открытых источников.',
       steps: <String>[
         'Курсы загружаются в реальном времени; в каждой строке указан '
             'источник.',
@@ -3219,8 +3211,7 @@ abstract final class GuideContent {
     GuideTopic(
       route: '/markets',
       title: 'Viwango vya ubadilishaji na masoko',
-      summary: 'Viwango vya sarafu na bei za crypto za sasa kutoka vyanzo vya '
-          'umma.',
+      summary: 'Viwango vya sarafu vya sasa kutoka vyanzo vya umma.',
       steps: <String>[
         'Viwango vinapatikana moja kwa moja; kila mstari unaonyesha chanzo '
             'chake.',
@@ -3417,7 +3408,7 @@ abstract final class GuideContent {
     GuideTopic(
       route: '/markets',
       title: 'Farashin musaya da kasuwanni',
-      summary: 'Farashin kuɗaɗe da na crypto na yanzu daga majiyoyin jama\'a.',
+      summary: 'Farashin kuɗaɗe na yanzu daga majiyoyin jama\'a.',
       steps: <String>[
         'Ana samun farashi kai tsaye; kowane layi yana nuna majiyarsa.',
         'Idan kasuwa ba ta da majiya mai aminci ana rubuta "babu" — ba lambar '
@@ -3621,7 +3612,7 @@ abstract final class GuideContent {
     GuideTopic(
       route: '/markets',
       title: 'Wisselkoerse en markte',
-      summary: 'Huidige wisselkoerse en kriptopryse uit openbare bronne.',
+      summary: 'Huidige wisselkoerse uit openbare bronne.',
       steps: <String>[
         'Koerse word lewendig gehaal; elke reël wys sy bron.',
         'As \'n mark geen betroubare bron het nie, staan daar “onbeskikbaar” — '
@@ -3813,7 +3804,7 @@ abstract final class GuideContent {
     GuideTopic(
       route: '/markets',
       title: 'نرخ ارز و بازارها',
-      summary: 'نرخ ارزها و قیمت رمزارزها از منابع عمومی.',
+      summary: 'نرخ ارزها از منابع عمومی.',
       steps: <String>[
         'نرخ‌ها زنده گرفته می‌شوند؛ هر ردیف منبعش را نشان می‌دهد.',
         'بازاری که منبع معتبری ندارد «در دسترس نیست» می‌نویسد؛ هرگز عددی '
@@ -3996,7 +3987,7 @@ abstract final class GuideContent {
     GuideTopic(
       route: '/markets',
       title: 'विनिमय दरें और बाज़ार',
-      summary: 'सार्वजनिक स्रोतों से मौजूदा विनिमय दरें और क्रिप्टो दाम।',
+      summary: 'सार्वजनिक स्रोतों से मौजूदा विनिमय दरें।',
       steps: <String>[
         'दरें लाइव आती हैं; हर पंक्ति अपना स्रोत दिखाती है।',
         'जिस बाज़ार का भरोसेमंद स्रोत न हो वहाँ “उपलब्ध नहीं” लिखा होता है — '
@@ -4170,7 +4161,7 @@ abstract final class GuideContent {
     GuideTopic(
       route: '/markets',
       title: '汇率与市场',
-      summary: '来自公开数据源的当前汇率和加密货币价格。',
+      summary: '来自公开数据源的当前汇率。',
       steps: <String>[
         '汇率实时获取；每一行都显示其来源。',
         '没有可靠来源的市场会显示“不可用”——绝不编造数字。',
@@ -4357,7 +4348,7 @@ abstract final class GuideContent {
     GuideTopic(
       route: '/markets',
       title: '為替レートと市場',
-      summary: '公開データによる現在の為替レートと暗号資産の価格。',
+      summary: '公開データによる現在の為替レート。',
       steps: <String>[
         'レートはリアルタイムで取得され、各行に出典が表示されます。',
         '信頼できる出典がない市場は「データなし」と表示します——数字'
@@ -4556,7 +4547,7 @@ abstract final class GuideContent {
     GuideTopic(
       route: '/markets',
       title: '환율과 시장',
-      summary: '공개 데이터의 현재 환율과 암호화폐 가격.',
+      summary: '공개 데이터의 현재 환율.',
       steps: <String>[
         '환율은 실시간으로 가져오며, 각 줄에 출처가 표시돼요.',
         '믿을 만한 출처가 없는 시장은 “데이터 없음”으로 표시'

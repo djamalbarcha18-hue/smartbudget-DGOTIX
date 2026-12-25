@@ -29,6 +29,7 @@ Future<void> _sheet(BuildContext context, Widget child) =>
       useRootNavigator: true,
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       backgroundColor: Colors.transparent,
       builder: (_) => Padding(
         padding:

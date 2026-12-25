@@ -27,6 +27,7 @@ class HomeCardSheet extends ConsumerStatefulWidget {
         useRootNavigator: true,
         context: context,
         isScrollControlled: true,
+        useSafeArea: true,
         showDragHandle: true,
         builder: (_) => HomeCardSheet(scope: scope, summary: summary),
       );

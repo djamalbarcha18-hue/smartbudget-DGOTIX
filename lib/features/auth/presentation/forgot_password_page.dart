@@ -153,11 +153,21 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
     });
   }
 
+  /// Leaving on purpose: forget the pending code, or the sign-in screen
+  /// would send the user straight back here.
+  void _toLogin() {
+    PendingReset.clear();
+    ref.read(authEmailDraftProvider.notifier).state = _email.text.trim();
+    context.go('/login');
+  }
+
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l = AppLocalizations.of(context);
 
     return AuthScaffold(
+      // From the code step back to the address, then to signing in.
+      onBack: _codeSent ? _changeEmail : _toLogin,
       title: _codeSent ? l.authCodeTitle : l.authForgotTitle,
       subtitle: _codeSent
           ? l.authCodeSubtitle(_email.text.trim())
@@ -167,14 +177,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
         const SizedBox(height: DsSpacing.md),
         Center(
           child: TextButton.icon(
-            // Leaving on purpose: forget the pending code, or the sign-in
-            // screen would send the user straight back here.
-            onPressed: () {
-              PendingReset.clear();
-              ref.read(authEmailDraftProvider.notifier).state =
-                  _email.text.trim();
-              context.go('/login');
-            },
+            onPressed: _toLogin,
             icon: const Icon(Icons.arrow_back_rounded, size: 16),
             label: Text(l.authBackToLogin),
           ),

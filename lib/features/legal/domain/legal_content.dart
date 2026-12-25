@@ -21,7 +21,7 @@ class LegalSection {
 /// have it reviewed for their jurisdiction before relying on it.
 abstract final class LegalContent {
   /// Bump when the wording changes materially (shown as "last updated").
-  static const String lastUpdated = '2026-12-13';
+  static const String lastUpdated = '2026-12-25';
 
   static String get _app => AppConfig.appName;
   static String get _brand => AppConfig.parentBrand;
@@ -265,7 +265,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Age',
-          'For people aged 16 and over.',
+          'For people aged 18 and over.',
         ),
         LegalSection(
           'Contact',
@@ -301,7 +301,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'العمر',
-          'مخصّص لمن هم في سن 16 عامًا فأكثر.',
+          'مخصّص لمن هم في سن 18 عامًا فأكثر.',
         ),
         LegalSection(
           'التواصل',
@@ -318,7 +318,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Who can use it',
-          'You must be at least 16 years old to use $_app. If you create an '
+          'You must be at least 18 years old to use $_app. If you create an '
               'account, keep your sign-in details safe; you are responsible for '
               'activity on your account.',
         ),
@@ -431,7 +431,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'من يمكنه الاستخدام',
-          'يجب أن يكون عمرك 16 سنة على الأقل لاستخدام $_app. وإذا أنشأت '
+          'يجب أن يكون عمرك 18 سنة على الأقل لاستخدام $_app. وإذا أنشأت '
               'حساباً فحافظ على سرّية بيانات دخولك؛ فأنت مسؤول عن النشاط الذي يتم'
               ' عبر حسابك.',
         ),
@@ -560,7 +560,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Âge',
-          'Réservé aux personnes de 16 ans et plus.',
+          'Réservé aux personnes de 18 ans et plus.',
         ),
         LegalSection(
           'Contact',
@@ -577,7 +577,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Qui peut l\'utiliser',
-          'Vous devez avoir au moins 16 ans pour utiliser $_app. Si vous '
+          'Vous devez avoir au moins 18 ans pour utiliser $_app. Si vous '
               'créez un compte, gardez vos identifiants en sécurité ; vous êtes '
               'responsable de l\'activité de votre compte.',
         ),
@@ -727,7 +727,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Usia',
-          'Untuk usia 16 tahun ke atas.',
+          'Untuk usia 18 tahun ke atas.',
         ),
         LegalSection(
           'Kontak',
@@ -744,7 +744,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Siapa yang boleh memakai',
-          'Anda harus berusia minimal 16 tahun untuk memakai $_app. Jika Anda'
+          'Anda harus berusia minimal 18 tahun untuk memakai $_app. Jika Anda'
               ' membuat akun, jaga keamanan data masuk Anda; Anda bertanggung '
               'jawab atas aktivitas di akun Anda.',
         ),
@@ -884,7 +884,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Edad',
-          'Para personas de 16 años o más.',
+          'Para personas de 18 años o más.',
         ),
         LegalSection(
           'Contacto',
@@ -901,7 +901,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Quién puede usarla',
-          'Debes tener al menos 16 años para usar $_app. Si creas una cuenta,'
+          'Debes tener al menos 18 años para usar $_app. Si creas una cuenta,'
               ' guarda bien tus datos de acceso; eres responsable de la actividad'
               ' de tu cuenta.',
         ),
@@ -1041,7 +1041,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Yaş',
-          '16 yaş ve üzeri içindir.',
+          '18 yaş ve üzeri içindir.',
         ),
         LegalSection(
           'İletişim',
@@ -1058,7 +1058,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Kimler kullanabilir',
-          '$_app uygulamasını kullanmak için en az 16 yaşında olmalısın. Bir '
+          '$_app uygulamasını kullanmak için en az 18 yaşında olmalısın. Bir '
               'hesap oluşturursan giriş bilgilerini güvende tut; hesabındaki '
               'etkinlikten sen sorumlusun.',
         ),
@@ -1195,7 +1195,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Umur',
-          'Untuk mereka berumur 16 tahun ke atas.',
+          'Untuk mereka berumur 18 tahun ke atas.',
         ),
         LegalSection(
           'Hubungi',
@@ -1212,7 +1212,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Siapa boleh menggunakannya',
-          'Anda mesti berumur sekurang-kurangnya 16 tahun untuk menggunakan '
+          'Anda mesti berumur sekurang-kurangnya 18 tahun untuk menggunakan '
               '$_app. Jika anda mencipta akaun, pastikan butiran log masuk anda '
               'selamat; anda bertanggungjawab atas aktiviti pada akaun anda.',
         ),
@@ -1371,7 +1371,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'کون استعمال کر سکتا ہے',
-          '$_app استعمال کرنے کے لیے آپ کی عمر کم از کم 16 سال ہونی چاہیے۔ '
+          '$_app استعمال کرنے کے لیے آپ کی عمر کم از کم 18 سال ہونی چاہیے۔ '
               'اگر آپ اکاؤنٹ بنائیں تو اپنی سائن ان تفصیلات محفوظ رکھیں؛ آپ اپنے '
               'اکاؤنٹ کی سرگرمی کے ذمہ دار ہیں۔',
         ),
@@ -1506,7 +1506,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Alter',
-          'Für Personen ab 16 Jahren.',
+          'Für Personen ab 18 Jahren.',
         ),
         LegalSection(
           'Kontakt',
@@ -1523,7 +1523,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Wer sie nutzen darf',
-          'Du musst mindestens 16 Jahre alt sein, um $_app zu nutzen. Wenn du '
+          'Du musst mindestens 18 Jahre alt sein, um $_app zu nutzen. Wenn du '
               'ein Konto erstellst, bewahre deine Anmeldedaten sicher auf; du '
               'bist für die Aktivitäten in deinem Konto verantwortlich.',
         ),
@@ -1666,7 +1666,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Idade',
-          'Para pessoas com 16 anos ou mais.',
+          'Para pessoas com 18 anos ou mais.',
         ),
         LegalSection(
           'Contacto',
@@ -1683,7 +1683,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Quem pode usar',
-          'Você precisa ter pelo menos 16 anos para usar o $_app. Se criar uma '
+          'Você precisa ter pelo menos 18 anos para usar o $_app. Se criar uma '
               'conta, mantenha seus dados de acesso em segurança; você é '
               'responsável pela atividade na sua conta.',
         ),
@@ -1821,7 +1821,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Età',
-          'Per persone dai 16 anni in su.',
+          'Per persone dai 18 anni in su.',
         ),
         LegalSection(
           'Contatti',
@@ -1838,7 +1838,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Chi può usarla',
-          'Devi avere almeno 16 anni per usare $_app. Se crei un account, '
+          'Devi avere almeno 18 anni per usare $_app. Se crei un account, '
               'custodisci i dati di accesso; sei responsabile dell\'attività sul '
               'tuo account.',
         ),
@@ -1977,7 +1977,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Leeftijd',
-          'Voor mensen van 16 jaar en ouder.',
+          'Voor mensen van 18 jaar en ouder.',
         ),
         LegalSection(
           'Contact',
@@ -1994,7 +1994,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Wie het mag gebruiken',
-          'Je moet minstens 16 jaar oud zijn om $_app te gebruiken. Als je een '
+          'Je moet minstens 18 jaar oud zijn om $_app te gebruiken. Als je een '
               'account aanmaakt, houd je inloggegevens veilig; je bent '
               'verantwoordelijk voor wat er met je account gebeurt.',
         ),
@@ -2138,7 +2138,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Dob',
-          'Za osobe od 16 i više godina.',
+          'Za osobe od 18 i više godina.',
         ),
         LegalSection(
           'Kontakt',
@@ -2155,7 +2155,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Ko je može koristiti',
-          'Moraš imati najmanje 16 godina da koristiš $_app. Ako napraviš '
+          'Moraš imati najmanje 18 godina da koristiš $_app. Ako napraviš '
               'račun, čuvaj podatke za prijavu; odgovoran si za aktivnosti na '
               'svom računu.',
         ),
@@ -2289,7 +2289,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Mosha',
-          'Për persona 16 vjeç e lart.',
+          'Për persona 18 vjeç e lart.',
         ),
         LegalSection(
           'Kontakti',
@@ -2306,7 +2306,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Kush mund ta përdorë',
-          'Duhet të jesh të paktën 16 vjeç për të përdorur $_app. Nëse krijon '
+          'Duhet të jesh të paktën 18 vjeç për të përdorur $_app. Nëse krijon '
               'llogari, mbaji të sigurta të dhënat e hyrjes; je përgjegjës për '
               'aktivitetin në llogarinë tënde.',
         ),
@@ -2443,7 +2443,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Возраст',
-          'Для лиц от 16 лет.',
+          'Для лиц от 18 лет.',
         ),
         LegalSection(
           'Контакты',
@@ -2460,7 +2460,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Кто может пользоваться',
-          'Чтобы пользоваться $_app, вам должно быть не менее 16 лет. Если вы '
+          'Чтобы пользоваться $_app, вам должно быть не менее 18 лет. Если вы '
               'создаёте аккаунт, храните данные для входа в безопасности; вы '
               'отвечаете за действия в своём аккаунте.',
         ),
@@ -2599,7 +2599,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Umri',
-          'Kwa watu wenye miaka 16 na zaidi.',
+          'Kwa watu wenye miaka 18 na zaidi.',
         ),
         LegalSection(
           'Mawasiliano',
@@ -2616,7 +2616,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Nani anaweza kuitumia',
-          'Lazima uwe na umri wa angalau miaka 16 kutumia $_app. Ukifungua '
+          'Lazima uwe na umri wa angalau miaka 18 kutumia $_app. Ukifungua '
               'akaunti, linda taarifa zako za kuingia; unawajibika kwa shughuli '
               'kwenye akaunti yako.',
         ),
@@ -2754,7 +2754,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Shekaru',
-          'Na mutane masu shekaru 16 zuwa sama.',
+          'Na mutane masu shekaru 18 zuwa sama.',
         ),
         LegalSection(
           'Tuntuɓa',
@@ -2771,7 +2771,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Wa zai iya amfani da ita',
-          'Dole ka kasance aƙalla shekaru 16 don amfani da $_app. Idan ka buɗe '
+          'Dole ka kasance aƙalla shekaru 18 don amfani da $_app. Idan ka buɗe '
               'asusu, kare bayanan shigarka; kai ne ke da alhakin ayyuka a '
               'asusunka.',
         ),
@@ -2906,7 +2906,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Ouderdom',
-          'Vir mense van 16 jaar en ouer.',
+          'Vir mense van 18 jaar en ouer.',
         ),
         LegalSection(
           'Kontak',
@@ -2923,7 +2923,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'Wie dit mag gebruik',
-          'Jy moet ten minste 16 jaar oud wees om $_app te gebruik. As jy \'n '
+          'Jy moet ten minste 18 jaar oud wees om $_app te gebruik. As jy \'n '
               'rekening skep, hou jou aanmeldbesonderhede veilig; jy is '
               'verantwoordelik vir wat met jou rekening gebeur.',
         ),
@@ -3061,7 +3061,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'سن',
-          'برای افراد ۱۶ سال به بالا.',
+          'برای افراد ۱۸ سال به بالا.',
         ),
         LegalSection(
           'تماس',
@@ -3078,7 +3078,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'چه کسی می‌تواند استفاده کند',
-          'برای استفاده از $_app باید دست‌کم 16 سال داشته باشید. اگر حساب '
+          'برای استفاده از $_app باید دست‌کم 18 سال داشته باشید. اگر حساب '
               'می‌سازید، اطلاعات ورود را امن نگه دارید؛ شما مسئول آنچه در حسابتان '
               'رخ می‌دهد هستید.',
         ),
@@ -3208,7 +3208,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'आयु',
-          '16 वर्ष और उससे अधिक आयु के लिए।',
+          '18 वर्ष और उससे अधिक आयु के लिए।',
         ),
         LegalSection(
           'संपर्क',
@@ -3225,7 +3225,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           'कौन इस्तेमाल कर सकता है',
-          '$_app इस्तेमाल करने के लिए आपकी उम्र कम से कम 16 साल होनी चाहिए। अगर '
+          '$_app इस्तेमाल करने के लिए आपकी उम्र कम से कम 18 साल होनी चाहिए। अगर '
               'आप खाता बनाते हैं, तो अपनी साइन-इन जानकारी सुरक्षित रखें; आपके खाते'
               ' में जो होता है उसकी ज़िम्मेदारी आपकी है।',
         ),
@@ -3353,7 +3353,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           '年龄',
-          '面向 16 岁及以上的用户。',
+          '面向 18 岁及以上的用户。',
         ),
         LegalSection(
           '联系',
@@ -3370,7 +3370,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           '谁可以使用',
-          '你必须年满 16 岁才能使用 $_app。如果你创建账户，请'
+          '你必须年满 18 岁才能使用 $_app。如果你创建账户，请'
               '妥善保管你的登录信息；你需要对账户中发生的一切负责。',
         ),
         const LegalSection(
@@ -3486,7 +3486,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           '年齢',
-          '16 歳以上の方が対象です。',
+          '18 歳以上の方が対象です。',
         ),
         LegalSection(
           'お問い合わせ',
@@ -3503,7 +3503,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           '利用できる人',
-          '$_app を使うには 16 歳以上である必要があります。ア'
+          '$_app を使うには 18 歳以上である必要があります。ア'
               'カウントを作成した場合は、ログイン情報を安全に管理してくださ'
               'い。アカウントで起きることの責任はあなたにあります。',
         ),
@@ -3634,7 +3634,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           '연령',
-          '16세 이상을 위한 앱입니다.',
+          '18세 이상을 위한 앱입니다.',
         ),
         LegalSection(
           '연락처',
@@ -3651,7 +3651,7 @@ abstract final class LegalContent {
         ),
         LegalSection(
           '이용 대상',
-          '$_app을 사용하려면 16세 이상이어야 합니다. 계정'
+          '$_app을 사용하려면 18세 이상이어야 합니다. 계정'
               '을 만들면 로그인 정보를 안전하게 관리하세요. 계정에서'
               ' 일어나는 일은 사용자의 책임입니다.',
         ),

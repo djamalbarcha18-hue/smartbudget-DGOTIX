@@ -2637,5 +2637,10 @@
   "authResendEmail": "ईमेल फिर से भेजें",
   "authResentEmail": "फिर से भेज दिया। पहुंचने में एक मिनट लग सकता है।",
   "authGoogleHint": "क्या आपने वेबसाइट पर Google से खाता बनाया था? हमारे भेजे कोड से उसी ईमेल के लिए पासवर्ड सेट करें, फिर यहां साइन इन करें।",
-  "authGoogleHintAction": "पासवर्ड सेट करें"
+  "authGoogleHintAction": "पासवर्ड सेट करें",
+  "featMonthChart": "महीने का ग्राफ़",
+  "upgradeInviteBodyOne": "या एक दोस्त को बुलाएँ: जब वह जुड़कर अपना ईमेल पुष्ट करे, तो “{feature}” आपके लिए खुल जाएगा।",
+  "inviteFirstFriend": "आपका पहला दोस्त यह खोलता है: {feature}।",
+  "journeyStepOneFriend": "1 दोस्त",
+  "passwordToggle": "पासवर्ड दिखाएँ या छिपाएँ"
 }

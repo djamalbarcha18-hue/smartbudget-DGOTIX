@@ -8,6 +8,8 @@
 /// than noise.
 library;
 
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -66,14 +68,17 @@ class InviteRewardsCard extends ConsumerWidget {
             icon: Icons.card_giftcard_rounded,
           ),
           const SizedBox(height: DsSpacing.sm),
+          Text(l.inviteFirstFriend(l.sectionMonthlyComparison),
+              style: t.bodyMedium?.copyWith(color: c.textMuted, height: 1.4)),
           Text(l.inviteBodyShort,
               style: t.bodyMedium?.copyWith(color: c.textMuted, height: 1.4)),
           // What sharing earns, in plain sight before the first reward: a
           // locked ladder alone gives no reason to share. Once one is earned
           // the ladder and the pick panel name them.
-          if (journey.picked.isEmpty && journey.picksAvailable == 0) ...<Widget>[
+          if (journey.activated < 1 ||
+              (journey.picked.isEmpty && journey.picksAvailable == 0)) ...<Widget>[
             const SizedBox(height: DsSpacing.md),
-            const _RewardChips(),
+            _RewardChips(firstOpen: journey.activated >= 1),
           ],
           if (giftEnds != null) ...<Widget>[
             const SizedBox(height: DsSpacing.sm),
@@ -262,15 +267,17 @@ String rewardName(AppLocalizations l, ReferralReward r) => switch (r) {
       ReferralReward.salarySplit => l.planFeatSalarySplit,
       ReferralReward.healthDetails => l.featHealthDetails,
       ReferralReward.higherLimits => l.rewardHigherLimits,
+      ReferralReward.monthsCompare => l.sectionMonthlyComparison,
     };
 
 IconData _rewardIcon(ReferralReward r) => switch (r) {
       ReferralReward.salarySplit => Icons.call_split_rounded,
       ReferralReward.healthDetails => Icons.monitor_heart_outlined,
       ReferralReward.higherLimits => Icons.trending_up_rounded,
+      ReferralReward.monthsCompare => Icons.bar_chart_rounded,
     };
 
-/// The three steps (3, 6, 9 friends): a picked one shows its reward, one that
+/// The four steps (1, 3, 6, 9 friends): a picked one shows its reward, one that
 /// is earned waits to be picked, the rest are ahead.
 class _Ladder extends StatelessWidget {
   const _Ladder({required this.journey});
@@ -282,6 +289,10 @@ class _Ladder extends StatelessWidget {
     final DsColors c = context.dsColors;
     final TextTheme t = Theme.of(context).textTheme;
     final List<JourneyStep> steps = journey.steps;
+    return LayoutBuilder(builder: (BuildContext context, BoxConstraints box) {
+    // Four steps side by side, also on a narrow phone.
+    final double stepWidth = math.min(
+        84, (box.maxWidth - 6.0 * (steps.length - 1)) / steps.length);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -302,12 +313,15 @@ class _Ladder extends StatelessWidget {
               ),
             ),
           SizedBox(
-            width: 84,
+            width: stepWidth,
             child: Column(
               children: <Widget>[
                 _StepDot(step: steps[i]),
                 const SizedBox(height: DsSpacing.xs),
-                Text(l.journeyStepFriends(steps[i].friends),
+                Text(
+                    steps[i].friends == 1
+                        ? l.journeyStepOneFriend
+                        : l.journeyStepFriends(steps[i].friends),
                     textAlign: TextAlign.center,
                     style: t.labelSmall?.copyWith(
                         color: steps[i].state == JourneyStepState.locked
@@ -329,6 +343,7 @@ class _Ladder extends StatelessWidget {
         ],
       ],
     );
+    });
   }
 }
 
@@ -727,7 +742,10 @@ class _Progress extends StatelessWidget {
 
 /// The three rewards, visible before any is earned: what the ladder opens.
 class _RewardChips extends StatelessWidget {
-  const _RewardChips();
+  const _RewardChips({required this.firstOpen});
+
+  /// The first friend already joined: the comparison is open, not ahead.
+  final bool firstOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -745,7 +763,10 @@ class _RewardChips extends StatelessWidget {
           spacing: DsSpacing.sm,
           runSpacing: DsSpacing.sm,
           children: <Widget>[
-            for (final ReferralReward r in ReferralReward.values)
+            for (final ReferralReward r in <ReferralReward>[
+              if (!firstOpen) ReferralReward.monthsCompare,
+              ...ReferralRewards.picks,
+            ])
               Container(
                 padding: const EdgeInsets.symmetric(
                     horizontal: DsSpacing.md, vertical: DsSpacing.sm),

@@ -89,6 +89,9 @@ abstract final class Catalog {
     'المنظفات ومستلزمات المنزل',
   };
 
+  /// The payment method a build without crypto leaves out.
+  static const String cryptoWallet = 'محفظة عملات رقمية';
+
   static const List<String> paymentMethods = <String>[
     'نقداً',
     'بطاقة بنكية',

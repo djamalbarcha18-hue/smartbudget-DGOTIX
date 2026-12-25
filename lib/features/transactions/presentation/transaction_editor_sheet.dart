@@ -116,6 +116,7 @@ class TransactionEditorSheet extends ConsumerStatefulWidget {
         useRootNavigator: true,
         context: context,
         isScrollControlled: true,
+        useSafeArea: true,
         backgroundColor: Colors.transparent,
         builder: (BuildContext ctx) => TransactionEditorSheet(
           type: type,
@@ -1100,7 +1101,13 @@ class _TransactionEditorSheetState
                       label: '${l.fieldPaymentMethod} (${l.optional})',
                       hint: l.fieldPaymentMethod,
                       value: _paymentMethod,
-                      items: Catalog.paymentMethods,
+                      items: <String>[
+                        for (final String m in Catalog.paymentMethods)
+                          if (AppEnv.crypto ||
+                              m != Catalog.cryptoWallet ||
+                              m == _paymentMethod)
+                            m,
+                      ],
                       onChanged: (String? v) =>
                           setState(() => _paymentMethod = v),
                     ),

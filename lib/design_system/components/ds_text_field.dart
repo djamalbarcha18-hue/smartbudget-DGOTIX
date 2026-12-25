@@ -5,6 +5,7 @@ import 'package:smartbudget/design_system/components/currency_suffix.dart';
 import 'package:smartbudget/design_system/components/latin_digits_formatter.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
 import 'package:smartbudget/design_system/tokens/ds_radius.dart';
+import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
 /// Standardized text input for the DGOTIX design system.
 class DsTextField extends StatefulWidget {
@@ -74,9 +75,15 @@ class _DsTextFieldState extends State<DsTextField> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Text(widget.label, style: t.labelMedium?.copyWith(color: c.textMuted)),
+        // Screen readers get the label on the field itself.
+        ExcludeSemantics(
+          child: Text(widget.label,
+              style: t.labelMedium?.copyWith(color: c.textMuted)),
+        ),
         const SizedBox(height: 6),
-        TextFormField(
+        Semantics(
+          label: widget.label,
+          child: TextFormField(
           controller: widget.controller,
           autofocus: widget.autofocus,
           obscureText: _obscured,
@@ -102,6 +109,8 @@ class _DsTextFieldState extends State<DsTextField> {
                 : Icon(widget.prefixIcon, size: 18, color: c.textMuted),
             suffixIcon: widget.obscure
                 ? IconButton(
+                    tooltip:
+                        AppLocalizations.of(context).passwordToggle,
                     onPressed: () => setState(() => _obscured = !_obscured),
                     icon: Icon(
                       _obscured
@@ -128,6 +137,7 @@ class _DsTextFieldState extends State<DsTextField> {
             contentPadding:
                 const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
           ),
+        ),
         ),
       ],
     );

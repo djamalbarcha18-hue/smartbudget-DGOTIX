@@ -833,6 +833,7 @@ class _CountedSheet extends ConsumerWidget {
         useRootNavigator: true,
         context: context,
         isScrollControlled: true,
+        useSafeArea: true,
         backgroundColor: context.dsColors.surface,
         builder: (_) => FractionallySizedBox(
             heightFactor: 0.85, child: _CountedSheet(planId: planId)),

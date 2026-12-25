@@ -2637,5 +2637,10 @@
   "authResendEmail": "Ponovo pošalji poruku",
   "authResentEmail": "Ponovo poslano. Može potrajati minutu.",
   "authGoogleHint": "Jesi li račun napravio na web stranici preko Googlea? Postavi lozinku za istu e-poštu pomoću koda koji ti šaljemo, pa se prijavi ovdje.",
-  "authGoogleHintAction": "Postavi lozinku"
+  "authGoogleHintAction": "Postavi lozinku",
+  "featMonthChart": "Mjesečna krivulja",
+  "upgradeInviteBodyOne": "Ili pozovite jednog prijatelja: kad se pridruži i potvrdi e-poštu, otvara vam se „{feature}“.",
+  "inviteFirstFriend": "Prvi prijatelj vam otvara: {feature}.",
+  "journeyStepOneFriend": "1 prijatelj",
+  "passwordToggle": "Prikaži ili sakrij lozinku"
 }

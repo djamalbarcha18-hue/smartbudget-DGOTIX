@@ -2637,5 +2637,10 @@
   "authResendEmail": "Отправить письмо ещё раз",
   "authResentEmail": "Отправлено ещё раз. Письмо может идти около минуты.",
   "authGoogleHint": "Создали аккаунт на сайте через Google? Задайте пароль для той же почты с помощью кода, который мы пришлём, и войдите здесь.",
-  "authGoogleHintAction": "Задать пароль"
+  "authGoogleHintAction": "Задать пароль",
+  "featMonthChart": "Кривая месяца",
+  "upgradeInviteBodyOne": "Или пригласите одного друга: когда он присоединится и подтвердит почту, вам откроется «{feature}».",
+  "inviteFirstFriend": "Первый друг открывает: {feature}.",
+  "journeyStepOneFriend": "1 друг",
+  "passwordToggle": "Показать или скрыть пароль"
 }

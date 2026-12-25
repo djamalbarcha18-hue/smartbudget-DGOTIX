@@ -2637,5 +2637,10 @@
   "authResendEmail": "E-postayı yeniden gönder",
   "authResentEmail": "Yeniden gönderildi. Ulaşması bir dakika sürebilir.",
   "authGoogleHint": "Hesabını web sitesinde Google ile mi oluşturdun? Sana göndereceğimiz kodla aynı e-posta için bir şifre belirle, sonra buradan giriş yap.",
-  "authGoogleHintAction": "Şifre belirle"
+  "authGoogleHintAction": "Şifre belirle",
+  "featMonthChart": "Aylık eğri",
+  "upgradeInviteBodyOne": "Ya da bir arkadaşını davet et: katılıp e-postasını doğruladığında “{feature}” sana açılır.",
+  "inviteFirstFriend": "İlk arkadaşın şunu açar: {feature}.",
+  "journeyStepOneFriend": "1 arkadaş",
+  "passwordToggle": "Şifreyi göster veya gizle"
 }

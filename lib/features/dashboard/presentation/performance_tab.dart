@@ -405,9 +405,16 @@ class PerformanceTab extends ConsumerWidget {
         Row(
           children: <Widget>[
             Expanded(
-              child: Text(l.dashTabPerformance,
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                // One line on the smallest phones too.
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(l.dashTabPerformance,
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.w700, color: context.inkPrimary)),
+                ),
+              ),
             ),
             const _PeriodPicker(),
             // The PDF is made on the reports page (its rules per report
@@ -426,12 +433,16 @@ class PerformanceTab extends ConsumerWidget {
         // The financial health score, one quiet row (moved from home).
         const HealthRowCard(),
         if (ref.watch(healthHasDataProvider)) const SizedBox(height: gap),
-        _ChartCard(
-          title: _metricLabel(l, ref.watch(perfMetricProvider)),
-          icon: Icons.show_chart_rounded,
-          builder: (BuildContext context, bool large) =>
-              _TrendChart(data: data, height: large ? 340 : 170),
-        ),
+        // The month's curve: PRO.
+        if (ref.watch(featureGateProvider(Feature.monthChart)).allowed)
+          _ChartCard(
+            title: _metricLabel(l, ref.watch(perfMetricProvider)),
+            icon: Icons.show_chart_rounded,
+            builder: (BuildContext context, bool large) =>
+                _TrendChart(data: data, height: large ? 340 : 170),
+          )
+        else
+          const LockedFeatureCard(feature: Feature.monthChart),
         const SizedBox(height: gap),
         _ChartCard(
           title: l.perfExpenseSplit,
@@ -454,19 +465,19 @@ class PerformanceTab extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: gap),
-        // The twelve months side by side compare months: PRO.
-        if (ref.watch(perfFullProvider))
+        // The twelve months side by side: PRO, or the first invited friend.
+        if (ref.watch(featureGateProvider(Feature.monthsCompare)).allowed)
           _ChartCard(
             title: null,
             icon: null,
             bare: true,
             builder: (BuildContext context, bool large) => SizedBox(
               height: large ? 460 : 380,
-              child: const MonthlyComparisonCard(),
+              child: MonthlyComparisonCard(besideExpand: !large),
             ),
           )
         else
-          const LockedFeatureCard(feature: Feature.performanceFull),
+          const LockedFeatureCard(feature: Feature.monthsCompare),
         const SizedBox(height: gap),
         _ChartCard(
           title: l.perfHeatmapTitle,

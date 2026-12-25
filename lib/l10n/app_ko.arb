@@ -2637,5 +2637,10 @@
   "authResendEmail": "이메일 다시 보내기",
   "authResentEmail": "다시 보냈어요. 도착하는 데 1분쯤 걸릴 수 있어요.",
   "authGoogleHint": "웹사이트에서 Google로 계정을 만들었나요? 보내 드리는 코드로 같은 이메일의 비밀번호를 설정한 뒤 여기서 로그인하세요.",
-  "authGoogleHintAction": "비밀번호 설정"
+  "authGoogleHintAction": "비밀번호 설정",
+  "featMonthChart": "월간 곡선",
+  "upgradeInviteBodyOne": "또는 친구 한 명을 초대하세요: 가입하고 이메일을 확인하면 “{feature}” 기능이 열려요.",
+  "inviteFirstFriend": "첫 친구가 여는 기능: {feature}.",
+  "journeyStepOneFriend": "친구 1명",
+  "passwordToggle": "비밀번호 표시 또는 숨기기"
 }

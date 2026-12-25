@@ -261,6 +261,7 @@ class BasketShareSheet extends StatefulWidget {
         useRootNavigator: true,
         context: context,
         isScrollControlled: true,
+        useSafeArea: true,
         backgroundColor: context.dsColors.surface,
         builder: (_) => FractionallySizedBox(
           heightFactor: 0.92,
