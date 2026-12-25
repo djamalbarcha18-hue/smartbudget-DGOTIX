@@ -473,7 +473,7 @@ class PerformanceTab extends ConsumerWidget {
             bare: true,
             builder: (BuildContext context, bool large) => SizedBox(
               height: large ? 460 : 380,
-              child: const MonthlyComparisonCard(),
+              child: MonthlyComparisonCard(besideExpand: !large),
             ),
           )
         else

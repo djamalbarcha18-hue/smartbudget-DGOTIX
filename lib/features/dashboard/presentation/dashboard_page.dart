@@ -635,7 +635,10 @@ class _Header extends ConsumerWidget {
 
 /// Monthly income vs expense bars with a savings (net) line overlay.
 class MonthlyComparisonCard extends ConsumerWidget {
-  const MonthlyComparisonCard({super.key});
+  const MonthlyComparisonCard({super.key, this.besideExpand = false});
+
+  /// An expand button sits over the top corner: keep the legend clear of it.
+  final bool besideExpand;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -675,6 +678,7 @@ class MonthlyComparisonCard extends ConsumerWidget {
                         Expanded(child: header),
                         const SizedBox(width: DsSpacing.md),
                         legend,
+                        if (besideExpand) const SizedBox(width: 36),
                       ])
                     : Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
