@@ -2642,5 +2642,7 @@
   "upgradeInviteBodyOne": "Atau undang satu teman: setelah ia bergabung dan mengonfirmasi email, “{feature}” terbuka untukmu.",
   "inviteFirstFriend": "Teman pertamamu membuka: {feature}.",
   "journeyStepOneFriend": "1 teman",
-  "passwordToggle": "Tampilkan atau sembunyikan kata sandi"
+  "passwordToggle": "Tampilkan atau sembunyikan kata sandi",
+  "authProSameEmail": "Untuk mengaktifkan Pro, masuk dengan email yang sama seperti di aplikasi SmartBudget.",
+  "subSameAccount": "Pro juga berfungsi di aplikasi ponsel: masuk di sana dengan {email}."
 }

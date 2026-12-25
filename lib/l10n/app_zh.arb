@@ -2642,5 +2642,7 @@
   "upgradeInviteBodyOne": "或邀请一位朋友：对方加入并确认邮箱后，“{feature}”就会为你开放。",
   "inviteFirstFriend": "第一位朋友为你开放：{feature}。",
   "journeyStepOneFriend": "1 位朋友",
-  "passwordToggle": "显示或隐藏密码"
+  "passwordToggle": "显示或隐藏密码",
+  "authProSameEmail": "要开通 Pro，请使用与 SmartBudget 应用相同的邮箱登录。",
+  "subSameAccount": "Pro 在手机应用中同样可用：请在那里用 {email} 登录。"
 }

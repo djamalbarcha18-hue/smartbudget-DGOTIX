@@ -2642,5 +2642,7 @@
   "upgradeInviteBodyOne": "Of nooi een vriend: sodra hy aansluit en sy e-pos bevestig, gaan “{feature}” vir jou oop.",
   "inviteFirstFriend": "Jou eerste vriend ontsluit: {feature}.",
   "journeyStepOneFriend": "1 vriend",
-  "passwordToggle": "Wys of versteek die wagwoord"
+  "passwordToggle": "Wys of versteek die wagwoord",
+  "authProSameEmail": "Om Pro te aktiveer, teken in met dieselfde e-posadres as in die SmartBudget-app.",
+  "subSameAccount": "Pro werk ook in die foonapp: teken daar in met {email}."
 }

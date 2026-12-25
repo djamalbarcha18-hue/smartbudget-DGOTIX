@@ -2642,5 +2642,7 @@
   "upgradeInviteBodyOne": "Ou convide um amigo: quando ele entrar e confirmar o e-mail, “{feature}” abre para você.",
   "inviteFirstFriend": "O seu primeiro amigo abre: {feature}.",
   "journeyStepOneFriend": "1 amigo",
-  "passwordToggle": "Mostrar ou ocultar a senha"
+  "passwordToggle": "Mostrar ou ocultar a senha",
+  "authProSameEmail": "Para ativar o Pro, inicie sessão com o mesmo e-mail que usa na app SmartBudget.",
+  "subSameAccount": "O Pro também funciona na app do telemóvel: inicie sessão lá com {email}."
 }

@@ -219,6 +219,7 @@ class _CurrentPlanCard extends ConsumerWidget {
     final DsColors c = context.dsColors;
     final TextTheme t = Theme.of(context).textTheme;
     final String? date = _fmtDate(sub.currentPeriodEnd);
+    final String? email = ref.watch(authControllerProvider).user?.email;
 
     return Padding(
       padding: const EdgeInsets.only(bottom: DsSpacing.md),
@@ -254,6 +255,13 @@ class _CurrentPlanCard extends ConsumerWidget {
                           : l.subRenews(date),
                       style: t.labelSmall?.copyWith(color: c.textMuted),
                     ),
+                  ],
+                  // Bought on the website: where else it works, and with
+                  // which account (the address kept left to right).
+                  if (kIsWeb && sub.isPaidActive && email != null) ...<Widget>[
+                    const SizedBox(height: DsSpacing.xs),
+                    Text(l.subSameAccount('\u2066$email\u2069'),
+                        style: t.bodySmall),
                   ],
                 ],
               ),

@@ -3085,5 +3085,8 @@
   "inviteFirstFriend": "Your first friend opens: {feature}.",
   "@inviteFirstFriend": { "placeholders": { "feature": { "type": "String" } } },
   "journeyStepOneFriend": "1 friend",
-  "passwordToggle": "Show or hide the password"
+  "passwordToggle": "Show or hide the password",
+  "authProSameEmail": "To get Pro, sign in with the same email you use in the SmartBudget app.",
+  "subSameAccount": "Pro also works in the phone app: sign in there with {email}.",
+  "@subSameAccount": { "placeholders": { "email": { "type": "String" } } }
 }

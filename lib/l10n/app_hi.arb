@@ -2642,5 +2642,7 @@
   "upgradeInviteBodyOne": "या एक दोस्त को बुलाएँ: जब वह जुड़कर अपना ईमेल पुष्ट करे, तो “{feature}” आपके लिए खुल जाएगा।",
   "inviteFirstFriend": "आपका पहला दोस्त यह खोलता है: {feature}।",
   "journeyStepOneFriend": "1 दोस्त",
-  "passwordToggle": "पासवर्ड दिखाएँ या छिपाएँ"
+  "passwordToggle": "पासवर्ड दिखाएँ या छिपाएँ",
+  "authProSameEmail": "Pro चालू करने के लिए उसी ईमेल से साइन इन करें जिसका उपयोग आप SmartBudget ऐप में करते हैं।",
+  "subSameAccount": "Pro फ़ोन ऐप में भी काम करता है: वहाँ {email} से साइन इन करें।"
 }

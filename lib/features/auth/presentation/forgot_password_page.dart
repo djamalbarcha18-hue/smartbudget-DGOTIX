@@ -23,7 +23,10 @@ import 'package:smartbudget/design_system/notifications/app_notify.dart';
 ///   2. enter that code + a new strong password (typed twice).
 /// On success the user is signed in (the router then leaves this screen).
 class ForgotPasswordPage extends ConsumerStatefulWidget {
-  const ForgotPasswordPage({super.key});
+  const ForgotPasswordPage({super.key, this.from});
+
+  /// The page asked for before signing in (`?from=`), opened afterwards.
+  final String? from;
 
   @override
   ConsumerState<ForgotPasswordPage> createState() => _ForgotPasswordPageState();
@@ -158,7 +161,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
   void _toLogin() {
     PendingReset.clear();
     ref.read(authEmailDraftProvider.notifier).state = _email.text.trim();
-    context.go('/login');
+    context.go(keepingFrom('/login', widget.from));
   }
 
   @override

@@ -2642,5 +2642,7 @@
   "upgradeInviteBodyOne": "Of nodig één vriend uit: zodra die meedoet en het e-mailadres bevestigt, gaat “{feature}” voor je open.",
   "inviteFirstFriend": "Je eerste vriend opent: {feature}.",
   "journeyStepOneFriend": "1 vriend",
-  "passwordToggle": "Wachtwoord tonen of verbergen"
+  "passwordToggle": "Wachtwoord tonen of verbergen",
+  "authProSameEmail": "Log in met hetzelfde e-mailadres als in de SmartBudget-app om Pro te activeren.",
+  "subSameAccount": "Pro werkt ook in de telefoonapp: log daar in met {email}."
 }

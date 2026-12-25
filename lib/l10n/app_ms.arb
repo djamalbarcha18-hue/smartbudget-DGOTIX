@@ -2642,5 +2642,7 @@
   "upgradeInviteBodyOne": "Atau jemput seorang rakan: apabila dia menyertai dan mengesahkan e-mel, “{feature}” dibuka untuk anda.",
   "inviteFirstFriend": "Rakan pertama anda membuka: {feature}.",
   "journeyStepOneFriend": "1 rakan",
-  "passwordToggle": "Tunjukkan atau sembunyikan kata laluan"
+  "passwordToggle": "Tunjukkan atau sembunyikan kata laluan",
+  "authProSameEmail": "Untuk mengaktifkan Pro, log masuk dengan e-mel yang sama seperti dalam aplikasi SmartBudget.",
+  "subSameAccount": "Pro juga berfungsi dalam aplikasi telefon: log masuk di sana dengan {email}."
 }

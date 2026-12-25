@@ -2,6 +2,11 @@ import 'package:smartbudget/features/auth/domain/auth_failure.dart';
 import 'package:smartbudget/features/auth/domain/password_policy.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 
+/// [to] (another sign-in screen) keeping the page asked for, so that it still
+/// opens after signing up or resetting the password.
+String keepingFrom(String to, String? from) =>
+    from == null ? to : '$to?from=${Uri.encodeComponent(from)}';
+
 /// Field validators (return null when valid).
 abstract final class AuthValidators {
   static final RegExp _email = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');

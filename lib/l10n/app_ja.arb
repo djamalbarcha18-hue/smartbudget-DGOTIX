@@ -2642,5 +2642,7 @@
   "upgradeInviteBodyOne": "または友だちを1人招待：参加してメールを確認すると「{feature}」が使えるようになります。",
   "inviteFirstFriend": "最初の友だちで開く機能：{feature}。",
   "journeyStepOneFriend": "友だち1人",
-  "passwordToggle": "パスワードを表示または非表示"
+  "passwordToggle": "パスワードを表示または非表示",
+  "authProSameEmail": "Proを有効にするには、SmartBudgetアプリと同じメールアドレスでログインしてください。",
+  "subSameAccount": "Proはスマートフォンのアプリでも使えます。アプリで{email}を使ってログインしてください。"
 }

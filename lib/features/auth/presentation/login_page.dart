@@ -22,11 +22,19 @@ import 'package:smartbudget/features/auth/presentation/captcha/captcha.dart';
 import 'package:smartbudget/features/auth/presentation/widgets/confirm_email_panel.dart';
 import 'package:smartbudget/features/auth/presentation/widgets/google_account_hint.dart';
 import 'package:smartbudget/features/auth/presentation/widgets/google_sign_in_button.dart';
+import 'package:smartbudget/features/auth/presentation/widgets/pro_visitor_note.dart';
 import 'package:smartbudget/l10n/gen/app_localizations.dart';
 import 'package:smartbudget/design_system/notifications/app_notify.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
-  const LoginPage({super.key});
+  const LoginPage({super.key, this.from, this.forPro = false});
+
+  /// The page asked for before signing in (`?from=`), opened afterwards.
+  final String? from;
+
+  /// Came to the website for Pro (dgotix.com/pro): says which account to use,
+  /// with «Continue with Google» first (one tap, no password).
+  final bool forPro;
 
   @override
   ConsumerState<LoginPage> createState() => _LoginPageState();
@@ -62,7 +70,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   /// A reset code was emailed minutes ago and Android closed the app while
   /// the user fetched it: take them back to the code screen.
   Future<void> _resumeReset() async {
-    if (await PendingReset.load() != null && mounted) context.go('/forgot');
+    if (await PendingReset.load() != null && mounted) {
+      context.go(keepingFrom('/forgot', widget.from));
+    }
   }
 
   /// Editing the password again calms the owl (cursor moves don't). Only
@@ -93,7 +103,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   /// To the sign-up or reset screen, with the address already typed.
   void _leave(String to) {
     ref.read(authEmailDraftProvider.notifier).state = _email.text.trim();
-    context.go(to);
+    context.go(keepingFrom(to, widget.from));
   }
 
   @override
@@ -197,6 +207,10 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       subtitle: l.authSignInSubtitle,
       mascot: DgotixOwl(size: 84, interactive: true, mood: _owlMood),
       children: <Widget>[
+        if (widget.forPro) ...<Widget>[
+          const ProVisitorNote(),
+          const GoogleSignInSection(first: true),
+        ],
         Form(
           key: _formKey,
           child: Focus(
@@ -251,8 +265,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
             ),
           ),
         ),
-        if (_wrongLogin) GoogleAccountHint(email: _email),
-        const GoogleSignInSection(),
+        if (_wrongLogin) GoogleAccountHint(email: _email, from: widget.from),
+        if (!widget.forPro) const GoogleSignInSection(),
         const SizedBox(height: DsSpacing.lg),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
