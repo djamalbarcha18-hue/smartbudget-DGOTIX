@@ -66,6 +66,7 @@ class AiUsageCard extends ConsumerWidget {
               icon: Icons.workspace_premium_outlined,
               onPressed: () => UpgradePopup.show(context),
             ),
+            const StoreProWhere(),
           ] else ...<Widget>[
             Text(l.usageQuotaUsed(used, limit),
                 style: t.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
@@ -92,6 +93,7 @@ class AiUsageCard extends ConsumerWidget {
                 icon: Icons.workspace_premium_outlined,
                 onPressed: () => UpgradePopup.show(context),
               ),
+              const StoreProWhere(),
             ],
           ],
         ],

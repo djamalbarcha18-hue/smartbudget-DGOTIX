@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:smartbudget/features/billing/presentation/plan_labels.dart';
+import 'package:smartbudget/features/billing/presentation/store_pro_page.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' as intl;
 
@@ -166,7 +167,7 @@ class _InvoiceReviewSheetState extends State<InvoiceReviewSheet> {
                         _Notice(
                           text: widget.cloudProOnly
                               ? (AppEnv.storeFreeMode
-                                  ? l.invoiceCloudProOnlyStore
+                                  ? '${l.invoiceCloudProOnlyStore} ${storeProWhereText(l)}'
                                   : l.invoiceCloudProOnly)
                               : (AppEnv.storeFreeMode
                                   ? l.invoiceCloudQuotaUsedStore

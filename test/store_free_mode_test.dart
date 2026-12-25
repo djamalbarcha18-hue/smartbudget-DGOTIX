@@ -226,6 +226,7 @@ void main() {
       expect(find.byType(LinearProgressIndicator), findsNothing);
       expect(find.textContaining('80 answers a month'), findsOneWidget);
       expect(find.text('Pro features'), findsOneWidget);
+      expect(find.textContaining(kStoreProSite), findsOneWidget);
     }, skip: !on);
 
     testWidgets('an account with Pro is not told where to subscribe',
@@ -260,6 +261,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('What helps, what hurts and what to do next'),
           findsOneWidget);
+      // Where Pro is bought, in words that can't be pressed.
+      final Finder where = find.textContaining(kStoreProSite);
+      expect(where, findsOneWidget);
+      expect(tester.widget<Text>(where).textSpan, isNull);
       await tester.tap(find.text('Discover Pro features'));
       await tester.pumpAndSettle();
       expect(find.text('Pro features'), findsOneWidget);
@@ -296,6 +301,7 @@ void main() {
           findsOneWidget);
       expect(find.text('See plans'), findsNothing);
       expect(find.textContaining('Upgrade to'), findsNothing);
+      expect(find.textContaining(kStoreProSite), findsOneWidget);
       expect(find.text('Not now'), findsOneWidget);
     }, skip: !on);
   });

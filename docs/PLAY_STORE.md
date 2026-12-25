@@ -137,6 +137,7 @@ in.
 - The free 14-day trial can be started there (`ProTrialCard`, owner's
   decision, 25 December 2026): no card, no price, nothing bought, once per
   account; the server decides.
+- The website's name stands under every button about Pro (`StoreProWhere`).
 - The Pro page and the locked-feature sheet (`store_pro_page.dart`) say what
   Pro adds and, in plain words, that it can be subscribed to on dgotix.com.
   Google lets an app that sells nothing say where to buy **without a direct
