@@ -76,7 +76,7 @@ Each upload to Google Play needs a higher version code: bump `version` in
    - Privacy policy: `https://dgotix.com/privacy.html` (all eight languages on
      one page)
    - Account deletion: the same page, section "Deleting your account and
-     data" (in-app: Settings → Account → Delete my account; on the web, sign in
+     data" (in-app: Settings → Security and privacy → Delete my account; on the web, sign in
      and do the same).
 
 ## 4. App content forms (Play Console → Policy → App content)
@@ -91,8 +91,9 @@ Each upload to Google Play needs a higher version code: bump `version` in
 
 | Data | Collected | Why | Notes |
 |---|---|---|---|
-| E-mail address | yes, with sign-in (Supabase) | account | not shared |
-| Financial info (budget data) | only with cloud backup or the AI assistant | backup, app functionality | encrypted in transit, deletable; the assistant gets totals by month and category (amounts and dates, no descriptions or names), passed to the AI provider and not stored |
+| E-mail address, name, user ID | yes: signing in is required (Supabase) | account | not shared; the name is optional with Google sign-in |
+| Diagnostics (crash logs) | yes, on by default, can be turned off | fixing errors | type of error, place in the code, app version and platform; no account or device |
+| Financial info (budget data) | yes: sync is on by default once signed in (can be turned off), and with the AI assistant | backup, app functionality | encrypted in transit, deletable; the assistant gets totals by month and category (amounts and dates, no descriptions or names), passed to the AI provider and not stored |
 | Photos (receipt images) | only with cloud receipt scan | app functionality | sent to the AI provider through our server, not stored |
 | App interactions: AI questions | only with the AI assistant | app functionality | question text sent to the AI provider, not stored |
 

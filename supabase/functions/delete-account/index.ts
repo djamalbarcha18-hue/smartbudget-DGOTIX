@@ -47,7 +47,8 @@ export function lastSignInMs(req: Request): number | null {
   }
 }
 
-/** Still billing: active, trialing or past due, and not set to end. */
+/** Still billing, or able to again: active, trialing, past due or paused, and
+ * not set to end (the same ones that keep create-checkout from selling twice). */
 interface SubRow {
   plan?: string;
   status?: string | null;
@@ -56,7 +57,7 @@ interface SubRow {
 
 function bills(row: SubRow | null | undefined): boolean {
   return row != null && row.plan !== "free" &&
-    ["active", "trialing", "past_due"].includes(String(row.status ?? "")) &&
+    ["active", "trialing", "past_due", "paused"].includes(String(row.status ?? "")) &&
     row.cancel_at_period_end !== true;
 }
 
@@ -82,12 +83,15 @@ Deno.serve(async (req: Request) => {
     }
 
     // Every provider subscription, plus the account's summary row.
-    const { data: sub } = await db.from("subscriptions")
+    const { data: sub, error: subError } = await db.from("subscriptions")
       .select("plan, status, cancel_at_period_end")
       .eq("user_id", userId).maybeSingle();
-    const { data: subs } = await db.from("billing_subscriptions")
+    const { data: subs, error: subsError } = await db.from("billing_subscriptions")
       .select("plan, status, cancel_at_period_end")
       .eq("user_id", userId);
+    // Unknown is not "none": deleting now could leave a subscription billing
+    // someone who no longer has an account to cancel it from.
+    if (subError || subsError) return jsonResponse({ error: "try_again" }, 503, cors);
     const paid = bills(sub) || (subs ?? []).some(bills);
     if (paid) return jsonResponse({ error: "active_subscription" }, 409, cors);
 
