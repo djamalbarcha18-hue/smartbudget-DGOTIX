@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:smartbudget/core/l10n/date_text.dart';
-import 'package:smartbudget/core/text/ltr.dart';
 import 'package:smartbudget/core/time/app_clock.dart';
 import 'package:smartbudget/design_system/components/ds_button.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
@@ -62,10 +61,10 @@ class _ProTrialCardState extends ConsumerState<ProTrialCard> {
             children: <Widget>[
               Text(
                   running
-                      ? l.trialActive(
-                          ltr(isoDate(e.trialExpiresAt!.toLocal())))
+                      ? l.trialActive(isoDate(e.trialExpiresAt!.toLocal()))
                       : l.trialTitle(kProTrialDays),
-                  style: t.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+                  style: t.titleSmall?.copyWith(
+                      color: c.textPrimary, fontWeight: FontWeight.w700)),
               const SizedBox(height: 2),
               Text(
                   running
