@@ -52,7 +52,7 @@ Future<Map<String, Map<String, dynamic>>> _rows(
 }
 
 /// A device where the database can be neither opened nor removed.
-class _BrokenFactory implements idb.IdbFactory {
+class _UnusableFactory implements idb.IdbFactory {
   @override
   dynamic noSuchMethod(Invocation invocation) => throw StateError('broken');
 }
@@ -430,10 +430,10 @@ void main() {
     test('a database that held records and cannot be erased is said', () async {
       seed(<String, Object>{LocalDbRecordLists.usedKey: true});
       await expectLater(
-          LocalDbRecordLists(_BrokenFactory()).eraseAll(), throwsStateError);
+          LocalDbRecordLists(_UnusableFactory()).eraseAll(), throwsStateError);
       // One never used here (a private window) holds nothing to erase.
       seed(<String, Object>{});
-      await LocalDbRecordLists(_BrokenFactory()).eraseAll();
+      await LocalDbRecordLists(_UnusableFactory()).eraseAll();
     });
   });
 
