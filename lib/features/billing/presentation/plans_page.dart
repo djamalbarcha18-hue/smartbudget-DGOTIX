@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import 'package:smartbudget/core/env/app_env.dart';
 import 'package:smartbudget/design_system/brand/branded_title.dart';
@@ -296,8 +295,7 @@ class _ManageButtonState extends ConsumerState<_ManageButton> {
     setState(() => _busy = false);
     final Uri? link = PaymentLinks.trusted(url);
     if (link != null) {
-      await launchUrl(link,
-          mode: LaunchMode.externalApplication, webOnlyWindowName: '_blank');
+      await openPaymentPage(link);
     } else {
       AppNotify.warning(l.subManageUnavailable);
     }

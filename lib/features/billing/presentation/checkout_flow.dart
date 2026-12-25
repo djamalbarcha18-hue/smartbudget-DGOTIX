@@ -57,8 +57,7 @@ Future<String?> runProCheckout(
     return l.checkoutError;
   }
   if (r.ok) {
-    await launchUrl(link!,
-        mode: LaunchMode.externalApplication, webOnlyWindowName: '_blank');
+    await openPaymentPage(link!);
     // When they return, re-fetch so the new plan shows without a restart.
     ref.invalidate(remoteEntitlementProvider);
     return null;
@@ -70,6 +69,15 @@ Future<String?> runProCheckout(
   if (r.error == CheckoutError.notConfigured) return l.planBillingSoon;
   return l.checkoutError;
 }
+
+/// Opens a payment provider's page (checkout, or managing the subscription).
+///
+/// On the website in this same tab: the link comes from our server a moment
+/// after the tap, and a new tab opened that late is blocked as a pop-up by
+/// some browsers (Safari above all), with nothing shown. Paying leads back to
+/// the plans page; the back button does too.
+Future<void> openPaymentPage(Uri link) => launchUrl(link,
+    mode: LaunchMode.externalApplication, webOnlyWindowName: '_self');
 
 Future<PayProvider?> _pickProvider(
     BuildContext context, List<PayProvider> providers) {
