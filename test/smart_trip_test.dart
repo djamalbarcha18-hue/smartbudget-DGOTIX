@@ -225,9 +225,9 @@ void main() {
       expect(d.route, '/trips');
       expect(d.icon, Icons.flight_takeoff_outlined);
       expect(d.isNew, isTrue);
-      // Hidden from the store build until it launches; shown in testing.
-      expect(AppNav.isLaunched(d), isFalse);
-      expect(AppEnv.smartTrip, isTrue); // tests run as a debug build
+      // Launched: in every build.
+      expect(AppNav.isLaunched(d), isTrue);
+      expect(AppEnv.smartTrip, isTrue);
       expect(AppNav.destinations, contains(d));
     });
   });

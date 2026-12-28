@@ -44,16 +44,14 @@ map would need a paid plan; `lat`/`lng` are already in the destinations.
 
 | Build | SmartTrip |
 |-------|-----------|
-| Debug (`flutter run`, tests) | shown |
-| Any build with `--dart-define=SMART_TRIP=true` | shown |
-| Google Play bundle, APKs (phone test APK included), web app | hidden |
+| Every build (Google Play, APKs, web app) | shown (launched) |
 
-To try it on a phone again, add `--dart-define=SMART_TRIP=true` to the
-phone APK line of `.github/workflows/android.yml`.
+SmartTrip is launched: `AppEnv.smartTrip` is `true`. Partner offers stay
+behind their own switch (`PARTNER_OFFERS`, off by default).
 
 The switch is `AppEnv.smartTrip` (`lib/core/env/app_env.dart`). Hidden means:
 no "My trips" in the menu (section "Advanced features"), no `/trips` route,
-no "Part of a trip" field when adding an expense.
+no "Part of a trip" field when adding an expense (now always shown).
 
 Data is kept in every build, so nothing is lost between builds: trips are
 stored like the other plans (`sb_trips_<account>`), are part of backups and
@@ -162,12 +160,11 @@ its country and where it came from, and is kept once confirmed. Pictures go in
 whose picture isn't in the app shows its icon. A trip keeps its destination
 as text only.
 
-## Launching it
+## Launch
 
-1. Build the store bundle with `--dart-define=SMART_TRIP=true` (or change the
-   default in `AppEnv.smartTrip`).
-2. Remove `AppSection.trips` from `AppNav.isLaunched`, and keep at most four
-   "new" badges in the menu (`test/nav_destinations_test.dart`).
+Launched on 28 Dec 2026: `AppEnv.smartTrip` is `true` and `AppSection.trips`
+is no longer hidden in `AppNav`. Keep at most four "new" badges in the menu
+(`test/nav_destinations_test.dart`).
 
 ## Later (owner's plans, not started)
 
