@@ -114,11 +114,9 @@ abstract final class AppEnv {
   static const bool indexedDb =
       bool.fromEnvironment('INDEXED_DB', defaultValue: false);
 
-  /// SmartTrip (trips and their expenses), still in the works: shown in
-  /// debug builds and in builds made with `--dart-define=SMART_TRIP=true`,
-  /// hidden in every published build until it launches.
-  static const bool smartTrip =
-      kDebugMode || bool.fromEnvironment('SMART_TRIP', defaultValue: false);
+  /// SmartTrip (trips and their expenses): launched to all users in every
+  /// build (Play, APK, web).
+  static const bool smartTrip = true;
 
   /// The day the Ramadan and seasonal parts take for today (yyyy-MM-dd), to
   /// look at them out of season in the owner's preview:

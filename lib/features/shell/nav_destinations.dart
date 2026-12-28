@@ -139,9 +139,8 @@ abstract final class AppNav {
     return f == null || OptionalFeatures.isOn(f);
   }
 
-  /// In every build (SmartTrip and the Digital Store are still in testing).
+  /// In every build (the Digital Store is still in testing).
   static bool isLaunched(NavDestination d) =>
-      d.section != AppSection.trips &&
       d.section != AppSection.digitalStore &&
       d.section != AppSection.challenges;
 
