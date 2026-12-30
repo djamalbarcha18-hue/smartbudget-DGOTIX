@@ -15,8 +15,6 @@ import 'package:smartbudget/design_system/tokens/ds_radius.dart';
 import 'package:smartbudget/design_system/tokens/ds_spacing.dart';
 import 'package:smartbudget/features/transactions/application/transactions_controller.dart';
 import 'package:smartbudget/features/transactions/domain/transaction.dart';
-import 'package:smartbudget/features/billing/domain/feature_catalog.dart';
-import 'package:smartbudget/features/billing/presentation/upgrade_prompt.dart';
 import 'package:smartbudget/features/share/presentation/share_card_skin.dart';
 import 'package:smartbudget/features/trips/application/trips_controller.dart';
 import 'package:smartbudget/features/trips/data/trip_image_share.dart';
@@ -95,7 +93,6 @@ class _TripSharePageState extends ConsumerState<TripSharePage> {
       setState(() => _clear = false);
       return;
     }
-    if (!PlanLimits.allow(context, Feature.tripPhotoCard)) return;
     if (_photo == null && destination?.image == null) {
       AppNotify.info(l.tripClearNeedsPhoto);
       await _pickPhoto(l, TripPhotoSource.gallery);
@@ -124,7 +121,6 @@ class _TripSharePageState extends ConsumerState<TripSharePage> {
   /// One more picture for the collage (paid plan), up to
   /// [TripShareCard.maxPhotos] in all.
   Future<void> _addPhoto(AppLocalizations l) async {
-    if (!PlanLimits.allow(context, Feature.tripPhotoCard)) return;
     try {
       final Uint8List? bytes = await ref
           .read(tripPhotoPickerProvider)
