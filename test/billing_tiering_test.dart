@@ -177,7 +177,6 @@ void main() {
         Feature.portfolioFull,
         Feature.projects,
         Feature.prioritySupport,
-        Feature.tripPhotoCard,
         Feature.proThemes,
         Feature.categoryIcons,
         Feature.luxuryHome,

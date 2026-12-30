@@ -830,12 +830,12 @@ void main() {
       });
     }
 
-    group('clear template (paid plan)', () {
+    group('clear template (free for everyone)', () {
       final Uint8List jpg = Uint8List.fromList(img.encodeJpg(img.fill(
           img.Image(width: 600, height: 1066),
           color: img.ColorRgb8(90, 140, 200))));
 
-      testWidgets('free plan: the upgrade sheet, no clear card',
+      testWidgets('free plan: no upgrade sheet, the clear card works',
           (WidgetTester tester) async {
         await pump(tester, const TripSharePage(tripId: 'a'),
             prefs: stored(<Trip>[trip('a', from: -9, to: -3)], five),
@@ -845,9 +845,9 @@ void main() {
             ]);
         await tester.tap(find.text('Clear'));
         await tester.pumpAndSettle();
-        expect(find.byType(UpgradeSheet), findsOneWidget);
+        expect(find.byType(UpgradeSheet), findsNothing);
         expect(tester.widget<TripShareCard>(find.byType(TripShareCard)).clear,
-            isFalse);
+            isTrue);
       });
 
       testWidgets(
