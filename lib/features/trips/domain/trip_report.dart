@@ -103,8 +103,12 @@ class TripReport {
       final List<TripItem> items = TripItems.plannedFor(t.kind);
       final Map<TripItem, int> parts =
           TripItems.parts(budget.minorUnits, split, t.fixed);
-      final Map<TripItem, int> percent =
-          t.fixed == null ? split : TripItems.percents(parts);
+      final Map<TripItem, int> percent = t.fixed == null
+          ? split
+          : <TripItem, int>{
+              for (final TripItem i in items)
+                i: ((parts[i] ?? 0) * 100 / budget.minorUnits).round(),
+            };
       for (int k = 0; k < items.length; k++) {
         final TripItem i = items[k];
         plan.add(TripItemPlan(i, percent[i] ?? 0, Money(parts[i] ?? 0, cur),

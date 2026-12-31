@@ -714,7 +714,13 @@ class _SplitEditorState extends State<_SplitEditor> {
             TripItems.parts(budget.minorUnits, widget.split, widget.fixed);
         final Map<TripItem, int> percent = widget.fixed.isEmpty
             ? widget.split
-            : TripItems.percents(parts);
+            : <TripItem, int>{
+                for (final TripItem i in items)
+                  i: ((parts[i] ?? 0) * 100 / budget.minorUnits).round(),
+              };
+        // Positive: not given to any item; negative: over the budget.
+        final int left = budget.minorUnits -
+            parts.values.fold<int>(0, (int a, int v) => a + v);
         String format(int minor) =>
             MoneyFormatter.format(Money(minor, widget.currency));
         // What an item means per day, or per night for the stay.
@@ -736,12 +742,10 @@ class _SplitEditorState extends State<_SplitEditor> {
               initial: Money(parts[i] ?? 0, widget.currency).asDouble,
               currency: widget.currency);
           if (typed == null || !mounted) return;
-          widget.onFixed(TripItems.pin(
-              widget.fixed,
-              i,
-              Money.fromDouble(typed, widget.currency).minorUnits,
-              budget.minorUnits,
-              items.length));
+          widget.onFixed(<TripItem, int>{
+            ...widget.fixed,
+            i: Money.fromDouble(typed, widget.currency).minorUnits,
+          });
         }
 
         return Container(
@@ -773,6 +777,21 @@ class _SplitEditorState extends State<_SplitEditor> {
               ),
               Text(l.tripSplitHint,
                   style: t.bodySmall?.copyWith(color: c.textMuted)),
+              if (widget.fixed.isNotEmpty)
+                Text(l.tripFixedHint,
+                    style: t.bodySmall?.copyWith(color: c.brand)),
+              // Nothing is corrected behind the user's back: what the fixed
+              // amounts leave over, or take too much, is said.
+              if (left != 0) ...<Widget>[
+                const SizedBox(height: DsSpacing.xs),
+                Text(
+                  '${left > 0 ? l.tripUnallocated : l.tripOverBudget}: '
+                  '${format(left.abs())}',
+                  style: t.bodySmall?.copyWith(
+                      color: left > 0 ? c.textMuted : c.warning,
+                      fontWeight: FontWeight.w700),
+                ),
+              ],
               const SizedBox(height: DsSpacing.sm),
               // The split at a glance, in the items' colours.
               SizedBox(
@@ -830,6 +849,31 @@ class _SplitEditorState extends State<_SplitEditor> {
                             Expanded(
                                 child: Text(tripItemLabel(l, i),
                                     style: t.bodyMedium)),
+                            // Locked keeps its amount while the rest is
+                            // shared out again.
+                            IconButton(
+                              key: Key('split-lock-${i.name}'),
+                              visualDensity: VisualDensity.compact,
+                              tooltip: widget.fixed.containsKey(i)
+                                  ? l.tripFixed
+                                  : l.tripFlexible,
+                              icon: Icon(
+                                  widget.fixed.containsKey(i)
+                                      ? Icons.lock_rounded
+                                      : Icons.lock_open_rounded,
+                                  size: 18,
+                                  color: widget.fixed.containsKey(i)
+                                      ? c.brand
+                                      : c.textMuted),
+                              onPressed: () => widget.onFixed(
+                                  widget.fixed.containsKey(i)
+                                      ? (<TripItem, int>{...widget.fixed}
+                                        ..remove(i))
+                                      : <TripItem, int>{
+                                          ...widget.fixed,
+                                          i: parts[i] ?? 0,
+                                        }),
+                            ),
                             // Tap the amount to type it (a booked ticket).
                             InkWell(
                               key: Key('split-amount-${i.name}'),
@@ -840,12 +884,8 @@ class _SplitEditorState extends State<_SplitEditor> {
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: <Widget>[
-                                    Icon(
-                                        widget.fixed.containsKey(i)
-                                            ? Icons.lock_outline_rounded
-                                            : Icons.edit_outlined,
-                                        size: 14,
-                                        color: c.brand),
+                                    Icon(Icons.edit_outlined,
+                                        size: 14, color: c.brand),
                                     const SizedBox(width: 4),
                                     Text(format(parts[i] ?? 0),
                                         style: t.bodyMedium?.copyWith(
@@ -868,8 +908,17 @@ class _SplitEditorState extends State<_SplitEditor> {
                               textAlign: TextAlign.end,
                               style:
                                   t.bodySmall?.copyWith(color: c.textMuted)),
-                        Slider(
-                          value: (percent[i] ?? 0).toDouble(),
+                        SliderTheme(
+                          // A fixed item keeps its colour, dimmed.
+                          data: SliderTheme.of(context).copyWith(
+                            disabledActiveTrackColor:
+                                tripItemColor(i).withValues(alpha: 0.45),
+                            disabledThumbColor:
+                                tripItemColor(i).withValues(alpha: 0.6),
+                            disabledInactiveTrackColor: c.border,
+                          ),
+                          child: Slider(
+                          value: (percent[i] ?? 0).clamp(0, 100).toDouble(),
                           max: 100,
                           divisions: 100,
                           activeColor: tripItemColor(i),
@@ -877,15 +926,13 @@ class _SplitEditorState extends State<_SplitEditor> {
                           label: '${percent[i] ?? 0}%',
                           semanticFormatterCallback: (double v) =>
                               '${tripItemLabel(l, i)} ${v.round()}%',
-                          onChanged: (double v) {
-                            final ({
-                              Map<TripItem, int> split,
-                              Map<TripItem, int> fixed
-                            }) next = TripItems.slide(widget.split,
-                                widget.fixed, i, v.round(), budget.minorUnits);
-                            widget.onChanged(next.split, next.fixed);
-                          },
-                        ),
+                          onChanged: widget.fixed.containsKey(i)
+                              ? null
+                              : (double v) => widget.onChanged(
+                                  TripItems.slide(widget.split, widget.fixed,
+                                      i, v.round(), budget.minorUnits),
+                                  widget.fixed),
+                        )),
                       ],
                     ),
                   ),

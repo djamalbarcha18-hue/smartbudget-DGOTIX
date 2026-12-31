@@ -577,6 +577,9 @@ void main() {
       await tester.enterText(find.byKey(const Key('trip-origin')), 'Algiers');
       await tester.tap(find.text('Adjust'));
       await tester.pumpAndSettle();
+      // Stay is locked at its suggested share, then the ticket is typed.
+      await tester.tap(find.byKey(const Key('split-lock-stay')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('split-amount-flights')));
       await tester.pumpAndSettle();
       await tester.enterText(
@@ -591,7 +594,10 @@ void main() {
       await tester.pumpAndSettle();
       final Trip saved = (await c.read(tripStoreProvider).all()).single;
       expect(saved.origin, 'Algiers');
-      expect(saved.fixed, <TripItem, int>{TripItem.flights: 40000});
+      expect(saved.fixed, <TripItem, int>{
+        TripItem.stay: 87500,
+        TripItem.flights: 40000,
+      });
     });
 
     testWidgets('the summary: each item against its share, and a tip',

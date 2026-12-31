@@ -129,81 +129,39 @@ abstract final class TripItems {
       t.split ??
       suggested(t.level, t.end.difference(t.start).inDays + 1, t.kind);
 
-  /// [total] minor units per item: a [fixed] amount stays as typed, the
-  /// others share what is left by their [split] weights (evenly when all are
-  /// zero). Fixed amounts above the total (the budget was lowered) shrink in
-  /// proportion.
+  /// [total] minor units per item: a [fixed] amount is never changed; the
+  /// other (flexible) items share what is left by their [split] weights
+  /// (evenly when all are zero), and get nothing when the fixed amounts
+  /// already reach the total. The parts may then add up to more or less
+  /// than [total] (shown to the user, not corrected).
   static Map<TripItem, int> parts(int total, Map<TripItem, int> split,
       [Map<TripItem, int>? fixed]) {
-    final List<TripItem> items = split.keys.toList();
-    final Map<TripItem, int> pinned = <TripItem, int>{
-      for (final TripItem i in items)
-        if (fixed?[i] != null) i: fixed![i]!,
+    final List<TripItem> free = split.keys
+        .where((TripItem i) => fixed?[i] == null)
+        .toList();
+    final int sum = split.keys
+        .fold<int>(0, (int a, TripItem i) => a + (fixed?[i] ?? 0));
+    final bool none = free.every((TripItem i) => (split[i] ?? 0) == 0);
+    final List<int> shared = shares((total - sum).clamp(0, total), <double>[
+      for (final TripItem i in free) none ? 1 : (split[i] ?? 0).toDouble(),
+    ]);
+    return <TripItem, int>{
+      for (final TripItem i in split.keys)
+        i: fixed?[i] ?? shared[free.indexOf(i)],
     };
-    final List<TripItem> free =
-        items.where((TripItem i) => !pinned.containsKey(i)).toList();
-    final int sum = pinned.values.fold<int>(0, (int a, int v) => a + v);
-    final Map<TripItem, int> out = <TripItem, int>{
-      for (final TripItem i in items) i: 0,
-    };
-    void share(int amount, List<TripItem> to, Map<TripItem, int> by) {
-      final bool none = to.every((TripItem i) => (by[i] ?? 0) == 0);
-      final List<int> p = shares(amount, <double>[
-        for (final TripItem i in to) none ? 1 : (by[i] ?? 0).toDouble(),
-      ]);
-      for (int k = 0; k < to.length; k++) {
-        out[to[k]] = p[k];
-      }
-    }
-
-    if (pinned.isNotEmpty && (sum > total || free.isEmpty)) {
-      share(total, pinned.keys.toList(), pinned);
-    } else {
-      out.addAll(pinned);
-      share(total - sum, free, split);
-    }
-    return out;
   }
 
-  /// [fixed] after the user typed [amount] for [item] (out of [total], for
-  /// [count] items): the latest typed wins, so the oldest others are let go
-  /// when they no longer fit, and one item is always left to take the rest.
-  static Map<TripItem, int> pin(Map<TripItem, int> fixed, TripItem item,
-      int amount, int total, int count) {
-    final Map<TripItem, int> out = <TripItem, int>{
-      for (final MapEntry<TripItem, int> e in fixed.entries)
-        if (e.key != item) e.key: e.value,
-      item: amount.clamp(0, total),
-    };
-    while (out.length > 1 &&
-        (out.length >= count ||
-            out.values.fold<int>(0, (int a, int v) => a + v) > total)) {
-      out.remove(out.keys.first);
-    }
-    return out;
-  }
-
-  /// A slider moved [item] to [percent] of [total]: it is no longer a typed
-  /// amount, and the other typed amounts stay as they are.
-  static ({Map<TripItem, int> split, Map<TripItem, int> fixed}) slide(
-      Map<TripItem, int> split,
-      Map<TripItem, int> fixed,
-      TripItem item,
-      int percent,
-      int total) {
-    final Map<TripItem, int> kept = <TripItem, int>{
-      for (final MapEntry<TripItem, int> e in fixed.entries)
-        if (e.key != item) e.key: e.value,
-    };
-    if (kept.isEmpty) {
-      return (split: withShare(split, item, percent), fixed: kept);
-    }
+  /// A slider moved the flexible [item] to [percent] of [total]; the fixed
+  /// amounts stay as they are.
+  static Map<TripItem, int> slide(Map<TripItem, int> split,
+      Map<TripItem, int> fixed, TripItem item, int percent, int total) {
+    if (fixed.isEmpty) return withShare(split, item, percent);
     final Map<TripItem, int> now = parts(total, split, fixed);
-    final int room = (total -
-            kept.values.fold<int>(0, (int a, int v) => a + v))
-        .clamp(0, total);
+    final int room =
+        (total - fixed.values.fold<int>(0, (int a, int v) => a + v))
+            .clamp(0, total);
     final List<TripItem> others = split.keys
-        .where((TripItem i) => i != item && !kept.containsKey(i))
+        .where((TripItem i) => i != item && !fixed.containsKey(i))
         .toList();
     final int target = others.isEmpty
         ? room
@@ -212,13 +170,10 @@ abstract final class TripItems {
     final List<int> rest = shares(room - target, <double>[
       for (final TripItem i in others) none ? 1 : (now[i] ?? 0).toDouble(),
     ]);
-    final Map<TripItem, int> amounts = <TripItem, int>{
+    return percents(<TripItem, int>{
       for (final TripItem i in split.keys)
-        i: i == item
-            ? target
-            : kept[i] ?? rest[others.indexOf(i)],
-    };
-    return (split: percents(amounts), fixed: kept);
+        i: i == item ? target : fixed[i] ?? rest[others.indexOf(i)],
+    });
   }
 
   /// Each item's whole percent of [amounts], adding up to 100.

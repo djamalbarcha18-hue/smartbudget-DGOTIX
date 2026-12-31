@@ -263,16 +263,17 @@ void main() {
     });
   });
 
-  group('typed amounts', () {
+  group('fixed amounts', () {
     final Map<TripItem, int> split = TripItems.suggested(null, 7);
     const int total = 350000; // 3,500.00
 
     int sum(Map<TripItem, int> m) =>
         m.values.fold<int>(0, (int a, int v) => a + v);
 
-    test('a typed amount stays as typed; the rest splits around it', () {
-      final Map<TripItem, int> fixed = TripItems.pin(
-          <TripItem, int>{}, TripItem.flights, 40000, total, split.length);
+    test('a fixed amount stays; the flexible items share the rest', () {
+      final Map<TripItem, int> fixed = <TripItem, int>{
+        TripItem.flights: 40000,
+      };
       final Map<TripItem, int> p = TripItems.parts(total, split, fixed);
       expect(p[TripItem.flights], 40000);
       expect(sum(p), total);
@@ -286,36 +287,31 @@ void main() {
       expect(Trip.fromJson(t.toJson()).origin, 'Algiers');
     });
 
-    test('a second typed amount keeps the first; too much lets it go', () {
-      Map<TripItem, int> fixed = TripItems.pin(
-          <TripItem, int>{}, TripItem.flights, 40000, total, split.length);
-      fixed =
-          TripItems.pin(fixed, TripItem.stay, 90000, total, split.length);
-      expect(fixed, <TripItem, int>{
-        TripItem.flights: 40000,
-        TripItem.stay: 90000,
-      });
-      fixed =
-          TripItems.pin(fixed, TripItem.food, 300000, total, split.length);
-      expect(fixed, <TripItem, int>{TripItem.food: 300000});
+    test('fixed amounts above the budget are kept: a deficit, not a cut', () {
+      final Map<TripItem, int> p = TripItems.parts(1000, split,
+          <TripItem, int>{TripItem.flights: 3000, TripItem.stay: 1000});
+      expect(p[TripItem.flights], 3000);
+      expect(p[TripItem.stay], 1000);
+      expect(p[TripItem.food], 0);
+      expect(sum(p), 4000);
     });
 
-    test('a slider leaves the other typed amounts alone', () {
-      final ({Map<TripItem, int> split, Map<TripItem, int> fixed}) next =
-          TripItems.slide(split, <TripItem, int>{TripItem.flights: 40000},
-              TripItem.food, 30, total);
-      final Map<TripItem, int> p =
-          TripItems.parts(total, next.split, next.fixed);
+    test('all fixed: nothing is moved, what is left stays unallocated', () {
+      final Map<TripItem, int> p = TripItems.parts(total, split,
+          <TripItem, int>{for (final TripItem i in split.keys) i: 100});
+      expect(sum(p), 100 * split.length);
+    });
+
+    test('a slider leaves the fixed amounts alone', () {
+      final Map<TripItem, int> fixed = <TripItem, int>{
+        TripItem.flights: 40000,
+      };
+      final Map<TripItem, int> next =
+          TripItems.slide(split, fixed, TripItem.food, 30, total);
+      final Map<TripItem, int> p = TripItems.parts(total, next, fixed);
       expect(p[TripItem.flights], 40000);
       expect(sum(p), total);
       expect(p[TripItem.food]! / total, closeTo(0.3, 0.01));
-    });
-
-    test('a lowered budget shrinks typed amounts to fit', () {
-      final Map<TripItem, int> p = TripItems.parts(1000, split,
-          <TripItem, int>{TripItem.flights: 3000, TripItem.stay: 1000});
-      expect(p[TripItem.flights], 750);
-      expect(sum(p), 1000);
     });
   });
 }
