@@ -202,9 +202,13 @@ class _TransactionEditorSheetState
   late final TextEditingController _creditShop;
 
   /// True when this entry can be bought on credit: a one-off expense that
-  /// is not part of a split receipt.
+  /// is not part of a split receipt, nor of a trip (no shop tab while
+  /// travelling; one already on credit keeps the choice).
   bool _creditOffered() =>
       !_isIncome &&
+      (widget.existing?.debtId != null ||
+          _tripId(ref.read(tripsProvider).valueOrNull ?? const <Trip>[]) ==
+              null) &&
       _repeat == null &&
       _split == null &&
       widget.existing?.splitId == null;
