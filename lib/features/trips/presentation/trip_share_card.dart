@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:smartbudget/design_system/icons/sb_icons.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:smartbudget/core/config/app_config.dart';
@@ -219,6 +220,15 @@ class TripShareCard extends StatelessWidget {
           spacing: 4 * u,
           runSpacing: 1 * u,
           children: <Widget>[
+            if (trip.origin != null)
+              _meta(
+                  SbIcons.tripTakeoff,
+                  tripRoute(
+                      trip.origin!,
+                      destination?.nameFor(lang) ?? trip.destination,
+                      Directionality.of(context)),
+                  base,
+                  u),
             _meta(Icons.calendar_today_outlined,
                 l.tripDaysCount(TripDays.total(trip)), base, u),
             if (trip.travelers > 1)
@@ -342,7 +352,11 @@ class TripShareCard extends StatelessWidget {
               color: base.color ?? Colors.white,
               shadows: base.shadows),
           SizedBox(width: 1.2 * u),
-          Text(text, style: base.copyWith(fontSize: 3.4 * u)),
+          Flexible(
+            child: Text(text,
+                overflow: TextOverflow.ellipsis,
+                style: base.copyWith(fontSize: 3.4 * u)),
+          ),
         ],
       );
 
@@ -1026,6 +1040,15 @@ class TripShareCard extends StatelessWidget {
           Wrap(
             spacing: 4 * u,
             children: <Widget>[
+              if (trip.origin != null)
+                _meta(
+                    SbIcons.tripTakeoff,
+                    tripRoute(
+                        trip.origin!,
+                        destination?.nameFor(lang) ?? trip.destination,
+                        Directionality.of(context)),
+                    onGlass,
+                    u),
               _meta(Icons.calendar_today_outlined,
                   l.tripDaysCount(TripDays.total(trip)), onGlass, u),
               if (trip.travelers > 1)

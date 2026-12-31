@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
@@ -87,6 +88,12 @@ class _TripEditorSheetState extends ConsumerState<TripEditorSheet> {
       TextEditingController(text: widget.existing?.airline ?? '');
   late final TextEditingController _hotel =
       TextEditingController(text: widget.existing?.hotel ?? '');
+  late final TextEditingController _origin = TextEditingController(
+      text: widget.existing != null
+          ? widget.existing!.origin ?? ''
+          : TripMath.lastOrigin(
+                  ref.read(tripsProvider).valueOrNull ?? const <Trip>[]) ??
+              '');
   DateTime get _end => _start.add(Duration(days: _days - 1));
 
   /// The slider goes to 30 days, further for a longer trip being edited.
@@ -102,6 +109,7 @@ class _TripEditorSheetState extends ConsumerState<TripEditorSheet> {
   /// The user's own split; null follows the suggestion, which then keeps
   /// up with the level and the number of days.
   late Map<TripItem, int>? _split = widget.existing?.split;
+  late Map<TripItem, int> _fixed = <TripItem, int>{...?widget.existing?.fixed};
   Map<TripItem, int> get _effectiveSplit =>
       _split ?? TripItems.suggested(_level, _days, _kind);
 
@@ -109,6 +117,7 @@ class _TripEditorSheetState extends ConsumerState<TripEditorSheet> {
     if (k == _kind) return;
     _kind = k;
     _split = null; // other items: back to the suggested split
+    _fixed = <TripItem, int>{};
   }
 
   static String? _text(TextEditingController c) =>
@@ -127,6 +136,7 @@ class _TripEditorSheetState extends ConsumerState<TripEditorSheet> {
   @override
   void dispose() {
     _name.dispose();
+    _origin.dispose();
     _agency.dispose();
     _airline.dispose();
     _hotel.dispose();
@@ -176,6 +186,8 @@ class _TripEditorSheetState extends ConsumerState<TripEditorSheet> {
             sharedAt: widget.existing?.sharedAt,
             level: _level,
             split: _split,
+            fixed: budget == null || _fixed.isEmpty ? null : _fixed,
+            origin: _text(_origin),
             kind: _kind,
             agency: _kind == TripKind.organized ? _text(_agency) : null,
             airline: _text(_airline),
@@ -259,6 +271,19 @@ class _TripEditorSheetState extends ConsumerState<TripEditorSheet> {
                 const SizedBox(height: DsSpacing.md),
               ],
               const SizedBox(height: DsSpacing.sm),
+              TextField(
+                key: const Key('trip-origin'),
+                controller: _origin,
+                textCapitalization: TextCapitalization.words,
+                inputFormatters: <TextInputFormatter>[
+                  LengthLimitingTextInputFormatter(30),
+                ],
+                decoration: InputDecoration(
+                  labelText: '${l.tripOrigin} (${l.optional})',
+                  prefixIcon: const Icon(SbIcons.tripTakeoff, size: 18),
+                ),
+              ),
+              const SizedBox(height: DsSpacing.md),
               DestinationPicker(
                 value: place,
                 catalog: catalog,
@@ -477,15 +502,16 @@ class _TripEditorSheetState extends ConsumerState<TripEditorSheet> {
               const SizedBox(height: DsSpacing.xs),
               SegmentedButton<TripLevel>(
                 showSelectedIcon: false,
-                emptySelectionAllowed: true,
                 segments: <ButtonSegment<TripLevel>>[
                   for (final TripLevel v in TripLevel.values)
                     ButtonSegment<TripLevel>(
                         value: v, label: Text(tripLevelLabel(l, v))),
                 ],
-                selected: <TripLevel>{if (_level != null) _level!},
+                // The suggested split is the mid-range one until another
+                // style is picked (nothing is saved for it unless tapped).
+                selected: <TripLevel>{_level ?? TripLevel.standard},
                 onSelectionChanged: (Set<TripLevel> v) =>
-                    setState(() => _level = v.isEmpty ? null : v.first),
+                    setState(() => _level = v.first),
               ),
               const SizedBox(height: DsSpacing.md),
               TextField(
@@ -504,10 +530,19 @@ class _TripEditorSheetState extends ConsumerState<TripEditorSheet> {
                 budget: _budget,
                 currency: currency,
                 split: _effectiveSplit,
-                custom: _split != null,
-                onChanged: (Map<TripItem, int> s) =>
-                    setState(() => _split = s),
-                onReset: () => setState(() => _split = null),
+                fixed: _fixed,
+                days: _days,
+                custom: _split != null || _fixed.isNotEmpty,
+                onChanged: (Map<TripItem, int> s, Map<TripItem, int> f) =>
+                    setState(() {
+                  _split = s;
+                  _fixed = f;
+                }),
+                onFixed: (Map<TripItem, int> f) => setState(() => _fixed = f),
+                onReset: () => setState(() {
+                  _split = null;
+                  _fixed = <TripItem, int>{};
+                }),
               ),
               const SizedBox(height: DsSpacing.lg),
               DsButton(
@@ -632,8 +667,11 @@ class _SplitEditor extends StatefulWidget {
     required this.budget,
     required this.currency,
     required this.split,
+    required this.fixed,
+    required this.days,
     required this.custom,
     required this.onChanged,
+    required this.onFixed,
     required this.onReset,
   });
   /// Opens with the sliders shown.
@@ -642,9 +680,15 @@ class _SplitEditor extends StatefulWidget {
   final String currency;
   final Map<TripItem, int> split;
 
+  /// The amounts the user typed (minor units).
+  final Map<TripItem, int> fixed;
+  final int days;
+
   /// Set by the user (else the suggested split).
   final bool custom;
-  final ValueChanged<Map<TripItem, int>> onChanged;
+  final void Function(Map<TripItem, int> split, Map<TripItem, int> fixed)
+      onChanged;
+  final ValueChanged<Map<TripItem, int>> onFixed;
   final VoidCallback onReset;
 
   @override
@@ -666,11 +710,39 @@ class _SplitEditorState extends State<_SplitEditor> {
         if (typed == null || typed <= 0) return const SizedBox.shrink();
         final Money budget = Money.fromDouble(typed, widget.currency);
         final List<TripItem> items = widget.split.keys.toList();
-        final List<int> parts = TripItems.shares(budget.minorUnits, <double>[
-          for (final TripItem i in items) (widget.split[i] ?? 0).toDouble(),
-        ]);
-        String amount(TripItem i) => MoneyFormatter.format(
-            Money(parts[items.indexOf(i)], widget.currency));
+        final Map<TripItem, int> parts =
+            TripItems.parts(budget.minorUnits, widget.split, widget.fixed);
+        final Map<TripItem, int> percent = widget.fixed.isEmpty
+            ? widget.split
+            : TripItems.percents(parts);
+        String format(int minor) =>
+            MoneyFormatter.format(Money(minor, widget.currency));
+        // What an item means per day, or per night for the stay.
+        String? rate(TripItem i) {
+          final int part = parts[i] ?? 0;
+          if (part <= 0) return null;
+          if (i == TripItem.food) {
+            return l.tripPerDay(format(part ~/ widget.days));
+          }
+          if (i == TripItem.stay && widget.days > 1) {
+            return l.tripPerNight(format(part ~/ (widget.days - 1)));
+          }
+          return null;
+        }
+
+        Future<void> type(TripItem i) async {
+          final double? typed = await showAmountDialog(context,
+              title: tripItemLabel(l, i),
+              initial: Money(parts[i] ?? 0, widget.currency).asDouble,
+              currency: widget.currency);
+          if (typed == null || !mounted) return;
+          widget.onFixed(TripItems.pin(
+              widget.fixed,
+              i,
+              Money.fromDouble(typed, widget.currency).minorUnits,
+              budget.minorUnits,
+              items.length));
+        }
 
         return Container(
           margin: const EdgeInsetsDirectional.only(top: DsSpacing.sm),
@@ -709,9 +781,9 @@ class _SplitEditorState extends State<_SplitEditor> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
                     for (final TripItem i in items)
-                      if ((widget.split[i] ?? 0) > 0)
+                      if ((percent[i] ?? 0) > 0)
                         Expanded(
-                          flex: widget.split[i]!,
+                          flex: percent[i]!,
                           child: Container(
                             margin: const EdgeInsetsDirectional.only(end: 2),
                             decoration: BoxDecoration(
@@ -737,7 +809,7 @@ class _SplitEditorState extends State<_SplitEditor> {
                               size: 14, color: tripItemColor(i)),
                           const SizedBox(width: 4),
                           Text(
-                              '${tripItemLabel(l, i)} ${widget.split[i] ?? 0}%',
+                              '${tripItemLabel(l, i)} ${percent[i] ?? 0}%',
                               style: t.bodySmall),
                         ],
                       ),
@@ -758,30 +830,61 @@ class _SplitEditorState extends State<_SplitEditor> {
                             Expanded(
                                 child: Text(tripItemLabel(l, i),
                                     style: t.bodyMedium)),
-                            Text(amount(i),
-                                style: t.bodyMedium
-                                    ?.copyWith(fontWeight: FontWeight.w700)),
+                            // Tap the amount to type it (a booked ticket).
+                            InkWell(
+                              key: Key('split-amount-${i.name}'),
+                              borderRadius: DsRadius.brMd,
+                              onTap: () => type(i),
+                              child: Padding(
+                                padding: const EdgeInsets.all(DsSpacing.xs),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: <Widget>[
+                                    Icon(
+                                        widget.fixed.containsKey(i)
+                                            ? Icons.lock_outline_rounded
+                                            : Icons.edit_outlined,
+                                        size: 14,
+                                        color: c.brand),
+                                    const SizedBox(width: 4),
+                                    Text(format(parts[i] ?? 0),
+                                        style: t.bodyMedium?.copyWith(
+                                            fontWeight: FontWeight.w700)),
+                                  ],
+                                ),
+                              ),
+                            ),
                             SizedBox(
                               width: 48,
-                              child: Text('${widget.split[i] ?? 0}%',
+                              child: Text('${percent[i] ?? 0}%',
                                   textAlign: TextAlign.end,
                                   style: t.bodySmall
                                       ?.copyWith(color: c.textMuted)),
                             ),
                           ],
                         ),
+                        if (rate(i) != null)
+                          Text(rate(i)!,
+                              textAlign: TextAlign.end,
+                              style:
+                                  t.bodySmall?.copyWith(color: c.textMuted)),
                         Slider(
-                          value: (widget.split[i] ?? 0).toDouble(),
+                          value: (percent[i] ?? 0).toDouble(),
                           max: 100,
                           divisions: 100,
                           activeColor: tripItemColor(i),
                           inactiveColor: c.border,
-                          label: '${widget.split[i] ?? 0}%',
+                          label: '${percent[i] ?? 0}%',
                           semanticFormatterCallback: (double v) =>
                               '${tripItemLabel(l, i)} ${v.round()}%',
-                          onChanged: (double v) => widget.onChanged(
-                              TripItems.withShare(
-                                  widget.split, i, v.round())),
+                          onChanged: (double v) {
+                            final ({
+                              Map<TripItem, int> split,
+                              Map<TripItem, int> fixed
+                            }) next = TripItems.slide(widget.split,
+                                widget.fixed, i, v.round(), budget.minorUnits);
+                            widget.onChanged(next.split, next.fixed);
+                          },
                         ),
                       ],
                     ),

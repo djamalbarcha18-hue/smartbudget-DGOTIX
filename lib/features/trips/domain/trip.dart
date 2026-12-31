@@ -27,6 +27,8 @@ class Trip {
     this.sharedAt,
     this.level,
     this.split,
+    this.fixed,
+    this.origin,
     this.kind = TripKind.independent,
     this.agency,
     this.airline,
@@ -67,6 +69,14 @@ class Trip {
   /// 100), when the user set it; null follows the suggested split
   /// ([TripItems.splitOf]).
   final Map<TripItem, int>? split;
+
+  /// Items whose amount the user typed (a booked ticket), in the budget's
+  /// minor units: kept as typed, the rest of the budget splits around them
+  /// ([TripItems.parts]).
+  final Map<TripItem, int>? fixed;
+
+  /// Where from, as typed; optional.
+  final String? origin;
 
   /// Independent, or organized with an agency.
   final TripKind kind;
@@ -124,6 +134,8 @@ class Trip {
         sharedAt: sharedAt ?? this.sharedAt,
         level: level,
         split: split,
+        fixed: fixed,
+        origin: origin,
         kind: kind,
         agency: agency,
         airline: airline,
@@ -153,6 +165,12 @@ class Trip {
             for (final MapEntry<TripItem, int> e in split!.entries)
               e.key.name: e.value,
           },
+        if (fixed != null && fixed!.isNotEmpty)
+          'fixed': <String, int>{
+            for (final MapEntry<TripItem, int> e in fixed!.entries)
+              e.key.name: e.value,
+          },
+        if (origin != null) 'from': origin,
         if (kind != TripKind.independent) 'kind': kind.name,
         if (agency != null) 'agency': agency,
         if (airline != null) 'airline': airline,
@@ -190,6 +208,8 @@ class Trip {
           .where((TripLevel v) => v.name == j['level'])
           .firstOrNull,
       split: TripItems.parse(j['split'], kind),
+      fixed: TripItems.parseFixed(j['fixed'], kind),
+      origin: j['from'] as String?,
       kind: kind,
       agency: j['agency'] as String?,
       airline: j['airline'] as String?,
@@ -293,6 +313,16 @@ abstract final class TripMath {
 
   /// Where the user went or is going, most recent trip first, each place
   /// once (a catalog place in any language counts as one).
+  /// Where the latest trip with one started from (to fill a new trip).
+  static String? lastOrigin(List<Trip> trips) {
+    Trip? last;
+    for (final Trip t in trips) {
+      if ((t.origin ?? '').isEmpty) continue;
+      if (last == null || t.createdAt.isAfter(last.createdAt)) last = t;
+    }
+    return last?.origin;
+  }
+
   static List<String> pastDestinations(List<Trip> trips,
       {DestinationCatalog? catalog, int max = 5}) {
     final List<Trip> byRecent = List<Trip>.of(trips)

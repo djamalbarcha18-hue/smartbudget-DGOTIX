@@ -242,6 +242,14 @@ class _Hero extends StatelessWidget {
                   runSpacing: DsSpacing.xxs,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: <Widget>[
+                    if (trip.origin != null)
+                      _Meta(
+                          SbIcons.tripTakeoff,
+                          tripRoute(
+                              trip.origin!,
+                              destination?.nameFor(lang) ?? trip.destination,
+                              Directionality.of(context)),
+                          meta),
                     _Meta(Icons.calendar_today_outlined,
                         l.tripDaysCount(TripDays.total(trip)), meta),
                     if (trip.travelers > 1)
@@ -283,7 +291,10 @@ class _Meta extends StatelessWidget {
         children: <Widget>[
           Icon(icon, size: 14, color: style.color),
           const SizedBox(width: DsSpacing.xs),
-          Text(text, style: style),
+          Flexible(
+            child:
+                Text(text, style: style, overflow: TextOverflow.ellipsis),
+          ),
         ],
       );
 }
