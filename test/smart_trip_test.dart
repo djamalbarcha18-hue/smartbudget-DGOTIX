@@ -309,7 +309,7 @@ void main() {
     testWidgets('a trip to any typed place', (WidgetTester tester) async {
       final ProviderContainer c = await pump(
           tester, const SingleChildScrollView(child: TripEditorSheet()));
-      await tester.enterText(find.byType(TextField).first, '  bergen   norway');
+      await tester.enterText(find.byType(TextField).at(1), '  bergen   norway');
       await tester.pumpAndSettle();
       expect(find.text('Use: Bergen Norway'), findsOneWidget);
       await tester.tap(find.text('Use: Bergen Norway'));
@@ -319,7 +319,7 @@ void main() {
       await tester.tap(find.text('Confirm destination'));
       await tester.pumpAndSettle();
       // The search field gives way to the chosen place: name, then budget.
-      await tester.enterText(find.byType(TextField).at(0), 'Fjords');
+      await tester.enterText(find.byType(TextField).at(1), 'Fjords');
       await tester.enterText(find.byType(TextField).last, '1200'); // budget
       await tester.ensureVisible(find.text('Save'));
       await tester.tap(find.text('Save'));
@@ -356,7 +356,7 @@ void main() {
       // Istanbul shows once among the past places, named in Arabic.
       expect(find.text('إسطنبول'), findsNWidgets(2)); // past + popular
       // Typing finds the typed place again.
-      await tester.enterText(find.byType(TextField).first, 'berg');
+      await tester.enterText(find.byType(TextField).at(1), 'berg');
       await tester.pumpAndSettle();
       expect(find.text('Bergen'), findsOneWidget);
       expect(find.text('استخدم: Berg'), findsOneWidget);

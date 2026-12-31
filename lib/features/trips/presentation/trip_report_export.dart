@@ -53,7 +53,8 @@ TripPdfData tripPdfData({
     title: l.tripPdfTitle,
     tripName: t.name,
     details: <String>[
-      place,
+      // A dash reads from-to in both directions; the PDF has no isolates.
+      t.origin == null ? place : '${t.origin} – $place',
       dates,
       if (t.travelers > 1) l.tripTravelersCount(t.travelers),
     ].join(' · '),

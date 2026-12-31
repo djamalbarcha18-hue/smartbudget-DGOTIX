@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 
 import 'package:smartbudget/design_system/icons/sb_icons.dart';
 import 'package:smartbudget/design_system/tokens/ds_chart_palette.dart';
@@ -166,3 +166,9 @@ String tripLevelLabel(AppLocalizations l, TripLevel level) => switch (level) {
       TripLevel.standard => l.tripLevelStandard,
       TripLevel.luxury => l.tripLevelLuxury,
     };
+
+/// "Algiers → London", in the reading direction. Each name is isolated, so
+/// Latin names keep their order in an Arabic page.
+String tripRoute(String origin, String place, TextDirection direction) =>
+    '\u2068$origin\u2069 ${direction == TextDirection.rtl ? '←' : '→'} '
+    '\u2068$place\u2069';

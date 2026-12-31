@@ -262,4 +262,56 @@ void main() {
       expect(r.tip, isNull);
     });
   });
+
+  group('fixed amounts', () {
+    final Map<TripItem, int> split = TripItems.suggested(null, 7);
+    const int total = 350000; // 3,500.00
+
+    int sum(Map<TripItem, int> m) =>
+        m.values.fold<int>(0, (int a, int v) => a + v);
+
+    test('a fixed amount stays; the flexible items share the rest', () {
+      final Map<TripItem, int> fixed = <TripItem, int>{
+        TripItem.flights: 40000,
+      };
+      final Map<TripItem, int> p = TripItems.parts(total, split, fixed);
+      expect(p[TripItem.flights], 40000);
+      expect(sum(p), total);
+      final Trip t = Trip.fromJson(<String, dynamic>{
+        'id': 'a',
+        'destination': 'London',
+        'from': 'Algiers',
+        'fixed': <String, int>{'flights': 40000},
+      });
+      expect(Trip.fromJson(t.toJson()).fixed, fixed);
+      expect(Trip.fromJson(t.toJson()).origin, 'Algiers');
+    });
+
+    test('fixed amounts above the budget are kept: a deficit, not a cut', () {
+      final Map<TripItem, int> p = TripItems.parts(1000, split,
+          <TripItem, int>{TripItem.flights: 3000, TripItem.stay: 1000});
+      expect(p[TripItem.flights], 3000);
+      expect(p[TripItem.stay], 1000);
+      expect(p[TripItem.food], 0);
+      expect(sum(p), 4000);
+    });
+
+    test('all fixed: nothing is moved, what is left stays unallocated', () {
+      final Map<TripItem, int> p = TripItems.parts(total, split,
+          <TripItem, int>{for (final TripItem i in split.keys) i: 100});
+      expect(sum(p), 100 * split.length);
+    });
+
+    test('a slider leaves the fixed amounts alone', () {
+      final Map<TripItem, int> fixed = <TripItem, int>{
+        TripItem.flights: 40000,
+      };
+      final Map<TripItem, int> next =
+          TripItems.slide(split, fixed, TripItem.food, 30, total);
+      final Map<TripItem, int> p = TripItems.parts(total, next, fixed);
+      expect(p[TripItem.flights], 40000);
+      expect(sum(p), total);
+      expect(p[TripItem.food]! / total, closeTo(0.3, 0.01));
+    });
+  });
 }

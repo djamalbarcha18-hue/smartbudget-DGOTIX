@@ -129,6 +129,75 @@ abstract final class TripItems {
       t.split ??
       suggested(t.level, t.end.difference(t.start).inDays + 1, t.kind);
 
+  /// [total] minor units per item: a [fixed] amount is never changed; the
+  /// other (flexible) items share what is left by their [split] weights
+  /// (evenly when all are zero), and get nothing when the fixed amounts
+  /// already reach the total. The parts may then add up to more or less
+  /// than [total] (shown to the user, not corrected).
+  static Map<TripItem, int> parts(int total, Map<TripItem, int> split,
+      [Map<TripItem, int>? fixed]) {
+    final List<TripItem> free = split.keys
+        .where((TripItem i) => fixed?[i] == null)
+        .toList();
+    final int sum = split.keys
+        .fold<int>(0, (int a, TripItem i) => a + (fixed?[i] ?? 0));
+    final bool none = free.every((TripItem i) => (split[i] ?? 0) == 0);
+    final List<int> shared = shares((total - sum).clamp(0, total), <double>[
+      for (final TripItem i in free) none ? 1 : (split[i] ?? 0).toDouble(),
+    ]);
+    return <TripItem, int>{
+      for (final TripItem i in split.keys)
+        i: fixed?[i] ?? shared[free.indexOf(i)],
+    };
+  }
+
+  /// A slider moved the flexible [item] to [percent] of [total]; the fixed
+  /// amounts stay as they are.
+  static Map<TripItem, int> slide(Map<TripItem, int> split,
+      Map<TripItem, int> fixed, TripItem item, int percent, int total) {
+    if (fixed.isEmpty) return withShare(split, item, percent);
+    final Map<TripItem, int> now = parts(total, split, fixed);
+    final int room =
+        (total - fixed.values.fold<int>(0, (int a, int v) => a + v))
+            .clamp(0, total);
+    final List<TripItem> others = split.keys
+        .where((TripItem i) => i != item && !fixed.containsKey(i))
+        .toList();
+    final int target = others.isEmpty
+        ? room
+        : (total * percent / 100).round().clamp(0, room);
+    final bool none = others.every((TripItem i) => (now[i] ?? 0) == 0);
+    final List<int> rest = shares(room - target, <double>[
+      for (final TripItem i in others) none ? 1 : (now[i] ?? 0).toDouble(),
+    ]);
+    return percents(<TripItem, int>{
+      for (final TripItem i in split.keys)
+        i: i == item ? target : fixed[i] ?? rest[others.indexOf(i)],
+    });
+  }
+
+  /// Each item's whole percent of [amounts], adding up to 100.
+  static Map<TripItem, int> percents(Map<TripItem, int> amounts) {
+    final List<int> p = shares(100, <double>[
+      for (final int v in amounts.values) v.toDouble(),
+    ]);
+    return <TripItem, int>{
+      for (int k = 0; k < p.length; k++) amounts.keys.elementAt(k): p[k],
+    };
+  }
+
+  /// Typed amounts read back from storage, for a trip of [kind].
+  static Map<TripItem, int>? parseFixed(Object? json,
+      [TripKind kind = TripKind.independent]) {
+    if (json is! Map) return null;
+    final Map<TripItem, int> out = <TripItem, int>{};
+    for (final TripItem i in plannedFor(kind)) {
+      final Object? v = json[i.name];
+      if (v is num && v >= 0) out[i] = v.toInt();
+    }
+    return out.isEmpty ? null : out;
+  }
+
   /// [split] with [item] set to [percent]; the others share what is left in
   /// their current proportions (evenly when they are all at zero), so the
   /// total stays 100.

@@ -567,6 +567,39 @@ void main() {
       expect(saved.split!.values.fold<int>(0, (int a, int v) => a + v), 100);
     });
 
+    testWidgets('where from, and a typed ticket price, both saved',
+        (WidgetTester tester) async {
+      final Trip far = trip('a', from: 10, to: 16, budget: 3500);
+      final ProviderContainer c = await pump(
+          tester, SingleChildScrollView(child: TripEditorSheet(existing: far)),
+          size: const Size(390, 2800),
+          prefs: stored(<Trip>[far], const <Transaction>[]));
+      await tester.enterText(find.byKey(const Key('trip-origin')), 'Algiers');
+      await tester.tap(find.text('Adjust'));
+      await tester.pumpAndSettle();
+      // Stay is locked at its suggested share, then the ticket is typed.
+      await tester.tap(find.byKey(const Key('split-lock-stay')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('split-amount-flights')));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+          find.descendant(
+              of: find.byType(AlertDialog), matching: find.byType(TextField)),
+          '400');
+      await tester.tap(find.descendant(
+          of: find.byType(AlertDialog), matching: find.text('Save')));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Save'));
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+      final Trip saved = (await c.read(tripStoreProvider).all()).single;
+      expect(saved.origin, 'Algiers');
+      expect(saved.fixed, <TripItem, int>{
+        TripItem.stay: 87500,
+        TripItem.flights: 40000,
+      });
+    });
+
     testWidgets('the summary: each item against its share, and a tip',
         (WidgetTester tester) async {
       await pump(tester, const TripSummaryPage(tripId: 'a'),

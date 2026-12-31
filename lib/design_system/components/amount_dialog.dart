@@ -13,40 +13,66 @@ Future<double?> showAmountDialog(
   double? initial,
   String? currency,
 }) async {
-  final AppLocalizations l = AppLocalizations.of(context);
-  final TextEditingController amount = TextEditingController(
-      text: initial == null ? '' : _plain(initial));
-  final bool? ok = await showDialog<bool>(
+  final String? typed = await showDialog<String>(
     context: context,
-    builder: (BuildContext ctx) => AlertDialog(
-      title: Text(title),
+    builder: (_) => _AmountDialog(
+        title: title, initial: initial, currency: currency),
+  );
+  final double n = typed == null ? 0 : AmountInput.parse(typed) ?? 0;
+  return n > 0 ? n : null;
+}
+
+/// Owns its controller: the dialog is still on screen, closing, after
+/// [showDialog] returns.
+class _AmountDialog extends StatefulWidget {
+  const _AmountDialog({required this.title, this.initial, this.currency});
+  final String title;
+  final double? initial;
+  final String? currency;
+
+  @override
+  State<_AmountDialog> createState() => _AmountDialogState();
+}
+
+class _AmountDialogState extends State<_AmountDialog> {
+  late final TextEditingController _amount = TextEditingController(
+      text: widget.initial == null ? '' : _plain(widget.initial!));
+
+  @override
+  void dispose() {
+    _amount.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final String? currency = widget.currency;
+    return AlertDialog(
+      title: Text(widget.title),
       content: TextField(
         inputFormatters: LatinDigitsFormatter.only,
-        controller: amount,
+        controller: _amount,
         autofocus: true,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
         decoration: InputDecoration(
           labelText: l.fieldAmount,
           suffixIcon: currency == null ? null : CurrencySuffix(currency),
         ),
-        onSubmitted: (_) => Navigator.of(ctx).pop(true),
+        onSubmitted: (String v) => Navigator.of(context).pop(v),
       ),
       actions: <Widget>[
         TextButton(
-          onPressed: () => Navigator.of(ctx).pop(false),
+          onPressed: () => Navigator.of(context).pop(),
           child: Text(l.cancel),
         ),
         TextButton(
-          onPressed: () => Navigator.of(ctx).pop(true),
+          onPressed: () => Navigator.of(context).pop(_amount.text),
           child: Text(l.save),
         ),
       ],
-    ),
-  );
-  final double n =
-      AmountInput.parse(amount.text) ?? 0;
-  amount.dispose();
-  return ok == true && n > 0 ? n : null;
+    );
+  }
 }
 
 /// Parses a user-typed amount ("1 250,5" → 1250.5); null when not positive.
