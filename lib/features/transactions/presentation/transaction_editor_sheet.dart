@@ -39,6 +39,7 @@ import 'package:smartbudget/features/transactions/presentation/category_picker.d
 import 'package:smartbudget/features/transactions/domain/transaction.dart';
 import 'package:smartbudget/features/trips/application/trips_controller.dart';
 import 'package:smartbudget/features/trips/domain/trip.dart';
+import 'package:smartbudget/features/trips/domain/trip_rate.dart';
 import 'package:smartbudget/features/trips/domain/trip_item.dart';
 import 'package:smartbudget/features/trips/presentation/trip_text.dart';
 import 'package:smartbudget/features/wallets/application/base_value.dart';
@@ -201,9 +202,13 @@ class _TransactionEditorSheetState
   late final TextEditingController _creditShop;
 
   /// True when this entry can be bought on credit: a one-off expense that
-  /// is not part of a split receipt.
+  /// is not part of a split receipt, nor of a trip (no shop tab while
+  /// travelling; one already on credit keeps the choice).
   bool _creditOffered() =>
       !_isIncome &&
+      (widget.existing?.debtId != null ||
+          _tripId(ref.read(tripsProvider).valueOrNull ?? const <Trip>[]) ==
+              null) &&
       _repeat == null &&
       _split == null &&
       widget.existing?.splitId == null;
@@ -307,7 +312,11 @@ class _TransactionEditorSheetState
   /// offered); the rate the user got against the base currency.
   bool? _payLocal;
   final TextEditingController _rate = TextEditingController();
-  bool _rateFilled = false;
+  /// The "base>local" pair the field was filled for.
+  String? _rateFilledFor;
+
+  /// The field reads "1 local = … base" (see [TripRate]).
+  bool _rateInverted = false;
   bool _rateEdited = false;
 
   Trip? _tripOf(List<Trip> trips) {
@@ -335,27 +344,29 @@ class _TransactionEditorSheetState
 
   /// The rate typed or filled in: local units for 1 base unit.
   double? get _rateValue {
-    final double? r = AmountInput.parse(_rate.text);
-    return r != null && r > 0 ? r : null;
+    return TripRate.fromShown(AmountInput.parse(_rate.text),
+        inverted: _rateInverted);
   }
 
-  /// Fills the rate once: the one this trip used last, else the day's
-  /// market rate (never a made-up figure; empty when none is known).
+  /// Fills the rate once per currency pair: the one this trip used last,
+  /// else the day's market rate (never a made-up figure; empty when none is
+  /// known).
   void _fillRate(Trip trip, String local, String base) {
-    if (_rateFilled) return;
-    _rateFilled = true;
+    final String pair = '$base>$local';
+    if (_rateFilledFor == pair) return;
+    _rateFilledFor = pair;
+    _rateEdited = false;
     final double? mine = trip.rateFor(base);
     final FxStatus fx = ref.read(fxStatusProvider);
-    final double? market = !fx.trusts(base) || !fx.trusts(local)
-        ? null
-        : WalletMath.convert(
-                Money.fromDouble(1, base), local, ref.read(ratesProvider))
-            ?.asDouble;
-    final double? r = mine ?? market;
-    if (r == null || r <= 0) return;
-    // A market rate to 4 decimals (39.8123), the user's own as typed.
-    _rate.text = AmountInput.text(
-        mine ?? (r * 10000).roundToDouble() / 10000);
+    // Also picks the direction of the field while no rate is trusted yet.
+    final double? known =
+        TripRate.market(base, local, ref.read(ratesProvider));
+    final double? r =
+        mine ?? (fx.trusts(base) && fx.trusts(local) ? known : null);
+    _rateInverted = TripRate.inverted(known ?? mine);
+    _rate.text = r == null || r <= 0
+        ? ''
+        : AmountInput.text(TripRate.shown(r, inverted: _rateInverted));
     setState(() {});
   }
 
@@ -786,7 +797,7 @@ class _TransactionEditorSheetState
                     if (local == null) return const SizedBox.shrink();
                     final Trip trip = _tripOf(trips)!;
                     final bool paysLocal = _paysLocal(trips);
-                    if (paysLocal && !_rateFilled) {
+                    if (paysLocal && _rateFilledFor != '$base>$local') {
                       WidgetsBinding.instance.addPostFrameCallback((_) {
                         if (mounted) _fillRate(trip, local, base);
                       });
@@ -821,7 +832,11 @@ class _TransactionEditorSheetState
                                   const TextInputType.numberWithOptions(
                                       decimal: true),
                               decoration: InputDecoration(
-                                labelText: l.tripRateLabel(base, local),
+                                // Isolated left-to-right, so Arabic text doesn't
+                                // reorder "1 EUR = … DZD".
+                                labelText: '\u2066'
+                                    '${_rateInverted ? l.tripRateLabel(local, base) : l.tripRateLabel(base, local)}'
+                                    '\u2069',
                                 helperText: l.tripRateHint,
                                 helperMaxLines: 2,
                                 prefixIcon: const Icon(
