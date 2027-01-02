@@ -14,6 +14,19 @@ class StoryGoalWin {
   final int reached;
 }
 
+/// One row of the month's waterfall: the income, something taken from it,
+/// or what is left.
+enum StoryStepKind { income, category, remaining }
+
+class StoryStep {
+  const StoryStep(this.kind, this.minor, {this.category});
+  final StoryStepKind kind;
+  final int minor;
+
+  /// The expense category (only for [StoryStepKind.category]).
+  final String? category;
+}
+
 /// "Your month's story": the month's facts worth telling, each one taken
 /// from the user's own entries. A fact that the data does not support is
 /// simply absent (null or empty), never estimated. Pure, so it is tested on
@@ -82,6 +95,31 @@ class MonthStory {
   int? get ratePoints => previousRate == null || !hasIncome
       ? null
       : ((summary.savingsRate - previousRate!) * 100).round();
+
+  /// The app's own "Other" category.
+  static const String otherCategory = 'أخرى';
+
+  /// Income, then the biggest categories and everything else taken from it,
+  /// then what is left. Empty when it cannot be drawn truthfully: no income,
+  /// no spending, or more spent than earned.
+  List<StoryStep> get waterfall {
+    if (!hasIncome || deficit || top.isEmpty) return const <StoryStep>[];
+    final Map<String, int> out = <String, int>{
+      for (final CategoryTotal t in top) t.category: t.amount.minorUnits,
+    };
+    final int rest = summary.expense.minorUnits -
+        out.values.fold<int>(0, (int s, int v) => s + v);
+    // "Other" may already be one of the three: one row for both.
+    if (rest > 0) {
+      out.update(otherCategory, (int v) => v + rest, ifAbsent: () => rest);
+    }
+    return <StoryStep>[
+      StoryStep(StoryStepKind.income, summary.income.minorUnits),
+      for (final MapEntry<String, int> e in out.entries)
+        StoryStep(StoryStepKind.category, e.value, category: e.key),
+      StoryStep(StoryStepKind.remaining, summary.net.minorUnits),
+    ];
+  }
 
   bool get hasHighlights =>
       biggestDay != null || noSpendDays > 0 || (streak ?? 0) > 1;

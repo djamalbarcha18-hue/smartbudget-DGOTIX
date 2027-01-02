@@ -16,6 +16,7 @@ import 'package:smartbudget/design_system/brand/brand_assets.dart';
 import 'package:smartbudget/design_system/components/ds_section_header.dart';
 import 'package:smartbudget/design_system/components/glass_card.dart';
 import 'package:smartbudget/design_system/components/money_privacy.dart';
+import 'package:smartbudget/design_system/motion/ds_motion.dart';
 import 'package:smartbudget/design_system/components/monthly_bars_chart.dart' show chartAxisLabel, chartNiceStep;
 import 'package:smartbudget/design_system/theme/page_ink.dart';
 import 'package:smartbudget/design_system/tokens/ds_colors.dart';
@@ -924,7 +925,15 @@ class _TrendChartState extends ConsumerState<_TrendChart> {
               child: Stack(
                 clipBehavior: Clip.none,
                 children: <Widget>[
-                  CustomPaint(
+                  // The curve draws itself once, left to right (time),
+                  // and again for another period or figure.
+                  DsEased(
+                    key: ValueKey<String>('${w.period}/${w.start}/$m'),
+                    value: 1,
+                    duration: DsMotion.chart,
+                    builder: (BuildContext context, double drawn) => ClipRect(
+                      clipper: _RevealClipper(_axisW, drawn),
+                      child: CustomPaint(
                     size: size,
                     painter: _TrendPainter(
                       geometry: g,
@@ -940,6 +949,8 @@ class _TrendChartState extends ConsumerState<_TrendChart> {
                       grid: c.border,
                       axis: c.textFaint,
                       labelStyle: t.labelSmall ?? const TextStyle(),
+                    ),
+                  ),
                     ),
                   ),
                   if (at != null)
@@ -1069,6 +1080,25 @@ class _TrendChartState extends ConsumerState<_TrendChart> {
       ],
     );
   }
+}
+
+/// Shows the axis labels and the first [drawn] part (0..1) of the plot.
+class _RevealClipper extends CustomClipper<Rect> {
+  const _RevealClipper(this.left, this.drawn);
+  final double left;
+  final double drawn;
+
+  @override
+  Rect getClip(Size size) {
+    // Finished: nothing is cut (the last dot sits past the edge).
+    if (drawn >= 1) return (Offset.zero & size).inflate(16);
+    return Rect.fromLTRB(
+        -16, -16, left + (size.width - left) * drawn, size.height + 16);
+  }
+
+  @override
+  bool shouldReclip(_RevealClipper old) =>
+      old.drawn != drawn || old.left != left;
 }
 
 /// Where everything sits on the curve, shared by the painter (to draw) and
@@ -1493,6 +1523,12 @@ class _SpendingCalendar extends ConsumerWidget {
           ],
         ),
         const SizedBox(height: 4),
+        DsEased(
+          key: ValueKey<String>('heat/$year/$month'),
+          value: 1,
+          duration: DsMotion.chart,
+          builder: (BuildContext context, double drawn) => Column(
+            children: <Widget>[
         for (int r = 0; r < rows; r++)
           Padding(
             padding: const EdgeInsets.only(bottom: 4),
@@ -1505,6 +1541,10 @@ class _SpendingCalendar extends ConsumerWidget {
                       child: Builder(builder: (BuildContext context) {
                         final int d = r * 7 + col - lead + 1;
                         if (d < 1 || d > days) return SizedBox(height: cellH);
+                        // Each day starts a little after the one before.
+                        final double lit =
+                            ((drawn - 0.6 * (d - 1) / days) / 0.4)
+                                .clamp(0.0, 1.0);
                         return InkWell(
                           borderRadius: DsRadius.brSm,
                           onTap: () => openDay(d),
@@ -1512,13 +1552,13 @@ class _SpendingCalendar extends ConsumerWidget {
                             height: cellH,
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
-                              color: fill(d),
+                              color: Color.lerp(c.surfaceMuted, fill(d), lit),
                               borderRadius: DsRadius.brSm,
                             ),
                             child: Text('$d',
                                 style: t.labelMedium?.copyWith(
                                     fontWeight: FontWeight.w600,
-                                    color: dayInk(d))),
+                                    color: lit < 0.5 ? c.textPrimary : dayInk(d))),
                           ),
                         );
                       }),
@@ -1527,6 +1567,9 @@ class _SpendingCalendar extends ConsumerWidget {
               ],
             ),
           ),
+            ],
+          ),
+        ),
         const SizedBox(height: DsSpacing.xs),
         Row(
           mainAxisAlignment: MainAxisAlignment.end,

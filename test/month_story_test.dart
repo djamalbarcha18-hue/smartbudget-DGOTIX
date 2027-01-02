@@ -109,6 +109,33 @@ void main() {
     expect(running.partial, isTrue);
   });
 
+  test('the waterfall takes every expense from the income', () {
+    final MonthStory s = MonthStory.build(
+        all: nov, year: 2026, month: 11, currency: 'EUR', now: now)!;
+    final List<StoryStep> w = s.waterfall;
+    expect(w.first.kind, StoryStepKind.income);
+    expect(w.last.kind, StoryStepKind.remaining);
+    final int taken = w
+        .where((StoryStep x) => x.kind == StoryStepKind.category)
+        .fold<int>(0, (int a, StoryStep x) => a + x.minor);
+    expect(taken, s.summary.expense.minorUnits);
+    expect(w.first.minor - taken, w.last.minor);
+    expect(w[w.length - 2].category, MonthStory.otherCategory);
+  });
+
+  test('no waterfall without income', () {
+    final MonthStory s = MonthStory.build(
+        all: <Transaction>[
+          for (int d = 1; d <= 10; d++)
+            _t(d, TransactionType.expense, 'الطعام', 100),
+        ],
+        year: 2026,
+        month: 11,
+        currency: 'EUR',
+        now: now)!;
+    expect(s.waterfall, isEmpty);
+  });
+
   test('calm days and a better savings rate count as wins', () {
     final MonthStory s = MonthStory.build(
         all: nov, year: 2026, month: 11, currency: 'EUR', now: now)!;
