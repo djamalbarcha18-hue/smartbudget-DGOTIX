@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -11,6 +12,7 @@ import 'package:smartbudget/core/l10n/app_lang.dart';
 import 'package:smartbudget/core/l10n/app_lang_context.dart';
 import 'package:smartbudget/core/l10n/date_text.dart';
 import 'package:smartbudget/core/l10n/month_names.dart';
+import 'package:smartbudget/core/money/money.dart';
 import 'package:smartbudget/core/money/money_formatter.dart';
 import 'package:smartbudget/core/text/ltr.dart';
 import 'package:smartbudget/design_system/brand/brand_assets.dart';
@@ -116,7 +118,12 @@ class _MonthStoryPageState extends ConsumerState<MonthStoryPage> {
       if (s.hasIncome)
         _Look(_Tone.green, s.deficit ? 'thinking' : 'happy', _Saved(story: s)),
       if (s.top.isNotEmpty)
-        _Look(_Tone.orange, 'thinking', _Where(story: s, amounts: _amounts)),
+        _Look(
+            _Tone.orange,
+            'thinking',
+            s.waterfall.isEmpty
+                ? _Where(story: s, amounts: _amounts)
+                : _Waterfall(story: s, amounts: _amounts)),
       if (s.hasHighlights)
         _Look(_Tone.purple, 'idea',
             _Highlights(story: s, amounts: _amounts)),
@@ -521,6 +528,106 @@ class _Where extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Where the income went, step by step: each bar starts where the one above
+/// left off. Still (not animated), so the shared image is always complete.
+class _Waterfall extends StatelessWidget {
+  const _Waterfall({required this.story, required this.amounts});
+  final MonthStory story;
+  final bool amounts;
+
+  static const List<Color> _tones = <Color>[
+    Color(0xFFF97316),
+    Color(0xFFF43F5E),
+    Color(0xFFFBBF24),
+    Color(0xFF94A3B8),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l = AppLocalizations.of(context);
+    final AppLang lang = appLangOf(context);
+    final List<StoryStep> steps = story.waterfall;
+    final int income = steps.first.minor;
+    int left = income;
+    int tone = 0;
+    final List<Widget> rows = <Widget>[];
+    for (final StoryStep s in steps) {
+      final String label;
+      final Color color;
+      final int start;
+      switch (s.kind) {
+        case StoryStepKind.income:
+          label = l.kpiTotalIncome;
+          color = const Color(0xFF38BDF8);
+          start = 0;
+        case StoryStepKind.category:
+          label = Catalog.label(s.category!, lang: lang);
+          color = _tones[tone++ % _tones.length];
+          left -= s.minor;
+          start = left;
+        case StoryStepKind.remaining:
+          label = l.perfNet;
+          color = const Color(0xFF34D399);
+          start = 0;
+      }
+      final String value = amounts
+          ? MoneyFormatter.format(Money(s.minor, story.summary.income.currencyCode))
+          : '${(s.minor / income * 100).round()}%';
+      rows.add(_row(label, ltr(value), color, start / income, s.minor / income));
+    }
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Text(l.storyWhereTitle, style: _st(22, w: FontWeight.w800)),
+        const SizedBox(height: 14),
+        ...rows,
+      ],
+    );
+  }
+
+  Widget _row(
+      String label, String value, Color color, double start, double size) {
+    // Thousandths of the income; a bar is never too thin to see.
+    final int lead = (start.clamp(0, 1) * 1000).round();
+    final int bar = math.max(8, (size.clamp(0, 1) * 1000).round());
+    final int tail = math.max(0, 1000 - lead - bar);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 9),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              Expanded(
+                  child: Text(label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: _st(14, w: FontWeight.w600, a: 0.9))),
+              Text(value, style: _st(15, w: FontWeight.w800)),
+            ],
+          ),
+          const SizedBox(height: 3),
+          Row(
+            children: <Widget>[
+              if (lead > 0) Spacer(flex: lead),
+              Expanded(
+                flex: bar,
+                child: Container(
+                  height: 9,
+                  decoration: BoxDecoration(
+                      color: color, borderRadius: BorderRadius.circular(4)),
+                ),
+              ),
+              if (tail > 0) Spacer(flex: tail),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }
